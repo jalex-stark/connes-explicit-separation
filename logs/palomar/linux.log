@@ -1,0 +1,51 @@
+Fri Dec 18 21:11:34 UTC 2026
+b8da1da4f341d4f5ca46bceae76c727e6b6556ef
+af45538f107ef319933e4bdde03800cb83e8e89713a3036db0bea00dfdf0c67f  check_linux_exports.sh
+
+Image buildpack-deps@sha256:d9fa089b548818a571c07903daffdda163d38b0c835915967a381285b9a993cb
+User 65534:65534
+Network none
+Read-only root filesystem true
+Privileged false
+Capabilities dropped [ALL]
+Options [no-new-privileges]
+Memory cap 6442450944
+NanoCPUs 3000000000
+Remove on exit true
+Destination /con-ron writable=false
+Destination /challenge.export writable=false
+Destination /solution.export writable=false
+Destination /comparator.json writable=false
+Destination /opt/lean writable=false
+
+Pinned digest reports linux/arm64 sha256:d9fa089b548818a571c07903daffdda163d38b0c835915967a381285b9a993cb
+547091cea0df5f61d0998998e9dc32464a8d9529f60a6f14baf73595370c30d8  lean-4.35.0-rc3-linux_aarch64.tar.zst
+84b96ca8e0575f60294697b828aec80dd9f65f66e0c6025938d3add7e07b0048  lean-4.37.0-rc2-linux_aarch64.tar.zst
+lean-4.35.0-rc3-linux_aarch64/bin/lake:    ELF 64-bit LSB pie executable, ARM aarch64, version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, for GNU/Linux 2.6.32, with debug_info, not stripped
+3c36a30874edda465d5c0ca9da80d738cb9162bae54bd8d6395b8217fd89503e  lean-4.35.0-rc3-linux_aarch64/bin/lake
+56498ef44562dea791751d32b20876b0f07afb0c0e9eacbbbc79567eb592a7b4  lean-4.35.0-rc3-linux_aarch64/bin/leanchecker
+69e114ab61e2085b65f09e7704d06bdcaf6c1ca05cde6d22923887c58ce323f4  lean-4.37.0-rc2-linux_aarch64/bin/con-ron
+Fri Dec 18 21:12:12 UTC 2026
+buildpack-deps@sha256:d9fa089b548818a571c07903daffdda163d38b0c835915967a381285b9a993cb
+Linux aarch64
+Lean (version 4.35.0-rc3, aarch64-unknown-linux-gnu, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+5ac15b42c23348f8d7f1914fa07dc3586942e8af241c721ec8e4eb35057094b7  /challenge.export
+c315e82aff97dd08ad563948da8ec76e127b2f64db6562efd732b1e0f120d895  /solution.export
+4a99234f2516bcdaf0379446b65ed3dde7d6b048201674b55caa1e086d694c6f  /comparator.json
+69e114ab61e2085b65f09e7704d06bdcaf6c1ca05cde6d22923887c58ce323f4  /con-ron
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+
+real	6m42.913s
+user	6m40.894s
+sys	0m1.883s
+con-ron: accepted 81540 declarations (--verified)
+
+real	1m15.853s
+user	2m26.347s
+sys	0m0.720s
+Peak cgroup memory in bytes
+3523915776
+Fri Dec 18 21:20:14 UTC 2026

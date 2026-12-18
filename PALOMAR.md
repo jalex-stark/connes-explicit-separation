@@ -4,7 +4,8 @@
 through Palomar. The [licence file](LICENSE) is a placeholder. Two human
 names and the licence identifier in [formalization.yaml](formalization.yaml)
 remain placeholders. A fresh build, both statement checks, the local
-comparator and independent kernel replay passed on macOS.
+comparator and independent kernel replay passed on macOS. The same
+exports passed a second local replay on Linux arm64.
 
 ## What the comparator checks
 
@@ -125,6 +126,38 @@ export. The comparison took 452.6 seconds and the independent replay
 77.5 seconds. This was a local run on trusted inputs with
 `--trusted-local-exports`. The recorded sandbox warning matters. Neither
 this result nor the metadata checks constitute a registry preflight.
+
+## Replay of the same exports on Linux
+
+The [Linux log](logs/palomar/linux.log) includes the container settings
+and tool hashes. A separate Linux arm64 run matched the two export
+digests and `comparator.json` to the macOS run. The default Lean kernel
+accepted the solution and `con-ron --verified` accepted the same 81,540
+declarations. The container had no network, ran as an unprivileged user
+with all capabilities dropped and had read-only inputs. Its writable
+scratch space was temporary. The comparator took 403 seconds and the
+independent replay took 76 seconds. Peak memory in the container was
+3.28 GiB, with a limit of 6 GiB.
+
+This test reused the macOS exports. A Linux build from source, the
+verifier's nested bubblewrap environment and its pinned x86-64 binary
+remain untested here. The arm64 Linux checker used here came from the same
+official release as the x86-64 binary. The container isolated the local run, while Lake's own sandbox
+was disabled, as the log records.
+
+To repeat on Linux arm64 or a local arm64 Docker VM, use the exports
+created above. Download and extract the
+[Linux arm64 Lean 4.35 archive](https://github.com/leanprover/lean4/releases/download/v4.35.0-rc3/lean-4.35.0-rc3-linux_aarch64.tar.zst)
+and `bin/con-ron` from the
+[Linux arm64 Lean 4.37 archive](https://github.com/leanprover/lean4/releases/download/v4.37.0-rc2/lean-4.37.0-rc2-linux_aarch64.tar.zst).
+Check both archive digests against the log before using the binaries.
+With the extracted directories next to the repository, run from its root
+
+```sh
+docker pull --platform linux/arm64 buildpack-deps@sha256:d9fa089b548818a571c07903daffdda163d38b0c835915967a381285b9a993cb
+bash tools/check_linux_exports.sh --trusted-local-exports ../comparison \
+  ../lean-4.35.0-rc3-linux_aarch64 ../lean-4.37.0-rc2-linux_aarch64/bin/con-ron
+```
 
 ## Before any public action
 
