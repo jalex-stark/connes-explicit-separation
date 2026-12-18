@@ -1,6 +1,6 @@
 # Registering with the Palomar Registry
 
-**Status: not yet submittable.** The repository builds the companion theorem (150 × 86 questions, gap 2^−1235) from a fresh clone, but it fails three of Palomar's mechanical requirements (Lean version, `module` headers, licence file), has no `Challenge.lean` yet, and does not contain a buildable proof of the three-question theorem. Nothing has been submitted. Registration is permanent and must be an explicit decision by the human author.
+**Historical checklist, 17 December 2026.** The table describes the companion-only checkout at `a25633d`. The Lean 4.28 release now builds the main and companion games and Appendix B. A separate local branch `phase3/palomar` uses Lean 4.35.0-rc3 and a pinned upstream dependency. It has the module headers, challenge, solution, comparator configuration and draft metadata. The author, maintainer and licence fields need human decisions. The upstream licensing issue also remains open. Nothing has been submitted. Registration is permanent and requires an explicit decision by the human author.
 
 Everything below about Palomar was read on 2026-12-17 from its own documents. The rules are young and its documents disagree in places; re-read before acting.
 
@@ -15,7 +15,7 @@ Everything below about Palomar was read on 2026-12-17 from its own documents. Th
 
 A registry of Lean-verified mathematics, not a journal. It "does not accept, approve, or endorse a result". It re-checks the proof mechanically, has a language model review the statement and the metadata, and, if the submitter then chooses, publishes a permanent record with an identifier `PALOMAR-YYYY-MM-DD-NNNNNN`. AI-generated work is explicitly welcome if disclosed. Authors and responsible maintainers must be humans.
 
-## Requirements, and where this repository stands
+## Requirements and status at the time of the checklist
 
 | # | Requirement | Here | Met? |
 |---|---|---|---|

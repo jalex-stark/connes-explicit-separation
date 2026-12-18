@@ -1,6 +1,8 @@
 # Third-party code: Gao, Yu and Zhi's formalization (ported), and a library derived from it
 
-Nothing in `GaoYuZhi/` is original to this project except `Interface.lean`.
+This directory retains the attribution and revision of the analysis code.
+The proofs of four elementary parts of the matrix library have been
+reworked in [Support](../../Support/README.md).
 
 ## What is here
 
@@ -16,18 +18,20 @@ Nothing in `GaoYuZhi/` is original to this project except `Interface.lean`.
    and `MatrixKit.lean`. The mathematics and the original Lean proofs are
    theirs.
 
-2. **`GaoYuZhi/MatrixKit.lean` and `GaoYuZhi/MatrixKit/` (11 modules, about
-   10,300 lines).** A support library on matrices: Hilbert-Schmidt and operator
-   norms, Markov and completely positive maps, projections, spectral cuts,
-   polar decomposition, a Cheeger inequality, matrix units. An AI agent wrote
-   it to replace about 160 further ported modules by shorter proofs against
-   Mathlib. It was written with the ported files in view and is **not
-   independent of them**: counting only lines of at least 50 characters,
-   between 8% and 47% of each MatrixKit file coincides verbatim with a line of
-   the port or of upstream (for example 164 of 926 such lines in
-   `Projections.lean`, 150 of 466 in `Basic.lean`, 123 of 261 in
-   `Extras.lean`). We therefore treat MatrixKit as derived from Gao, Yu and
-   Zhi's work and keep it here with the port.
+2. **`GaoYuZhi/MatrixKit.lean` and `GaoYuZhi/MatrixKit/` (11 modules).**
+   These modules cover matrix norms, Markov and completely positive maps,
+   projections, spectral cuts, polar decomposition, a Cheeger inequality
+   and matrix units. The original MatrixKit replaced about 160 additional
+   ported modules. It was written by an AI agent with the port in view.
+   The earlier comparison at `a25633d` found substantial verbatim overlap
+   with the authors' code. We continue to treat MatrixKit as derived work.
+
+   Four files now provide compatibility layers. Of their 307 original
+   public declarations, 299 are supplied by 15 [Support](../../Support)
+   modules that depend on Mathlib alone. The remaining declarations are
+   one scoped instance and seven adapters. The replacement proofs preserve
+   the exported names and types. See [the method and its limitations](../../Support/README.md),
+   including the use of the original signatures and defining conventions.
 
 3. **`GaoYuZhi/Interface.lean`**, ours: the single module through which the
    rest of the repository reaches this directory.
@@ -73,15 +77,16 @@ spectral rounding; projection improvement and the orthogonal selection of
 Alekseev, Liu and Thom; their Lemma 4.2; and their high-line rectangles and
 class matrix units.
 
-## Planned replacement
+## Separate port to the upstream toolchain
 
-Once this project is ported to upstream's own toolchain, the ported modules
-are to be replaced by a pinned Lake dependency on the upstream repository.
-See `PALOMAR.md`.
+A separate Lean 4.35.0-rc3 preparation uses the pinned upstream Lake
+dependency directly. The reduced port here is for Lean 4.28.0.
+See [PALOMAR.md](../../PALOMAR.md).
 
 ## Code derived from theirs outside this directory
 
-Seventeen modules under `Connes/` adapt proofs from the same formalization,
+The earlier companion-only audit identified seventeen modules under
+`Connes/` that adapt proofs from the same formalization,
 or share several lines with it, while being part of our own development and
 depending on it: `Block/Polar`, `Cover/Coverage`, `Cover/Repair`,
 `Cover/Selection`, `Cut/Common`, `FineCut/Straddle`, `FineCut/Window`,
@@ -92,3 +97,20 @@ moved here without reversing the direction of the imports. The same position
 on licence applies to the parts of them that are taken from upstream. The
 list was made mechanically by an AI (file headers that say so, and a search
 for shared lines) and is not a legal judgement.
+
+
+The additional proofs for Double and Appendix B also use Gao, Yu and
+Zhi's work. For example, `Connes/Remedy/` adapts Cheeger estimates,
+`ShortPole` discusses high directions and polar completion, and the
+rounding arguments in `ATCutCredit`, `ProbeWindow` and `Pulse` draw on
+their spectral rounding construction. The files under `Connes/MatrixSupport/`
+use interfaces, statements and, in some cases, proofs from the same
+development. They fill gaps in the reduced interface. They are distinct
+from the elementary reproofs under `Support/`.
+
+The [line comparison](OVERLAP.md) flags other files to review, including
+ones with matching theorem statements. It compares the current tree
+with the pinned upstream commit and is reproducible with
+[overlap.py](../../tools/analysis/overlap.py). Similarity alone cannot
+establish authorship. The code here still requires a rights review
+before any licence decision.

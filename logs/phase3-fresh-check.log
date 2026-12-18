@@ -1,0 +1,78 @@
+Commit 5b837f003d4a59408f53b8051cb56a1abf7ef036
+$ lake env lean -j1 -s 65536 Check.lean
+'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.sizes' depends on axioms: [propext, Quot.sound]
+'MIPStar.Connes.Double.First.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Double.First.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Hinge.Flux.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Binary.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Clip57.separation : MIPStar.Connes.Clip57.game.coValue = 1 ∧
+  MIPStar.Connes.Clip57.game.qValue ≤ 1 - (1 / 2) ^ 1235 ∧ MIPStar.Connes.Clip57.game.qValue < 1
+MIPStar.Connes.Double.First.closed : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 590
+Connes.Double.First.uniform : ∀ (x y : Connes.Square.J), Connes.Double.First.small.toGame.w x y = 1
+Connes.Hinge.Flux.no : ¬Connes.Crown.Witness (Connes.Crown.tiny 206)
+Connes.Binary.necessary : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 3 ≤ C.nX ∧ 3 ≤ C.nY ∧ 2 ≤ C.nA ∧ 2 ≤ C.nB ∧ (3 ≤ C.nA ∨ 3 ≤ C.nB)
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+def MIPStar.CGame.IsValid : CGame → Prop :=
+fun C => 0 < C.toGame.total ∧ 0 < C.nA ∧ 0 < C.nB
+def MIPStar.CGame.toGame : (C : CGame) → Game (Fin C.nX) (Fin C.nY) (Fin C.nA) (Fin C.nB) :=
+fun C => { w := fun x y => ↑(C.weight ↑x ↑y), w_nonneg := ⋯, V := fun x y a b => decide ((↑x, ↑y, ↑a, ↑b) ∈ C.wins) }
+def MIPStar.Game.μ.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} → {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → Game X Y A B → X → Y → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] G x y => G.w x y / G.total
+def MIPStar.Game.winProb.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → Corr X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G p =>
+  ∑ x, ∑ y, G.μ x y * ∑ a, ∑ b, if G.V x y a b = true then p x y a b else 0
+def MIPStar.CGame.qValue : CGame → ℝ :=
+fun C => C.toGame.qValue
+def MIPStar.CGame.coValue : CGame → ℝ :=
+fun C => C.toGame.coValue
+def MIPStar.Game.qValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ ιA ιB x x_1 x_2 x_3 S, G.winProb S.corr = v}
+def MIPStar.Game.coValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ S, G.winProb S.corr = v}
+Connes.Clip57.game : CGame
+(150, 86, 3, 2)
+(424, 424, 1546)
+true
+Connes.Double.First.small : CGame
+(3, 3, 61, 58)
+(9, 9, 6735)
+true
+[(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 1), (1, 1, 1), (1, 2, 1), (2, 0, 1), (2, 1, 1), (2, 2, 1)]
+Game D matches data/double_table.txt byte for byte.
+Fri Dec 18 21:03:59 UTC 2026
+$ python3 -B data/double_check.py
+0 0 770
+0 1 733
+0 2 746
+1 0 729
+1 1 773
+1 2 741
+2 0 740
+2 1 750
+2 2 753
+6735 exact wins on 31842 entries
+0984df7b0dbae398576e4ea7f5f4bfaaf98c06100f53bd5ba2d37ecf33178e47
+0984df7b0dbae398576e4ea7f5f4bfaaf98c06100f53bd5ba2d37ecf33178e47  data/double_table.txt

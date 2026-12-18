@@ -1,8 +1,8 @@
 # Explicit small games separating commuting from finite-dimensional quantum correlations
 
-**Draft. AI-written. Not peer reviewed. No human has checked the mathematics. Read the status table before relying on anything here.**
+**Draft. AI-written. Not peer reviewed. No human has checked the mathematics. See the scope of the checks below.**
 
-This repository holds a draft paper and the Lean 4 formalization behind it. The companion theorem (game `C` below) builds from a fresh clone with `lake build`. The paper's main theorem (game `D`) does not build from this repository yet.
+This repository holds a draft paper and the Lean 4 formalization behind it. The [main theorem](Connes/DoubleGames.lean), [companion theorem](Connes/Clip57.lean) and [seven Appendix B games](Connes/Tradeoff) all build with `lake build`. The [paper](paper/PAPER.md) states the original exponents. This tree also proves [stronger bounds for the same tables](#what-the-proofs-establish).
 
 ## The claim, and how it compares
 
@@ -10,8 +10,8 @@ Two explicit two-player nonlocal games, each with commuting-operator value exact
 
 | | Questions | Answers | Finite-dimensional value | Status of the Lean proof |
 |---|---|---|---|---|
-| Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Independently audited (by an AI) before its third-party code was reduced; the reduced proof published here rebuilds from a fresh clone.** |
-| Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−590 | **Checked by the AI that wrote it; rebuilt once by a second AI from private sources. Not audited. Not rebuildable from this repository.** |
+| Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Audited by a second AI before dependency reduction. The reduced proof was rebuilt from a fresh clone.** |
+| Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−590 | **Rebuilt from a fresh clone using the reduced interface. Independent audit remains open.** |
 
 Either is an explicit witness that C_qa ≠ C_qc. The comparison below is in the same quantity and the same model throughout (commuting value 1; bound on the supremum over finite-dimensional strategies, equivalently over C_qa).
 
@@ -25,74 +25,79 @@ What the earlier work has and this does not: a constant gap and the complexity-t
 
 ## Who wrote it
 
-The construction, the Lean proofs of both games and the first draft of the paper were written by an AI agent (OpenAI Codex, GPT-6.3, called "Astra" in the notes). A second AI (Anthropic's Claude) directed the work, audited and rebuilt the formal proofs as described below, reviewed the draft and wrote the LaTeX. A third AI agent reduced the third-party code that game `C` depends on. A human commissioned and supervises the project. No human has yet checked the mathematics or the Lean statements.
+An OpenAI Codex agent (GPT-6.3, called “Astra” in the notes) developed the original constructions, Lean proofs and draft. Anthropic's Claude directed the work, audited the earlier companion proof, reviewed the draft and wrote the LaTeX version. Further Codex agents worked on the additional games, the reduced dependency tree, matrix estimates and verification. A human commissioned and supervises the project. **Human review of the mathematics and the Lean statements remains open.**
 
-## Status of each result
+## What the proofs establish
 
-| Result | Lean name | Status |
-|---|---|---|
-| Game `C`: `coValue = 1`, `qValue ≤ 1 − (1/2)^1235`; sizes 150 × 86 and 3 × 2; 424 weights, all one; 1,546 winning tuples | `MIPStar.Connes.Clip57.separation`, `Clip57.sizes` | **Kernel-checked, independently audited, rebuildable here.** A reviewer other than the authoring agent rebuilt its whole import closure from source, confirmed that the statement uses the definitions of `qValue` and `coValue` in `LeanMipstar/Game/Defs.lean` with no shadowing, and printed its axioms: `propext`, `Classical.choice`, `Quot.sound`. The reviewer was an AI. The third-party part of the proof was afterwards cut from 369 modules to 89 (plus an 11-module support library) by another AI; the statement and definitions were not touched. The resulting 588 modules, with one generated interface module, are what is here, and they were rebuilt from a fresh clone of this repository: see "Rebuilding". |
-| Game `D`: valid game, 3 × 3 questions, 61 × 58 answers, nine weights of one, `coValue = 1`, `qValue ≤ 1 − (1/2)^590`, question counts minimal | `MIPStar.Connes.Double.First.closed` | **Checked in Lean by the authoring agent; rebuilt once by a second AI; not audited; not in this repository's build.** On 18 December 2026 the second AI rebuilt it from source in a clean directory, from a copy of the private sources with unused declarations removed, and printed the statement, the sizes and the same three axioms (`logs/double-rebuild-check.log`). That tree uses an older and larger port of the third-party code than the one published here, so nobody else can repeat the rebuild yet. The cited source files are under `unbuilt/` for reading. |
-| Finite obstruction at tolerance 2^−206 used by `D`; no perfect commuting separation with two questions for either player | `MIPStar.Connes.Hinge.Flux.no`, `MIPStar.Connes.Binary.necessary` | As for `D`: axioms printed in the same rebuild. |
-| Seven further games between the two extremes, for example 17 × 12 questions, 16 × 16 answers, gap 2^−492; and 3 × 3 questions, 58 × 55 answers, gap 2^−620 (paper, Appendix B) | `MIPStar.Connes.Tradeoff.*.closed` | **Lean-checked by the AI agents that wrote them; not independently audited.** A second AI session printed their axioms (the standard three). All rest on an obstruction `Skew.no` (tolerance 2^−196) with the same status. Sources under `unbuilt/tradeoff/`, for reading; not built here. |
-| Side results cited in the paper but not used by either theorem (internality, normalization, tuple count) | files in `unbuilt/` | Compiled by the authoring agent only. Not built here. |
-| Prose proofs in the paper (cartoon, limiting argument, single-cut argument) | none | Paper only. No formal counterpart. |
+The names in this section have prefix `MIPStar.Connes.`. Read the [definitions of the values](LeanMipstar/Game/Defs.lean) and [validity](LeanMipstar/Game/Valid.lean) first.
 
-Every check so far was made by an AI system.
+* [Double.First.closed](Connes/DoubleGames.lean#L29) proves [Duo.Result](Connes/DuoComplete.lean#L35) for `Double.First.small` with answer sizes 61 and 58 and exponent 590. This includes validity, the dimensions, nine weights, the two value statements, strict separation and minimality of both question counts. [Double.First.uniform](Connes/DoubleGames.lean#L35) proves that each question pair has weight one. [Hinge.Flux.no](Connes/HingeFlux.lean) supplies the matrix obstruction at tolerance 2⁻²⁰⁶. [Binary.necessary](Connes/Binary/Main.lean) proves the lower bounds on question counts.
+* [Clip57.separation](Connes/Clip57.lean) proves the value statements for the companion game. `Clip57.sizes` proves the dimensions and **at most** 424 weights. Executing the definition gives 424 weights summing to 424 and 1,546 winning tuples. An AI reviewer audited this theorem and the definitions it uses before the third-party code was reduced. The original 865-module audit log was not retained. The [earlier build](logs/fresh-clone-build.log) and [check](logs/fresh-clone-check.log) document a subsequent reduced, companion-only build.
+* The [Appendix B proofs](Connes/Tradeoff) use [Skew.no](Connes/SkewSwing.lean) at tolerance 2⁻¹⁹⁶. There is also a stronger bound at the same game definitions, using [Carry.no](Connes/CarryGames.lean) at 2⁻¹⁹². See [Carry.paper](Connes/CarryGames.lean) for the main game and [CarryTrade](Connes/CarryTrade.lean) for the other seven.
 
-## Contents
+Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. The last two columns give theorem names, with the usual prefix `MIPStar.Connes.`.
 
-| Path | What |
-|---|---|
-| `paper/PAPER.md`, `paper/paper.tex` | The paper. **The LaTeX has not been compiled** (no TeX engine was available where it was written), so there is no PDF yet. `paper.tex` is generated from `PAPER.md` by `tools/md2tex.py` and passes only the engine-free check `tools/lint_tex.py`. |
-| `Connes/` | Our Lean development for game `C`: 481 modules. |
-| `LeanMipstar/` | 7 modules from the surrounding project: the definitions of games and of the two values (`Game/Defs.lean`), and supporting lemmas. `Game/Defs.lean` is what gives the theorems their meaning; read it first. |
-| `third_party/gao-yu-zhi/` | 89 modules ported from Gao, Yu and Zhi's formalization, an 11-module library derived from it, and the one interface module through which `Connes` uses them. **Not ours, and unlicensed upstream**; see the README there. |
-| `Check.lean` | Prints the statement of `Clip57.separation`, its axioms, the definitions of the two values and the sizes of the game. |
-| `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` | Lean v4.28.0, Mathlib v4.28.0 at commit `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. |
-| `logs/` | Logs of the fresh-clone build and of the second rebuild of `D`, and the authoring agent's earlier logs. |
-| `unbuilt/` | Lean files the paper cites that are outside the build: the proof of `D`, side results, and the games of Appendix B. For reading only. |
-| `REVIEW.md` | Every change made to the agent's draft, and every remaining doubt. |
-| `PALOMAR.md` | Requirements of the Palomar Registry of Lean-verified mathematics, and what is still missing. |
-| `SUBMISSION.md` | Journal and conference options. Nothing has been submitted anywhere. |
-| `data/` | The table of game `D` (`double_table.txt`), the 41 × 41 test table, the word list, the sum-of-squares certificate, and Python checks written by the authoring agent. |
-| `notes/` | The agent's derivation notes cited by the paper, and its unedited draft. Links inside them refer to the private layout and do not resolve here. |
-| `tools/` | The scripts that produced the paper from the draft and the Lean tree from the working development. |
+| Questions | Answers | Paper b | Carry b | Paper theorem | Stronger theorem |
+|---|---|---:|---:|---|---|
+| 3 × 3 | 61 × 58 | 590 | 562 | [Double.First.closed](Connes/DoubleGames.lean) | `Carry.paper` |
+| 3 × 3 | 58 × 55 | 620 | 612 | [Tradeoff.Shard55.closed](Connes/Tradeoff/Shard55.lean) | `Carry.other` |
+| 10 × 10 | 16 × 16 | 591 | 583 | [Tradeoff.Single10.closed](Connes/Tradeoff/Single10.lean) | `Carry.ten` |
+| 11 × 11 | 16 × 16 | 541 | 533 | [Tradeoff.Single11.closed](Connes/Tradeoff/Single11.lean) | `Carry.eleven` |
+| 13 × 8 | 16 × 16 | 579 | 571 | [Tradeoff.Single13x8.closed](Connes/Tradeoff/Single13x8.lean) | `Carry.thirteen` |
+| 14 × 8 | 16 × 16 | 529 | 521 | [Tradeoff.Single14x8.closed](Connes/Tradeoff/Single14x8.lean) | `Carry.fourteen` |
+| 17 × 12 | 16 × 16 | 492 | 484 | [Tradeoff.Single17x12.closed](Connes/Tradeoff/Single17x12.lean) | `Carry.seventeen` |
+| 13 × 16 | 16 × 8 | 796 | 788 | [Tradeoff.SingleWing.closed](Connes/Tradeoff/SingleWing.lean) | `Carry.singleWing` |
+
+The checks below are mechanical. Independent review of the main game, Appendix B and the stronger bounds remains open.
 
 ## Rebuilding
 
-Requirements: `elan`, and about 6 GB of memory per build thread.
+Install `elan` and use a checkout of the revision under review. The toolchain is Lean v4.28.0. The manifest pins Mathlib to `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. On a smaller machine, set `LEAN_NUM_THREADS` to limit build parallelism.
 
 ```sh
-git clone https://github.com/jalex-stark/connes-explicit-separation
-cd connes-explicit-separation
-lake exe cache get      # Mathlib build products
-lake build              # 589 project modules
-lake env lean Check.lean
+lake exe cache get
+lake build
+lake env lean -j1 -s 65536 Check.lean
+lake env lean -j1 -s 65536 CheckTradeoff.lean
+python3 -B data/double_check.py
 ```
 
-Expected output of the last command is in `logs/fresh-clone-check.log`: axioms `[propext, Classical.choice, Quot.sound]` for `Clip57.separation`; sizes `(150, 86, 3, 2)`; and `(424, 424, 1546)` for the number of weighted question pairs, the sum of the weights, and the number of winning tuples.
+The [build log](logs/phase3-fresh-build.log) covers a fresh local clone of `5b837f003d4a59408f53b8051cb56a1abf7ef036` with no project build products. The run used a local copy of the nine dependencies and their caches, verified at the revisions in the manifest. The download command above was skipped. The [two-game check](logs/phase3-fresh-check.log) and [tradeoff check](logs/phase3-fresh-tradeoff.log) print 24 axiom reports. Their union is `propext`, `Classical.choice` and `Quot.sound`.
 
-This was run on 18 December 2026 from a fresh clone of commit `251492edfa58129178f16cfa56a86ed89da6f0bd`, on one core: 62 minutes, peak memory 4 GB, `Build completed successfully`, and the output above (`logs/fresh-clone-build.log`, `logs/fresh-clone-check.log`). Later commits change only documentation and logs. One difference from the commands above: the Mathlib sources and build products at the pinned revision were copied from a local checkout instead of being fetched with `lake exe cache get`, so that step itself was not exercised. The run was made by an AI on the author's machine, not by an outside party.
+[Check.lean](Check.lean) prints the statements and definitions of the values. It also compares the evaluated main game with [double_table.txt](data/double_table.txt) byte for byte. An independent [Python reconstruction](data/double_check.py) matches all nine weights and 6,735 winning entries out of 31,842 tuples. [CheckTradeoff.lean](CheckTradeoff.lean) prints the seven further tables' dimensions, weight counts, sums of weights, numbers of wins, and a check on ranges and unit weights. These are executable tests. The game proofs have no input files.
 
-## How this tree relates to the working development
+Additional checks after building are available with
 
-The proofs were written inside a larger private project whose files import much more than the theorem uses. The public tree was cut out mechanically: the modules in the import closure of the theorem were copied and renamed, and their import lines were rewritten. Relative to the private branch on which the third-party code had already been reduced, no declaration was edited; only import lines and comments changed. `tools/analysis/README.md` describes the method. The build from a fresh clone is the evidence that nothing needed was lost.
+```sh
+python3 -B tools/analysis/check_tree.py --logs logs
+lake env lean -j1 -s 65536 --run tools/analysis/Replay.lean
+python3 -B tools/analysis/compare_matrixkit.py
+```
 
-The original audit of game `C` (17 December 2026) was of the closure before the third-party code was reduced, 865 modules, in the private project. The log of that run was not kept; the fresh-clone build here is the surviving record of a clean rebuild, and it is of the reduced and renamed tree, not of the tree that was audited.
+The first command inspects the imports and the saved reports. The second [replays](logs/phase3-replay.log) the declarations reachable from the 24 theorems through Lean's kernel in a fresh environment that imports only Mathlib. The third [compares](logs/phase3-matrixkit.log) 307 printed signatures and the four module export sets with their pre-replacement versions. That comparison needs the Git history including `a25633d`. See [the verification notes](tools/analysis/README.md) for the scope of the checks.
+
+## Contents
+
+| Path | Contents |
+|---|---|
+| [paper](paper) | [Markdown](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). The TeX was compiled locally with Tectonic. Author fields remain placeholders. |
+| [Connes](Connes) | 1,171 modules including the main game, companion game and all seven Appendix B games. |
+| [LeanMipstar](LeanMipstar) | 11 modules with game definitions, the finite-dimensional and commuting models, and supporting lemmas. |
+| [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 ported analysis modules, 11 MatrixKit modules and the single interface module. See the attribution and unresolved licensing issue there. |
+| [Support](Support/README.md) | 15 elementary matrix and finite-combinatorics modules that import only Mathlib and one another. |
+| [data](data) | The main game table, tests, word list, sum-of-squares certificate and executable checks. |
+| [unbuilt](unbuilt/README.md) | Seven historical source excerpts on side results. These lie outside the build. |
+| [notes](notes) | Derivation notes and the original draft. Some links refer to the original working layout. |
+| [tools](tools) | Reproduction and analysis scripts, including the original companion extraction method. |
+| [REVIEW.md](REVIEW.md) | Review history, remaining doubts and a release supplement. |
+| [PALOMAR.md](PALOMAR.md), [SUBMISSION.md](SUBMISSION.md) | Historical planning notes. Preparation for the registry uses a separate Lean 4.35 branch. Nothing was submitted. |
 
 ## Known gaps
 
-See `REVIEW.md` for the full list. The main ones:
+Human review is still needed to check the match between the paper, the model and the formal statements. The exact gap proofs rely on quantitative lemmas supplied in Lean. The prose argument for a qualitative gap quotes Alekseev, Liu and Thom. The formal side results in `unbuilt/` and the prose-only arguments in the paper do not have the same verification as the game proofs.
 
-1. No human has read the Lean statements against the paper, or checked the paper's mathematics.
-2. The paper's main theorem (game `D`) cannot be rebuilt from this repository. Its proof has to be moved onto the reduced third-party code first.
-3. The numerical gaps rest on quantitative lemmas that exist only in Lean; the paper describes but does not prove them.
-4. The third-party code has no licence. Its port to this Lean version, its reduction to 89 modules and the support library derived from it were all made by AI agents, and nobody has compared the result with upstream statement by statement.
-5. The LaTeX has not been compiled.
-6. The prose proof of the qualitative gap quotes a 2026 preprint (Alekseev–Liu–Thom) for its key analytic input.
-7. The original audit note records one open item in its own words: "The finite-quotient sanity check (marked element sent to −1) is unresolved."
+The upstream formalization has no licence file at the pinned commit. The reduced port and the other code using that work need further review, including a comparison of the port with upstream. The original review also records an unresolved finite-quotient sanity check. See [REVIEW.md](REVIEW.md).
 
 ## Licence
 
-See `LICENSE`. No licence has been chosen yet for our part. The third-party directory is not ours to license.
+See [LICENSE](LICENSE). No licence has been chosen for the project's own contributions. The upstream code remains the work of its authors.

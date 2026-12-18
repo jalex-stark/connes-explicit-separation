@@ -1,0 +1,33 @@
+Fri Dec 18 21:05:39 UTC 2026
+Replaying the release roots at 5b837f003d4a59408f53b8051cb56a1abf7ef036
+$ lake env lean -j1 -s 65536 --run tools/analysis/Replay.lean
+Read 1298 project object files as data
+Selected 16534 declarations, including 13815 theorems
+The initial environment imports only Mathlib
+Replayed MIPStar.Connes.Clip57.separation
+Replayed MIPStar.Connes.Clip57.commuting
+Replayed MIPStar.Connes.Clip57.sizes
+Replayed MIPStar.Connes.Double.First.closed
+Replayed MIPStar.Connes.Double.First.uniform
+Replayed MIPStar.Connes.Hinge.Flux.no
+Replayed MIPStar.Connes.Binary.necessary
+Replayed MIPStar.Connes.Skew.no
+Replayed MIPStar.Connes.Carry.no
+Replayed MIPStar.Connes.Tradeoff.Shard55.closed
+Replayed MIPStar.Connes.Tradeoff.Single10.closed
+Replayed MIPStar.Connes.Tradeoff.Single11.closed
+Replayed MIPStar.Connes.Tradeoff.Single13x8.closed
+Replayed MIPStar.Connes.Tradeoff.Single14x8.closed
+Replayed MIPStar.Connes.Tradeoff.Single17x12.closed
+Replayed MIPStar.Connes.Tradeoff.SingleWing.closed
+Replayed MIPStar.Connes.Carry.paper
+Replayed MIPStar.Connes.Carry.other
+Replayed MIPStar.Connes.Carry.ten
+Replayed MIPStar.Connes.Carry.eleven
+Replayed MIPStar.Connes.Carry.thirteen
+Replayed MIPStar.Connes.Carry.fourteen
+Replayed MIPStar.Connes.Carry.seventeen
+Replayed MIPStar.Connes.Carry.singleWing
+All 24 theorems verified, combined axioms #[propext, Quot.sound, Classical.choice]
+Every selected declaration was reached and has unchanged type and body
+Fri Dec 18 21:13:34 UTC 2026

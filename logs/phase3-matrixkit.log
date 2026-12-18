@@ -1,0 +1,9 @@
+Fri Dec 18 21:13:35 UTC 2026
+$ python3 -B tools/analysis/compare_matrixkit.py
+Checkout 5b837f003d4a59408f53b8051cb56a1abf7ef036
+Finite 25 declarations, 25 exported names, aef07daf3d0b0f8713c4d40e2abd53b87d44fac46e47cd591b41c3ff093353cc
+Basic 133 declarations, 125 exported names, 27ed8dee221165dd553a4b4b469d8a8985c3876e1a3e69db0267d5456358bb6b
+Extras 38 declarations, 38 exported names, 4557f83d54762b32a2c7bf0457cfdb03349e1c59deec198dcc71e88a1a16e03e
+Projections 111 declarations, 111 exported names, d4d82b8643d1b90ee1819c16419316fb9a51bd3ab267990189ebc5d15a526979
+Confirmed all 307 original printed types and the four export sets.
+Fri Dec 18 21:13:51 UTC 2026

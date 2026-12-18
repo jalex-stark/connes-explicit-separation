@@ -2,6 +2,8 @@
 
 Reviewer: Claude (AI). Date: 2026-12-17. Input: the Codex agent's draft, kept unchanged in `notes/PAPER_DRAFT_ASTRA.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
 
+For the current build and verification status, see [the release supplement](#5-release-supplement-18-december-2026). The dated reviews below retain the original reviewer’s observations.
+
 Every edit to the draft is made by `tools/revise.py`, so `python3 tools/revise.py notes/PAPER_DRAFT_ASTRA.md tools/linkmap.json paper/PAPER.md` reproduces the reviewed text and a diff of the two files shows exactly what changed.
 
 This review is not a referee report. I checked the draft against the Lean sources, the notes and the local copies of the cited preprints, and I recomputed the arithmetic. I did not verify the hard analytic sections line by line, and at the time of this review I ran no Lean builds (§4 records the later ones).
@@ -77,7 +79,7 @@ No mathematical statement of the draft was altered other than the items above.
 
 ## 4. Update, 18 December 2026
 
-The repository was restructured after the review above. Where this section and the earlier ones disagree, this one is current; paths of the form `lean/…` and `lean-unaudited/…` above are now `Connes/…` and `unbuilt/…`.
+The repository was restructured after the review above. This section supersedes the earlier ones as of the first 18 December checkout; paths of the form `lean/…` and `lean-unaudited/…` above are now `Connes/…` and `unbuilt/…`.
 
 1. **A correction to my own earlier statement.** I had written that the audited closure needed only four modules of the surrounding project. That was wrong: its files imported 876 of them. A dependency analysis at the level of kernel constants shows that seven are actually used, and those seven are included.
 2. **Nothing is withheld any more** (replaces doubt 18). The author accepted publishing the third-party code with credit so that the proof can be rebuilt. Another AI agent first reduced it from 369 ported modules to 89, replacing the rest by an 11-module library (`MatrixKit`). That agent described MatrixKit as original; I compared it with the port and found that between 8% and 47% of the long lines of each file are verbatim the same, so it is published as derived work, inside `third_party/gao-yu-zhi/`. Seventeen `Connes` modules that adapt upstream code are listed in the README there. The licence question is open (doubt 18 in substance remains).
@@ -87,3 +89,76 @@ The repository was restructured after the review above. Where this section and t
 6. **Appendix B, new.** A table of seven further games from a later study by AI agents. They are labelled as not independently audited; I have not rebuilt them. Their axioms were printed by another session, not by me.
 7. **The LaTeX is still not compiled** (doubt 7 stands). No TeX engine was available. `paper.tex` is regenerated from the current Markdown and passes the engine-free lint only.
 8. **The modules have been renamed** (replaces doubt 19): `scratch.connes.X` became `Connes.X` or `GaoYuZhi.X`. So the tree here is not byte-identical to the audited one: it differs by the reduction of item 2, the renaming, and import lines. What carries over from the audit is the reading of the statement and of the definitions of the two values, which are unchanged; what replaces its rebuild is the fresh-clone build of item 3.
+
+## 5. Release supplement, 18 December 2026
+
+Codex prepared this supplement after the review. It updates §4, items 2–4
+and 6–8. The earlier reviewer has not endorsed these changes.
+
+1. **Scope of the rebuild.** The [fresh clone](logs/phase3-fresh-build.log)
+   of `5b837f003d4a59408f53b8051cb56a1abf7ef036` contained no local build
+   products. The nine pinned dependency checkouts and caches were reused
+   after checking their Git revisions. The default target now builds
+   [Double](Connes/DoubleGames.lean), [Clip57](Connes/Clip57.lean) and
+   [the additional games](Connes/CarryTrade.lean) together on Lean 4.28.
+   The build completed all 9,324 jobs, with 39 linter warnings for unused
+   variables or instances and one deprecation warning. The combined
+   import graph contains 1,298 local modules. The original
+   exponents and the stronger Carry estimates are listed in the [README](README.md).
+2. **Statements and tables.** The [two-game check](logs/phase3-fresh-check.log)
+   includes the value definitions, the statement of the main theorem,
+   uniformity, sizes and a comparison with every byte of the table. The
+   [separate reconstruction](data/double_check.py) agrees on the 6,735
+   wins. The [additional check](logs/phase3-fresh-tradeoff.log) prints
+   the seven games, their sizes and counts, and both sets of bounds.
+   The 24 axiom reports together list only `propext`, `Classical.choice`
+   and `Quot.sound`. The [kernel replay](logs/phase3-replay.log) checks
+   all 16,534 local declarations used by the same roots over Mathlib.
+   Every type and body matched. This still uses Lean's own kernel. See [the verification notes](tools/analysis/README.md).
+3. **Attribution.** The 89 ported analysis modules are unchanged from
+   `a25633d`. The [matrix work](Support/README.md) replaces proofs for
+   299 of 307 declarations in four MatrixKit modules. The [type
+   comparison](logs/phase3-matrixkit.log) covers all 307. The
+   [third-party notes](third_party/gao-yu-zhi/README.md) describe the
+   remaining uses of upstream work and the limits of the [line
+   comparison](third_party/gao-yu-zhi/OVERLAP.md). Rights remain unresolved.
+4. **Paper and packaging.** Fifty-two excerpts in `unbuilt/` have been
+   superseded by their counterparts in the build. [Seven side
+   files](unbuilt/README.md) remain outside it. The [paper](paper/PAPER.md)
+   links to the built sources where available. Its generated LaTeX has
+   compiled with Tectonic using placeholder authorship. The separate
+   `phase3/palomar` branch prepares a registry package on Lean 4.35. It
+   has its own dependency tree and verification record. Nothing was submitted.
+
+### Reading the statements
+
+The release engineer checked these definitions against the statement of
+the result. This is a guide for a further review by another reader.
+
+* [Weight and acceptance](LeanMipstar/Game/Defs.lean#L184-L191) sum weights
+  at an in-range question pair and use membership in the winning list.
+  [Validity](LeanMipstar/Game/Valid.lean#L62) requires positive total weight
+  and nonempty answer sets. List lengths alone cannot prove uniformity.
+  The proof of [uniformity](Connes/DoubleGames.lean#L35) is separate.
+* [Scoring](LeanMipstar/Game/Defs.lean#L56-L65) divides by the total
+  weight. [Finite strategies](LeanMipstar/Game/Defs.lean#L77-L103) use
+  a complex unit vector on a product basis, positive semidefinite
+  measurements summing to the identity and the Kronecker product for
+  the joint event. [The supremum](LeanMipstar/Game/Defs.lean#L120-L122)
+  allows independent finite index types on the two sides, with no
+  dimension cap or projectivity requirement.
+* [Commuting strategies](LeanMipstar/Game/Defs.lean#L134-L158) use one
+  complete complex inner product space, a unit vector and positive
+  operators that sum to the identity for each question. Every Alice
+  operator must commute with every Bob operator. There is no requirement
+  that operators used for two different questions by Alice commute.
+* [Duo.Result](Connes/DuoComplete.lean#L35-L38) quantifies over other
+  games of commuting value one and finite-dimensional value strictly
+  below one. It compares the two question counts separately. It makes
+  no optimality statement about answer counts or the numerical gap.
+
+The clean build and replay concern the encoded statements. They do not
+resolve the questions about the prose, the finite-quotient check, the
+citations or the fit between the formal definitions and the intended
+models. The historical audit still applies only in the sense of §4,
+item 8. Human review of the mathematics remains open.

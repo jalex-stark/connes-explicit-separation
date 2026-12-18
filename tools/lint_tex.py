@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Engine-free sanity checks for paper.tex (no TeX on the authoring machine)."""
+"""Engine-free sanity checks for paper.tex."""
 import re, sys
 t = open(sys.argv[1]).read()
 body = re.sub(r'\\begin\{Verbatim\}.*?\\end\{Verbatim\}', '', t, flags=re.S)
@@ -20,14 +20,14 @@ for k, par in enumerate(body.split('\n\n')):
     if s.count('{') != s.count('}'): rep('brace imbalance in paragraph %d: %s' % (k, par[:80].replace('\n', ' ')))
     if par.count(r'\(') != par.count(r'\)'): rep('inline math imbalance: ' + par[:80])
     if par.count(r'\[') - par.count(r'\\[') != par.count(r'\]'): rep('display imbalance: ' + par[:80])
-    if par.count(r'\left') != par.count(r'\right') - par.count(r'\rightarrow'): pass
-for pat, name in [(r'\*\*', 'bold marker'), (r'`[^`\']', 'backtick'), (r'\]\(\.\.', 'md link'), (r'[^\x00-\x7f]', 'non-ascii')]:
+for pat, name in [(r'\*\*', 'bold marker'), (r'(?<!`)`[^`\']', 'backtick'), (r'\]\(\.\.', 'md link'), (r'[^\x00-\x7f]', 'non-ascii')]:
     for m in re.finditer(pat, body):
         ctx = body[max(0, m.start()-40):m.end()+20].replace('\n', ' ')
-        if name == 'backtick' and body[m.start():m.start()+2] == '``': continue
         rep('%s: %s' % (name, ctx))
 # unescaped specials outside math
 nomath = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', '', body, flags=re.S)
+# Simple math escaped by the converter, e.g. the superscript in MIP*.
+nomath = re.sub(r'\\ensuremath\{(?:[^{}]|\{[^{}]*\})*\}', '', nomath)
 for m in re.finditer(r'(?<!\\)[_#%$]|(?<!\\)\^', nomath):
     ctx = nomath[max(0, m.start()-40):m.end()+20].replace('\n', ' ')
     if '#1' in ctx or '#2' in ctx or ctx.lstrip().startswith('%') or '% ' in ctx: continue
@@ -36,3 +36,4 @@ for m in re.finditer(r'(?<!\\)[_#%$]|(?<!\\)\^', nomath):
 tabless = re.sub(r'\\begin\{longtable\}.*?\\end\{longtable\}', '', nomath, flags=re.S)
 for m in re.finditer(r'(?<!\\)&', tabless): rep('stray &: ' + tabless[max(0, m.start()-40):m.end()+20])
 print('issues:', err)
+sys.exit(int(err != 0))

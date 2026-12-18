@@ -1,18 +1,16 @@
-# Lean files that this repository does not build
+# Additional Lean source excerpts
 
-Everything here was written and compiled by AI agents inside a larger private
-development, and is reproduced only so that the statements the paper cites can
-be read. **Nothing here has been audited, and none of it compiles in this
-repository** (the proof of the main theorem was rebuilt once by a second AI
-from a private tree; see the root README): the files import modules that are not
-included, under their original names (`scratch.connes.…`).
+The main and companion game theorems and all seven games in Appendix B
+build from [Connes](../Connes). These seven extra files record related
+statements for readers of Appendix A. They use module names and dependencies
+from the original working development and are outside the Lake build.
 
-- The files directly in this directory and in `Arch/`, `Binary/`, `Braid/`, `RootSOS/`, `Thom/`,
-  `FluxFit/`, `Narrow/`, `Weft/` are cited in the paper's Appendix A. Most
-  belong to the proof of the paper's main theorem
-  (`MIPStar.Connes.Double.First.closed`, three questions, gap 2^−590); a few
-  (`AltInternality`, `Thom/*`, `HeatTight`, `HeatSign`, `RootSOS/Audit`,
-  `Clip57Counts`) belong to side results.
-- `tradeoff/` holds the games of the paper's Appendix B (for example 17 × 12
-  questions with 16 × 16 answers and gap 2^−492). They rest on a finite
-  obstruction, `Skew.no`, that is also not included.
+* `AltInternality.lean` and `Thom/{Universal,Filters,Main}.lean` concern the
+  structural internality and normalization results.
+* `RootSOS/Audit.lean` and `HeatTight.lean` give auxiliary checks and bounds.
+* `Clip57Counts.lean` gives the separate tuple-count statement. The
+  [game check](../Check.lean) evaluates the count directly.
+
+These excerpts have no independent audit. The version at commit `a25633d`
+also preserved earlier copies of 52 modules now represented in the build.
+It retains a few side lemmas omitted from the reduced proofs.

@@ -1,7 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 % Hand-maintained preamble; body generated from PAPER.md by tools/md2tex.py.
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
@@ -13,7 +12,8 @@
 \newcommand{\repourl}{https://github.com/jalex-stark/connes-explicit-separation/blob/main}
 \newcommand{\repo}[2]{\href{\repourl/#1}{#2}}
 \newcommand{\code}[1]{\texttt{#1}}
-\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\newlength{\cellpool}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
 \setlength{\parskip}{4pt plus 1pt}
 \sloppy
 \begin{document}
@@ -24,11 +24,11 @@
 \maketitle
 
 \begin{quote}\small
-\textbf{Status of this draft.} The proofs, the Lean development and this text were produced by AI systems under human direction; see the disclosure in Appendix A.4. No human has yet checked the mathematics or the text line by line. One result (the game of \S{}6.3) has been independently audited in Lean, by a second AI system. The main theorem of \S{}2 has been checked in Lean by the agent that wrote it and rebuilt once by a second AI system from a private copy of the sources; it has \textbf{not} been audited to the same standard and cannot yet be rebuilt from the public repository. Appendix A.2 says exactly which statement has which status.
+\textbf{Status of this draft.} AI systems produced the mathematics, formal proofs and text under human direction (Appendix A.4). No human has checked them line by line. The repository builds the Lean proofs of the main theorem, the companion theorem and the games in Appendix B. An independent AI audit covered the companion theorem in \S{}6.3 before the reduction of its third-party dependencies. The other statements await independent audit. See Appendix A.2.
 \end{quote}
 
 \begin{abstract}
-We describe an explicit two-player nonlocal game with three questions per player, asked uniformly, and 61 and 58 answers, whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most \(1-2^{-590}\). Its perfect commuting correlation therefore lies outside the closure \(C_{\rm qa}\) of the finite-dimensional quantum correlations, which gives an explicit instance of the separation \(C_{\rm qa}\ne C_{\rm qc}\) first proved by Ji, Natarajan, Vidick, Wright and Yuen, whose game has a constant gap but is not explicit in any practical sense. The smallest explicit game with these two properties and a stated gap that we know of is the binary linear system game of Gao, Yu and Zhi (arXiv:2610.10248): 1,417,152 \ensuremath{\times} 1,889,684 questions, 8 \ensuremath{\times} 2 answers, and \(1-\omega_{\rm q}\ge 2^{-2^{50003}}\), also formalized in Lean. Measured in the same quantity and the same model, the present game has nine question pairs in place of about \(2.7\times10^{12}\), and a gap exponent of 590 in place of \(2^{50003}\), at the price of larger answer sets. This comparison is for the three-question game, whose formal proof has not been independently audited; the audited companion game below improves on the same benchmark in questions, answers and gap. No game with two questions for either player can have these two properties (\S{}5.6). The game is obtained by nesting two Mermin--Peres magic squares in front of a 41 \ensuremath{\times} 41 table of tests for a finitely presented group in which a central involution cannot survive in approximate matrix models, in the line of recent constructions of Alekseev--Liu--Thom, Gao--Yu--Zhi and Wang--Zhi. The statement is formalized in Lean 4 with Mathlib; that formal proof has been compiled by the AI system that wrote it and rebuilt once by a second AI system, but it has not been audited and is not yet packaged for anyone else to rebuild. A companion game with 150 \ensuremath{\times} 86 questions, 3 \ensuremath{\times} 2 answers and gap \(2^{-1235}\) is formalized as well and is the part of the development that has been independently audited (by a second AI system): against Gao--Yu--Zhi's game it has fewer questions by a factor of about \(2\times10^{8}\) in the number of question pairs, smaller answer sets, and a gap exponent of 1235 in place of \(2^{50003}\). Earlier work proves things this paper does not: Ji et al. obtain a constant gap and the full complexity statement, Gao, Yu and Zhi compute the classical value of their game and treat synchronous two-answer correlations (arXiv:2612.09484), and Wang and Zhi (arXiv:2610.01536) give a polynomial form of the failure of Connes' embedding conjecture. The exposition aims to be a readable human proof; the numerical value of the gap rests on two quantitative lemmas that are proved only in Lean.
+We describe an explicit two-player nonlocal game with three questions per player, asked uniformly, and 61 and 58 answers, whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most \(1-2^{-590}\). Its perfect commuting correlation therefore lies outside the closure \(C_{\rm qa}\) of the finite-dimensional quantum correlations, which gives an explicit instance of the separation \(C_{\rm qa}\ne C_{\rm qc}\) first proved by Ji, Natarajan, Vidick, Wright and Yuen, whose game has a constant gap but is not explicit in any practical sense. The smallest explicit game with these two properties and a stated gap that we know of is the binary linear system game of Gao, Yu and Zhi (arXiv:2610.10248): 1,417,152 \ensuremath{\times} 1,889,684 questions, 8 \ensuremath{\times} 2 answers, and \(1-\omega_{\rm q}\ge 2^{-2^{50003}}\), also formalized in Lean. Measured in the same quantity and the same model, the present game has nine question pairs in place of about \(2.7\times10^{12}\), and a gap exponent of 590 in place of \(2^{50003}\), at the price of larger answer sets. This comparison is for the three-question game, whose formal proof has not been independently audited; the audited companion game below improves on the same benchmark in questions, answers and gap. No game with two questions for either player can have these two properties (\S{}5.6). The game is obtained by nesting two Mermin--Peres magic squares in front of a 41 \ensuremath{\times} 41 table of tests for a finitely presented group in which a central involution cannot survive in approximate matrix models, in the line of recent constructions of Alekseev--Liu--Thom, Gao--Yu--Zhi and Wang--Zhi. The accompanying Lean 4 repository contains a rebuildable formal proof using Mathlib. Independent audit of this statement remains open. A companion game with 150 \ensuremath{\times} 86 questions, 3 \ensuremath{\times} 2 answers and gap \(2^{-1235}\) is formalized as well and is the part of the development that has been independently audited (by a second AI system): against Gao--Yu--Zhi's game it has fewer questions by a factor of about \(2\times10^{8}\) in the number of question pairs, smaller answer sets, and a gap exponent of 1235 in place of \(2^{50003}\). Earlier work proves things this paper does not: Ji et al. obtain a constant gap and the full complexity statement, Gao, Yu and Zhi compute the classical value of their game and treat synchronous two-answer correlations (arXiv:2612.09484), and Wang and Zhi (arXiv:2610.01536) give a polynomial form of the failure of Connes' embedding conjecture. The exposition aims to be a readable human proof; the numerical value of the gap rests on two quantitative lemmas that are proved only in Lean.
 \end{abstract}
 
 The referee wants to ask about a long list of equations, but can send each player only one of three numbers. Where can the extra questions come from? \textbf{Let the players supply them.} Have them play a magic square, use their answers to choose a second square, then use both answers to choose an equation to check. Rigidity makes it possible to read all the resulting tests on one common state. The equations describe a group in which a change of coordinates moves a boundary. In matrices, two spectral gaps force that boundary to stay put. Two switches at different boundaries anticommute. Two switches at the same boundary agree. This difference of one sign is what the referee detects.
@@ -100,7 +100,7 @@ The question counts are individually minimal for a game with commuting value one
 
 Here \(\omega_{\rm q}\) is the supremum of the score over finite-dimensional tensor-product strategies and \(\omega_{\rm qc}\) the supremum over commuting-operator strategies; both are defined precisely below.
 
-\textbf{Verification status.} The formal counterpart of the theorem is \code{MIPStar.\allowbreak{}Connes.\allowbreak{}Double.\allowbreak{}First.\allowbreak{}closed}. It has been compiled in Lean by the agent that wrote it, with only the three standard axioms reported. A second AI system has since rebuilt it once from a reduced private copy of the sources and obtained the same statement and axioms, but that rebuild cannot be repeated from the public repository, and the theorem has not been independently audited (Appendix A.2). The formal statement records the sizes, nine weight entries and the two values; that the nine weights are equal is read from the exported table. The prose proof in this paper is complete for the \emph{existence} of a gap, given the internality theorem of Alekseev, Liu and Thom, which is quoted and not reproved in prose. The \emph{value} \(2^{-590}\) depends on two quantitative lemmas (\S{}5.5) whose proofs are only described here; they exist in Lean alone.
+\textbf{Verification status.} The formal counterpart is \code{MIPStar.\allowbreak{}Connes.\allowbreak{}Double.\allowbreak{}First.\allowbreak{}closed}. Its definition of separation includes the sizes, the two values and minimality of both question counts. The further theorem \code{Double.\allowbreak{}First.\allowbreak{}uniform} proves that all nine question pairs have unit weight. Both statements were rebuilt from the accompanying Lean sources, with only the standard three axioms (Appendix A.2). Independent review of their match with \S{}2 remains open. The prose proof establishes the \emph{existence} of a gap assuming the quoted internality theorem of Alekseev, Liu and Thom. For the \emph{value} \(2^{-590}\), \S{}5.5 describes two quantitative lemmas whose detailed proofs are in Lean.
 
 \textbf{Companion theorem (independently audited).} There is a game \(C\) with 150 questions for Alice, 86 for Bob, three answers for Alice and two for Bob, and at most 424 weighted question pairs, such that
 \[
@@ -112,14 +112,16 @@ This is \code{MIPStar.\allowbreak{}Connes.\allowbreak{}Clip57.\allowbreak{}separ
 \textbf{How this compares with the state of the art.} The quantity compared in the first four rows is the same throughout: a game with commuting-operator value exactly 1, and an upper bound on its value over all finite-dimensional tensor-product strategies (equivalently over \(C_{\rm qa}\)).
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.232\cellpool}>{\raggedright\arraybackslash}p{0.145\cellpool}>{\raggedright\arraybackslash}p{0.114\cellpool}>{\raggedright\arraybackslash}p{0.275\cellpool}>{\raggedright\arraybackslash}p{0.232\cellpool}@{}}
 \toprule
 \textbf{Work} & \textbf{Questions} & \textbf{Answers} & \textbf{Bound on \(\omega_{\rm q}\) when \(\omega_{\rm qc}=1\)} & \textbf{Formal status} \\
 \midrule\endhead
 Ji, Natarajan, Vidick, Wright, Yuen (arXiv:2001.04383) & not explicit in practice & not explicit & \(\le 1/2\) & none \\[2pt]
 Gao, Yu, Zhi (arXiv:2610.10248), binary linear system game & 1,417,152 \ensuremath{\times} 1,889,684 & 8 \ensuremath{\times} 2 & \(\le 1-2^{-2^{50003}}\) & Lean, by its authors \\[2pt]
 This paper, companion game \(C\) & 150 \ensuremath{\times} 86 & 3 \ensuremath{\times} 2 & \(\le 1-2^{-1235}\) & Lean, independently audited by an AI system; since reduced and rebuilt (A.2) \\[2pt]
-This paper, main game \(D\) & 3 \ensuremath{\times} 3 & 61 \ensuremath{\times} 58 & \(\le 1-2^{-590}\) & Lean, compiled by the authoring agent and rebuilt once by a second AI system; not audited, not publicly rebuildable \\[2pt]
+This paper, main game \(D\) & 3 \ensuremath{\times} 3 & 61 \ensuremath{\times} 58 & \(\le 1-2^{-590}\) & Lean proof rebuilt from the accompanying sources, awaiting independent audit \\[2pt]
 Gao, Yu, Zhi (arXiv:2612.09484) & 8 (synchronous) & 2 & separates \(C^s_{\rm qa}\) from \(C^s_{\rm qc}\); not a perfect game, no numerical gap & paper proof \\[2pt]
 Wang, Zhi (arXiv:2610.01536) & not a game & not a game & degree-72 polynomial in six variables, trace \(\ge 3/4\) on matrices and \(-1\) in a group von Neumann algebra; approximation threshold \(2^{-2^{55226}}\) & paper proof \\[2pt]
 Coladangelo, Stark (arXiv:1804.05116) & 4 and 5 & 3 \ensuremath{\times} 3 & a different, lower separation: \(C_{\rm q}\ne C_{\rm qs}\) & paper proof \\[2pt]
@@ -141,7 +143,9 @@ In \(C_{\rm q}\) the players share a state on a tensor product of two finite-dim
 The game is \repo{data/double\_table.txt}{this finite table}. To try it before reading the proof, go to \S{}4.3 with the \repo{data/Weft/routes/braid41e.tsv}{list of masks} and the first paragraph of \S{}4.2. The rest of \S{}4 explains the design.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.354\cellpool}>{\raggedright\arraybackslash}p{0.644\cellpool}@{}}
 \toprule
 \textbf{What the cartoon took for granted} & \textbf{Where we pay for it} \\
 \midrule\endhead
@@ -176,7 +180,9 @@ Here is the entire presentation. Besides a central involution \(J\), take \(a,r,
 Write \(H=\langle a,b,c,d,e\rangle\) and \(K=\langle H,r,t\rangle\). Impose the rows below. The labels in the left column explain why each row is there.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.354\cellpool}>{\raggedright\arraybackslash}p{0.644\cellpool}@{}}
 \toprule
 \textbf{Purpose} & \textbf{Relations} \\
 \midrule\endhead
@@ -229,7 +235,8 @@ The displacements add to zero, so \(P^3=1\). Under this rotation the exponent of
 We can now choose our boundary. Give a monomial at \(m\) degree \(m_1+m_2+m_3\). Let \(L\) be the set of triples supported in the following degrees.
 
 {\small
-\begin{longtable}{lrrr}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lrrr@{}}
 \toprule
 \textbf{Component} & \textbf{1} & \textbf{2} & \textbf{3} \\
 \midrule\endhead
@@ -294,7 +301,7 @@ The finite proof uses the following stronger interface. A rectangular state is a
  \|(w(U)-(-1)^f I)T\|_{\rm F}\le\theta\quad\text{for every row}.
 \tag{5}
 \]
-This is \repo{unbuilt/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}no}}. The precise predicate is \repo{Connes/CrownWitness.lean}{\code{Crown.\allowbreak{}Witness}}. The proof of (4) explains the obstruction. Taking an ultralimit by itself gives no value of \(\theta\). The finite obstruction is Lean-checked by the authoring agent and not independently audited.
+This is \repo{Connes/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}no}}. The precise predicate is \repo{Connes/CrownWitness.lean}{\code{Crown.\allowbreak{}Witness}}. The proof of (4) explains the obstruction. Taking an ultralimit by itself gives no value of \(\theta\). The finite obstruction is Lean-checked by the authoring agent and not independently audited.
 
 \subsection{What replaces dimension?}
 
@@ -483,13 +490,13 @@ Read the downward arrows starting from the \textbf{particular} model of \S{}3.2.
 
 \textbf{Shortening the words.} The \repo{data/crown\_core.tsv}{41 words} name intermediate products instead of spelling them out repeatedly. For example, the power rows introduce \(i=a^3,\ k=i^2\) and require \(k^3a=1\). The move row uses \(h=[c,a]\), \(j=[b,d]\), \(w=jh\) and \(hj=fw\) with \(f={}^td\). The last three rows give \(\ell={}^tz,\ g={}^d\ell,\ g\ell=-\ell g\). The complete substitutions are in \repo{notes/CROWN.md}{CROWN, \S{}4}. This is the list used in (5).
 
-There is a further saving in the actual board. A square can impose both its boundary relation and, when a diagonal is present, a triangle relation. Also one can trade a relation for a symmetry. For example, the \repo{data/Braid/chosen.choice}{selected list} has a turn \(S\) with \(S^2=r\) and \({}^Sa=b\). The power conditions make \(r\) commute with \(a\). Thus \({}^Sb=a\) and \({}^rb=b\), saving an independent test. In the file, uppercase letters denote inverses, the turn is called \code{q}, and a colon introduces the diagonal name. Local names in this list differ from those in \S{}3. The authoritative equations are \repo{unbuilt/Braid/Program.lean\#L122}{the 31 fields of \code{Braid.\allowbreak{}Rows}}.
+There is a further saving in the actual board. A square can impose both its boundary relation and, when a diagonal is present, a triangle relation. Also one can trade a relation for a symmetry. For example, the \repo{data/Braid/chosen.choice}{selected list} has a turn \(S\) with \(S^2=r\) and \({}^Sa=b\). The power conditions make \(r\) commute with \(a\). Thus \({}^Sb=a\) and \({}^rb=b\), saving an independent test. In the file, uppercase letters denote inverses, the turn is called \code{q}, and a colon introduces the diagonal name. Local names in this list differ from those in \S{}3. The authoritative equations are \repo{Connes/Braid/Program.lean\#L122}{the 31 fields of \code{Braid.\allowbreak{}Rows}}.
 
-Can we add that symmetry to the perfect strategy? Use two coordinates. The first is the signed model of \S{}3.2. In the second take the swapped fixed roots, the same lattice rotation, the inverse-transpose shear and the signed component rotation \((f_1,f_2,f_3)\mapsto(f_2,-f_3,-f_1)\). The latter cubes to the identity. Only the first coordinate has the switch. Realize a pair \((g,h)\) by the permutation \(x\mapsto gxh^{-1}\) on the underlying group. Inversion interchanges the two actions. Compose inversion with the pair \((r^{-1},r^{-1})\). Its square is the pair \((r,r)\), and it induces the required exchange of the fixed roots. Translation by the original central sign survives and commutes with inversion. The \repo{unbuilt/Braid/Dual.lean}{dual calculation}, \repo{unbuilt/Braid/Model.lean}{pair} and \repo{unbuilt/Braid/Assemble.lean}{substitutions} check the other relations, including the sign. Apply the negative-summand argument to this enlarged group. The \repo{unbuilt/Braid/FramePerfect.lean}{gate potentials} verify the hypotheses for the measurements (9) on every specified edge.
+Can we add that symmetry to the perfect strategy? Use two coordinates. The first is the signed model of \S{}3.2. In the second take the swapped fixed roots, the same lattice rotation, the inverse-transpose shear and the signed component rotation \((f_1,f_2,f_3)\mapsto(f_2,-f_3,-f_1)\). The latter cubes to the identity. Only the first coordinate has the switch. Realize a pair \((g,h)\) by the permutation \(x\mapsto gxh^{-1}\) on the underlying group. Inversion interchanges the two actions. Compose inversion with the pair \((r^{-1},r^{-1})\). Its square is the pair \((r,r)\), and it induces the required exchange of the fixed roots. Translation by the original central sign survives and commutes with inversion. The \repo{Connes/Braid/Dual.lean}{dual calculation}, \repo{Connes/Braid/Model.lean}{pair} and \repo{Connes/Braid/Assemble.lean}{substitutions} check the other relations, including the sign. Apply the negative-summand argument to this enlarged group. The \repo{Connes/Braid/FramePerfect.lean}{gate potentials} verify the hypotheses for the measurements (9) on every specified edge.
 
-In the return direction the \repo{unbuilt/Braid/Vector.lean}{word calculations} recover a list of auxiliary tests. Two devices are particularly useful. An off-diagonal reflection with entries \(z,z^{-1}\) makes an involution on two copies. A cyclic shift on three copies with entries \(y,y,zy^{-2}\) restores the cube relation when \(y,z\) commute. The extra tests ensure the rotated conjugations agree as well. The \repo{unbuilt/Arch/Reflect.lean}{two-block} and \repo{unbuilt/Narrow/Lamp.lean}{three-block} proofs check this on the state, so they also apply at small nonzero error. They explain why one recovers (5) on six copies of a state. Nothing in (5) limits the dimension.
+In the return direction the \repo{Connes/Braid/Vector.lean}{word calculations} recover a list of auxiliary tests. Two devices are particularly useful. An off-diagonal reflection with entries \(z,z^{-1}\) makes an involution on two copies. A cyclic shift on three copies with entries \(y,y,zy^{-2}\) restores the cube relation when \(y,z\) commute. The extra tests ensure the rotated conjugations agree as well. The \repo{Connes/Arch/Reflect.lean}{two-block} and \repo{Connes/Narrow/Lamp.lean}{three-block} proofs check this on the state, so they also apply at small nonzero error. They explain why one recovers (5) on six copies of a state. Nothing in (5) limits the dimension.
 
-\textbf{Balancing the table.} Ten of the original Alice questions use only two matching signs. Each sign also occurs on a retained row with the same box data. Let Bob report the two signs of the deleted row, and check each against its retained occurrence on Alice's side. Two distinct signs of \(s,t',st'\) determine the answer. The \repo{unbuilt/Weft/Equal.lean}{list of ten moves} specifies both representatives in each case. In the trace strategy Bob now acts on the right with that row measurement. The repeated sign agrees on the state. In the reverse direction Bob's single joint report is precisely what lets Alice read the two possibly noncommuting signs in succession. We justify this in \S{}5.3.
+\textbf{Balancing the table.} Ten of the original Alice questions use only two matching signs. Each sign also occurs on a retained row with the same box data. Let Bob report the two signs of the deleted row, and check each against its retained occurrence on Alice's side. Two distinct signs of \(s,t',st'\) determine the answer. The \repo{Connes/Weft/Equal.lean}{list of ten moves} specifies both representatives in each case. In the trace strategy Bob now acts on the right with that row measurement. The repeated sign agrees on the state. In the reverse direction Bob's single joint report is precisely what lets Alice read the two possibly noncommuting signs in succession. We justify this in \S{}5.3.
 
 \subsection{The referee's instructions}
 
@@ -526,7 +533,9 @@ The referee sends independent uniform \(x,y\in\{0,1,2\}\). Decode the two replie
 The first digit and physical question determine the inner line numbers \(R,C\) according to this table.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-4\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.204\cellpool}>{\raggedright\arraybackslash}p{0.396\cellpool}>{\raggedright\arraybackslash}p{0.398\cellpool}@{}}
 \toprule
 \textbf{Physical question} & \textbf{Alice, for first digits 0,1,2,3} & \textbf{Bob, for first digits 0,1,2,3} \\
 \midrule\endhead
@@ -578,7 +587,7 @@ Say that two \textbf{sites} are adjacent when their first digits match by (11). 
 \]
 with \(R[a']=R[u]\) and \(C[b']=C[v]\). The same holds when Alice's site is representative and Bob's is arbitrary. Vertices may repeat. All three edges compare the \textbf{same inner bit}.
 
-These are short finite checks. To check coverage, look up the two slots and apply (11) twice, trying the five positions for row 0. To check connectivity, for each of the 36 pairs in each direction try the listed intermediate sites in \repo{unbuilt/DoubleData.lean}{the path table}. \repo{unbuilt/DoubleFirst.lean}{DoubleFirst} verifies both checks against the actual old board. Connectivity is what will let us use a \emph{single} inner square despite the fact that only some outer pairs can occur.
+These are short finite checks. To check coverage, look up the two slots and apply (11) twice, trying the five positions for row 0. To check connectivity, for each of the 36 pairs in each direction try the listed intermediate sites in \repo{Connes/DoubleData.lean}{the path table}. \repo{Connes/DoubleFirst.lean}{DoubleFirst} verifies both checks against the actual old board. Connectivity is what will let us use a \emph{single} inner square despite the fact that only some outer pairs can occur.
 
 \subsection{Why the commuting players win}
 
@@ -603,7 +612,7 @@ Suppose the loss is \(\lambda\). If \emph{every} pair in a Cartesian product of 
 Let \(A,B\) be event projections on the respective sides. If \(\|A P_u T Q_v B\|_{\rm F}\le z_0\), then on the \textbf{one} state \(\widehat S=S/\|S\|_{\rm F}\),
 \[
  \left\|(L_u^* A L_u)\widehat S(R_v B R_v^*)\right\|_{\rm F}
-       \le {e+|\alpha_{uv}|z_0\over\|S\|_{\rm F}} .
+       \le \frac{e+|\alpha_{uv}|z_0}{\|S\|_{\rm F}} .
 \tag{12}
 \]
 Errors can be added along a path of replacements. To move a replacement past a unitary suffix \(X\), use a mirror \(Y\) on the other side. For contractions \(A_1,A_2\),
@@ -663,7 +672,7 @@ The first comparison uses the shift joining \(l\) and \(h\). Its sign on the row
 
 As a check, take zero error. The four origins have equal norm \(1/2\), and \(|1+\mathrm i|=\sqrt2\). Equation (14) gives every matching joint block squared norm \(1/8\). There are eight such blocks at any given pair of questions. Uniformity alone would still allow eight different auxiliary states. The local dependence of \(L_{xa}\) and \(R_{yb}\) is the stronger conclusion we need.
 
-The last sign calculation is the four-term character calculation in \repo{unbuilt/WideCell.lean}{WideCell} and \repo{unbuilt/WideGate.lean}{WideGate}. The full inequalities, including both polar estimates, are in \repo{unbuilt/WideAlice.lean}{WideAlice}, \repo{unbuilt/WideBob.lean}{WideBob} and \repo{unbuilt/WideRoute.lean}{WideRoute}. This proof uses the square relations only on the state. It does not replace approximate relations by operator-norm equalities.
+The last sign calculation is the four-term character calculation in \repo{Connes/WideCell.lean}{WideCell} and \repo{Connes/WideGate.lean}{WideGate}. The full inequalities, including both polar estimates, are in \repo{Connes/WideAlice.lean}{WideAlice}, \repo{Connes/WideBob.lean}{WideBob} and \repo{Connes/WideRoute.lean}{WideRoute}. This proof uses the square relations only on the state. It does not replace approximate relations by operator-norm equalities.
 
 \subsection{The two extractions}
 
@@ -717,11 +726,11 @@ We must control a diagonal at each endpoint.
 
 How do we control either diagonal? On an identity edge we already know the exchange by the frame. Suppose \(ij\) is such a known edge of a triangle \(ijk\). The product of the three gate signs is prescribed. Applying the product identity at \(Z_i\), and substituting the known exchange, compares \(R_{ik}Z_i\) with \(\pm R_{jk}Z_j B'_{ij}\). The latter lies almost entirely in the \(j,k\) coordinates by (15). Project onto \(i\). We have just bounded one diagonal of \(ik\). Reversing the path bounds a diagonal of \(jk\). For a quadrilateral the same comparison uses a known path of two adjacent edges. Crucially, the second bound on a given edge may come from \textbf{another gate}. This is legitimate because the right side of (15) is common to both.
 
-For this board the order of those elementary deductions is \repo{unbuilt/Braid/FramePaths.lean}{a finite list of paths}. Once both directions are available, convert the occurrence into the unitary
+For this board the order of those elementary deductions is \repo{Connes/Braid/FramePaths.lean}{a finite list of paths}. Once both directions are available, convert the occurrence into the unitary
 \[
                               F_i R_{ij} F_j
 \]
-at the origin \(Z_0\), with the inverse for the reversed orientation. The two shifts and the exchange give a Bob mirror on that origin. On a closed walk consecutive shifts cancel, and the gate signs multiply to the prescribed sign. An identity edge connects different occurrences of the same letter. Replacing occurrences by chosen representatives costs the sum of the comparison errors and the mirror errors of the suffixes, by (13). This explains the four finite checks \repo{unbuilt/Braid/FrameEdges.lean}{edges}, \repo{unbuilt/Braid/FrameHits.lean}{exchanges}, \repo{unbuilt/Braid/FrameLinks.lean}{links} and \repo{unbuilt/Braid/FrameCycles.lean}{cycles}.
+at the origin \(Z_0\), with the inverse for the reversed orientation. The two shifts and the exchange give a Bob mirror on that origin. On a closed walk consecutive shifts cancel, and the gate signs multiply to the prescribed sign. An identity edge connects different occurrences of the same letter. Replacing occurrences by chosen representatives costs the sum of the comparison errors and the mirror errors of the suffixes, by (13). This explains the four finite checks \repo{Connes/Braid/FrameEdges.lean}{edges}, \repo{Connes/Braid/FrameHits.lean}{exchanges}, \repo{Connes/Braid/FrameLinks.lean}{links} and \repo{Connes/Braid/FrameCycles.lean}{cycles}.
 
 For example the first certified cycle reads \(X_{10}X_3X_{10}^{-1}X_0^{-1}=1\), with indices starting at zero in the 20-letter list. Its four occurrences are on edges \(12,02,03,13\) of gate 22, directed to make a closed walk. This is what a single product looks like inside the incidence table. The auxiliary substitutions and the two block operations of \S{}4.2 turn these comparisons into (5) after normalizing the enlarged origin. The lower bound on that origin comes from the frame. All estimates so far are linear in the incoming amplitude. In particular a sequence of strategies with loss tending to zero would give (5) with \(\theta\to0\).
 
@@ -764,11 +773,11 @@ To make the division of labor precise, give ourselves six independently chosen u
 
 The precise list is \repo{Connes/Weighted/Interface.lean}{\code{Weighted.\allowbreak{}Six.\allowbreak{}Inputs}}. We use two finite estimates. We describe their proofs here to explain why their hypotheses meet. The detailed estimates are imported from the indicated Lean results; this paper does not contain a prose proof of them, and those Lean results are among the ones not yet independently audited. They are the substantial extra work behind the \textbf{size} of the gap.
 
-\textbf{From a state to six matrices} (\repo{unbuilt/HingeExtract.lean}{\code{Hinge.\allowbreak{}extract}}, \repo{notes/HINGE.md}{derivation}, \S{}\S{}1--6). Start with (5). The initial cut now controls the errors everywhere we will need a relation, including after conjugating the argument. To see why this is possible, write a squared error as \(\operatorname{Tr}(R^*R P)\) on a projection \(P\). A sum of such costs, including costs transported by fixed positive linear maps, is still a positive linear functional of \(P\). Integrating it on the spectral cuts of \(D^2\) evaluates that same functional on \(D^2\). Thus the same choice of cut controls a prescribed list of comparisons.
+\textbf{From a state to six matrices} (\repo{Connes/HingeExtract.lean}{\code{Hinge.\allowbreak{}extract}}, \repo{notes/HINGE.md}{derivation}, \S{}\S{}1--6). Start with (5). The initial cut now controls the errors everywhere we will need a relation, including after conjugating the argument. To see why this is possible, write a squared error as \(\operatorname{Tr}(R^*R P)\) on a projection \(P\). A sum of such costs, including costs transported by fixed positive linear maps, is still a positive linear functional of \(P\). Integrating it on the spectral cuts of \(D^2\) evaluates that same functional on \(D^2\). Thus the same choice of cut controls a prescribed list of comparisons.
 
 Smooth the projection by averaging conjugates. One cycle consists of a long lazy walk with the six shears, an average over the rotation, and a long lazy walk with all powers of the five generators of \(H\). The output is still a positive contraction. The point is to make it much more invariant while keeping it close to the starting projection. Cut through the middle of its spectrum. In the estimate for the new squared commutator, the two factors are now the small final displacement and a bound on the distance travelled from the projection. The latter remembers the \textbf{previous} error. This gives the improvement of the exponent shown below. The same distance estimate keeps the corner nonzero and controls the coarse tests involving \(z\), which did not participate in the smoothing. Finally take polar parts on this corner.
 
-\textbf{From six matrices to a contradiction} (\repo{unbuilt/HeatSign.lean}{\code{Heat.\allowbreak{}deny}} with \repo{unbuilt/FluxFit/Final.lean}{\code{FluxFit}}, \repo{notes/HEAT.md}{derivation}). Think of the expectations onto the two commutants in \S{}3.3. In finite dimensions an almost representation need not have useful exact commutants. We use finite averages in place of the expectations. For a lazy self-adjoint averaging operator \(M\), put
+\textbf{From six matrices to a contradiction} (\repo{Connes/HeatSign.lean}{\code{Heat.\allowbreak{}deny}} with \repo{Connes/FluxFit/Final.lean}{\code{FluxFit}}, \repo{notes/HEAT.md}{derivation}). Think of the expectations onto the two commutants in \S{}3.3. In finite dimensions an almost representation need not have useful exact commutants. We use finite averages in place of the expectations. For a lazy self-adjoint averaging operator \(M\), put
 \[
  E(X)=\langle X,(1-M)X\rangle,\qquad D_M(X)=\|X-MX\|_2^2 .
 \]
@@ -778,12 +787,14 @@ The certificates behind \S{}3.5 give weak inequalities of the form \(c E(X)\le D
 \]
 Combining the two inequalities at consecutive times forces the energy down geometrically until it is comparable to the error term. To control how far we have moved, use the positive form \(\langle X,(1-M^N)X\rangle\). For even \(N\) this is exactly \(\|X\|_2^2-\|M^{N/2}X\|_2^2\). This telescopes even when summing the lengths of individual steps would be very costly.
 
-One needs both conclusions, small final energy and control of the pairing with the starting point. They are used for both lists and also after padding by identity blocks. Padding preserves the unsigned tests. \textbf{The negative test is used on the original space only.} The finite block comparison replaces the exact matching in \S{}3.4 by a matching with controlled discarded trace. Its return estimate on the marked unitary is incompatible with the coarse negative test. The \repo{notes/FluxFit/README.md}{matching estimates} and \repo{unbuilt/HingeFlux.lean}{final substitution} specify this step independently of the rectangular argument. The matching parameters come from the former and the final heat and cut exponents from the latter. In particular there is no appeal to an unspecified modulus of ALT in the numerical result.
+One needs both conclusions, small final energy and control of the pairing with the starting point. They are used for both lists and also after padding by identity blocks. Padding preserves the unsigned tests. \textbf{The negative test is used on the original space only.} The finite block comparison replaces the exact matching in \S{}3.4 by a matching with controlled discarded trace. Its return estimate on the marked unitary is incompatible with the coarse negative test. The \repo{notes/FluxFit/README.md}{matching estimates} and \repo{Connes/HingeFlux.lean}{final substitution} specify this step independently of the rectangular argument. The matching parameters come from the former and the final heat and cut exponents from the latter. In particular there is no appeal to an unspecified modulus of ALT in the numerical result.
 
 Here is the complete accounting at the interfaces of the proof. Read the last three rows first to see what accuracy the game has to supply. All errors above the line marked \emph{normalize} are amplitudes or multiples of amplitudes. A trial parameter bounds \textbf{each} forbidden amplitude times the trial factor. The constants in the middle of the table refer to the operations of \S{}\S{}5.2--5.4.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.354\cellpool}>{\raggedright\arraybackslash}p{0.644\cellpool}@{}}
 \toprule
 \textbf{Step} & \textbf{Bound or choice} \\
 \midrule\endhead
@@ -799,7 +810,7 @@ Undo the ten moves, then read the frame & Trial parameter \(\le2^6h\). Reading c
 \emph{Normalize} the enlarged origin & Norm \(\ge1/8\), hence \(\theta\le2^{47}h\le2^{-206}\) in (5) \\[2pt]
 Weighted cut & \(m=115,\ \theta\le2^{-(m+91)}\). Walk length \(2^{18}\), nine cycles per cut. Start at \(i=\lfloor m/2\rfloor+40\), replace \(i\) by \(\lfloor(i+m+10)/2\rfloor\) five times to reach \(m+9\). The energy root is measured in units of the initial projection norm \\[2pt]
 Six matrices & Fine tolerance \(2^{-115}\), coarse tolerance \(2^{-15}\) \\[2pt]
-Finite obstruction & Matching exponent \(65\), heat allowance \(50\), so \(m=65+50\). Heat power \(2^{14}\). \repo{unbuilt/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}denial}} excludes precisely these six matrices \\[2pt]
+Finite obstruction & Matching exponent \(65\), heat allowance \(50\), so \(m=65+50\). Heat power \(2^{14}\). \repo{Connes/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}denial}} excludes precisely these six matrices \\[2pt]
 \bottomrule
 \end{longtable}
 }
@@ -860,7 +871,9 @@ There are now two proofs in the files. The structural one proves internality and
 A natural way to test group equations is to convert them to binary parity constraints. Alice receives an equation and supplies its bits. Bob receives a variable and returns one bit. The common bit must agree. This is a beautiful use of Slofstra's embedding method. When every occurrence of every letter has to be represented, it can be expensive in \textbf{questions}.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.310\cellpool}>{\raggedright\arraybackslash}p{0.180\cellpool}>{\raggedright\arraybackslash}p{0.185\cellpool}>{\raggedright\arraybackslash}p{0.323\cellpool}@{}}
 \toprule
 \textbf{Construction} & \textbf{Questions, Alice \ensuremath{\times} Bob} & \textbf{Answers, Alice \ensuremath{\times} Bob} & \textbf{What is counted} \\
 \midrule\endhead
@@ -888,18 +901,20 @@ Wang and Zhi exhibit an explicit Hermitian polynomial of degree 72 on six self-a
 
 \subsection{Reading the statement from the outside in}
 
-The entry point is \repo{unbuilt/DoubleGames.lean\#L11}{DoubleGames.lean, lines 11--31}. The declaration reads as follows.
+The entry point is \repo{Connes/DoubleGames.lean\#L29}{DoubleGames.lean}. The declaration reads as follows.
 
 \begin{Verbatim}[fontsize=\small]
 theorem closed : Duo.Result small 61 58 590
 \end{Verbatim}
 
-in namespace \code{MIPStar.\allowbreak{}Connes.\allowbreak{}Double.\allowbreak{}First}. Expand \repo{unbuilt/DuoComplete.lean\#L33}{\code{Duo.\allowbreak{}Result}} before following any of the proofs. It quantifies over other games in its final clause. The size assertion concerns actual question and answer sets. The score assertions use the project's game values. The intermediate theorem \code{at\_threshold} has a hypothesis about rectangular matrices. The last theorem supplies the proof of that hypothesis.
+in namespace \code{MIPStar.\allowbreak{}Connes.\allowbreak{}Double.\allowbreak{}First}. Expand \repo{Connes/DuoComplete.lean\#L35}{\code{Duo.\allowbreak{}Result}} before following any of the proofs. It quantifies over other games in its final clause. The size assertion concerns actual question and answer sets. The score assertions use the project's game values. The intermediate theorem \code{at\_threshold} has a hypothesis about rectangular matrices. The closed theorem supplies that hypothesis. The theorem \code{uniform} gives the nine weights directly.
 
-The following index uses the prefix \code{MIPStar.\allowbreak{}Connes.\allowbreak{}} unless a name starts with \code{MIPStar.\allowbreak{}}. Links into \code{Connes/} point at modules of the companion theorem's closure, which this repository builds; links into \code{unbuilt/} point at modules that are outside that build and are reproduced for reading only (their status is in A.2). Membership of a module in the built closure means that it was rebuilt, not that every declaration in it was read. A row can give the formal counterpart of an argument presented differently here. In particular the Lean proof does not need to formalize the cartoon or the limiting argument in order to prove the score bound.
+The following index uses the prefix \code{MIPStar.\allowbreak{}Connes.\allowbreak{}} unless a name starts with \code{MIPStar.\allowbreak{}}. Links into \code{Connes/} point at built modules. The files under \code{unbuilt/} are additional source excerpts for reading only (A.2). A module may contain other results beyond the ones listed here. A row can give the formal counterpart of an argument presented differently here. In particular the Lean proof does not need to formalize the cartoon or the limiting argument in order to prove the score bound.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.354\cellpool}>{\raggedright\arraybackslash}p{0.644\cellpool}@{}}
 \toprule
 \textbf{Statement in the text} & \textbf{Lean declarations and source} \\
 \midrule\endhead
@@ -909,16 +924,16 @@ Internality, \S{}3.3 & \repo{Connes/AltStatement.lean}{\code{MIPStar.\allowbreak
 Normalization from the two gaps, \S{}3.4 & \repo{unbuilt/Thom/Universal.lean}{\code{Thom.\allowbreak{}internal\_of\_universal}, \code{Thom.\allowbreak{}normalization}, \code{Thom.\allowbreak{}marked}}, \repo{unbuilt/Thom/Filters.lean}{\code{Thom.\allowbreak{}normalization\_filter}}. \repo{unbuilt/Thom/Main.lean}{\code{Thom.\allowbreak{}rigidity}} is an application to the earlier presentation \\[2pt]
 Integer checks in (8) & \repo{unbuilt/RootSOS/Audit.lean}{\code{RootSOS.\allowbreak{}certificate\_coeff}, \code{certificate\_cancel}, \code{certificate\_psd}} and \repo{Connes/RootSOS/Gap.lean}{\code{RootSOS.\allowbreak{}exact\_conjugation\_gap}} \\[2pt]
 Error versions of the two constituent gaps & \repo{Connes/FiveSharp/Final.lean}{\code{FiveSharp.\allowbreak{}weak\_core}}, \repo{Connes/ShearSharp/Final.lean}{\code{ShearSharp.\allowbreak{}shear\_weak\_gap}}. See also the \repo{unbuilt/HeatTight.lean}{finite estimates for the six independent inputs} \\[2pt]
-Perfect frame and old table, \S{}4.1--4.2 & \repo{unbuilt/Braid/Assemble.lean}{\code{Braid.\allowbreak{}solution}}, \repo{unbuilt/Braid/FramePoints.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}magic}}, \repo{unbuilt/Braid/FramePerfect.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}fits}}, \repo{unbuilt/Weft/Equal.lean}{\code{Weft.\allowbreak{}Equal.\allowbreak{}valid} and \code{perfect}} \\[2pt]
-Colors, paths, coverage, packing, \S{}4.3--4.4 & \repo{unbuilt/DoubleFirst.lean}{\code{Double.\allowbreak{}First.\allowbreak{}w}, \code{centers}, \code{p}, \code{layout}}, \repo{unbuilt/DoubleTable.lean}{\code{Double.\allowbreak{}unchanged}}, \repo{unbuilt/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}enoughA} and \code{enoughB}} \\[2pt]
-Perfect nested play, \S{}4.5 & \repo{unbuilt/DoublePerfect.lean}{\code{Double.\allowbreak{}full}}, \repo{unbuilt/DoubleComplete.lean}{\code{Double.\allowbreak{}co}}, \repo{unbuilt/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}wins}} \\[2pt]
-Common origin and transport, (12) and (14) & \repo{unbuilt/WideOrigin.lean}{\code{Wide.\allowbreak{}origin}}, \repo{unbuilt/WideRoute.lean}{\code{Wide.\allowbreak{}Moves.\allowbreak{}route}}, \repo{unbuilt/DoubleRoute.lean}{\code{Double.\allowbreak{}Lift.\allowbreak{}send}} \\[2pt]
-Two extractions and repeated copies, \S{}5.3 & \repo{unbuilt/DoubleOuter.lean}{\code{Double.\allowbreak{}Raw.\allowbreak{}middle}}, \repo{unbuilt/DoublePaths.lean}{\code{Double.\allowbreak{}Middle.\allowbreak{}link} and \code{along}}, \repo{unbuilt/DoubleCenter.lean}{\code{replace}}, \repo{unbuilt/DoubleInner.lean}{\code{inside}}, \repo{unbuilt/DoubleRestore.lean}{\code{Double.\allowbreak{}Delivered.\allowbreak{}trial}} \\[2pt]
-Reading signed words on the state, \S{}5.4 & \repo{unbuilt/Braid/FrameCycles.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}walk0} through \code{walk30}, \code{canRead}}, \repo{unbuilt/Braid/Vector.lean}{\code{Braid.\allowbreak{}return\_to\_seed}}, \repo{unbuilt/Arch/Read.lean}{\code{Arch.\allowbreak{}read\_witness}}, \repo{unbuilt/Weft/Derive.lean}{\code{Weft.\allowbreak{}forces\_of\_reading}}, \repo{unbuilt/Weft/Equal.lean}{\code{Weft.\allowbreak{}Equal.\allowbreak{}forces}} \\[2pt]
-Weighted cut, \S{}5.5 & \repo{unbuilt/HingeExtract.lean}{\code{Hinge.\allowbreak{}extract}} produces \repo{Connes/Weighted/Interface.lean}{\code{Weighted.\allowbreak{}Six.\allowbreak{}Inputs}} \\[2pt]
-Exclusion at the specified tolerances & \repo{unbuilt/HeatSign.lean}{\code{Heat.\allowbreak{}deny}}, \repo{unbuilt/HingeFlux.lean\#L11}{\code{FluxFit.\allowbreak{}providesSix} and \code{Six.\allowbreak{}good} used here}, \repo{unbuilt/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}denial} and \code{Hinge.\allowbreak{}Flux.\allowbreak{}no}} \\[2pt]
-Conversion to a score & \repo{unbuilt/DoubleSound.lean}{\code{Double.\allowbreak{}extract} and \code{Double.\allowbreak{}sound}}, \repo{unbuilt/DoubleComplete.lean}{\code{Double.\allowbreak{}finite} and \code{Double.\allowbreak{}result}}, \repo{unbuilt/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}at\_threshold} and \code{closed}} \\[2pt]
-Minimal question counts and the binary restriction, \S{}5.6 and \S{}6.3 & \repo{unbuilt/Binary/Main.lean}{\code{Binary.\allowbreak{}questions\_left}, \code{questions\_right}, \code{binary} and \code{necessary}} \\[2pt]
+Perfect frame and old table, \S{}4.1--4.2 & \repo{Connes/Braid/Assemble.lean}{\code{Braid.\allowbreak{}solution}}, \repo{Connes/Braid/FramePoints.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}magic}}, \repo{Connes/Braid/FramePerfect.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}fits}}, \repo{Connes/Weft/Equal.lean}{\code{Weft.\allowbreak{}Equal.\allowbreak{}valid} and \code{perfect}} \\[2pt]
+Colors, paths, coverage, packing, \S{}4.3--4.4 & \repo{Connes/DoubleFirst.lean}{\code{Double.\allowbreak{}First.\allowbreak{}w}, \code{centers}, \code{p}, \code{layout}}, \repo{Connes/DoubleTable.lean}{\code{Double.\allowbreak{}unchanged}}, \repo{Connes/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}enoughA} and \code{enoughB}} \\[2pt]
+Perfect nested play, \S{}4.5 & \repo{Connes/DoublePerfect.lean}{\code{Double.\allowbreak{}full}}, \repo{Connes/DoubleComplete.lean}{\code{Double.\allowbreak{}co}}, \repo{Connes/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}wins}} \\[2pt]
+Common origin and transport, (12) and (14) & \repo{Connes/WideOrigin.lean}{\code{Wide.\allowbreak{}origin}}, \repo{Connes/WideRoute.lean}{\code{Wide.\allowbreak{}Moves.\allowbreak{}route}}, \repo{Connes/DoubleRoute.lean}{\code{Double.\allowbreak{}Lift.\allowbreak{}send}} \\[2pt]
+Two extractions and repeated copies, \S{}5.3 & \repo{Connes/DoubleOuter.lean}{\code{Double.\allowbreak{}Raw.\allowbreak{}middle}}, \repo{Connes/DoublePaths.lean}{\code{Double.\allowbreak{}Middle.\allowbreak{}link} and \code{along}}, \repo{Connes/DoubleCenter.lean}{\code{replace}}, \repo{Connes/DoubleInner.lean}{\code{inside}}, \repo{Connes/DoubleRestore.lean}{\code{Double.\allowbreak{}Delivered.\allowbreak{}trial}} \\[2pt]
+Reading signed words on the state, \S{}5.4 & \repo{Connes/Braid/FrameCycles.lean}{\code{Braid.\allowbreak{}Frame.\allowbreak{}walk0} through \code{walk30}, \code{canRead}}, \repo{Connes/Braid/Vector.lean}{\code{Braid.\allowbreak{}return\_to\_seed}}, \repo{Connes/Arch/Read.lean}{\code{Arch.\allowbreak{}read\_witness}}, \repo{Connes/Weft/Derive.lean}{\code{Weft.\allowbreak{}forces\_of\_reading}}, \repo{Connes/Weft/Equal.lean}{\code{Weft.\allowbreak{}Equal.\allowbreak{}forces}} \\[2pt]
+Weighted cut, \S{}5.5 & \repo{Connes/HingeExtract.lean}{\code{Hinge.\allowbreak{}extract}} produces \repo{Connes/Weighted/Interface.lean}{\code{Weighted.\allowbreak{}Six.\allowbreak{}Inputs}} \\[2pt]
+Exclusion at the specified tolerances & \repo{Connes/HeatSign.lean}{\code{Heat.\allowbreak{}deny}}, \repo{Connes/HingeFlux.lean\#L11}{\code{FluxFit.\allowbreak{}providesSix} and \code{Six.\allowbreak{}good} used here}, \repo{Connes/HingeFlux.lean}{\code{Hinge.\allowbreak{}Flux.\allowbreak{}denial} and \code{Hinge.\allowbreak{}Flux.\allowbreak{}no}} \\[2pt]
+Conversion to a score & \repo{Connes/DoubleSound.lean}{\code{Double.\allowbreak{}extract} and \code{Double.\allowbreak{}sound}}, \repo{Connes/DoubleComplete.lean}{\code{Double.\allowbreak{}finite} and \code{Double.\allowbreak{}result}}, \repo{Connes/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}at\_threshold} and \code{closed}} \\[2pt]
+Minimal question counts and the binary restriction, \S{}5.6 and \S{}6.3 & \repo{Connes/Binary/Main.lean}{\code{Binary.\allowbreak{}questions\_left}, \code{questions\_right}, \code{binary} and \code{necessary}} \\[2pt]
 Alternative ternary game, \S{}6.3 & \repo{Connes/Clip57.lean}{\code{Clip57.\allowbreak{}sizes} and \code{separation}}, \repo{unbuilt/Clip57Counts.lean}{\code{Clip57.\allowbreak{}exact\_count}} \\[2pt]
 \bottomrule
 \end{longtable}
@@ -926,32 +941,35 @@ Alternative ternary game, \S{}6.3 & \repo{Connes/Clip57.lean}{\code{Clip57.\allo
 
 \subsection{Audit boundary}
 
-Three levels of checking occur in this paper, and they should not be confused.
+The following distinctions matter when reading the formal claims.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-4\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.213\cellpool}>{\raggedright\arraybackslash}p{0.350\cellpool}>{\raggedright\arraybackslash}p{0.435\cellpool}@{}}
 \toprule
 \textbf{Level} & \textbf{What it means} & \textbf{Which statements} \\
 \midrule\endhead
-\textbf{Independently audited} & A reviewer other than the authoring agent rebuilt the whole import closure from source in a clean directory, read the statement and the definitions it uses, and printed its axioms. & \repo{Connes/Clip57.lean}{\code{Clip57.\allowbreak{}separation}} only (\S{}6.3): a 150 \ensuremath{\times} 86 question, 3 \ensuremath{\times} 2 answer game with commuting value one and finite-dimensional value at most \(1-2^{-1235}\). Axioms \code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound}. All 865 modules of its closure at the time were rebuilt. The reviewer was an AI system, not a person. After the audit a third AI agent cut the part of the proof that is ported from Gao--Yu--Zhi's formalization from 369 modules to 89, replacing the rest by an 11-module support library; the statement, the game and the definitions it uses were not touched. The resulting closure (588 modules and one generated interface module) is what the accompanying repository contains, and it was rebuilt from a fresh clone of that repository with the same three axioms reported (\repo{logs/fresh-clone-build.log}{build log}, \repo{logs/fresh-clone-check.log}{statement and axiom check}). \\[2pt]
-\textbf{Lean-checked by the authoring agent} & The agent that wrote the proof compiled it with Lean and recorded the logs. No one has compared the formal statement with the prose, and the sources are not in the public build. The main theorem, with \code{Hinge.\allowbreak{}Flux.\allowbreak{}no} and \code{Binary.\allowbreak{}necessary}, has in addition been rebuilt once by a second AI system (see below); nothing else at this level has. & The main theorem of \S{}2, \code{Double.\allowbreak{}First.\allowbreak{}closed} (three questions, \(2^{-590}\)), with the parts of its proof that lie outside the audited closure, notably the finite obstruction \code{Hinge.\allowbreak{}Flux.\allowbreak{}no} and the minimality statement \code{Binary.\allowbreak{}necessary}. Separately, and not used by the main theorem: the structural route (\code{ConnesALT.\allowbreak{}internality}, \code{Thom.\allowbreak{}*}) and the count \code{Clip57.\allowbreak{}exact\_count}. \\[2pt]
+\textbf{Independently audited} & A reviewer other than the authoring agent rebuilt the whole import closure from source in a clean directory, read the statement and the definitions it uses, and printed its axioms. & \repo{Connes/Clip57.lean}{\code{Clip57.\allowbreak{}separation}} only (\S{}6.3): a 150 \ensuremath{\times} 86 question, 3 \ensuremath{\times} 2 answer game with commuting value one and finite-dimensional value at most \(1-2^{-1235}\). Axioms \code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound}. All 865 modules of its closure at the time were rebuilt. The reviewer was an AI system, not a person. After the audit a third AI agent cut the part of the proof that is ported from Gao--Yu--Zhi's formalization from 369 modules to 89, replacing the rest by an 11-module support library; the statement, the game and the definitions it uses were not touched. The companion-only version of the repository (588 modules and one generated interface module) was rebuilt from a fresh clone of that repository with the same three axioms reported (\repo{logs/fresh-clone-build.log}{build log}, \repo{logs/fresh-clone-check.log}{statement and axiom check}). \\[2pt]
+\textbf{Rebuilt from the accompanying sources} & A local clone of the source tree was built with no project object files. The reports print the statements, their axiom dependencies and the evaluated game sizes. A human review of the statements and definitions remains open. & \code{Double.\allowbreak{}First.\allowbreak{}closed} at \(2^{-590}\), \code{Double.\allowbreak{}First.\allowbreak{}uniform}, \code{Hinge.\allowbreak{}Flux.\allowbreak{}no}, \code{Binary.\allowbreak{}necessary}, and the seven games of Appendix B including their common obstruction \code{Skew.\allowbreak{}no}. The repository also contains the companion theorem. \\[2pt]
+\textbf{Historical checks only} & The original working development contains additional proofs. Some source excerpts are reproduced in \code{unbuilt/} for reading. & Internality, normalization, auxiliary certificates and the separate tuple count \code{Clip57.\allowbreak{}exact\_count}. These excerpts are unnecessary for the game theorems. \\[2pt]
 \textbf{Paper only} & An argument in prose with no formal counterpart. & The cartoon of \S{}1, the limiting proof of the key lemma in \S{}3.3--3.4, the single-cut argument of \S{}5.4, and all discovery narrative. \\[2pt]
 \bottomrule
 \end{longtable}
 }
 
-Details for the second level, as recorded by the authoring agent:
+The records below distinguish the original working development from the later rebuilds.
 
 \begin{itemize}
 \item \textbf{Game theorem.} The \repo{logs/c38.txt}{batch log} records the successful checks of the twenty Double modules, including the final successful retry of \code{DoubleGames}. The \repo{logs/DoubleGames.log}{axiom report} for \code{closed} lists only \code{propext}, \code{Classical.\allowbreak{}choice} and \code{Quot.\allowbreak{}sound}.
-\item \textbf{Second rebuild of the game theorem.} On 18 December 2026 a second AI system (the one that audited the companion theorem) copied the 1,115 modules that contain something either theorem depends on, deleted from them 1,169 declarations that neither theorem uses, and rebuilt the result from source in a clean directory. \repo{logs/double-rebuild-check.log}{Its check} prints the statement of \code{Double.\allowbreak{}First.\allowbreak{}closed}, the definition of \code{Duo.\allowbreak{}Result}, the sizes (3, 3, 61, 58), nine weights of one, 6,735 winning tuples, and the axioms \code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound} for \code{Double.\allowbreak{}First.\allowbreak{}closed}, \code{Hinge.\allowbreak{}Flux.\allowbreak{}no} and \code{Binary.\allowbreak{}necessary}. This is evidence that the proof does not depend on a stale object file or on the authoring agent's build setup. It falls short of the audit of the companion theorem in two ways: that tree uses the earlier, larger port of Gao--Yu--Zhi's files (244 of its modules) and is not the tree in the public repository, so nobody else can repeat it yet; and the deletions were made by the reviewer's own scripts.
+\item \textbf{Second rebuild of the game theorem.} On 18 December 2026 a second AI system (the one that audited the companion theorem) copied the 1,115 modules that contain something either theorem depends on, deleted from them 1,169 declarations that neither theorem uses, and rebuilt the result from source in a clean directory. \repo{logs/double-rebuild-check.log}{Its check} prints the statement of \code{Double.\allowbreak{}First.\allowbreak{}closed}, the definition of \code{Duo.\allowbreak{}Result}, the sizes (3, 3, 61, 58), nine weights of one, 6,735 winning tuples, and the axioms \code{propext}, \code{Classical.\allowbreak{}choice}, \code{Quot.\allowbreak{}sound} for \code{Double.\allowbreak{}First.\allowbreak{}closed}, \code{Hinge.\allowbreak{}Flux.\allowbreak{}no} and \code{Binary.\allowbreak{}necessary}. This is evidence that the proof does not depend on a stale object file or on the authoring agent's build setup. This historical check used a larger, 244-module port and the reviewer's own pruning scripts. The current tree uses the smaller interface described below.
 \item \textbf{Kernel replay (same agent, separate process).} The \repo{logs/kernel20261217T183145955798/request.json}{root list} includes \code{Double.\allowbreak{}First.\allowbreak{}closed} and \code{Hinge.\allowbreak{}Flux.\allowbreak{}no}. The \repo{logs/kernel20261217T183145955798/replay.log}{log} records a fresh kernel importing Mathlib, reading 2,018 project object files as data and rechecking 29,482 constants including 24,884 theorems. All 60 selected roots were reached with unchanged type and body. This is the completed replay through batch c38. A later run for a larger collection was interrupted. No claim here depends on its completion. A replay guards against a stale or corrupted object file. It is not a review of what the statement says.
 \item \textbf{Table.} In \repo{data/double\_table.txt}{double\_table.txt}, \code{W x y 1} gives the nine equal weights and \code{V x y a b} lists the winning tuples. All indices begin at zero. The \repo{data/double\_check.py}{separate reconstruction} was compared with the \repo{logs/DoubleExport.log}{Lean export} on all 31,842 entries, of which 6,735 win. The theorem refers directly to the Lean game. The printed table and the programs that found the placement are convenient ways to inspect it.
 \item \textbf{Structural route.} The \repo{logs/AltInternality.log}{internality proof} was checked by the authoring agent, as was the normalization work, whose log is not reproduced. The internality proof uses a compatibility port of Gao--Yu--Zhi's formalization, with their authorship and revision recorded \repo{notes/AltPort/README.md\#L3}{here}. This attribution is essential. Proving the implications used here does not amount to verifying every result of ALT or Thom.
 \item \textbf{Exposition.} The discovery narrative, the cartoon, the choice of pictures and the short limiting proofs are paper explanations. In particular (4) and the single-cut argument explain \emph{why} there should be a gap. The numerical implication used by \code{closed} is (5) at the stated tolerance, and the two quantitative lemmas of \S{}5.5 are described here but proved only in Lean. No formal claim of priority, best gap, or fewest answers for a three-question game is intended.
 \end{itemize}
 
-The repository accompanying this paper builds the companion theorem from source with \code{lake build}; nothing is withheld. The ported modules and the support library derived from them are kept apart under \code{third\_party/gao-yu-zhi/}, with their upstream repository and revision recorded, and the rest of the development reaches them through a single interface module. The upstream repository carries no licence, which the repository's README discusses. The closure of the main theorem is not part of that build: the modules cited in this appendix are reproduced under \code{unbuilt/} so that the statements can be read, and they do not compile on their own. Until the main theorem has been independently rebuilt and its statement compared with \S{}2 by a human reader, it should be read as a formally checked claim awaiting audit.
+The repository builds both games and Appendix B with \code{lake build}. The \repo{logs/phase3-fresh-build.log}{build record}, \repo{logs/phase3-fresh-check.log}{two-game check} and \repo{logs/phase3-fresh-tradeoff.log}{Appendix B check} refer to the reduced 89-module port. The last two reports give \code{propext}, \code{Classical.\allowbreak{}choice} and \code{Quot.\allowbreak{}sound} for all the listed separation theorems. The two-game check also compares the bytes of the Lean game with the published table of D. The port is reached through one interface. Its upstream revision, attribution and unresolved licence are recorded in \repo{third\_party/gao-yu-zhi/README.md}{the third-party notes}. A successful build leaves open the human task of checking that the formal statements express the intended mathematics.
 
 \subsection{Sources and attribution}
 
@@ -974,31 +992,34 @@ The following are the antecedents used in the exposition. Line numbers refer to 
 This paper and the formal development behind it were produced by AI systems. The division of labour was as follows.
 
 \begin{itemize}
-\item \textbf{Proofs, Lean code and first draft.} An OpenAI Codex agent (model GPT-6.3, referred to in the project notes as ``Astra'') found the construction, wrote all Lean proofs, ran the searches that produced the tables, and wrote the first draft of this text, including the discovery narrative. The ``we'' of the exposition is an expository convention.
+\item \textbf{Proofs, Lean code and first draft.} An OpenAI Codex agent (model GPT-6.3, referred to in the project notes as ``Astra'') found the construction, wrote the original Lean proofs, ran the searches that produced the tables, and wrote the first draft of this text, including the discovery narrative. The ``we'' of the exposition is an expository convention.
 \item \textbf{Orchestration and review.} Anthropic's Claude directed the work, performed the independent audit of the companion theorem described in A.2, reviewed this draft against the notes and the Lean sources, and made the corrections listed in the repository's \code{REVIEW.\allowbreak{}md}. Claude also wrote the LaTeX version.
+\item \textbf{Release engineering.} Further Codex agents ported proofs to the reduced interface, proved additional matrix estimates from Mathlib and that interface, and rebuilt the statements from the resulting sources.
 \item \textbf{Human role.} AUTHOR\_NAME commissioned and supervised the project and will take responsibility for the content of the paper on submission. As of this draft no human has verified the mathematics or the text line by line. [AUTHOR\_NAME: state here what you have personally verified.]
 \end{itemize}
 
 No AI system is listed as an author. Where a Lean proof exists, a claim rests on Lean's kernel and on the match between the formal statement and the prose, not on the prose argument. A.2 states which claims those are and who has checked each. So far the checkers have all been AI systems.
 
-\section{Appendix B. Other points on the trade-off between questions, answers and gap (not audited)}
+\section{Other points on the trade-off between questions, answers and gap (not audited)}
 
-After the draft of this paper was written, AI agents produced further games of the same kind, in which one Mermin--Peres square, not two nested ones, is placed in front of a table of tests. Each row below is a Lean theorem asserting that the game has the stated sizes, commuting-operator value 1 and finite-dimensional value at most \(1-2^{-b}\).
+AI agents subsequently produced the following related games. Six use a single Mermin--Peres square ahead of the table of tests. The first row uses two nested squares. Each row gives a Lean theorem asserting the indicated sizes, commuting value 1 and finite-dimensional value at most \(1-2^{-b}\).
 
-\textbf{Status of every row: Lean-checked by the agents that wrote it, and not independently audited.} A second AI session printed the axioms of the listed theorems (the three standard ones). No one has rebuilt these files independently or compared the formal statements with a prose argument, and this paper gives no proof of them. All rows rest on a finite obstruction \code{Skew.\allowbreak{}no} with tolerance \(2^{-196}\), a variant of (5) that is likewise unaudited. The sources are reproduced under \code{unbuilt/tradeoff/} for reading and are not part of the repository's build.
+\textbf{Verification.} All seven proofs are included in the accompanying build. They use a finite obstruction \repo{Connes/SkewSwing.lean}{\code{Skew.\allowbreak{}no}} with tolerance \(2^{-196}\), a variant of (5). The \repo{logs/phase3-fresh-tradeoff.log}{statement and axiom report} also prints the evaluated sizes and counts. These statements await independent audit. No prose proofs are given here.
 
 {\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}}
+\setlength{\tabcolsep}{4pt}
+\setlength{\cellpool}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.346\cellpool}>{\raggedright\arraybackslash}p{0.129\cellpool}>{\raggedright\arraybackslash}p{0.113\cellpool}>{\raggedright\arraybackslash}p{0.089\cellpool}>{\raggedright\arraybackslash}p{0.321\cellpool}@{}}
 \toprule
 \textbf{Lean theorem} & \textbf{Questions} & \textbf{Answers} & \textbf{Gap} & \textbf{Remark} \\
 \midrule\endhead
-\repo{unbuilt/tradeoff/Shard55.lean}{\code{Tradeoff.\allowbreak{}Shard55.\allowbreak{}closed}} & 3 \ensuremath{\times} 3 & 58 \ensuremath{\times} 55 & \(2^{-620}\) & two nested squares, as in the main game \(D\); fewer answers, smaller gap \\[2pt]
-\repo{unbuilt/tradeoff/Single10.lean}{\code{Tradeoff.\allowbreak{}Single10.\allowbreak{}closed}} & 10 \ensuremath{\times} 10 & 16 \ensuremath{\times} 16 & \(2^{-591}\) &  \\[2pt]
-\repo{unbuilt/tradeoff/Single11.lean}{\code{Tradeoff.\allowbreak{}Single11.\allowbreak{}closed}} & 11 \ensuremath{\times} 11 & 16 \ensuremath{\times} 16 & \(2^{-541}\) &  \\[2pt]
-\repo{unbuilt/tradeoff/Single13x8.lean}{\code{Tradeoff.\allowbreak{}Single13x8.\allowbreak{}closed}} & 13 \ensuremath{\times} 8 & 16 \ensuremath{\times} 16 & \(2^{-579}\) &  \\[2pt]
-\repo{unbuilt/tradeoff/Single14x8.lean}{\code{Tradeoff.\allowbreak{}Single14x8.\allowbreak{}closed}} & 14 \ensuremath{\times} 8 & 16 \ensuremath{\times} 16 & \(2^{-529}\) &  \\[2pt]
-\repo{unbuilt/tradeoff/Single17x12.lean}{\code{Tradeoff.\allowbreak{}Single17x12.\allowbreak{}closed}} & 17 \ensuremath{\times} 12 & 16 \ensuremath{\times} 16 & \(2^{-492}\) & best gap in the table \\[2pt]
-\repo{unbuilt/tradeoff/SingleWing.lean}{\code{Tradeoff.\allowbreak{}SingleWing.\allowbreak{}closed}} & 13 \ensuremath{\times} 16 & 16 \ensuremath{\times} 8 & \(2^{-796}\) & eight answers for Bob \\[2pt]
+\repo{Connes/Tradeoff/Shard55.lean}{\code{Tradeoff.\allowbreak{}Shard55.\allowbreak{}closed}} & 3 \ensuremath{\times} 3 & 58 \ensuremath{\times} 55 & \(2^{-620}\) & two nested squares, as in the main game \(D\); fewer answers, smaller gap \\[2pt]
+\repo{Connes/Tradeoff/Single10.lean}{\code{Tradeoff.\allowbreak{}Single10.\allowbreak{}closed}} & 10 \ensuremath{\times} 10 & 16 \ensuremath{\times} 16 & \(2^{-591}\) &  \\[2pt]
+\repo{Connes/Tradeoff/Single11.lean}{\code{Tradeoff.\allowbreak{}Single11.\allowbreak{}closed}} & 11 \ensuremath{\times} 11 & 16 \ensuremath{\times} 16 & \(2^{-541}\) &  \\[2pt]
+\repo{Connes/Tradeoff/Single13x8.lean}{\code{Tradeoff.\allowbreak{}Single13x8.\allowbreak{}closed}} & 13 \ensuremath{\times} 8 & 16 \ensuremath{\times} 16 & \(2^{-579}\) &  \\[2pt]
+\repo{Connes/Tradeoff/Single14x8.lean}{\code{Tradeoff.\allowbreak{}Single14x8.\allowbreak{}closed}} & 14 \ensuremath{\times} 8 & 16 \ensuremath{\times} 16 & \(2^{-529}\) &  \\[2pt]
+\repo{Connes/Tradeoff/Single17x12.lean}{\code{Tradeoff.\allowbreak{}Single17x12.\allowbreak{}closed}} & 17 \ensuremath{\times} 12 & 16 \ensuremath{\times} 16 & \(2^{-492}\) & best gap in the table \\[2pt]
+\repo{Connes/Tradeoff/SingleWing.lean}{\code{Tradeoff.\allowbreak{}SingleWing.\allowbreak{}closed}} & 13 \ensuremath{\times} 16 & 16 \ensuremath{\times} 8 & \(2^{-796}\) & eight answers for Bob \\[2pt]
 \bottomrule
 \end{longtable}
 }
