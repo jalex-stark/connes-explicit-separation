@@ -27,3 +27,21 @@ not use that argument. The statement of each sign-flip rule and the three
 matrix applications also refer to the interfaces of Gao, Yu and Zhi's
 `FiniteRandomSigns` and `MatrixSignPinchingContraction`. The rewrite makes
 no claim about permission to redistribute any upstream material.
+
+## Matrix geometry
+
+`HilbertSchmidt.lean` and `Operator.lean` replace the proofs in
+`GaoYuZhi/MatrixKit/Basic.lean` at revision `a25633d`. A Codex agent used
+the extracted statements, definition conventions and exports of that module
+and wrote the proofs from Mathlib without consulting its proof bodies. The
+shim preserves the scoped instance and exports. Short applications of
+Mathlib facts may naturally coincide.
+
+A single rectangular Hilbert–Schmidt norm is compared to the Frobenius norm,
+including at reference rank zero. Products are estimated by comparing Gram
+matrices in the Loewner order. The normalized matrix Hilbert space then
+gives a complex trace pairing bound. For a projection `F`, right multiplication
+by the reflection `2F - 1` carries `C = UF - FU` to a matrix `K` of the
+same Hilbert–Schmidt norm with `KF - FK = C`. Cyclicity reduces the
+commutator estimate to this pairing bound. This argument also gives a
+version without self-adjointness assumptions on the two outer factors.
