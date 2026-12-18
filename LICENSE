@@ -1,0 +1,18 @@
+LICENSE PLACEHOLDER
+
+No license has been chosen for this repository yet. Until one is, all rights
+are reserved by the author (AUTHOR_NAME) and nothing here may be
+redistributed, except as allowed by the hosting platform's terms of service.
+This reservation is a placeholder and makes no claim over the work of others
+cited or built upon here.
+
+The Lean sources depend on Mathlib (Apache License 2.0), which is fetched by
+lake and is not included here.
+
+The files listed in lean/WITHHELD.sha256, which are not included, are ported
+or adapted from Gao, Yu and Zhi's formalization, which remains theirs. Other
+Lean files here cite and use their results; see the file headers.
+
+TODO before submission: choose a license. Journals that publish formal
+artifacts generally expect an open-source one (Apache-2.0 would match
+Mathlib; CC BY 4.0 is usual for the paper text).

@@ -1,0 +1,114 @@
+[heavy] job 1217-251a: earlier runs of this command peaked at 2.0 GB, so it holds 2.5 GB of the 4 declared (its limit is still 4 GB)
+[heavy] job 1217-251a started (4 GB, 1 cores)
+Checking HingeFlux at 18:21:41
+Passed HingeFlux
+Checking PrismGames at 18:22:09
+Failed PrismGames (1)
+Checking EchoGroup at 18:22:29
+Failed EchoGroup (1)
+Checking EchoRules at 18:22:35
+Failed EchoRules (1)
+Checking EchoCopies at 18:22:35
+Failed EchoCopies (1)
+Checking EchoClip at 18:22:51
+Failed EchoClip (1)
+Checking EchoTwine at 18:22:51
+Failed EchoTwine (1)
+Checking EchoBinary at 18:22:51
+Failed EchoBinary (1)
+Checking DoubleRoute at 18:22:51
+Passed DoubleRoute
+Checking EchoGroup at 18:22:59
+Passed EchoGroup
+Checking EchoRules at 18:23:05
+Passed EchoRules
+Checking PrismGames at 18:23:11
+Passed PrismGames
+Checking EchoCopies at 18:23:23
+Passed EchoCopies
+Checking EchoClip at 18:23:29
+Failed EchoClip (1)
+Checking EchoTwine at 18:23:35
+Failed EchoTwine (1)
+Checking EchoBinary at 18:23:35
+Failed EchoBinary (1)
+Checking DoubleRules at 18:23:35
+Passed DoubleRules
+Checking DoubleLoss at 18:23:41
+Passed DoubleLoss
+Checking HeatPair at 18:23:48
+Passed HeatPair
+Checking HeatBound at 18:23:53
+Passed HeatBound
+Checking HeatTightChannels at 18:24:05
+Passed HeatTightChannels
+Checking HeatTight at 18:24:16
+Passed HeatTight
+Checking DoubleOuter at 18:24:26
+Passed DoubleOuter
+Checking EchoClip at 18:24:33
+Passed EchoClip
+Checking EchoTwine at 18:24:39
+Passed EchoTwine
+Checking EchoBinary at 18:24:45
+Passed EchoBinary
+Checking DoublePaths at 18:25:14
+Passed DoublePaths
+Checking DoubleCorners at 18:25:21
+Failed DoubleCorners (1)
+Checking DoubleCenter at 18:25:29
+Failed DoubleCenter (1)
+Checking DoubleInner at 18:25:30
+Failed DoubleInner (1)
+Checking DoublePlacement at 18:25:30
+Passed DoublePlacement
+Checking DoubleRestore at 18:25:35
+Failed DoubleRestore (1)
+Checking DoubleSound at 18:25:35
+Failed DoubleSound (1)
+Checking DoubleData at 18:25:35
+Passed DoubleData
+Checking DoubleCorners at 18:25:41
+Passed DoubleCorners
+Checking DoubleCenter at 18:25:51
+Passed DoubleCenter
+Checking DoubleInner at 18:26:00
+Passed DoubleInner
+Checking DoubleFirst at 18:26:09
+Failed DoubleFirst (1)
+Checking DoubleEncode at 18:26:16
+Failed DoubleEncode (1)
+Checking DoubleTable at 18:26:22
+Failed DoubleTable (1)
+Checking DoubleRestore at 18:26:22
+Passed DoubleRestore
+Checking DoubleSound at 18:26:29
+Passed DoubleSound
+Checking DoubleCopies at 18:26:36
+Passed DoubleCopies
+Checking DoublePerfect at 18:26:43
+Failed DoublePerfect (1)
+Checking DoubleFirst at 18:26:58
+Passed DoubleFirst
+Checking DoubleEncode at 18:27:05
+Passed DoubleEncode
+Checking DoublePerfect at 18:27:11
+Passed DoublePerfect
+Checking DoubleTable at 18:27:18
+Passed DoubleTable
+Checking DoubleComplete at 18:27:23
+Passed DoubleComplete
+Checking DoubleGames at 18:27:35
+Failed DoubleGames (1)
+Checking EchoEvent at 18:28:53
+Passed EchoEvent
+Checking DoubleGames at 18:29:07
+Passed DoubleGames
+Checking DoubleExport at 18:29:17
+Passed DoubleExport
+Checking EchoLarge at 18:29:54
+Failed EchoLarge (1)
+Checking EchoLarge at 18:30:12
+Passed EchoLarge
+Batch c38 ended
+[heavy] job 1217-251a done: exit 0, peak memory 1.4 GB of 4 GB declared, 0.8 cores on average of 1, 8m44s.

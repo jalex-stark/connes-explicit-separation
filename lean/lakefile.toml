@@ -1,0 +1,20 @@
+name = "connes-explicit-separation"
+version = "0.1.0"
+defaultTargets = ["LeanMipstar"]
+
+# Same options as the project the snapshot was audited in.
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+# Trusted base: the definitions of games and their values (4 modules).
+[[lean_lib]]
+name = "LeanMipstar"
+globs = ["LeanMipstar.Game.Defs", "LeanMipstar.Game.Basic", "LeanMipstar.Game.Valid", "LeanMipstar.Statement"]

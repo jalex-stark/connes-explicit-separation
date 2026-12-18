@@ -1,0 +1,80 @@
+[heavy] job 1217-3344: earlier runs of this command peaked at 4.4 GB, so it holds 5.5 GB of the 10 declared (its limit is still 10 GB)
+[heavy] job 1217-3344 started (10 GB, 1 cores)
+Job 1217-3344 validating scratch/connes/p2logs/kernel20261217T183145955798
+95d9e7930f9084d827ab4e1d05e000567beeec8eed298f4232096c3c6defd99a  scratch/connes/Thom/route.py
+88f3c63678c0628beae93c291f932ecce3a72dd2459db48a57f68f3bcdfbfe6a  scratch/connes/p2logs/kernel20261217T183145955798/Collect.lean
+d7e7b417104a5f5ba690edda23d54af8b6c68097ba7d9d317ce94b8c4ddd1e2e  scratch/connes/p2logs/kernel20261217T183145955798/request.json
+5dbf8d6b92542be0484474d28ade73c871d3ff33d4b84ab188216d6ef6adb5e4  scratch/connes/power_route.py
+c33e669f9aa885d89670881a7b75d1bd3ccd7f034a4192d6eeb3c0407e31d4b1  scratch/connes/Thom/Kernel.lean
+Wrote 94997 constants.
+94997 declarations in union, all edges resolved
+Closed module list. No previous separation, NPA algebra, compactness or attainment.
+From NPA.Correlations: MIPStar.Tsirelson.qc
+MIPStar.Connes.Heat.Bound.first_pair 50377 body 51009 all
+MIPStar.Connes.Heat.Bound.iterate_pair 52478 body 53171 all
+MIPStar.Connes.Heat.Bound.six_pair 52971 body 53707 all
+MIPStar.Connes.Heat.base_tight 54995 body 55731 all
+MIPStar.Connes.Heat.six_tight 55005 body 55741 all
+MIPStar.Connes.Hinge.extract 55897 body 56600 all
+MIPStar.Connes.Hinge.Flux.rigid 61209 body 62077 all
+MIPStar.Connes.Hinge.Flux.denial 61229 body 62098 all
+MIPStar.Connes.Hinge.Flux.no 62080 body 62951 all
+MIPStar.Connes.Hinge.Flux.summary 91801 body 92967 all
+MIPStar.Connes.Hinge.Flux.words 91804 body 92969 all
+MIPStar.Connes.Hinge.Flux.trit 91804 body 92969 all
+MIPStar.Connes.Hinge.Flux.kite 91805 body 92970 all
+MIPStar.Connes.Hinge.Flux.hem 91805 body 92970 all
+MIPStar.Connes.Hinge.Flux.reed 91805 body 92970 all
+MIPStar.Connes.Hinge.Flux.cove 91808 body 92972 all
+MIPStar.Connes.Hinge.Flux.equal 91807 body 92971 all
+MIPStar.Connes.Hinge.Flux.braid 91808 body 92972 all
+MIPStar.Connes.Hinge.Flux.arch 91808 body 92972 all
+MIPStar.Connes.Hinge.Flux.fold 91806 body 92971 all
+MIPStar.Connes.Hinge.Flux.relay 91805 body 92970 all
+MIPStar.Connes.Hinge.Flux.shifted 92035 body 93204 all
+MIPStar.Connes.Hinge.Flux.averaged 92145 body 93315 all
+MIPStar.Connes.Hinge.Flux.low 91807 body 92971 all
+MIPStar.Connes.Hinge.Flux.half_rect 65914 body 66818 all
+MIPStar.Connes.Hinge.Flux.half_sync 65977 body 66881 all
+MIPStar.Connes.Prism.Half.rect_sizes 2683 body 2733 all
+MIPStar.Connes.Prism.Half.sync_sizes 3145 body 3195 all
+MIPStar.Connes.Prism.Half.sync 12045 body 12207 all
+MIPStar.Connes.Echo.zero 14945 body 15130 all
+MIPStar.Connes.Echo.failure 5988 body 6072 all
+MIPStar.Connes.Echo.mirror 15101 body 15289 all
+MIPStar.Connes.Echo.diagonal 21509 body 21780 all
+MIPStar.Connes.Echo.mirrored 22044 body 22289 all
+MIPStar.Connes.Echo.twine 23782 body 24045 all
+MIPStar.Connes.Echo.binary 54392 body 55078 all
+MIPStar.Connes.Echo.concrete 91973 body 93141 all
+MIPStar.Connes.Echo.now 92096 body 93271 all
+MIPStar.Connes.Echo.amplified 92279 body 93458 all
+MIPStar.Connes.Double.Lift.send 52438 body 53115 all
+MIPStar.Connes.Double.Raw.preimage 17660 body 17837 all
+MIPStar.Connes.Double.Middle.along 17778 body 17957 all
+MIPStar.Connes.Double.Middle.link 17772 body 17951 all
+MIPStar.Connes.Double.Middle.replace 52110 body 52804 all
+MIPStar.Connes.Double.Middle.raw 17641 body 17817 all
+MIPStar.Connes.Double.Delivered.back 17805 body 17987 all
+MIPStar.Connes.Double.extract 53065 body 53775 all
+MIPStar.Connes.Double.sound 53242 body 53956 all
+MIPStar.Connes.Double.First.lo 600 body 605 all
+MIPStar.Connes.Double.First.hi 600 body 605 all
+MIPStar.Connes.Double.First.layout 2008 body 2056 all
+MIPStar.Connes.Double.visible 1474 body 1518 all
+MIPStar.Connes.Double.unchanged 5621 body 5703 all
+MIPStar.Connes.Double.transfer 21866 body 22110 all
+MIPStar.Connes.Double.full 51092 body 51732 all
+MIPStar.Connes.Double.First.wins 52568 body 53230 all
+MIPStar.Connes.Double.First.closed 66031 body 66946 all
+MIPStar.Connes.Wheel.tri_exact 13361 body 13541 all
+MIPStar.Connes.Wheel.duo_exact 13618 body 13803 all
+MIPStar.Connes.Wheel.once_row 62083 body 62957 all
+Starting kernel replay 2026-12-17T18:32:46Z
+Reading 2018 project object files as data
+Rechecking 29482 project constants including 24884 theorems
+Importing only Mathlib
+Kernel replay finished
+All 60 roots verified, combined dependencies #[propext, Quot.sound, Classical.choice]
+Every selected declaration reached, with unchanged type and body
+[heavy] job 1217-3344 done: exit 0, peak memory 4.4 GB of 10 GB declared, 1.0 cores on average of 1, 16m12s. Peak was under half of what was declared; declare about 6 GB next time.

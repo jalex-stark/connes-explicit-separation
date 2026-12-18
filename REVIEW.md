@@ -1,0 +1,76 @@
+# Review of the draft
+
+Reviewer: Claude (AI). Date: 2026-12-17. Input: the Codex agent's draft, kept unchanged in `notes/PAPER_DRAFT_ASTRA.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
+
+Every edit to the draft is made by `tools/revise.py`, so `python3 tools/revise.py notes/PAPER_DRAFT_ASTRA.md tools/linkmap.json paper/PAPER.md` reproduces the reviewed text and a diff of the two files shows exactly what changed.
+
+This review is not a referee report. I checked the draft against the Lean sources, the notes and the local copies of the cited preprints, and I recomputed the arithmetic. I did not verify the hard analytic sections line by line, and I ran no Lean builds.
+
+## 1. What I checked and found correct
+
+- **Lean names.** Every declaration named in Appendix A.1 exists in the file it is linked to (two entries, `FluxFit.providesSix` and `Six.good`, are uses, not definitions, and the text says "used here"). `Double.First.closed` reads `Duo.Result small 61 58 590`, and `Duo.Result` unfolds to: valid game, 3 × 3 questions, 61 × 58 answers, 9 weights, `coValue = 1`, `qValue ≤ 1 − (1/2)^590`, `qValue < 1`, and minimality of both question counts over all games with `coValue = 1` and `qValue < 1`. This matches the theorem of §2.
+- **Axioms of the main theorem.** `logs/DoubleGames.log` reports `[propext, Classical.choice, Quot.sound]` for `closed`. This is the authoring agent's log; I read it but did not regenerate it.
+- **No escape hatches in the sources included here.** No `sorry`, `native_decide`, `axiom`, `unsafe`, `implemented_by` or `extern` in `lean/` or `lean-unaudited/`.
+- **The audited snapshot.** The audited sources (`lean/AUDITED.sha256`) are byte-identical to the directory the audit compiled; 386 of them are withheld from the public branch (doubt 18). The audit job record shows exit 0.
+- **Exponent bookkeeping, §5.5.** 920·32 + 6 = 29446; 920·192 + 6·49 = 176934; 160·176934·29446 = 833,599,770,240 ≤ 2^40; 2^28·2^6·2^10·8 = 2^47; 2(206 + 47 + 40) + 4 = 590, and the Lean proof uses 2·206 + 178 = 590; the cut schedule 97 → 111 → 118 → 121 → 123 → 124 = m + 9 for m = 115.
+- **Answer counts and the worked play, §4.3.** 15·4 + 1 = 61 and 14·4 + 2 = 58 against the printed assignment; the five copies of row 0 are at slots 11, 14, 27, 29, 38 and the mirror at Bob's slot 15; the example play (x = y = 0, digits 3,2 and 2,3) passes both squares and lands on old pair (0, 0).
+- **The group, §3.1–3.2.** The consequences drawn from the presentation; the elementary-matrix model including the commutator `[[c,a],[b,d]] = E_12(3e_1 + 3e_2)`; invariance of the boundary L under a, b, c, r and the displaced rotation P; the witness that t⁻¹dt does not preserve L; the switch construction and the sign J.
+- **Spectral-gap algebra, §3.5.** The identity Σ(Q_i + Q_j)² = D² + 3D over the ten pairs and the constant 1 − 4/√19 > 0; the labelling of the six shears and the relation [q, p] = u.
+- **The single cut, §5.4.** The three integral identities, the bound 2‖[U, D]‖, and the polar-part estimate.
+- **Prior-art statements against the local preprint sources.** Gao–Yu–Zhi's matrix size 1,417,152 × 1,889,684 with 4,251,456 incidences; Wang–Zhi's degree-72 polynomial in six self-adjoint variables with trace ≥ 3/4 on matrix contractions and −1 on the group element, and their 3,263-term certificate for Δ² − Δ/6; Gao–Yu–Zhi's synchronous results at 4 and 8 questions and their attribution of the two-answer implication.
+
+## 2. Changes made
+
+1. **Front matter added.** Author placeholders, a status notice, and an abstract. The abstract says which result is audited.
+2. **§2, verification status.** The draft stated the three-question theorem with no qualification. Added a paragraph saying that its Lean proof was compiled only by the agent that wrote it; that the prose proof is complete only for the existence of a gap and quotes Alekseev–Liu–Thom; and that the value 2^−590 rests on two lemmas proved only in Lean.
+3. **§2, companion theorem.** Added the statement of the Clip57 game (150 × 86 questions, 3 × 2 answers, gap 2^−1235) as the independently audited result, with the tolerance of the obstruction it uses (2^−568, from `Crown.no_balanced` in `Clip57.lean`).
+4. **§2, relation to earlier work.** Added. The draft did not cite Ji–Natarajan–Vidick–Wright–Yuen or Coladangelo–Stark, and did not say that C_qa ≠ C_qc was already known. Also states that no literature search was made for the two-question obstruction.
+5. **§2 and §5.5.** Said in three places that the two quantitative lemmas are not proved in prose and are not audited.
+6. **§3.3.** Marked the finite obstruction (5) as checked by the authoring agent only.
+7. **§5.6 and §6.3.** Credited the two-answer implication to Cleve–Høyer–Toner–Watrous and (via Gao–Yu–Zhi's attribution) Yu–Zhi. Replaced "Clip57 gets the sorted answer counts down to their minimum" by the plain statement that two answers for both players is impossible and Clip57 has three and two. Qualified "This completes the proof".
+8. **§6.3.** Marked `Clip57.separation` as the audited statement and noted that the count of 1,546 winning tuples was evaluated in the audit.
+9. **Appendix A.1.** Explained that links into `lean/` are audited modules and links into `lean-unaudited/` are not.
+10. **Appendix A.2, rewritten.** The draft's heading "Independent kernel replay" described a replay run by the authoring agent, and the draft said "the independently checked claim is the concrete game theorem above". Both overstated the checking of the main theorem. The section now opens with a three-level table (independently audited / checked by the authoring agent / paper only) and says what a replay does and does not establish.
+11. **Appendix A.3.** Added entries for Ji et al., Coladangelo–Stark and Cleve et al.; added titles to the four 2026 preprints; said that the line numbers refer to arXiv source files that are not redistributed.
+12. **Appendix A.4, new.** Disclosure of AI use.
+13. **References, new.** A conventional reference list.
+14. **Links.** All links now point into this repository. Links into local copies of other authors' preprint sources were turned into plain text. Two links into the agent's working log were removed.
+15. **LaTeX.** Written from the reviewed Markdown with a converter made for this paper (`tools/md2tex.py`). Equation tags, section numbers and tables follow the Markdown.
+
+16. **After a fresh-context review of the repository:** corrected a sentence that said the repository held the complete audited closure; stated in the paper that no human has checked it and that the auditor was an AI; attributed the Clip57 sizes to `Clip57.sizes` and to the audit's evaluation instead of to `separation`; noted that equality of the nine weights is read from the table, not from the theorem; separated the side results from the main theorem's dependencies in A.2; guarded two `\\`-then-`[` sequences in the LaTeX.
+
+No mathematical statement of the draft was altered other than the items above.
+
+## 3. Remaining doubts
+
+### About what is verified
+
+1. **The main theorem has no independent audit.** Nobody but the authoring agent has compiled `Double.First.closed`. Its closure is 2,742 modules of this project and 876 of the base project, and pulls in many modules that the result cannot need (parallel repetition, for example). It should be trimmed, rebuilt clean and audited the way Clip57 was before the paper is submitted with the three-question theorem as its headline.
+2. **The audit was done by an AI.** No human has read the Lean statement of either theorem against the paper.
+3. **The audit's log is gone.** The job identifier of the clean rebuild (1217-c644) was later reused by an unrelated job, whose log overwrote it. The job record (name `audit-clip57b`, exit 0) survives, and the snapshot matches the audited directory, but the log lines "built 865 of 865" and the axiom printout can no longer be shown. A rerun would restore them.
+4. **Open item from the audit note:** "The finite-quotient sanity check (marked element sent to −1) is unresolved." I do not know what was planned beyond this sentence.
+5. **The trusted base.** `qValue` and `coValue` are defined in `lean/LeanMipstar/Game/`. That `qValue` is the supremum over finite-dimensional tensor-product strategies with arbitrary states and measurements, and `coValue` the commuting-operator supremum, is what the audit confirmed. For this review I read only the top-level definitions (`qValue` is an `sSup` over strategies on finite index types; `coValue` is defined from commuting-operator strategies), not the strategy structures beneath them.
+6. **The rebuild instructions in the README have not been run** in this repository's layout.
+7. **The LaTeX has not been compiled.** No TeX engine was available. `tools/lint_tex.py` finds no unbalanced environments, braces or math delimiters, but that is not a compile.
+
+### About the mathematics in prose
+
+8. **§3.4 (comparison lemma).** I could not verify this argument. It is dense and several steps are stated without proof: the uniformity claims, the choice of lifts commuting exactly with the coordinate algebra, identity (6), and the passage from a mean over Haar unitaries to every unitary. The Lean files `Thom/*` are said to formalize it but are unaudited.
+9. **§3.3 depends on a preprint.** The internality theorem is quoted from Alekseev–Liu–Thom (arXiv 2609.37761). The Lean proof of it here is a port of Gao–Yu–Zhi's formalization and is unaudited. The step from the spectral gap of §3.5 to the hypothesis of that theorem is one short paragraph.
+10. **§5.2–5.4 are proof sketches.** The constants (105ε, 72ε, 345ε, the reading constant 2^28) are quoted from Lean, not derived. A referee will not be able to check §5.2 or the "magic frame" reading of §5.4 from the text alone.
+11. **§4.2 is not self-contained.** The passage from the 41 words to the 41 × 41 table goes through intermediate objects (20 names, 29 cycles, a 51 × 31 table) that are described but not displayed; the reader must take the table from the data file.
+12. **§5.6.** The argument looks right to me, including the summation over a, c with y depending on (a, c). I have not checked whether the two-question statement is already in the literature.
+
+### About citations and claims
+
+13. **The four 2026 preprints** were checked against local copies of their sources. I did not confirm the arXiv identifiers, versions or author lists against arXiv itself. A human should open each one before submission; arXiv and journals treat a wrong reference in an AI-written paper severely.
+14. **Journal details in the reference list** for the pre-2026 papers (Slofstra, Slofstra–Vidick, Cleve et al., Mermin, Peres) are from memory and should be checked.
+15. **The Yu–Zhi result** on two-answer games in the commuting model is cited only through Gao–Yu–Zhi's attribution; the original was not located.
+16. **Novelty.** The paper claims no priority, but a reader will ask what is new relative to Gao–Yu–Zhi's explicit game. The honest answer in the text is: fewer questions, a numerical gap, and the formal statement. Whether a three-question perfect commuting separation is new should be checked by someone who knows the literature.
+17. **"We".** The discovery narrative ("our earlier argument", "we stopped at three") describes the agent's own search. Appendix A.4 says so. A journal may want it rewritten.
+
+### About the repository
+
+18. **386 audited modules are withheld** from the public branch because Gao–Yu–Zhi's formalization, from which they are ported (369 `AltPort` modules) or partly adapted (17 others), has no license. A fresh-context review before publication found the 17: several share lines verbatim with the port. The choice of what to withhold was mechanical (`lean/WITHHELD.md`) and is not a legal judgement; modules that merely cite or call their theorems are published. Until this is resolved neither theorem can be rebuilt by an outsider, which undercuts the main selling point. Asking the authors is the obvious step and has not been done.
+19. **The module prefix `scratch.connes.`** and the names of the agent's modules are unpolished. Renaming would invalidate the audit, so they were left alone.
+20. **The data scripts** need path changes to run in this layout.
