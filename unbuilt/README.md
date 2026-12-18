@@ -2,8 +2,9 @@
 
 Everything here was written and compiled by AI agents inside a larger private
 development, and is reproduced only so that the statements the paper cites can
-be read. **Nothing here has been independently rebuilt or audited, and none of
-it compiles in this repository**: the files import modules that are not
+be read. **Nothing here has been audited, and none of it compiles in this
+repository** (the proof of the main theorem was rebuilt once by a second AI
+from a private tree; see the root README): the files import modules that are not
 included, under their original names (`scratch.connes.…`).
 
 - The files directly in this directory and in `Arch/`, `Binary/`, `Braid/`, `RootSOS/`, `Thom/`,

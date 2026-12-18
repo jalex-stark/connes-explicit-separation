@@ -10,7 +10,7 @@ Two explicit two-player nonlocal games, each with commuting-operator value exact
 
 | | Questions | Answers | Finite-dimensional value | Status of the Lean proof |
 |---|---|---|---|---|
-| Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Independently audited (by an AI) and rebuildable from this repository.** |
+| Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Independently audited (by an AI) before its third-party code was reduced; the reduced proof published here rebuilds from a fresh clone.** |
 | Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−590 | **Checked by the AI that wrote it; rebuilt once by a second AI from private sources. Not audited. Not rebuildable from this repository.** |
 
 Either is an explicit witness that C_qa ≠ C_qc. The comparison below is in the same quantity and the same model throughout (commuting value 1; bound on the supremum over finite-dimensional strategies, equivalently over C_qa).
@@ -31,7 +31,7 @@ The construction, the Lean proofs of both games and the first draft of the paper
 
 | Result | Lean name | Status |
 |---|---|---|
-| Game `C`: `coValue = 1`, `qValue ≤ 1 − (1/2)^1235`; sizes 150 × 86 and 3 × 2; 424 weights, all one; 1,546 winning tuples | `MIPStar.Connes.Clip57.separation`, `Clip57.sizes` | **Kernel-checked, independently audited, rebuildable here.** A reviewer other than the authoring agent rebuilt its whole import closure from source, confirmed that the statement uses the definitions of `qValue` and `coValue` in `LeanMipstar/Game/Defs.lean` with no shadowing, and printed its axioms: `propext`, `Classical.choice`, `Quot.sound`. The reviewer was an AI. The third-party part of the proof was afterwards cut from 369 modules to 89 (plus an 11-module support library) by another AI; the statement and definitions were not touched. The resulting 588 modules are what is here, and they were rebuilt from a fresh clone of this repository: see "Rebuilding". |
+| Game `C`: `coValue = 1`, `qValue ≤ 1 − (1/2)^1235`; sizes 150 × 86 and 3 × 2; 424 weights, all one; 1,546 winning tuples | `MIPStar.Connes.Clip57.separation`, `Clip57.sizes` | **Kernel-checked, independently audited, rebuildable here.** A reviewer other than the authoring agent rebuilt its whole import closure from source, confirmed that the statement uses the definitions of `qValue` and `coValue` in `LeanMipstar/Game/Defs.lean` with no shadowing, and printed its axioms: `propext`, `Classical.choice`, `Quot.sound`. The reviewer was an AI. The third-party part of the proof was afterwards cut from 369 modules to 89 (plus an 11-module support library) by another AI; the statement and definitions were not touched. The resulting 588 modules, with one generated interface module, are what is here, and they were rebuilt from a fresh clone of this repository: see "Rebuilding". |
 | Game `D`: valid game, 3 × 3 questions, 61 × 58 answers, nine weights of one, `coValue = 1`, `qValue ≤ 1 − (1/2)^590`, question counts minimal | `MIPStar.Connes.Double.First.closed` | **Checked in Lean by the authoring agent; rebuilt once by a second AI; not audited; not in this repository's build.** On 18 December 2026 the second AI rebuilt it from source in a clean directory, from a copy of the private sources with unused declarations removed, and printed the statement, the sizes and the same three axioms (`logs/double-rebuild-check.log`). That tree uses an older and larger port of the third-party code than the one published here, so nobody else can repeat the rebuild yet. The cited source files are under `unbuilt/` for reading. |
 | Finite obstruction at tolerance 2^−206 used by `D`; no perfect commuting separation with two questions for either player | `MIPStar.Connes.Hinge.Flux.no`, `MIPStar.Connes.Binary.necessary` | As for `D`: axioms printed in the same rebuild. |
 | Seven further games between the two extremes, for example 17 × 12 questions, 16 × 16 answers, gap 2^−492; and 3 × 3 questions, 58 × 55 answers, gap 2^−620 (paper, Appendix B) | `MIPStar.Connes.Tradeoff.*.closed` | **Lean-checked by the AI agents that wrote them; not independently audited.** A second AI session printed their axioms (the standard three). All rest on an obstruction `Skew.no` (tolerance 2^−196) with the same status. Sources under `unbuilt/tradeoff/`, for reading; not built here. |
@@ -56,7 +56,7 @@ Every check so far was made by an AI system.
 | `PALOMAR.md` | Requirements of the Palomar Registry of Lean-verified mathematics, and what is still missing. |
 | `SUBMISSION.md` | Journal and conference options. Nothing has been submitted anywhere. |
 | `data/` | The table of game `D` (`double_table.txt`), the 41 × 41 test table, the word list, the sum-of-squares certificate, and Python checks written by the authoring agent. |
-| `notes/` | The agent's derivation notes cited by the paper, and its unedited draft. |
+| `notes/` | The agent's derivation notes cited by the paper, and its unedited draft. Links inside them refer to the private layout and do not resolve here. |
 | `tools/` | The scripts that produced the paper from the draft and the Lean tree from the working development. |
 
 ## Rebuilding
@@ -67,7 +67,7 @@ Requirements: `elan`, and about 6 GB of memory per build thread.
 git clone https://github.com/jalex-stark/connes-explicit-separation
 cd connes-explicit-separation
 lake exe cache get      # Mathlib build products
-lake build              # 588 project modules
+lake build              # 589 project modules
 lake env lean Check.lean
 ```
 
@@ -77,9 +77,9 @@ FRESH_CLONE_NOTE
 
 ## How this tree relates to the working development
 
-The proofs were written inside a larger private project whose files import much more than the theorem uses. The public tree was cut out mechanically: the modules in the import closure of the theorem were copied and renamed, and their import lines were rewritten. No declaration was edited. `tools/analysis/README.md` describes the method. The build from a fresh clone is the evidence that nothing needed was lost.
+The proofs were written inside a larger private project whose files import much more than the theorem uses. The public tree was cut out mechanically: the modules in the import closure of the theorem were copied and renamed, and their import lines were rewritten. Relative to the private branch on which the third-party code had already been reduced, no declaration was edited; only import lines and comments changed. `tools/analysis/README.md` describes the method. The build from a fresh clone is the evidence that nothing needed was lost.
 
-The original audit of game `C` (17 December 2026) was of the closure before the third-party code was reduced, 865 modules, in the private project. Its log was overwritten by an unrelated job; the fresh-clone build here is the surviving record of a clean rebuild.
+The original audit of game `C` (17 December 2026) was of the closure before the third-party code was reduced, 865 modules, in the private project. The log of that run was not kept; the fresh-clone build here is the surviving record of a clean rebuild, and it is of the reduced and renamed tree, not of the tree that was audited.
 
 ## Known gaps
 

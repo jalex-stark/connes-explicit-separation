@@ -1,5 +1,3 @@
-[heavy] job 1217-3344: earlier runs of this command peaked at 4.4 GB, so it holds 5.5 GB of the 10 declared (its limit is still 10 GB)
-[heavy] job 1217-3344 started (10 GB, 1 cores)
 Job 1217-3344 validating scratch/connes/p2logs/kernel20261217T183145955798
 95d9e7930f9084d827ab4e1d05e000567beeec8eed298f4232096c3c6defd99a  scratch/connes/Thom/route.py
 88f3c63678c0628beae93c291f932ecce3a72dd2459db48a57f68f3bcdfbfe6a  scratch/connes/p2logs/kernel20261217T183145955798/Collect.lean
@@ -77,4 +75,3 @@ Importing only Mathlib
 Kernel replay finished
 All 60 roots verified, combined dependencies #[propext, Quot.sound, Classical.choice]
 Every selected declaration reached, with unchanged type and body
-[heavy] job 1217-3344 done: exit 0, peak memory 4.4 GB of 10 GB declared, 1.0 cores on average of 1, 16m12s. Peak was under half of what was declared; declare about 6 GB next time.

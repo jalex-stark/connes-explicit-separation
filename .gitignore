@@ -1,5 +1,4 @@
 .lake/
-lean/out/
 *.olean
 *.ilean
 .DS_Store

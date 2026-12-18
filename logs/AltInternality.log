@@ -1,2 +1,2 @@
-Serial heavy job c2, see scratch/connes/p2logs/c2.txt
+Serial batch c2
 'MIPStar.ConnesALT.internality' depends on axioms: [propext, Classical.choice, Quot.sound]

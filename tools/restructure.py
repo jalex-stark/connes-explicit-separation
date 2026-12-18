@@ -122,6 +122,12 @@ def dest(m):
 
 
 interface = set()
+KIT_HEADER = """/- MatrixKit: derived from Gao-Yu-Zhi, explicit-linear-system-game-formalization,
+   https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization
+   commit 714041680d5a7125d0f475d63241e433fce65713.  Rewritten against Mathlib by
+   an AI agent with their files in view; many lines coincide with theirs.  Not
+   independent work.  See third_party/gao-yu-zhi/README.md. -/
+"""
 count = {'port': 0, 'ours': 0, 'base': 0}
 for m in sorted(N):
     text = open(path(m)).read()
@@ -197,6 +203,14 @@ for m in sorted(N):
         assert pt.get('all') or body.count(pt['old']) >= 1, (m, pt['old'])
         assert pt.get('all') or body.count(pt['old']) == 1, (m, pt['old'])
         body = body.replace(pt['old'], pt['new'])
+    if m == KIT or m.startswith(KIT + '.'):
+        # The agent that wrote MatrixKit called it original.  It shares many
+        # lines with the Gao-Yu-Zhi files, so say what it is instead.
+        body = re.sub(r'Original proof', 'Proof', body)
+        body = re.sub(r'\b[Oo]riginal (?=Mathlib-native)', '', body)
+        body = body.replace('single self-contained Mathlib-native proof', 'single Mathlib-native file')
+        assert 'riginal' not in body, m
+        body = KIT_HEADER + body
     p = dest(m)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w').write(body)

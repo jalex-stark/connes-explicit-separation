@@ -1,12 +1,17 @@
+/- MatrixKit: derived from Gao-Yu-Zhi, explicit-linear-system-game-formalization,
+   https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization
+   commit 714041680d5a7125d0f475d63241e433fce65713.  Rewritten against Mathlib by
+   an AI agent with their files in view; many lines coincide with theirs.  Not
+   independent work.  See third_party/gao-yu-zhi/README.md. -/
 module
 
 public import GaoYuZhi.MatrixKit.Extras
 
 /-!
-# MatrixKit.Cheeger — Original Mathlib-native discrete Cheeger, scalar-gap partitions, & corner mixing
+# MatrixKit.Cheeger — Mathlib-native discrete Cheeger, scalar-gap partitions, & corner mixing
 
 Replaces 21 GYZ-derived `AltPort` modules (`FiniteWeightedEnergy` through
-`MatrixScalarMixingError`) with a single self-contained Mathlib-native proof:
+`MatrixScalarMixingError`) with a single Mathlib-native file:
 1. Frame lifting (`matrixFrameLift` & reducing corner frames)
 2. Discrete finite Cheeger inequality (`λ₂ ≥ α²`) and matrix/corner Cheeger
 3. `MatrixScalarGapPartition`, rank-1 refinement, and nonzero filtering

@@ -1,3 +1,8 @@
+/- MatrixKit: derived from Gao-Yu-Zhi, explicit-linear-system-game-formalization,
+   https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization
+   commit 714041680d5a7125d0f475d63241e433fce65713.  Rewritten against Mathlib by
+   an AI agent with their files in view; many lines coincide with theirs.  Not
+   independent work.  See third_party/gao-yu-zhi/README.md. -/
 module
 
 public import Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap
@@ -21,7 +26,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Linear
 /-!
 # MatrixKit.Basic
 
-Original Mathlib-native foundation for finite-dimensional complex matrices:
+Mathlib-native foundation for finite-dimensional complex matrices:
 normalized trace, Hilbert–Schmidt norm (square and rectangular), operator norm,
 unitary metric, Hilbert-space structure on `CMatrix d`, block reindexing,
 mixed operator-to-HS norm, and basic positivity/Cauchy–Schwarz inequalities.

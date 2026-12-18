@@ -1,4 +1,4 @@
-Serial heavy job c38, see scratch/connes/p2logs/c38.txt
+Serial batch c38
 'MIPStar.Connes.Double.First.enoughA' depends on axioms: [propext]
 'MIPStar.Connes.Double.First.enoughB' depends on axioms: [propext]
 'MIPStar.Connes.Double.First.wins' depends on axioms: [propext, Classical.choice, Quot.sound]

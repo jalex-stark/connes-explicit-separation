@@ -9,7 +9,9 @@ cited or built upon here.
 The Lean sources depend on Mathlib (Apache License 2.0), which is fetched by
 lake and is not included here.
 
-The directory third_party/gao-yu-zhi/ is not covered by this file. It holds
+The directory third_party/gao-yu-zhi/ is not covered by this file, and neither
+are the parts of files under Connes/ and unbuilt/ that are taken from the same
+source. It holds
 Lean files ported from, or derived from, Gao, Yu and Zhi's formalization,
 which carries no licence and remains theirs; see the README in that
 directory, which also lists modules under Connes/ that adapt their code.

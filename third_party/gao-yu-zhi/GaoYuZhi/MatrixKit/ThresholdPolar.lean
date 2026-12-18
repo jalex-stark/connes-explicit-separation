@@ -1,11 +1,16 @@
+/- MatrixKit: derived from Gao-Yu-Zhi, explicit-linear-system-game-formalization,
+   https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization
+   commit 714041680d5a7125d0f475d63241e433fce65713.  Rewritten against Mathlib by
+   an AI agent with their files in view; many lines coincide with theirs.  Not
+   independent work.  See third_party/gao-yu-zhi/README.md. -/
 module
 
 public import GaoYuZhi.MatrixKit.Extras
 
 /-!
-# MatrixKit.ThresholdPolar — Original Mathlib-native threshold polar cutoff & coarea
+# MatrixKit.ThresholdPolar — Mathlib-native threshold polar cutoff & coarea
 
-Original proof of the threshold polar factor `matrixThresholdPolar X b` and its
+Proof of the threshold polar factor `matrixThresholdPolar X b` and its
 coarea energy selection theorem `exists_matrixThresholdPolar_energy_le` via
 self-adjoint dilation and signed spectral step integration.
 -/

@@ -1,3 +1,8 @@
+/- MatrixKit: derived from Gao-Yu-Zhi, explicit-linear-system-game-formalization,
+   https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization
+   commit 714041680d5a7125d0f475d63241e433fce65713.  Rewritten against Mathlib by
+   an AI agent with their files in view; many lines coincide with theirs.  Not
+   independent work.  See third_party/gao-yu-zhi/README.md. -/
 module
 
 public import GaoYuZhi.MatrixKit.Basic
@@ -10,7 +15,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 /-!
 # MatrixKit.Projections
 
-Original Mathlib-native proofs for finite-dimensional matrix star projections:
+Mathlib-native proofs for finite-dimensional matrix star projections:
 Loewner order characterization, eigenvalues, rank-trace identities, intermediate-rank
 projections, spectral support and pseudoinverse, frames and partial isometries,
 orthogonal completion/exclusion/retained blocks, positive-part trace variational
