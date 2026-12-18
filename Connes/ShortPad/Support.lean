@@ -30,6 +30,8 @@ variable (t : Data m I)
 def room (i : t.S) : Big m t.S :=
   lift (t.block i) + spare i * (spare i)ᴴ
 
+theorem spare_full (i : t.S) : (spare i)ᴴ * spare i = 1 := full _
+
 theorem orth₁ (i : t.S) : (base t)ᴴ * spare i = 0 := away (by simp)
 theorem orth₂ (i : t.S) : (spare i)ᴴ * base t = 0 := away (by simp)
 theorem orth₃ (i j : t.S) (h : i ≠ j) : (spare i)ᴴ * spare j = 0 := away (by simpa)
@@ -42,7 +44,7 @@ theorem room_base (i : t.S) : room t i * base t = base t * t.block i := by
 theorem room_spare (i : t.S) : room t i * spare i = spare i := by
   change (base t * t.block i * (base t)ᴴ + spare i * (spare i)ᴴ) * spare i = _
   rw [Matrix.add_mul,Matrix.mul_assoc _ (base t)ᴴ,orth₁,Matrix.mul_zero,
-    Matrix.mul_assoc _ (spare i)ᴴ,full,Matrix.mul_one,zero_add]
+    Matrix.mul_assoc _ (spare i)ᴴ,spare_full,Matrix.mul_one,zero_add]
 
 theorem room_other (i j : t.S) (h : i ≠ j) : room t i * spare j = 0 := by
   change (base t * t.block i * (base t)ᴴ + spare i * (spare i)ᴴ) * spare j = _

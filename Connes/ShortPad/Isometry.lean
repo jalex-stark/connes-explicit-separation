@@ -38,7 +38,7 @@ theorem crop_column : (base t)ᴴ * column a i = a.x i := by
 
 theorem spare_column : (spare i)ᴴ * column a i = missing a i := by
   rw [column,Matrix.mul_add,← Matrix.mul_assoc,orth₂,Matrix.zero_mul,← Matrix.mul_assoc,
-    full,Matrix.one_mul,zero_add]
+    spare_full,Matrix.one_mul,zero_add]
 
 theorem gram_column : (column a i)ᴴ * column a i = a.src i := by
   conv_lhs => lhs; rw [column]
