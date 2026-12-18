@@ -1,12 +1,12 @@
 module
 
-public import GaoYuZhi.Interface
+public import Connes.GyzInterface
 
 /-!
 # Spectral pairs capable of crossing an interval
 
 We adapt the restricted coarea argument from Gao–Yu–Zhi's
-SpectralRestrictedCoarea in AltPort. For an interval at distance m
+SpectralRestrictedCoarea in ThomGame.Analysis. For an interval at distance m
 from both endpoints, any crossing must either separate two noticeably
 different eigenvalues or use an eigenvalue far from both 0 and 1.
 This retains the square of the distance to the comparison projection.
@@ -15,7 +15,7 @@ This retains the square of the distance to the comparison projection.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort MeasureTheory Set
+open ThomGame.Analysis MeasureTheory Set
 open scoped BigOperators
 
 variable {m a b x y : ℝ}

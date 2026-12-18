@@ -1,10 +1,13 @@
-import Connes.Accel.Source
-import Connes.Accel.Cost
+module
 
+public import Connes.Accel.Source
+public import Connes.Accel.Cost
+
+@[expose] public section
 /-! Explicit aggregate cost of all weighted tests with ten phases.
 The factor 720 is 24² + 12² for the powers and the shears. -/
 namespace MIPStar.Connes.Accel.Raw
-open AltPort Crown Crown.Grid Weighted
+open ThomGame.Analysis Crown Crown.Grid Weighted
 
 variable {d : ℕ} {B : Base d} {D : CMatrix d} {ε θ : ℝ}
 

@@ -1,5 +1,8 @@
-import Connes.Accel.Coefficients
+module
 
+public import Connes.Accel.Coefficients
+
+@[expose] public section
 /-! Transport by mean absolute endpoint error. The zero-count case
 is exact and disappears before the Cauchy–Schwarz bound. -/
 namespace MIPStar.Connes.Accel

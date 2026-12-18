@@ -1,5 +1,8 @@
-import Connes.ShortPole.Links
+module
 
+public import Connes.ShortPole.Links
+
+@[expose] public section
 /-!
 # Distinct eigendirections
 
@@ -11,8 +14,8 @@ orthonormal eigenbasis even when an eigenvalue is repeated.
 -/
 namespace MIPStar.Connes.ShortPole
 
-open AltPort Bands
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Bands
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

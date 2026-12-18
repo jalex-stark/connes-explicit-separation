@@ -1,7 +1,10 @@
-import Connes.Snap.Distance
-import Connes.Snap.Timeline
-import Connes.CapPrice.Weighted
+module
 
+public import Connes.Snap.Distance
+public import Connes.Snap.Timeline
+public import Connes.CapPrice.Weighted
+
+@[expose] public section
 /-!
 # A model on the smoothed tests
 
@@ -10,9 +13,9 @@ at most w.root. The compressed algebra has uniformly small energy.
 -/
 namespace MIPStar.Connes.Snap
 
-open AltPort Crown Terminal Matrix
+open ThomGame.Analysis Crown Terminal Matrix
 open Padding (size size_pos L basic)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m}
 variable {w : Window} {r : Plan} {g u : ℝ}

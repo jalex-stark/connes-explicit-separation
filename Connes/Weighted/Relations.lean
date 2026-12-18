@@ -1,11 +1,14 @@
-import Connes.Weighted.Measured
+module
 
+public import Connes.Weighted.Measured
+
+@[expose] public section
 /-! Weighted group rewrites for the order-three rotations and the
 centralities of opposite generator pairs. -/
 
 namespace MIPStar.Connes.Weighted
 
-open Crown ConnesSeven AltPort
+open Crown ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {D : CMatrix d} {x y z : UnitaryMatrix d} {α β : ℝ}
 

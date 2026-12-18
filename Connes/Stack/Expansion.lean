@@ -1,13 +1,16 @@
-import Connes.Stack.Transport
-import Connes.Stack.Scale
+module
 
+public import Connes.Stack.Transport
+public import Connes.Stack.Scale
+
+@[expose] public section
 /-! FINITE2 §5, equation (14) with normalization by the column dimension m.
 The hypotheses are exactly the projection and expansion fields of the cover.
 The error is later multiplied by m/d when returning to original normalization. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ}

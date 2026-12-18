@@ -1,5 +1,8 @@
-import Connes.AltStatement
+module
 
+public import Connes.AltStatement
+
+@[expose] public section
 /-! ALT, arXiv:2609.37761v2, pre:lazy-markov and pre:energy.
 The real trace pairing is used throughout. -/
 namespace MIPStar.ConnesALT

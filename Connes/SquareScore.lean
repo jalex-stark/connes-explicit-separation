@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! LINEAR §2. Relate a bound on the score to a bound on every losing
 event, and prove the converse statement at zero loss. -/
 namespace MIPStar.Connes.Square
@@ -47,7 +50,7 @@ theorem event_le (hG : G.total ≠ 0) (hp : p.IsProb) (x : X) (y : Y) (a : A) (b
   apply mul_le_mul_of_nonneg_left _ (G.μ_nonneg _ _)
   have h := at_le (f := fun a b => if G.V x y a b then 0 else p x y a b)
     (fun i j => ite_nonneg le_rfl (hp.nonneg _ _ i j)) a b
-  simpa only [bad,Bool.false_eq_true,if_false] using h
+  simpa only [missProb,bad,Bool.false_eq_true,ite_false] using h
 
 theorem perfect_score (hG : G.total ≠ 0) (hp : p.IsProb)
     (h : ∀ x y, 0 < G.w x y → ∀ a b, G.V x y a b = false → p x y a b = 0) :

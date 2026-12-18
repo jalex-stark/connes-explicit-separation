@@ -19,8 +19,8 @@ because the original smoother need not be self-adjoint.
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {b : ℝ}
 

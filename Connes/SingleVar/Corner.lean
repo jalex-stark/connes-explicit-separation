@@ -1,6 +1,9 @@
-import Connes.FreshGap.Retrieval
-import Connes.UnitBill.Double
+module
 
+public import Connes.FreshGap.Retrieval
+public import Connes.UnitBill.Double
+
+@[expose] public section
 /-!
 # Charge a missing corner by one variance
 
@@ -10,7 +13,7 @@ The discarded complement appears once on each side of the inequality.
 -/
 namespace MIPStar.Connes.SingleVar
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel cap cap_pos diagonal_bound)
 open Ramp (twice)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

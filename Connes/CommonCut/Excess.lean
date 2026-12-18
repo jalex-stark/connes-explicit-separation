@@ -1,6 +1,9 @@
-import Connes.FaceTest.Integral
-import Connes.CommonCut.Probe
+module
 
+public import Connes.FaceTest.Integral
+public import Connes.CommonCut.Probe
+
+@[expose] public section
 /-!
 # The excess of a recovered image on a low-rank subspace
 
@@ -11,7 +14,7 @@ The remaining 2/5 pays for both leakage tests together.
 -/
 namespace MIPStar.Connes.CommonCut
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open FaceTest (integrated)
 open Wide (outside outside_proj)
 open Refine (Channel)

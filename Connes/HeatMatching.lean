@@ -1,24 +1,27 @@
-import Connes.HeatApply
-import Connes.ShortWalk.Moment
-import Connes.Orbit.Anticommuting
-import Connes.SixThermal
-import Connes.Accel.Ledger
-import Connes.Accel.SumPath
-import Connes.Accel.Controls
-import Connes.CascadeIterate
-import Connes.FiveSharp.Five
-import Connes.ShearSharp.Final
-import Connes.CascadeRun
-import Connes.Weighted.Advance
-import Connes.Accel.Sharp
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
-import Connes.Accel.Fee
+module
 
+public import Connes.HeatApply
+public import Connes.ShortWalk.Moment
+public import Connes.Orbit.Anticommuting
+public import Connes.SixThermal
+public import Connes.Accel.Ledger
+public import Connes.Accel.SumPath
+public import Connes.Accel.Controls
+public import Connes.CascadeIterate
+public import Connes.FiveSharp.Five
+public import Connes.ShearSharp.Final
+public import Connes.CascadeRun
+public import Connes.Weighted.Advance
+public import Connes.Accel.Sharp
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+public import Connes.Accel.Fee
+
+@[expose] public section
 /-! HEAT §6. Feed the paired estimates to the two matching arguments. -/
 namespace MIPStar.Connes.Heat
 open Terminal (Profile Provides)
-open AltPort Crown
+open ThomGame.Analysis Crown
 open ShortWalk (power)
 variable {precision : ℕ} {a : ℝ} {p : Profile} {r : ℕ}
 

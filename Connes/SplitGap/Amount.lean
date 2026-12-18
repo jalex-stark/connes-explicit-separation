@@ -1,15 +1,18 @@
-import Connes.SplitGap.Test
-import Connes.FullCap.Amount
-import Connes.TallGap.Amount
-import Connes.Radius.Transport
-import Connes.Radius.Bills
+module
 
+public import Connes.SplitGap.Test
+public import Connes.FullCap.Amount
+public import Connes.TallGap.Amount
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+
+@[expose] public section
 /-! Bound a whole family of positive half-rank tests on the stack.
 The unscaled bound is normalized by d. Use the explicit aspect ratio in FullCap. -/
 
 namespace MIPStar.Connes.SplitGap
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open TallGap (bounded Tuned)
 open Radius (lift lift_test lift_hs total transfer)
 open Refine (Channel)

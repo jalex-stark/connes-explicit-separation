@@ -1,11 +1,14 @@
-import Connes.Ease.Support
+module
 
+public import Connes.Ease.Support
+
+@[expose] public section
 /-! FINITE2 §7. Only the uniform approximation test pays for the omitted
 summand. Centering the moved algebra keeps the energy test independent of
 the coverage deficit. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

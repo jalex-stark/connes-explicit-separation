@@ -1,5 +1,8 @@
-import Connes.Braid.Pair
+module
 
+public import Connes.Braid.Pair
+
+@[expose] public section
 /-! A specialization of Arch.Concrete retaining the four visible
 input letters and the first shear commutator as well as the lamp. -/
 namespace MIPStar.Connes.Braid

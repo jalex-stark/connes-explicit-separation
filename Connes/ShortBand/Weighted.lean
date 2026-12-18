@@ -1,5 +1,8 @@
-import Connes.ShortBand.Heat
+module
 
+public import Connes.ShortBand.Heat
+
+@[expose] public section
 /-!
 # Repricing the greedy matching
 
@@ -8,9 +11,9 @@ The short radius uses just 9/8 times the original defect. Its
 weight and the trace of the discarded vertices are exclusive.
 -/
 namespace MIPStar.Connes.ShortBand
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

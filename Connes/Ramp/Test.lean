@@ -24,7 +24,7 @@ and the idempotence error on J²p. Apply Young before summing.
 @[expose] public section
 namespace MIPStar.Connes.Ramp
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

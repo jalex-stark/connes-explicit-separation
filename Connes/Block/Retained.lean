@@ -1,6 +1,9 @@
-import Connes.Block.Deviation
-import Connes.DriftFlow
+module
 
+public import Connes.Block.Deviation
+public import Connes.DriftFlow
+
+@[expose] public section
 /-! The rectangular retained masses and their adjoint ratio, NORMALIZATION.md (3).
 The two input and output central projections belong to the same resolution. -/
 namespace MIPStar.Connes.Block

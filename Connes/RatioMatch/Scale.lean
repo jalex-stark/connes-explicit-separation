@@ -1,8 +1,11 @@
-import Connes.FullCap.Amount
-import Connes.CapPrice.Weighted
-import Connes.Snap.Model
-import Connes.HighClip.Prepare
+module
 
+public import Connes.FullCap.Amount
+public import Connes.CapPrice.Weighted
+public import Connes.Snap.Model
+public import Connes.HighClip.Prepare
+
+@[expose] public section
 /-!
 # The actual aspect ratio of the column
 
@@ -11,7 +14,7 @@ Multiply by √d/√m when testing on the stack and undo that change when
 compressing. Only the fixed floor ρ needs a worst-case dimension bound.
 -/
 namespace MIPStar.Connes.RatioMatch
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open FullCap (price)
 open scoped Matrix.Norms.L2Operator
 noncomputable section

@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! Supported losing outcomes and a common scale for quantitative game bounds.
 The game need not have any questions, any answers, or any weight. -/
 namespace MIPStar.Connes.Binary
@@ -74,7 +77,7 @@ theorem perfect_of_avoids (ht : G.total ≠ 0) (f : X → A) (g : Y → B)
       cases e : G.V x y (f x) (g y) with
       | true => rfl
       | false => exact (h x y ⟨hp,e⟩).elim
-    simp only [hv,if_true,mul_one]
+    simp only [hv,ite_true,mul_one]
 
 theorem co_zero (ht : G.total = 0) : G.coValue = 0 := by
   refine le_antisymm (G.coValue_le le_rfl ?_) G.coValue_nonneg
@@ -90,7 +93,7 @@ theorem charge_nonneg (G : Game X Y A B) (hp : p.IsProb) (x y a b) :
 
 theorem Forbidden.le_charge {x y a b} (h : Forbidden G x y a b)
     (w : Budget G W) (hp : p.IsProb) : p x y a b ≤ W * charge G p x y a b := by
-  rw [charge,h.2,if_neg (by decide : ¬ false = true),← mul_assoc]
+  rw [charge,h.2,ite_eq_right (by decide : ¬ false = true),← mul_assoc]
   exact le_mul_of_one_le_left (hp.nonneg x y a b) (w.scale x y h.1)
 
 /-- The charges sum to at most the loss in the trusted score normalization. -/

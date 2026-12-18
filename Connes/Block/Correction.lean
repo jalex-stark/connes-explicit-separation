@@ -1,5 +1,8 @@
-import Connes.Block.Polar
+module
 
+public import Connes.Block.Polar
+
+@[expose] public section
 /-! A finite averaging argument for the center and the commutant, NORMALIZATION.md §6.
 The unique least-norm center of a family of closed balls is invariant under conjugation.
 The group of algebra unitaries acts on every ball in the family by permuting its centers. -/

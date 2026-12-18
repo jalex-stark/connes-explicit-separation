@@ -14,8 +14,8 @@ Testing the low-cut bound on p ≤ Q gives the precise trace loss 2⁻⁸² τ(p
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {s : ℝ}
 

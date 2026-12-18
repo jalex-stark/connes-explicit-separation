@@ -1,14 +1,17 @@
-import Connes.ThermalPair
-import Connes.Accel.Potential
+module
 
+public import Connes.ThermalPair
+public import Connes.Accel.Potential
+
+@[expose] public section
 /-! THERMAL §7. The quadratic potential used in the source lift
 gives a pairing bound on the same channel, even on arbitrary matrices. -/
 
 namespace MIPStar.Connes.Thermal
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Accel (pot pot_bound pot_heat pot_rotate pot_start)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}
     {V : Fin 6 → UnitaryMatrix d} {G : Fin 9 → UnitaryMatrix d}

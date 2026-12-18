@@ -1,5 +1,8 @@
-import Connes.Sail.Pair
+module
 
+public import Connes.Sail.Pair
+
+@[expose] public section
 /-! The second translation follows the inverse shear in the rotated
 direction. This realizes the new turn without any assumption that the
 original solution group has an extra symmetry. -/

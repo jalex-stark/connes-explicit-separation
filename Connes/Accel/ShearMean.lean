@@ -1,11 +1,14 @@
-import Connes.Accel.EndpointMean
-import Connes.Accel.Path
+module
 
+public import Connes.Accel.EndpointMean
+public import Connes.Accel.Path
+
+@[expose] public section
 /-! A pointwise shear gap with error proportional to the mean
 weighted squared endpoint error of the exact SOS. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Weighted RootSOS RootSOS.Witness ShearSharp Crown FiveSharp Finset
+open ThomGame.Analysis Weighted RootSOS RootSOS.Witness ShearSharp Crown FiveSharp Finset
 open Microstate ConnesRound ConnesALT Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

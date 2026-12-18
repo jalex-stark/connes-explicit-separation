@@ -1,12 +1,15 @@
-import Connes.Accel.ScorePath
-import Connes.Accel.Controls
-import Connes.Accel.Base
+module
 
+public import Connes.Accel.ScorePath
+public import Connes.Accel.Controls
+public import Connes.Accel.Base
+
+@[expose] public section
 /-! From aggregate charges to the same one-block movement as in the
 pointwise argument. The endpoint tests follow from nonnegativity of
 the same sums, with no additional charge. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k m : ℕ} [NeZero d] {B : Base d} {X : CMatrix d} {a : ℝ}
 

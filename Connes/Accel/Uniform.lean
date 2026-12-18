@@ -1,9 +1,12 @@
-import Connes.Accel.Iterate
+module
 
+public import Connes.Accel.Iterate
+
+@[expose] public section
 /-! Direct control of heat paths on operator-norm contractions. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 variable {d h r n : ℕ} {U : Fin h → UnitaryMatrix d} {q : ℝ}
 
 def Global (U : Fin h → UnitaryMatrix d) (q : ℝ) :=

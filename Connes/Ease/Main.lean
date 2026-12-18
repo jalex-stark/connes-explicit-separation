@@ -1,12 +1,15 @@
-import Connes.Ease.Move
-import Connes.Ease.Return
-import Connes.Ease.Shift
+module
 
+public import Connes.Ease.Move
+public import Connes.Ease.Return
+public import Connes.Ease.Shift
+
+@[expose] public section
 /-! FINITE2 §§7–8 at the coarser regularity tolerances, instantiated for
 both the independent lamps and the four-letter presentation. -/
 namespace MIPStar.Connes.Ease
 
-open Crown AltPort ConnesSeven Weighted
+open Crown ThomGame.Analysis ConnesSeven Weighted
 noncomputable section
 
 variable {d : ℕ} {δ η : ℝ}

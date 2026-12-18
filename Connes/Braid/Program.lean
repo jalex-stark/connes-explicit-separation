@@ -1,6 +1,9 @@
-import Connes.Arch.Program
-import Connes.Sail.Lift
+module
 
+public import Connes.Arch.Program
+public import Connes.Sail.Lift
+
+@[expose] public section
 /-! The old and new cycle programs.
 Generated from the chosen signed cycles by generate.py. -/
 namespace MIPStar.Connes.Braid

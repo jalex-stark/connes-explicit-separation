@@ -1,8 +1,11 @@
-import Connes.Weighted.AdaptiveCorner
+module
 
+public import Connes.Weighted.AdaptiveCorner
+
+@[expose] public section
 /-! The normalization loss in the variable-exponent corner. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Weighted FiveSharp
+open ThomGame.Analysis Crown Weighted FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d n m g : ℕ} {P Q : CMatrix d} {B : Base d}

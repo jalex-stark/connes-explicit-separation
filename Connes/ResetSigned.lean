@@ -1,11 +1,14 @@
-import Connes.Remedy.Interface
-import Connes.GyzInterface
+module
 
+public import Connes.Remedy.Interface
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! RESET §1. An exact finite scalar average, with no choice of weights.
 Each block uses a uniform signed permutation of its orthonormal basis. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
+open Matrix Finset ThomGame.Analysis
 noncomputable section
 
 abbrev Signs (α : Type) := (α → Bool) × Equiv.Perm α
@@ -25,7 +28,7 @@ theorem initial (s : Signs α) : (shuffle s)ᴴ * shuffle s = 1 := by
   ext i j
   rw [Matrix.mul_apply]
   simp only [conjTranspose_apply,shuffle,of_apply,apply_ite (star : ℂ → ℂ),star_zero,
-    adj,ite_mul,zero_mul,sum_ite_eq',mem_univ,if_true,Equiv.apply_eq_iff_eq]
+    adj,ite_mul,zero_mul,sum_ite_eq',mem_univ,ite_true,Equiv.apply_eq_iff_eq]
   by_cases h : i = j
   · subst j; simp [pair]
   · simp [h]
@@ -36,7 +39,7 @@ theorem at_entry (A : Matrix α α ℂ) (s : Signs α) (i j : α) :
     ((shuffle s)ᴴ * A * shuffle s) i j =
       entry (s.1 i) * A (s.2 i) (s.2 j) * entry (s.1 j) := by
   simp only [Matrix.mul_apply,conjTranspose_apply,shuffle,of_apply,apply_ite (star : ℂ → ℂ),
-    star_zero,adj,ite_mul,zero_mul,mul_ite,mul_zero,sum_ite_eq',mem_univ,if_true]
+    star_zero,adj,ite_mul,zero_mul,mul_ite,mul_zero,sum_ite_eq',mem_univ,ite_true]
 
 def mixed (A : Matrix α α ℂ) := ∑ s : Signs α, (shuffle s)ᴴ * A * shuffle s
 

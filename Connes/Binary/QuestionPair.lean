@@ -1,7 +1,10 @@
-import Connes.Binary.Effects
-import Connes.Binary.Incidence
-import Connes.Binary.Singleton
+module
 
+public import Connes.Binary.Effects
+public import Connes.Binary.Incidence
+public import Connes.Binary.Singleton
+
+@[expose] public section
 /-! Two questions for one prover suffice to bound the commuting value
 away from one whenever there is no perfect deterministic strategy. -/
 namespace MIPStar.Connes.Binary
@@ -59,7 +62,7 @@ theorem blocked_overlap (w : Budget G W) (ht : G.total ≠ 0) (hn : ¬ Perfect G
       (mass S 0 a + mass S 1 c) := by
   obtain ⟨y,hy⟩ := blocked ht hn a c
   have h := Finset.sum_le_sum (s := Finset.univ) (fun b _ => blocked_term w S a c y b t (hy b))
-  rw [← Finset.mul_sum, ← Complex.re_sum, ← inner_sum, ← ContinuousLinearMap.sum_apply,
+  rw [← Finset.mul_sum, ← Complex.re_sum, ← inner_sum, ← _root_.sum_apply,
     S.bob_sum] at h
   rw [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_add_distrib,
     Finset.sum_add_distrib, corr_sum, corr_sum] at h

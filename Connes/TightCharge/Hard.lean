@@ -1,5 +1,8 @@
-import Connes.Layered.Exclusion
+module
 
+public import Connes.Layered.Exclusion
+
+@[expose] public section
 /-!
 # A hard domain restriction for movement alone
 
@@ -9,7 +12,7 @@ the witnesses to excess movement.
 -/
 namespace MIPStar.Connes.TightCharge
 open Layered (costD envelope sum_envelope factor)
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Pulse (Profile)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

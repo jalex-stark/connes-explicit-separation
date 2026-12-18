@@ -1,9 +1,12 @@
-import Connes.HeatRoot
+module
 
+public import Connes.HeatRoot
+
+@[expose] public section
 /-! HEAT §2. Compare all nineteen displacements both ways.
 Use each adjacent pair except for the wrap, and the nearer end in the other direction. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Crown.Grid Finset
+open ThomGame.Analysis Crown Crown.Grid Finset
 
 variable {d : ℕ} (x : UnitaryMatrix d) (X : CMatrix d) {δ : ℝ}
 
@@ -14,9 +17,9 @@ theorem adjacent :
   have a (n : F) : disp x X^2 ≤ 2*(f n + f (n+1)) + if n = 18 then disp x X^2 else 0 := by
     unfold f
     by_cases h : n = 18
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       linarith only [sq_nonneg (disp (x^n.val) X),sq_nonneg (disp (x^(n+1).val) X)]
-    rw [if_neg h,step n h]
+    rw [ite_eq_right h,step n h]
     have t := disp_mul (x^(n.val+1)) (x^n.val)⁻¹ X
     rw [show x^(n.val+1)*(x^n.val)⁻¹ = x by rw [pow_succ',mul_inv_cancel_right],disp_inv] at t
     linarith only [pow_le_pow_left₀ (disp_pos _ _) t 2,
@@ -25,7 +28,7 @@ theorem adjacent :
   have m : (∑ i, f (i+1)) = ∑ i, f i := Equiv.sum_comp (Equiv.addRight 1) f
   rw [sum_const,card_univ,show Fintype.card F = 19 by decide,nsmul_eq_mul,Nat.cast_ofNat,
     sum_add_distrib,← mul_sum,sum_add_distrib,m] at s
-  simp only [sum_ite_eq',mem_univ,if_true] at s
+  simp only [sum_ite_eq',mem_univ,ite_true] at s
   change 18*disp x X^2 ≤ 4*∑ i, f i
   linarith only [s]
 

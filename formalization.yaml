@@ -1,0 +1,123 @@
+# Human action required before any submission. Replace both person placeholders.
+# Resolve third-party rights, choose a licence and match it to the full root text.
+version: "v0.4"
+project:
+  name: "Three questions per player suffice for a perfect commuting separation"
+  description: >-
+    An explicit nonlocal game with three questions per player, uniform
+    questions and 61 and 58 possible answers has commuting-operator value 1.
+    Its value over all finite-dimensional tensor-product strategies is at most
+    1 - 2^(-590). For any finite game in the same model with commuting value
+    1 and strictly smaller finite-dimensional value, each player needs at
+    least three possible questions. A second game trades more questions
+    (150 and 86) for just three and two answers and guarantees a loss of
+    at least 2^(-1235). Ji, Natarajan, Vidick, Wright and Yuen established
+    the separation of the correlation sets. Our contribution concerns the
+    size and certified gaps of particular witnesses. The construction,
+    formal proofs and accompanying text were produced by AI systems.
+  authors: ["AUTHOR_NAME"]
+  responsible_maintainers: ["RESPONSIBLE_MAINTAINER_NAME"]
+  license: "LICENSE_SPDX_ID"
+classification:
+  arxiv: ["quant-ph", "math.OA"]
+  msc2020: ["81P40", "46L10"]
+sources:
+  - title: "Three questions and a sign that matrices cannot see"
+    type: "original-proof"
+    relationship: "other"
+    location: "paper/PAPER.md"
+    note: "AI-written exposition of this project. No peer review."
+  - title: "An Explicit Counterexample to Tsirelson's Problem via a Linear System Game"
+    authors: ["Minbo Gao", "Tianshi Yu", "Lihong Zhi"]
+    id: "arXiv:2610.10248v2"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "An earlier explicit separation. The associated Lean code is a dependency."
+  - title: "Spectral gap, internality of relative commutants, and non-hyperlinear groups"
+    authors: ["Vadim Alekseev", "Jihao Liu", "Andreas Thom"]
+    id: "arXiv:2609.37761v2"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Background for the group construction and the qualitative argument in the draft."
+  - title: "MIP*=RE"
+    authors: ["Zhengfeng Ji", "Anand Natarajan", "Thomas Vidick", "John Wright", "Henry Yuen"]
+    id: "arXiv:2001.04383v4"
+    type: "paper"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Prior separation via undecidability."
+related_formalizations:
+  - id: "https://github.com/leanhnhe091221-boop/explicit-linear-system-game-formalization"
+    relationship: "builds-on"
+    note: >-
+      Lake pins commit 714041680d5a7125d0f475d63241e433fce65713.
+      Connes.GyzInterface imports matrix analysis directly from ThomGame.Analysis.
+      Some project proofs adapt material from that formalization.
+      See third_party/gao-yu-zhi/README.md for the scope and unresolved licence.
+status:
+  scope: >-
+    These statements concern finite descriptions of games with integer
+    question weights and a Boolean acceptance test. Question weights are
+    normalized by the sum of the in-range weights. Both examples are valid,
+    and each of the nine weights in the first game is one. The two values
+    are suprema over arbitrary finite local dimensions with POVMs, and over
+    commuting POVMs on a common Hilbert space, respectively. The latter
+    space ranges over Type. The comparator checks three statements. The
+    proof library also contains separately stated results outside this set.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: "autonomous"
+      models: ["GPT-6.3"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Developed the construction, wrote the original Lean proofs, searched
+        finite layouts, generated data and drafted the exposition.
+    - method: "agent"
+      models: ["Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Directed the investigation, rebuilt the earlier proofs, audited
+        the companion theorem, reviewed the draft and prepared the LaTeX.
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Integrated the proof sources, ported them to the pinned Lean and
+        Mathlib versions and prepared the comparator declarations.
+  notes: >-
+    A human commissioned and supervised the work. The earlier proof tree
+    underwent AI-assisted dependency reduction. This branch uses the original
+    upstream package instead of that reduced port. See REVIEW.md and PALOMAR.md.
+fidelity:
+  divergences: >-
+    The two existential statements omit the winning tuples. The proof gives
+    concrete witnesses Double.First.small and Clip57.game. The former has an
+    accompanying export in data/double_table.txt. The contents
+    of external files are outside the Lean statements. The numerical bounds
+    are proved in Lean. The prose only sketches parts of those estimates.
+    Minimality concerns the numbers of questions for perfect commuting
+    separations, with no assertion of minimal answer counts or optimal gaps.
+review:
+  status: "agent-reviewed"
+  notes: >-
+    AI review only. The audit of the older companion proof does not cover
+    this port or the main game. No independent human review is recorded.
+alignment:
+  namespace: "MIPStar.Connes"
+  statements:
+    - source: "paper/PAPER.md, section 2, game D"
+      lean: "MIPStar.Connes.three_question_separation"
+      module: "Solution"
+      note: "Double.First.closed and Double.weight"
+    - source: "paper/PAPER.md, section 5.6"
+      lean: "MIPStar.Connes.two_questions_do_not_suffice"
+      module: "Solution"
+      note: "Binary.necessary"
+    - source: "paper/PAPER.md, section 2, game C"
+      lean: "MIPStar.Connes.small_answer_separation"
+      module: "Solution"
+      note: "Clip57.separation and Clip57.sizes"

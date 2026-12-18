@@ -1,9 +1,12 @@
-import Connes.ResidueMove
+module
 
+public import Connes.ResidueMove
+
+@[expose] public section
 /-! RESIDUE §3. Obtain all 25 ordered pairs by exact conjugation of
 representatives and at most two changes of generators. -/
 namespace MIPStar.Connes.Residue
-open Crown Crown.Grid ConnesSeven AltPort
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {a b c r : UnitaryMatrix d} {δ : ℝ}
 

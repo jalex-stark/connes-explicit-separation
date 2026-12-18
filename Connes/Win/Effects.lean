@@ -1,6 +1,9 @@
-import Connes.Win.Basis
-import Connes.Win.Signs
+module
 
+public import Connes.Win.Basis
+public import Connes.Win.Signs
+
+@[expose] public section
 /-! Building the operators in SQUARES.md §2.
 A signed column defines an inclusion of the coefficient space, up to scale.
 The positive effect is this map times its adjoint divided by the squared scale. -/
@@ -19,7 +22,7 @@ def column (s : Face) (v : Fin 4 → G) (x : Fin 4 → ℤ) : K G →L[ℂ] H G 
 
 theorem column_apply (s : Face) (v : Fin 4 → G) (x : Fin 4 → ℤ) (k : Fin 4) (g : G) :
     column s v x (e (k,g)) = ∑ i, (x i : ℂ) • delta s i k (v i * g) := by
-  simp only [column,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,wire_apply]
+  simp only [column,_root_.sum_apply,_root_.smul_apply,wire_apply]
 
 theorem column_adjoint (s : Face) (v : Fin 4 → G) (x : Fin 4 → ℤ)
     (i k : Fin 4) (g : G) :
@@ -31,7 +34,7 @@ theorem column_adjoint (s : Face) (v : Fin 4 → G) (x : Fin 4 → ℤ)
   · rw [inner_smul_left, delta_inner, inner_smul_right, e_inner]
     simp only [map_intCast, true_and, Prod.mk.injEq, eq_inv_mul_iff_mul_eq]
   · intro n _ hn
-    rw [inner_smul_left, delta_inner, if_neg (fun he => hn he.1), mul_zero]
+    rw [inner_smul_left, delta_inner, ite_eq_right (fun he => hn he.1), mul_zero]
   · exact fun h => False.elim (h (mem_univ _))
 
 /-- An effect in an amplified measurement, normalized by the column length squared. -/
@@ -47,7 +50,7 @@ theorem effect_apply (s : Face) (v : Fin 4 → G) (n : ℤ) (x : Fin 4 → ℤ)
     (i k : Fin 4) (g : G) :
     effect s v n x (delta s i k g) = ∑ t,
       ((n : ℂ)⁻¹ * ((x i : ℂ) * x t)) • delta s t k (v t * ((v i)⁻¹ * g)) := by
-  simp only [effect,ContinuousLinearMap.smul_apply,comp_apply,column_adjoint,map_smul,
+  simp only [effect,_root_.smul_apply,comp_apply,column_adjoint,map_smul,
     column_apply,Finset.smul_sum,smul_smul]
 
 theorem effect_R (v : Fin 4 → G) (n : ℤ) (x : Fin 4 → ℤ) (i k : Fin 4) (g : G) :
@@ -80,13 +83,13 @@ theorem effect_sum (s : Face) (v : Fin 4 → G) {n : ℤ} {f : Fin 4 → Fin 4 �
   have hn : (n : ℂ) ≠ 0 := by exact_mod_cast hf.pos.ne'
   apply op_ext s
   intro i k g
-  simp only [ContinuousLinearMap.sum_apply,effect_apply,one_apply]
+  simp only [_root_.sum_apply,effect_apply,one_apply]
   rw [sum_comm]
   simp only [← Finset.sum_smul, ← Finset.mul_sum, gram_cast hf]
   rw [sum_eq_single i]
-  · rw [if_pos rfl, inv_mul_cancel₀ hn, one_smul, mul_inv_cancel_left]
+  · rw [ite_eq_left rfl, inv_mul_cancel₀ hn, one_smul, mul_inv_cancel_left]
   · intro t _ h
-    rw [if_neg h.symm, mul_zero, zero_smul]
+    rw [ite_eq_right h.symm, mul_zero, zero_smul]
   · exact fun h => False.elim (h (mem_univ _))
 
 #print axioms effect_pos

@@ -1,9 +1,12 @@
-import Connes.WideGate
+module
 
+public import Connes.WideGate
+
+@[expose] public section
 /-! DUO §1. Simultaneously transport all 72 compatible outer cells.
 Only an irrelevant sign can depend on the remote outcome. -/
 namespace MIPStar.Connes.Wide
-open Square AltPort Matrix
+open Square ThomGame.Analysis Matrix
 open Win (sign colsign gray)
 open Nine (start times factor factor_norm)
 noncomputable section

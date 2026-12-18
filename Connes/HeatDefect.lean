@@ -1,9 +1,12 @@
-import Connes.ThermalPotential
+module
 
+public import Connes.ThermalPotential
+
+@[expose] public section
 /-! HEAT §1. Treat the whole heat power as one positive quadratic form.
 Its square root controls distance and obeys the triangle inequality. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Thermal
+open ThomGame.Analysis Crown Thermal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

@@ -12,7 +12,7 @@ the bound holds against every test projection, however small its trace.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort Cover
+open ThomGame.Analysis Cover
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d}

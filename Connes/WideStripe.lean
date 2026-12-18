@@ -1,9 +1,12 @@
-import Connes.NineGate
-import Connes.NineBob
+module
 
+public import Connes.NineGate
+public import Connes.NineBob
+
+@[expose] public section
 /-! DUO §1. All outcomes of a column, on the two corners it selects. -/
 namespace MIPStar.Connes.Wide
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign colsign gray side ends)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ}

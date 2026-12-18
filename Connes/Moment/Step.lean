@@ -16,8 +16,8 @@ dependence.
 @[expose] public section
 namespace MIPStar.Connes.Moment
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 universe u
 

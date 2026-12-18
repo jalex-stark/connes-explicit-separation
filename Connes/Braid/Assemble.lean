@@ -1,7 +1,10 @@
-import Connes.Braid.Exact
-import Connes.Braid.Model
-import Connes.Braid.Record
+module
 
+public import Connes.Braid.Exact
+public import Connes.Braid.Model
+public import Connes.Braid.Record
+
+@[expose] public section
 /-! Swap the two roots and the two shear directions by the turn.
 Generated from the chosen signed cycles by generate.py. -/
 namespace MIPStar.Connes.Braid

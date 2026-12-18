@@ -1,13 +1,16 @@
-import Connes.CrownIterate
-import Connes.CrownRelative
-import Connes.CrownRapid
+module
 
+public import Connes.CrownIterate
+public import Connes.CrownRelative
+public import Connes.CrownRapid
+
+@[expose] public section
 /-! Relative smoothing. The numerical error at 1024 repetitions is
 small enough for the existing finite reconstruction theorem. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d h : ℕ} [NeZero d] [NeZero h]
 

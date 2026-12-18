@@ -13,7 +13,7 @@ does not increase rank and discards only a part controlled by the cap.
 @[expose] public section
 namespace MIPStar.Connes.Charge
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m n h : ℕ} {E : Fin n → CMatrix m} {g b : ℝ} {v : Fin h → UnitaryMatrix m}
@@ -30,7 +30,7 @@ theorem repackage (hp : IsStarProjection P) (hx : Test P X) (D : CMatrix m) :
 theorem compress_test (ha : 0 ≤ A) (hp : IsStarProjection P) (he : A*P = A)
     (hx : Test P X) : Test P ((1-high A)*X*(1-high A)) := by
   have h := (high_cap ha).trans (cap_support ha hp he)
-  have hh := (projection_le_iff_mul_eq_right (high_proj ha) hp).mp h
+  have hh := (IsStarProjection.le_iff_mul_eq_right (high_proj ha) hp).mp h
   refine ⟨FineCut.sandwich_pos (high_proj ha).one_sub hx.1,?_,?_⟩
   · rw [←mul_assoc,←mul_assoc,mul_sub P,mul_one,hh,sub_mul,hx.2.1,sub_mul (1:CMatrix m) (high A) X,one_mul]
   · exact (Nat.mul_le_mul_left 2 ((Matrix.rank_mul_le_left ((1-high A)*X) (1-high A)).trans

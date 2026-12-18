@@ -1,12 +1,15 @@
-import Connes.Accel.Phase
-import Connes.Weighted.Advance
+module
 
+public import Connes.Accel.Phase
+public import Connes.Weighted.Advance
+
+@[expose] public section
 /-! The recutting recurrence for a variable strong target m. If i
 is the current exponent, one phase attains every j with
 2j ≤ i + m + 10. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i j m p k l : ℕ} {a : ℝ} {B : Base d} {P Q : CMatrix d}
 

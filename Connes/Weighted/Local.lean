@@ -1,12 +1,15 @@
-import Connes.Weighted.Tests
-import Connes.Weighted.Pointwise
-import Connes.FiveSharp.Final
-import Connes.CrownRelative
+module
 
+public import Connes.Weighted.Tests
+public import Connes.Weighted.Pointwise
+public import Connes.FiveSharp.Final
+public import Connes.CrownRelative
+
+@[expose] public section
 /-! The two pointwise weak gap inequalities on a tested matrix. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown FiveSharp
+open ThomGame.Analysis Crown FiveSharp
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e a : ℝ}
 
 theorem pair_action {x y : UnitaryMatrix d} (hx : IsSelfAdjoint X)

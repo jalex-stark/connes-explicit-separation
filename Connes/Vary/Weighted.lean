@@ -14,7 +14,7 @@ FiniteCheegerPositive, revision 714041680d5a7125d0f475d63241e433fce65713.
 @[expose] public section
 namespace MIPStar.Connes.Vary
 
-open AltPort MeasureTheory
+open ThomGame.Analysis MeasureTheory
 open scoped BigOperators
 
 variable {ι : Type*} [Fintype ι]

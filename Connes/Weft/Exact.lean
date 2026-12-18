@@ -1,6 +1,9 @@
-import Connes.Weft.Layout
-import Connes.Weft.Zero
+module
 
+public import Connes.Weft.Layout
+public import Connes.Weft.Zero
+
+@[expose] public section
 /-! The transferred questions have exactly the old four-outcome row measurements.
 Bob asks only for the two shared signs of each added row. -/
 namespace MIPStar.Connes.Weft
@@ -31,7 +34,7 @@ theorem chosen (hj : j ≠ 1) (hc : ∀ g : G, j*g = g*j) (h : c.Fits j z v)
   obtain ⟨rfl,w⟩ := w
   have u := no_overlap hc _ _ _ _ _ w (common e h)
   simp only [CoStrategy.corr,Sync.both,Trit.potential,Trit.scale,Trit.view,e.1,p,
-    Option.getD_none,rowPot,if_true,u,inner_zero_right,Complex.zero_re]
+    Option.getD_none,rowPot,ite_true,u,inner_zero_right,Complex.zero_re]
 
 def addressOf (s : Layout n l t) :
     Fin (m+t) → Sync.Q n m := fun y =>

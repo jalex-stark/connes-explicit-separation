@@ -1,14 +1,17 @@
-import Connes.HingeSchedule
-import Connes.HingePrice
-import Connes.Accel.Sharp
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
+module
 
+public import Connes.HingeSchedule
+public import Connes.HingePrice
+public import Connes.Accel.Sharp
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+
+@[expose] public section
 /-! HINGE §6. Start with a simultaneous cut for the ordinary
 displacements and both sets of path observations. -/
 namespace MIPStar.Connes.Hinge
 
-open AltPort Crown Weighted FiveSharp Matrix
+open ThomGame.Analysis Crown Weighted FiveSharp Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d k m : ℕ} [NeZero d] {B : Base d} {D : CMatrix d} {θ : ℝ}
 

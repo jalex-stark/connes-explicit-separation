@@ -1,12 +1,15 @@
-import Connes.SixReturn.Reverse
-import Connes.SixReturn.Pad
-import Connes.SixPush
+module
 
+public import Connes.SixReturn.Reverse
+public import Connes.SixReturn.Pad
+public import Connes.SixPush
+
+@[expose] public section
 /-! The six independent unitaries, with a separate coarse tolerance for z.
 No negative relation is transported to the padded coordinates. -/
 namespace MIPStar.Connes.SixReturn
 
-open Crown AltPort ConnesSeven Weighted
+open Crown ThomGame.Analysis ConnesSeven Weighted
 noncomputable section
 
 variable {d : ℕ} {δ η : ℝ} {B : Six d}

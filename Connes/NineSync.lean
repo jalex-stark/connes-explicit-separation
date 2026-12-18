@@ -1,15 +1,18 @@
-import Connes.NineRead
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxRules
-import Connes.Amplify.Table
-import Connes.Amplify.Labels
-import Connes.SquarePrecision
+module
 
+public import Connes.NineRead
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxRules
+public import Connes.Amplify.Table
+public import Connes.Amplify.Labels
+public import Connes.SquarePrecision
+
+@[expose] public section
 /-! NINE §3. Read equality on a whole group of answers at once.
 Two off-diagonal blocks control the mirror cost of one outcome. -/
 namespace MIPStar.Connes.Nine
-open Matrix AltPort Square
+open Matrix ThomGame.Analysis Square
 open Mux (Meter)
 open Win (sign colsign)
 noncomputable section

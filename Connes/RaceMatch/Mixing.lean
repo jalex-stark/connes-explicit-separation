@@ -1,5 +1,8 @@
-import Connes.LiftCut.Regular
+module
 
+public import Connes.LiftCut.Regular
+
+@[expose] public section
 /-!
 # Two different diagonal mixing tolerances
 
@@ -9,8 +12,8 @@ has much smaller error. Use sixteen subintervals to achieve the required decay a
 -/
 namespace MIPStar.Connes.RaceMatch
 
-open Matrix AltPort Crown Terminal Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open Matrix ThomGame.Analysis Crown Terminal Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

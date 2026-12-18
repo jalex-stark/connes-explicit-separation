@@ -1,6 +1,9 @@
-import Connes.ClipQuery
-import Connes.WirePerfect
+module
 
+public import Connes.ClipQuery
+public import Connes.WirePerfect
+
+@[expose] public section
 /-! CLIP §4. The positive certificate associates each question
 with a grouping of one of the original four-outcome measurements. -/
 namespace MIPStar.Connes.Clip

@@ -1,10 +1,13 @@
-import Connes.TerminalProfile
+module
 
+public import Connes.TerminalProfile
+
+@[expose] public section
 /-! TERMINAL §3. A single coefficient on the input energy is
 preserved on pushing a contraction through the partial isometry. -/
 namespace MIPStar.Connes.Terminal
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

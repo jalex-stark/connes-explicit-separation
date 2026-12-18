@@ -1,5 +1,8 @@
-import Connes.ShortBand.Mass
+module
 
+public import Connes.ShortBand.Mass
+
+@[expose] public section
 /-!
 # Compressed matrix entries
 
@@ -8,9 +11,9 @@ need not fill the same initial projection. The missing initial mass
 is accounted for before estimating the line angle.
 -/
 namespace MIPStar.Connes.ShortBand
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

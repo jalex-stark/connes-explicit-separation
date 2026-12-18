@@ -1,10 +1,13 @@
-import Connes.CascadeBudget
+module
 
+public import Connes.CascadeBudget
+
+@[expose] public section
 /-! CASCADE §3. A superlinear gain in the number of correct bits
 when the source tolerance is much smaller than the starting error. -/
 namespace MIPStar.Connes.Cascade
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open Accel (Estimate cost_move)
 
 variable {d h n : ℕ} {Z X Y : CMatrix d} {q e : ℝ}

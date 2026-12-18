@@ -1,11 +1,14 @@
-import GaoYuZhi.Interface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5, condition (16). In Smooth, the ambient dimension m of
 the edited coordinates and the original normalization d are independent. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 
 variable {m h : ℕ}

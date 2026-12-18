@@ -1,9 +1,12 @@
-import Connes.Weighted.Local
+module
 
+public import Connes.Weighted.Local
+
+@[expose] public section
 /-! Averaging at a single tested matrix. Compare CrownTwirlBound. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown ConnesSeven
+open ThomGame.Analysis Crown ConnesSeven
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e s : ℝ}
 
 theorem compare_disp {x y : UnitaryMatrix d}

@@ -1,5 +1,8 @@
-import Connes.Binary.Swap
+module
 
+public import Connes.Binary.Swap
+
+@[expose] public section
 /-! The loss at all outcomes incident to a fixed Alice literal.
 The swapped form gives the analogous decomposition on Bob's side. -/
 namespace MIPStar.Connes.Binary

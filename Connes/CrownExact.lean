@@ -1,6 +1,9 @@
-import Connes.CrownCycle
-import Connes.CrownModel
+module
 
+public import Connes.CrownCycle
+public import Connes.CrownModel
+
+@[expose] public section
 /-! CROWN §1. Exact rows in an arbitrary group with the unsigned
 geometry and the two anticommuting translated lamps. -/
 namespace MIPStar.Connes.Crown

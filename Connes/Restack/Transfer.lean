@@ -1,16 +1,19 @@
-import Connes.Restack.Bridge
-import Connes.Restack.Normalize
-import Connes.CrownReady
+module
 
+public import Connes.Restack.Bridge
+public import Connes.Restack.Normalize
+public import Connes.CrownReady
+
+@[expose] public section
 /-! FINITE2 §5, full two-sign transfer of (16). The channel is applied
 simultaneously to every block, then compressed with the adjoint column.
 Trace preservation is unnecessary for this stage of the transfer. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Twins (amp amp_norm_le liftAction)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d m n h : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}
   {C : OverlapCover U n}

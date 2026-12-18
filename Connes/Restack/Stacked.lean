@@ -1,14 +1,17 @@
-import Connes.Stack.Final
-import Connes.Restack.Cutoff
-import Connes.Restack.Prune
-import Connes.Restack.Edit
+module
 
+public import Connes.Stack.Final
+public import Connes.Restack.Cutoff
+public import Connes.Restack.Prune
+public import Connes.Restack.Edit
+
+@[expose] public section
 /-! FINITE2 §§4–5. From an overlap cover to the cut, pruned, doubled
 tuple, its scalar-gap partition and the original inclusion maps. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Stack (Column build dimension_lower energy_inv)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

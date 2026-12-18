@@ -1,6 +1,9 @@
-import Connes.Bands.Products
-import Connes.Move.Scale
+module
 
+public import Connes.Bands.Products
+public import Connes.Move.Scale
+
+@[expose] public section
 /-!
 # Disjoint copies of the ambient space
 
@@ -10,7 +13,7 @@ additional copy. All estimates use the original trace denominator.
 -/
 namespace MIPStar.Connes.Padding
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
@@ -37,11 +40,11 @@ theorem gram [DecidableEq J] (i j : Option J) :
 
 theorem full (i : Option J) : (slot i)ᴴ * slot i = (1 : CMatrix m) := by
   classical
-  rw [gram,if_pos rfl]
+  rw [gram,ite_eq_left rfl]
 
 theorem away {i j : Option J} (h : i ≠ j) : (slot i)ᴴ * slot j = (0 : CMatrix m) := by
   classical
-  rw [gram,if_neg h]
+  rw [gram,ite_eq_right h]
 
 abbrev L (m : ℕ) (J : Type) [Fintype J] : Column m J := slot none
 

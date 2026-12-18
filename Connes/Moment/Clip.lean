@@ -9,7 +9,7 @@ remainder whose mean square is at most 3/16 times the identity. -/
 @[expose] public section
 namespace MIPStar.Connes.Moment
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {ι : Type*} [Fintype ι] {d : ℕ}

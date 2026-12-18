@@ -1,11 +1,14 @@
-import Connes.Dilate.Blocks
-import GaoYuZhi.Interface
+module
 
+public import Connes.Dilate.Blocks
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Basis changes in SQUARES.md §3 preserve both the projection relations and
 the unnormalized Hilbert–Schmidt norm. -/
 namespace MIPStar.Connes.Dilate
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ]

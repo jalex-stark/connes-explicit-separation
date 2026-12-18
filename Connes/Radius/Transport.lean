@@ -1,5 +1,8 @@
-import Connes.Radius.Covariance
+module
 
+public import Connes.Radius.Covariance
+
+@[expose] public section
 /-! Energy transfer for all tests at once. This refines Stack.Transport
 and its adaptation of Gao–Yu–Zhi, ThomGame Analysis,
 MatrixALTIntertwiningDefect, revision 714041680d5a7125d0f475d63241e433fce65713.
@@ -7,7 +10,7 @@ Multipliers are kept on the right until after the covariance estimate. -/
 
 namespace MIPStar.Connes.Radius
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Stack (left_partial_sq right_partial_sq inverse_norm)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

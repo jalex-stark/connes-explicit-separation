@@ -1,10 +1,13 @@
-import Connes.Relax.Locate
+module
 
+public import Connes.Relax.Locate
+
+@[expose] public section
 /-! The completion from Move.Widen at the coarser tolerances. Enlarging the domain
 by zero columns has no extra cost in the intertwining estimate. -/
 namespace MIPStar.Connes.Relax
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,10 +1,13 @@
-import Connes.CrownPowers
+module
 
+public import Connes.CrownPowers
+
+@[expose] public section
 /-! RESIDUE §1. Keep an actual commutation law as an alternative to two
 centrality laws. We need to sort powers of both signs. -/
 namespace MIPStar.Connes.Residue
 
-open Crown Crown.Grid ConnesSeven AltPort
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y c : UnitaryMatrix d} {δ : ℝ}
 

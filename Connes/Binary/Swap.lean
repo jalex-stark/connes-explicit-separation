@@ -1,5 +1,8 @@
-import Connes.Binary.Base
+module
 
+public import Connes.Binary.Base
+
+@[expose] public section
 /-! Exchanging the two provers. The commuting model uses arbitrary POVMs,
 so the exchange of their products uses the explicit commutation hypothesis. -/
 namespace MIPStar.Connes.Binary

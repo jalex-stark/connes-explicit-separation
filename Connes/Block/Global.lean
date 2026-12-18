@@ -1,5 +1,8 @@
-import Connes.Block.Centers
+module
 
+public import Connes.Block.Centers
+
+@[expose] public section
 /-! From the signed forward errors to total gradients and a reverse signed error. -/
 namespace MIPStar.Connes.Block
 

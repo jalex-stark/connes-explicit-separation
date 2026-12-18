@@ -1,13 +1,16 @@
-import Connes.CrownEnergy
-import GaoYuZhi.Interface
+module
 
+public import Connes.CrownEnergy
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Charge a relation x = y to a positive matrix by the linear functional
 tr((x−y)ᴴ(x−y)X). On a projection this is the squared right-weighted
 error, and on any positive contraction it dominates the squared error. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 noncomputable section

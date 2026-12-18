@@ -1,10 +1,13 @@
-import Connes.SixReturn.Generic
+module
 
+public import Connes.SixReturn.Generic
+
+@[expose] public section
 /-! FINITE2 §8. Generic reverse near-inclusion and propagation to a marked
 commutator. The centralizer input has its own tolerance. -/
 namespace MIPStar.Connes.SixReturn.Control
 
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

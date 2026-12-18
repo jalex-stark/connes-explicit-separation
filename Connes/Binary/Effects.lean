@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! Elementary estimates for general commuting POVMs. No idempotence
 assumption is made on an effect. -/
 namespace MIPStar.Connes.Binary
@@ -66,7 +69,7 @@ variable {X Y A B : Type*} [Fintype A] [Fintype B]
 theorem alice_le_one (S : CoStrategy X Y A B H) (x a) : S.alice x a ≤ 1 := by
   rw [← S.alice_sum x]
   exact Finset.single_le_sum (fun a _ =>
-    (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (S.alice_pos x a)) (Finset.mem_univ a)
+    ContinuousLinearMap.nonneg_iff_isPositive.mpr (S.alice_pos x a)) (Finset.mem_univ a)
 
 theorem joint_bound (S : CoStrategy X Y A B H) (x y a b) :
     (⟪S.alice x a S.ψ,S.bob y b (S.alice x a S.ψ)⟫_ℂ).re ≤ S.corr x y a b :=

@@ -1,12 +1,15 @@
-import Connes.Move.Pad
-import Connes.Block.Corners
-import GaoYuZhi.Interface
+module
 
+public import Connes.Move.Pad
+public import Connes.Block.Corners
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Rectangular contractions for FINITE2.md §7. We use the two Gram inequalities
 to avoid any choice of norm on a rectangular matrix. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

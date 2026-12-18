@@ -13,7 +13,7 @@ using the variance estimate proved in Pulse.Active.
 @[expose] public section
 namespace MIPStar.Connes.Pulse
 
-open AltPort MeasureTheory Set FineCut
+open ThomGame.Analysis MeasureTheory Set FineCut
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} [NeZero h] {m a b : ℝ} {ι : Type*} [Fintype ι]

@@ -1,5 +1,8 @@
-import Connes.Block.Weights
+module
 
+public import Connes.Block.Weights
+
+@[expose] public section
 /-! From finite mean-square error to all contractions, NORMALIZATION.md (2). -/
 namespace MIPStar.Connes.Block
 

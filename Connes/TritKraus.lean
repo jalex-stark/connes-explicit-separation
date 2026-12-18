@@ -1,5 +1,8 @@
-import Connes.TritPad
+module
 
+public import Connes.TritPad
+
+@[expose] public section
 /-! TRIT §4. Each sequence of two projective tests defines a POVM in
 the original tensor model. No commutation within either lab is used. -/
 namespace MIPStar.Connes.Trit

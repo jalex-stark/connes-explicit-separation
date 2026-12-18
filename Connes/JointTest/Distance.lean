@@ -1,12 +1,15 @@
-import Connes.JointTest.Excess
-import Connes.JointTest.Leak
-import Connes.FaceTest.Distance
+module
 
+public import Connes.JointTest.Excess
+public import Connes.JointTest.Leak
+public import Connes.FaceTest.Distance
+
+@[expose] public section
 /-! A geometric lower bound for the distance from a low-rank test
 to a transported positive image, up to its smoothed energy. -/
 namespace MIPStar.Connes.JointTest
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open FaceTest (separation)
 open CommonCut (First Route Schedule excess_apply)
 open Wide (outside outside_proj)

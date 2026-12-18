@@ -1,10 +1,13 @@
-import Connes.SquareFourier
+module
 
+public import Connes.SquareFourier
+
+@[expose] public section
 /-! SQUARES §3.1. The same large corner serves as source and target
 for all words. We only use triangle inequalities for the lower bound. -/
 namespace MIPStar.Connes.Square.Magic
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 noncomputable section
 variable {d k : ℕ} {ε : ℝ} {T : Rect d k}
 

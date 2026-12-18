@@ -1,10 +1,13 @@
-import Connes.Move.Gram
+module
 
+public import Connes.Move.Gram
+
+@[expose] public section
 /-! FINITE2.md §7. The unitalization of the transported corner acts by scalars
 on the unused coordinates. For its algebra laws one only needs membership of ZZ*. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

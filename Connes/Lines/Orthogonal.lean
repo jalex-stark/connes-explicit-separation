@@ -1,9 +1,12 @@
-import Connes.Lines.Witness
+module
 
+public import Connes.Lines.Witness
+
+@[expose] public section
 /-! FINITE2.md §6. Orthogonality on disjoint final supports. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

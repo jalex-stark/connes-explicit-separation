@@ -1,11 +1,14 @@
-import Connes.Snap.Projection
-import Connes.Padding.Fixed
-import Connes.Padding.Distance
-import Connes.ShortPad.Charge
-import Connes.GyzInterface
-import Connes.ShortPad.Residual
-import Connes.CrownMetric
+module
 
+public import Connes.Snap.Projection
+public import Connes.Padding.Fixed
+public import Connes.Padding.Distance
+public import Connes.ShortPad.Charge
+public import Connes.GyzInterface
+public import Connes.ShortPad.Residual
+public import Connes.CrownMetric
+
+@[expose] public section
 /-! Lift the actual input and project to the enlarged algebra. -/
 namespace MIPStar.Connes.Snap
 
@@ -13,7 +16,7 @@ open ShortPad (unit algebra crop_unit unit_mem extra extra_sum)
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)
 open Bands (mass subtract)
-open Matrix AltPort ShortBand Finset
+open Matrix ThomGame.Analysis ShortBand Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

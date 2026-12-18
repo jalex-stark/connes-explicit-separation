@@ -1,11 +1,14 @@
-import Connes.ShortBand.Heat
-import Connes.RaceMatch.Mixing
+module
 
+public import Connes.ShortBand.Heat
+public import Connes.RaceMatch.Mixing
+
+@[expose] public section
 /-! The rectangular conditions for the two finite Markov powers. -/
 namespace MIPStar.Connes.RaceMatch
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

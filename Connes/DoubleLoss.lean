@@ -1,10 +1,13 @@
-import Connes.DoubleRules
-import Connes.DoubleRoute
+module
 
+public import Connes.DoubleRules
+public import Connes.DoubleRoute
+
+@[expose] public section
 /-! DOUBLE §1. Every pair of coarse reports forcing a rejection
 has a small joint amplitude. Use this first on the outer questions. -/
 namespace MIPStar.Connes.Double
-open Square AltPort Finset Crown
+open Square ThomGame.Analysis Finset Crown
 open Mux (coarse_sq)
 open Nine (twice)
 open Mux (Meter)
@@ -48,7 +51,7 @@ theorem decode (hc : corr.IsProb) (hs : 1 - (played w c f g).winProb corr ≤ ti
   split
   · rename_i t
     have e : (played w c f g).V x j a b = false := h _ _ t.1 t.2
-    rw [e,if_neg (by decide)]
+    rw [e,ite_eq_right (by decide)]
   · exact ite_nonneg le_rfl (hc.nonneg _ _ _ _)
 
 namespace Raw

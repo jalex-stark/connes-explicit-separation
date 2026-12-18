@@ -1,10 +1,13 @@
-import Connes.Lines.Pool
+module
 
+public import Connes.Lines.Pool
+
+@[expose] public section
 /-! FINITE2.md §6. Use the actual matching from GYZ.FinitePairMatching.
 The oriented rectangles have pairwise orthogonal initial and final supports. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

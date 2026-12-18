@@ -1,11 +1,14 @@
-import Connes.Accel.Advance
+module
 
+public import Connes.Accel.Advance
+
+@[expose] public section
 /-! Recurrence in the number of rounds. Each recut halves the
 remaining shortfall, consumes 512 heat blocks and spends one binary
 place in the simultaneous price estimates. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i m k : ℕ} [NeZero d] {B : Base d} {P Q : CMatrix d}
 

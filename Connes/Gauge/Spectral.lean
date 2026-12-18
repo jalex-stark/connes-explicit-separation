@@ -8,7 +8,7 @@ and coarea arguments. -/
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {X : CMatrix d}

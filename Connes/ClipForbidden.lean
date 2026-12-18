@@ -1,10 +1,13 @@
-import Connes.ClipRead
+module
 
+public import Connes.ClipRead
+
+@[expose] public section
 /-! CLIP §3. Forbidden comparisons of a reconstructed question are
 small, including comparisons against a selector. -/
 namespace MIPStar.Connes.Clip
 
-open Matrix Square Trit AltPort
+open Matrix Square Trit ThomGame.Analysis
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ : ℝ} {P : Obs d} {H : Obs k}
   {D : Request w} {Q : Bits w k}

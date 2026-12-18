@@ -24,7 +24,7 @@ The variance increases by at most the trace removed.
 @[expose] public section
 namespace MIPStar.Connes.Survey
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

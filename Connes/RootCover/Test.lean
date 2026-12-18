@@ -1,11 +1,14 @@
-import Connes.RootCover.Sylvester
+module
 
+public import Connes.RootCover.Sylvester
+
+@[expose] public section
 /-! A dual certificate for the energy of a square root. The
 anticommutator is self-adjoint for the trace pairing. The positivity
 of the cross term bounds the cost of the skew test. -/
 namespace MIPStar.Connes.RootCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

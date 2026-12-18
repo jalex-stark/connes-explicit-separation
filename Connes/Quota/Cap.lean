@@ -12,7 +12,7 @@ A half-rank estimate with a small gap needs only a factor four.
 @[expose] public section
 namespace MIPStar.Connes.Quota
 
-open AltPort Charge
+open ThomGame.Analysis Charge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m n h : ℕ} {E : Fin n → CMatrix m} {g b : ℝ} {v : Fin h → UnitaryMatrix m}

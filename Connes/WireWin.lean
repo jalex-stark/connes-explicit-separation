@@ -1,6 +1,9 @@
-import Connes.WirePins
-import Connes.TritViews
+module
 
+public import Connes.WirePins
+public import Connes.TritViews
+
+@[expose] public section
 /-! WIRE §2. A sign query is answered with the corresponding two-sided
 box. The label on each side is the exact ratio of the potential values.
 This also permits partial occurrences, for which the unused label comes
@@ -75,7 +78,7 @@ theorem zero_row (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l)
       (effect .R (boxPot j (edgeValue c v x j)) 2
         (edgeVec j (side (some j) b) b) (state l)) = 0
     apply edge_zero h2 hc _ _ _ _ _ _ _ false
-    · simp only [edgeValue,t,rowPot,if_true,Bool.false_eq_true,if_false,one_mul]
+    · simp only [edgeValue,t,rowPot,ite_true,Bool.false_eq_true,ite_false,one_mul]
     · apply gate_signs
       simpa using g
 

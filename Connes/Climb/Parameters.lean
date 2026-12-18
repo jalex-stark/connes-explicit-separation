@@ -19,7 +19,7 @@ the new active-mass estimate used for the energy budget. -/
 @[expose] public section
 namespace MIPStar.Connes.Climb
 
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 
 noncomputable def row (γ : ℝ) := (3/5)*γ⁻¹
 noncomputable def imageBound (γ β : ℝ) := row γ * (16/5*β^2)

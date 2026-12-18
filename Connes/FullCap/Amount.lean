@@ -1,16 +1,19 @@
-import Connes.FreshGap.Bill
-import Connes.FoldBack.Plain
-import Connes.JointTest.Seed
-import Connes.TallGap.Test
-import Connes.TallGap.Amount
-import Connes.Radius.Transport
-import Connes.Radius.Bills
+module
 
+public import Connes.FreshGap.Bill
+public import Connes.FoldBack.Plain
+public import Connes.JointTest.Seed
+public import Connes.TallGap.Test
+public import Connes.TallGap.Amount
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+
+@[expose] public section
 /-! Keep the matrix aspect ratio as an explicit scalar in the charge
 from FreshGap.amount. It cancels when the algebra is compressed. -/
 namespace MIPStar.Connes.FullCap
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 
 open Refine (Channel)
 open TallGap (Tuned)

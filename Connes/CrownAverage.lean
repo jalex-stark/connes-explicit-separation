@@ -1,10 +1,13 @@
-import Connes.CrownHS
+module
 
+public import Connes.CrownHS
+
+@[expose] public section
 /-! FINITE2 §2. Use the average of the nineteen nonnegative powers and of their
 adjoints. The two orientations are exact translations on the finite grid. -/
 namespace MIPStar.Connes.Crown
 
-open Grid AltPort
+open Grid ThomGame.Analysis
 noncomputable section
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ}
 

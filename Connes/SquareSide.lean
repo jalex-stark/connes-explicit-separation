@@ -1,5 +1,8 @@
-import Connes.SquareInference
+module
 
+public import Connes.SquareInference
+
+@[expose] public section
 /-! LINEAR §2. Endpoint and sign conventions in the three matchings. -/
 namespace MIPStar.Connes.Square
 

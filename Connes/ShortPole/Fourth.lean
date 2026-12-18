@@ -1,5 +1,8 @@
-import Connes.QuickMatch.Pooled
+module
 
+public import Connes.QuickMatch.Pooled
+
+@[expose] public section
 /-!
 # Centered fourth moments at the shorter mixing time
 
@@ -12,8 +15,8 @@ eigenvalue defect, even for arbitrarily small defect.
 -/
 namespace MIPStar.Connes.ShortPole
 
-open AltPort Bands
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Bands
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

@@ -1,10 +1,13 @@
-import Connes.ShortWalk.Mix
+module
 
+public import Connes.ShortWalk.Mix
+
+@[expose] public section
 /-! The affine moment argument of Inset with a variable projection
 tolerance and a matching finite radius of the inverse-word orbit. -/
 namespace MIPStar.Connes.ShortWalk
 open Inset (stat stat_norm stat_adj exact_gradient)
-open Matrix Microstate ConnesALT ConnesRound Block AltPort Crown
+open Matrix Microstate ConnesALT ConnesRound Block ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

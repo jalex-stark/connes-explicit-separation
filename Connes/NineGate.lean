@@ -1,9 +1,12 @@
-import Connes.NineReturn
+module
 
+public import Connes.NineReturn
+
+@[expose] public section
 /-! NINE §2. Each compatible projected pair comes from one corner.
 The second-row sign fixes the relative phase of the two contributions. -/
 namespace MIPStar.Connes.Nine
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ} (g : Magic T ε)

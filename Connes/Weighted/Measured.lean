@@ -1,13 +1,16 @@
-import Connes.Weighted.Price
-import Connes.FiveSharp.WeightedNear
+module
 
+public import Connes.Weighted.Price
+public import Connes.FiveSharp.WeightedNear
+
+@[expose] public section
 /-! A comparison with control of both commutators on the original weight.
 These elementary rules account for the suffix cost in the absence of
 right invariance. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown ConnesSeven FiveSharp
+open ThomGame.Analysis Crown ConnesSeven FiveSharp
 
 variable {d : ℕ} {D : CMatrix d} {x y z w : UnitaryMatrix d} {α β : ℝ}
 

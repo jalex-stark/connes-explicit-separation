@@ -1,5 +1,8 @@
-import Connes.LiftCut.Project
+module
 
+public import Connes.LiftCut.Project
+
+@[expose] public section
 /-!
 # Transport a regular algebra under a combined error budget
 
@@ -11,7 +14,7 @@ namespace MIPStar.Connes.LiftCut
 
 open Spare (Recovered perturb root_shift)
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

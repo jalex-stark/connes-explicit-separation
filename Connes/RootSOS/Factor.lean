@@ -1,10 +1,13 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Connes.RootSOS.Check
-import Mathlib.LinearAlgebra.BilinearForm.Basic
-import Mathlib.Algebra.Module.Submodule.LinearMap
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
 
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Connes.RootSOS.Check
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.Algebra.Module.Submodule.LinearMap
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 /-! KAZHDAN.md §2. Positive semidefiniteness of the integer Gram matrix.
 H approximates 16384 times a square root of G - 30 I. Only **exact** integer
 inequalities are used. The diagonal margin 30*16384² equals 120*bias,
@@ -108,15 +111,15 @@ theorem Factor.entry (h : A.Factor) (hb : Positive B) (v : Core → V) (i j : Co
   dsimp only [d, x] at h1
   by_cases e : i = j
   · subst j
-    simp only [if_true] at h1 ⊢
+    simp only [ite_true] at h1 ⊢
     linarith only [h1,h2]
-  · simp only [e, if_false] at h1 ⊢
+  · simp only [e, ite_false] at h1 ⊢
     linarith only [h1,h2]
 
 private theorem diagonal_sum (f : Core → ℝ) :
     (∑ i : Core, ∑ j : Core, if i = j then 240 * (bias : ℝ) * f i else 0) =
       ∑ i : Core, ∑ j : Core, (bias : ℝ) * (f i + f j) := by
-  simp only [sum_ite_eq, mem_univ, if_true, ← mul_sum, sum_add_distrib, sum_const,
+  simp only [sum_ite_eq, mem_univ, ite_true, ← mul_sum, sum_add_distrib, sum_const,
     card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring
 

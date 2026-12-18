@@ -1,9 +1,12 @@
-import Connes.FreshGap.Bill
-import Connes.SplitGap.Numeric
-import Connes.SplitGap.Retrieval
-import Connes.JointTest.Seed
-import Connes.TallGap.Test
+module
 
+public import Connes.FreshGap.Bill
+public import Connes.SplitGap.Numeric
+public import Connes.SplitGap.Retrieval
+public import Connes.JointTest.Seed
+public import Connes.TallGap.Test
+
+@[expose] public section
 /-!
 # Full half-rank test
 
@@ -13,7 +16,7 @@ linear inequality in the variance.
 -/
 namespace MIPStar.Connes.SplitGap
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open FreshGap (bill bill_apply middle_sq)
 open TallGap (Tuned low_rank probe drift)

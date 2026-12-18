@@ -1,5 +1,8 @@
-import Connes.DriftClip
+module
 
+public import Connes.DriftClip
+
+@[expose] public section
 /-! The finite stationary-flow argument of NORMALIZATION.md, §6.
 Indices may include both central block labels and the independent signs. -/
 namespace MIPStar.ConnesDrift

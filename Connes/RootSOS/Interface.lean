@@ -1,6 +1,9 @@
-import Connes.RootSOS.Spec
-import Connes.AltMarkov
+module
 
+public import Connes.RootSOS.Spec
+public import Connes.AltMarkov
+
+@[expose] public section
 /-! KAZHDAN.md §2, finite-matrix tolerances for the signed laws. -/
 namespace MIPStar.Connes.RootSOS
 

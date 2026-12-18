@@ -6,7 +6,7 @@ public import Connes.GyzInterface
 # Projection displacement at an upper-half threshold
 
 Adapted from Gao–Yu–Zhi, ThomGame/Analysis/MatrixSpectralRounding.lean
-at 714041680d5a7125d0f475d63241e433fce65713, via AltPort. Changing
+at 714041680d5a7125d0f475d63241e433fce65713, via ThomGame.Analysis. Changing
 the interval to [1/2,3/4] costs a factor 16 on squared displacement
 and reduces the operator envelope multiplier from three to two.
 -/
@@ -14,7 +14,7 @@ and reduces the operator envelope multiplier from three to two.
 @[expose] public section
 namespace MIPStar.Connes.Pulse
 
-open AltPort Set
+open ThomGame.Analysis Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 theorem step_le (x b s : ℝ) (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1)
@@ -26,14 +26,14 @@ theorem step_le (x b s : ℝ) (hb₀ : 0 ≤ b) (hb₁ : b ≤ 1)
     have hx₂ : 0 ≤ 16 * x ^ 2 - 1 := by nlinarith
     have h₁ := mul_nonneg hx₂ (sub_nonneg.mpr hb₁)
     have h₂ := mul_nonneg (sq_nonneg (1 - x)) hb₀
-    simp only [spectralStep, if_pos hx, one_pow, sub_self, zero_pow (by decide : 2 ≠ 0),
+    simp only [spectralStep, ite_eq_left hx, one_pow, sub_self, zero_pow (by decide : 2 ≠ 0),
       zero_mul, add_zero, one_mul]
     nlinarith
   · have hx₁ : x ≤ 3 / 4 := (le_of_not_ge hx).trans hs.2
     have hx₂ : 0 ≤ 16 * (1 - x) ^ 2 - 1 := by nlinarith
     have h₁ := mul_nonneg hx₂ hb₀
     have h₂ := mul_nonneg (sq_nonneg x) (sub_nonneg.mpr hb₁)
-    simp only [spectralStep, if_neg hx, zero_pow (by decide : 2 ≠ 0),
+    simp only [spectralStep, ite_eq_right hx, zero_pow (by decide : 2 ≠ 0),
       zero_mul, zero_add, sub_zero, one_pow, one_mul]
     nlinarith
 
@@ -54,7 +54,7 @@ theorem round_le (hX : Matrix.IsHermitian X) (hP : IsStarProjection P)
     hsNorm (matrixSpectralCut X s - P) ^ 2 ≤ 16 * hsNorm (X - P) ^ 2 := by
   let V : UnitaryMatrix d := hX.eigenvectorUnitary
   let Q : CMatrix d := matrixUnitaryConjugation V⁻¹ P
-  have hQ : IsStarProjection Q := mapStarProjection hP (Unitary.conjStarAlgAut ℂ (CMatrix d) V⁻¹)
+  have hQ : IsStarProjection Q := IsStarProjection.map hP (Unitary.conjStarAlgAut ℂ (CMatrix d) V⁻¹)
   have heX : matrixUnitaryConjugation V⁻¹ X = Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ)) :=
     hX.conjStarAlgAut_star_eigenvectorUnitary
   have heS : matrixUnitaryConjugation V⁻¹ (matrixSpectralCut X s) =

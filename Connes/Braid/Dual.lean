@@ -1,5 +1,8 @@
-import Connes.Braid.Twist
+module
 
+public import Connes.Braid.Twist
+
+@[expose] public section
 /-! The unsigned relators on the opposite shear coordinate. -/
 namespace MIPStar.Connes.Braid
 

@@ -1,13 +1,16 @@
-import Connes.SlopeCut.Coarea
+module
 
+public import Connes.SlopeCut.Coarea
+
+@[expose] public section
 /-!
 # A common spectral cut for a family of positive contractions
 
-The spectral weights are the ones of AltPort.MatrixSpectralCut.
+The spectral weights are the ones of ThomGame.Analysis.MatrixSpectralCut.
 The two marginals give the variance term exactly.
 -/
 namespace MIPStar.Connes.SlopeCut
-open AltPort MeasureTheory Set
+open ThomGame.Analysis MeasureTheory Set
 open Pulse (variance variance_eq)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

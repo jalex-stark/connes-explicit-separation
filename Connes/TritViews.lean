@@ -1,6 +1,9 @@
-import Connes.TritShadow
-import Connes.FiniteGrouping
+module
 
+public import Connes.TritShadow
+public import Connes.FiniteGrouping
+
+@[expose] public section
 /-! TRIT §5. The commuting strategy first measures an ordinary four-way
 row or column and then reports the designated part of its outcome. -/
 namespace MIPStar.Connes.Trit

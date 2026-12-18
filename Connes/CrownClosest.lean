@@ -1,11 +1,14 @@
-import Connes.CrownHeat
+module
 
+public import Connes.CrownHeat
+
+@[expose] public section
 /-! FINITE2 §2. A quantitative replacement for uniqueness of the nearest
 invariant vector. This is where one-sided compression is used on test matrices. -/
 
 namespace MIPStar.Connes.Crown
 
-open AltPort Finset
+open ThomGame.Analysis Finset
 
 noncomputable section
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {x : UnitaryMatrix d}

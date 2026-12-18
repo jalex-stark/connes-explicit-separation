@@ -1,7 +1,10 @@
-import Connes.SignWalk.Return
-import Connes.Orbit.Anticommuting
-import Connes.SixThermal
+module
 
+public import Connes.SignWalk.Return
+public import Connes.Orbit.Anticommuting
+public import Connes.SixThermal
+
+@[expose] public section
 /-!
 # The marked tests with arbitrary auxiliary smoothing error
 
@@ -11,7 +14,7 @@ two ordinary readiness witnesses at the stated tolerance are needed.
 namespace MIPStar.Connes.SignWalk
 open ShortWalk (power reach moment Tested second_moment)
 
-open Crown AltPort ConnesSeven Weighted
+open Crown ThomGame.Analysis ConnesSeven Weighted
 open LowWalk (six base)
 open Terminal (Profile Regular Provides)
 variable {precision : ℕ}

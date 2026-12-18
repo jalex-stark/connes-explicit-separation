@@ -1,6 +1,9 @@
-import Connes.CrownTuned
-import Connes.WordPush.Blend
+module
 
+public import Connes.CrownTuned
+public import Connes.WordPush.Blend
+
+@[expose] public section
 /-!
 # An averaging lemma preserving midpoint-closed tests
 
@@ -9,7 +12,7 @@ single orbit length works for every test on the operator unit ball.
 -/
 namespace MIPStar.Connes.WordPush
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

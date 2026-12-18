@@ -1,5 +1,8 @@
-import Connes.FiveSharp.Shift
+module
 
+public import Connes.FiveSharp.Shift
+
+@[expose] public section
 /-!
 # Quadratic transport of the residual inequalities
 
@@ -10,7 +13,7 @@ pointwise estimates for the existing Heisenberg lift.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort
+open Crown Crown.Grid ThomGame.Analysis
 noncomputable section
 
 theorem pair_transfer {e a b s t l r : ℝ} (ha : Link e a s) (hb : Link e b t)

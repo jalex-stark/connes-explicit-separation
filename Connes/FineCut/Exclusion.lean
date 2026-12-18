@@ -1,7 +1,7 @@
 module
 
 public import Connes.FineCut.Envelope
-public import GaoYuZhi.Interface
+public import Connes.GyzInterface
 
 /-!
 # Uniform exclusion for the entire correction chain
@@ -15,7 +15,7 @@ for the upper bounds gives the required simultaneous control.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 set_option exponentiation.threshold 2048

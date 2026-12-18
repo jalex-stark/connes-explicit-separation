@@ -1,13 +1,16 @@
-import Connes.Dilate.Naimark
-import Connes.Dilate.Rect
-import Connes.Dilate.Reindex
+module
 
+public import Connes.Dilate.Naimark
+public import Connes.Dilate.Rect
+public import Connes.Dilate.Reindex
+
+@[expose] public section
 /-! SQUARES.md §3, from arbitrary trusted quantum strategies to exact
 rectangular models. Every correlation entry, including zero entries, is preserved.
 Neither the strategy nor the state is required to be synchronous or tracial. -/
 namespace MIPStar.Connes.Dilate
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 variable {A B ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]

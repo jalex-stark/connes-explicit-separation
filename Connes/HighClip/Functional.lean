@@ -1,10 +1,13 @@
-import Connes.HighClip.Saturate
+module
 
+public import Connes.HighClip.Saturate
+
+@[expose] public section
 /-! Truncated inversion at height 15/16. This is the bounded
 functional-calculus comparison of LiftCut at a higher cutoff. -/
 namespace MIPStar.Connes.HighClip
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Move (Small)
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

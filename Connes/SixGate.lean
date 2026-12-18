@@ -1,11 +1,14 @@
-import Connes.Weighted.Final
-import Connes.CrownWitness
+module
 
+public import Connes.Weighted.Final
+public import Connes.CrownWitness
+
+@[expose] public section
 /-! RELATIVE §4. The split cut accepts exactly the signed certificate
 already extracted from the finite strategy. The norm excludes zero size. -/
 namespace MIPStar.Connes.Weighted
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 noncomputable section
 
 theorem rows_ne {d k : ℕ} {T : Matrix (Fin d) (Fin k) ℂ} (h : rectHSNorm 1 T = 1) :

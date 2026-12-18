@@ -1,12 +1,15 @@
-import Connes.SchurCut.Reserve
-import Connes.CommonCut.Reserve
-import Connes.TallGap.Stacked
-import Connes.Pulse.Pair
+module
 
+public import Connes.SchurCut.Reserve
+public import Connes.CommonCut.Reserve
+public import Connes.TallGap.Stacked
+public import Connes.Pulse.Pair
+
+@[expose] public section
 /-! Strengthen the initial family while retaining the original obstruction. -/
 namespace MIPStar.Connes.SchurCut
 
-open AltPort
+open ThomGame.Analysis
 open CommonCut (first obstruction)
 open JointTest (Repels Approved distance)
 open HalfStack (Stacked)

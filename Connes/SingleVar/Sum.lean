@@ -1,5 +1,8 @@
-import Connes.SingleVar.Corner
+module
 
+public import Connes.SingleVar.Corner
+
+@[expose] public section
 /-!
 Apply the single-variance argument on an arbitrary subpartition.
 The two idempotence terms are charged on the inputs and their trace
@@ -7,7 +10,7 @@ adjoints. Scaling profiles as in Refine.Variance requires no estimate
 on the number of blocks.
 -/
 namespace MIPStar.Connes.SingleVar
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open FreshGap (middle first_pair)
 open Ramp (twice)

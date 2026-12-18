@@ -1,16 +1,19 @@
-import Connes.SplitGap.Stacked
-import Connes.SingleVar.Scale
-import Connes.JointTest.Seed
-import Connes.CommonCut.Reserve
-import Connes.TallGap.Stacked
-import Connes.Pulse.Pair
-import Connes.RootFlux.Energy
-import Connes.SchurCut.Advance
+module
 
+public import Connes.SplitGap.Stacked
+public import Connes.SingleVar.Scale
+public import Connes.JointTest.Seed
+public import Connes.CommonCut.Reserve
+public import Connes.TallGap.Stacked
+public import Connes.Pulse.Pair
+public import Connes.RootFlux.Energy
+public import Connes.SchurCut.Advance
+
+@[expose] public section
 /-! A common-cut stack for arbitrary paired channels. All numerical
 parameters are separated from the construction of the smoother. -/
 namespace MIPStar.Connes.SchurCut
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open Refine (Channel)
 open HalfStack (Stacked)
 open SplitGap (Fits before stacked)

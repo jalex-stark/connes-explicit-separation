@@ -1,11 +1,14 @@
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxTrace
+module
 
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxTrace
+
+@[expose] public section
 /-! NINE §3. Composition, intersection and conjugation of finite
 measurements, for arbitrary finite answer alphabets. -/
 namespace MIPStar.Connes.Nine
-open Square Matrix AltPort Finset
+open Square Matrix ThomGame.Analysis Finset
 open Mux (Meter)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ}

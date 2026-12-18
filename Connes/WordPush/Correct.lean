@@ -1,6 +1,9 @@
-import Connes.WordPush.Smooth
-import Connes.Direct.Test
+module
 
+public import Connes.WordPush.Smooth
+public import Connes.Direct.Test
+
+@[expose] public section
 /-!
 # Correcting whole words
 
@@ -11,7 +14,7 @@ length, up to the channel tolerance times that length.
 -/
 namespace MIPStar.Connes.WordPush
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

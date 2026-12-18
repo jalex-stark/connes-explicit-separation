@@ -9,8 +9,8 @@ so that the additive error stays quadratic in the channel tolerance. -/
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {r b : ℝ}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]

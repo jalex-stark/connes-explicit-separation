@@ -1,8 +1,11 @@
-import Mathlib.Analysis.Convex.Caratheodory
-import Mathlib.Analysis.Convex.StdSimplex
-import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
 
+public import Mathlib.Analysis.Convex.Caratheodory
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 /-! Compactness for finite covariance averaging in NORMALIZATION.md §6.1. -/
 namespace MIPStar.Connes.Block
 
@@ -43,7 +46,7 @@ theorem compact_hull {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
   intro n
   apply isCompact_range
   unfold f
-  exact continuous_finset_sum _ fun i _ =>
+  exact continuous_finsetSum _ fun i _ =>
     ((continuous_apply i).comp (continuous_subtype_val.comp continuous_fst)).smul
     (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))
 

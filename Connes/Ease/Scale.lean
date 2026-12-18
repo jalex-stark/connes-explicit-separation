@@ -1,9 +1,12 @@
-import Connes.Ease.Pad
+module
 
+public import Connes.Ease.Pad
+
+@[expose] public section
 /-! Move.Scale applied to the new recovery error and spare dimension. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 variable {d h m n : ℕ} [NeZero d]

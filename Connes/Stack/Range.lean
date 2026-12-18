@@ -1,12 +1,15 @@
-import Connes.Stack.Column
+module
 
+public import Connes.Stack.Column
+
+@[expose] public section
 /-! FINITE2 §4. The original summed ranges, with their dependent indices.
 The two identities below identify the two projections at each rectangular
 piece of the inclusion row. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d n : ℕ} {Q : Fin n → CMatrix d} (hQ : ∀ i, IsStarProjection (Q i))
@@ -21,12 +24,12 @@ theorem label_gram (i : Fin n) :
     (matrixProjectionColumn hQ)ᴴ * label hQ i * matrixProjectionColumn hQ = Q i := by
   ext j k
   rw [Matrix.mul_apply, Fintype.sum_sigma, sum_eq_single i]
-  · simp only [label, matrixBlockLabel, Matrix.mul_diagonal, if_true, mul_one]
+  · simp only [label, matrixBlockLabel, Matrix.mul_diagonal, ite_true, mul_one]
     have he := congrArg (fun A : CMatrix d => A j k) (matrixProjectionFrame_final (hQ i))
     simpa only [Matrix.mul_apply, conjTranspose_apply, matrixProjectionColumn,
       matrixBlockColumn, star_star] using he
   · intro l _ hl
-    simp only [label, matrixBlockLabel, Matrix.mul_diagonal, hl, if_false, mul_zero,
+    simp only [label, matrixBlockLabel, Matrix.mul_diagonal, hl, ite_false, mul_zero,
       zero_mul, sum_const_zero]
   · simp
 

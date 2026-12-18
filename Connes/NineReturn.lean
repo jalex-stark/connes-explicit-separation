@@ -1,10 +1,13 @@
-import Connes.NineAlice
-import Connes.SquarePair
+module
 
+public import Connes.NineAlice
+public import Connes.SquarePair
+
+@[expose] public section
 /-! NINE §2. Sandwiching twice a Bob outcome between the separating
 selectors acts as identity on the origin, up to 38 mirror costs. -/
 namespace MIPStar.Connes.Nine
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ}

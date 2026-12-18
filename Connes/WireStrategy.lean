@@ -1,6 +1,9 @@
-import Connes.WireReturn
-import Connes.TritKraus
+module
 
+public import Connes.WireReturn
+public import Connes.TritKraus
+
+@[expose] public section
 /-! WIRE §4. Recover a trusted tensor strategy with players interchanged.
 The box is measured on the left and the gate on the right. -/
 namespace MIPStar.Connes.Wire.Play
@@ -50,7 +53,7 @@ theorem reduce (ht : size T = 1) {f : Fin n → J}
   obtain ⟨p,i,rfl⟩ := label_onto (key c x) a
   obtain ⟨q,l,rfl⟩ := box_onto (c.col y) b
   rw [prob]
-  exact pow_le_pow_left₀ (AltPort.rectHSNorm_nonneg _ _)
+  exact pow_le_pow_left₀ (ThomGame.Analysis.rectHSNorm_nonneg _ _)
     (t.joint x y g (e x).1 (e x).2 p i q l z) 2
 
 #print axioms reduce

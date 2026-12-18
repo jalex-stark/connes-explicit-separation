@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! An executable table from functions on four finite ordinals. Weight
 entries include the zeros, making the list length exact. -/
 namespace MIPStar.Connes.Amplify

@@ -1,6 +1,9 @@
-import Connes.SevenSpec
-import Connes.Toggle
+module
 
+public import Connes.SevenSpec
+public import Connes.Toggle
+
+@[expose] public section
 /-! A six-generator action. Cyclic monomial substitution and one
 shear replace the entire family of exponent changes. -/
 namespace MIPStar.ConnesSeven

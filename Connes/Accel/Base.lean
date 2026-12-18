@@ -1,12 +1,15 @@
-import Connes.Accel.Uniform
-import Connes.FiveSharp.Final
-import Connes.ShearSharp.Final
+module
 
+public import Connes.Accel.Uniform
+public import Connes.FiveSharp.Final
+public import Connes.ShearSharp.Final
+
+@[expose] public section
 /-! The original tuple with a single lamp, including the uniform
 ready-channel estimates. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 variable {d n r : ℕ} [NeZero d] {B : Base d} {δ q : ℝ}
 
 theorem base_motion (B : Base d) (Z : CMatrix d) (hn : n ≤ 2^21) (hq : 0 ≤ q)

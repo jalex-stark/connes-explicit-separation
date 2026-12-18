@@ -1,9 +1,12 @@
-import Connes.WireSound
-import Connes.WirePerfect
-import Connes.Cove57Perfect
-import Connes.Cove57Cycles
-import Connes.Cove57Size
+module
 
+public import Connes.WireSound
+public import Connes.WirePerfect
+public import Connes.Cove57Perfect
+public import Connes.Cove57Cycles
+public import Connes.Cove57Size
+
+@[expose] public section
 /-! WIRE §5. Explicit shared matching sign questions, from cove57.json.
 The finite table and both strategies are checked in the trusted model. -/
 namespace MIPStar.Connes.Wire57

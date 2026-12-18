@@ -1,6 +1,9 @@
-import Connes.RelSpec
-import Mathlib.Tactic.MkIffOfInductiveProp
+module
 
+public import Connes.RelSpec
+public import Mathlib.Tactic.MkIffOfInductiveProp
+
+@[expose] public section
 /-! The normalization test is a universal implication between equations.
 It is preserved by taking subgroups, without any finite generation or
 analytic assumption. -/

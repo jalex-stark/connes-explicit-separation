@@ -13,7 +13,7 @@ active mass counts only pairs that can straddle the prescribed range.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort MeasureTheory Set
+open ThomGame.Analysis MeasureTheory Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} [NeZero h] {m a b : ℝ} {ι : Type*} [Fintype ι]

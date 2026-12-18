@@ -1,6 +1,9 @@
-import Connes.Stack.Energy
-import Connes.GyzInterface
+module
 
+public import Connes.Stack.Energy
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5. Transfer half-rank expansion through rectangular partial
 isometries, with normalization fixed independently of the source and target.
 This adapts the square-matrix calculations in GYZ, revision
@@ -9,7 +12,7 @@ MatrixALTIntertwiningDefect.lean and MatrixProjectionTransportDistance.lean. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m h : ℕ}
@@ -19,7 +22,7 @@ theorem move_projection {J : Matrix (Fin d) (Fin m) ℂ} {p E : CMatrix m}
     (hJ : Jᴴ * J = E) (hE : IsStarProjection E) (hp : IsStarProjection p)
     (hle : p ≤ E) : IsStarProjection (J * p * Jᴴ) ∧
       J * p * Jᴴ ≤ J * Jᴴ ∧ (J * p * Jᴴ).rank = p.rank := by
-  have hEp := (projection_le_iff_mul_eq_right hp hE).mp hle
+  have hEp := (IsStarProjection.le_iff_mul_eq_right hp hE).mp hle
   have hy : IsStarProjection (J * p * Jᴴ) := by
     constructor
     · show (J * p * Jᴴ) * (J * p * Jᴴ) = J * p * Jᴴ
@@ -33,7 +36,7 @@ theorem move_projection {J : Matrix (Fin d) (Fin m) ℂ} {p E : CMatrix m}
   refine ⟨hy, ?_, ?_⟩
   · have hf : IsStarProjection (J * Jᴴ) := matrixPartialIsometry_final_projection
       (by rw [hJ]; exact hE)
-    apply (projection_le_iff_mul_eq_right hy hf).mpr
+    apply (IsStarProjection.le_iff_mul_eq_right hy hf).mpr
     calc
       _ = J * ((Jᴴ * J) * p) * Jᴴ := by simp only [Matrix.mul_assoc]
       _ = _ := by rw [hJ, hEp]

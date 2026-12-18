@@ -1,10 +1,13 @@
-import Connes.Padding.Slot
-import Connes.Move.Gram
+module
 
+public import Connes.Padding.Slot
+public import Connes.Move.Gram
+
+@[expose] public section
 /-! Metric identities for the initial and enlarged matrix spaces. -/
 namespace MIPStar.Connes.Padding
 
-open Matrix AltPort Bands
+open Matrix ThomGame.Analysis Bands
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

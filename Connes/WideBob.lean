@@ -1,9 +1,12 @@
-import Connes.WideStripe
+module
 
+public import Connes.WideStripe
+
+@[expose] public section
 /-! DUO §1. Every Bob cell admits a preparation from the same corner.
 The preparation depends only on the Bob question and answer. -/
 namespace MIPStar.Connes.Wide
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign)
 open Nine (cell start times factor modulus factor_norm middle round_right)
 noncomputable section

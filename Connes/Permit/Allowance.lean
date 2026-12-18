@@ -1,15 +1,18 @@
-import Connes.Permit.Linear
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
+module
 
+public import Connes.Permit.Linear
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # A single test for both compression and local energy
 
@@ -19,7 +22,7 @@ The half cut is at most twice its input in operator order.
 -/
 namespace MIPStar.Connes.Permit
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Layered (dilute)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

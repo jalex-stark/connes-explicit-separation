@@ -1,6 +1,9 @@
-import Connes.SchurCut.Cut
-import Connes.Occupied.Coverage
+module
 
+public import Connes.SchurCut.Cut
+public import Connes.Occupied.Coverage
+
+@[expose] public section
 /-!
 # Charge a soft cut by the resolvent of its retained mass
 
@@ -8,7 +11,7 @@ Pointwise on the spectrum the Schur multiplier k/(2−k) is bounded
 by 8/5 times the clipped weight, where k = min(x²,3(x−s)₊²).
 -/
 namespace MIPStar.Connes.SchurCut
-open AltPort
+open ThomGame.Analysis
 open Refine (cap)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

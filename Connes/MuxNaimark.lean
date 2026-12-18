@@ -1,5 +1,8 @@
-import Connes.MuxBlocks
+module
 
+public import Connes.MuxBlocks
+
+@[expose] public section
 /-! MUX §1, generalized from Dilate. Adapted to the concrete
 finite-answer format from the single-player proof in LeanMipstar/Game/Projective.lean.
 All questions have the same inclusion into a common enlargement. -/

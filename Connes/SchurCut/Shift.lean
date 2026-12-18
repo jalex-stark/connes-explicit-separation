@@ -1,5 +1,8 @@
-import Connes.SchurCut.Scalar
+module
 
+public import Connes.SchurCut.Scalar
+
+@[expose] public section
 /-!
 # Compression to the complement of the test
 
@@ -7,7 +10,7 @@ For Q = 1−P and E = 1−K/2 complete the square with E⁻¹.
 Then K/2−P ≤ Q(E⁻¹−1)Q. Only the complement of P is charged.
 -/
 namespace MIPStar.Connes.SchurCut
-open AltPort
+open ThomGame.Analysis
 open Refine (cap)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

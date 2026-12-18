@@ -1,11 +1,14 @@
-import Connes.Lines.Powers
+module
 
+public import Connes.Lines.Powers
+
+@[expose] public section
 /-! FINITE2.md §6. A single contraction can test all matched directions.
 We smooth it by G before applying (16). For a matched direction v of
 eigenvalue λ the auxiliary vector is δv/(1-λ), a contraction on the line. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 variable {m h : ℕ} [NeZero m] [NeZero h] (W : Fin h → UnitaryMatrix m)

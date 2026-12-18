@@ -1,8 +1,11 @@
-import Connes.Transport
-import Mathlib.Algebra.Group.Hom.End
-import Mathlib.Algebra.Group.Prod
-import Mathlib.Tactic.Abel
+module
 
+public import Connes.Transport
+public import Mathlib.Algebra.Group.Hom.End
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 /-! Transvections over any additive abelian group. These will act on
 triples of integer exponents and on triples of coefficient functions. -/
 namespace MIPStar.ConnesModel

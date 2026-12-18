@@ -1,12 +1,15 @@
-import Connes.Accel.MixedPrice
-import Connes.Weighted.Bundle
+module
 
+public import Connes.Accel.MixedPrice
+public import Connes.Weighted.Bundle
+
+@[expose] public section
 /-! Total test cost. The contribution of each averaging step is
 linear in its Dirichlet energy at D. The initial relation price is
 charged once at each place, independent of its path length. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted FiveSharp
+open ThomGame.Analysis Crown Weighted FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k : ℕ} [NeZero d] {D : CMatrix d} {B : Base d} {e : ℝ}

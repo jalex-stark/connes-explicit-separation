@@ -1,6 +1,9 @@
-import Connes.CrestProgram
-import Connes.CrestDelta
+module
 
+public import Connes.CrestProgram
+public import Connes.CrestDelta
+
+@[expose] public section
 /-! CREST §2. Read the commutators from paired triangles, reconstruct
 the missing shear by rotation and change the direction of a centrality. -/
 namespace MIPStar.Connes.Crest

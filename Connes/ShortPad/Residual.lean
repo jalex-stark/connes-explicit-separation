@@ -1,6 +1,9 @@
-import Connes.Padding.Residual
-import Connes.ShortPad.Units
+module
 
+public import Connes.Padding.Residual
+public import Connes.ShortPad.Units
+
+@[expose] public section
 /-! A large arbitrary complement is harmless because the physical
 copy meets it in very little trace. -/
 /- Adapted locally from Padding.Residual for the shorter high classes. -/
@@ -9,7 +12,7 @@ namespace MIPStar.Connes.ShortPad
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)
 open Bands (mass subtract)
-open Matrix AltPort ShortBand Finset
+open Matrix ThomGame.Analysis ShortBand Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

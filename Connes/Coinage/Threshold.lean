@@ -1,11 +1,14 @@
-import Connes.Occupied.Coverage
-import Connes.Survey.Marker
+module
 
+public import Connes.Occupied.Coverage
+public import Connes.Survey.Marker
+
+@[expose] public section
 /-! A low threshold for a sum of nonnegative penalties. Every positive
 subeffect satisfies the same relative trace bound separately for each
 term. No upper bound on the penalty is imposed. -/
 namespace MIPStar.Connes.Coinage
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d : ℕ} {Y X A : CMatrix d} {w : ℝ}

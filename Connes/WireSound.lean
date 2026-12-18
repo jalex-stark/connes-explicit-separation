@@ -1,10 +1,13 @@
-import Connes.WireStrategy
+module
 
+public import Connes.WireStrategy
+
+@[expose] public section
 /-! WIRE §4. Take the adjoint after dilation to undo the interchange
 of players. The proof only requires the choice of a second live matching. -/
 namespace MIPStar.Connes.Wire
 
-open Matrix Square AltPort Crown
+open Matrix Square ThomGame.Analysis Crown
 noncomputable section
 
 variable {n m d k w r b l : ℕ} {δ C : ℝ} {T : Rect d k} {c : Board n m} {s : Plan n w}

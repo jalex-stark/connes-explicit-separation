@@ -1,12 +1,15 @@
-import GaoYuZhi.Interface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! A two-sided restriction of the scalar coarea argument. Compare
 Gao–Yu–Zhi, ThomGame/Analysis/SpectralRestrictedCoarea.lean,
 714041680d5a7125d0f475d63241e433fce65713. Pairs entirely above the
 window are discarded too. Remaining mass is charged to a coordinate
 difference or to squared distance from a comparison projection. -/
 namespace MIPStar.Connes.Weighted
-open AltPort MeasureTheory Finset Set
+open ThomGame.Analysis MeasureTheory Finset Set
 
 noncomputable section
 

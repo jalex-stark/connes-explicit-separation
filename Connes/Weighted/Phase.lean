@@ -1,13 +1,16 @@
-import Connes.Weighted.Drain
-import Connes.Weighted.Middle
-import Connes.Weighted.Select
+module
 
+public import Connes.Weighted.Drain
+public import Connes.Weighted.Middle
+public import Connes.Weighted.Select
+
+@[expose] public section
 /-! One phase of smoothing and recutting. The same initial norm is
 used for each subsequent stage, so that no rank lower bound is needed
 during the iteration. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d n k i j m l : ℕ} {a : ℝ} {B : Base d} {P Q : CMatrix d}

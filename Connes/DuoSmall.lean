@@ -1,5 +1,8 @@
-import Connes.DuoRules
+module
 
+public import Connes.DuoRules
+
+@[expose] public section
 /-! DUO §6. For the first n addresses keep all four letters.
 For every other address one codeword suffices. -/
 namespace MIPStar.Connes.Duo

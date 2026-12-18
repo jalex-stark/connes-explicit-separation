@@ -1,12 +1,15 @@
-import Connes.Pulse.Profile
-import Connes.ThermalPair
-import Connes.Refine.Reconstruct
+module
 
+public import Connes.Pulse.Profile
+public import Connes.ThermalPair
+public import Connes.Refine.Reconstruct
+
+@[expose] public section
 namespace MIPStar.Connes.Pulse
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
-open scoped AltPort.CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] {U : Fin h → UnitaryMatrix d} {β x : ℝ}
 

@@ -1,9 +1,12 @@
-import Connes.CrownTwirl
+module
 
+public import Connes.CrownTwirl
+
+@[expose] public section
 /-! FINITE2 §2. Distance and residual estimates after averaging the rotation. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort ConnesSeven
+open ThomGame.Analysis ConnesSeven
 
 noncomputable section
 variable {d : ℕ} (r : UnitaryMatrix d) {X Y : CMatrix d}

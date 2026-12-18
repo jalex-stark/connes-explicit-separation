@@ -1,6 +1,9 @@
-import Connes.DoublePlacement
-import Connes.DuoData
+module
 
+public import Connes.DoublePlacement
+public import Connes.DuoData
+
+@[expose] public section
 /-! DOUBLE §4. Finite data from double_emit.py. -/
 namespace MIPStar.Connes.Double.First
 open Square

@@ -1,3 +1,8 @@
+> **Port in progress.** This branch targets Lean 4.35.0-rc3 with a direct
+> dependency on the Gao–Yu–Zhi formalization. The text below records the
+> pre-port state. Build evidence for this branch is pending. No submission
+> has been made. The author, responsible maintainer and licence remain open.
+
 # Explicit small games separating commuting from finite-dimensional quantum correlations
 
 **Draft. AI-written. Not peer reviewed. No human has checked the mathematics. Read the status table before relying on anything here.**

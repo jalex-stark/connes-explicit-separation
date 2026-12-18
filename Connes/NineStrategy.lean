@@ -1,12 +1,15 @@
-import Connes.MuxRules
-import Connes.Amplify.Table
-import Connes.Amplify.Labels
-import Connes.MuxCompass
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxProduct
-import Connes.SquarePerfect
+module
 
+public import Connes.MuxRules
+public import Connes.Amplify.Table
+public import Connes.Amplify.Labels
+public import Connes.MuxCompass
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxProduct
+public import Connes.SquarePerfect
+
+@[expose] public section
 /-! NINE §5. A perfect commuting strategy before local compression.
 The outer square only uses columns on Bob's side. -/
 namespace MIPStar.Connes.Nine

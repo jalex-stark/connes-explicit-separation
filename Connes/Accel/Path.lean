@@ -1,11 +1,14 @@
-import Connes.Accel.Scalar
-import Connes.Accel.Pairing
+module
 
+public import Connes.Accel.Scalar
+public import Connes.Accel.Pairing
+
+@[expose] public section
 /-! Distance and pairing bounds along a single heat path. Pairings
 are summed against a fixed test, so no weak-gap assumption on that
 test or on its heat trajectory is needed. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
+open ThomGame.Analysis Crown
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {X : CMatrix d} {q : ℝ}
 

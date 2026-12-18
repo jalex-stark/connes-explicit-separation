@@ -1,18 +1,21 @@
-import Connes.Refine.Bands
+module
 
+public import Connes.Refine.Bands
+
+@[expose] public section
 /-!
 # Expectation near the long channel
 
 The assembly below generalizes Lines.Algebra to any radius and budget
 satisfying the explicit scalar loss inequality. Its input is the
-Gao–Yu–Zhi theorem on class matrix units, via the checked AltPort port.
+Gao–Yu–Zhi theorem on class matrix units, via the checked ThomGame.Analysis port.
 The dyadic choices at both powers are handled separately.
 -/
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Lines (gap)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 theorem loss_bound {p q : ℝ} (hp : p ≤ (1/2)^107) (hq : q ≤ p + 2 * rho) :

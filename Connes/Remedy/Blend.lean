@@ -7,7 +7,7 @@ public import Connes.Remedy.Interface
 @[expose] public section
 namespace MIPStar.Connes.Remedy
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {m h l : ℕ}

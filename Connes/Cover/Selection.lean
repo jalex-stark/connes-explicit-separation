@@ -13,8 +13,8 @@ compression estimate applies to every projection up to half the repaired rank.
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ}
 

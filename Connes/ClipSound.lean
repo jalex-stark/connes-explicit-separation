@@ -1,10 +1,13 @@
-import Connes.ClipBridge
+module
 
+public import Connes.ClipBridge
+
+@[expose] public section
 /-! CLIP §4. An arbitrary finite strategy for the smaller scheme
 would yield a forbidden rectangular witness. -/
 namespace MIPStar.Connes.Clip
 
-open Matrix Square AltPort Crown Trit
+open Matrix Square ThomGame.Analysis Crown Trit
 noncomputable section
 
 variable {n m w l r b a j : ℕ} {C : ℝ} {s : Scheme l w} {c : Board n m}

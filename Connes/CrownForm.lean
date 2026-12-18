@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Abel
+module
 
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 /-! CROWN §2, FINITE2 (4). A quadratic estimate for a pair of averages at
 characteristic nineteen. We will apply it to a finite array of matrices. -/
 namespace MIPStar.Connes.Crown

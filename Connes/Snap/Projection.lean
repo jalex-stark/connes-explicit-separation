@@ -1,6 +1,9 @@
-import Connes.Snap.Matrix
-import Connes.Snap.Sum
+module
 
+public import Connes.Snap.Matrix
+public import Connes.Snap.Sum
+
+@[expose] public section
 /-!
 # Project directly onto the approximate matrix units
 
@@ -8,8 +11,8 @@ The forward error uses only the energy of the actual test on the
 short channel. The reverse bound uses only the prices of the blocks.
 -/
 namespace MIPStar.Connes.Snap
-open AltPort ShortBand Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis ShortBand Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

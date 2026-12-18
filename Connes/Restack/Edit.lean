@@ -1,11 +1,15 @@
-import Connes.Stack.Edit
+module
+
+public import Connes.Stack.Edit
+
+@[expose] public section
 /-! FINITE2 §5, equation (17). A repeated tuple has the same normalized
 energy. Editing the outer action costs at most half the mean squared edit
 in addition to twice the original intertwining energy. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Stack (edit_energy repeat_energy)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

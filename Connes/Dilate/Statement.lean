@@ -1,10 +1,13 @@
-import LeanMipstar.Game.Defs
-import GaoYuZhi.Interface
+module
 
+public import LeanMipstar.Game.Defs
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Rectangular formulation of a finite quantum strategy, SQUARES.md §3. -/
 namespace MIPStar.Connes.Dilate
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 
 /-- Four projection-valued outcomes. All orthogonality conditions are explicit. -/
 structure PVM {d : ℕ} (P : Fin 4 → CMatrix d) : Prop where

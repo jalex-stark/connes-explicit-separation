@@ -16,8 +16,8 @@ coordinate forces positivity of the separating functional.
 @[expose] public section
 namespace MIPStar.Connes.Charge
 
-open AltPort Matrix
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Matrix
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m : ℕ} {b : ℝ} {Q : CMatrix m → Prop} {f : CMatrix m → ℝ}
 

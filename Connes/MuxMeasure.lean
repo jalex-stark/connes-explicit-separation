@@ -1,6 +1,9 @@
-import Connes.MuxBlocks
-import Connes.SquareAnti
+module
 
+public import Connes.MuxBlocks
+public import Connes.SquareAnti
+
+@[expose] public section
 /-! MUX §2. A single measurement can report a four-valued symbol
 at any of several positions. Observables read from the same report commute. -/
 namespace MIPStar.Connes.Mux
@@ -56,14 +59,14 @@ theorem bunch_ok (f : α → β) : Family (p.bunch f) := by
     apply p.ext
     intro a
     rw [Matrix.mul_assoc,bunch_mul]
-    split <;> simp_all only [bunch_mul, if_true, Matrix.mul_zero]
+    split <;> simp_all only [bunch_mul, ite_true, Matrix.mul_zero]
   · intro b c h
     apply p.ext
     intro a
     rw [Matrix.zero_mul,Matrix.mul_assoc,bunch_mul]
     split
     · rename_i k
-      rw [bunch_mul,k,if_neg h.symm]
+      rw [bunch_mul,k,ite_eq_right h.symm]
     · rw [Matrix.mul_zero]
   · unfold bunch
     rw [Finset.sum_comm]
@@ -79,18 +82,18 @@ theorem obs_at (f : α → I) (v : I → ℂ) (a : α) :
     (p.obs f).eval v * p.P a = v (f a) • p.P a := by
   change (∑ i, v i • p.bunch f i) * p.P a = _
   rw [Finset.sum_mul,sum_eq_single (f a)]
-  · rw [smul_mul_assoc,bunch_mul,if_pos rfl]
+  · rw [smul_mul_assoc,bunch_mul,ite_eq_left rfl]
   · intro i _ hi
-    rw [smul_mul_assoc,bunch_mul,if_neg hi.symm,smul_zero]
+    rw [smul_mul_assoc,bunch_mul,ite_eq_right hi.symm,smul_zero]
   · simp
 
 theorem at_obs (f : α → I) (v : I → ℂ) (a : α) :
     p.P a * (p.obs f).eval v = v (f a) • p.P a := by
   change p.P a * (∑ i, v i • p.bunch f i) = _
   rw [Finset.mul_sum,sum_eq_single (f a)]
-  · rw [mul_smul_comm,mul_bunch,if_pos rfl]
+  · rw [mul_smul_comm,mul_bunch,ite_eq_left rfl]
   · intro i _ hi
-    rw [mul_smul_comm,mul_bunch,if_neg hi.symm,smul_zero]
+    rw [mul_smul_comm,mul_bunch,ite_eq_right hi.symm,smul_zero]
   · simp
 
 theorem commute (f g : α → I) (u v : Bits) :

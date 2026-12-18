@@ -10,7 +10,7 @@ in Gao–Yu–Zhi's FiniteUCPHeatBounds. -/
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] [NeZero h] {P Q : CMatrix d}
@@ -38,7 +38,7 @@ theorem deletion_energy (U : Fin h → UnitaryMatrix d) (hP : IsStarProjection P
     (hQ : IsStarProjection Q) (hle : P ≤ Q) :
     matrixCoordinateEnergy U P ≤ 2 * matrixCoordinateEnergy U Q +
       2 * (normalizedTrace (Q - P)).re := by
-  have hm := hP.sub_of_mul_eq_left hQ ((projection_le_iff_mul_eq_left hP hQ).mp hle)
+  have hm := hP.sub_of_mul_eq_left hQ ((IsStarProjection.le_iff_mul_eq_left hP hQ).mp hle)
   have he := energy_add U Q (P - Q)
   rw [show Q + (P - Q) = P by abel] at he
   refine he.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ (by norm_num)))

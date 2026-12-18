@@ -1,6 +1,9 @@
-import Connes.Binary.Graph
-import Connes.Binary.Incidence
+module
 
+public import Connes.Binary.Graph
+public import Connes.Binary.Incidence
+
+@[expose] public section
 /-! A losing binary outcome gives two implications. The literal set is
 a disjoint union, so questions are neither shared nor synchronized. -/
 namespace MIPStar.Connes.Binary

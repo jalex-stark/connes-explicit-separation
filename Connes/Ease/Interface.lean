@@ -1,11 +1,14 @@
-import Connes.Move.Main
-import Connes.Refine.Interface
+module
 
+public import Connes.Move.Main
+public import Connes.Refine.Interface
+
+@[expose] public section
 /-! FINITE2 §§7–8 at the reconstruction tolerances of Refine.
 The error in energy has a separate, smaller tolerance. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 /-- Spare dimension shared by the two finite algebras. -/

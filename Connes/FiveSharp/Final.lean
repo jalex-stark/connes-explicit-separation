@@ -1,9 +1,12 @@
-import Connes.FiveSharp.Five
+module
 
+public import Connes.FiveSharp.Five
+
+@[expose] public section
 /-! Quantitative finite weak gap for the length-95 tuple of powers. -/
 namespace MIPStar.Connes.FiveSharp
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 
 variable {d : ℕ} [NeZero d] {B : Base d} {δ : ℝ}
 

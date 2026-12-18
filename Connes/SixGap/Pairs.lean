@@ -1,5 +1,8 @@
-import Connes.Weighted.Interface
+module
 
+public import Connes.Weighted.Interface
+
+@[expose] public section
 /-!
 # Central commutators for a five-tuple with independent entries
 
@@ -10,7 +13,7 @@ where d₁ moves to e up to the order-three error.
 
 namespace MIPStar.Connes.SixGap
 
-open Crown Crown.Grid AltPort Weighted ConnesSeven
+open Crown Crown.Grid ThomGame.Analysis Weighted ConnesSeven
 
 variable {d : ℕ} {δ : ℝ} {B : Six d}
 

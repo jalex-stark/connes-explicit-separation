@@ -1,5 +1,8 @@
-import Connes.Block.Pinch
+module
 
+public import Connes.Block.Pinch
+
+@[expose] public section
 /-! Center approximation and clipped means in NORMALIZATION.md §6.2. -/
 namespace MIPStar.Connes.Block
 

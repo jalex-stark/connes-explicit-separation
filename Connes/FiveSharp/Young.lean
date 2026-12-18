@@ -1,5 +1,8 @@
-import Connes.CrownWeak
+module
 
+public import Connes.CrownWeak
+
+@[expose] public section
 /-!
 # Squared errors under pointwise transport
 
@@ -10,7 +13,7 @@ same relative factor is retained under uniform averaging.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort
+open Crown Crown.Grid ThomGame.Analysis
 noncomputable section
 
 def factor : ℝ := 4097 / 4096

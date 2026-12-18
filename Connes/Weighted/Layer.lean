@@ -1,13 +1,16 @@
-import Connes.Weighted.Price
-import GaoYuZhi.Interface
+module
 
+public import Connes.Weighted.Price
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Linear functionals on the square spectral layers. This extends the
 weighted squared-norm calculation in Gao–Yu–Zhi, ThomGame/Analysis/
 MatrixSquareSpectralLayerCake.lean, revision
 714041680d5a7125d0f475d63241e433fce65713. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Matrix MeasureTheory
+open ThomGame.Analysis Matrix MeasureTheory
 open Set (Ioi)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

@@ -1,5 +1,8 @@
-import Connes.SquareQuantum
+module
 
+public import Connes.SquareQuantum
+
+@[expose] public section
 /-! RELATIVE §4. A common interface for sharper pre-cut bounds.
 The amplitude exponent is independent of the matrix rigidity exponent. -/
 namespace MIPStar.Connes.Square.Board

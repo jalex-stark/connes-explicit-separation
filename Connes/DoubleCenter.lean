@@ -1,5 +1,8 @@
-import Connes.DoubleCorners
+module
 
+public import Connes.DoubleCorners
+
+@[expose] public section
 /-! DOUBLE §2. The representatives form the inner magic square.
 Their effects can also replace the corresponding effects on all copies. -/
 namespace MIPStar.Connes.Double.Middle

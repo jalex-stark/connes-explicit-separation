@@ -1,10 +1,13 @@
-import Connes.CrownCompare
-import GaoYuZhi.Interface
+module
 
+public import Connes.CrownCompare
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §2. Compatibility with the finite input to the GYZ heat construction. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d h : ℕ}
 

@@ -1,10 +1,13 @@
-import Connes.ResidueWalk
-import Connes.FiveSharp.Shift
+module
 
+public import Connes.ResidueWalk
+public import Connes.FiveSharp.Shift
+
+@[expose] public section
 /-! RESIDUE §2. Move both ends of a section comparison from clean
 representatives. The discrepancy is paid once per word. -/
 namespace MIPStar.Connes.Residue
-open Crown Crown.Grid ConnesSeven AltPort
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y a b : UnitaryMatrix d} {δ α β : ℝ}
 

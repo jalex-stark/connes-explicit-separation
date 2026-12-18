@@ -1,8 +1,11 @@
-import Connes.ShortLine.Angle
+module
 
+public import Connes.ShortLine.Angle
+
+@[expose] public section
 /-! A nearly fixed vector selects the same line as the high eigenvector. -/
 namespace MIPStar.Connes.ShortLine
-open AltPort
+open ThomGame.Analysis
 open scoped InnerProductSpace
 noncomputable section
 
@@ -39,7 +42,7 @@ theorem residual (ht : T.toLinearMap.IsSymmetric) (he : T u = (b:ℂ) • u)
     exact mul_le_of_le_one_left (sq_nonneg _) hb
   have h₄ : (inner ℂ z (T z)).re ≤ 1/2*‖z‖^2 := by
     have h := ((T-proj u).le_opNorm z).trans (mul_le_mul_of_nonneg_right hn (norm_nonneg _))
-    rw [ContinuousLinearMap.sub_apply,hz,sub_zero] at h
+    rw [_root_.sub_apply,hz,sub_zero] at h
     have hi : (inner ℂ z (T z)).re ≤ ‖z‖ * ‖T z‖ := re_inner_le_norm (𝕜:=ℂ) z (T z)
     linarith only [hi,mul_le_mul_of_nonneg_left h (norm_nonneg z)]
   have hx : inner ℂ x (T x) = inner ℂ z (T z) + inner ℂ p (T p) := by

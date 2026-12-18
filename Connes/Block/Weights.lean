@@ -1,7 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Connes.Block.Frame
-import Connes.Block.Corners
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Connes.Block.Frame
+public import Connes.Block.Corners
+
+@[expose] public section
 /-! The normalized trace weight on each covariance block, NORMALIZATION.md §6.1.
 We diagonalize the invariant covariance itself. The proof never chooses bases in
 the multiplicity spaces. -/

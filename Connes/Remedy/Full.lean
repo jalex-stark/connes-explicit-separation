@@ -10,7 +10,7 @@ revision 714041680d5a7125d0f475d63241e433fce65713. -/
 @[expose] public section
 namespace MIPStar.Connes.Remedy
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped BigOperators MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 
 variable {d h : ℕ} [NeZero d]

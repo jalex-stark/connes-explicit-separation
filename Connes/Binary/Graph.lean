@@ -1,5 +1,8 @@
-import Mathlib
+module
 
+public import Mathlib
+
+@[expose] public section
 /-! Two-satisfiability by linear extension of the order on reachable sets.
 Simple paths are recorded with the finite set of their sources. -/
 namespace MIPStar.Connes.Binary

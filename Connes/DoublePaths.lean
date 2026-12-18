@@ -1,6 +1,9 @@
-import Connes.DoubleOuter
-import Connes.NineSync
+module
 
+public import Connes.DoubleOuter
+public import Connes.NineSync
+
+@[expose] public section
 /-! DOUBLE §2. A three-edge path inside a fixed pair of inner
 colors transmits one bit between any two of its endpoints. -/
 namespace MIPStar.Connes.Double

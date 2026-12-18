@@ -1,7 +1,10 @@
-import Connes.Arch.Program
-import Connes.Arch.Pulse
-import Connes.Narrow.Lamp
+module
 
+public import Connes.Arch.Program
+public import Connes.Arch.Pulse
+public import Connes.Narrow.Lamp
+
+@[expose] public section
 /-! Two-block reflection. The odd generators z, l, g exchange the blocks.
 The two equations at each index in Seed use the corresponding shifted
 coefficients. This yields Narrow.Seed, with no change to the sign. -/

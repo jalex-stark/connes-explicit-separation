@@ -1,9 +1,12 @@
-import Connes.UnitBill.Payment
+module
 
+public import Connes.UnitBill.Payment
+
+@[expose] public section
 /-! The test propagates through the high cut of the first smoothed
 family, with the inverse distance to the endpoint as its only loss. -/
 namespace MIPStar.Connes.UnitBill
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel cap)
 open Occupied (W W_pos)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

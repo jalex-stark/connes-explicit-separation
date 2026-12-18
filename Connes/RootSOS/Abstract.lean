@@ -1,7 +1,10 @@
-import Connes.RootSOS.Checked
-import Connes.RootSOS.Form
-import Mathlib.Tactic.Abel
+module
 
+public import Connes.RootSOS.Checked
+public import Connes.RootSOS.Form
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 /-! KAZHDAN.md §2, exact gap and stability of the quadratic inequality for orbit
 kernels. Rank, completeness and faithfulness of the action play no role. -/
 
@@ -75,7 +78,7 @@ open Classical in
 in the exact theorem. -/
 noncomputable def discrete (G : Type*) [Group G] : Cost G where
   dist a b := if a = b then 0 else 1
-  refl a := if_pos rfl
+  refl a := ite_eq_left rfl
   symm a b := by simp only [eq_comm]
   tri a b c := by
     by_cases h : a = b
@@ -84,7 +87,7 @@ noncomputable def discrete (G : Type*) [Group G] : Cost G where
     by_cases t : b = c
     · subst c
       simp
-    simp only [h, t, if_false]
+    simp only [h, t, ite_false]
     split <;> norm_num
   left a b c := by simp
   right a b c := by simp
@@ -115,7 +118,7 @@ theorem exact_gap (u : Fin 6 → G) (hu : AllTriples (Laws Eq) u)
     · subst b
       simp [D.refl]
     · change _ ≤ K * (if a = b then 0 else 1)
-      rw [if_neg e, mul_one]
+      rw [ite_eq_right e, mul_one]
       refine (abs_sub _ _).trans ?_
       unfold K
       linarith only [h1 a,h1 b]

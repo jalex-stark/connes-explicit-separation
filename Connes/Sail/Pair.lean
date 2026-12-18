@@ -1,5 +1,8 @@
-import Connes.CrestExact
+module
 
+public import Connes.CrestExact
+
+@[expose] public section
 /-! Left and inverse-right translations on the original group.
 Inversion interchanges the two translations. Restrict to the centralizer
 of the original sign in the permutation group. -/

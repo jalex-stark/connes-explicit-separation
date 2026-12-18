@@ -1,5 +1,8 @@
-import Connes.Weft.Track
+module
 
+public import Connes.Weft.Track
+
+@[expose] public section
 /-! Each bad event in a moved row already occurs at its representative.
 The two representative measurements can be read sequentially. -/
 namespace MIPStar.Connes.Weft

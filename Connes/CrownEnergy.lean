@@ -1,12 +1,15 @@
-import Connes.CrownFive
-import Mathlib.Logic.Equiv.Fin.Basic
+module
 
+public import Connes.CrownFive
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 /-! FINITE2 §2. Reindex all powers as a 95-entry tuple so the same heat
 argument can be used here as for the six shears. -/
 
 namespace MIPStar.Connes.Crown
 
-open AltPort Grid Finset
+open ThomGame.Analysis Grid Finset
 noncomputable section
 variable {d h : ℕ}
 

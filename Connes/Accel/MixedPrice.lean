@@ -1,11 +1,14 @@
-import Connes.Accel.Potential
-import Connes.Weighted.Source
+module
 
+public import Connes.Accel.Potential
+public import Connes.Weighted.Source
+
+@[expose] public section
 /-! For a mixture of conjugations, compare the weighted price after
 transport with the original price plus the quadratic potential. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted FiveSharp
+open ThomGame.Analysis Crown Weighted FiveSharp
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d : ℕ} {F : Chan d}

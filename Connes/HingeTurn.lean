@@ -1,10 +1,13 @@
-import Connes.HeatShear
-import Connes.Accel.Controls
+module
 
+public import Connes.HeatShear
+public import Connes.Accel.Controls
+
+@[expose] public section
 /-! HINGE §3. Movement of the five generators from local comparisons
 only, including a comparison for the one exceptional coordinate. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Heat Weighted ConnesSeven Finset
+open ThomGame.Analysis Crown Heat Weighted ConnesSeven Finset
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e : ℝ}
 
 theorem rotate_bound (f : Equiv.Perm (Fin 5)) (he : 0 ≤ e) {Y : CMatrix d}

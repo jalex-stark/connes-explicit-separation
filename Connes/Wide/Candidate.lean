@@ -1,6 +1,9 @@
-import Connes.Permit.Allowance
-import Connes.GyzInterface
+module
 
+public import Connes.Permit.Allowance
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Trace-tested candidates
 
@@ -13,7 +16,7 @@ operator inclusion between that space and R.
 
 namespace MIPStar.Connes.Wide
 
-open AltPort
+open ThomGame.Analysis
 open Survey (product_bound)
 open Permit (Allowance)
 open Refine (Channel)

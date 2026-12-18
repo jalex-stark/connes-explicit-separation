@@ -1,11 +1,14 @@
-import Connes.CrownSmooth
+module
 
+public import Connes.CrownSmooth
+
+@[expose] public section
 /-! FINITE2 (3) and (22). Input and output for one application of the finite
 internality argument. Our distances allow the extra factor two used by GYZ. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort RootSOS
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis RootSOS
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {d h n : ℕ} {β δ s : ℝ}

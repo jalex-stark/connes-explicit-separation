@@ -1,12 +1,15 @@
-import Connes.HighClip.Functional
-import Connes.HighClip.Range
+module
 
+public import Connes.HighClip.Functional
+public import Connes.HighClip.Range
+
+@[expose] public section
 /-! The approximation and upper-rank estimates of LiftCut at the
 higher cutoff. The new lower estimate comes from a saturated subspace. -/
 namespace MIPStar.Connes.HighClip
 open LiftCut (phase phase_pi radius radius_phase scale corner radius_nonneg radius_le
   radius_support radius_image phase_trace)
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

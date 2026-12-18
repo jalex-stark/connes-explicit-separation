@@ -1,5 +1,8 @@
-import Connes.Orbit.Support
+module
 
+public import Connes.Orbit.Support
+
+@[expose] public section
 /-!
 # The exact contribution of both omitted corners
 

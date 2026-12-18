@@ -1,10 +1,13 @@
-import Connes.SquareThreshold
+module
 
+public import Connes.SquareThreshold
+
+@[expose] public section
 /-! RELATIVE §5. Transfer an arbitrary rectangular exclusion threshold,
 without rounding. The same interface accommodates answer compression. -/
 namespace MIPStar.Connes.Square
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 noncomputable section
 
 variable {d k m n r b w a : ℕ} {c : Board n m} {T : Rect d k} {C ε : ℝ}

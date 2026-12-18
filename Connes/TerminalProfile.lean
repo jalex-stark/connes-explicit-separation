@@ -1,15 +1,18 @@
-import Connes.Relax.Prepare
-import Connes.Relax.Domain
-import Connes.Ease.Support
-import Connes.CrownFinish
-import Connes.Relax.Shift
-import Connes.Twins.Product
+module
 
+public import Connes.Relax.Prepare
+public import Connes.Relax.Domain
+public import Connes.Ease.Support
+public import Connes.CrownFinish
+public import Connes.Relax.Shift
+public import Connes.Twins.Product
+
+@[expose] public section
 /-! TERMINAL §1. Variable constants for transport and the final return.
 All displacement costs except lost trace are measured in root units. -/
 namespace MIPStar.Connes.Terminal
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 
 structure Profile where

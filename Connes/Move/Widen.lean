@@ -1,10 +1,13 @@
-import Connes.Move.Locate
+module
 
+public import Connes.Move.Locate
+
+@[expose] public section
 /-! FINITE2.md §7. Widen the domain of the intertwiner by the spare dimension,
 paying zero extra intertwining error, then complete it onto the cut. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

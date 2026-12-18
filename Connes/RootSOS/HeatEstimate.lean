@@ -1,13 +1,16 @@
-import Connes.RootSOS.HeatParams
-import GaoYuZhi.Interface
+module
 
+public import Connes.RootSOS.HeatParams
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §2, iteration for an arbitrary finite ALT tuple. The only spectral
 input is the quadratic inequality tested on contractions. No projection onto
 an exact finite-coordinate commutant is needed. -/
 
 namespace MIPStar.Connes.RootSOS
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 
 variable {d h : ℕ} [NeZero d] [NeZero h]

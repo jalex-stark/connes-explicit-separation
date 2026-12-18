@@ -1,11 +1,14 @@
-import Connes.Weighted.Rotation
+module
 
+public import Connes.Weighted.Rotation
+
+@[expose] public section
 /-! One-sided propagation at the five suffixes. The constants match
 the pointwise heat argument in CrownRelative. See CrownPropagate for
 the corresponding argument from global relator bounds. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown ConnesSeven
+open ThomGame.Analysis Crown ConnesSeven
 
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e s : ℝ}
 

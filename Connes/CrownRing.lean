@@ -1,6 +1,9 @@
-import Connes.CrownSpec
-import Connes.Spin
+module
 
+public import Connes.CrownSpec
+public import Connes.Spin
+
+@[expose] public section
 /-! The unsigned geometric representation in CROWN.md. Coefficients are in
 characteristic nineteen, and Laurent exponents are scaled by three. -/
 namespace MIPStar.ConnesCrown

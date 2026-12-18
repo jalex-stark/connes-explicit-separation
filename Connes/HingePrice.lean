@@ -1,9 +1,12 @@
-import Connes.HingeFee
+module
 
+public import Connes.HingeFee
+
+@[expose] public section
 /-! HINGE §2. The charge is bounded by 2^80 times the original
 rectangular error squared for five cuts of nine blocks. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Accel Weighted
+open ThomGame.Analysis Crown Accel Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d : ℕ} [NeZero d] {B : Base d} {D : CMatrix d} {θ : ℝ}
 

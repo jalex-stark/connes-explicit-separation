@@ -1,11 +1,14 @@
-import Connes.Relax.Domain
-import Connes.GyzInterface
+module
 
+public import Connes.Relax.Domain
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! The identity extension of Move.Pad at the new common dimension for FINITE2 §7.
 Pad every unitary by the identity on the same spare space. -/
 namespace MIPStar.Connes.Relax
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

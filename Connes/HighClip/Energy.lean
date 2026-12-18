@@ -1,10 +1,13 @@
-import Connes.HighClip.Project
+module
 
+public import Connes.HighClip.Project
+
+@[expose] public section
 /-! Energy comparison after saturation, adapting LiftCut.Energy with
 the new truncated inverse. -/
 namespace MIPStar.Connes.HighClip
 open LiftCut (shift scale_energy)
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

@@ -1,11 +1,14 @@
-import Connes.Padding.Metric
-import Connes.GyzInterface
+module
 
+public import Connes.Padding.Metric
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Lift the physical approximation and project to a contraction
 without increasing its error. -/
 namespace MIPStar.Connes.Padding
 
-open Matrix AltPort Bands Finset
+open Matrix ThomGame.Analysis Bands Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

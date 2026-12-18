@@ -1,10 +1,13 @@
-import Connes.Inset.Estimate
-import Connes.LowWalk.Inputs
+module
 
+public import Connes.Inset.Estimate
+public import Connes.LowWalk.Inputs
+
+@[expose] public section
 /-! Choose the final orbit projection tolerance before setting
 the length of the averaging walk. -/
 namespace MIPStar.Connes.ShortWalk
-open AltPort Crown Terminal
+open ThomGame.Analysis Crown Terminal
 open WordPush (word blend)
 open scoped Matrix.Norms.L2Operator
 noncomputable section

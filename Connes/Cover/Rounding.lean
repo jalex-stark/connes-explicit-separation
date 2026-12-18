@@ -12,8 +12,8 @@ bounds. The rank, trace, and leakage estimates hold at this same cut.
 @[expose] public section
 namespace MIPStar.Connes.Cover.Selection
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} [NeZero d] {U : Fin h → UnitaryMatrix d} (a : Selection U n)
 

@@ -1,10 +1,13 @@
-import Connes.Accel.Polar
+module
 
+public import Connes.Accel.Polar
+
+@[expose] public section
 /-! A one-block estimate shared by both presentations. In the first
 five positions use the direct displacement estimate. In the other
 positions use one-sided propagation at the middle point. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
+open ThomGame.Analysis Crown
 
 variable {d h n : ℕ} {Z X Y : CMatrix d} {q : ℝ}
   {U : Fin h → UnitaryMatrix d} {V : Fin 6 → UnitaryMatrix d}

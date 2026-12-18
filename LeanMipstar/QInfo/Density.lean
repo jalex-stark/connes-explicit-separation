@@ -1,5 +1,8 @@
-import Mathlib
+module
 
+public import Mathlib
+
+@[expose] public section
 /-!
 # Density matrices
 
@@ -57,7 +60,7 @@ theorem isDensity_pureState {ψ : ι → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) : Is
 lemma pureState_mul_pureState (ψ φ : ι → ℂ) :
     pureState ψ * pureState φ = (star ψ ⬝ᵥ φ) • vecMulVec ψ (star φ) := by
   ext i j
-  simp only [pureState, vecMulVec_apply, mul_apply, smul_apply, smul_eq_mul, dotProduct,
+  simp only [pureState, vecMulVec_apply, mul_apply, Matrix.smul_apply, smul_eq_mul, dotProduct,
     Pi.star_apply]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k _ => by ring
@@ -112,7 +115,7 @@ noncomputable def cqState {X : Type*} [Fintype X] [DecidableEq X] (p : X → ℝ
 lemma cqState_apply {X : Type*} [Fintype X] [DecidableEq X] (p : X → ℝ)
     (ρ : X → Matrix ι ι ℂ) (x y : X) (i j : ι) :
     cqState p ρ (x, i) (y, j) = if x = y then (p x : ℂ) * ρ x i j else 0 := by
-  simp only [cqState, sum_apply, smul_apply, kroneckerMap_apply, ketBra, single_apply,
+  simp only [cqState, Matrix.sum_apply, Matrix.smul_apply, kroneckerMap_apply, ketBra, single_apply,
     smul_eq_mul]
   split_ifs with h
   · subst h

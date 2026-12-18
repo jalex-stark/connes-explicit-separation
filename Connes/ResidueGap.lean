@@ -1,10 +1,13 @@
-import Connes.ResiduePairs
-import Connes.FiveSharp.Five
-import Connes.SixGap.Powers
+module
 
+public import Connes.ResiduePairs
+public import Connes.FiveSharp.Five
+public import Connes.SixGap.Powers
+
+@[expose] public section
 /-! RESIDUE §3. The same weak gap for dependent and independent lamps. -/
 namespace MIPStar.Connes.Residue
-open Crown Crown.Grid ConnesSeven AltPort Weighted
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis Weighted
 
 variable {d : ℕ} [NeZero d] {δ : ℝ}
 

@@ -1,6 +1,9 @@
-import Connes.MuxRules
-import Connes.Win.Main
+module
 
+public import Connes.MuxRules
+public import Connes.Win.Main
+
+@[expose] public section
 /-! MUX §9. One magic square, with Bob allowed to read a row as well
 as a column. All required zero overlaps are integer identities. -/
 namespace MIPStar.Connes.Mux
@@ -60,7 +63,7 @@ theorem compass_ok (hne : j ≠ 1) (hc : ∀ g : G, j*g = g*j)
         exact disjoint r y u v h)
     rw [k,zero_smul]
   simp only [CoStrategy.corr,compass]
-  rw [rescale (scale y),ContinuousLinearMap.smul_apply,map_smul,hz,smul_zero,
+  rw [rescale (scale y),_root_.smul_apply,map_smul,hz,smul_zero,
     inner_zero_right,Complex.zero_re]
 
 #print axioms compass_ok

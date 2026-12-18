@@ -1,11 +1,14 @@
-import Connes.ShortBand.Interface
+module
 
+public import Connes.ShortBand.Interface
+
+@[expose] public section
 /-! Weighted rectangle sums for contractions. -/
 namespace MIPStar.Connes.ShortBand.Data
 
-open AltPort Finset
+open ThomGame.Analysis Finset
 open Bands (mass mass_pos)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

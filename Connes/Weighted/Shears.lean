@@ -1,13 +1,16 @@
-import Connes.Weighted.Moves
-import Connes.RootSOS.Words
+module
 
+public import Connes.Weighted.Moves
+public import Connes.RootSOS.Words
+
+@[expose] public section
 /-! Weighted positive shear laws, using the rotation scheme of
 CrownShears.lean. Under sign changes we retain the right multiplier D
 instead of assuming right invariance of the error. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort ConnesSeven Crown FiveSharp
+open ThomGame.Analysis ConnesSeven Crown FiveSharp
 
 variable {d : ℕ} {D : CMatrix d} {ε α β γ : ℝ} {x y z r x' y' z' : UnitaryMatrix d}
 

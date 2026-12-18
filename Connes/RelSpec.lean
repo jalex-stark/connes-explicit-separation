@@ -1,5 +1,8 @@
-import Connes.RelOrbit
+module
 
+public import Connes.RelOrbit
+
+@[expose] public section
 /-! A group-theoretic statement of the precise normalization input.
 
 GYZ arXiv:2610.10248v2, 03-kazhdan-compressor-pair-rezhi.tex lines 103–246.

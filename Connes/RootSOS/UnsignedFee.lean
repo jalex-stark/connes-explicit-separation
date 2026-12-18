@@ -1,7 +1,10 @@
-import Connes.RootSOS.Balance
-import Connes.RootSOS.Join
-import Connes.RootSOS.Table
+module
 
+public import Connes.RootSOS.Balance
+public import Connes.RootSOS.Join
+public import Connes.RootSOS.Table
+
+@[expose] public section
 /-! KAZHDAN.md §2. With only the unsigned laws available, a mixed-sign
 commutator costs twice and two inverse signs cost three times. The same
 stored paths give a sharper bound than applying the uniform factor of three.

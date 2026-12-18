@@ -1,5 +1,8 @@
-import Connes.Block.Resolution
+module
 
+public import Connes.Block.Resolution
+
+@[expose] public section
 /-! Orthogonal corners and operator bounds for the noncommuting partition argument.
 All sums below use the normalized trace on the original matrix algebra. -/
 namespace MIPStar.Connes.Block

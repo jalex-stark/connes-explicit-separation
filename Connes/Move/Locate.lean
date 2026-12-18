@@ -1,12 +1,15 @@
-import Connes.Move.Energy
-import Connes.Move.Round
-import Connes.Move.Complete
+module
 
+public import Connes.Move.Energy
+public import Connes.Move.Round
+public import Connes.Move.Complete
+
+@[expose] public section
 /-! FINITE2.md §7. The spare dimension absorbs the rank excess even after
 integer rounding. We use the same spare space for all recovered algebras. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,5 +1,8 @@
-import Connes.Weft.Part
+module
 
+public import Connes.Weft.Part
+
+@[expose] public section
 /-! Use the two pins of the added question as a commuting pair of right
 mirrors. This controls the change in the first sign when it is read last. -/
 namespace MIPStar.Connes.Weft
@@ -59,7 +62,7 @@ theorem turn {i j : J}
     have a' := a.lproj (part_proj R j q)
     have z' := z.lproj (part_proj P i p)
     have pos : 0 ≤ ε := by
-      have x := (AltPort.rectHSNorm_nonneg _ _).trans a
+      have x := (ThomGame.Analysis.rectHSNorm_nonneg _ _).trans a
       linarith
     simp only [Matrix.mul_assoc]
     split_ifs at a z a' z' <;> try simp only [Matrix.mul_zero] at a' z'

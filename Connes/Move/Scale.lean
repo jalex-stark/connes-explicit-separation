@@ -1,9 +1,12 @@
-import Connes.Move.Pad
+module
 
+public import Connes.Move.Pad
+
+@[expose] public section
 /-! Renormalizing (20) after the common enlargement, FINITE2.md §7. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 variable {d h m n : ℕ} [NeZero d]

@@ -1,15 +1,18 @@
-import Connes.Stack.Prune
-import Connes.Restack.Interface
-import Connes.Stack.Expansion
-import Connes.GyzInterface
+module
 
+public import Connes.Stack.Prune
+public import Connes.Restack.Interface
+public import Connes.Stack.Expansion
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5. Prune the stacked tuple by the finite ALT lemma and
 split its identity block into rank-one pieces. Normalize the total edit
 by d, keeping the gap on each nonzero corner with denominator m. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Finset Refine
+open ThomGame.Analysis Matrix Finset Refine
 open Stack (Column error error_sum expand scale_norm partition_pos)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

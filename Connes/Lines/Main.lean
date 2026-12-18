@@ -1,10 +1,13 @@
-import Connes.Lines.Algebra
-import Connes.Lines.Tests
+module
 
+public import Connes.Lines.Algebra
+public import Connes.Lines.Tests
+
+@[expose] public section
 /-! FINITE2.md §6. Return to the original trace denominator. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 theorem ratio {d m : ℕ} [NeZero d] (hm : m ≤ 3*d) :

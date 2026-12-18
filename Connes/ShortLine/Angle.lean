@@ -1,5 +1,8 @@
-import Connes.GyzInterface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Distance of two complex lines
 
@@ -8,7 +11,7 @@ orthogonal projections. Split the difference into orthogonal parts
 before estimating each part.
 -/
 namespace MIPStar.Connes.ShortLine
-open AltPort
+open ThomGame.Analysis
 open scoped InnerProductSpace
 noncomputable section
 
@@ -70,7 +73,7 @@ theorem angle {u x : H} {r : ℝ} (hu : ‖u‖ = 1) (hx : x ≠ 0)
   have he := (ℂ ∙ u).starProjection_inner_eq_zero (proj x y) _
     ((ℂ ∙ u).starProjection_apply_mem (y-proj x y))
   have hh : (proj u-proj x) y = proj u (y-proj x y) - (proj x y-proj u (proj x y)) := by
-    rw [ContinuousLinearMap.sub_apply,map_sub]
+    rw [_root_.sub_apply,map_sub]
     abel
   apply (sq_le_sq₀ (norm_nonneg _) (by positivity : 0 ≤ Real.sqrt r*‖y‖)).mp
   rw [hh,norm_sub_rev,norm_sub_sq (𝕜 := ℂ),he,mul_pow,Real.sq_sqrt hr]

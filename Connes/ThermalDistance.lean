@@ -1,9 +1,12 @@
-import Connes.ThermalStep
+module
 
+public import Connes.ThermalStep
+
+@[expose] public section
 /-! THERMAL §2. Sum the norm loss using the true Dirichlet energy.
 The first displacement is isolated to avoid an extra factor of two. -/
 namespace MIPStar.Connes.Thermal
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Accel (Global)
 
 variable {d h : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d} {q : ℝ}

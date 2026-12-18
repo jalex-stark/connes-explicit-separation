@@ -1,13 +1,16 @@
-import Connes.SixGap.Compare
-import Connes.SixPush
-import Connes.CrownReach
+module
 
+public import Connes.SixGap.Compare
+public import Connes.SixPush
+public import Connes.CrownReach
+
+@[expose] public section
 /-! Relative smoothing on six independent roots. The channel depends
 on a,b,c,r,t only. In particular it is independent of the marked lamp. -/
 namespace MIPStar.Connes.Weighted.Six
 
-open AltPort Crown SixGap
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown SixGap
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d n : ℕ} {s : ℝ} (B : Six d)
 

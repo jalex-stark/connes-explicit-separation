@@ -1,11 +1,14 @@
-import Connes.Refine.Witness
+module
 
+public import Connes.Refine.Witness
+
+@[expose] public section
 /-! The matching argument from Lines.Pool and Lines.Matching with two
 distinct errors for smoothing and 2^79 initial steps. -/
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open Lines (gap gap_le half orthogonal_le pool_pair)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

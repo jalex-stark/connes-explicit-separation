@@ -1,11 +1,14 @@
-import GaoYuZhi.Interface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5. Intertwining energy is subadditive after taking square
 roots, including products of rectangular contractions at any normalization. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν]

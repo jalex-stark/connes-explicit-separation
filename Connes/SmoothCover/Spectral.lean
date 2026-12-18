@@ -13,7 +13,7 @@ functional calculus on the entire (finite) spectrum.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {A : CMatrix d} {s : ℝ}
@@ -47,7 +47,7 @@ theorem cut_outside (hA : 0 ≤ A) (s : ℝ) :
   intro t _
   by_cases ht : s ≤ t
   · simp [spectralStep, ht]
-  · simpa only [spectralStep, if_neg ht, sub_zero, one_mul, mul_one] using (lt_of_not_ge ht).le
+  · simpa only [spectralStep, ite_eq_right ht, sub_zero, one_mul, mul_one] using (lt_of_not_ge ht).le
 
 /-- The positive rounding error is bounded by both the effect and the threshold. -/
 theorem cut_rounding (hA : 0 ≤ A) (hA1 : A ≤ 1) (hs : 0 ≤ s) :
@@ -78,7 +78,7 @@ theorem cut_support (A : CMatrix d) (hs : 0 < s) :
   by_cases hz : x = 0
   · subst x
     simp [spectralStep, hs.not_ge]
-  · simp only [if_neg hz]
+  · simp only [ite_eq_right hz]
     unfold spectralStep
     split_ifs <;> norm_num
 

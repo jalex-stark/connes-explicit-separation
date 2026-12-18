@@ -1,11 +1,14 @@
-import Connes.Gauge.Clip
-import Connes.HalfStack.Stage
-import Connes.Charge.Compress
+module
 
+public import Connes.Gauge.Clip
+public import Connes.HalfStack.Stage
+public import Connes.Charge.Compress
+
+@[expose] public section
 /-! A subunital version of the abelian Kadison argument in Gauge.
 The missing mass at the identity contributes one extra square. -/
 namespace MIPStar.Connes.FoldBack
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

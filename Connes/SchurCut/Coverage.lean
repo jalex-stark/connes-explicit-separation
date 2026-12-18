@@ -1,8 +1,11 @@
-import Connes.SchurCut.Budget
+module
 
+public import Connes.SchurCut.Budget
+
+@[expose] public section
 /-! Coverage at one half from a weighted aggregate test. -/
 namespace MIPStar.Connes.SchurCut
-open AltPort
+open ThomGame.Analysis
 open Refine (cap cap_pos)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

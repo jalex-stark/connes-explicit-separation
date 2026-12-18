@@ -13,7 +13,7 @@ stage. This avoids iterating the idempotence cost on expanding families.
 @[expose] public section
 namespace MIPStar.Connes.Ramp
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

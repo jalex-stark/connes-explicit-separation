@@ -1,11 +1,14 @@
-import Connes.CrownReady
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
 
+public import Connes.CrownReady
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+@[expose] public section
 /-! FINITE2 §2. The concrete smoothing tolerance 2⁻⁴⁵⁵⁰ and input 2⁻¹⁹⁰⁰⁰.
 Only exponent arithmetic is required for the two decay inequalities. -/
 namespace MIPStar.Connes.Crown
 
-open RootSOS AltPort
+open RootSOS ThomGame.Analysis
 noncomputable section
 
 /-- Dyadics as powers, including those far too small to print in decimal. -/

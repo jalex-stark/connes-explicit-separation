@@ -1,5 +1,8 @@
-import Connes.ClipOrigin
+module
 
+public import Connes.ClipOrigin
+
+@[expose] public section
 /-! CLIP §4. Perfect score in the signed representation. -/
 namespace MIPStar.Connes.Clip
 

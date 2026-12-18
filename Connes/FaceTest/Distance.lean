@@ -1,32 +1,35 @@
-import Connes.FaceTest.Integral
-import Connes.Aperture.Probe
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Permit.Allowance
-import Connes.Aperture.Compare
-import Connes.Refine.Numbers
-import Connes.RootCover.Energy
+module
 
+public import Connes.FaceTest.Integral
+public import Connes.Aperture.Probe
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Permit.Allowance
+public import Connes.Aperture.Compare
+public import Connes.Refine.Numbers
+public import Connes.RootCover.Energy
+
+@[expose] public section
 /-! A geometric lower bound for the distance from a low-rank test
 to a transported positive image, up to its smoothed energy. -/
 namespace MIPStar.Connes.FaceTest
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 
 open Survey (outside outside_proj)
 

@@ -1,8 +1,11 @@
-import Connes.WordPush.Words
-import Connes.ThermalReady
-import Connes.TerminalProfile
-import Connes.GyzInterface
+module
 
+public import Connes.WordPush.Words
+public import Connes.ThermalReady
+public import Connes.TerminalProfile
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Short smoothing after each letter
 
@@ -11,7 +14,7 @@ channel tolerance. The total price is linear in the word length.
 -/
 namespace MIPStar.Connes.WordPush
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

@@ -1,14 +1,17 @@
-import Connes.SixGate
-import Connes.Accel.Six
-import Connes.Ease.Main
-import Connes.FineCut.Sharp
-import Connes.Accel.Balanced
+module
 
+public import Connes.SixGate
+public import Connes.Accel.Six
+public import Connes.Ease.Main
+public import Connes.FineCut.Sharp
+public import Connes.Accel.Balanced
+
+@[expose] public section
 /-! RELATIVE §7. Two rounds of spectral trimming, with the balanced
 source for extracting the six-entry approximation. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 
 /-- Reconstruction on the smaller padded dimension. -/

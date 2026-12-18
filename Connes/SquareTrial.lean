@@ -1,10 +1,13 @@
-import Connes.SquareBoard
+module
 
+public import Connes.SquareBoard
+
+@[expose] public section
 /-! LINEAR §2. Convert every supported pair of the explicit table to
 the appropriate measurement comparisons. -/
 namespace MIPStar.Connes.Square
 
-open Matrix AltPort Win
+open Matrix ThomGame.Analysis Win
 noncomputable section
 variable {n m d k : ℕ} {ε : ℝ} {T : Rect d k} {c : Board n m}
   {x : Fin n} {y : Fin m} {i j : I} {f : Bool}
@@ -55,7 +58,7 @@ theorem row_edge (p : Obs d) (j : J) (f : Bool) :
   rw [Obs.shift_move,Obs.row]
   cases f
   · simp [twist]
-  · simp only [Bool.xor_true,Obs.spin_not,twist,if_true]
+  · simp only [Bool.xor_true,Obs.spin_not,twist,ite_true]
 
 theorem pair (h : c.Edge x y i j f) :
     s.frame.Pair i j (s.edge x i j f) (s.B y) := by

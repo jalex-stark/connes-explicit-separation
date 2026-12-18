@@ -1,11 +1,14 @@
-import Connes.HingeReach
-import Connes.HingeSpin
-import Connes.HeatPolar
+module
 
+public import Connes.HingeReach
+public import Connes.HingeSpin
+public import Connes.HeatPolar
+
+@[expose] public section
 /-! HINGE §4. Assemble the observations at a cycle. Only four
 translations of the output occur in the new term. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Heat Weighted Finset
+open ThomGame.Analysis Crown Heat Weighted Finset
 variable {d n : ℕ} [NeZero d] {B : Base d} {Z : CMatrix d} {q : ℝ}
 
 structure Cycle (B : Base d) (n : ℕ) (q : ℝ) (Z : CMatrix d) : Prop where

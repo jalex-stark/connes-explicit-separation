@@ -1,10 +1,13 @@
-import Connes.DoubleEncode
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxRules
-import Connes.Amplify.Table
-import Connes.Amplify.Labels
+module
 
+public import Connes.DoubleEncode
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxRules
+public import Connes.Amplify.Table
+public import Connes.Amplify.Labels
+
+@[expose] public section
 /-! DOUBLE §5. The executable finite table and local regrouping rule. -/
 namespace MIPStar.Connes.Double
 open Square Amplify

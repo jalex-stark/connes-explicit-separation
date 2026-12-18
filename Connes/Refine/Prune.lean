@@ -15,8 +15,8 @@ be orthogonal to one another.
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {v : ℝ} {c : Channel U v}
 
@@ -59,15 +59,15 @@ theorem L_proj (i : Fin n) : IsStarProjection (a.L i) :=
   matrixOrthogonalSum_projection _ (a.local_proj i) (a.local_orth i)
 
 theorem L_le (i : Fin n) : a.L i ≤ b.Q i := by
-  apply (projection_le_iff_mul_eq_left (a.L_proj i) (b.proj i)).mpr
+  apply (IsStarProjection.le_iff_mul_eq_left (a.L_proj i) (b.proj i)).mpr
   unfold L
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun p _ =>
-    (projection_le_iff_mul_eq_left (a.local_proj i p) (b.proj i)).mp (a.fail i _ p.prop).2.2.1
+    (IsStarProjection.le_iff_mul_eq_left (a.local_proj i p) (b.proj i)).mp (a.fail i _ p.prop).2.2.1
 
 theorem proj (i : Fin n) : IsStarProjection (a.P i) :=
   (a.L_proj i).sub_of_mul_eq_left (b.proj i)
-    ((projection_le_iff_mul_eq_left (a.L_proj i) (b.proj i)).mp (a.L_le i))
+    ((IsStarProjection.le_iff_mul_eq_left (a.L_proj i) (b.proj i)).mp (a.L_le i))
 
 theorem le (i : Fin n) : a.P i ≤ b.Q i := sub_le_self _ (a.L_proj i).nonneg
 

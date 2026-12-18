@@ -1,5 +1,8 @@
-import Connes.WireGame
+module
 
+public import Connes.WireGame
+
+@[expose] public section
 /-! CLIP §1. A question is ternary. The primary bit says whether
 the answer is active. When active, each other comparison asks for
 the same second bit, up to a fixed reversal. -/

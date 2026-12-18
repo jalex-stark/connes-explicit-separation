@@ -1,6 +1,9 @@
-import Connes.Block.Correction
-import Connes.WordPush.Correct
+module
 
+public import Connes.Block.Correction
+public import Connes.WordPush.Correct
+
+@[expose] public section
 /-!
 # Affine averaging for a unitary correction
 
@@ -12,7 +15,7 @@ then absorbs the other half in the polar step.
 -/
 namespace MIPStar.Connes.SignWalk
 
-open Matrix Microstate ConnesALT ConnesRound Block AltPort Crown
+open Matrix Microstate ConnesALT ConnesRound Block ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

@@ -16,7 +16,7 @@ tolerance for this last application of Refine.Layer.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 set_option exponentiation.threshold 2048
@@ -88,7 +88,7 @@ theorem selected_test (i : Fin n) (p : CMatrix d) (hp : IsStarProjection p) (hn 
       2^84 * matrixCoordinateEnergy U (e.selected p) := by
   classical
   have hh : ∃ i, e.admissible p i := ⟨i,hle,hr⟩
-  rw [selected,dif_pos hh]
+  rw [selected,dite_eq_left hh]
   exact e.test _ hp hn hh.choose_spec.1 hh.choose_spec.2
 
 include e in

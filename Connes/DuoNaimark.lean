@@ -1,9 +1,12 @@
-import Connes.MuxMain
+module
 
+public import Connes.MuxMain
+
+@[expose] public section
 /-! DUO §5. Rectangular models with unequal answer alphabets. -/
 namespace MIPStar.Connes.Mux
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open Dilate (rect rect_normalized rect_probability)
 noncomputable section
 

@@ -1,12 +1,15 @@
-import Connes.Lines.Interface
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Interface
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. Two-sided estimates for the quadratic form of a long
 power of the lazy channel. The lower bound retains the actual displacement.
-The proof uses the geometric bound of GYZ, AltPort.FiniteUCPHeatBounds. -/
+The proof uses the geometric bound of GYZ, ThomGame.Analysis.FiniteUCPHeatBounds. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 section Hilbert
@@ -36,7 +39,7 @@ theorem pair_bounds (T : H →L[ℂ] H) (h0 : 0 ≤ T) (h1 : T ≤ 1) (n : ℕ) 
   rw [finitePositivePower_energy_pairing T h0]
   have hl := operator_re_inner_mono hle x
   have hu := operator_re_inner_mono (geom_upper T h0 h1 n) x
-  rw [← Nat.cast_smul_eq_nsmul ℂ,ContinuousLinearMap.smul_apply,inner_smul_right] at hl hu
+  rw [← Nat.cast_smul_eq_nsmul ℂ,_root_.smul_apply,inner_smul_right] at hl hu
   simpa only [Complex.mul_re,Complex.natCast_re,Complex.natCast_im,zero_mul,sub_zero] using
     And.intro hl hu
 
@@ -59,10 +62,10 @@ theorem form_bounds (n : ℕ) (X : CMatrix m) :
       (inner ℂ (finiteMatrixHilbertEquiv m Y)
         ((1 - lazyHilbertAverage V) (finiteMatrixHilbertEquiv m Y))).re =
           matrixCoordinateEnergy W Y := by
-    rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.one_apply,
+    rw [_root_.sub_apply,ContinuousLinearMap.one_apply,
       ← matrixLazyMarkov_hilbert,← map_sub,finiteMatrixHilbert_inner]
     exact matrixLazyMarkov_energy W Y
-  rw [← matrixLazyMarkov_pow_hilbert,he,he,ContinuousLinearMap.sub_apply,
+  rw [← matrixLazyMarkov_pow_hilbert,he,he,_root_.sub_apply,
     ContinuousLinearMap.one_apply,← matrixLazyMarkov_pow_hilbert,← map_sub,
     finiteMatrixHilbert_inner] at hb
   rw [metric_complex]

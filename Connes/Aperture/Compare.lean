@@ -1,13 +1,16 @@
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.RootCover.Variance
-import Connes.SmoothCover.Mass
+module
 
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.RootCover.Variance
+public import Connes.SmoothCover.Mass
+
+@[expose] public section
 /-!
 # Sandwich a rounded test by the original two cuts
 
@@ -17,9 +20,9 @@ rather than the initial test function, pays the coarea loss.
 -/
 namespace MIPStar.Connes.Aperture
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {S X Y Z : CMatrix d} {β γ η : ℝ}

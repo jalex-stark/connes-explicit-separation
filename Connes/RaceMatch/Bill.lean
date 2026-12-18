@@ -1,8 +1,11 @@
-import Connes.CapPrice.Both
-import Connes.RaceMatch.Pooled
-import Connes.CapPrice.Bill
-import Connes.ShortBand.Weighted
+module
 
+public import Connes.CapPrice.Both
+public import Connes.RaceMatch.Pooled
+public import Connes.CapPrice.Bill
+public import Connes.ShortBand.Weighted
+
+@[expose] public section
 /-!
 # The bill for both orientations of the capped matching
 
@@ -12,8 +15,8 @@ both endpoint prices. Only the matching is chosen using raw defects.
 -/
 namespace MIPStar.Connes.RaceMatch
 
-open Matrix AltPort Crown Terminal Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open Matrix ThomGame.Analysis Crown Terminal Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {g : ℝ} {w : Window}

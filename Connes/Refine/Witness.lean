@@ -1,17 +1,20 @@
-import Connes.Refine.Pairing
+module
 
+public import Connes.Refine.Pairing
+
+@[expose] public section
 /-!
 # Clipped witnesses and the matching estimate
 
 The witness construction from Lines.Witness is stated here for an arbitrary
 number of steps n and gap δ. It uses the Gao–Yu–Zhi moment and truncation
-lemmas under AltPort. The final matching argument reuses Lines' orthogonal
+lemmas under ThomGame.Analysis. The final matching argument reuses Lines' orthogonal
 sum bounds with the new pairing estimate.
 -/
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open Lines (gap gap_le half support_norm heat_real orthogonal_le pool_pair)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

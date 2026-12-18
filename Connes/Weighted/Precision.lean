@@ -1,9 +1,12 @@
-import Connes.Weighted.Weight
+module
 
+public import Connes.Weighted.Weight
+
+@[expose] public section
 /-! A sharper cost of the finite family of price tests. The total
 number of blocks can be 12 · 384. Only their path lengths enter here. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Crown.Grid FiveSharp Finset
+open ThomGame.Analysis Crown Crown.Grid FiveSharp Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 noncomputable section

@@ -1,6 +1,9 @@
-import Connes.Block.Purity
-import Connes.Block.Correction
+module
 
+public import Connes.Block.Purity
+public import Connes.Block.Correction
+
+@[expose] public section
 /-! Finite second moments on a unital matrix star subalgebra. The covariance
 restricted to the algebra is multiplication by one central element. Its eigenvalues
 replace the factors bᵢ/(d aᵢ) of NORMALIZATION.md §6.1 up to a common constant. -/

@@ -1,6 +1,9 @@
-import Connes.Braid.Pair
-import Connes.Braid.Dual
+module
 
+public import Connes.Braid.Pair
+public import Connes.Braid.Dual
+
+@[expose] public section
 /-! The marked group and the signed dual representation in the
 same centralizer. The first coordinate has the original lamp. -/
 namespace MIPStar.Connes.Braid

@@ -1,10 +1,13 @@
-import Connes.LiftCut.Rect
-import Connes.GyzInterface
+module
 
+public import Connes.LiftCut.Rect
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! The polar support and the left modulus under physical enlargement. -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

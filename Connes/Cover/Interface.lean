@@ -13,7 +13,7 @@ The expansion bound applies to each tested subprojection individually.
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ}

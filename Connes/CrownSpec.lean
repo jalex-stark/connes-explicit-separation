@@ -1,7 +1,10 @@
-import Connes.SevenSpec
-import Mathlib.Algebra.Group.Commute.Defs
-import Mathlib.Algebra.Group.Commute.Basic
+module
 
+public import Connes.SevenSpec
+public import Mathlib.Algebra.Group.Commute.Defs
+public import Mathlib.Algebra.Group.Commute.Basic
+
+@[expose] public section
 /-! Three- and four-letter forms of the characteristic-19 presentation, CROWN.md.
 The signed row is kept separate from the unsigned rows. -/
 namespace MIPStar.ConnesCrown

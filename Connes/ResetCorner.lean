@@ -1,12 +1,15 @@
-import Connes.ResetLift
-import Connes.GyzInterface
+module
 
+public import Connes.ResetLift
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! RESET §3. Square-root defects multiplied by random corner unitaries.
 A positive test with small support cannot retain more than half its
 mean squared mass after this randomization. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
+open Matrix Finset ThomGame.Analysis
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 variable {m : ℕ} {E D X : CMatrix m}

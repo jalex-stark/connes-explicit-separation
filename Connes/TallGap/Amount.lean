@@ -1,14 +1,17 @@
-import Connes.TallGap.Test
-import Connes.Radius.Transport
-import Connes.Radius.Bills
+module
 
+public import Connes.TallGap.Test
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+
+@[expose] public section
 /-! Bound a whole family of positive half-rank tests on the stack.
 The unscaled bound is normalized by d. The last step renormalizes
 to m with the actual coverage ratio. -/
 
 namespace MIPStar.Connes.TallGap
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Radius (lift lift_test lift_hs total transfer)
 open Refine (Channel)
 open HalfStack (Stage)

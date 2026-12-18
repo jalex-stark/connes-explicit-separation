@@ -15,7 +15,7 @@ the energy plus half the positive variance.
 @[expose] public section
 namespace MIPStar.Connes.Pulse
 
-open AltPort FineCut
+open ThomGame.Analysis FineCut
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {X : CMatrix d} {m a b x y : ℝ}

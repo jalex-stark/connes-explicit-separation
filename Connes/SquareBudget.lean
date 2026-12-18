@@ -1,5 +1,8 @@
-import Connes.SquareWords
+module
 
+public import Connes.SquareWords
+
+@[expose] public section
 /-! LINEAR §2. Integer bookkeeping for a directed proof. Each endpoint
 may use a different path, with its actual established cost. -/
 namespace MIPStar.Connes.Square.Trial

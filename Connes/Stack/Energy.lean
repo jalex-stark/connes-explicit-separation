@@ -1,12 +1,15 @@
-import Connes.Stack.Column
-import Connes.GyzInterface
+module
 
+public import Connes.Stack.Column
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §§4–5. The two signed errors agree. Splitting the adjoint
 column by the reducing block projections preserves the energy exactly. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ}

@@ -1,5 +1,8 @@
-import Connes.Win.State
+module
 
+public import Connes.Win.State
+
+@[expose] public section
 /-! SQUARES.md §2, cancellation on the two chosen endpoints.
 No compatibility is needed on the other pair in the matching. -/
 namespace MIPStar.Connes.Win

@@ -1,6 +1,9 @@
-import LeanMipstar.QInfo.TraceNorm
-import LeanMipstar.Game.Defs
+module
 
+public import LeanMipstar.QInfo.TraceNorm
+public import LeanMipstar.Game.Defs
+
+@[expose] public section
 /-!
 # Helstrom's characterization of the trace norm and POVM distinguishability
 

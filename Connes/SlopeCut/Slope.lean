@@ -1,5 +1,8 @@
-import Connes.Pulse.Active
+module
 
+public import Connes.Pulse.Active
+
+@[expose] public section
 /-!
 # Reparametrize the spectral threshold
 
@@ -8,7 +11,7 @@ proportional to √(1−x). The comparison with the old cut follows
 from the sharp scalar slope control for the 3/2 power.
 -/
 namespace MIPStar.Connes.SlopeCut
-open AltPort Set
+open ThomGame.Analysis Set
 noncomputable section
 
 variable {m x y : ℝ}

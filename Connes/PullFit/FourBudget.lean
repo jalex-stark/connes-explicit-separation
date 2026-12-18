@@ -1,7 +1,10 @@
-import Connes.Inset.Estimate
-import Connes.CapPrice.Weighted
-import Connes.Snap.Model
+module
 
+public import Connes.Inset.Estimate
+public import Connes.CapPrice.Weighted
+public import Connes.Snap.Model
+
+@[expose] public section
 /-! A concrete budget for the full return comparison. -/
 
 namespace MIPStar.Connes.PullFit.Four

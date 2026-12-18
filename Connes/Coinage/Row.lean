@@ -1,10 +1,13 @@
-import Connes.Coinage.Lyapunov
-import Connes.Coinage.Threshold
+module
 
+public import Connes.Coinage.Lyapunov
+public import Connes.Coinage.Threshold
+
+@[expose] public section
 /-! The marker is common to every cut. Its contribution to the sum
 appears as the symmetric product of a single matrix with the row. -/
 namespace MIPStar.Connes.Coinage
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d n : ℕ} {S B Q : CMatrix d} {w : ℝ}

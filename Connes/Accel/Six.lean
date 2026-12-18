@@ -1,11 +1,14 @@
-import Connes.Accel.Base
-import Connes.SixChannel
+module
 
+public import Connes.Accel.Base
+public import Connes.SixChannel
+
+@[expose] public section
 /-! The split tuple after corner extraction. This uses the improved
 1/200 gap with squared error 2^51 times the squared unsigned tolerance. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Weighted SixGap
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown Weighted SixGap
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 variable {d n r : ℕ} [NeZero d] {B : Six d} {δ q : ℝ}
 
 theorem six_motion (B : Six d) (Z : CMatrix d) (hn : n ≤ 2^21) (hq : 0 ≤ q)

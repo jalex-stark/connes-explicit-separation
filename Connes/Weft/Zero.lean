@@ -1,5 +1,8 @@
-import Connes.Sync.Raw
+module
 
+public import Connes.Sync.Raw
+
+@[expose] public section
 /-! Two full rows with the same two opposite labels must answer the same bit.
 The overlap sum splits into one cancelling pair for each shared label. -/
 namespace MIPStar.Connes.Weft
@@ -31,13 +34,13 @@ theorem no_overlap {j : G} (hc : ∀ g : G, j*g = g*j) (v w : I → G)
       w (ends k p).1 * (w (ends k p).2)⁻¹) :
     effect .L v (Win.size 1) (alice 1 a)
       (effect .R w (Win.size 1) (alice 1 b) (state j)) = 0 := by
-  rw [Sync.rescale,ContinuousLinearMap.smul_apply,map_smul]
+  rw [Sync.rescale,_root_.smul_apply,map_smul]
   apply smul_eq_zero_of_right
   apply effect_zero hc
   intro t
   have key (p : K) :
       (v (ends k p).2)⁻¹ * w (ends k p).2 = (v (ends k p).1)⁻¹ * w (ends k p).1 := by
-    simpa only [Bool.false_eq_true,if_false,one_mul] using edge_identity hc false
+    simpa only [Bool.false_eq_true,ite_false,one_mul] using edge_identity hc false
       ((ok p).trans (one_mul _).symm)
   have step (p : K) :
       ((alice 1 b (ends k p).1 : ℂ) * alice 1 a (ends k p).1) •

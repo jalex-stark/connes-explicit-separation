@@ -1,5 +1,8 @@
-import Connes.TracePot.Projection
+module
 
+public import Connes.TracePot.Projection
+
+@[expose] public section
 /-!
 # Clipped trace as a selection potential
 
@@ -8,7 +11,7 @@ the eligibility cut 1/16. The positive-part loss against the buffer
 is controlled by the projection inequality.
 -/
 namespace MIPStar.Connes.TracePot
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

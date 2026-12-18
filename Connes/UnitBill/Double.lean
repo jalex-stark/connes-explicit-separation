@@ -1,10 +1,13 @@
-import Connes.Coinage.Row
+module
 
+public import Connes.Coinage.Row
+
+@[expose] public section
 /-! Weighted loss for the second power of the symmetric channel.
 The variance at the second power is bounded by twice the variance
 at the first, by squaring the displacement. -/
 namespace MIPStar.Connes.UnitBill
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel cap cap_pos diagonal_bound square_majorant)
 open RootCover (cap_cut cap_cap root_cut)
 open Occupied (W W_pos W_le)

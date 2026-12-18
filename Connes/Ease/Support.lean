@@ -1,10 +1,13 @@
-import Connes.Ease.Interface
+module
 
+public import Connes.Ease.Interface
+
+@[expose] public section
 /-! The scalar action on the omitted summand can be subtracted exactly.
 This prevents the coverage loss from entering the energy bound. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

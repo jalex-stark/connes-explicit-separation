@@ -13,7 +13,7 @@ No bound on the rank or number of effects is involved.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {J Q : CMatrix d}

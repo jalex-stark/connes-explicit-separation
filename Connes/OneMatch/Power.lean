@@ -1,14 +1,17 @@
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
-import Connes.Refine.Scaled
+module
 
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+public import Connes.Refine.Scaled
+
+@[expose] public section
 /-! Control the generator energy of a clipped eigenvector directly. -/
 namespace MIPStar.Connes.OneMatch
 
-open Matrix AltPort Crown Finset
+open Matrix ThomGame.Analysis Crown Finset
 open Terminal (Window)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

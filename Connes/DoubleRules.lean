@@ -1,5 +1,8 @@
-import Connes.DuoRules
+module
 
+public import Connes.DuoRules
+
+@[expose] public section
 /-! DOUBLE §1. Two nested magic squares, each with four outcomes.
 The local transcript selects one of sixteen payload slots per question. -/
 namespace MIPStar.Connes.Double

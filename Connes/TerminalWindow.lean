@@ -1,12 +1,15 @@
-import Connes.Refine.Recover
-import Connes.GyzInterface
-import Connes.TerminalProfile
+module
 
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+public import Connes.TerminalProfile
+
+@[expose] public section
 /-! TERMINAL §6. Scalar hypotheses for the two channel powers.
 The budget for the tests is independent of the number of summands. -/
 namespace MIPStar.Connes.Terminal
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 structure Window where

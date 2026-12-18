@@ -1,11 +1,14 @@
-import Connes.Ease.Pad
-import Connes.SixReturn.Main
+module
 
+public import Connes.Ease.Pad
+public import Connes.SixReturn.Main
+
+@[expose] public section
 /-! Identity extension for both presentations on the new common dimension.
 Only unsigned constraints are transported. -/
 namespace MIPStar.Connes.Ease
 
-open Crown AltPort ConnesSeven Weighted
+open Crown ThomGame.Analysis ConnesSeven Weighted
 noncomputable section
 
 variable {d : ℕ} {δ : ℝ} {u v : UnitaryMatrix d}

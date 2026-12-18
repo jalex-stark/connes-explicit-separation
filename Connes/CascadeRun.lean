@@ -1,11 +1,14 @@
-import Connes.CascadeCombine
-import Connes.Weighted.Dyadic
+module
 
+public import Connes.CascadeCombine
+public import Connes.Weighted.Dyadic
+
+@[expose] public section
 /-! CASCADE §4. Each step halves the missing precision rounded down.
 The same proof works on the size of a small initial projection. -/
 namespace MIPStar.Connes.Cascade
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Weighted (budget budget_nonneg budget_zero budget_shift budget_double budget_mul budget_sq)
 
 variable {d n r i j : ℕ} {G : Fin 9 → UnitaryMatrix d} {q a : ℝ}

@@ -1,3 +1,8 @@
+> **Port in progress.** This branch targets Lean 4.35.0-rc3 with a direct
+> dependency on the Gao–Yu–Zhi formalization. The text below records the
+> pre-port state. Build evidence for this branch is pending. No submission
+> has been made. The author, responsible maintainer and licence remain open.
+
 # Registering with the Palomar Registry
 
 **Status: not yet submittable.** The repository builds the companion theorem (150 × 86 questions, gap 2^−1235) from a fresh clone, but it fails three of Palomar's mechanical requirements (Lean version, `module` headers, licence file), has no `Challenge.lean` yet, and does not contain a buildable proof of the three-question theorem. Nothing has been submitted. Registration is permanent and must be an explicit decision by the human author.

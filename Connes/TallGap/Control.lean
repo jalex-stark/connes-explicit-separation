@@ -1,28 +1,31 @@
-import Connes.TallGap.Estimate
-import Connes.FoldBack.Plain
-import Connes.Cooling.Loss
-import Connes.Ramp.Round
-import Connes.Climb.Parameters
-import Connes.HalfStack.Stage
-import Connes.Radius.Coverage
-import Connes.Ramp.Stage
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.FineCut.Coarea
-import Connes.GyzInterface
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.FaceTest.Distance
-import Connes.Gauge.Bills
+module
 
+public import Connes.TallGap.Estimate
+public import Connes.FoldBack.Plain
+public import Connes.Cooling.Loss
+public import Connes.Ramp.Round
+public import Connes.Climb.Parameters
+public import Connes.HalfStack.Stage
+public import Connes.Radius.Coverage
+public import Connes.Ramp.Stage
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.FineCut.Coarea
+public import Connes.GyzInterface
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.FaceTest.Distance
+public import Connes.Gauge.Bills
+
+@[expose] public section
 /-! Keep the original linear charges for near-idempotence and
 smoothed energy, but use the stronger signed estimate for movement. -/
 namespace MIPStar.Connes.TallGap
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

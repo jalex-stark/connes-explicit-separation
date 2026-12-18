@@ -1,11 +1,14 @@
-import Connes.SquareRect
-import LeanMipstar.QInfo.TraceNorm
+module
 
+public import Connes.SquareRect
+public import LeanMipstar.QInfo.TraceNorm
+
+@[expose] public section
 /-! NINE §2. Polar rounding on a specified rectangular state. The
 error is linear in the state-dependent Gram defect, including at
 singular matrices. -/
 namespace MIPStar.Connes.Nine
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 variable {d k : ℕ} {a : ℝ}

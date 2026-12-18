@@ -1,16 +1,19 @@
-import Connes.Weighted.Endpoints
-import Connes.Weighted.Price
-import Connes.Weighted.HeatPath
-import Connes.FiveSharp.WeightedNear
-import Connes.ShearSharp.Clip
+module
 
+public import Connes.Weighted.Endpoints
+public import Connes.Weighted.Price
+public import Connes.Weighted.HeatPath
+public import Connes.FiveSharp.WeightedNear
+public import Connes.ShearSharp.Clip
+
+@[expose] public section
 /-! A pointwise weak gap for the six shears. The only relation tests
 needed at X compare the two endpoint unitaries of each stored walk
 after right multiplication by X. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort RootSOS ShearSharp Crown FiveSharp
+open ThomGame.Analysis RootSOS ShearSharp Crown FiveSharp
 open Microstate ConnesRound ConnesALT Matrix
 open scoped Matrix.Norms.L2Operator
 

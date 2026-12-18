@@ -1,10 +1,13 @@
-import Connes.Move.Gram
+module
 
+public import Connes.Move.Gram
+
+@[expose] public section
 /-! Energy bookkeeping for FINITE2.md §7. The elementary squared estimates cost
 a factor two on the input energy root, within the 2048 coefficient of Regular. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort Finset
+open Matrix ThomGame.Analysis Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

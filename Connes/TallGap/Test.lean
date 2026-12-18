@@ -1,6 +1,9 @@
-import Connes.TallGap.Control
-import Connes.FoldBack.Plain
+module
 
+public import Connes.TallGap.Control
+public import Connes.FoldBack.Plain
+
+@[expose] public section
 /-!
 # Full half-rank test
 
@@ -10,7 +13,7 @@ linear inequality in the variance.
 -/
 namespace MIPStar.Connes.TallGap
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open FoldBack (plain)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

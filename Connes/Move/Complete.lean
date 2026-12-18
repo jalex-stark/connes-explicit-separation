@@ -1,12 +1,15 @@
-import Connes.Move.Gram
-import GaoYuZhi.Interface
+module
 
+public import Connes.Move.Gram
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §7. Complete a polar factor onto a given projection without
 assuming equal ranks. The initial support may now use the spare coordinates.
-This extends the equal-rank argument in AltPort.MatrixPolarCompletionDistance. -/
+This extends the equal-rank argument in ThomGame.Analysis.MatrixPolarCompletionDistance. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 
@@ -34,7 +37,7 @@ theorem extend_initial (X : Matrix (Fin m) (Fin n) ℂ) {E : CMatrix m}
     have hvi : V * (Vᴴ * V) = V := matrixPartialIsometry_mul_initial hi
     calc
       V * Q = (V * (Vᴴ * V)) * Q := by rw [hvi]
-      _ = V := by rw [Matrix.mul_assoc, (projection_le_iff_mul_eq_left hi hq).mp hIQ,hvi]
+      _ = V := by rw [Matrix.mul_assoc, (IsStarProjection.le_iff_mul_eq_left hi hq).mp hIQ,hvi]
   have hd : Q * Vᴴ = Vᴴ := by
     simpa only [conjTranspose_mul,hq.isSelfAdjoint.isHermitian.eq] using
       congrArg Matrix.conjTranspose hv

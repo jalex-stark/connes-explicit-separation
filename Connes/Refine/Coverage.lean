@@ -10,8 +10,8 @@ an additional family of low total mass. -/
 @[expose] public section
 namespace MIPStar.Connes.Refine.Round
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} [NeZero d]
 variable {a : History U n} {c : Channel U tolerance} (b : Round a c)

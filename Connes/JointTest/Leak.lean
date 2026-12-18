@@ -1,10 +1,13 @@
-import Connes.CommonCut.First
+module
 
+public import Connes.CommonCut.First
+
+@[expose] public section
 /-! Retain the combined leakage constraint at the first cut.
 Its two summands need only be paid for once. -/
 namespace MIPStar.Connes.JointTest
 
-open AltPort
+open ThomGame.Analysis
 open Wide (outside)
 open CommonCut (First Route Schedule w bill due due_pos)
 open Refine (Channel)

@@ -1,6 +1,9 @@
-import Connes.Wide.Terminal
-import Connes.UnitBill.Launch
+module
 
+public import Connes.Wide.Terminal
+public import Connes.UnitBill.Launch
+
+@[expose] public section
 /-! Quantitative inputs with a shared additive marker.
 The order comparison uses w = 2⁻¹⁰ and multiplier 2²⁶. -/
 namespace MIPStar.Connes.CommonCut

@@ -1,10 +1,13 @@
-import Connes.Weighted.Block
+module
 
+public import Connes.Weighted.Block
+
+@[expose] public section
 /-! Use 2²² heat steps. The exponential estimate is obtained from
 (1+1/8)⁶ ≥ 2. The number of weak-gap tests and their path lengths
 are both reduced by this shorter heat time. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown
+open ThomGame.Analysis Crown
 variable {d h n m : ℕ} {a : ℝ}
 
 theorem short_decay :

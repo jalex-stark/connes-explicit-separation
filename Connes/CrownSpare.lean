@@ -1,10 +1,13 @@
-import Connes.CrownBlockStep
+module
 
+public import Connes.CrownBlockStep
+
+@[expose] public section
 /-! Relative smoothing. The first two heat distances leave room for
 the tail of a geometric series in the bound with coefficient 1024. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d h l n : ℕ} {s e : ℝ} {X : CMatrix d}
 

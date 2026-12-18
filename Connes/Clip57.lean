@@ -1,7 +1,10 @@
-import Connes.ClipChunks
-import Connes.Wire57
-import Connes.SixBalanced
+module
 
+public import Connes.ClipChunks
+public import Connes.Wire57
+public import Connes.SixBalanced
+
+@[expose] public section
 /-! CLIP §5. The ternary scheme on Cove57 and its two certificates. -/
 namespace MIPStar.Connes.Clip57
 

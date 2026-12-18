@@ -1,11 +1,14 @@
-import Connes.ThermalReady
+module
 
+public import Connes.ThermalReady
+
+@[expose] public section
 /-! THERMAL §6. The stronger channel controls displacement pairings
 on arbitrary matrices, with no additive term. -/
 namespace MIPStar.Connes.Thermal
 
-open AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ}
 

@@ -1,11 +1,14 @@
-import Connes.CrownFinish
-import Connes.Cut.Program
+module
 
+public import Connes.CrownFinish
+public import Connes.Cut.Program
+
+@[expose] public section
 /-! SQUARES `4–5. Exclude rectangular realizations on arbitrary nonzero
 state matrices. No estimate on the smallest Schmidt coefficient is used. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 noncomputable section
 variable {d k : ℕ} {θ δ : ℝ}
 

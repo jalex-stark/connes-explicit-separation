@@ -1,11 +1,14 @@
-import Connes.Accel.Moves
+module
 
+public import Connes.Accel.Moves
+
+@[expose] public section
 /-! Cyclic transfer of the two centrality laws. The first generator
 in a rotation is exact. A comparison with the identity also survives
 inversion with its original right-weighted tolerance. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted ConnesSeven FiveSharp
+open ThomGame.Analysis Crown Weighted ConnesSeven FiveSharp
 variable {d : ℕ} {D : CMatrix d} {ε α β γ : ℝ}
   {x y y' r : UnitaryMatrix d}
 

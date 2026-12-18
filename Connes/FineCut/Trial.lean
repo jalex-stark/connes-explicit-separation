@@ -14,7 +14,7 @@ is still controlled by the *first* threshold.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {a : History U n}
@@ -98,7 +98,7 @@ theorem Second.trial_overlap (e : Second b) (i : Fin n)
     (normalizedTrace p).re - 2*c.variance p - 4*margin*(normalizedTrace p).re ≤
       (normalizedTrace (p * b.trial i p)).re := by
   have ht := normalizedTrace_mul_re_mono hp.nonneg (e.high i)
-  rw [mul_smul_comm,(projection_le_iff_mul_eq_left hp (e.proj i)).mp hle,normalizedTrace_real_smul,
+  rw [mul_smul_comm,(IsStarProjection.le_iff_mul_eq_left hp (e.proj i)).mp hle,normalizedTrace_real_smul,
     c.symm_flip] at ht
   have hh := sandwich_square (b.proj i) (c.symm_pos hp.nonneg) (c.symm_le_one hp.le_one)
   rw [sub_mul,one_mul,normalizedTrace_sub,Complex.sub_re,c.symm_trace] at hh

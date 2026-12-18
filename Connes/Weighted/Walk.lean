@@ -1,13 +1,16 @@
-import Connes.Weighted.Shears
-import Connes.Weighted.Endpoints
+module
 
+public import Connes.Weighted.Shears
+public import Connes.Weighted.Endpoints
+
+@[expose] public section
 /-! The short explicit walks in the certificate also work for the
 right-weighted errors. Suffix displacements cost at most 19 letter
 displacements. -/
 
 namespace MIPStar.Connes.Weighted
 
-open RootSOS RootSOS.Witness Crown AltPort FiveSharp
+open RootSOS RootSOS.Witness Crown ThomGame.Analysis FiveSharp
 
 theorem red_length (w : Word) : (red w).length ≤ w.length := by
   induction w with

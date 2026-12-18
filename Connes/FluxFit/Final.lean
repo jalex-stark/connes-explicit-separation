@@ -1,12 +1,15 @@
-import Connes.SchurCut.Assemble
-import Connes.JointTest.Allowance
-import Connes.ResidueGap
-import Connes.ThermalPotential
-import Connes.SignWalk.Main
-import Connes.RaceMatch.Final
-import Connes.FluxFit.SixCover
-import Connes.FluxFit.SixBudget
+module
 
+public import Connes.SchurCut.Assemble
+public import Connes.JointTest.Allowance
+public import Connes.ResidueGap
+public import Connes.ThermalPotential
+public import Connes.SignWalk.Main
+public import Connes.RaceMatch.Final
+public import Connes.FluxFit.SixCover
+public import Connes.FluxFit.SixBudget
+
+@[expose] public section
 /-! The two marked applications with their separate numerical budgets. -/
 namespace MIPStar.Connes.FluxFit
 open Terminal Crown

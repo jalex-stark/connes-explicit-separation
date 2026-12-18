@@ -1,12 +1,15 @@
-import Connes.WirePaths
-import GaoYuZhi.Interface
+module
 
+public import Connes.WirePaths
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! CLIP §2. Round a Hermitian mirror of a binary answer to a
 projective mirror, with the Frobenius norm of a rectangular state.
 No contraction bound is required on the unrounded matrix. -/
 namespace MIPStar.Connes.Clip
 
-open AltPort Square Matrix
+open ThomGame.Analysis Square Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator CStarAlgebra
 noncomputable section
 

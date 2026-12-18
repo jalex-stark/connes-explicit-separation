@@ -1,9 +1,12 @@
-import Connes.Accel.Triads
+module
 
+public import Connes.Accel.Triads
+
+@[expose] public section
 /-! Explicit charge for the endpoints of the stored shear walks. -/
 namespace MIPStar.Connes.Accel.Raw
 
-open RootSOS RootSOS.Witness Crown AltPort FiveSharp Weighted
+open RootSOS RootSOS.Witness Crown ThomGame.Analysis FiveSharp Weighted
 variable {d : ℕ} {D : CMatrix d} {ε : ℝ} {B : Base d} (h : Raw B D ε)
 include h
 

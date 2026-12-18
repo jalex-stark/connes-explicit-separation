@@ -1,5 +1,8 @@
-import Connes.WirePaths
+module
 
+public import Connes.WirePaths
+
+@[expose] public section
 /-! WIRE §3. Reconstruct an old four-way question on the right.
 No projection is moved through another on the same side. -/
 namespace MIPStar.Connes.Wire
@@ -12,16 +15,16 @@ theorem reply_add (P : Obs d) : reply P 0+reply P 1 = 1 := pick_sum _
 theorem pick_reply (P : Obs d) (r i : K) :
     pick (reply P r) i = reply P (if i = 0 then r else opp r) := by
   by_cases e : i = 0
-  · simp only [pick,e,if_true]
-  · rw [pick,if_neg e,if_neg e]
+  · simp only [pick,e,ite_true]
+  · rw [pick,ite_eq_right e,ite_eq_right e]
     exact (pick_other _ _).symm
 
 theorem small4 {A B C D : Rect d k} (a : size A ≤ 3*δ) (b : size B ≤ 3*δ)
     (c : size C ≤ 3*δ) (d : size D ≤ 3*δ) :
     size (A+B+(C+D)) ≤ 12*δ := by
-  apply (AltPort.rectHSNorm_add_le _ _ _).trans
-  have g := add_le_add ((AltPort.rectHSNorm_add_le _ _ _).trans (add_le_add a b))
-    ((AltPort.rectHSNorm_add_le _ _ _).trans (add_le_add c d))
+  apply (ThomGame.Analysis.rectHSNorm_add_le _ _ _).trans
+  have g := add_le_add ((ThomGame.Analysis.rectHSNorm_add_le _ _ _).trans (add_le_add a b))
+    ((ThomGame.Analysis.rectHSNorm_add_le _ _ _).trans (add_le_add c d))
   exact g.trans (by linarith)
 
 namespace Play

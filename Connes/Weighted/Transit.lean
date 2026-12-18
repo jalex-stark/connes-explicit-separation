@@ -1,11 +1,14 @@
-import Connes.Weighted.ShortBlock
+module
 
+public import Connes.Weighted.ShortBlock
+
+@[expose] public section
 /-! A telescoping distance bound. The potential is the travelled
 distance plus 1030 times the current energy root. Thus no factor
 proportional to the number of blocks is lost on the initial error. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i j m : ℕ} {a r : ℝ}
 

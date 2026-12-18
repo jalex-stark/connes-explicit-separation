@@ -1,11 +1,14 @@
-import Connes.HeatPath
-import Connes.Accel.Ledger
-import Connes.Accel.SumPath
+module
 
+public import Connes.HeatPath
+public import Connes.Accel.Ledger
+public import Connes.Accel.SumPath
+
+@[expose] public section
 /-! HINGE §1. Inhomogeneous heat paths. Control the positive form
 from the sum of local squared errors, without a path-length factor. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Heat Thermal Finset
+open ThomGame.Analysis Crown Heat Thermal Finset
 open Accel (Fees)
 variable {d h n j : ℕ} [NeZero d] [NeZero h]
   {U : Fin h → UnitaryMatrix d} {X : CMatrix d} {f : ℕ → ℝ}

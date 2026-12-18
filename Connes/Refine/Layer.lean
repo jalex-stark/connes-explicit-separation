@@ -11,8 +11,8 @@ applications of the channel before a test is cut. -/
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {v : ℝ}
 variable {a : History U n} {c : Channel U v} {p Y : CMatrix d}
@@ -55,7 +55,7 @@ theorem leakage_transfer (c : Channel U v) {Q S : CMatrix d} (hp : IsStarProject
     (hQ : IsStarProjection Q) (hle : p ≤ Q) (hh : (1-2*width) • Q ≤ c.symm S) :
     (normalizedTrace ((1 - S) * c.symm p)).re ≤ 2*width * (normalizedTrace p).re := by
   have ht := normalizedTrace_mul_re_mono hp.nonneg hh
-  rw [mul_smul_comm, (projection_le_iff_mul_eq_left hp hQ).mp hle, normalizedTrace_real_smul] at ht
+  rw [mul_smul_comm, (IsStarProjection.le_iff_mul_eq_left hp hQ).mp hle, normalizedTrace_real_smul] at ht
   rw [c.symm_flip, map_sub, c.symm_one, mul_sub, mul_one, normalizedTrace_sub, Complex.sub_re]
   linarith only [ht]
 

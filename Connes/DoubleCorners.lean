@@ -1,5 +1,8 @@
-import Connes.DoublePaths
+module
 
+public import Connes.DoublePaths
+
+@[expose] public section
 /-! DOUBLE §2. The first two signs determine a four-valued report.
 Use the same ordered pair of remote projections for all copies.
 The remote projections need not commute. -/
@@ -19,11 +22,11 @@ theorem pair (p : Meter Letter d) (i : I) :
   intro a
   rw [Matrix.mul_assoc,Meter.bunch_mul]
   by_cases h : a = i
-  · rw [h,if_pos rfl,Meter.bunch_mul,if_pos rfl,t.ok.idem]
+  · rw [h,ite_eq_left rfl,Meter.bunch_mul,ite_eq_left rfl,t.ok.idem]
   rw [t.ok.orth _ _ (Ne.symm h)]
   split
   · rename_i e
-    rw [Meter.bunch_mul,if_neg]
+    rw [Meter.bunch_mul,ite_eq_right]
     intro f
     exact h ((by decide : ∀ x y : I, bitA 0 x = bitA 0 y → bitA 1 x = bitA 1 y → x=y)
       a i f e)
@@ -50,8 +53,8 @@ theorem separate (p : Meter Letter d) (q : Meter Letter k) (f g : Bits) (a b : I
   have s := (h.lproj ((p.post Prod.fst).proj a)).rproj ((q.post Prod.fst).proj b)
   change Square.Close δ (_ * ((p.post Prod.fst).bunch f (f a) * T) * _)
     (_ * (T * (q.post Prod.fst).bunch g (f a)) * _) at s
-  rw [← Matrix.mul_assoc _ _ T,Meter.mul_bunch,if_pos rfl,Matrix.mul_assoc _ (T * _),
-    Matrix.mul_assoc T,Meter.bunch_mul,if_neg bad.symm,Matrix.mul_zero,Matrix.mul_zero,
+  rw [← Matrix.mul_assoc _ _ T,Meter.mul_bunch,ite_eq_left rfl,Matrix.mul_assoc _ (T * _),
+    Matrix.mul_assoc T,Meter.bunch_mul,ite_eq_right bad.symm,Matrix.mul_zero,Matrix.mul_zero,
     Square.Close,sub_zero] at s
   exact s
 

@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Defs
+module
 
+public import LeanMipstar.Game.Defs
+
+@[expose] public section
 /-! Four-coordinate tests from SQUARES.md §1, with corners in Gray order.
 All sign bits are negative exactly when the Boolean is true. -/
 namespace MIPStar.Connes.Win

@@ -1,24 +1,27 @@
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Aperture.Compare
-import Connes.Refine.Numbers
-import Connes.RootCover.Energy
+module
 
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Aperture.Compare
+public import Connes.Refine.Numbers
+public import Connes.RootCover.Energy
+
+@[expose] public section
 /-!
 # The mass and energy of a transported test
 
@@ -30,7 +33,7 @@ on the diluted tuple, hence 2⁻⁷⁶ on the original tuple.
 
 namespace MIPStar.Connes.Aperture
 
-open AltPort
+open ThomGame.Analysis
 open Survey (outside_proj)
 open Refine (Channel cut_lower cut_scale)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
@@ -42,9 +45,9 @@ private theorem cut_majorant {t : ℝ} (hy : 0 ≤ Y) (hy1 : Y ≤ 1) (ht : t �
   have he (x : ℝ) (h : x ∈ spectrum ℝ Y) :
       x ≤ 99/256 * spectralStep t x + 157/256 := by
     by_cases hm : t ≤ x
-    · rw [spectralStep,if_pos hm]
+    · rw [spectralStep,ite_eq_left hm]
       linarith only [(CFC.le_one_iff (R := ℝ) Y hy.isSelfAdjoint).mp hy1 x h]
-    rw [spectralStep,if_neg hm]
+    rw [spectralStep,ite_eq_right hm]
     linarith only [ht,not_le.mp hm]
   have hh := cfc_mono (a := Y) he (Y.finite_real_spectrum.continuousOn _)
     (Y.finite_real_spectrum.continuousOn _)

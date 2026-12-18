@@ -1,9 +1,12 @@
-import Connes.HingeRun
+module
 
+public import Connes.HingeRun
+
+@[expose] public section
 /-! HINGE §5. Six precision doublings followed by three scalar
 estimates. The last three belong to the same nine-block run. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 variable {d n i k m : ℕ} [NeZero d] {B : Base d} {Z : CMatrix d} {q a : ℝ}
 
 namespace Run

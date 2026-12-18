@@ -1,6 +1,9 @@
-import Connes.TritLabels
-import Connes.FiniteSpec
+module
 
+public import Connes.TritLabels
+public import Connes.FiniteSpec
+
+@[expose] public section
 /-! TRIT §1. A three-answer versus two-answer verifier. The indicator
 questions for Bob are shared by every Alice question. Three further
 questions suffice to calibrate the physical sides of all boxes. -/

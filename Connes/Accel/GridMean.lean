@@ -1,10 +1,13 @@
-import Connes.FiveSharp.Final
+module
 
+public import Connes.FiveSharp.Final
+
+@[expose] public section
 /-! Mean-square form of FiveSharp's transport inequalities. The
 permitted error varies with each point on the Heisenberg grid. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Crown.Grid FiveSharp Finset
+open ThomGame.Analysis Crown Crown.Grid FiveSharp Finset
 noncomputable section
 variable {d : ℕ} {a b e t : ℝ}
 

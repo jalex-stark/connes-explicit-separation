@@ -12,8 +12,8 @@ D at s ≥ γ then gives Q S² Q ≤ (λ/γ) I, without any dependence on rank.
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {S F Q p A : CMatrix d} {lam γ s t δ : ℝ}
 
@@ -73,8 +73,8 @@ theorem compress_bound (hQ : IsStarProjection Q) (hp : IsStarProjection p) (hle 
     (h : Q * A * Q ≤ δ • (1 : CMatrix d)) : p * A * p ≤ δ • p := by
   have hb := star_left_conjugate_le_conjugate h p
   rw [hp.isSelfAdjoint.star_eq, mul_smul_comm, mul_one, smul_mul_assoc, hp.isIdempotentElem.eq,
-    ← mul_assoc p, ← mul_assoc p, (projection_le_iff_mul_eq_left hp hQ).mp hle,
-    mul_assoc (p * A), (projection_le_iff_mul_eq_right hp hQ).mp hle] at hb
+    ← mul_assoc p, ← mul_assoc p, (IsStarProjection.le_iff_mul_eq_left hp hQ).mp hle,
+    mul_assoc (p * A), (IsStarProjection.le_iff_mul_eq_right hp hQ).mp hle] at hb
   exact hb
 
 /-- The complement of the low spectral cut costs at most (λ/γ)t⁻² in operator order. -/

@@ -1,9 +1,12 @@
-import Connes.CommonCut.Schedule
+module
 
+public import Connes.CommonCut.Schedule
+
+@[expose] public section
 /-! The plateau proof of Wide.Terminal only needs bounds at the endpoint. -/
 namespace MIPStar.Connes.CommonCut
 open Wide (plateau plateau_upper plateau_lower plateau_energy Candidate outside candidate_of_test)
-open AltPort
+open ThomGame.Analysis
 open Survey (product_sq)
 open Permit (Allowance)
 open Aperture (order_norm compare_lower compare_upper)

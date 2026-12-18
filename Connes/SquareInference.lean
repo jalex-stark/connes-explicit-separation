@@ -1,10 +1,13 @@
-import Connes.SquareProxy
+module
 
+public import Connes.SquareProxy
+
+@[expose] public section
 /-! LINEAR §2. Derive one diagonal bound by comparing two proxies after
 following a path of tested exchanges. -/
 namespace MIPStar.Connes.Square
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 variable {d k : ℕ} {ε a : ℝ} {T X Y : Rect d k} {i j l : I}
   {x y z : U d} {s t v : U k}

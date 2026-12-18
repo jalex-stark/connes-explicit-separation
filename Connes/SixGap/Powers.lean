@@ -1,7 +1,10 @@
-import Connes.SixGap.Pairs
-import Connes.FiveSharp.Five
-import Connes.CrownWeak
+module
 
+public import Connes.SixGap.Pairs
+public import Connes.FiveSharp.Five
+public import Connes.CrownWeak
+
+@[expose] public section
 /-!
 # Lazy Markov gap for the full list of 95 powers
 
@@ -12,7 +15,7 @@ five-term summation are those already established in FiveSharp.
 
 namespace MIPStar.Connes.SixGap
 
-open Crown Crown.Grid AltPort Weighted FiveSharp Finset
+open Crown Crown.Grid ThomGame.Analysis Weighted FiveSharp Finset
 
 noncomputable section
 

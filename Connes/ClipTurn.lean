@@ -1,12 +1,15 @@
-import Connes.SquareRect
-import Connes.Cut.Common
+module
 
+public import Connes.SquareRect
+public import Connes.Cut.Common
+
+@[expose] public section
 /-! CLIP §2. Reverse a three-projection path in the rectangular
 state without a square root loss. All we ask for are mirrors of
 the two individual projections. -/
 namespace MIPStar.Connes.Clip
 
-open AltPort Square Matrix
+open ThomGame.Analysis Square Matrix
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {a b e : ℝ}
   {P Q : M d} {A B : M k}

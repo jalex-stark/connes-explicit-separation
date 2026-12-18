@@ -1,15 +1,18 @@
-import Connes.CrownHeat
-import Connes.Weighted.Dyadic
+module
 
+public import Connes.CrownHeat
+public import Connes.Weighted.Dyadic
+
+@[expose] public section
 /-! Pointwise weak gaps along a single heat path. The recurrence uses
 the initial tracial norm, so the result still applies to very small
 corners. See also RootSOS.HeatEstimate and Gao–Yu–Zhi,
 ThomGame/Analysis/FiniteUCPWeakGapHeat.lean at
-714041680d5a7125d0f475d63241e433fce65713, via the local AltPort. -/
+714041680d5a7125d0f475d63241e433fce65713, via ThomGame.Analysis. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown RootSOS
+open ThomGame.Analysis Crown RootSOS
 
 noncomputable section
 

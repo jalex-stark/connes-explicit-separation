@@ -1,5 +1,8 @@
-import Connes.Block.Main
+module
 
+public import Connes.Block.Main
+
+@[expose] public section
 /-! Averaging over a finite frame gives the trace-orthogonal projection onto the
 commutant, as in NORMALIZATION.md §6.1. This lets us sharpen the energy estimates. -/
 namespace MIPStar.Connes.Block

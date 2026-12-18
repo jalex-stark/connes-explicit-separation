@@ -8,15 +8,15 @@ public import Connes.GyzInterface
 
 The trace comparison and telescoping argument adapt Gao–Yu–Zhi's
 MatrixCoverageBounds, MatrixResolventFamilies and MatrixResolventCoverage,
-pinned in AltPort. We keep the full positive-part trace at the comparison
+pinned in ThomGame.Analysis. We keep the full positive-part trace at the comparison
 step. This is what FINITE2 needs for the stacked map.
 -/
 
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {s : ℝ}
 

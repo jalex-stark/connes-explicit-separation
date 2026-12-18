@@ -1,5 +1,8 @@
-import Connes.SixRepair.Rate
+module
 
+public import Connes.SixRepair.Rate
+
+@[expose] public section
 /-! Four corrections with a factor 20 recurrence. -/
 namespace MIPStar.Connes.TightCharge
 

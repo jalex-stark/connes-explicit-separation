@@ -1,10 +1,13 @@
-import Connes.CrownSpare
+module
 
+public import Connes.CrownSpare
+
+@[expose] public section
 /-! Relative smoothing of the original tuple. The five generator costs
 are tested once in each of the two positions of the heat step. -/
 namespace MIPStar.Connes.Crown.Base
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d n : ℕ} [NeZero d] {s : ℝ}
 

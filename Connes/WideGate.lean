@@ -1,10 +1,13 @@
-import Connes.WideAlice
-import Connes.WideBob
+module
 
+public import Connes.WideAlice
+public import Connes.WideBob
+
+@[expose] public section
 /-! DUO §1. Compatible intersections for the second and third rows.
 The two endpoints of a Bob cell have equal contributions. -/
 namespace MIPStar.Connes.Wide
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign colsign)
 open Nine (middle)
 noncomputable section

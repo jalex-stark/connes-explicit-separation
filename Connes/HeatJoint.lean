@@ -1,9 +1,12 @@
-import Connes.HeatShear
+module
 
+public import Connes.HeatShear
+
+@[expose] public section
 /-! HEAT §4. The same estimate controls displacement of the entire cycle
 and the norm for pairing the final power against a second test. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open Accel (Global)
 variable {d n : ℕ} [NeZero d] {B : Six d} {δ q : ℝ}
 

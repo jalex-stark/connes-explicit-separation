@@ -1,10 +1,13 @@
-import Connes.DoubleCopies
-import Connes.NineStrategy
-import Connes.MuxCompass
-import Connes.MuxProduct
-import Connes.MuxRules
-import Connes.SquarePerfect
+module
 
+public import Connes.DoubleCopies
+public import Connes.NineStrategy
+public import Connes.MuxCompass
+public import Connes.MuxProduct
+public import Connes.MuxRules
+public import Connes.SquarePerfect
+
+@[expose] public section
 /-! DOUBLE §6. Play two independent magic squares. At the resulting
 slots, play the perfect strategy with mirrored rows. -/
 namespace MIPStar.Connes.Double

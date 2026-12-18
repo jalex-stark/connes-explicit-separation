@@ -1,5 +1,8 @@
-import Connes.Bands.Interface
+module
 
+public import Connes.Bands.Interface
+
+@[expose] public section
 /-!
 # Connecting every block to its class representative
 
@@ -9,8 +12,8 @@ then orient the partial isometry from the representative.
 -/
 namespace MIPStar.Connes.Bands
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} {I : Type} [Fintype I] [DecidableEq I]

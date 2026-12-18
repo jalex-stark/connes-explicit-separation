@@ -11,10 +11,10 @@ public import Connes.GyzInterface
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open Moment (tail)
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {β : ℝ}
 variable (c : Channel U β) {X : CMatrix d}

@@ -1,13 +1,16 @@
-import Connes.CrownScale
-import Connes.CrownPolar
-import Connes.CrownSmooth
+module
 
+public import Connes.CrownScale
+public import Connes.CrownPolar
+public import Connes.CrownSmooth
+
+@[expose] public section
 /-! Relative smoothing, analytic part. One directional compression
 estimate needs just the H-costs of two tests and the shift of the middle
 vector. We give a bound independent of the chosen presentation. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d h n : ℕ} {s e : ℝ} {X Y Z : CMatrix d} {x : UnitaryMatrix d}
   {U : Fin h → UnitaryMatrix d}

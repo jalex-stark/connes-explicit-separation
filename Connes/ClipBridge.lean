@@ -1,11 +1,14 @@
-import Connes.ClipRecipe
-import Connes.WireSound
+module
 
+public import Connes.ClipRecipe
+public import Connes.WireSound
+
+@[expose] public section
 /-! CLIP §3. Checked implications let us use the shared-sign
 soundness proof even when many questions have been removed. -/
 namespace MIPStar.Connes.Clip
 
-open Square Trit AltPort
+open Square Trit ThomGame.Analysis
 noncomputable section
 
 variable {n m w l d k : ℕ} {T : Rect d k} {δ : ℝ}

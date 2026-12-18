@@ -1,10 +1,13 @@
-import Connes.CommonCut.First
-import Connes.Aperture.Probe
+module
 
+public import Connes.CommonCut.First
+public import Connes.Aperture.Probe
+
+@[expose] public section
 /-! A surviving coverage estimate that depends explicitly on the next
 cut width. No variance estimate for the marked projections is needed. -/
 namespace MIPStar.Connes.CommonCut
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

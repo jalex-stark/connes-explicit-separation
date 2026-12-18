@@ -1,5 +1,8 @@
-import Connes.WireWin
+module
 
+public import Connes.WireWin
+
+@[expose] public section
 /-! WIRE §2. Exactly the side in the old test suffices, even though
 the other side of the binary measurement may carry a different label. -/
 namespace MIPStar.Connes.Wire
@@ -47,7 +50,7 @@ theorem direct (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l) (h : c.Fits l z v)
         rw [← t]
         have u := h x (c.color y) (side (c.col y) a)
         rw [g] at u
-        simp only [edgeValue,q,rowPot,if_true]
+        simp only [edgeValue,q,rowPot,ite_true]
         exact u
       unfold right bob
       apply edge_zero h2 hc _ _ _ _ _ _ _ f

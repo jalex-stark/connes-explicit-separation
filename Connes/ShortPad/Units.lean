@@ -1,5 +1,8 @@
-import Connes.ShortPad.Isometry
+module
 
+public import Connes.ShortPad.Isometry
+
+@[expose] public section
 /-! Exact matrix units in the enlarged ambient space. -/
 /- Adapted locally from Padding.Units for the shorter high classes. -/
 namespace MIPStar.Connes.ShortPad
@@ -7,7 +10,7 @@ namespace MIPStar.Connes.ShortPad
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)
 open Bands (mass subtract)
-open Matrix AltPort ShortBand
+open Matrix ThomGame.Analysis ShortBand
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

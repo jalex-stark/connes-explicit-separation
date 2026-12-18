@@ -1,5 +1,8 @@
-import Connes.FoldBack.Plain
+module
 
+public import Connes.FoldBack.Plain
+
+@[expose] public section
 /-! Absorb forward defects against the charges in FreshGap.Bill. -/
 namespace MIPStar.Connes.SplitGap
 

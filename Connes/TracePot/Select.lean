@@ -1,9 +1,12 @@
-import Connes.TracePot.Potential
+module
 
+public import Connes.TracePot.Potential
+
+@[expose] public section
 /-! Sharper mass and energy estimates for the same JointTest path. -/
 namespace MIPStar.Connes.TracePot
 open JointTest (Joint Approved candidate_of_test)
-open AltPort
+open ThomGame.Analysis
 open Wide (outside family)
 open CommonCut (Schedule Route terminal_bound)
 open Refine (Channel)

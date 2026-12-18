@@ -1,14 +1,17 @@
-import Connes.HalfStack.Polar
-import Connes.HalfStack.Stage
-import Connes.Stack.Final
+module
 
+public import Connes.HalfStack.Polar
+public import Connes.HalfStack.Stage
+public import Connes.Stack.Final
+
+@[expose] public section
 /-! The trace alone gives only m/d ≥ 1/2−9γ. Testing a fixed
 polar cutoff first gives m/d ≥ 1−21γ, which suffices for the
 normalization in the aggregate estimate. -/
 
 namespace MIPStar.Connes.HalfStack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

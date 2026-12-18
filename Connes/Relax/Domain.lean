@@ -1,12 +1,15 @@
-import Connes.Move.Locate
-import Connes.Move.Regular
-import Connes.GyzInterface
+module
 
+public import Connes.Move.Locate
+public import Connes.Move.Regular
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §§7–8 with a 2^-39 reconstruction tolerance.
 The error in energy has a separate, smaller tolerance. -/
 namespace MIPStar.Connes.Relax
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 /-- Spare dimension shared by the two finite algebras. -/

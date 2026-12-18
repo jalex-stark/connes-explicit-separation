@@ -1,11 +1,14 @@
-import Connes.CrownAngle
-import Connes.CrownPairs
+module
 
+public import Connes.CrownAngle
+public import Connes.CrownPairs
+
+@[expose] public section
 /-! FINITE2 §2. Controlled multiplication in the Heisenberg normal form. It
 suffices to multiply by one of the two positive letters, then iterate. -/
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven AltPort Grid
+open ConnesSeven ThomGame.Analysis Grid
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ}
 

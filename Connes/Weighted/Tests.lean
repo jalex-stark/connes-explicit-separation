@@ -1,14 +1,17 @@
-import Connes.Weighted.Interface
-import Connes.Weighted.Endpoints
-import Connes.FiveSharp.WeightedPowers
+module
 
+public import Connes.Weighted.Interface
+public import Connes.Weighted.Endpoints
+public import Connes.FiveSharp.WeightedPowers
+
+@[expose] public section
 /-! A finite list of weighted unitaries. Every condition used during
 the heat estimates, and every relation used after rounding, is on
 this list. -/
 
 namespace MIPStar.Connes.Weighted
 
-open Crown Crown.Grid ConnesSeven AltPort FiveSharp
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis FiveSharp
 
 noncomputable section
 

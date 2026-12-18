@@ -1,15 +1,18 @@
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
-import Connes.Stack.Column
-import Connes.Remedy.Weak
-import Connes.Stack.Edit
+module
 
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+public import Connes.Stack.Column
+public import Connes.Remedy.Weak
+public import Connes.Stack.Edit
+
+@[expose] public section
 /-! TERMINAL §7. Keep the original coefficient when returning from
 the corrected tuple to the unedited compression. -/
 namespace MIPStar.Connes.Terminal
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Refine (unit_bound)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

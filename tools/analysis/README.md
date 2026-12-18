@@ -1,3 +1,8 @@
+> Historical release tooling for Lean 4.28. The Palomar branch instead
+> imports the upstream analysis directly on Lean 4.35. Its archival scripts
+> and data under `tools/` are outside both proof trees.
+> The archived scripts support the earlier source layout only.
+
 # How the public tree was cut out of the working development
 
 The proofs were developed inside a larger private Lean project, under the
@@ -10,7 +15,7 @@ module prefix `scratch.connes.`, on top of that project's own library
   third-party part had been reduced to 89 ported modules (commit `883bb8f`
   there);
 - 7 modules of `LeanMipstar`. The working files import far more of that
-  library than they use. `Needed.lean` computes the kernel-level dependency
+  library than they use. `Needed.lean.txt` computes the kernel-level dependency
   closure of a theorem (every constant reachable through types and values)
   and lists the modules that contain at least one such constant; for this
   theorem the answer within `LeanMipstar` was these seven modules, and an
@@ -28,5 +33,5 @@ lines, comment headers on the MatrixKit files and the hand-written `Connes/GyzIn
 which carries no declarations), no source line is changed. The fresh-clone
 build recorded in `logs/` is the check that nothing needed was lost.
 
-`Needed.lean` is kept as a record of method. It does not run in this
+`Needed.lean.txt` is kept as a record of method. It does not run in this
 repository, because it imports the original module names.

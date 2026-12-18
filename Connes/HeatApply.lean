@@ -1,9 +1,12 @@
-import Connes.HeatChannels
-import Connes.ResidueGap
+module
 
+public import Connes.HeatChannels
+public import Connes.ResidueGap
+
+@[expose] public section
 /-! HEAT §5. Paired channels at 50 extra bits for both high-precision tuples. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open Accel (Global uniform_shear)
 open Thermal (Paired)
 variable {d r : ℕ} [NeZero d] {δ : ℝ}

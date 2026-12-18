@@ -1,11 +1,14 @@
-import Connes.ClipQuery
-import Connes.ClipSynthesize
+module
 
+public import Connes.ClipQuery
+public import Connes.ClipSynthesize
+
+@[expose] public section
 /-! CLIP §3. The comparisons at a question yield the matrix estimates
 of Meet. Complementary questions provide mirrors for the other bits. -/
 namespace MIPStar.Connes.Clip
 
-open Matrix Square Trit AltPort
+open Matrix Square Trit ThomGame.Analysis
 noncomputable section
 variable {d k w l : ℕ} {T : Rect d k} {δ : ℝ} {P : Obs d}
 

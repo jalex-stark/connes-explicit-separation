@@ -1,12 +1,15 @@
-import Connes.Accel.Combine
-import Connes.CrownReach
+module
 
+public import Connes.Accel.Combine
+public import Connes.CrownReach
+
+@[expose] public section
 /-! Telescoping along arbitrary trajectories, and a unital completely
 positive implementation for ordinary matrix inputs. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d n r : ℕ} {G : Fin 9 → UnitaryMatrix d} {q : ℝ}
 

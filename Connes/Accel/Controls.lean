@@ -1,10 +1,13 @@
-import Connes.Weighted.Propagate
+module
 
+public import Connes.Weighted.Propagate
+
+@[expose] public section
 /-! Isolate precisely the individual endpoint tests needed after a heat
 path. The two gap arguments only require the averaged test prices. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown ConnesSeven Weighted
+open ThomGame.Analysis Crown ConnesSeven Weighted
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e s : ℝ}
 
 theorem turn_fixed (h : Passed X e (rotation B)) (hx : IsSelfAdjoint X) :

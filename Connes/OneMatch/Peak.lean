@@ -1,12 +1,15 @@
-import Connes.OneMatch.Power
-import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+module
 
+public import Connes.OneMatch.Power
+public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+
+@[expose] public section
 /-! Choose the largest nontrivial short-power defect on each rectangle. -/
 namespace MIPStar.Connes.OneMatch
 
-open Matrix AltPort Crown Finset
+open Matrix ThomGame.Analysis Crown Finset
 open Terminal (Window)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

@@ -1,5 +1,8 @@
-import Connes.Win.Statement
+module
 
+public import Connes.Win.Statement
+
+@[expose] public section
 /-! The four real columns of each measurement in SQUARES.md §2, before
 applying the group-valued potentials. Integer normalization avoids square roots.
 The finite sign identities are verified by kernel reduction. -/
@@ -58,15 +61,15 @@ theorem bob_complete (c : Option (Fin 3)) (m : Fin 3) : Complete (bob c m) 2 := 
 theorem ends_ne : ∀ m p, (ends m p).1 ≠ (ends m p).2 := by decide
 
 theorem edge_left (m : Fin 3) (p : Fin 2) (b : Fin 4) :
-    edgeVec m p b (ends m p).1 = 1 := by rw [edgeVec,if_pos rfl]
+    edgeVec m p b (ends m p).1 = 1 := by rw [edgeVec,ite_eq_left rfl]
 
 theorem edge_right (m : Fin 3) (p : Fin 2) (b : Fin 4) :
     edgeVec m p b (ends m p).2 = pm (sign b 1) := by
-  rw [edgeVec,if_neg (ends_ne m p).symm,if_pos rfl]
+  rw [edgeVec,ite_eq_right (ends_ne m p).symm,ite_eq_left rfl]
 
 theorem edge_off (m : Fin 3) (p : Fin 2) (b i : Fin 4) (h : i ≠ (ends m p).1)
     (k : i ≠ (ends m p).2) : edgeVec m p b i = 0 := by
-  rw [edgeVec,if_neg h,if_neg k]
+  rw [edgeVec,ite_eq_right h,ite_eq_right k]
 
 /-- All nine magic-square tests are identities of two real entries. -/
 theorem magic_signs : ∀ r m a b, sign a m ≠ colsign b m r →

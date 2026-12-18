@@ -1,254 +1,257 @@
-import Connes.HeatMatching
-import Connes.ClipChunks
-import Connes.WireSound
-import Connes.WireShadow
-import Connes.WireGame
-import Connes.SquareBoard
-import Connes.SquareWalk
-import Connes.Sail.Close
-import Connes.Arch.Program
-import Connes.Sail.Lift
-import Connes.Braid.Model
-import Connes.Braid.Record
-import Connes.SquareBudget
-import Connes.CrestWalks
-import Connes.CrestPrice
-import Connes.Arch.Read
-import Connes.Fuse.Blank
-import Connes.SquareGame
-import Connes.ClipSound
-import Connes.ClipQuery
-import Connes.FiniteRules
-import Connes.Sync.Mirror
-import Connes.ClipRead
-import Connes.ClipPerfect
-import Connes.Sync.Raw
-import Connes.TritGame
-import Connes.Sync.Four
-import Connes.TritKraus
-import Connes.TritTest
-import Connes.SquarePrecision
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Gauge.Bills
-import Connes.HalfStack.Stage
-import Connes.Vary.Levels
-import Connes.Radius.Transport
-import Connes.Radius.Bills
-import Connes.Quota.Combine
-import Connes.HalfStack.Dimension
-import Connes.HalfStack.Interface
-import Connes.Ramp.Round
-import Connes.Climb.Parameters
-import Connes.Radius.Coverage
-import Connes.Ramp.Stage
-import Connes.Pulse.Pair
-import Connes.Orbit.Support
-import Connes.OneMatch.Pool
-import Connes.OneMatch.Prices
-import Connes.Bands.Interface
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.Padding.Fixed
-import Connes.Rim.Transfer
-import Connes.Spare.Recovered
-import Connes.Direct.Move
-import Connes.Spare.Perturb
-import Connes.Direct.Regular
-import Connes.ThermalPotential
-import Connes.Orbit.Anticommuting
-import Connes.SixThermal
-import Connes.SquarePhase
-import Connes.ClipRecipe
-import LeanMipstar.Game.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib
-import LeanMipstar.QInfo.TraceNorm
-import LeanMipstar.QInfo.Helstrom
-import Connes.Amplify.Table
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import LeanMipstar.Game.Defs
-import Connes.Amplify.Labels
-import Connes.Amplify.Product
-import Connes.FiniteSpec
-import Connes.ClipTurn
-import Connes.WirePins
-import Connes.CrownLetters
-import Connes.SquareExtract
-import Connes.SquareScore
-import Connes.Dilate.Main
-import Connes.CrownFinish
-import Connes.Move.Pad
-import Connes.Spin
-import Connes.Move.Locate
-import Connes.Move.Regular
-import Connes.Twins.Blocks
-import Connes.Twins.Change
-import Connes.Twins.Normalize
-import Connes.CrownReady
-import Connes.Lines.Main
-import Connes.SixGate
-import Connes.Weighted.Itinerary
-import Connes.Weighted.Propagate
-import Connes.Accel.SumPath
-import Connes.Accel.Base
-import Connes.Weighted.Advance
-import Connes.Accel.Sharp
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
-import Connes.Accel.Six
-import Connes.Twins.Amp
-import Connes.Twins.Signs
-import Connes.Stack.Column
-import Connes.Twins.Product
-import Connes.Stack.Edit
-import Connes.Stack.Final
-import Connes.Stack.Cutoff
-import Connes.Stack.Prune
-import Connes.Stack.Expansion
-import Connes.Accel.Balanced
-import Connes.FineCut.Trial
-import Connes.Refine.Layer
-import Connes.Refine.Reconstruct
-import Connes.Relax.Prepare
-import Connes.Relax.Domain
-import Connes.Ease.Support
-import Connes.Relax.Shift
-import Connes.Ramp.Test
-import Connes.Ramp.Parameters
-import Mathlib.FieldTheory.Finite.Extension
-import Connes.ResidueGap
-import Connes.LowWalk.Inputs
-import Connes.OnePull.Stage
-import Connes.FaceTest.Integral
-import Connes.Aperture.Probe
-import Connes.Wide.Terminal
-import Connes.Wide.Path
-import Connes.RootCover.Energy
-import Connes.Wide.Endpoint
-import Connes.FaceTest.Distance
-import Connes.TallGap.Stacked
-import Connes.TightCharge.Allowance
-import Connes.PullFit.FourBudget
-import Connes.Inset.Estimate
-import Connes.CapPrice.Weighted
-import Connes.Snap.Model
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Data.Fintype.Fin
-import Connes.CrownSpec
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.DeriveFintype
-import Mathlib.GroupTheory.SemidirectProduct
-import Mathlib.Algebra.Group.TypeTags.Basic
-import Mathlib.GroupTheory.Subgroup.Center
-import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Group.Subgroup.Basic
-import Mathlib.Data.Set.Countable
-import Mathlib.Logic.Equiv.List
-import Connes.CrownModel
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Connes.CrownPairs
-import Connes.CrownMetric
-import Mathlib.LinearAlgebra.Matrix.Kronecker
-import Mathlib.LinearAlgebra.Matrix.Reindex
-import Mathlib.Logic.Equiv.Fin.Basic
-import Connes.Padding.Distance
-import Connes.ShortPad.Charge
-import Connes.ShortPad.Residual
-import Connes.ShortBand.Weighted
-import Connes.QuickMatch.Pooled
-import Connes.CrownTuned
-import Connes.HighStart.Path
-import Connes.MuxMeasure
-import Connes.SquareSide
-import Connes.MuxFourier
-import Connes.DuoComplete
-import Connes.DuoData
-import Connes.NineRead
-import Connes.DuoRules
-import Connes.WideRoute
-import Connes.MuxExtract
-import Connes.NineSync
-import Connes.DuoEncode
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxRules
-import Connes.Weft.Layout
-import Connes.Braid.FrameTable
-import Connes.Weft.Exact
-import Connes.Weft.Derive
-import Connes.Braid.FramePerfect
-import Connes.Braid.FrameCycles
-import Connes.Inset.Return
-import Connes.CrownWitness
-import Connes.NineCollect
-import Connes.NineStrategy
-import Connes.MuxMain
-import Connes.MuxTrace
-import Connes.MuxCompass
-import Connes.MuxProduct
-import Connes.SquarePerfect
-import Connes.CrestExact
-import Connes.CrownReach
-import Connes.FiveSharp.Five
-import Connes.ShearSharp.Final
-import Connes.Cove57Perfect
-import Connes.Cove57Cycles
-import Connes.Cove57Table
-import Connes.CrestProgram
-import Connes.Fuse.Ledger
-import Connes.Narrow.Program
-import Connes.Narrow.Lamp
-import Connes.Stack.Build
-import Connes.ResetMain
-import Connes.Remedy.Weak
-import Connes.Remedy.Corner
-import Connes.Remedy.Blend
-import Connes.Charge.Weak
-import Connes.Direct.Test
-import Connes.ThermalDistance
-import Connes.ThermalReady
-import Connes.Direct.Parameters
-import Connes.Weft.Interface
-import Connes.Weft.Equal
-import Connes.ShortWalk.Moment
-import Connes.HighClip.Prepare
-import Connes.FreshGap.Bill
-import Connes.FoldBack.Plain
-import Connes.JointTest.Seed
-import Connes.TallGap.Test
-import Connes.TallGap.Amount
-import Connes.JointTest.Allowance
-import Connes.FullCap.Amount
-import Connes.FullCap.Cap
-import Connes.SingleVar.Scale
-import Connes.CommonCut.Reserve
-import Connes.RatioMatch.Scale
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-import Connes.SignWalk.Main
+module
 
+public import Connes.HeatMatching
+public import Connes.ClipChunks
+public import Connes.WireSound
+public import Connes.WireShadow
+public import Connes.WireGame
+public import Connes.SquareBoard
+public import Connes.SquareWalk
+public import Connes.Sail.Close
+public import Connes.Arch.Program
+public import Connes.Sail.Lift
+public import Connes.Braid.Model
+public import Connes.Braid.Record
+public import Connes.SquareBudget
+public import Connes.CrestWalks
+public import Connes.CrestPrice
+public import Connes.Arch.Read
+public import Connes.Fuse.Blank
+public import Connes.SquareGame
+public import Connes.ClipSound
+public import Connes.ClipQuery
+public import Connes.FiniteRules
+public import Connes.Sync.Mirror
+public import Connes.ClipRead
+public import Connes.ClipPerfect
+public import Connes.Sync.Raw
+public import Connes.TritGame
+public import Connes.Sync.Four
+public import Connes.TritKraus
+public import Connes.TritTest
+public import Connes.SquarePrecision
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Gauge.Bills
+public import Connes.HalfStack.Stage
+public import Connes.Vary.Levels
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+public import Connes.Quota.Combine
+public import Connes.HalfStack.Dimension
+public import Connes.HalfStack.Interface
+public import Connes.Ramp.Round
+public import Connes.Climb.Parameters
+public import Connes.Radius.Coverage
+public import Connes.Ramp.Stage
+public import Connes.Pulse.Pair
+public import Connes.Orbit.Support
+public import Connes.OneMatch.Pool
+public import Connes.OneMatch.Prices
+public import Connes.Bands.Interface
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.Padding.Fixed
+public import Connes.Rim.Transfer
+public import Connes.Spare.Recovered
+public import Connes.Direct.Move
+public import Connes.Spare.Perturb
+public import Connes.Direct.Regular
+public import Connes.ThermalPotential
+public import Connes.Orbit.Anticommuting
+public import Connes.SixThermal
+public import Connes.SquarePhase
+public import Connes.ClipRecipe
+public import LeanMipstar.Game.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib
+public import LeanMipstar.QInfo.TraceNorm
+public import LeanMipstar.QInfo.Helstrom
+public import Connes.Amplify.Table
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import LeanMipstar.Game.Defs
+public import Connes.Amplify.Labels
+public import Connes.Amplify.Product
+public import Connes.FiniteSpec
+public import Connes.ClipTurn
+public import Connes.WirePins
+public import Connes.CrownLetters
+public import Connes.SquareExtract
+public import Connes.SquareScore
+public import Connes.Dilate.Main
+public import Connes.CrownFinish
+public import Connes.Move.Pad
+public import Connes.Spin
+public import Connes.Move.Locate
+public import Connes.Move.Regular
+public import Connes.Twins.Blocks
+public import Connes.Twins.Change
+public import Connes.Twins.Normalize
+public import Connes.CrownReady
+public import Connes.Lines.Main
+public import Connes.SixGate
+public import Connes.Weighted.Itinerary
+public import Connes.Weighted.Propagate
+public import Connes.Accel.SumPath
+public import Connes.Accel.Base
+public import Connes.Weighted.Advance
+public import Connes.Accel.Sharp
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+public import Connes.Accel.Six
+public import Connes.Twins.Amp
+public import Connes.Twins.Signs
+public import Connes.Stack.Column
+public import Connes.Twins.Product
+public import Connes.Stack.Edit
+public import Connes.Stack.Final
+public import Connes.Stack.Cutoff
+public import Connes.Stack.Prune
+public import Connes.Stack.Expansion
+public import Connes.Accel.Balanced
+public import Connes.FineCut.Trial
+public import Connes.Refine.Layer
+public import Connes.Refine.Reconstruct
+public import Connes.Relax.Prepare
+public import Connes.Relax.Domain
+public import Connes.Ease.Support
+public import Connes.Relax.Shift
+public import Connes.Ramp.Test
+public import Connes.Ramp.Parameters
+public import Mathlib.FieldTheory.Finite.Extension
+public import Connes.ResidueGap
+public import Connes.LowWalk.Inputs
+public import Connes.OnePull.Stage
+public import Connes.FaceTest.Integral
+public import Connes.Aperture.Probe
+public import Connes.Wide.Terminal
+public import Connes.Wide.Path
+public import Connes.RootCover.Energy
+public import Connes.Wide.Endpoint
+public import Connes.FaceTest.Distance
+public import Connes.TallGap.Stacked
+public import Connes.TightCharge.Allowance
+public import Connes.PullFit.FourBudget
+public import Connes.Inset.Estimate
+public import Connes.CapPrice.Weighted
+public import Connes.Snap.Model
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Data.Fintype.Fin
+public import Connes.CrownSpec
+public import Mathlib.Data.List.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.DeriveFintype
+public import Mathlib.GroupTheory.SemidirectProduct
+public import Mathlib.Algebra.Group.TypeTags.Basic
+public import Mathlib.GroupTheory.Subgroup.Center
+public import Mathlib.GroupTheory.QuotientGroup.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Group.Subgroup.Basic
+public import Mathlib.Data.Set.Countable
+public import Mathlib.Logic.Equiv.List
+public import Connes.CrownModel
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+public import Connes.CrownPairs
+public import Connes.CrownMetric
+public import Mathlib.LinearAlgebra.Matrix.Kronecker
+public import Mathlib.LinearAlgebra.Matrix.Reindex
+public import Mathlib.Logic.Equiv.Fin.Basic
+public import Connes.Padding.Distance
+public import Connes.ShortPad.Charge
+public import Connes.ShortPad.Residual
+public import Connes.ShortBand.Weighted
+public import Connes.QuickMatch.Pooled
+public import Connes.CrownTuned
+public import Connes.HighStart.Path
+public import Connes.MuxMeasure
+public import Connes.SquareSide
+public import Connes.MuxFourier
+public import Connes.DuoComplete
+public import Connes.DuoData
+public import Connes.NineRead
+public import Connes.DuoRules
+public import Connes.WideRoute
+public import Connes.MuxExtract
+public import Connes.NineSync
+public import Connes.DuoEncode
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxRules
+public import Connes.Weft.Layout
+public import Connes.Braid.FrameTable
+public import Connes.Weft.Exact
+public import Connes.Weft.Derive
+public import Connes.Braid.FramePerfect
+public import Connes.Braid.FrameCycles
+public import Connes.Inset.Return
+public import Connes.CrownWitness
+public import Connes.NineCollect
+public import Connes.NineStrategy
+public import Connes.MuxMain
+public import Connes.MuxTrace
+public import Connes.MuxCompass
+public import Connes.MuxProduct
+public import Connes.SquarePerfect
+public import Connes.CrestExact
+public import Connes.CrownReach
+public import Connes.FiveSharp.Five
+public import Connes.ShearSharp.Final
+public import Connes.Cove57Perfect
+public import Connes.Cove57Cycles
+public import Connes.Cove57Table
+public import Connes.CrestProgram
+public import Connes.Fuse.Ledger
+public import Connes.Narrow.Program
+public import Connes.Narrow.Lamp
+public import Connes.Stack.Build
+public import Connes.ResetMain
+public import Connes.Remedy.Weak
+public import Connes.Remedy.Corner
+public import Connes.Remedy.Blend
+public import Connes.Charge.Weak
+public import Connes.Direct.Test
+public import Connes.ThermalDistance
+public import Connes.ThermalReady
+public import Connes.Direct.Parameters
+public import Connes.Weft.Interface
+public import Connes.Weft.Equal
+public import Connes.ShortWalk.Moment
+public import Connes.HighClip.Prepare
+public import Connes.FreshGap.Bill
+public import Connes.FoldBack.Plain
+public import Connes.JointTest.Seed
+public import Connes.TallGap.Test
+public import Connes.TallGap.Amount
+public import Connes.JointTest.Allowance
+public import Connes.FullCap.Amount
+public import Connes.FullCap.Cap
+public import Connes.SingleVar.Scale
+public import Connes.CommonCut.Reserve
+public import Connes.RatioMatch.Scale
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+public import Connes.SignWalk.Main
+
+@[expose] public section
 /-! HEAT §6. The sign-sensitive rigidity estimate. -/
 namespace MIPStar.Connes.Heat
 open Terminal (Profile Provides)
-open AltPort Crown
+open ThomGame.Analysis Crown
 open ShortWalk (power)
 open SignWalk (Budget)
 variable {precision : ℕ} {a : ℝ} {p : Profile} {r : ℕ}

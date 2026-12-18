@@ -1,5 +1,8 @@
-import Connes.FoldBack.Plain
+module
 
+public import Connes.FoldBack.Plain
+
+@[expose] public section
 /-!
 # Two uncompressed maps along the projection sequence
 
@@ -8,7 +11,7 @@ intermediate threshold operations there will be just one final
 compression, to the initial block.
 -/
 namespace MIPStar.Connes.OnePull
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

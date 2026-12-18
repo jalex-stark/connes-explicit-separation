@@ -1,6 +1,9 @@
-import Connes.DuoSmall
-import Connes.DuoRules
+module
 
+public import Connes.DuoSmall
+public import Connes.DuoRules
+
+@[expose] public section
 /-! DUO §7. Compact literals for the deployment and its inverse map.
 All indices of the board and the sites start at zero. -/
 namespace MIPStar.Connes.Duo

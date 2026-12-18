@@ -1,10 +1,13 @@
-import Connes.CrownClosest
+module
 
+public import Connes.CrownClosest
+
+@[expose] public section
 /-! Relative smoothing. Explicit constants for one block are kept
 apart from the operator calculation. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 
 /-- Unsquared estimate for one generator after one whole block. -/

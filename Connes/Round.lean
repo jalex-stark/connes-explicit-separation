@@ -1,19 +1,22 @@
-import LeanMipstar.Microstate.Trace
-import LeanMipstar.QInfo.TraceNorm
-import LeanMipstar.Game.Basic
-import Mathlib
-import LeanMipstar.Game.Defs
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.FieldTheory.Finite.Extension
-import Mathlib.Probability.Moments.SubGaussian
-import Mathlib.Analysis.MeanInequalitiesPow
-import LeanMipstar.QInfo.Helstrom
-import Mathlib.Tactic.FunProp
-import Mathlib.Computability.PartrecCode
-import LeanMipstar.QInfo.PartialTrace
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
 
+public import LeanMipstar.Microstate.Trace
+public import LeanMipstar.QInfo.TraceNorm
+public import LeanMipstar.Game.Basic
+public import Mathlib
+public import LeanMipstar.Game.Defs
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.FieldTheory.Finite.Extension
+public import Mathlib.Probability.Moments.SubGaussian
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import LeanMipstar.QInfo.Helstrom
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Computability.PartrecCode
+public import LeanMipstar.QInfo.PartialTrace
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 /-! A matrix estimate for passing from order-four moments to unitary
 approximations of a partial group multiplication table. There is no
 bound on the operator norms of the original matrices. -/

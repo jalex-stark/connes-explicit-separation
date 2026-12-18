@@ -1,10 +1,13 @@
-import Connes.HingeRoot
-import Connes.CascadeBudget
+module
 
+public import Connes.HingeRoot
+public import Connes.CascadeBudget
+
+@[expose] public section
 /-! HINGE §4. The two initial paths control the distance to the
 whole averaged matrix and the seminorm at the middle point. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Heat Weighted
+open ThomGame.Analysis Crown Heat Weighted
 variable {d n : ℕ} [NeZero d] {B : Base d} {Z : CMatrix d} {q : ℝ}
 
 noncomputable def limit (e q : ℝ) := 246*e+20480*q

@@ -1,15 +1,18 @@
-import Connes.CrownWeak
-import Connes.CrownPropagate
-import Connes.CrownShears
+module
 
+public import Connes.CrownWeak
+public import Connes.CrownPropagate
+public import Connes.CrownShears
+
+@[expose] public section
 /-! FINITE2 §2. The three-term rotation average as a trace-preserving
 completely positive map. Use the inverse rather than the square to make the
 map exactly self-adjoint before using the approximate order law. -/
 
 namespace MIPStar.Connes.Crown
 
-open AltPort ConnesSeven
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis ConnesSeven
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {d : ℕ}

@@ -1,9 +1,12 @@
-import Connes.Sync.Mirror
-import Connes.TritGame
-import Connes.Sync.Four
-import Connes.TritViews
-import Connes.SquarePerfect
+module
 
+public import Connes.Sync.Mirror
+public import Connes.TritGame
+public import Connes.Sync.Four
+public import Connes.TritViews
+public import Connes.SquarePerfect
+
+@[expose] public section
 /-! Both members of the commuting strategy measure the same signed
 four-way views on the state of the regular representation. -/
 namespace MIPStar.Connes.Sync
@@ -28,7 +31,7 @@ attribute [local irreducible] effect in
 theorem row_zero (hc : ∀ g : G, j*g = g*j) (w : I → G) (r : J) (a b : I) (h : a ≠ b) :
     effect .L w (Win.size r) (alice r a)
       (effect .R w (Win.size r) (alice r b) (state j)) = 0 := by
-  rw [rescale,ContinuousLinearMap.smul_apply,map_smul]
+  rw [rescale,_root_.smul_apply,map_smul]
   apply smul_eq_zero_of_right
   apply effect_zero hc
   intro t

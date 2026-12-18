@@ -1,5 +1,8 @@
-import Connes.Block.Replacement
+module
 
+public import Connes.Block.Replacement
+
+@[expose] public section
 /-! The finite two-algebra normalization theorem of NORMALIZATION.md (8).
 No inclusion of B in A is assumed. All approximating output matrices are contractions
 in the ambient operator norm. -/

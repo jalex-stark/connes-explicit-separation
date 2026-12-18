@@ -1,10 +1,13 @@
-import Connes.HeatGain
+module
 
+public import Connes.HeatGain
+
+@[expose] public section
 /-! HEAT §5. Paired channels with the original multiplicative constants.
 The common tolerance is now 2^(-r-31). -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted Thermal
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown Weighted Thermal
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d n r : ℕ} [NeZero d] {B : Six d} {δ : ℝ}
 

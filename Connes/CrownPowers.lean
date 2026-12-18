@@ -1,10 +1,13 @@
-import Connes.CrownHeis
+module
 
+public import Connes.CrownHeis
+
+@[expose] public section
 /-! FINITE2 §2. Transport of all 19 powers, in both directions. -/
 
 namespace MIPStar.Connes.Crown.Grid
 
-open ConnesSeven AltPort
+open ConnesSeven ThomGame.Analysis
 
 noncomputable section
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ}

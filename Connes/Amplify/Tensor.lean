@@ -1,6 +1,9 @@
-import LeanMipstar.SchmidtSlice.Actions
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.SchmidtSlice.Actions
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! Positive measurements on tensor products of arbitrary Hilbert spaces.
 The completed tensor product is the one in LeanMipstar/Spatial/Tensor.
 SchmidtSlice/Actions supplies the action and density formulas. -/
@@ -29,9 +32,9 @@ theorem tensor_sum {I J : Type} [Fintype I] [Fintype J]
   | h0 => simp
   | ha u v hu hv => rw [map_add,map_add,hu,hv]
   | ht x y =>
-    have hx : ∑ i, p i x = x := by rw [← ContinuousLinearMap.sum_apply,hp]; rfl
-    have hy : ∑ j, q j y = y := by rw [← ContinuousLinearMap.sum_apply,hq]; rfl
-    simp only [ContinuousLinearMap.sum_apply,pure_apply,one_apply]
+    have hx : ∑ i, p i x = x := by rw [← _root_.sum_apply,hp]; rfl
+    have hy : ∑ j, q j y = y := by rw [← _root_.sum_apply,hq]; rfl
+    simp only [_root_.sum_apply,pure_apply,one_apply]
     have v (i : I) : ∑ j, pureVec (p i x) (q j y) = pureVec (p i x) y :=
       (map_sum (insertR (p i x)) (fun j => q j y) Finset.univ).symm.trans
         (congrArg (insertR (p i x)) hy)
@@ -52,12 +55,12 @@ variable [CompleteSpace H] [CompleteSpace K]
 theorem tensor_pos (ha : a.IsPositive) (hb : b.IsPositive) : (tensorOp a b).IsPositive := by
   refine ⟨fun u v => transfer _ _ u v ha hb,fun z => ?_⟩
   have ha' : (CFC.sqrt a).IsPositive :=
-    (nonneg_iff_isPositive _).mp (CFC.sqrt_nonneg _)
+    nonneg_iff_isPositive.mp (CFC.sqrt_nonneg _)
   have hb' : (CFC.sqrt b).IsPositive :=
-    (nonneg_iff_isPositive _).mp (CFC.sqrt_nonneg _)
+    nonneg_iff_isPositive.mp (CFC.sqrt_nonneg _)
   have t := transfer _ _ (tensorOp (CFC.sqrt a) (CFC.sqrt b) z) z ha' hb'
-  rw [product_apply,CFC.sqrt_mul_sqrt_self a ((nonneg_iff_isPositive _).mpr ha),
-    CFC.sqrt_mul_sqrt_self b ((nonneg_iff_isPositive _).mpr hb)] at t
+  rw [product_apply,CFC.sqrt_mul_sqrt_self a (nonneg_iff_isPositive.mpr ha),
+    CFC.sqrt_mul_sqrt_self b (nonneg_iff_isPositive.mpr hb)] at t
   rw [reApplyInnerSelf_apply,t]
   exact inner_self_nonneg
 

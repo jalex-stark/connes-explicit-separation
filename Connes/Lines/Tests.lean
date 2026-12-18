@@ -1,11 +1,14 @@
-import Connes.Lines.Powers
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Powers
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. Translate mixed norm approximation back into the two
 regularity tests, first with the denominator equal to the stacked dimension. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

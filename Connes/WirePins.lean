@@ -1,6 +1,9 @@
-import Connes.WireLabels
-import Connes.SquarePerfect
+module
 
+public import Connes.WireLabels
+public import Connes.SquarePerfect
+
+@[expose] public section
 /-! WIRE §2. A full pair of opposite sides fixes a sign query. The
 pinning certificate identifies occurrences of this query, including
 the second magic row when both labels are the identity. -/
@@ -52,10 +55,10 @@ theorem port_value (u : ∀ y j, c.col y = some j → ∀ p, z y p = 1) (h : c.F
     rw [frame_value t,u _ _ (c.colY j)]
     simp
   | none =>
-    simp only [port,t,Option.isSome_none,Bool.false_eq_true,if_false] at e
+    simp only [port,t,Option.isSome_none,Bool.false_eq_true,ite_false] at e
     have k := h x j p
     rw [e] at k
-    simp only [edgeValue,t,rowPot,if_true]
+    simp only [edgeValue,t,rowPot,ite_true]
     exact k
 
 theorem same_value (u : ∀ y j, c.col y = some j → ∀ p, z y p = 1) (h : c.Fits l z v)

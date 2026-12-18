@@ -1,10 +1,13 @@
-import Connes.CrownAverage
+module
 
+public import Connes.CrownAverage
+
+@[expose] public section
 /-! FINITE2 (4). From a grid inequality to a quadratic inequality for
 contractions. All tolerances on displacements here are unsquared. -/
 namespace MIPStar.Connes.Crown
 
-open Grid AltPort
+open Grid ThomGame.Analysis
 noncomputable section
 
 variable {d : ℕ} [NeZero d] {x y : UnitaryMatrix d} {δ : ℝ}

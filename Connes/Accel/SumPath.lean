@@ -1,10 +1,13 @@
-import Connes.Accel.Path
+module
 
+public import Connes.Accel.Path
+
+@[expose] public section
 /-! Heat with inhomogeneous local errors. The transient is the first
 half of the path. In the second half we add up the gap inequalities
 using monotonicity of the energy. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {X : CMatrix d}
   {q : ℝ} {f : ℕ → ℝ}

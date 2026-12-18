@@ -14,8 +14,8 @@ below give the key contraction estimate without orthogonality.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] {ι : Type*} [Fintype ι]
 

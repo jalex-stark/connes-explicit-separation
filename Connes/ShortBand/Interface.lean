@@ -1,5 +1,8 @@
-import Connes.ShortLine.Matrix
+module
 
+public import Connes.ShortLine.Matrix
+
+@[expose] public section
 /-!
 # Weighted high classes from two averaging times
 
@@ -8,9 +11,9 @@ longer channel for the actual algebra approximation. Retained and
 discarded vertices share a single weighted trace budget.
 -/
 namespace MIPStar.Connes.ShortBand
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

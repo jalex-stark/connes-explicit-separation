@@ -1,5 +1,8 @@
-import Connes.AltStatement
+module
 
+public import Connes.AltStatement
+
+@[expose] public section
 /-! Interface to the finite two-algebra theorem, NORMALIZATION.md §6. -/
 namespace MIPStar.Connes.Block
 

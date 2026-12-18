@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Defs
+module
 
+public import LeanMipstar.Game.Defs
+
+@[expose] public section
 /-!
 # Basic API for games and values
 
@@ -76,9 +79,9 @@ theorem CoStrategy.corr_isProb {H : Type*} [NormedAddCommGroup H] [InnerProductS
     exact hab.re_inner_nonneg_right S.ψ
   · have h : ∑ a, ∑ b, ⟪S.ψ, S.alice x a (S.bob y b S.ψ)⟫_ℂ = 1 := by
       have hB : ∑ b, S.bob y b S.ψ = S.ψ := by
-        rw [← ContinuousLinearMap.sum_apply, S.bob_sum]; rfl
+        rw [← _root_.sum_apply, S.bob_sum]; rfl
       have hA : ∑ a, S.alice x a S.ψ = S.ψ := by
-        rw [← ContinuousLinearMap.sum_apply, S.alice_sum]; rfl
+        rw [← _root_.sum_apply, S.alice_sum]; rfl
       calc ∑ a, ∑ b, ⟪S.ψ, S.alice x a (S.bob y b S.ψ)⟫_ℂ
           = ⟪S.ψ, ∑ a, S.alice x a (∑ b, S.bob y b S.ψ)⟫_ℂ := by simp [map_sum]
         _ = 1 := by

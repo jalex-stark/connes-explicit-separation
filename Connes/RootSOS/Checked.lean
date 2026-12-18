@@ -1,6 +1,9 @@
-import Connes.RootSOS.RowChecks
-import Connes.RootSOS.FactorChecks
+module
 
+public import Connes.RootSOS.RowChecks
+public import Connes.RootSOS.FactorChecks
+
+@[expose] public section
 /-! KAZHDAN.md §2. Structural and total cost checks. -/
 namespace MIPStar.Connes.RootSOS
 

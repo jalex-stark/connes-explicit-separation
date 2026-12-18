@@ -1,16 +1,19 @@
-import Connes.RootCover.Test
+module
 
+public import Connes.RootCover.Test
+
+@[expose] public section
 /-!
 # Square-root energy of successive resolvent increments
 
 Use the same integration and diagonal doubling as SmoothCover. The
-integrated column inequality is the checked AltPort of Gao–Yu–Zhi
-MatrixResolventIntegratedBound (revision recorded in AltPort).
+integrated column inequality is the checked ThomGame.Analysis of Gao–Yu–Zhi
+MatrixResolventIntegratedBound (revision recorded in ThomGame.Analysis).
 -/
 
 namespace MIPStar.Connes.RootCover
 
-open AltPort MeasureTheory
+open ThomGame.Analysis MeasureTheory
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

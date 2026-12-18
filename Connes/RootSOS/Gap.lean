@@ -1,6 +1,9 @@
-import Connes.RootSOS.Conjugate
-import Connes.RootSOS.Unsigned
+module
 
+public import Connes.RootSOS.Conjugate
+public import Connes.RootSOS.Unsigned
+
+@[expose] public section
 /-! KAZHDAN.md §2. A kernel-verified 269/1000 spectral inequality for all six-shear
 conjugation actions. The tolerance is uniform in the matrix dimension. The bound
 for general test matrices is homogeneous in their operator norm. -/

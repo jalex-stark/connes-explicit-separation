@@ -1,12 +1,15 @@
-import Connes.Weighted.Pointwise
-import Connes.Weighted.Tests
+module
 
+public import Connes.Weighted.Pointwise
+public import Connes.Weighted.Tests
+
+@[expose] public section
 /-! Charge a shear comparison according to its exact weight in the
 rational certificate. Normalization uses the kernel-checked total
 weight. The entries of weight zero require no separate constraint. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted RootSOS RootSOS.Witness Finset
+open ThomGame.Analysis Crown Weighted RootSOS RootSOS.Witness Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d : ℕ} {X : CMatrix d}

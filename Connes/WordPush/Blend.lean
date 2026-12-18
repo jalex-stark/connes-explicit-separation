@@ -1,9 +1,12 @@
-import Connes.WordPush.Words
+module
 
+public import Connes.WordPush.Words
+
+@[expose] public section
 /-! A midpoint in a unitary orbit realizes the energy drop exactly. -/
 namespace MIPStar.Connes.WordPush
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

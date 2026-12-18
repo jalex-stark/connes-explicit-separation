@@ -1,5 +1,8 @@
-import Connes.CrestProgram
+module
 
+public import Connes.CrestProgram
+
+@[expose] public section
 /-! CREST §1. The root, chord and rotation identities in a group,
 independently of any matrix approximation. -/
 namespace MIPStar.Connes.Crest

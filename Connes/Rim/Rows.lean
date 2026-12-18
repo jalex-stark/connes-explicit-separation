@@ -1,15 +1,18 @@
-import Connes.Twins.Amp
-import Connes.Twins.Signs
-import Connes.Stack.Column
+module
 
+public import Connes.Twins.Amp
+public import Connes.Twins.Signs
+public import Connes.Stack.Column
+
+@[expose] public section
 /-! TERMINAL §9. The two random signs factor through signed rows of
 inclusions. Their row Grams are the original sum of covering projections. -/
 
 namespace MIPStar.Connes.Rim
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Twins (Index)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d m n h : ℕ} {U : Fin h → UnitaryMatrix d} {Q : Fin n → CMatrix d}
 

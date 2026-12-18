@@ -1,10 +1,13 @@
-import Connes.Weft.Layout
-import Connes.Braid.FrameTable
-import Connes.Weft.Exact
-import Connes.Weft.Derive
-import Connes.Braid.FramePerfect
-import Connes.Braid.FrameCycles
+module
 
+public import Connes.Weft.Layout
+public import Connes.Braid.FrameTable
+public import Connes.Weft.Exact
+public import Connes.Weft.Derive
+public import Connes.Braid.FramePerfect
+public import Connes.Braid.FrameCycles
+
+@[expose] public section
 /-! A square deployment with 41 questions on each side, using ten shared rows. -/
 namespace MIPStar.Connes.Weft.Equal
 open Braid

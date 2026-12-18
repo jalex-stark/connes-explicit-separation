@@ -1,10 +1,13 @@
-import Connes.Weighted.Phase
+module
 
+public import Connes.Weighted.Phase
+
+@[expose] public section
 /-! Four successive gains from middle coarea. All bounds are finally
 renormalized by the norm of the last nonzero projection. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown FiveSharp
+open ThomGame.Analysis Crown FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n : ℕ} {B : Base d} {P Q : CMatrix d}
 

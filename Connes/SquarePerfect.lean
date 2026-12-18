@@ -1,7 +1,10 @@
-import Connes.SquareGame
-import Connes.SquareScore
-import Connes.Win.Main
+module
 
+public import Connes.SquareGame
+public import Connes.SquareScore
+public import Connes.Win.Main
+
+@[expose] public section
 /-! SQUARES §2. A finite list of group equalities implies the exact
 trusted score of a commuting strategy. -/
 namespace MIPStar.Connes.Square.Board

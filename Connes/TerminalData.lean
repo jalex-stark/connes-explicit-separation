@@ -1,10 +1,13 @@
-import Connes.TerminalLink
-import Connes.ThermalPotential
+module
 
+public import Connes.TerminalLink
+public import Connes.ThermalPotential
+
+@[expose] public section
 /-! TERMINAL §9. Energy and trace budgets required of a stacked column. -/
 namespace MIPStar.Connes.Terminal
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 structure Plan where

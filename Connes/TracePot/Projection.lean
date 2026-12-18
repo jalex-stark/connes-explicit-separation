@@ -1,6 +1,9 @@
-import Connes.JointTest.Select
-import Connes.GyzInterface
+module
 
+public import Connes.JointTest.Select
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Loss against one quarter of a projection
 
@@ -10,7 +13,7 @@ only the product (1−F)(1−Q)F and the leakage (1−L)F. The lost trace
 against 1−Q absorbs the former.
 -/
 namespace MIPStar.Connes.TracePot
-open AltPort Survey
+open ThomGame.Analysis Survey
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

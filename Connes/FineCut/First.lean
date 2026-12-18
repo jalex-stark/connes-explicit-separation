@@ -9,7 +9,7 @@ energy budget here is intermediate, prior to a second rounding. -/
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 set_option exponentiation.threshold 2048

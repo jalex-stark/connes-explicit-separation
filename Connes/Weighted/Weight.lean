@@ -1,11 +1,14 @@
-import Connes.Weighted.Select
-import Connes.Cut.Telescope
-import Connes.Cut.Common
+module
 
+public import Connes.Weighted.Select
+public import Connes.Cut.Telescope
+public import Connes.Cut.Common
+
+@[expose] public section
 /-! Convert the norm-one rectangular input to a right weight with
 normalized Hilbert–Schmidt norm one. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix FiveSharp
+open ThomGame.Analysis Crown Matrix FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 noncomputable section

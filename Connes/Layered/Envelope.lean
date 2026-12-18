@@ -10,7 +10,7 @@ overlap at most 63. This adapts FineCut.Envelope. -/
 @[expose] public section
 namespace MIPStar.Connes.Layered
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {v : ℝ}

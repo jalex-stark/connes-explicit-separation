@@ -1,14 +1,17 @@
-import Connes.Cut.Common
-import Connes.Cut.Telescope
-import GaoYuZhi.Interface
+module
 
+public import Connes.Cut.Common
+public import Connes.Cut.Telescope
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! SQUARES §4. Polar compression of every generator to one projection range,
 transport of every row through its rectangular orthonormal frame, and the
 change from Frobenius norm to normalized Hilbert–Schmidt norm on that range. -/
 
 namespace MIPStar.Connes.Cut
 
-open Crown AltPort Matrix
+open Crown ThomGame.Analysis Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 
 variable {d n : ℕ} {P : CMatrix d}

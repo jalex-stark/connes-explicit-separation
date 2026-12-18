@@ -1,5 +1,8 @@
-import Connes.FiveSharp.WeightedNear
+module
 
+public import Connes.FiveSharp.WeightedNear
+
+@[expose] public section
 /-!
 # Weighted reordering in the Heisenberg normal form
 
@@ -10,7 +13,7 @@ is bounded by 4θ. No boundedness or positivity assumption on D is used.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort ConnesSeven
+open Crown Crown.Grid ThomGame.Analysis ConnesSeven
 
 variable {d : ℕ} {D : CMatrix d} {x y c u : UnitaryMatrix d} {θ : ℝ}
 

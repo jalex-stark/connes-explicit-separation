@@ -1,6 +1,9 @@
-import Connes.Block.Expectation
-import Mathlib.Analysis.Matrix.Spectrum
+module
 
+public import Connes.Block.Expectation
+public import Mathlib.Analysis.Matrix.Spectrum
+
+@[expose] public section
 /-! Simultaneous central spectral resolutions, NORMALIZATION.md §6.1.
 Only central projection families are required. Common refinements are allowed to
 contain zero projections. This avoids choices of labels for empty intersections. -/
@@ -136,7 +139,7 @@ theorem spectral_resolution {A : Alg d} {x : M d} (hx : x ∈ Z A) (h : IsSelfAd
       intro t _
       by_cases e : t = i.val
       · have k : t ≠ j.val := fun a => hij (Subtype.ext (e.symm.trans a))
-        simp only [f,if_neg k,mul_zero,Pi.zero_apply]
+        simp only [f,ite_eq_right k,mul_zero,Pi.zero_apply]
       · simp [f,e]
     total := by
       rw [← cfc_sum_univ f x hc, ← cfc_const_one ℝ x h]
@@ -147,7 +150,7 @@ theorem spectral_resolution {A : Alg d} {x : M d} (hx : x ∈ Z A) (h : IsSelfAd
       rw [sum_eq_single a]
       · simp [f,a]
       · intro i _ hi
-        exact if_neg (fun e => hi (Subtype.ext (Eq.symm e)))
+        exact ite_eq_right (fun e => hi (Subtype.ext (Eq.symm e)))
       · exact fun he => False.elim (he (mem_univ _))
   }
   refine ⟨P,?_⟩

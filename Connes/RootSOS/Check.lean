@@ -1,7 +1,10 @@
-import Connes.RootSOS.Words
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fintype.Prod
+module
 
+public import Connes.RootSOS.Words
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fintype.Prod
+
+@[expose] public section
 /-! KAZHDAN.md §2. A small checker for witnesses in natural numbers. The only
 operations on the data are projections, arithmetic, and the word code in Words.
 No assumption is made about the correctness of the witness generator. -/

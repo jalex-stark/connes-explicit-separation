@@ -1,11 +1,14 @@
-import Connes.SquareWords
-import Connes.CrownWitness
+module
 
+public import Connes.SquareWords
+public import Connes.CrownWitness
+
+@[expose] public section
 /-! LINEAR §2. Assemble all cycles at the same source and normalize the
 single rectangular state before the common spectral cut. -/
 namespace MIPStar.Connes.Square
 
-open Crown AltPort Matrix
+open Crown ThomGame.Analysis Matrix
 noncomputable section
 variable {n m d k : ℕ} {ε C : ℝ} {T : Rect d k} {c : Board n m}
 

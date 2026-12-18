@@ -15,7 +15,7 @@ charges the variance linearly in the new coverage estimate.
 @[expose] public section
 namespace MIPStar.Connes.Radius
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
@@ -29,10 +29,10 @@ theorem shortfall (hx : 0 ≤ X) (hu : X ≤ 1) (hm : 0 < m) (ht : t ≤ 1-m) :
     have h₀ := spectrum_nonneg_of_nonneg hx h
     have h₁ := (CFC.le_one_iff (R := ℝ) X hx.isSelfAdjoint).mp hu x h
     by_cases hl : t ≤ x
-    · rw [spectralStep,if_pos hl]
+    · rw [spectralStep,ite_eq_left hl]
       exact (sub_nonpos.mpr h₁).trans (mul_nonneg (inv_nonneg.mpr hm.le)
         (sub_nonneg.mpr (mul_le_of_le_one_right h₀ h₁)))
-    rw [spectralStep,if_neg hl,sub_zero,le_inv_mul_iff₀ hm]
+    rw [spectralStep,ite_eq_right hl,sub_zero,le_inv_mul_iff₀ hm]
     linarith only [mul_le_mul_of_nonneg_left ((not_le.mp hl).le.trans ht) h₀]
   have hh := cfc_mono (a := X) he (X.finite_real_spectrum.continuousOn _)
     (X.finite_real_spectrum.continuousOn _)

@@ -1,8 +1,11 @@
-import Connes.Amplify.Tensor
-import Mathlib
-import LeanMipstar.Game.Defs
-import LeanMipstar.Game.Basic
+module
 
+public import Connes.Amplify.Tensor
+public import Mathlib
+public import LeanMipstar.Game.Defs
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! Commuting correlations are closed under tensor powers, with no
 finite-dimensional assumption on the realizing strategy. -/
 namespace MIPStar.Connes.Amplify
@@ -31,9 +34,9 @@ def insert (S : CoStrategy X Y A B H)
 
 theorem real_expect (S : CoStrategy X Y A B H) (x : X) (y : Y) (a : A) (b : B) :
     ⟪S.ψ,S.alice x a (S.bob y b S.ψ)⟫_ℂ = (S.corr x y a b : ℂ) := by
-  have u := (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (S.alice_pos x a)
-  have v := (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (S.bob_pos y b)
-  have h := (ContinuousLinearMap.nonneg_iff_isPositive _).mp
+  have u := ContinuousLinearMap.nonneg_iff_isPositive.mpr (S.alice_pos x a)
+  have v := ContinuousLinearMap.nonneg_iff_isPositive.mpr (S.bob_pos y b)
+  have h := ContinuousLinearMap.nonneg_iff_isPositive.mp
     (Commute.mul_nonneg u v (S.comm x y a b))
   have w := (Complex.nonneg_iff.mp (h.inner_nonneg_right S.ψ)).2
   exact Complex.ext rfl w.symm
@@ -44,8 +47,8 @@ def emptyStrategy (S : CoStrategy X Y A B H) :
   norm_ψ := S.norm_ψ
   alice _ _ := 1
   bob _ _ := 1
-  alice_pos _ _ := (ContinuousLinearMap.nonneg_iff_isPositive _).mp zero_le_one
-  bob_pos _ _ := (ContinuousLinearMap.nonneg_iff_isPositive _).mp zero_le_one
+  alice_pos _ _ := ContinuousLinearMap.nonneg_iff_isPositive.mp zero_le_one
+  bob_pos _ _ := ContinuousLinearMap.nonneg_iff_isPositive.mp zero_le_one
   alice_sum _ := by simp
   bob_sum _ := by simp
   comm _ _ _ _ := rfl

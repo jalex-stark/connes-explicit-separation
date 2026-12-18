@@ -1,11 +1,14 @@
-import Connes.OneMatch.Greedy
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
 
+public import Connes.OneMatch.Greedy
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+
+@[expose] public section
 /-! Convert the selected edge costs to vertex prices. -/
 namespace MIPStar.Connes.OneMatch
 
-open AltPort Finset
+open ThomGame.Analysis Finset
 noncomputable section
 
 variable {I : Type*} [DecidableEq I] (c : I → I → ℝ) (M : Finset (I × I))
@@ -34,7 +37,7 @@ theorem incident (hc : ∀ i j, 0 ≤ c i j) (hρ : 0 ≤ ρ) (e : M) {i : I}
   have he : c e.val.1 e.val.2 ≤ toll c M e i := by
     unfold toll
     rcases (mem_finitePairEndpoints _ _).mp hi with rfl|rfl
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       exact le_add_of_nonneg_right (by split <;> first | exact hc _ _ | exact le_rfl)
     rw [ite_cond_eq_true _ _ (eq_true rfl)]
     exact le_add_of_nonneg_left (by split <;> first | exact hc _ _ | exact le_rfl)

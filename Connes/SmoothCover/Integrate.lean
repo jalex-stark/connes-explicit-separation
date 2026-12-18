@@ -6,7 +6,7 @@ public import Connes.SmoothCover.Derivative
 # An inverse-first-power estimate for resolvent increments
 
 The scalar integration uses the interval calculus pattern of GYZ,
-MatrixResolventIntegratedBound at the revision documented in AltPort.
+MatrixResolventIntegratedBound at the revision documented in ThomGame.Analysis.
 Here the functional depends on the full increment itself. No endpoint
 bound on the column commutator is used.
 -/
@@ -14,7 +14,7 @@ bound on the column commutator is used.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort MeasureTheory
+open ThomGame.Analysis MeasureTheory
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d : ℕ} [NeZero d] {lam : ℝ} {S F U E : CMatrix d}

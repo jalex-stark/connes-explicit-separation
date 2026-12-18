@@ -1,10 +1,13 @@
-import Connes.Weighted.Surface
-import Connes.Weighted.Dyadic
+module
 
+public import Connes.Weighted.Surface
+public import Connes.Weighted.Dyadic
+
+@[expose] public section
 /-! Select a nonzero square spectral layer controlling the surface
 and one supplemental positive linear functional simultaneously. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix MeasureTheory Finset
+open ThomGame.Analysis Crown Matrix MeasureTheory Finset
 open Set (Ioi)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

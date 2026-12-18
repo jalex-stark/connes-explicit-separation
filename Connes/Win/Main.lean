@@ -1,5 +1,8 @@
-import Connes.Win.Overlap
+module
 
+public import Connes.Win.Overlap
+
+@[expose] public section
 /-! Perfect commuting strategy from SQUARES.md §2, against every forbidden test.
 The tuple of Alice potentials is used only for gates. Bob's identity boxes for
 the magic columns use exactly the same measurement as all other boxes. -/

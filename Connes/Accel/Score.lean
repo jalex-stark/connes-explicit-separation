@@ -1,12 +1,15 @@
-import Connes.Accel.ShearMean
-import Connes.Accel.LampMean
-import Connes.Accel.Path
+module
 
+public import Connes.Accel.ShearMean
+public import Connes.Accel.LampMean
+public import Connes.Accel.Path
+
+@[expose] public section
 /-! A single positive linear functional dominates the two gap defects
 and each of the remaining rotation, propagation and output tests. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted Finset
+open ThomGame.Analysis Crown Weighted Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d : ℕ} {X Y : CMatrix d} (B : Base d)

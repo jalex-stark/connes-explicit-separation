@@ -1,5 +1,8 @@
-import Connes.FoldBack.Plain
+module
 
+public import Connes.FoldBack.Plain
+
+@[expose] public section
 /-!
 # A single variance for the reversed test
 
@@ -9,7 +12,7 @@ backward trajectory has norm at most ‖TX‖. Together these two bounds
 leave only one variance.
 -/
 namespace MIPStar.Connes.FreshGap
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Ramp (twice defect)
 open FoldBack (plain pairing)
 open Refine (Channel)

@@ -1,9 +1,12 @@
-import Connes.Weighted.Bundle
-import Connes.Weighted.Pick
+module
 
+public import Connes.Weighted.Bundle
+public import Connes.Weighted.Pick
+
+@[expose] public section
 /-! One initial corner pays for all the later trajectories. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix
+open ThomGame.Analysis Crown Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d : ℕ} {D P : CMatrix d} {B : Base d} {ε : ℝ}

@@ -1,14 +1,17 @@
-import Connes.SlopeCut.Slope
+module
 
+public import Connes.SlopeCut.Slope
+
+@[expose] public section
 /-!
 # Weighted coarea with the curved threshold
 
-Use the exact spectral-step integrals of Gao–Yu–Zhi from AltPort.
+Use the exact spectral-step integrals of Gao–Yu–Zhi from ThomGame.Analysis.
 The averaging parameter is the transformed threshold. Pairwise
 Cauchy–Schwarz couples its slope to the energy weights.
 -/
 namespace MIPStar.Connes.SlopeCut
-open AltPort MeasureTheory Set
+open ThomGame.Analysis MeasureTheory Set
 noncomputable section
 variable {a b m x y c : ℝ} {ι : Type*} [Fintype ι]
 
@@ -30,7 +33,7 @@ theorem edge (hx : 0 ≤ x) (hu : x ≤ 1) (hy : 0 ≤ y) (hv : y ≤ 1)
     rw [uIcc_of_le hab] at ht
     have h₁ : ¬ t ≤ curve x := fun he => h (.inl (ha.trans ((monotone ha' hu).mp (ht.1.trans he))))
     have h₂ : ¬ t ≤ curve y := fun he => h (.inr (ha.trans ((monotone ha' hv).mp (ht.1.trans he))))
-    simp only [spectralStep,if_neg h₁,if_neg h₂,sub_zero,zero_pow (by decide : 2 ≠ 0)]
+    simp only [spectralStep,ite_eq_right h₁,ite_eq_right h₂,sub_zero,zero_pow (by decide : 2 ≠ 0)]
   rw [h0,mul_zero]
   positivity
 

@@ -1,5 +1,8 @@
-import Connes.Binary.Swap
+module
 
+public import Connes.Binary.Swap
+
+@[expose] public section
 /-! A prover with at most one question or at most one answer permits
 a comparison with deterministic strategies at every score. -/
 namespace MIPStar.Connes.Binary
@@ -20,12 +23,12 @@ theorem mass_nonneg (S : CoStrategy X Y A B H) (x a) : 0 ≤ mass S x a :=
 
 theorem sum_alice (S : CoStrategy X Y A B H) (x) :
     ∑ a, S.alice x a S.ψ = S.ψ := by
-  rw [← ContinuousLinearMap.sum_apply, S.alice_sum]
+  rw [← _root_.sum_apply, S.alice_sum]
   rfl
 
 theorem sum_bob (S : CoStrategy X Y A B H) (y) :
     ∑ b, S.bob y b S.ψ = S.ψ := by
-  rw [← ContinuousLinearMap.sum_apply, S.bob_sum]
+  rw [← _root_.sum_apply, S.bob_sum]
   rfl
 
 theorem mass_sum (S : CoStrategy X Y A B H) (x) : ∑ a, mass S x a = 1 := by

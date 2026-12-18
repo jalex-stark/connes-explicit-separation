@@ -1,6 +1,9 @@
-import Connes.SmoothCover.Family
-import Connes.GyzInterface
+module
 
+public import Connes.SmoothCover.Family
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Anticommutator inversion on a commutator
 
@@ -10,7 +13,7 @@ This argument includes singular D without regularization.
 -/
 namespace MIPStar.Connes.RootCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

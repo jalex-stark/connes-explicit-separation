@@ -13,7 +13,7 @@ the removed projection against X², with no bound on the norm of X.
 @[expose] public section
 namespace MIPStar.Connes.Charge
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m : ℕ} {A R X P : CMatrix m}

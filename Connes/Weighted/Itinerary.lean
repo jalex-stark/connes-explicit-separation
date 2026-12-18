@@ -1,10 +1,13 @@
-import Connes.Weighted.Travel
+module
 
+public import Connes.Weighted.Travel
+
+@[expose] public section
 /-! Explicit cost of the part of a trajectory ending at any of the
 local tests. The full length is at most 4 · 4096 blocks. -/
 namespace MIPStar.Connes.Weighted
 
-open Crown AltPort FiveSharp
+open Crown ThomGame.Analysis FiveSharp
 
 variable {d n k : ℕ} {D X : CMatrix d} {r ε : ℝ} {B : Base d}
 

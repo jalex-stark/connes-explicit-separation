@@ -1,6 +1,9 @@
-import Connes.Binary.Effects
-import Connes.Binary.Literals
+module
 
+public import Connes.Binary.Effects
+public import Connes.Binary.Literals
+
+@[expose] public section
 /-! Assign arbitrary POVM effects and amplitudes to literals. The positive
 defects are necessary since the two amplitudes need not be orthogonal. -/
 namespace MIPStar.Connes.Binary
@@ -40,7 +43,7 @@ theorem effect_sum (i) : effect S i + effect S (bar i) = 1 := by
 def amp (i) := effect S i S.ψ
 
 theorem amp_sum (i) : amp S i + amp S (bar i) = S.ψ := by
-  rw [amp,amp,← ContinuousLinearMap.add_apply,effect_sum]
+  rw [amp,amp,← _root_.add_apply,effect_sum]
   rfl
 
 /-- The overlap lost by treating an effect as though it were a projection. -/

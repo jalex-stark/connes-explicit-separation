@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MIPStar.Connes.three_question_separation",
+    "MIPStar.Connes.two_questions_do_not_suffice",
+    "MIPStar.Connes.small_answer_separation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

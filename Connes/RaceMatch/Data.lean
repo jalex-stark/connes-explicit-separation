@@ -1,14 +1,17 @@
-import Connes.RatioMatch.Scale
-import Connes.RaceMatch.Weighted
+module
 
+public import Connes.RatioMatch.Scale
+public import Connes.RaceMatch.Weighted
+
+@[expose] public section
 /-! Unscaled matching estimates and their change of normalization.
 The model construction uses the short quadratic form as in HighClip. -/
 namespace MIPStar.Connes.RaceMatch
 
 open QuickMatch (Control)
-open Matrix AltPort Crown Terminal Finset
+open Matrix ThomGame.Analysis Crown Terminal Finset
 open RatioMatch (window ratio budget price_le times cancel pos sq_ratio)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

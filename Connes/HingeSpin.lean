@@ -1,10 +1,13 @@
-import Connes.HingeTurn
-import Connes.HingeTest
+module
 
+public import Connes.HingeTurn
+public import Connes.HingeTest
+
+@[expose] public section
 /-! HINGE §3. A checked list of suffixes transfers the local estimate
 to all four translated arguments of the defect form. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Crown.Grid Heat Weighted ConnesSeven Finset
+open ThomGame.Analysis Crown Crown.Grid Heat Weighted ConnesSeven Finset
 open Accel (from_suffix)
 
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {e q : ℝ}

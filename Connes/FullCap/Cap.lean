@@ -1,9 +1,12 @@
-import Connes.FullCap.Split
+module
 
+public import Connes.FullCap.Split
+
+@[expose] public section
 /-! Cap at four. The coefficients in Quota.Capped and the spectral
 gap remain unchanged while the total capped mass drops fourfold. -/
 namespace MIPStar.Connes.FullCap
-open AltPort Charge
+open ThomGame.Analysis Charge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m n h : ℕ} {E : Fin n → CMatrix m} {g b : ℝ}

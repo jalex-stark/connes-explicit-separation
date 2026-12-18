@@ -1,17 +1,20 @@
-import Connes.Quota.Spin
-import Connes.Quota.Cap
-import Connes.Remedy.Weak
-import Connes.Remedy.Corner
-import Connes.Remedy.Blend
-import Connes.GyzInterface
+module
 
+public import Connes.Quota.Spin
+public import Connes.Quota.Cap
+public import Connes.Remedy.Weak
+public import Connes.Remedy.Corner
+public import Connes.Remedy.Blend
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Blend the two families and pass through the positive half-rank
 criterion. The restored gap is g/128 and the perturbation costs b
 in the upper energy inequality. -/
 
 namespace MIPStar.Connes.Quota
 
-open AltPort Matrix Remedy
+open ThomGame.Analysis Matrix Remedy
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {m n h l : ℕ} [NeZero h] [NeZero l] [NeZero m]

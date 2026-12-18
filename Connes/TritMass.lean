@@ -1,5 +1,8 @@
-import Connes.TritGame
+module
 
+public import Connes.TritGame
+
+@[expose] public section
 /-! TRIT §4. The question cost is linear in the original test count
 and number of Bob questions. Filtering can only reduce the mass. -/
 namespace MIPStar.Connes.Trit

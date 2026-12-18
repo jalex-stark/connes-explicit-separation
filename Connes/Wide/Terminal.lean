@@ -1,19 +1,22 @@
-import Connes.Wide.Candidate
-import Connes.Wide.Schedule
-import Connes.Wide.Plateau
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Aperture.Compare
-import Connes.Refine.Numbers
+module
 
+public import Connes.Wide.Candidate
+public import Connes.Wide.Schedule
+public import Connes.Wide.Plateau
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Aperture.Compare
+public import Connes.Refine.Numbers
+
+@[expose] public section
 /-! A half cut on the hard domain obeys the extra linear credit
 test by construction. Apply the same plateau argument at termination. -/
 namespace MIPStar.Connes.Wide
 
-open AltPort
+open ThomGame.Analysis
 open Survey (product_sq)
 open Permit (Allowance)
 open Aperture (order_norm compare_lower compare_upper)

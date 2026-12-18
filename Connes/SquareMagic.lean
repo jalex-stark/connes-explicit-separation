@@ -1,10 +1,13 @@
-import Connes.SquareEvent
+module
 
+public import Connes.SquareEvent
+
+@[expose] public section
 /-! SQUARES §3.1. The signed row and column identities and the
 approximate column laws for Alice on the original state. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Win
+open ThomGame.Analysis Win
 noncomputable section
 variable {d k : ℕ} {ε : ℝ}
 
@@ -73,7 +76,7 @@ theorem mate (i j : J) : Step ε T T (g.u i j) (g.v i j) :=
 theorem good (j : J) (hj : j ≠ 2) : AtVec T (3*ε) (g.u 0 j*g.u 1 j) (g.u 2 j) := by
   have m := (g.mate 0 j).comp (g.mate 1 j)
   unfold v at m
-  rw [Obs.col_mul, if_neg hj] at m
+  rw [Obs.col_mul, ite_eq_right hj] at m
   exact (m.same (g.mate 2 j)).mono (by linarith)
 
 theorem commute (j : J) :
@@ -86,7 +89,7 @@ theorem commute (j : J) :
 theorem bad : AtVec T (3*ε) (g.u 2 0*g.u 2 1) (-(g.u 0 2*g.u 1 2)) := by
   have m := (g.mate 0 2).comp (g.mate 1 2)
   unfold v at m
-  rw [Obs.col_mul,if_pos rfl] at m
+  rw [Obs.col_mul,ite_eq_left rfl] at m
   have h := Close.neg m
   rw [R_neg,neg_neg,← L_neg] at h
   have w : Step (ε+ε) T T (-(g.u 0 2*g.u 1 2)) (g.v 2 2) := h

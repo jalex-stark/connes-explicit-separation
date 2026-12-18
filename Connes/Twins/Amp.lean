@@ -1,13 +1,16 @@
-import GaoYuZhi.Interface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5, contractivity of the amplified channel. Every matrix level
 of the amplification is a permutation of a larger matrix level of the
 original channel. The proof uses only complete positivity and unitality. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Matrix
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d n : ℕ}
 

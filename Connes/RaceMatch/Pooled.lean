@@ -1,7 +1,10 @@
-import Connes.RaceMatch.Mixing
-import Connes.CapPrice.Pooled
-import Connes.CapPrice.Sample
+module
 
+public import Connes.RaceMatch.Mixing
+public import Connes.CapPrice.Pooled
+public import Connes.CapPrice.Sample
+
+@[expose] public section
 /-!
 # Pooled test at shorter times
 
@@ -10,8 +13,8 @@ on the input energy root, so the same absorption works at n ≥ 2³⁰. The shar
 -/
 namespace MIPStar.Connes.RaceMatch
 
-open Matrix AltPort Crown Terminal Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open Matrix ThomGame.Analysis Crown Terminal Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

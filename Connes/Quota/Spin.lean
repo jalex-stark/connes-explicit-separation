@@ -1,5 +1,8 @@
-import Connes.ResetMain
+module
 
+public import Connes.ResetMain
+
+@[expose] public section
 /-!
 # Orthogonal aggregation of the reset pair
 
@@ -10,7 +13,7 @@ system below is exactly Reset.System from the enclosing project.
 -/
 namespace MIPStar.Connes.Quota
 
-open AltPort Matrix Finset Reset
+open ThomGame.Analysis Matrix Finset Reset
 open scoped MatrixIndexCompat MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 

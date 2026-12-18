@@ -1,6 +1,9 @@
-import Mathlib.Algebra.BigOperators.Group.List.Basic
-import Mathlib.Tactic.Group
+module
 
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 /-!
 # Finite algebraic certificate for the game in TRIANGLES.md
 

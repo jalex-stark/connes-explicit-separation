@@ -1,5 +1,8 @@
-import Connes.SignWalk.Budget
+module
 
+public import Connes.SignWalk.Budget
+
+@[expose] public section
 /-!
 # The short signed test
 
@@ -10,7 +13,7 @@ the energy root, independently of the length of the averaging walk.
 namespace MIPStar.Connes.SignWalk
 open ShortWalk (power reach moment Tested second_moment)
 
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open WordPush (word reach Inputs)
 open Terminal (Profile Regular)
 open scoped Matrix.Norms.L2Operator

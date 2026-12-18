@@ -1,9 +1,12 @@
-import Connes.Occupied.Cut
+module
 
+public import Connes.Occupied.Cut
+
+@[expose] public section
 /-! The sum of omitted traces depends on the difference between total
 rank and total mass. The lower spectral components cost half their mass. -/
 namespace MIPStar.Connes.Occupied
-open AltPort
+open ThomGame.Analysis
 open Refine (cap cap_pos)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

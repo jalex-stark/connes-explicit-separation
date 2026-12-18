@@ -1,10 +1,13 @@
-import Connes.Weft.Interface
-import Connes.MuxMeasure
-import Connes.SquarePhase
-import Connes.SquareSide
-import Connes.MuxFourier
-import Connes.MuxRules
+module
 
+public import Connes.Weft.Interface
+public import Connes.MuxMeasure
+public import Connes.SquarePhase
+public import Connes.SquareSide
+public import Connes.MuxFourier
+public import Connes.MuxRules
+
+@[expose] public section
 /-! DUO §5. A site consists of a question and its outer outcome.
 Each live site names two inner measurements. Only the first count
 addresses use the final letter of the answer. -/

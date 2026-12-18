@@ -1,12 +1,15 @@
-import GaoYuZhi.Interface
-import Connes.Dilate.Statement
-import Connes.Win.Statement
+module
 
+public import Connes.GyzInterface
+public import Connes.Dilate.Statement
+public import Connes.Win.Statement
+
+@[expose] public section
 /-! SQUARES §3. Use rectangular state matrices throughout. Left actions
 and (already transposed) right actions commute by associativity. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

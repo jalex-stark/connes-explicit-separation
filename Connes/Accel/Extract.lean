@@ -1,13 +1,16 @@
-import Connes.Accel.Seed
-import Connes.Accel.Recurrence
-import Connes.Accel.Project
+module
 
+public import Connes.Accel.Seed
+public import Connes.Accel.Recurrence
+public import Connes.Accel.Project
+
+@[expose] public section
 /-! Weighted extraction for a target exponent between 64 and 2000.
 The strong relations use the requested tolerance. The centralizer z and
 the final signed relation use a separate coarse tolerance. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted Matrix
+open ThomGame.Analysis Crown Weighted Matrix
 variable {d k : ℕ} [NeZero d]
 
 theorem extract_pair (m g : ℕ) (hm : 64 ≤ m) (hm' : m ≤ 2000) (hg : g ≤ m/2)

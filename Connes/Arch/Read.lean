@@ -1,13 +1,16 @@
-import Connes.Arch.Reflect
-import Connes.CrestWalks
-import Connes.SquarePrecision
+module
 
+public import Connes.Arch.Reflect
+public import Connes.CrestWalks
+public import Connes.SquarePrecision
+
+@[expose] public section
 /-! A reading on six copies of the vector. The argument of SquareExtract
 now uses the lower bound on the enlarged vector, then applies exactly the
 same normalization and the same loss budget. -/
 namespace MIPStar.Connes.Arch
 
-open Square AltPort Matrix Crown
+open Square ThomGame.Analysis Matrix Crown
 noncomputable section
 variable {n m d k b r : ℕ} {T : Rect d k} {c : Board n m} {ε C : ℝ}
 

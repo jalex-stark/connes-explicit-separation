@@ -15,7 +15,7 @@ power of t. The matrices A and the update projection need not commute.
 @[expose] public section
 namespace MIPStar.Connes.Resolve
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {A F S : CMatrix d} {lam t s : ℝ}
@@ -37,9 +37,9 @@ theorem outside_resolvent (ha : 0 ≤ A) (hl : 0 < lam) (ht : 0 < t) :
   intro x hx
   have h := spectrum_nonneg_of_nonneg ha hx
   by_cases he : x ≤ t
-  · simp only [h,he,and_self,if_true,sub_self,zero_mul]
+  · simp only [h,he,and_self,ite_true,sub_self,zero_mul]
     exact inv_nonneg.mpr ht.le
-  simp only [he,and_false,if_false,sub_zero,one_mul,mul_one]
+  simp only [he,and_false,ite_false,sub_zero,one_mul,mul_one]
   simpa only [one_div] using one_div_le_one_div_of_le ht (show t ≤ lam+x by linarith only [hl,not_le.mp he])
 
 theorem update_le_inverse (ha : 0 ≤ A) (hf : 0 ≤ F) (hl : 0 < lam) :

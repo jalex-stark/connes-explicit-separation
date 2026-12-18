@@ -1,6 +1,9 @@
-import Connes.WordPush.Correct
-import Connes.GyzInterface
+module
 
+public import Connes.WordPush.Correct
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Smooth the sign
 
@@ -10,7 +13,7 @@ displacements pay a multiple of β even for the longest words.
 -/
 namespace MIPStar.Connes.SignWalk
 
-open Crown AltPort Matrix ConnesALT ConnesRound
+open Crown ThomGame.Analysis Matrix ConnesALT ConnesRound
 open Terminal (Regular Profile)
 open WordPush (Inputs word smooth push)
 open scoped Matrix.Norms.L2Operator

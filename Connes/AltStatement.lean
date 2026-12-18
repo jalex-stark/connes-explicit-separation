@@ -1,5 +1,8 @@
-import Connes.Round
+module
 
+public import Connes.Round
+
+@[expose] public section
 /-! Alekseev–Liu–Thom, arXiv:2609.37761v2, intro:main-gap and main:internality.
 The tracial matrix ultraproduct is described by bounded representatives and
 equality modulo its 2-null ideal. We use a witness to the distance bound in the

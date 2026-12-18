@@ -1,10 +1,13 @@
-import Connes.Restack.Final
-import Connes.Refine.Recover
+module
 
+public import Connes.Restack.Final
+public import Connes.Refine.Recover
+
+@[expose] public section
 /-! From the new overlapping cover to the algebra required by Ease. -/
 
 namespace MIPStar.Connes.Refine
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 
 variable {d h n : ℕ} [NeZero d] [NeZero h]
 

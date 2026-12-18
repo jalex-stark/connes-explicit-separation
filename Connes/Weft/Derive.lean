@@ -1,7 +1,10 @@
-import Connes.Weft.Swap
-import Connes.TritKraus
-import Connes.Arch.Read
+module
 
+public import Connes.Weft.Swap
+public import Connes.TritKraus
+public import Connes.Arch.Read
+
+@[expose] public section
 /-! Interpret the compressed strategy on the original board through
 its Kraus operators. The projective dilation is applied only at the end. -/
 namespace MIPStar.Connes.Weft
@@ -58,7 +61,7 @@ theorem event (g : s.Valid c) (u : Trial (s.board c) T ε)
   have e := Dilate.rect_probability (operator s u.P (s.restore x) a)
     ((u.Q (Fin.castAdd t y)).P b)ᵀ (Trit.vec T)
   rw [transpose_transpose,show Dilate.rect (Trit.vec T) = T from rfl] at e
-  refine e.symm.le.trans (pow_le_pow_left₀ (AltPort.rectHSNorm_nonneg _ _) ?_ _)
+  refine e.symm.le.trans (pow_le_pow_left₀ (ThomGame.Analysis.rectHSNorm_nonneg _ _) ?_ _)
   exact applied g u _ (by rw [g.covers]; exact h) (by rw [g.covers]; exact w)
 
 theorem restore (g : s.Valid c) (u : Trial (s.board c) T ε) (ht : size T = 1) :
@@ -68,7 +71,7 @@ theorem restore (g : s.Valid c) (u : Trial (s.board c) T ε) (ht : size T = 1) :
   refine ⟨D,K,Y,e,⟨⟨fun x => ⟨P x,hp x⟩,fun y => ⟨Q y,hq y⟩,by positivity,?_⟩⟩⟩
   intro x y h i j z
   have v : size (P x i*Y*Q y j) ≤ 2*ε := by
-    apply (sq_le_sq₀ (AltPort.rectHSNorm_nonneg _ _) (by positivity)).mp
+    apply (sq_le_sq₀ (ThomGame.Analysis.rectHSNorm_nonneg _ _) (by positivity)).mp
     exact (r x y i j).le.trans (event g u ht _ _ h _ _ z)
   exact (mul_le_mul_of_nonneg_left v (by norm_num : (0:ℝ) ≤ 32)).trans (by linarith)
 

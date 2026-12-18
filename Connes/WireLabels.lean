@@ -1,5 +1,8 @@
-import Connes.TritGame
+module
 
+public import Connes.TritGame
+
+@[expose] public section
 /-! WIRE §1. Read a matching sign directly with a binary query.
 An occurrence on an edge is tested separately by a three-outcome question
 for the side. The proof for finite strategies may use *any* identification
@@ -49,7 +52,7 @@ def row_ok (k : J) (p : K) (j : J) (a : J) (r : K) : Bool :=
 theorem keep (k : J) (p : K) (j : J) (i : I) :
     row_ok k p j (answer k p i) (split j i) = true := by
   by_cases e : answer k p i = 2
-  · rw [row_ok,if_pos e,decide_eq_true_eq]
+  · rw [row_ok,ite_eq_left e,decide_eq_true_eq]
     by_cases h : j = k
     · subst j
       exact Or.inr ((answer_null _ _ _).mp e)

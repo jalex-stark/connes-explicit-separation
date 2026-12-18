@@ -1,6 +1,9 @@
-import Connes.GyzInterface
-import Mathlib.Data.Finset.Max
+module
 
+public import Connes.GyzInterface
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 /-!
 # A weighted matching covering every smaller adjacent edge
 
@@ -11,7 +14,7 @@ hypothesis on the costs is needed.
 -/
 namespace MIPStar.Connes.OneMatch
 
-open AltPort Finset
+open ThomGame.Analysis Finset
 noncomputable section
 variable {I : Type*} [DecidableEq I] (c : I → I → ℝ)
 

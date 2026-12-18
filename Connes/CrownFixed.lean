@@ -1,9 +1,12 @@
-import Connes.CrownTuned
+module
 
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! FINITE2 §2. Realize the two smoothers at the larger numerical threshold. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort RootSOS
+open ThomGame.Analysis RootSOS
 noncomputable section
 
 theorem fixed_heat {d h : ℕ} [NeZero d] [NeZero h] {lam ε : ℝ}

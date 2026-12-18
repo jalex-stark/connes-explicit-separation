@@ -1,6 +1,9 @@
-import Connes.CrestProgram
-import Connes.CrestDelta
+module
 
+public import Connes.CrestProgram
+public import Connes.CrestDelta
+
+@[expose] public section
 /-! CREST §2. The shared root at the vector level. No commutation
 is transferred from a vector to all vectors in the representation. -/
 namespace MIPStar.Connes.Crest

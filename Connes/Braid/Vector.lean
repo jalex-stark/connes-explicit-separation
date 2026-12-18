@@ -1,5 +1,8 @@
-import Connes.Braid.Program
+module
 
+public import Connes.Braid.Program
+
+@[expose] public section
 /-! The finite vector.
 Generated from the chosen signed cycles by generate.py. -/
 namespace MIPStar.Connes.Braid

@@ -1,6 +1,9 @@
-import Connes.CapPrice.Scale
-import Connes.CapPrice.Clamp
+module
 
+public import Connes.CapPrice.Scale
+public import Connes.CapPrice.Clamp
+
+@[expose] public section
 /-!
 # One high mode per selected rectangle
 
@@ -11,9 +14,9 @@ Each rectangle keeps its own defect instead of a common lower cutoff.
 namespace MIPStar.Connes.CapPrice
 
 open OneMatch (Edge clipped_energy)
-open Matrix AltPort Crown Finset
+open Matrix ThomGame.Analysis Crown Finset
 open Terminal (Window)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

@@ -1,6 +1,9 @@
-import Connes.CrownRelative
-import Connes.CrownTuned
+module
 
+public import Connes.CrownRelative
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! Scalar consequences of the weak gap with coefficient 1/200.
 The same step estimate controls both distance and the integral of
 energy roots along the heat path. -/

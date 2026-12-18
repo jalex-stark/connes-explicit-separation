@@ -1,9 +1,12 @@
-import Connes.HeatPolar
+module
 
+public import Connes.HeatPolar
+
+@[expose] public section
 /-! HEAT §4. The averaged matrix has small displacement under the last
 four entries. Use the new pairing only on those four terms. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open Accel (Global)
 
 variable {d n s : ℕ} [NeZero d] {B : Six d} {δ : ℝ}

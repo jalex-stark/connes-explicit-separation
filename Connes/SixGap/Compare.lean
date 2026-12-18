@@ -1,6 +1,9 @@
-import Connes.SixGap.Final
-import Connes.CrownSpare
+module
 
+public import Connes.SixGap.Final
+public import Connes.CrownSpare
+
+@[expose] public section
 /-!
 # Distance estimates with independent entries
 
@@ -12,7 +15,7 @@ the estimates with room for the tail of the smoothing series.
 
 namespace MIPStar.Connes.SixGap
 
-open Crown Crown.Grid AltPort Weighted ConnesSeven Finset
+open Crown Crown.Grid ThomGame.Analysis Weighted ConnesSeven Finset
 
 variable {d : ℕ} (B : Six d) (X : CMatrix d)
 

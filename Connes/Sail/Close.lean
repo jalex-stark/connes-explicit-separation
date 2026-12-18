@@ -1,5 +1,8 @@
-import Connes.Sail.Pair
+module
 
+public import Connes.Sail.Pair
+
+@[expose] public section
 /-! The closing edge argument of SquareWalk for any central sign. -/
 namespace MIPStar.Connes.Sail.Sign
 

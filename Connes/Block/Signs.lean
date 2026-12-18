@@ -1,6 +1,9 @@
-import Connes.Block.Retained
-import Mathlib.Algebra.Order.BigOperators.Expect
+module
 
+public import Connes.Block.Retained
+public import Mathlib.Algebra.Order.BigOperators.Expect
+
+@[expose] public section
 /-! Independent signs separate the second algebra's central projections without
 assuming they commute with the first partition. This is NORMALIZATION.md (6). -/
 namespace MIPStar.Connes.Block
@@ -30,7 +33,7 @@ theorem sig_cov [Fintype I] (i j : I) :
   by_cases h : i = j
   · subst j
     simp [sig_sq]
-  rw [if_neg h]
+  rw [ite_eq_right h]
   have he : (𝔼 s : I → Bool, sig s i * sig s j) = -(𝔼 s : I → Bool, sig s i * sig s j) := by
     rw [← expect_neg_distrib]
     apply Fintype.expect_equiv (flipSign i)

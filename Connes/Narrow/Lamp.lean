@@ -1,6 +1,9 @@
-import Connes.Narrow.Program
-import Connes.Narrow.Pulse
+module
 
+public import Connes.Narrow.Program
+public import Connes.Narrow.Pulse
+
+@[expose] public section
 /-! Replace the independent rotation y by a cyclic block shift with
 entries y, y, z y⁻². Its cube acts as z on the three common vectors.
 The last block satisfies the required conjugations by the extra
@@ -31,14 +34,14 @@ theorem match_lift {X : Fin 24 → U d} {Y : Fin 24 → U k}
   · subst i
     have v := ((moves (h 10)).mul (moves (h 3)).inv).mul (moves (h 3)).inv
     apply Step.mono (a:=2*(4*η)) _ (by linarith only [p])
-    rw [tripleX,tripleX,if_pos rfl,if_pos rfl]
+    rw [tripleX,tripleX,ite_eq_left rfl,ite_eq_left rfl]
     apply pulse_step (by positivity)
     intro t
     fin_cases t
     · exact (h 3).mono (by linarith only [p])
     · exact (h 3).mono (by linarith only [p])
     · exact v.weaken (j:=4) (by decide) p
-  · simp only [tripleX,if_neg a]
+  · simp only [tripleX,ite_eq_right a]
     exact (pulse_step (r:=0) (f:=fun _ => X i) (g:=fun _ => Y i)
       p (fun _ => h i)).mono (by linarith only [p])
 

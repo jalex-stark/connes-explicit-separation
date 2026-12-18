@@ -1,13 +1,16 @@
-import Connes.WireGame
-import Connes.TritTest
-import Connes.TritPad
-import Connes.SquarePrecision
+module
 
+public import Connes.WireGame
+public import Connes.TritTest
+public import Connes.TritPad
+public import Connes.SquarePrecision
+
+@[expose] public section
 /-! WIRE §3. Extract one projection per binary answer. The dilation
 gives a single rectangular state throughout. -/
 namespace MIPStar.Connes.Wire
 
-open Square Matrix AltPort Crown Trit
+open Square Matrix ThomGame.Analysis Crown Trit
 noncomputable section
 
 variable {n m w d k a b : ℕ} {c : Board n m} {s : Plan n w}

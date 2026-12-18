@@ -1,12 +1,15 @@
-import Connes.RaceMatch.Recover
-import Connes.HighClip.Prepare
+module
 
+public import Connes.RaceMatch.Recover
+public import Connes.HighClip.Prepare
+
+@[expose] public section
 /-! Apply the new saturated column after the ordinary short model. -/
 namespace MIPStar.Connes.RaceMatch
-open Matrix AltPort Crown Terminal Finset
+open Matrix ThomGame.Analysis Crown Terminal Finset
 open RatioMatch (window ratio budget price_le times cancel pos sq_ratio)
 open HighClip (Fits transfer)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

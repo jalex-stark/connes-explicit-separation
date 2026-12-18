@@ -1,12 +1,15 @@
-import Connes.Climb.Parameters
-import Connes.Ramp.Round
-import Connes.Radius.Coverage
+module
 
+public import Connes.Climb.Parameters
+public import Connes.Ramp.Round
+public import Connes.Radius.Coverage
+
+@[expose] public section
 /-! Transport the half-identity deficit through the forward channel,
 then charge the positive part of the cut error to its actual variance. -/
 namespace MIPStar.Connes.Cooling
 
-open AltPort
+open ThomGame.Analysis
 open Radius (trace_cut)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

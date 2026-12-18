@@ -8,14 +8,14 @@ public import Connes.GyzInterface
 
 Adapt the doubling, prepending and finite reindexing arguments from GYZ
 MatrixResolventUnitaryBound and MatrixResolventFamilyEnergy (revision in
-AltPort). Both halves of the doubled commutator now have equal norm, so
+ThomGame.Analysis). Both halves of the doubled commutator now have equal norm, so
 there is no further factor of two.
 -/
 
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} [NeZero d] {lam : ℝ}

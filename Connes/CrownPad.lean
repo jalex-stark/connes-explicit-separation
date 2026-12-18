@@ -1,12 +1,15 @@
-import Connes.CrownFinish
-import Connes.Move.Pad
-import Connes.Spin
+module
 
+public import Connes.CrownFinish
+public import Connes.Move.Pad
+public import Connes.Spin
+
+@[expose] public section
 /-! FINITE2 §7, alternative to rank trimming. The spare dimension is
 fixed before reconstructing either algebra. It is shared by both. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort ConnesSeven Move
+open ThomGame.Analysis ConnesSeven Move
 noncomputable section
 variable {d : ℕ} {δ : ℝ} {B : Base d} {u v : UnitaryMatrix d}
 

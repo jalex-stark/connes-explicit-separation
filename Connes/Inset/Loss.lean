@@ -1,5 +1,8 @@
-import Connes.Inset.Curve
+module
 
+public import Connes.Inset.Curve
+
+@[expose] public section
 /-!
 # Sharp scalar estimates for the stationary average
 

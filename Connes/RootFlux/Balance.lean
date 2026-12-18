@@ -1,6 +1,9 @@
-import Connes.RootCover.Energy
-import Connes.GyzInterface
+module
 
+public import Connes.RootCover.Energy
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Cancellation in a resolvent column
 
@@ -14,7 +17,7 @@ of [U,DF]=CF+DB. Thus the entire weighted norm can be paid from
 the input commutator and the potential drop.
 -/
 namespace MIPStar.Connes.RootFlux
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

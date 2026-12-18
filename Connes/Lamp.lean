@@ -1,7 +1,10 @@
-import Connes.SevenSpec
-import Mathlib.GroupTheory.Perm.Basic
-import Mathlib.SetTheory.Cardinal.Order
+module
 
+public import Connes.SevenSpec
+public import Mathlib.GroupTheory.Perm.Basic
+public import Mathlib.SetTheory.Cardinal.Order
+
+@[expose] public section
 /-! A real signed permutation model of anticommuting involutions.
 For each index the lamp toggles all strictly higher coordinates and uses its
 own coordinate for the central sign. A free group coordinate makes the family

@@ -1,6 +1,9 @@
-import Connes.Weighted.Interface
-import Connes.CrownTwirlBound
+module
 
+public import Connes.Weighted.Interface
+public import Connes.CrownTwirlBound
+
+@[expose] public section
 /-!
 # The shear and rotation estimates with independent lamps
 
@@ -11,7 +14,7 @@ tuple with exactly the same rotation and exactly the same six shears.
 
 namespace MIPStar.Connes.SixGap
 
-open Crown AltPort Weighted ConnesSeven
+open Crown ThomGame.Analysis Weighted ConnesSeven
 
 noncomputable section
 

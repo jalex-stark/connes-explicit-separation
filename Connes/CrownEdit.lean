@@ -1,11 +1,14 @@
-import Connes.CrownFixed
-import Connes.Block.Main
+module
 
+public import Connes.CrownFixed
+public import Connes.Block.Main
+
+@[expose] public section
 /-! FINITE2 §8. The two near invariant algebras need not be nested. First
 edit the inverse generators to commute with the second one exactly. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort ConnesRound ConnesALT Matrix
+open ThomGame.Analysis ConnesRound ConnesALT Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d}

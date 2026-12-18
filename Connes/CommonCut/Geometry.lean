@@ -1,8 +1,11 @@
-import Connes.CommonCut.Route
-import Connes.RootCover.Energy
-import Connes.Wide.Endpoint
-import Connes.Resolve.Inverse
+module
 
+public import Connes.CommonCut.Route
+public import Connes.RootCover.Energy
+public import Connes.Wide.Endpoint
+public import Connes.Resolve.Inverse
+
+@[expose] public section
 /-! The estimates of Resolve.Geometry for the zero initial state.
 Only the selected projections enter the energy calculation. -/
 
@@ -10,12 +13,12 @@ namespace MIPStar.Connes.CommonCut
 
 namespace Route
 
-open AltPort
+open ThomGame.Analysis
 open Wide (outside outside_proj)
 open Wide (lam endpoint)
 open Cover (state)
 open Refine (Channel)
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d}
 variable {γ β ν η ρ : ℝ} {sch : Schedule γ β ν η ρ}

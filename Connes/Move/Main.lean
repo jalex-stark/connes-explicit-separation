@@ -1,10 +1,13 @@
-import Connes.Move.Widen
-import Connes.Move.Regular
+module
 
+public import Connes.Move.Widen
+public import Connes.Move.Regular
+
+@[expose] public section
 /-! Transfer from the stacked algebra to a common padded dimension, FINITE2.md §7. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 /-- The two tests (20) and the intertwiner bounds (17) imply regularity on

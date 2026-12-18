@@ -14,7 +14,7 @@ estimated in Separation.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {Q R P A p : CMatrix d} {c : ℝ}
@@ -56,9 +56,9 @@ theorem trim_angle (hQ : IsStarProjection Q) (hR : IsStarProjection R) (hc : c <
     cut_scale (matrixProjection_compression_bounds hQ hR).1 (sub_pos.mpr hc)
   have hb := star_left_conjugate_le_conjugate he p
   rw [hp.isSelfAdjoint.star_eq, mul_smul_comm, smul_mul_assoc,
-    (projection_le_iff_mul_eq_left hp ht).mp hle, hp.isIdempotentElem.eq,
-    ← mul_assoc p, ← mul_assoc p, (projection_le_iff_mul_eq_left hp hQ).mp hq,
-    mul_assoc (p * R), (projection_le_iff_mul_eq_right hp hQ).mp hq,
+    (IsStarProjection.le_iff_mul_eq_left hp ht).mp hle, hp.isIdempotentElem.eq,
+    ← mul_assoc p, ← mul_assoc p, (IsStarProjection.le_iff_mul_eq_left hp hQ).mp hq,
+    mul_assoc (p * R), (IsStarProjection.le_iff_mul_eq_right hp hQ).mp hq,
     sub_smul, one_smul] at hb
   rw [mul_sub, mul_one, sub_mul, hp.isIdempotentElem.eq]
   exact sub_le_comm.mp hb
@@ -81,7 +81,7 @@ theorem trim_loss (hQ : IsStarProjection Q) (hR : IsStarProjection R) (hc : c < 
     c * (normalizedTrace (Q - trim Q R c)).re ≤ hsNorm ((1 - R) * Q) ^ 2 := by
   have ⟨ha,hb⟩ := matrixProjection_compression_bounds hQ hR
   have hp := trim_proj hQ hR c
-  have he := low_trace hb hp ((projection_le_iff_mul_eq_right hp hQ).mp (trim_le hQ hR hc))
+  have he := low_trace hb hp ((IsStarProjection.le_iff_mul_eq_right hp hQ).mp (trim_le hQ hR hc))
     (by rw [← mul_assoc, ← mul_assoc, hQ.isIdempotentElem.eq]) hQ (cut_outside ha (1-c))
   rw [← projection_product_trace hR.one_sub hQ, mul_sub, mul_one]
   rw [normalizedTrace_sub Q (Q * R * Q), normalizedTrace_mul_comm (Q * R) Q, ← mul_assoc,

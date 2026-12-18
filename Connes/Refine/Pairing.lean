@@ -1,6 +1,9 @@
-import Connes.Refine.Interface
-import Connes.Lines.Main
+module
 
+public import Connes.Refine.Interface
+public import Connes.Lines.Main
+
+@[expose] public section
 /-!
 # Separating the two approximation tolerances
 
@@ -12,7 +15,7 @@ correspondingly larger. The power and energy identities are from Lines.
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Lines (form_bounds form_pos heat_real)
 
 noncomputable section

@@ -1,6 +1,9 @@
-import Connes.DriftFlow
-import Mathlib.Tactic.FieldSimp
+module
 
+public import Connes.DriftFlow
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 /-!
 # Smooth centered block heights
 

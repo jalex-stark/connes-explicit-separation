@@ -1,13 +1,16 @@
-import Connes.CascadeIterate
-import Connes.FiveSharp.Five
-import Connes.ShearSharp.Final
-import Connes.SixChannel
+module
 
+public import Connes.CascadeIterate
+public import Connes.FiveSharp.Five
+public import Connes.ShearSharp.Final
+public import Connes.SixChannel
+
+@[expose] public section
 /-! THERMAL §1. A one-step inequality with both squared defects.
 The contraction obtained after any number of lazy steps is firm. -/
 namespace MIPStar.Connes.Thermal
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 
 variable {d h : ℕ} [NeZero d] [NeZero h] (U : Fin h → UnitaryMatrix d)
 

@@ -1,9 +1,12 @@
-import Connes.CommonCut.Geometry
+module
 
+public import Connes.CommonCut.Geometry
+
+@[expose] public section
 /-! Choose the projection by a single threshold after summing
 the geometric penalty with a common marker. -/
 namespace MIPStar.Connes.CommonCut
-open AltPort
+open ThomGame.Analysis
 open Wide (outside outside_proj)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

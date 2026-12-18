@@ -1,12 +1,15 @@
-import Connes.Accel.Mixture
-import Connes.Accel.Pairing
+module
 
+public import Connes.Accel.Mixture
+public import Connes.Accel.Pairing
+
+@[expose] public section
 /-! A single quadratic potential bounds the mean squared displacement of
 a product of lazy steps. Consecutive steps may use different tuples.
 A three-term rotation is an overrelaxed singleton lazy step. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d h : ℕ}

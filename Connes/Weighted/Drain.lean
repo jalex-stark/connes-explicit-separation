@@ -1,11 +1,14 @@
-import Connes.Weighted.Block
+module
 
+public import Connes.Weighted.Block
+
+@[expose] public section
 /-! Each block gains seven binary places in the energy root until the
 floor 2⁻⁵³¹⁰. A phase of 4096 such blocks costs at most 24 binary places
 in the distance from its starting point. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i j : ℕ} {a r : ℝ}
 

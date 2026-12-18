@@ -1,5 +1,8 @@
-import LeanMipstar.Game.Basic
+module
 
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! Four independent alphabet bijections. Compare the symmetric
 construction in LeanMipstar/Tables/Renaming.lean. -/
 namespace MIPStar.Connes.Amplify

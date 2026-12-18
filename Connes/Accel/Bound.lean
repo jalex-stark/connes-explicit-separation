@@ -1,9 +1,12 @@
-import Connes.Accel.Cost
+module
 
+public import Connes.Accel.Cost
+
+@[expose] public section
 /-! Cost of all simultaneous tests in ten phases of 512 blocks. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Crown.Grid Weighted
+open ThomGame.Analysis Crown Crown.Grid Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n : ℕ} {B : Base d} {D : CMatrix d} {ε θ : ℝ}
 

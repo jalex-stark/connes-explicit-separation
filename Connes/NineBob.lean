@@ -1,9 +1,12 @@
-import Connes.NineReturn
+module
 
+public import Connes.NineReturn
+
+@[expose] public section
 /-! NINE §2. A Bob unitary for every high-bit-zero outcome.
 The common scalar is 1 + i to avoid introducing square roots. -/
 namespace MIPStar.Connes.Nine
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign)
 noncomputable section
 

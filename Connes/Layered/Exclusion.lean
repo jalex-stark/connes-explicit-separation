@@ -16,7 +16,7 @@ for the upper bounds gives the required simultaneous control.
 @[expose] public section
 namespace MIPStar.Connes.Layered
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Pulse (Profile)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

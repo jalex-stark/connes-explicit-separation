@@ -1,6 +1,9 @@
-import Connes.WordPush.Blend
-import Connes.Relax.Shift
+module
 
+public import Connes.WordPush.Blend
+public import Connes.Relax.Shift
+
+@[expose] public section
 /-!
 # The marked tolerance for the obstruction
 
@@ -11,7 +14,7 @@ the original dimension only.
 -/
 namespace MIPStar.Connes.Orbit
 
-open Crown AltPort ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesSeven Matrix
 open Relax (pad pad_range pad_dist_sq)
 noncomputable section
 

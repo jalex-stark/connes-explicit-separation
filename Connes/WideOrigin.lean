@@ -1,10 +1,13 @@
-import Connes.WideRoute
-import Connes.MuxTrace
+module
 
+public import Connes.WideRoute
+public import Connes.MuxTrace
+
+@[expose] public section
 /-! DUO §5. The four unnormalized corner masses sum to the squared
 norm of the initial vector. This gives a lower bound close to one half. -/
 namespace MIPStar.Connes.Wide
-open Square Matrix AltPort Finset
+open Square Matrix ThomGame.Analysis Finset
 open Win (gray)
 open Mux (Meter mass)
 noncomputable section

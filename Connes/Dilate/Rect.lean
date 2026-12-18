@@ -1,11 +1,14 @@
-import Connes.Dilate.Statement
+module
 
+public import Connes.Dilate.Statement
+
+@[expose] public section
 /-! Vectorization identity from SQUARES.md §3.
 The shared state is a rectangular matrix. Bob's operation is on the right and
 is transposed. All Hilbert–Schmidt norms have denominator one. -/
 namespace MIPStar.Connes.Dilate
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Kronecker
 noncomputable section
 

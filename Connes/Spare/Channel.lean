@@ -1,16 +1,19 @@
-import Connes.Padding.Fixed
-import Connes.Bands.Interface
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
-import Connes.Direct.Parameters
-import Connes.ThermalStep
+module
 
+public import Connes.Padding.Fixed
+public import Connes.Bands.Interface
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+public import Connes.Direct.Parameters
+public import Connes.ThermalStep
+
+@[expose] public section
 /-! The distance to an enlarged algebra and the energy of its
 compression. The power displacement is charged quadratically. -/
 namespace MIPStar.Connes.Spare
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

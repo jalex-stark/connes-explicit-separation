@@ -1,7 +1,10 @@
-import Mathlib
-import LeanMipstar.Game.Defs
-import LeanMipstar.Game.Basic
+module
 
+public import Mathlib
+public import LeanMipstar.Game.Defs
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-!
 # Degenerate games are harmless
 

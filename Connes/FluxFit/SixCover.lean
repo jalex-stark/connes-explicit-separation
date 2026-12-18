@@ -1,11 +1,14 @@
-import Connes.SchurCut.Assemble
-import Connes.JointTest.Allowance
+module
 
+public import Connes.SchurCut.Assemble
+public import Connes.JointTest.Allowance
+
+@[expose] public section
 /-! A concrete instance of the paired-channel estimate. -/
 
 namespace MIPStar.Connes.FluxFit.Six
 
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open HalfStack (Stacked)
 open HighStart (Launch)
 open SlopeCut (Step)

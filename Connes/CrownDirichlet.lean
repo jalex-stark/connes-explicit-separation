@@ -1,10 +1,13 @@
-import Connes.CrownHeat
+module
 
+public import Connes.CrownHeat
+
+@[expose] public section
 /-! Relative smoothing, sharpening FINITE2 §2. The error in pairing a
 heat defect against a second test is a product of displacements. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d h : ℕ} [NeZero d] [NeZero h] (U : Fin h → UnitaryMatrix d)
 

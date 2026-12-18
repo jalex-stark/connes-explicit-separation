@@ -1,5 +1,8 @@
-import Connes.FiveSharp.WeightedHeis
+module
 
+public import Connes.FiveSharp.WeightedHeis
+
+@[expose] public section
 /-!
 # Weighted bounds on all 19 powers and their inverses
 
@@ -10,7 +13,7 @@ by the lift, every exponent is at most 18.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort ConnesSeven
+open Crown Crown.Grid ThomGame.Analysis ConnesSeven
 
 variable {d : ℕ} {D : CMatrix d} {x y : UnitaryMatrix d} {θ : ℝ}
 

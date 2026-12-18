@@ -1,7 +1,10 @@
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
+module
 
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # A trace lower bound after singular-value clipping
 
@@ -12,9 +15,9 @@ also enjoys the energy monotonicity of the GYZ clipping lemma.
 -/
 namespace MIPStar.Connes.CapPrice
 
-open Matrix AltPort Crown Finset
+open Matrix ThomGame.Analysis Crown Finset
 open Terminal (Window)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

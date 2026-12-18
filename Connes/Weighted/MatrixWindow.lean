@@ -1,12 +1,15 @@
-import Connes.Weighted.Window
+module
 
+public import Connes.Weighted.Window
+
+@[expose] public section
 /-! Window coarea for the matrix tuple. The change of basis follows
 Gao–Yu–Zhi, ThomGame/Analysis/MatrixSpectralRounding.lean and
 MatrixSpectralCoarea.lean, 714041680d5a7125d0f475d63241e433fce65713,
-via AltPort. The comparison projection may fail to commute with X. -/
+via ThomGame.Analysis. The comparison projection may fail to commute with X. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Finset MeasureTheory
+open ThomGame.Analysis Finset MeasureTheory
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} {X P : CMatrix d}
@@ -16,7 +19,7 @@ theorem mismatch_eq (hx : Matrix.IsHermitian X) (hp : IsStarProjection P) :
     (∑ i, mismatch (hx.eigenvalues i) (b i)) / d = hsNorm (X-P)^2 := by
   let V := hx.eigenvectorUnitary
   let Q := matrixUnitaryConjugation V⁻¹ P
-  have hq : IsStarProjection Q := mapStarProjection hp
+  have hq : IsStarProjection Q := IsStarProjection.map hp
     (Unitary.conjStarAlgAut ℂ (CMatrix d) V⁻¹)
   refine ⟨fun i => (Q i i).re, matrixProjection_diagonal_bounds hq, ?_⟩
   have he : matrixUnitaryConjugation V⁻¹ X =

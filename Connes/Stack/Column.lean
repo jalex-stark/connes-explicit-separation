@@ -1,12 +1,15 @@
-import Connes.GyzInterface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §4. The direct sum of the ranges of an arbitrary finite family
 of projections, before its spectral cut or pruning. The ambient matrix size d
 is retained as the normalizing parameter in all rectangular inequalities. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 
 variable {d h n : ℕ}

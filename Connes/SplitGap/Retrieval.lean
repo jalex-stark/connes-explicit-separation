@@ -1,6 +1,9 @@
-import Connes.FreshGap.Retrieval
-import Connes.OnePull.Stage
+module
 
+public import Connes.FreshGap.Retrieval
+public import Connes.OnePull.Stage
+
+@[expose] public section
 /-!
 # Separate the variance from the compression error
 
@@ -15,7 +18,7 @@ Thus only the idempotence contribution shares a triangle bound with
 the compression loss. All estimates are for positive inputs.
 -/
 namespace MIPStar.Connes.SplitGap
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Ramp (twice defect)
 open OnePull (down)
 open FreshGap (middle t_norm first_pair)

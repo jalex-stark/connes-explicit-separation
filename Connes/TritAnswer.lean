@@ -1,5 +1,8 @@
-import Connes.TritGame
+module
 
+public import Connes.TritGame
+
+@[expose] public section
 /-! TRIT §2. Merge the unused fourth outcome into the null answer,
 and collapse the last three answers into a single no. -/
 namespace MIPStar.Connes.Trit

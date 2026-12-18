@@ -12,8 +12,8 @@ All conclusions are in the original matrix algebra, with its normalized trace.
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 /-- FINITE2 selection, resolvent rounding, leakage and half-rank expansion. -/
 theorem exists_overlapCover {d h : ℕ} [NeZero d] [NeZero h]

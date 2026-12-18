@@ -1,7 +1,10 @@
-import Connes.Inset.Global
-import Connes.Inset.Pinch
-import Connes.Orbit.Support
+module
 
+public import Connes.Inset.Global
+public import Connes.Inset.Pinch
+public import Connes.Orbit.Support
+
+@[expose] public section
 /-!
 # A sharper joint second moment
 
@@ -11,7 +14,7 @@ Young's inequality bounds M by (34s² + 9L²)/5.
 -/
 namespace MIPStar.Connes.Inset
 
-open Matrix Microstate ConnesALT ConnesRound Block AltPort Crown
+open Matrix Microstate ConnesALT ConnesRound Block ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

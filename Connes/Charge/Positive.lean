@@ -15,7 +15,7 @@ revision 714041680d5a7125d0f475d63241e433fce65713.
 @[expose] public section
 namespace MIPStar.Connes.Charge
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m : ℕ} [NeZero m]

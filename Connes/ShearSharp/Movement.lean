@@ -1,12 +1,15 @@
-import Connes.RootSOS.HeatBridge
+module
 
+public import Connes.RootSOS.HeatBridge
+
+@[expose] public section
 /-! Displacement in the normalized Hilbert–Schmidt seminorm. A word of
 length n moves a test matrix by at most 5n times the square root of its
 six-generator Markov energy. -/
 
 namespace MIPStar.Connes.ShearSharp
 
-open RootSOS Microstate ConnesRound ConnesALT AltPort Matrix
+open RootSOS Microstate ConnesRound ConnesALT ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

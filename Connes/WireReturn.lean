@@ -1,5 +1,8 @@
-import Connes.WireRead
+module
 
+public import Connes.WireRead
+
+@[expose] public section
 /-! WIRE §3. The shadow supplies the old box measurement on the left.
 Its yes event must either disagree with the selected sign or start a
 losing three-projection path. -/
@@ -48,7 +51,7 @@ theorem attack (x : Fin n) (y : Fin m) (f : y ∈ c.choices x) {h : J} (u : key 
     rw [W,W,reply,reply,pick_other,Matrix.mul_sub,Matrix.mul_one,Matrix.sub_mul]
     abel
   rw [k]
-  apply (AltPort.rectHSNorm_add_le _ _ _).trans
+  apply (ThomGame.Analysis.rectHSNorm_add_le _ _ _).trans
   rw [Matrix.mul_assoc _ _ (pick _ _)] at d
   exact (add_le_add d e).trans (by linarith)
 

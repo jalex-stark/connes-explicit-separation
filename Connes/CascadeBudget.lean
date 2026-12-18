@@ -1,10 +1,13 @@
-import Connes.Accel.Six
+module
 
+public import Connes.Accel.Six
+
+@[expose] public section
 /-! CASCADE §1. Joint control of the rotation, lamp and shear
 costs. The factor 16 is larger than the square root of 7 times 36. -/
 namespace MIPStar.Connes.Cascade
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 
 theorem joint {p v r y z g : ℝ} (hh : 0 ≤ y) (hp : 0 ≤ p) (hv : 0 ≤ v) (hg : 0 ≤ g)
     (f : 36*g = 20*y+r^2+z) (m : p ≤ 6*(20*y)) (a : v ≤ z) :

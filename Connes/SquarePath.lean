@@ -1,5 +1,8 @@
-import Connes.SquareExchange
+module
 
+public import Connes.SquareExchange
+
+@[expose] public section
 /-! LINEAR §2. The same proof of the directional rule works for
 triangles and squares. Only the length of the known path changes. -/
 namespace MIPStar.Connes.Square.Trial

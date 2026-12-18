@@ -1,8 +1,11 @@
-import Connes.FoldBack.Kadison
-import Connes.Climb.Parameters
-import Connes.Ramp.Round
-import Connes.Gauge.Clip
+module
 
+public import Connes.FoldBack.Kadison
+public import Connes.Climb.Parameters
+public import Connes.Ramp.Round
+public import Connes.Gauge.Clip
+
+@[expose] public section
 /-!
 # Removing the intermediate compressions
 
@@ -13,7 +16,7 @@ single forward defect at each step.
 -/
 namespace MIPStar.Connes.FoldBack
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Ramp (twice defect)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

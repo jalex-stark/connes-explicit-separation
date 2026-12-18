@@ -1,5 +1,8 @@
-import Mathlib
+module
 
+public import Mathlib
+
+@[expose] public section
 /-!
 # Operators on the Hilbert tensor product
 
@@ -45,7 +48,7 @@ private theorem norm_sum_tmul_sq {ι : Type} [Fintype ι] (v : ι → E) {f : ι
   classical
   rw [← inner_self_eq_norm_sq (𝕜 := ℂ)]
   simp only [sum_inner, inner_sum, TensorProduct.inner_tmul, orthonormal_iff_ite.mp hf,
-    mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [RCLike.re_to_complex, Complex.re_sum]
   exact Finset.sum_congr rfl fun i _ => inner_self_eq_norm_sq (𝕜 := ℂ) (v i)
 

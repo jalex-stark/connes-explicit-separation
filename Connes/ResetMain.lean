@@ -1,11 +1,14 @@
-import Connes.ResetPair
-import Connes.ResetBlocks
+module
 
+public import Connes.ResetPair
+public import Connes.ResetBlocks
+
+@[expose] public section
 /-! RESET §7. A finite tuple for the modified Markov operator. It
 reduces the original partition exactly. -/
 namespace MIPStar.Connes.Reset
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 variable {m n : ℕ} {E D : Fin n → CMatrix m}

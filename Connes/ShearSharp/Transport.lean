@@ -1,5 +1,8 @@
-import Connes.RootSOS.Unsigned
+module
 
+public import Connes.RootSOS.Unsigned
+
+@[expose] public section
 /-! KAZHDAN §2. The certificate only needs the values of the original
 coefficient on products of the form a⁻¹b for basis words a and b. The
 weighted transport argument can use any Lipschitz extension of these

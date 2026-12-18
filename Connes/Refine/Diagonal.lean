@@ -19,8 +19,8 @@ on the right side of the estimate.
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {A B X Y D : CMatrix d} {s : ℝ}
 
@@ -69,9 +69,9 @@ theorem diagonal_bound (hD : D.IsHermitian) (f : ℝ → ℝ)
 private theorem pointwise (s x y : ℝ) :
     (max (x - s) 0)^2 * (1 - spectralStep s y) ≤ y * y - (2*x) * y + x^2 := by
   by_cases hs : s ≤ y
-  · rw [spectralStep, if_pos hs]
+  · rw [spectralStep, ite_eq_left hs]
     nlinarith only [sq_nonneg (x-y)]
-  rw [spectralStep, if_neg hs, sub_zero, mul_one]
+  rw [spectralStep, ite_eq_right hs, sub_zero, mul_one]
   by_cases hx : s ≤ x
   · rw [max_eq_left (sub_nonneg.mpr hx)]
     nlinarith only [sq_le_sq₀ (sub_nonneg.mpr hx)

@@ -1,6 +1,9 @@
-import Connes.Padding.Metric
-import Connes.ShortBand.Global
+module
 
+public import Connes.Padding.Metric
+public import Connes.ShortBand.Global
+
+@[expose] public section
 /-!
 # Orthogonal ambient spaces for the retained blocks
 
@@ -13,7 +16,7 @@ namespace MIPStar.Connes.ShortPad
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)
 open Bands (mass subtract)
-open Matrix AltPort ShortBand
+open Matrix ThomGame.Analysis ShortBand
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

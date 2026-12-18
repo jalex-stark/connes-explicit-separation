@@ -1,6 +1,9 @@
-import Connes.RootCover.Half
-import Connes.Refine.Scaled
+module
 
+public import Connes.RootCover.Half
+public import Connes.Refine.Scaled
+
+@[expose] public section
 /-!
 # A variance estimate using square roots
 
@@ -10,7 +13,7 @@ on its cardinality.
 -/
 namespace MIPStar.Connes.RootCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

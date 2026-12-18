@@ -1,42 +1,45 @@
-import Connes.TerminalLink
-import Connes.Twins.Blocks
-import Connes.Twins.Amp
-import Connes.Twins.Signs
-import Connes.TerminalData
-import Connes.Twins.Change
-import Connes.TerminalNormalize
-import Connes.CrownReady
-import Connes.Stack.Cutoff
-import Connes.TerminalRegular
-import Connes.Ramp.Round
-import Connes.Climb.Parameters
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Pulse.Pair
-import Connes.Radius.Transport
-import Connes.Radius.Bills
-import Connes.Stack.Build
-import Connes.ResetMain
-import Connes.Remedy.Weak
-import Connes.Remedy.Corner
-import Connes.Remedy.Blend
-import Connes.Charge.Weak
+module
 
+public import Connes.TerminalLink
+public import Connes.Twins.Blocks
+public import Connes.Twins.Amp
+public import Connes.Twins.Signs
+public import Connes.TerminalData
+public import Connes.Twins.Change
+public import Connes.TerminalNormalize
+public import Connes.CrownReady
+public import Connes.Stack.Cutoff
+public import Connes.TerminalRegular
+public import Connes.Ramp.Round
+public import Connes.Climb.Parameters
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Pulse.Pair
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+public import Connes.Stack.Build
+public import Connes.ResetMain
+public import Connes.Remedy.Weak
+public import Connes.Remedy.Corner
+public import Connes.Remedy.Blend
+public import Connes.Charge.Weak
+
+@[expose] public section
 /-!
 # Separate the transport estimates from the signed comparison
 

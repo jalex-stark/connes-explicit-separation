@@ -16,7 +16,7 @@ projections, the sum of the upper bounds through j = 4 is at most
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {v : ℝ}

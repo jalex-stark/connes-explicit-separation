@@ -1,5 +1,8 @@
-import Connes.Win.Effects
+module
 
+public import Connes.Win.Effects
+
+@[expose] public section
 /-! SQUARES.md §2, the negative central summand.
 We work on the entire Hilbert space and impose the central sign on a single vector.
 Subtracting the translate by the nonidentity involution gives a nonzero state. -/
@@ -69,7 +72,7 @@ theorem effect_zero {j : G} (hc : ∀ g : G, j*g = g*j) (v w : Fin 4 → G)
     intro t _
     simp only [mul_assoc (_ : ℂ), ← smul_smul (2 : ℂ)⁻¹, ← smul_smul (y t : ℂ),
       ← Finset.smul_sum,h,smul_zero]
-  rw [state,map_smul,map_smul,effect,ContinuousLinearMap.smul_apply,comp_apply,hz,
+  rw [state,map_smul,map_smul,effect,_root_.smul_apply,comp_apply,hz,
     map_zero,smul_zero,smul_zero]
 
 #print axioms state_norm

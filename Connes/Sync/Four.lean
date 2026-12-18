@@ -1,5 +1,8 @@
-import Connes.FiniteSpec
+module
 
+public import Connes.FiniteSpec
+
+@[expose] public section
 /-! Synchronous four-answer games on the disjoint union of both question sets. -/
 namespace MIPStar.Connes.Sync
 

@@ -1,14 +1,17 @@
-import Connes.ShearSharp.Transport
-import Connes.ShearSharp.Movement
-import Mathlib.Algebra.Order.Group.MinMax
+module
 
+public import Connes.ShearSharp.Transport
+public import Connes.ShearSharp.Movement
+public import Mathlib.Algebra.Order.Group.MinMax
+
+@[expose] public section
 /-! Clip the displacement before squaring. This preserves the coefficient
 on every certificate entry and gives a global Lipschitz estimate
 proportional to the square root of the Markov energy. -/
 
 namespace MIPStar.Connes.ShearSharp
 
-open RootSOS Microstate ConnesRound ConnesALT AltPort Matrix
+open RootSOS Microstate ConnesRound ConnesALT ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

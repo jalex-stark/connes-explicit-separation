@@ -1,9 +1,12 @@
-import Connes.RootSOS.HeatSpec
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Data.Real.Sqrt
+module
 
+public import Connes.RootSOS.HeatSpec
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Real.Sqrt
+
+@[expose] public section
 /-! FINITE2 §2, iteration. A direct square-root estimate avoids both case
 thresholds and the factor 1/λ of summing a geometric series of norm bounds. -/
 

@@ -1,10 +1,13 @@
-import Connes.Weighted.Advance
-import Connes.Weighted.Project
-import Connes.Weighted.Repeat
+module
 
+public import Connes.Weighted.Advance
+public import Connes.Weighted.Project
+public import Connes.Weighted.Repeat
+
+@[expose] public section
 /-! The normalization loss in the variable-exponent corner. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown FiveSharp
+open ThomGame.Analysis Crown FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d n m g : ℕ} {P Q : CMatrix d} {B : Base d}

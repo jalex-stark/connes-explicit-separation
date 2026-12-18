@@ -1,10 +1,13 @@
-import Connes.HingeGames
-import Connes.FluxFit.Final
+module
 
+public import Connes.HingeGames
+public import Connes.FluxFit.Final
+
+@[expose] public section
 /-! HINGE §8. Substitute the trace and compression estimates for the
 two matching steps, retaining the heat and rectangular improvements. -/
 namespace MIPStar.Connes.Hinge.Flux
-open Crown AltPort FluxFit
+open Crown ThomGame.Analysis FluxFit
 
 theorem denial : Heat.Denial 115 := by
   intro d hd B g

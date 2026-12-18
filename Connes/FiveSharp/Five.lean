@@ -1,5 +1,8 @@
-import Connes.FiveSharp.Transport
+module
 
+public import Connes.FiveSharp.Transport
+
+@[expose] public section
 /-!
 # Five cyclic averages with squared transport error
 
@@ -10,7 +13,7 @@ of the energy is 4(49/64) − 3 factor⁴, leaving room for a lower bound 1/20.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort Finset
+open Crown Crown.Grid ThomGame.Analysis Finset
 
 theorem five {E : Type*} [AddCommGroup E] [Module ℝ E] (b : Form E) (X : E)
     (R : Fin 5 → E) (e : ℝ)

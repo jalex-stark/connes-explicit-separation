@@ -1,11 +1,14 @@
-import Connes.CrownPairs
-import Connes.RootSOS.Interface
+module
 
+public import Connes.CrownPairs
+public import Connes.RootSOS.Interface
+
+@[expose] public section
 /-! FINITE2 §2. Derive precisely the eighteen input laws of RootSOS, starting
 from two centralities, the rotation order, and the relation [q,p]=u. -/
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven AltPort
+open ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y z x' y' z' r : UnitaryMatrix d} {δ α β γ : ℝ}
 

@@ -1,5 +1,8 @@
-import Connes.FiniteSpec
+module
 
+public import Connes.FiniteSpec
+
+@[expose] public section
 /-! Local deterministic relabelling of any commuting strategy.
 We keep the raw strategy on the original question types and convert
 both the questions and the answers when compiling the finite test. -/
@@ -50,7 +53,7 @@ theorem group_perfect (h : 0 < s.pairs.length)
   apply s.perfect (s.group S f g) h
   intro x y _ u v t
   have e : collect (f x) (S.alice x) u (collect (g y) (S.bob y) v S.ψ) = 0 := by
-    simp only [collect,ContinuousLinearMap.sum_apply,map_sum]
+    simp only [collect,_root_.sum_apply,map_sum]
     apply sum_eq_zero
     intro i hi
     apply sum_eq_zero

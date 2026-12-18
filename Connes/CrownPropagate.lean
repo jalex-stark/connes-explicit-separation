@@ -1,10 +1,13 @@
-import Connes.CrownCompare
+module
 
+public import Connes.CrownCompare
+
+@[expose] public section
 /-! FINITE2 §§2 and 8. The H-displacements after each of the nine inverse
 actions. The three shears are compressors in the indicated orientation. -/
 namespace MIPStar.Connes.Crown.Base
 
-open ConnesSeven AltPort Finset
+open ConnesSeven ThomGame.Analysis Finset
 noncomputable section
 variable {d : ℕ} {B : Base d} {X : CMatrix d} {δ s : ℝ}
 

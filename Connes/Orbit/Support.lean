@@ -1,5 +1,8 @@
-import Connes.Orbit.Gradient
+module
 
+public import Connes.Orbit.Gradient
+
+@[expose] public section
 /-!
 # Affine constraints and exact averaging over the second algebra
 
@@ -9,7 +12,7 @@ of B. Its twirl is central so has zero pairing with the original test.
 -/
 namespace MIPStar.Connes.Orbit
 
-open Matrix Microstate ConnesALT ConnesRound Block AltPort Crown
+open Matrix Microstate ConnesALT ConnesRound Block ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

@@ -1,5 +1,8 @@
-import Connes.CrownRing
+module
 
+public import Connes.CrownRing
+
+@[expose] public section
 /-! The weighted rotation and its invariant filtration. The weight vector
 is (2,0,1) and the Laurent translations are in lattice units. -/
 namespace MIPStar.ConnesCrown
@@ -117,7 +120,7 @@ theorem protected_probe : protectedCol probe19 := by
   refine ⟨fun _ _ => rfl, ?_, fun _ _ => rfl⟩
   intro z hz
   have h : z ≠ 0 := by rintro rfl; exact (lt_irrefl 0 hz)
-  exact if_neg h
+  exact ite_eq_right h
 
 /-- Conjugating the marked root by the inverse shear moves the lamp label. -/
 theorem probe_change : ¬ protectedCol (ad t0⁻¹ (ad r0 c0) probe19) := by

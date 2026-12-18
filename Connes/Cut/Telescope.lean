@@ -1,13 +1,16 @@
-import Connes.Cut.Count
-import GaoYuZhi.Interface
-import Mathlib.Tactic.Abel
+module
 
+public import Connes.Cut.Count
+public import Connes.GyzInterface
+public import Mathlib.Tactic.Abel
+
+@[expose] public section
 /-! SQUARES §4, telescoping signed words along an arbitrary rectangular map.
 The group identity below handles inverses without any self-adjointness assumption. -/
 
 namespace MIPStar.Connes.Cut
 
-open Crown AltPort Matrix
+open Crown ThomGame.Analysis Matrix
 
 noncomputable section
 variable {d n : ℕ}
@@ -81,10 +84,10 @@ theorem target_commutes (F : Matrix (Fin d) (Fin n) ℂ) (i : Fin 41) :
     (Crown.target (-1 : UnitaryMatrix d) i).val * F =
       F * (Crown.target (-1 : UnitaryMatrix n) i).val := by
   by_cases hi : i = 40
-  · rw [Crown.target, Crown.target, if_pos hi, if_pos hi]
+  · rw [Crown.target, Crown.target, ite_eq_left hi, ite_eq_left hi]
     change (-(1 : CMatrix d)) * F = F * (-(1 : CMatrix n))
     simp
-  · rw [Crown.target, Crown.target, if_neg hi, if_neg hi]
+  · rw [Crown.target, Crown.target, ite_eq_right hi, ite_eq_right hi]
     change (1 : CMatrix d) * F = F * (1 : CMatrix n)
     simp
 

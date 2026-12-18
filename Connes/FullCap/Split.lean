@@ -1,12 +1,15 @@
-import Connes.Quota.Cap
+module
 
+public import Connes.Quota.Cap
+
+@[expose] public section
 /-!
 Reuse the high component of the capped charge for the cost of
 compressing the test. The low component alone pays the original
 functional. This sharpens Charge.Compress and Charge.Cap.
 -/
 namespace MIPStar.Connes.FullCap
-open AltPort Charge
+open ThomGame.Analysis Charge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m : ℕ} {A X : CMatrix m}

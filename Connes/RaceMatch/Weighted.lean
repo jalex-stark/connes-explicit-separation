@@ -1,7 +1,10 @@
-import Connes.RaceMatch.Heat
-import Connes.RaceMatch.Bill
-import Connes.CapPrice.Weighted
+module
 
+public import Connes.RaceMatch.Heat
+public import Connes.RaceMatch.Bill
+public import Connes.CapPrice.Weighted
+
+@[expose] public section
 /-!
 # Expose the actual short channel in CapPrice.weighted
 
@@ -11,9 +14,9 @@ weight and the trace of the discarded vertices are exclusive.
 -/
 namespace MIPStar.Connes.RaceMatch
 open ShortBand (Data discard)
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

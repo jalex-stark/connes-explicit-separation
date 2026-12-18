@@ -1,12 +1,15 @@
-import Connes.FineCut.Reconstruct
-import Connes.FineCut.Layer
+module
 
+public import Connes.FineCut.Reconstruct
+public import Connes.FineCut.Layer
+
+@[expose] public section
 /-! Two-cut reconstruction at channel tolerance 2⁻³⁷². -/
 
 namespace MIPStar.Connes.FineCut
 
-open AltPort Matrix Refine
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Matrix Refine
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] [NeZero h]
 

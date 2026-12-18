@@ -13,7 +13,7 @@ at the original dimension d, including the distance to P.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort MeasureTheory Set
+open ThomGame.Analysis MeasureTheory Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} {m a b : ℝ} {X P : CMatrix d}
@@ -22,7 +22,7 @@ theorem eigenvalue_error (hX : Matrix.IsHermitian X) (hP : IsStarProjection P) :
     (∑ i, defect (hX.eigenvalues i)) / d ≤ hsNorm (X - P)^2 := by
   let V : UnitaryMatrix d := hX.eigenvectorUnitary
   let Q := matrixUnitaryConjugation V⁻¹ P
-  have hQ : IsStarProjection Q := mapStarProjection hP (Unitary.conjStarAlgAut ℂ (CMatrix d) V⁻¹)
+  have hQ : IsStarProjection Q := IsStarProjection.map hP (Unitary.conjStarAlgAut ℂ (CMatrix d) V⁻¹)
   have heX : matrixUnitaryConjugation V⁻¹ X = Matrix.diagonal (fun i => (hX.eigenvalues i : ℂ)) :=
     hX.conjStarAlgAut_star_eigenvectorUnitary
   rw [← matrixUnitaryConjugation_hsNorm V⁻¹ (X - P), map_sub, heX,

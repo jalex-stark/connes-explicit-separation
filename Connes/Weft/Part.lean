@@ -1,5 +1,8 @@
-import Connes.Weft.Layout
+module
 
+public import Connes.Weft.Layout
+
+@[expose] public section
 /-! Spectral projections for a single bit. Two different bits specify the
 entire answer. A sequence of the two readouts therefore defines four Kraus
 operators even when the measurements do not commute on the whole space. -/

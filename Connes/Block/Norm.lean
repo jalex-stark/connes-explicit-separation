@@ -1,9 +1,12 @@
-import Connes.Block.Statement
-import Mathlib.Analysis.InnerProductSpace.Projection.Basic
-import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
-import Mathlib.Analysis.CStarAlgebra.Unitary.Span
+module
 
+public import Connes.Block.Statement
+public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
+public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+public import Mathlib.Analysis.CStarAlgebra.Unitary.Span
+
+@[expose] public section
 /-! Normalized real trace geometry for NORMALIZATION.md §6.
 We use the real Hilbert space of *all* complex matrices. The ambient matrices retain
 their operator norm throughout, while the synonym below carries the normalized 2-norm. -/

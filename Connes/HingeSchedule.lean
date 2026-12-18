@@ -1,11 +1,14 @@
-import Connes.HingeTail
-import Connes.Weighted.Advance
+module
 
+public import Connes.HingeTail
+public import Connes.Weighted.Advance
+
+@[expose] public section
 /-! HINGE §6. Five recuts bridge the remaining exponent gap
 for targets from 64 through 122. -/
 namespace MIPStar.Connes.Hinge
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i j m p k l : ℕ} {a : ℝ} {B : Base d} {P Q : CMatrix d}
 

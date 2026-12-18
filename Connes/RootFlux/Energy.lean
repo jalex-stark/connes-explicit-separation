@@ -1,9 +1,12 @@
-import Connes.RootFlux.Step
+module
 
+public import Connes.RootFlux.Step
+
+@[expose] public section
 /-! The potential telescopes from the scalar matrix to a nonnegative
 terminal value. The unitary argument uses RootCover's diagonal doubling. -/
 namespace MIPStar.Connes.RootFlux
-open AltPort
+open ThomGame.Analysis
 open RootCover (double)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

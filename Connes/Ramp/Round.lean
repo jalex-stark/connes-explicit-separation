@@ -8,7 +8,7 @@ projections are the reference family in the active coarea bound. -/
 @[expose] public section
 namespace MIPStar.Connes.Ramp
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

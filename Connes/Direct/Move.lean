@@ -1,11 +1,14 @@
-import Connes.Direct.Parameters
+module
 
+public import Connes.Direct.Parameters
+
+@[expose] public section
 /-! Adapted from TerminalMove §2. Move the algebra to a common dimension.
 The upper bound on the cost of rounding controls both the trace
 available for padding and the motion of the intertwiner. -/
 namespace MIPStar.Connes.Direct
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open Terminal (Profile Recovered)
 open Relax (size pad inclusion scale_le shrink_energy shrink_trace trace_pad
   widen_range widen_pi widen_energy pad_append)

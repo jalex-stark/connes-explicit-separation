@@ -1,12 +1,15 @@
-import Connes.TightCharge.Allowance
+module
 
+public import Connes.TightCharge.Allowance
+
+@[expose] public section
 /-!
 The marker dominates the rejected subspace. This extra information
 lets the trial spend its budget on either leakage or energy.
 -/
 namespace MIPStar.Connes.JointTest
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Permit (Allowance)
 open Layered (dilute)
 open TightCharge (combined combined_pos combined_mass combined_test repair_good)

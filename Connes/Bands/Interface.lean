@@ -1,7 +1,10 @@
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
+module
 
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Weighted spectral bands
 
@@ -11,8 +14,8 @@ and the lower spectral band, uniformly on the retained rectangles.
 -/
 namespace MIPStar.Connes.Bands
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 def mass {m : ℕ} (X : CMatrix m) := (normalizedTrace X).re

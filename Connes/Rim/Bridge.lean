@@ -1,14 +1,17 @@
-import Connes.Rim.Rows
-import Connes.Twins.Blocks
-import Connes.Twins.Change
+module
 
+public import Connes.Rim.Rows
+public import Connes.Twins.Blocks
+public import Connes.Twins.Change
+
+@[expose] public section
 /-! TERMINAL §9. Embed into the amplified action and compress back.
 Both directions have the same bound on square root energy,
 uniformly on operator contractions. -/
 
 namespace MIPStar.Connes.Rim
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open Twins (Full liftAction contract_product contract_adjoint hs_right hs_left energy_sandwich
   energy_adjoint)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder

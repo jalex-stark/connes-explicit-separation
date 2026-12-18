@@ -1,7 +1,10 @@
-import Connes.RootSOS.HeatScalar
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
+module
 
+public import Connes.RootSOS.HeatScalar
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 /-! FINITE2 §2. A logarithmic number of steps is enough for both the error
 in the telescoping distance bound and the final root energy. -/
 

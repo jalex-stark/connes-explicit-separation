@@ -1,5 +1,8 @@
-import Connes.Dilate.Blocks
+module
 
+public import Connes.Dilate.Blocks
+
+@[expose] public section
 /-! Single-player Naimark dilation for SQUARES.md §3. Adapted to the concrete
 four-answer format from the single-player proof in LeanMipstar/Game/Projective.lean.
 All questions have the same inclusion into a fivefold enlargement. -/

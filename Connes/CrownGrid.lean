@@ -1,11 +1,15 @@
-import Connes.CrownForm
-import Mathlib.Algebra.Field.ZMod
-import Mathlib.Algebra.GroupWithZero.Units.Equiv
-import Mathlib.Algebra.BigOperators.GroupWithZero.Action
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Module
+module
 
+public import Connes.CrownForm
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.GroupWithZero.Units.Equiv
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 /-! FINITE2 §2. The regular Heisenberg array. For one family of lines use the
 plain second-coordinate average. For the other change the last coordinate by ij. -/
 

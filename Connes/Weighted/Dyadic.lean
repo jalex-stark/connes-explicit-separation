@@ -1,5 +1,8 @@
-import Connes.CrownTuned
+module
 
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! Bounds relative to the Hilbert–Schmidt norm of the initial projection.
 Use exponent arithmetic throughout, including for very small projections. -/
 

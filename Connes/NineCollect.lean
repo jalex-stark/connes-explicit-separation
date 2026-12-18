@@ -1,6 +1,9 @@
-import Connes.FiniteGrouping
-import Connes.SquareScore
+module
 
+public import Connes.FiniteGrouping
+public import Connes.SquareScore
+
+@[expose] public section
 /-! NINE §6. Local compression of any perfect commuting strategy
 on a uniform table. It suffices to have zero correlations on the
 forbidden pairs before regrouping. -/
@@ -30,7 +33,7 @@ omit [Fintype X] [Fintype Y] in
 theorem grouped (x : X) (y : Y) (a : Fin n) (b : Fin m)
     (h : ∀ u v, f x u = a → g y v = b → S.corr x y u v = 0) :
     (compress S f g).corr x y a b = 0 := by
-  simp only [CoStrategy.corr,compress,collect,ContinuousLinearMap.sum_apply,map_sum,
+  simp only [CoStrategy.corr,compress,collect,_root_.sum_apply,map_sum,
     inner_sum,Complex.re_sum]
   refine sum_eq_zero fun v hv => sum_eq_zero fun u hu => ?_
   exact h _ _ (mem_filter.mp hu).2 (mem_filter.mp hv).2

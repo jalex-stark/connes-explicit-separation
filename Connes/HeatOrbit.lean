@@ -1,9 +1,12 @@
-import Connes.HeatSeries
+module
 
+public import Connes.HeatSeries
+
+@[expose] public section
 /-! HEAT §3. Use a single Euclidean bound for the five displacements.
 Allow one exceptional coordinate and a small additive error per coordinate. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Crown.Grid Finset Weighted
+open ThomGame.Analysis Crown Crown.Grid Finset Weighted
 noncomputable section
 variable {d : ℕ} {L : Fin 5 → UnitaryMatrix d} {Y Z : CMatrix d} {δ : ℝ}
 
@@ -56,11 +59,11 @@ theorem exception (hδ : 0 ≤ δ) (k : Fin 5)
       dsimp only
       by_cases b : i = k
       · subst i
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact (pow_le_pow_left₀ (disp_pos _ _) s 2).trans (le_add_of_nonneg_left (sq_nonneg _))
-      rw [if_neg b,add_zero]
+      rw [ite_eq_right b,add_zero]
       exact pow_le_pow_left₀ (disp_pos _ _) (h i b) 2)
-  simp only [sum_ite_eq',mem_univ,if_true] at a
+  simp only [sum_ite_eq',mem_univ,ite_true] at a
   apply (sq_le_sq₀ (speed_pos _ _) (by positivity)).mp
   linarith only [a,speed_sq L Y,speed_sq L Z,sq_nonneg δ,sq_nonneg (speed L Y),mul_nonneg hp hδ]
 

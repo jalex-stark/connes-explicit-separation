@@ -1,13 +1,16 @@
-import Connes.HighStart.Path
-import Connes.SplitGap.Amount
-import Connes.FullCap.Cap
+module
 
+public import Connes.HighStart.Path
+public import Connes.SplitGap.Amount
+public import Connes.FullCap.Cap
+
+@[expose] public section
 /-! The construction of TallGap.stacked with improved coverage α.
 The physical row bound is only weakened, so all charges still use γ. -/
 namespace MIPStar.Connes.SplitGap
 open TallGap (tuned dimension)
 open FullCap (price price_pos capped)
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open HalfStack (Stacked covered upper threshold_coverage)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

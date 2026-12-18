@@ -1,10 +1,13 @@
-import Connes.HeatOrbit
+module
 
+public import Connes.HeatOrbit
+
+@[expose] public section
 /-! HEAT §3. Rotation permutes the five entries up to the cube and
 the first two commutators. The exceptional shear has length eight
 when measured against the Euclidean displacement. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted ConnesSeven Finset
+open ThomGame.Analysis Crown Weighted ConnesSeven Finset
 
 variable {d : ℕ} {B : Six d} {X : CMatrix d} {δ : ℝ}
 

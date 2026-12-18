@@ -1,9 +1,12 @@
-import Connes.HingeTest
+module
 
+public import Connes.HingeTest
+
+@[expose] public section
 /-! HINGE §2. The four extra paths cost one conjugation each, whose
 displacement on the initial weight is known without rounding. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted Accel
+open ThomGame.Analysis Crown Weighted Accel
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k i : ℕ} {X D : CMatrix d} {B : Base d}
 

@@ -1,6 +1,9 @@
-import GaoYuZhi.Interface
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
 
+public import Connes.GyzInterface
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 /-! The finite trace dual of a matrix channel, via the Hilbert-space
 adjoint. Positivity uses the negative-part argument of Gao–Yu–Zhi,
 ThomGame/Analysis/MatrixConditionalExpectation.lean at revision
@@ -9,8 +12,8 @@ pairing with a self-adjoint matrix. -/
 
 namespace MIPStar.Connes.TraceDual
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d : ℕ} [NeZero d]
 

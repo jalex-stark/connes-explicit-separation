@@ -1,6 +1,9 @@
-import Connes.LiftCut.Locate
-import Connes.LiftCut.Complete
+module
 
+public import Connes.LiftCut.Locate
+public import Connes.LiftCut.Complete
+
+@[expose] public section
 /-!
 # Project the polar factor into the recovered algebra
 
@@ -11,7 +14,7 @@ of that same algebra.
 -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

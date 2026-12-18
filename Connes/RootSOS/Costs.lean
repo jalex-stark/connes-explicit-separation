@@ -1,8 +1,11 @@
-import Connes.RootSOS.Spec
-import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.Group
-import Mathlib.Tactic.Linarith
+module
 
+public import Connes.RootSOS.Spec
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Group
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 /-! KAZHDAN.md §2. Errors of signed commutators for a bi-invariant pseudometric.
 We require neither separation nor the triangle inequality for any operator norm. -/
 

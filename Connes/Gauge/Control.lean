@@ -7,7 +7,7 @@ public import Connes.Gauge.Estimate
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

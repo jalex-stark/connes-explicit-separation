@@ -1,9 +1,12 @@
-import Connes.Accel.Path
+module
 
+public import Connes.Accel.Path
+
+@[expose] public section
 /-! The last polarization in CrownPolar, with the Cauchy estimate
 summed over the actual heat path. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
+open ThomGame.Analysis Crown
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {X : CMatrix d} {q e : ℝ}
 
 private theorem act_sq (x : UnitaryMatrix d) (X : CMatrix d) :

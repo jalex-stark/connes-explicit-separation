@@ -1,10 +1,13 @@
-import Connes.Padding.Metric
+module
 
+public import Connes.Padding.Metric
+
+@[expose] public section
 /-! A large arbitrary complement is harmless because the physical
 copy meets it in very little trace. -/
 namespace MIPStar.Connes.Padding
 
-open Matrix AltPort Bands Finset
+open Matrix ThomGame.Analysis Bands Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

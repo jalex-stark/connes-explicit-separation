@@ -1,9 +1,12 @@
-import Connes.HighClip.Locate
+module
 
+public import Connes.HighClip.Locate
+
+@[expose] public section
 /-! Complete the polar factor by the one-sided LiftCut estimate. -/
 namespace MIPStar.Connes.HighClip
 open LiftCut (into complete phase_pi charge distance triangle)
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

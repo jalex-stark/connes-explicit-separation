@@ -1,88 +1,91 @@
-import Connes.HingeExtract
-import Connes.HeatRace
-import LeanMipstar.Game.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib
-import LeanMipstar.QInfo.TraceNorm
-import LeanMipstar.QInfo.Helstrom
-import Connes.Amplify.Table
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Connes.GyzInterface
-import LeanMipstar.Game.Defs
-import Connes.Amplify.Labels
-import Connes.Amplify.Product
-import Connes.SquarePrecision
-import Connes.FiniteSpec
-import Connes.ClipTurn
-import Connes.WirePins
-import Connes.Sync.Raw
-import Connes.TritGame
-import Connes.Sync.Four
-import Connes.TritKraus
-import Connes.TritTest
-import Connes.SquareBoard
-import Connes.SquareWalk
-import Connes.CrownLetters
-import Connes.SquareBudget
-import Connes.SquareExtract
-import Connes.SquareGame
-import Connes.SquareScore
-import Connes.Dilate.Main
-import Connes.CrownFinish
-import Connes.Move.Pad
-import Connes.Spin
-import Connes.Move.Locate
-import Connes.Move.Regular
-import Connes.Twins.Blocks
-import Connes.Twins.Change
-import Connes.Twins.Normalize
-import Connes.CrownReady
-import Connes.Cover.Coverage
-import Connes.Lines.Main
-import Connes.SixGate
-import Connes.Weighted.Itinerary
-import Connes.Weighted.Propagate
-import Connes.Accel.SumPath
-import Connes.Accel.Base
-import Connes.Weighted.Advance
-import Connes.Accel.Sharp
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
-import Connes.Accel.Six
-import Connes.Twins.Amp
-import Connes.Twins.Signs
-import Connes.Stack.Column
-import Connes.Refine.Interface
-import Connes.Twins.Product
-import Connes.Stack.Edit
-import Connes.Stack.Final
-import Connes.Stack.Cutoff
-import Connes.Stack.Prune
-import Connes.Stack.Expansion
-import Connes.Refine.Recover
-import Connes.Accel.Balanced
-import Connes.FineCut.Schedule
-import Connes.FineCut.Coarea
-import Connes.SmoothCover.Family
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.FineCut.Trial
-import Connes.Refine.Layer
-import Connes.Refine.Mass
-import Connes.Refine.Reconstruct
-import Connes.Relax.Prepare
-import Connes.Relax.Domain
-import Connes.Ease.Support
-import Connes.Relax.Shift
-import Connes.Ramp.Test
-import Connes.Ramp.Parameters
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+module
 
+public import Connes.HingeExtract
+public import Connes.HeatRace
+public import LeanMipstar.Game.Basic
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib
+public import LeanMipstar.QInfo.TraceNorm
+public import LeanMipstar.QInfo.Helstrom
+public import Connes.Amplify.Table
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Connes.GyzInterface
+public import LeanMipstar.Game.Defs
+public import Connes.Amplify.Labels
+public import Connes.Amplify.Product
+public import Connes.SquarePrecision
+public import Connes.FiniteSpec
+public import Connes.ClipTurn
+public import Connes.WirePins
+public import Connes.Sync.Raw
+public import Connes.TritGame
+public import Connes.Sync.Four
+public import Connes.TritKraus
+public import Connes.TritTest
+public import Connes.SquareBoard
+public import Connes.SquareWalk
+public import Connes.CrownLetters
+public import Connes.SquareBudget
+public import Connes.SquareExtract
+public import Connes.SquareGame
+public import Connes.SquareScore
+public import Connes.Dilate.Main
+public import Connes.CrownFinish
+public import Connes.Move.Pad
+public import Connes.Spin
+public import Connes.Move.Locate
+public import Connes.Move.Regular
+public import Connes.Twins.Blocks
+public import Connes.Twins.Change
+public import Connes.Twins.Normalize
+public import Connes.CrownReady
+public import Connes.Cover.Coverage
+public import Connes.Lines.Main
+public import Connes.SixGate
+public import Connes.Weighted.Itinerary
+public import Connes.Weighted.Propagate
+public import Connes.Accel.SumPath
+public import Connes.Accel.Base
+public import Connes.Weighted.Advance
+public import Connes.Accel.Sharp
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+public import Connes.Accel.Six
+public import Connes.Twins.Amp
+public import Connes.Twins.Signs
+public import Connes.Stack.Column
+public import Connes.Refine.Interface
+public import Connes.Twins.Product
+public import Connes.Stack.Edit
+public import Connes.Stack.Final
+public import Connes.Stack.Cutoff
+public import Connes.Stack.Prune
+public import Connes.Stack.Expansion
+public import Connes.Refine.Recover
+public import Connes.Accel.Balanced
+public import Connes.FineCut.Schedule
+public import Connes.FineCut.Coarea
+public import Connes.SmoothCover.Family
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.FineCut.Trial
+public import Connes.Refine.Layer
+public import Connes.Refine.Mass
+public import Connes.Refine.Reconstruct
+public import Connes.Relax.Prepare
+public import Connes.Relax.Domain
+public import Connes.Ease.Support
+public import Connes.Relax.Shift
+public import Connes.Ramp.Test
+public import Connes.Ramp.Parameters
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
+
+@[expose] public section
 /-! HINGE §7. Closed game and repetition bounds at the new
 rectangular tolerance. -/
 namespace MIPStar.Connes.Hinge
-open Crown AltPort
+open Crown ThomGame.Analysis
 
 theorem exclude {m : ℕ} (h0 : 64 ≤ m) (h1 : m ≤ 122) (q : Heat.Denial m) :
     ¬ Witness (tiny (m+91)) := by

@@ -1,8 +1,11 @@
-import Connes.Block.Expectation
-import Mathlib.Topology.Algebra.Module.Cardinality
-import Mathlib.Topology.Algebra.Star.Unitary
-import Mathlib.Topology.Maps.Proper.Basic
+module
 
+public import Connes.Block.Expectation
+public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Topology.Maps.Proper.Basic
+
+@[expose] public section
 /-! Polar extension in a finite star subalgebra, NORMALIZATION.md §§6.1 and 6.3.
 Use invertible scalar shifts (as in the GYZ supplement, MatrixSubalgebraInvertibleDensity)
 and the closedness of the positive polar relation under projection along compact fibers. -/

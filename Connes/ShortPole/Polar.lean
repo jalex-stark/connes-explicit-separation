@@ -1,5 +1,8 @@
-import Connes.ShortPole.Fourth
+module
 
+public import Connes.ShortPole.Fourth
+
+@[expose] public section
 /-!
 # Sharp polar links
 
@@ -10,8 +13,8 @@ triangle inequality on the two Dirichlet norms.
 -/
 namespace MIPStar.Connes.ShortPole
 
-open AltPort Bands
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Bands
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

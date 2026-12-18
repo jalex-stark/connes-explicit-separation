@@ -1,11 +1,14 @@
-import Connes.CrownFinish
+module
 
+public import Connes.CrownFinish
+
+@[expose] public section
 /-! FINITE2 §8 for arbitrary tuple lengths. The two regular algebras are
 independent. We only use the inclusion of generators and a bound on what
 the inverse compressor actions do to small displacements. -/
 namespace MIPStar.Connes.SixReturn
 
-open Crown AltPort ConnesALT ConnesRound Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

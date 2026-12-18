@@ -1,7 +1,10 @@
-import Connes.ShortPole.Distinct
-import Connes.GyzInterface
-import Connes.ShortLine.Residual
+module
 
+public import Connes.ShortPole.Distinct
+public import Connes.GyzInterface
+public import Connes.ShortLine.Residual
+
+@[expose] public section
 /-!
 # Joint rectangular estimate
 
@@ -11,8 +14,8 @@ on the short power. All its vectors are also eigenvectors of the long
 power. The long approximation uses the short classification.
 -/
 namespace MIPStar.Connes.ShortLine
-open AltPort ShortPole
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis ShortPole
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]
 

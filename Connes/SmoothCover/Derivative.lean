@@ -13,7 +13,7 @@ column energy controlled by the GYZ integrated potential estimate.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d : ℕ} {lam t : ℝ} {S F U E : CMatrix d}

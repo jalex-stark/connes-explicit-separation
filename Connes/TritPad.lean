@@ -1,11 +1,14 @@
-import Connes.TritAnswer
-import Connes.Dilate.Main
+module
 
+public import Connes.TritAnswer
+public import Connes.Dilate.Main
+
+@[expose] public section
 /-! TRIT §2. Extend by zero effects, dilate, then merge. The spurious
 projections annihilate the state, even though they can be nonzero. -/
 namespace MIPStar.Connes.Trit
 
-open Matrix Square AltPort
+open Matrix Square ThomGame.Analysis
 open scoped Kronecker ComplexOrder
 noncomputable section
 

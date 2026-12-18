@@ -1,9 +1,12 @@
-import Connes.ResidueSlide
+module
 
+public import Connes.ResidueSlide
+
+@[expose] public section
 /-! RESIDUE §1. Match the sign of the slide to the carry in k−j.
 This avoids an approximate order calculation for the commutator. -/
 namespace MIPStar.Connes.Residue
-open Crown Crown.Grid ConnesSeven AltPort
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ}
 
@@ -22,7 +25,7 @@ theorem Clean.digit (p : Clean δ x y) (j k : F) :
     rw [mul_assoc, ← pow_add, eq] at t
     exact t.mono (by linarith only [hd])
   · have nz : j ≠ 0 := ZMod.val_pos.mp (by omega)
-    have neg : (-j).val = 19-j.val := by rw [ZMod.neg_val, if_neg nz]
+    have neg : (-j).val = 19-j.val := by rw [ZMod.neg_val, ite_eq_right nz]
     have eq : (k-j).val = (-j).val + k.val := by
       rw [sub_eq_add_neg,add_comm k, ZMod.val_add_of_lt (by omega)]
     have a := complement p.oy j

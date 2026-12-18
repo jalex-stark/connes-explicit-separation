@@ -1,5 +1,8 @@
-import Connes.Weft.Interface
+module
 
+public import Connes.Weft.Interface
+
+@[expose] public section
 /-! Transfer two-color rows to Bob. Each compared sign has a left representative.
 Only the original supported pairs of unmoved rows and the new pin pairs are tested. -/
 namespace MIPStar.Connes.Weft
@@ -82,7 +85,7 @@ theorem used (x : Fin l) (i : Fin t) (h : s.uses x i) :
 theorem compare (x : Fin l) (v : Fin m) (h : v ∈ c.choices (s.origin x)) (a b : I) :
     (s.board c).check x (Fin.castAdd t v) a b = c.check (s.origin x) v a b := by
   change s.check c x (finSumFinEquiv (.inl v)) a b = _
-  simp only [check,Equiv.symm_apply_apply,Sum.elim_inl,if_pos h]
+  simp only [check,Equiv.symm_apply_apply,Sum.elim_inl,ite_eq_left h]
 
 theorem sent (x : Fin l) (i : Fin t) (a b : I) :
     (s.board c).check x (Fin.natAdd m i) a b = (s.moved i).test x a b := by

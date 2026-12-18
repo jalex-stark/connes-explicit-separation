@@ -1,10 +1,13 @@
-import Connes.HingePot
-import Connes.HingeAccount
+module
 
+public import Connes.HingePot
+public import Connes.HingeAccount
+
+@[expose] public section
 /-! HINGE §2. Total price of all observations including those at
 conjugate points. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted Finset Accel FiveSharp
+open ThomGame.Analysis Crown Weighted Finset Accel FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k i : ℕ} [NeZero d] {D : CMatrix d} {B : Base d} {e a : ℝ}

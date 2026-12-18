@@ -1,5 +1,8 @@
-import Connes.Sail.Lift
+module
 
+public import Connes.Sail.Lift
+
+@[expose] public section
 /-! Reverse the elementary roots in the unweighted coordinate. The
 opposite shear is the inverse transpose of the original one. -/
 namespace MIPStar.Connes.Braid

@@ -1,14 +1,17 @@
-import Connes.Lines.Bands
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Bands
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. Assemble GYZ's class matrix units and their expectation with
 our new spectral and discarded-mass estimates. The assembly adapts
-AltPort.MatrixALTPrunedMatrixUnits, MatrixALTCoordinateAlgebra and
+ThomGame.Analysis.MatrixALTPrunedMatrixUnits, MatrixALTCoordinateAlgebra and
 MatrixALTFiniteReconstruction. No global idempotence bound is required. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 theorem loss_bound {p q : ℝ} (hp : p ≤ (1/2)^245) (hq : q ≤ p + 2 * rho) :

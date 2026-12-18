@@ -1,5 +1,8 @@
-import Connes.CrestPrice
+module
 
+public import Connes.CrestPrice
+
+@[expose] public section
 /-! A triangle may have an identity edge inserted as a fourth step.
 The step still has a mirror on the original vector. -/
 namespace MIPStar.Connes.Fuse

@@ -1,7 +1,10 @@
-import Connes.WordPush.Mix
-import Connes.WordPush.Correct
-import Connes.Block.Twirl
+module
 
+public import Connes.WordPush.Mix
+public import Connes.WordPush.Correct
+public import Connes.Block.Twirl
+
+@[expose] public section
 /-!
 # A common signed comparison for an entire word and a left unitary
 
@@ -13,7 +16,7 @@ the word and the choice of b.
 -/
 namespace MIPStar.Connes.Orbit
 
-open Matrix Microstate ConnesALT ConnesRound Block AltPort Crown
+open Matrix Microstate ConnesALT ConnesRound Block ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

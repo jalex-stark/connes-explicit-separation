@@ -1,12 +1,15 @@
-import Connes.Refine.Reconstruct
-import Connes.FineCut.Chain
+module
 
+public import Connes.Refine.Reconstruct
+public import Connes.FineCut.Chain
+
+@[expose] public section
 /-! The high-cut reconstruction after five-step projection correction. -/
 
 namespace MIPStar.Connes.FineCut
 
-open AltPort Matrix Refine
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Matrix Refine
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] [NeZero h]
 

@@ -1,9 +1,12 @@
-import Connes.WideStripe
+module
 
+public import Connes.WideStripe
+
+@[expose] public section
 /-! DUO §1. Compare any non-initial row with the basic shift, on an
 individual coordinate. Negative columns reverse the third sign. -/
 namespace MIPStar.Connes.Wide
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Win (sign colsign gray)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ} (g : Magic T ε)
@@ -28,13 +31,13 @@ theorem last (j : J) :
   unfold Magic.v at m
   rw [← Obs.col_comm,Obs.col_mul] at m
   by_cases e : j = 2
-  · rw [if_pos e] at m
+  · rw [ite_eq_left e] at m
     have h := Close.neg m
     rw [R_neg,neg_neg,← L_neg] at h
     have w : Step (ε+ε) T T (-(g.u 1 j*g.u 0 j)) (g.v 2 j) := h
     rw [decide_eq_true e]
     exact ((g.mate 2 j).same w).mono (by linarith)
-  · rw [if_neg e] at m
+  · rw [ite_eq_right e] at m
     rw [decide_eq_false e]
     exact ((g.mate 2 j).same m).mono (by linarith)
 

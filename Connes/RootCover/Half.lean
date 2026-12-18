@@ -1,7 +1,10 @@
-import Connes.RootCover.Cap
-import Connes.Refine.Mass
-import Connes.GyzInterface
+module
 
+public import Connes.RootCover.Cap
+public import Connes.Refine.Mass
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # A one-sided trace estimate at half coverage
 
@@ -11,7 +14,7 @@ of coverage would require the stronger control of cross terms.
 -/
 namespace MIPStar.Connes.RootCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
@@ -50,7 +53,7 @@ theorem bias (hd : 0 ≤ D) (hs : 0 ≤ s) :
       x*x ≤ 9*(max (x-s) 0 * max (x-s) 0) + 9/8*s^2*(if x = 0 then 0 else 1) := by
     by_cases hz : x = 0
     · simp [hz,hs]
-    rw [if_neg hz,mul_one]
+    rw [ite_eq_right hz,mul_one]
     rcases le_total (x-s) 0 with h|h
     · rw [max_eq_right h]
       have he := pow_le_pow_left₀ (spectrum_nonneg_of_nonneg hd hx) (sub_nonpos.mp h) 2

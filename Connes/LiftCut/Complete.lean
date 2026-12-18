@@ -1,5 +1,8 @@
-import Connes.LiftCut.Support
+module
 
+public import Connes.LiftCut.Support
+
+@[expose] public section
 /-!
 # One-sided polar completion
 
@@ -8,7 +11,7 @@ The distance is measured to P Y, so throwing away Y outside P is free.
 -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

@@ -1,6 +1,9 @@
-import Connes.CrownWeak
-import Mathlib.Tactic.NoncommRing
+module
 
+public import Connes.CrownWeak
+public import Mathlib.Tactic.NoncommRing
+
+@[expose] public section
 /-!
 # Right-weighted relation distances
 
@@ -10,7 +13,7 @@ unitary and preserve the comparison. The weight may be an arbitrary matrix.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort ConnesSeven
+open Crown Crown.Grid ThomGame.Analysis ConnesSeven
 
 variable {d : ℕ} {D : CMatrix d} {x y z w : UnitaryMatrix d} {α β θ : ℝ}
 

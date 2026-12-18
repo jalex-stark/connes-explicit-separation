@@ -1,9 +1,12 @@
-import Connes.HeatJoint
+module
 
+public import Connes.HeatJoint
+
+@[expose] public section
 /-! HEAT §4. Pair directly with the final positive form. Only the
 other four generators need the mixed error term. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown
+open ThomGame.Analysis Crown
 variable {d h n : ℕ} {U : Fin h → UnitaryMatrix d} {X : CMatrix d}
 
 private theorem act_sq (x : UnitaryMatrix d) (X : CMatrix d) :

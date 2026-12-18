@@ -1,5 +1,8 @@
-import Connes.TritGame
+module
 
+public import Connes.TritGame
+
+@[expose] public section
 /-! TRIT §2. A pair of opposite slots fixes the parity of the chosen
 split on each calibrated physical side, even in different boxes. -/
 namespace MIPStar.Connes.Trit

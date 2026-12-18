@@ -1,10 +1,13 @@
-import Connes.SquareSelector
+module
 
+public import Connes.SquareSelector
+
+@[expose] public section
 /-! SQUARES §3.2. A tested side yields agreement on the sum of two
 coordinate vectors. This includes the identity sides in magic columns. -/
 namespace MIPStar.Connes.Square
 
-open Matrix AltPort Win
+open Matrix ThomGame.Analysis Win
 noncomputable section
 variable {d k : ℕ} {ε : ℝ} {T : Rect d k} {i j : I}
 

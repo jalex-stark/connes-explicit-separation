@@ -1,11 +1,14 @@
-import Connes.CrownEnergy
+module
 
+public import Connes.CrownEnergy
+
+@[expose] public section
 /-! FINITE2 §2. Compare the two auxiliary Markov energies with the energy
 of the original tuple. We use a crude factor six for the expanded tuple. -/
 
 namespace MIPStar.Connes.Crown.Base
 
-open ConnesSeven AltPort Grid Finset
+open ConnesSeven ThomGame.Analysis Grid Finset
 noncomputable section
 variable {d : ℕ} (B : Base d) (X : CMatrix d)
 

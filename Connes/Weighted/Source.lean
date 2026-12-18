@@ -1,14 +1,17 @@
-import Connes.Weighted.Lamps
-import Connes.Weighted.Walk
-import Connes.Weighted.Tests
+module
 
+public import Connes.Weighted.Lamps
+public import Connes.Weighted.Walk
+public import Connes.Weighted.Tests
+
+@[expose] public section
 /-! All finite tests on the original right weight. The source includes
 the order-19 shifts, weighted SOS endpoints, the compression formulas
 with their suffixes and the final signed relations. -/
 
 namespace MIPStar.Connes.Weighted.Basic
 
-open AltPort ConnesSeven Crown FiveSharp
+open ThomGame.Analysis ConnesSeven Crown FiveSharp
 
 variable {d : ℕ} {D : CMatrix d} {B : Base d} {ε : ℝ} (h : Basic B D ε)
 include h

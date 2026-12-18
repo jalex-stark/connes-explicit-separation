@@ -16,7 +16,7 @@ an endpoint.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d : ℕ} {U E P D : CMatrix d}

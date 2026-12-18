@@ -1,13 +1,16 @@
-import Connes.Lines.Eigen
-import Connes.Lines.Matching
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Eigen
+public import Connes.Lines.Matching
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. The shorter power has no middle interval on retained
 rectangles. After 256 repetitions these are precisely the spectral bands
 needed by the checked high-eigenvalue reconstruction. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

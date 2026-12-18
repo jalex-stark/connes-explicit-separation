@@ -1,9 +1,12 @@
-import Connes.Accel.GridMean
+module
 
+public import Connes.Accel.GridMean
+
+@[expose] public section
 /-! Vary the shift allowances with all four positions. This follows
 FiveSharp.Shift, replacing the pointwise maximum by a quadratic mean. -/
 namespace MIPStar.Connes.Accel
-open Crown Crown.Grid AltPort FiveSharp
+open Crown Crown.Grid ThomGame.Analysis FiveSharp
 noncomputable section
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {X : CMatrix d} {v : F → F → F → F → ℝ}

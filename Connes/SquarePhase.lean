@@ -1,10 +1,13 @@
-import Connes.SquareAnti
+module
 
+public import Connes.SquareAnti
+
+@[expose] public section
 /-! SQUARES §3.1. Signed commutation through words, using a mirror only
 for the suffix of the earlier replacement. -/
 namespace MIPStar.Connes.Square
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 variable {d k : ℕ} {ε a b : ℝ} {T : Rect d k} {x y z : U d} {v : U k} {f g : Bool}
 

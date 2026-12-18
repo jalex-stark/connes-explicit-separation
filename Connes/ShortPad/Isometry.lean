@@ -1,5 +1,8 @@
-import Connes.ShortPad.Support
+module
 
+public import Connes.ShortPad.Support
+
+@[expose] public section
 /-! Add one copy of the missing initial space to each connecting
 partial isometry. This construction does not alter its compression. -/
 /- Adapted locally from Padding.Isometry for the shorter high classes. -/
@@ -8,7 +11,7 @@ namespace MIPStar.Connes.ShortPad
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)
 open Bands (mass subtract)
-open Matrix AltPort ShortBand
+open Matrix ThomGame.Analysis ShortBand
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 
@@ -18,7 +21,7 @@ variable {t : Data m I} (a : t.Anchor) (i : t.S)
 def missing := a.src i - star (a.x i) * a.x i
 
 theorem initial : star (a.x i)*a.x i * a.src i = star (a.x i)*a.x i :=
-  (projection_le_iff_mul_eq_left (a.link i).source (a.source i)).mp (a.link i).initial
+  (IsStarProjection.le_iff_mul_eq_left (a.link i).source (a.source i)).mp (a.link i).initial
 
 theorem missing_proj : IsStarProjection (missing a i) :=
   (a.link i).source.sub_of_mul_eq_left (a.source i) (initial a i)

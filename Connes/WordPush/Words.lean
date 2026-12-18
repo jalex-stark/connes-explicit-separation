@@ -1,5 +1,8 @@
-import Connes.CrownEnergy
+module
 
+public import Connes.CrownEnergy
+
+@[expose] public section
 /-!
 # Positive words in inverse generators
 
@@ -9,7 +12,7 @@ let us choose a new averaging direction at each step.
 -/
 namespace MIPStar.Connes.WordPush
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

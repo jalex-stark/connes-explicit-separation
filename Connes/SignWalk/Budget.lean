@@ -1,12 +1,15 @@
-import Connes.ShortWalk.Moment
-import Connes.SignWalk.Correct
-import Connes.SignWalk.Signed
+module
 
+public import Connes.ShortWalk.Moment
+public import Connes.SignWalk.Correct
+public import Connes.SignWalk.Signed
+
+@[expose] public section
 /-! The common β bill grows with the chosen inverse-word radius.
 No requirement on the physical tuple is introduced here. -/
 namespace MIPStar.Connes.SignWalk
 open ShortWalk (power reach moment Tested second_moment)
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open WordPush (word Inputs)
 open Terminal (Profile Regular)
 open scoped Matrix.Norms.L2Operator

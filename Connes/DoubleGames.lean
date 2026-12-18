@@ -1,7 +1,10 @@
-import Connes.DoubleFirst
-import Connes.DoubleComplete
-import Connes.HingeFlux
+module
 
+public import Connes.DoubleFirst
+public import Connes.DoubleComplete
+public import Connes.HingeFlux
+
+@[expose] public section
 /-! DOUBLE §7. A 61 by 58 answer game on nine uniform pairs. -/
 namespace MIPStar.Connes.Double.First
 open Square Crown Braid

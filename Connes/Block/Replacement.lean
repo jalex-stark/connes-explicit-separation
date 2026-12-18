@@ -1,5 +1,8 @@
-import Connes.Block.Global
+module
 
+public import Connes.Block.Global
+
+@[expose] public section
 /-! Inserting and removing central signs by contraction-valued approximation.
 The reverse estimate is pointwise after a single favorable choice of signs. -/
 namespace MIPStar.Connes.Block

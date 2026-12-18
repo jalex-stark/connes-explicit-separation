@@ -1,13 +1,16 @@
-import Connes.MuxNaimark
-import Connes.Dilate.Rect
-import Connes.MuxReindex
+module
 
+public import Connes.MuxNaimark
+public import Connes.Dilate.Rect
+public import Connes.MuxReindex
+
+@[expose] public section
 /-! MUX §1, generalized from Dilate, from arbitrary trusted quantum strategies to exact
 rectangular models. Every correlation entry, including zero entries, is preserved.
 Neither the strategy nor the state is required to be synchronous or tracial. -/
 namespace MIPStar.Connes.Mux
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open Dilate (rect rect_normalized rect_probability)
 noncomputable section
 

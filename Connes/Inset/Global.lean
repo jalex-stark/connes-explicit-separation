@@ -1,5 +1,8 @@
-import Connes.Inset.Heights
+module
 
+public import Connes.Inset.Heights
+
+@[expose] public section
 /-!
 # Summing the conditional estimates
 

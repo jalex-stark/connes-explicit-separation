@@ -9,7 +9,7 @@ public import Connes.GyzInterface
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort
+open ThomGame.Analysis
 open Moment (tail)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

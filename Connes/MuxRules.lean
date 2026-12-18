@@ -1,9 +1,12 @@
-import Connes.MuxMeasure
-import Connes.SquarePhase
-import Connes.SquareSide
-import Connes.SquareBoard
-import LeanMipstar.Game.Basic
+module
 
+public import Connes.MuxMeasure
+public import Connes.SquarePhase
+public import Connes.SquareSide
+public import Connes.SquareBoard
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! MUX §8. A simultaneous row test and one pair of questions that
 reads the original game. The extra two bits are zero on inactive questions. -/
 namespace MIPStar.Connes.Mux

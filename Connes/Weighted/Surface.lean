@@ -1,9 +1,12 @@
-import Connes.Weighted.Layer
+module
 
+public import Connes.Weighted.Layer
+
+@[expose] public section
 /-! The normalized form of the unitary coarea estimate in
-AltPort.MatrixSquareSpectralCoarea. -/
+ThomGame.Analysis.MatrixSquareSpectralCoarea. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix MeasureTheory Finset
+open ThomGame.Analysis Crown Matrix MeasureTheory Finset
 open Set (Ioi)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section

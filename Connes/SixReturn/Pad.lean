@@ -1,11 +1,14 @@
-import Connes.CrownPad
-import Connes.Weighted.Interface
+module
 
+public import Connes.CrownPad
+public import Connes.Weighted.Interface
+
+@[expose] public section
 /-! A simultaneous identity extension for the two independent-lamp tuples.
 Padding preserves exactly the unsigned constraints needed for propagation. -/
 namespace MIPStar.Connes.SixReturn
 
-open Crown AltPort ConnesSeven Weighted Move
+open Crown ThomGame.Analysis ConnesSeven Weighted Move
 noncomputable section
 
 variable {d : ℕ} {δ η : ℝ} {B : Six d}

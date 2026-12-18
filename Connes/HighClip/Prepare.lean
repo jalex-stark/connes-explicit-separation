@@ -1,9 +1,12 @@
-import Connes.HighClip.Energy
+module
 
+public import Connes.HighClip.Energy
+
+@[expose] public section
 /-! Transport a recovered algebra using the new clipped-modulus argument. -/
 namespace MIPStar.Connes.HighClip
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open LiftCut (regular)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

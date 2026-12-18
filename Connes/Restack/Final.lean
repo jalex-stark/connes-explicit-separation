@@ -1,12 +1,15 @@
-import Connes.Restack.Transfer
+module
 
+public import Connes.Restack.Transfer
+
+@[expose] public section
 /-! FINITE2 §§4–5 with the revised overlap-cover parameters. The
 output retains the original trace denominator for the partial isometry
 and uses the intrinsic denominator of the stacked tuple for smoothing. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}

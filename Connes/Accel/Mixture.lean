@@ -1,11 +1,14 @@
-import Connes.Weighted.Channels
+module
 
+public import Connes.Weighted.Channels
+
+@[expose] public section
 /-! Convex combinations of conjugations via the upper bounds of their
 real linear functionals. The formulation avoids expanding powers of a
 Markov operator into sums over words. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d h n : ℕ} {F G : Chan d}

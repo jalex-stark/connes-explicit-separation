@@ -1,5 +1,8 @@
-import Connes.GyzInterface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §4, directly selecting a threshold polar factor. We use the
 rectangular coarea estimate on T itself over [3/8,3/4]. Thus the initial
 projection is explicit and the lost mass is controlled by the positive
@@ -7,7 +10,7 @@ part of 1 - Tᴴ T, retaining the original normalization. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 set_option exponentiation.threshold 1024
@@ -19,9 +22,9 @@ variable {d m h : ℕ}
 private theorem step_loss {x b : ℝ} (hx : 0 ≤ x) (hb : b ≤ 3/4) :
     1 - spectralStep b x ≤ 16/7 * max (1 - x^2) 0 := by
   by_cases h : b ≤ x
-  · rw [spectralStep, if_pos h, sub_self]
+  · rw [spectralStep, ite_eq_left h, sub_self]
     exact mul_nonneg (by norm_num) (le_max_right _ _)
-  · rw [spectralStep, if_neg h, sub_zero]
+  · rw [spectralStep, ite_eq_right h, sub_zero]
     have h2 : x^2 ≤ (3/4 : ℝ)^2 := pow_le_pow_left₀ hx ((le_of_not_ge h).trans hb) 2
     linarith only [h2, le_max_left (1 - x^2) 0]
 

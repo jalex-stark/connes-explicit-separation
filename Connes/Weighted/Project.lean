@@ -1,9 +1,12 @@
-import Connes.Weighted.Tuple
+module
 
+public import Connes.Weighted.Tuple
+
+@[expose] public section
 /-! Rank-normalized extraction for arbitrary dyadic tolerances. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown Matrix FiveSharp
+open ThomGame.Analysis Crown Matrix FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d n m : ℕ} [NeZero d] {P : CMatrix d} {B : Base d}

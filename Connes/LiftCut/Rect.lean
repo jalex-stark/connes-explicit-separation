@@ -1,45 +1,48 @@
-import Connes.OneMatch.Pool
-import Connes.OneMatch.Prices
-import Connes.Bands.Interface
-import Connes.TerminalWindow
-import Connes.Refine.Recover
-import Connes.GyzInterface
-import Connes.Padding.Fixed
-import Connes.Rim.Transfer
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Gauge.Bills
-import Connes.HalfStack.Stage
-import Connes.Vary.Levels
-import Connes.Radius.Transport
-import Connes.Radius.Bills
-import Connes.Quota.Combine
-import Connes.HalfStack.Dimension
-import Connes.HalfStack.Interface
-import Connes.Ramp.Round
-import Connes.Climb.Parameters
-import Connes.Radius.Coverage
-import Connes.Ramp.Stage
-import Connes.Pulse.Pair
-import Connes.Spare.Recovered
-import Connes.Direct.Move
-import Connes.Spare.Perturb
-import Connes.Direct.Regular
+module
 
+public import Connes.OneMatch.Pool
+public import Connes.OneMatch.Prices
+public import Connes.Bands.Interface
+public import Connes.TerminalWindow
+public import Connes.Refine.Recover
+public import Connes.GyzInterface
+public import Connes.Padding.Fixed
+public import Connes.Rim.Transfer
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Gauge.Bills
+public import Connes.HalfStack.Stage
+public import Connes.Vary.Levels
+public import Connes.Radius.Transport
+public import Connes.Radius.Bills
+public import Connes.Quota.Combine
+public import Connes.HalfStack.Dimension
+public import Connes.HalfStack.Interface
+public import Connes.Ramp.Round
+public import Connes.Climb.Parameters
+public import Connes.Radius.Coverage
+public import Connes.Ramp.Stage
+public import Connes.Pulse.Pair
+public import Connes.Spare.Recovered
+public import Connes.Direct.Move
+public import Connes.Spare.Perturb
+public import Connes.Direct.Regular
+
+@[expose] public section
 /-!
 # Rectangular norm and energy estimates
 
@@ -48,7 +51,7 @@ followed by the separate padding of the input dimension.
 -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Move (Small)
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

@@ -1,8 +1,11 @@
-import Connes.Accel.LedgerSeed
+module
 
+public import Connes.Accel.LedgerSeed
+
+@[expose] public section
 /-! Weighted extraction using mean square prices on every heat path. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Weighted Matrix
+open ThomGame.Analysis Crown Weighted Matrix
 variable {d k m : ℕ} [NeZero d]
 
 theorem balanced_seed {B : Base d} {D : CMatrix d} {θ : ℝ}

@@ -1,11 +1,14 @@
-import Connes.Accel.WeightedStep
+module
 
+public import Connes.Accel.WeightedStep
+
+@[expose] public section
 /-! Iterating a paid step for 512 blocks lowers the energy root from
 2⁻ⁱ to three quarters of 2⁻⁽ᵐ⁺²⁵⁾ on the original scale. Distance
 remains bounded by 4096/3 times the initial tolerance. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n i k m : ℕ} [NeZero d] {a : ℝ} {B : Base d} {X : CMatrix d}
 

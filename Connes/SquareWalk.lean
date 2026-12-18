@@ -1,6 +1,9 @@
-import Connes.SquarePerfect
-import Connes.CrownSolution
+module
 
+public import Connes.SquarePerfect
+public import Connes.CrownSolution
+
+@[expose] public section
 /-! SQUARES §2. The potential of a vertex is the inverse of the
 prefix. A negative closing sign can be traversed in either direction. -/
 namespace MIPStar.Connes.Square

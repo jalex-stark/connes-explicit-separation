@@ -1,8 +1,11 @@
-import Connes.HeatMove
+module
 
+public import Connes.HeatMove
+
+@[expose] public section
 /-! HEAT §3. Transfer of the sum of the five squares through a positive shear. -/
 namespace MIPStar.Connes.Heat.Moves
-open AltPort Crown Weighted ConnesSeven
+open ThomGame.Analysis Crown Weighted ConnesSeven
 
 variable {d : ℕ} {B : Six d} {X : CMatrix d} {δ : ℝ} (g : Moves B δ)
 include g

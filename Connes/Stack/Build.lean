@@ -1,14 +1,17 @@
-import Connes.Stack.Range
-import Connes.Stack.Energy
-import Connes.GyzInterface
+module
 
+public import Connes.Stack.Range
+public import Connes.Stack.Energy
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §4. Number the basis vectors of the dependent sum, retaining the
 same unitaries, projections and energies, to use the matrix pruning API on
 Fin m. No extra summands are introduced. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ} {K : Type} [Fintype K] [DecidableEq K]

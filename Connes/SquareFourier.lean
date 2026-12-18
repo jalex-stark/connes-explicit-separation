@@ -1,10 +1,13 @@
-import Connes.SquareFrame
+module
 
+public import Connes.SquareFrame
+
+@[expose] public section
 /-! SQUARES §3.1. Expand the four coordinate projections in the row
 signs and transport them with the exact four shifts. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Win Matrix Finset
+open ThomGame.Analysis Win Matrix Finset
 noncomputable section
 variable {d k : ℕ} {ε : ℝ} {T : Rect d k}
 

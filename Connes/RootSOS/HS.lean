@@ -1,7 +1,10 @@
-import Connes.RootSOS.Interface
-import Connes.RootSOS.Factor
-import Mathlib.Analysis.CStarAlgebra.Matrix
+module
 
+public import Connes.RootSOS.Interface
+public import Connes.RootSOS.Factor
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+
+@[expose] public section
 /-! KAZHDAN.md §2. The real part of the normalized Hilbert–Schmidt pairing.
 The estimates even cover dimension zero, with the convention of Microstate.tr. -/
 

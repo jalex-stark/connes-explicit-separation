@@ -1,10 +1,13 @@
-import Connes.SquareOrigin
+module
 
+public import Connes.SquareOrigin
+
+@[expose] public section
 /-! LINEAR §2. A pair of complementary Bob projections which distinguish
 two coordinates. They need not commute with the second box sign. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Win Matrix
+open ThomGame.Analysis Win Matrix
 noncomputable section
 variable {d k : ℕ} {ε : ℝ} {T : Rect d k} {i j : I}
 
@@ -45,12 +48,12 @@ theorem selector (i j : I) :
 theorem W_keep (i j : I) : Close ε (g.atC i) (g.atC i * g.W i j) := by
   have a := (g.selector i j).lproj ((g.p 0).Eproj i)
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,Obs.E, Obs.pick, Obs.at_left,chosen_yes] at a
-  simpa only [bit,if_true,one_smul] using a
+  simpa only [bit,ite_true,one_smul] using a
 
 theorem W_drop (h : i ≠ j) : Close ε 0 (g.atC j * g.W i j) := by
   have a := (g.selector i j).lproj ((g.p 0).Eproj j)
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,Obs.E, Obs.pick, Obs.at_left,chosen_no i j h] at a
-  simpa only [bit,Bool.false_eq_true,if_false,zero_smul,Matrix.zero_mul] using a
+  simpa only [bit,Bool.false_eq_true,ite_false,zero_smul,Matrix.zero_mul] using a
 
 /-- Project by the pair *before* spending the comparison error. -/
 theorem W_pair (h : i ≠ j) :
@@ -65,7 +68,7 @@ theorem W_pair (h : i ≠ j) :
   have a := (g.selector i j).lproj hp
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,add_mul,Obs.E,Obs.E,Obs.pick,
     Obs.at_left,Obs.at_left,chosen_yes,chosen_no i j h,Matrix.add_mul] at a
-  simpa only [bit,if_true,Bool.false_eq_true,if_false,one_smul,zero_smul,add_zero,
+  simpa only [bit,ite_true,Bool.false_eq_true,ite_false,one_smul,zero_smul,add_zero,
     Matrix.add_mul,Matrix.zero_mul] using a
 
 #print axioms W_pair

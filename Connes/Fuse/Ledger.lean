@@ -1,6 +1,9 @@
-import Connes.CrestDelta
-import Connes.SquareAnti
+module
 
+public import Connes.CrestDelta
+public import Connes.SquareAnti
+
+@[expose] public section
 /-! Normal-closure certificates on signed words. The same certificates can
 be interpreted as group equalities or as estimates on a single vector.
 Conjugation pays explicitly for transport by the right factor. -/
@@ -44,7 +47,7 @@ theorem scan_cancel (t : Letter n) (w : Code n) :
     by_cases h : rev t = a
     · subst a
       simp [cancel,scan,atom_rev]
-    · simp only [cancel,if_neg h,scan]
+    · simp only [cancel,ite_eq_right h,scan]
 
 theorem scan_clean (w : Code n) : scan X (clean w) = scan X w := by
   induction w with

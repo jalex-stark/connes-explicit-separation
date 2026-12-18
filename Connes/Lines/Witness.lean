@@ -1,13 +1,16 @@
-import Connes.Lines.Mixing
-import Connes.Lines.Test
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Mixing
+public import Connes.Lines.Test
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. A single edge in the intermediate interval yields a clipped
 contraction with large overlap. We use the GYZ fourth moment and truncation
-lemmas (AltPort.MatrixALTTruncation) with the common singular cutoff 8. -/
+lemmas (ThomGame.Analysis.MatrixALTTruncation) with the common singular cutoff 8. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

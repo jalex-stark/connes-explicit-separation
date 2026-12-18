@@ -1,12 +1,15 @@
-import Connes.Refine.Algebra
+module
 
+public import Connes.Refine.Algebra
+
+@[expose] public section
 /-! The mixed norm controls tests on both sides, now with separate
 distance and energy errors and a power of length 2^86. The argument
 uses Lines.form_bounds and the scaling lemmas from Move.Scale. -/
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Lines (form_bounds ratio)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

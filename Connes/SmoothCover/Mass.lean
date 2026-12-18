@@ -14,7 +14,7 @@ for each member of the family.
 @[expose] public section
 namespace MIPStar.Connes.SmoothCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {Z D X T F Q P : CMatrix d} {γ s : ℝ}

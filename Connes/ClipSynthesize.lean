@@ -1,11 +1,14 @@
-import Connes.ClipMeet
-import Connes.ClipSplit
+module
 
+public import Connes.ClipMeet
+public import Connes.ClipSplit
+
+@[expose] public section
 /-! CLIP §2. A single conditional comparison suffices to realize
 both branches as long as both signs have mirrors. -/
 namespace MIPStar.Connes.Clip
 
-open AltPort Matrix Square Trit
+open ThomGame.Analysis Matrix Square Trit
 open scoped MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,12 +1,15 @@
-import Connes.Weighted.Rows
+module
 
+public import Connes.Weighted.Rows
+
+@[expose] public section
 /-! Weighted counterparts of the substitutions in CrownInputs.lean.
 In particular y is still available for the two rotations of a and for
 the motion row before passing to a corner. -/
 
 namespace MIPStar.Connes.Weighted
 
-open AltPort ConnesSeven Crown
+open ThomGame.Analysis ConnesSeven Crown
 
 variable {d : ℕ} {D : CMatrix d} {ε : ℝ}
 

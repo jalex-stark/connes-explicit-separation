@@ -1,6 +1,9 @@
-import Connes.RootSOS.HS
-import Mathlib.Tactic.Module
+module
 
+public import Connes.RootSOS.HS
+public import Mathlib.Tactic.Module
+
+@[expose] public section
 /-! KAZHDAN.md §2. Applying the orbit-kernel inequality to conjugations.
 The estimates use the Hilbert–Schmidt distance of the relators themselves. -/
 

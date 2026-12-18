@@ -1,9 +1,12 @@
-import Connes.HingeTest
+module
 
+public import Connes.HingeTest
+
+@[expose] public section
 /-! HINGE §2. Positive accounting for translated starts. The same
 recut and time-shift laws apply as for the original starts. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted Finset Accel
+open ThomGame.Analysis Crown Weighted Finset Accel
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k i : ℕ} {X Y : CMatrix d} {B : Base d} {q e : ℝ}

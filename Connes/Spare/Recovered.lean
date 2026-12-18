@@ -1,10 +1,13 @@
-import Connes.Spare.Channel
+module
 
+public import Connes.Spare.Channel
+
+@[expose] public section
 /-! A recovered model at arbitrary trace denominator d.
 The intertwining energy remains on the physical space of W. -/
 namespace MIPStar.Connes.Spare
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

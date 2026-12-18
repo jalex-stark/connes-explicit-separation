@@ -1,6 +1,9 @@
-import Connes.RootSOS.Balance
-import Connes.RootSOS.Factor
+module
 
+public import Connes.RootSOS.Balance
+public import Connes.RootSOS.Factor
+
+@[expose] public section
 /-! KAZHDAN.md §2, the augmented Gram identity. The zero row and column sums
 permit translating every vector by the same amount. The last index then drops
 out. The two remaining explicit corrections give exactly the squared Laplacian
@@ -56,7 +59,7 @@ theorem laplacian_form (B : Form V) (v : ℕ → V) :
       (∑ j : Core, (liftD i j : ℝ) * B (v i) (v j)) =
       if i.val < 12 then ∑ j : Fin 12, 2000000 * B (v i) (v j) else 0 := by
     by_cases t : i.val < 12
-    · simp only [liftD, t, true_and, if_true, Nat.cast_ite, Nat.cast_ofNat, Nat.cast_zero,
+    · simp only [liftD, t, true_and, ite_true, Nat.cast_ite, Nat.cast_ofNat, Nat.cast_zero,
         ite_mul, zero_mul]
       exact below (k := 12) (n := 120) (by decide) (fun j => 2000000 * B (v i) (v j))
     · simp [liftD, t]
@@ -74,7 +77,7 @@ theorem energy_form (B : Form V) (v : ℕ → V) :
       (∑ j : Core, (liftE i j : ℝ) * B (v i) (v j)) =
       if i.val < 6 then 538000 * B (v i) (v i) else 0 := by
     by_cases t : i.val < 6
-    · simp only [liftE, t, and_true, if_true, Nat.cast_ite, Nat.cast_ofNat, Nat.cast_zero,
+    · simp only [liftE, t, and_true, ite_true, Nat.cast_ite, Nat.cast_ofNat, Nat.cast_zero,
         ite_mul, zero_mul, Fin.val_inj, sum_ite_eq, mem_univ]
     · simp [liftE, t]
   simp_rw [e]

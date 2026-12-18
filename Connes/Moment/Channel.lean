@@ -9,7 +9,7 @@ with the trace adjoint. The family members can overlap. -/
 @[expose] public section
 namespace MIPStar.Connes.Moment
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

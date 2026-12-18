@@ -1,5 +1,8 @@
-import LeanMipstar.SchmidtSlice.Slice
+module
 
+public import LeanMipstar.SchmidtSlice.Slice
+
+@[expose] public section
 /-!
 # Expectations and the action on slices
 
@@ -95,13 +98,13 @@ theorem sum_right : tensorOp A (B + D) ψ = tensorOp A B ψ + tensorOp A D ψ :=
 theorem null_event (hA : A.IsPositive) (hB : B.IsPositive)
     (h : (⟪ψ, tensorOp A B ψ⟫_ℂ).re = 0) : tensorOp A B ψ = 0 := by
   have ha : (CFC.sqrt A).IsPositive :=
-    (nonneg_iff_isPositive _).mp (CFC.sqrt_nonneg _)
+    nonneg_iff_isPositive.mp (CFC.sqrt_nonneg _)
   have hb : (CFC.sqrt B).IsPositive :=
-    (nonneg_iff_isPositive _).mp (CFC.sqrt_nonneg _)
+    nonneg_iff_isPositive.mp (CFC.sqrt_nonneg _)
   have hh : tensorOp (CFC.sqrt A) (CFC.sqrt B)
       (tensorOp (CFC.sqrt A) (CFC.sqrt B) ψ) = tensorOp A B ψ := by
-    rw [product_apply, CFC.sqrt_mul_sqrt_self A ((nonneg_iff_isPositive _).mpr hA),
-      CFC.sqrt_mul_sqrt_self B ((nonneg_iff_isPositive _).mpr hB)]
+    rw [product_apply, CFC.sqrt_mul_sqrt_self A (nonneg_iff_isPositive.mpr hA),
+      CFC.sqrt_mul_sqrt_self B (nonneg_iff_isPositive.mpr hB)]
   have hz : tensorOp (CFC.sqrt A) (CFC.sqrt B) ψ = 0 := by
     apply norm_eq_zero.mp
     apply sq_eq_zero_iff.mp

@@ -1,15 +1,18 @@
-import Connes.Twins.Change
-import Connes.Twins.Product
-import Connes.Restack.Interface
-import Connes.Stack.Edit
+module
 
+public import Connes.Twins.Change
+public import Connes.Twins.Product
+public import Connes.Restack.Interface
+public import Connes.Stack.Edit
+
+@[expose] public section
 /-! FINITE2 §5. Treat the change of tuple as an intertwining problem
 with the identity as the map. This preserves the coefficient one on
 the square root of the input energy. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Twins (energy_adjoint change_energy)
 open Stack (repeat_energy)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder

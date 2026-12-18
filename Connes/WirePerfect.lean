@@ -1,6 +1,9 @@
-import Connes.WireShadow
-import Connes.WireGame
+module
 
+public import Connes.WireShadow
+public import Connes.WireGame
+
+@[expose] public section
 /-! WIRE §2. A pinning certificate suffices to preserve the perfect
 strategy, including all registered occurrences of a shared question. -/
 namespace MIPStar.Connes.Wire

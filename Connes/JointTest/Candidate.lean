@@ -1,11 +1,14 @@
-import Connes.JointTest.Allowance
-import Connes.Wide.Terminal
+module
 
+public import Connes.JointTest.Allowance
+public import Connes.Wide.Terminal
+
+@[expose] public section
 /-! Weighted perturbation as in Quota.Cap. Keep one budget for
 the hard cut and the tested energy in Wide.candidate_of_test. -/
 namespace MIPStar.Connes.JointTest
 
-open AltPort
+open ThomGame.Analysis
 open Wide (Candidate outside leak_bound outside_proj)
 open Permit (Allowance)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

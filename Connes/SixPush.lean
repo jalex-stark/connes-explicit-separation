@@ -1,11 +1,14 @@
-import Connes.Weighted.Interface
-import Connes.CrownCompare
+module
 
+public import Connes.Weighted.Interface
+public import Connes.CrownCompare
+
+@[expose] public section
 /-! FINITE2 §§2 and 8. Version of CrownPropagate for independent roots
 a, b, c. The three conjugations by y play no role in these implications. -/
 namespace MIPStar.Connes.Weighted.Six
 
-open ConnesSeven AltPort Crown Finset
+open ConnesSeven ThomGame.Analysis Crown Finset
 noncomputable section
 variable {d : ℕ} {B : Six d} {X : CMatrix d} {δ s : ℝ}
 

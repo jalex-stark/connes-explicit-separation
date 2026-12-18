@@ -1,9 +1,12 @@
-import Connes.Accel.MeanShift
+module
 
+public import Connes.Accel.MeanShift
+
+@[expose] public section
 /-! The exact array inequalities and the scalar estimates of
 FiveSharp.Transport only need averaged links. -/
 namespace MIPStar.Connes.Accel
-open Crown Crown.Grid AltPort FiveSharp
+open Crown Crown.Grid ThomGame.Analysis FiveSharp
 noncomputable section
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {X : CMatrix d} {v : F → F → F → F → ℝ}

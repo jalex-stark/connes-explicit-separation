@@ -1,12 +1,15 @@
-import Connes.Weighted.Surface
-import Connes.Cut.Round
-import Connes.FiveSharp.WeightedNear
+module
 
+public import Connes.Weighted.Surface
+public import Connes.Cut.Round
+public import Connes.FiveSharp.WeightedNear
+
+@[expose] public section
 /-! Compression with normalization by the rank. The two source
 letters in a weighted test induce an ordinary estimate in the
 corner, with the sum of the intertwining errors. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix FiveSharp ConnesSeven
+open ThomGame.Analysis Crown Matrix FiveSharp ConnesSeven
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n : ℕ}
 

@@ -1,6 +1,9 @@
-import Connes.SquareBoard
-import LeanMipstar.Game.Basic
+module
 
+public import Connes.SquareBoard
+public import LeanMipstar.Game.Basic
+
+@[expose] public section
 /-! LINEAR §1. A computable table. All winning tuples and all question
 weights are finite lists of natural numbers in the trusted format. -/
 namespace MIPStar.Connes.Square.Board

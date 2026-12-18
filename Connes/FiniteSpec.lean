@@ -1,7 +1,10 @@
-import Connes.SquareGame
-import Connes.SquareScore
-import Mathlib.Logic.Equiv.Fin.Basic
+module
 
+public import Connes.SquareGame
+public import Connes.SquareScore
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 /-! Finite tests with arbitrary computable coordinates, exported as
 literal lists in the trusted CGame convention. Multiplicity is weight. -/
 namespace MIPStar.Connes

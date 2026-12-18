@@ -1,10 +1,13 @@
-import Connes.HeatCycle
+module
 
+public import Connes.HeatCycle
+
+@[expose] public section
 /-! HEAT §4. A new uniform energy gain. The old iteration estimate
 applies with the input error reduced by a factor of 512. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Weighted Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown Weighted Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d n s : ℕ} [NeZero d] {B : Six d} {δ : ℝ}
 

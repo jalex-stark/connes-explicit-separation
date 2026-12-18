@@ -1,6 +1,9 @@
-import Connes.Inset.Loss
-import Connes.Block.Main
+module
 
+public import Connes.Inset.Loss
+public import Connes.Block.Main
+
+@[expose] public section
 /-!
 # Conditional centering at a smooth threshold
 

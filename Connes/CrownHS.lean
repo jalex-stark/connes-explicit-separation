@@ -1,11 +1,14 @@
-import Connes.CrownPowers
-import GaoYuZhi.Interface
+module
 
+public import Connes.CrownPowers
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Matrix calculus for the displacement and averaging arguments of FINITE2 §2.
 We compare with the normalized Hilbert-space convention in the GYZ supplement. -/
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven AltPort Grid ConnesRound Microstate Matrix Finset
+open ConnesSeven ThomGame.Analysis Grid ConnesRound Microstate Matrix Finset
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ}

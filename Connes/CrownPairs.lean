@@ -1,11 +1,14 @@
-import Connes.CrownInputs
-import Mathlib.Tactic.FinCases
+module
 
+public import Connes.CrownInputs
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 /-! FINITE2 §2. Quantitative central commutator laws on all ten cyclic pairs.
 The ordered versions are included because the grid argument distinguishes x and y. -/
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven AltPort
+open ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y x' y' z : UnitaryMatrix d} {δ α β : ℝ}
 

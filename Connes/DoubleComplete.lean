@@ -1,8 +1,11 @@
-import Connes.DoublePerfect
-import Connes.DoubleSound
-import Connes.DoubleTable
-import Connes.DuoComplete
+module
 
+public import Connes.DoublePerfect
+public import Connes.DoubleSound
+public import Connes.DoubleTable
+public import Connes.DuoComplete
+
+@[expose] public section
 /-! DOUBLE §6. An explicit nine-pair game with certified loss. -/
 namespace MIPStar.Connes.Double
 open Square Crown

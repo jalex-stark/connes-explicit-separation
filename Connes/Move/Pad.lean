@@ -1,11 +1,14 @@
-import Connes.Move.Interface
-import GaoYuZhi.Interface
+module
 
+public import Connes.Move.Interface
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! A common dimension enlargement for FINITE2.md §7.
 Pad every unitary by the identity on the same spare space. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

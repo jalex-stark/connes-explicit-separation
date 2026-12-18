@@ -245,6 +245,8 @@ ov = os.path.join(here, 'overrides')
 for dp, _, fs in os.walk(ov):
     for f in fs:
         q = os.path.join(out, os.path.relpath(os.path.join(dp, f), ov))
+        if q.endswith(".lean.txt"):
+            q = q[:-4]
         assert os.path.exists(q), q
         open(q, 'w').write(open(os.path.join(dp, f)).read())
 print(count, 'interface imports', len(interface), 'declarations dropped', dropped_total)

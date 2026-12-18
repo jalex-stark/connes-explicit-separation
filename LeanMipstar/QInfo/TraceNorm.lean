@@ -1,5 +1,8 @@
-import LeanMipstar.QInfo.PartialTrace
+module
 
+public import LeanMipstar.QInfo.PartialTrace
+
+@[expose] public section
 /-!
 # The trace norm
 
@@ -74,7 +77,7 @@ theorem exists_unitary_mul_abs (A : Matrix n n ℂ) :
   have hzero : ∀ j, μ j = 0 → ∀ i, B i j = 0 := by
     intro j hj i
     have h1 := hcol j j
-    simp only [if_true, hj, Complex.ofReal_zero] at h1
+    simp only [ite_true, hj, Complex.ofReal_zero] at h1
     have h2 : ∑ i, (Complex.normSq (B i j) : ℂ) = 0 := by
       rw [← h1]; refine Finset.sum_congr rfl fun i _ => ?_
       rw [Complex.normSq_eq_conj_mul_self]; rfl

@@ -1,10 +1,16 @@
-import Connes.Clip57
-import Connes.DoubleGames
+module
+
+public import Solution
+
+@[expose] public section
 open MIPStar
 
 /-! Prints the two headline statements, their axioms, the definitions of the two game values,
 and the sizes of the two games. -/
 
+#print axioms MIPStar.Connes.three_question_separation
+#print axioms MIPStar.Connes.two_questions_do_not_suffice
+#print axioms MIPStar.Connes.small_answer_separation
 #print axioms MIPStar.Connes.Clip57.separation
 #print axioms MIPStar.Connes.Clip57.commuting
 #print axioms MIPStar.Connes.Clip57.sizes
@@ -17,6 +23,7 @@ set_option pp.fullNames true in
 set_option pp.fullNames true in
 #check @MIPStar.Connes.Double.First.closed
 #print MIPStar.Connes.Duo.Result
+#print MIPStar.CGame.IsValid
 #print MIPStar.CGame.qValue
 #print MIPStar.CGame.coValue
 #print MIPStar.Game.qValue

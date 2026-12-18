@@ -1,5 +1,8 @@
-import Connes.DuoSmall
+module
 
+public import Connes.DuoSmall
+
+@[expose] public section
 /-! DUO §6. Pack four possibly different answer sets into one
 alphabet using consecutive intervals. -/
 namespace MIPStar.Connes.Duo

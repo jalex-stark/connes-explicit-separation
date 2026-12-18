@@ -1,9 +1,12 @@
+module
+
 /-
 Copyright: lean-mipstar project.
 -/
-import Mathlib
-import LeanMipstar.Game.Basic
+public import Mathlib
+public import LeanMipstar.Game.Basic
 
+@[expose] public section
 /-!
 # The detyping lemma (paper lines 4822–5023, `\label{lem:detyping-verifiers}`)
 
@@ -73,7 +76,7 @@ noncomputable def povmPush (f : A → B) (P : POVM A ι) : POVM B ι where
     · exact PosSemidef.zero
   sum_eq_one := by
     rw [Finset.sum_comm]
-    simp only [Finset.sum_ite_eq, mem_univ, if_true]
+    simp only [Finset.sum_ite_eq, mem_univ, ite_true]
     exact P.sum_eq_one
 
 theorem povmPush_E (f : A → B) (P : POVM A ι) (b : B) :
@@ -188,8 +191,8 @@ variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B] {κ : Type*} [Fin
 
 theorem povmPush_E_of_inj {f : A → B} (hf : Function.Injective f) (P : POVM A κ) (a : A) :
     (povmPush f P).E (f a) = P.E a := by
-  rw [povmPush_E, Finset.sum_eq_single a (fun b _ hb => if_neg (hf.ne hb))
-    (fun h => absurd (mem_univ a) h), if_pos rfl]
+  rw [povmPush_E, Finset.sum_eq_single a (fun b _ hb => ite_eq_right (hf.ne hb))
+    (fun h => absurd (mem_univ a) h), ite_eq_left rfl]
 
 theorem povmPush_E_cases {f : A → B} (hf : Function.Injective f) (P : POVM A κ) (b : B) :
     (povmPush f P).E b = 0 ∨ ∃ a, (povmPush f P).E b = P.E a := by
@@ -197,7 +200,7 @@ theorem povmPush_E_cases {f : A → B} (hf : Function.Injective f) (P : POVM A �
   · obtain ⟨a, rfl⟩ := hb
     exact Or.inr ⟨a, povmPush_E_of_inj hf P a⟩
   · push_neg at hb
-    exact Or.inl (sum_eq_zero fun a _ => if_neg (hb a))
+    exact Or.inl (sum_eq_zero fun a _ => ite_eq_right (hb a))
 
 theorem povmPush_isProjective {f : A → B} (hf : Function.Injective f) {P : POVM A κ}
     (hP : P.IsProjective) : (povmPush f P).IsProjective := by

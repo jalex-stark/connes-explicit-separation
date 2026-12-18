@@ -16,7 +16,7 @@ for the original tuple has the same variance and a stronger obstruction.
 @[expose] public section
 namespace MIPStar.Connes.Layered
 
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

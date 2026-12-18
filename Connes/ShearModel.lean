@@ -1,5 +1,8 @@
-import Connes.Shift
+module
 
+public import Connes.Shift
+
+@[expose] public section
 /-! Verifying GYZ's 48-generator presentation, arXiv:2610.10248v2 §3.
 The ambient group here consists of additive automorphisms of V. -/
 namespace MIPStar.ConnesModel

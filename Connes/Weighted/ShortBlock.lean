@@ -1,8 +1,11 @@
-import Connes.Weighted.Timing
+module
 
+public import Connes.Weighted.Timing
+
+@[expose] public section
 /-! Relative gain at the shorter heat time, for a variable exponent. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k m : ℕ} [NeZero d] {a : ℝ} {B : Base d} {X : CMatrix d}
 

@@ -1,10 +1,13 @@
-import Connes.Weighted.MatrixWindow
-import Connes.CrownWeak
+module
 
+public import Connes.Weighted.MatrixWindow
+public import Connes.CrownWeak
+
+@[expose] public section
 /-! A cut in the middle third with movement and energy controlled
 by the comparison projection. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h : ℕ} [NeZero h] {X P : CMatrix d} {r s : ℝ}

@@ -1,6 +1,9 @@
-import Connes.DoubleRestore
-import Connes.DuoNaimark
+module
 
+public import Connes.DoubleRestore
+public import Connes.DuoNaimark
+
+@[expose] public section
 /-! DOUBLE §3. Forty additional bits above the old trial tolerance
 suffice. This estimate holds for arbitrary readouts on each side. -/
 namespace MIPStar.Connes.Double

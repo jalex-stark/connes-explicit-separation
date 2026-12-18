@@ -1,9 +1,12 @@
-import Connes.Weighted.Itinerary
+module
 
+public import Connes.Weighted.Itinerary
+
+@[expose] public section
 /-! Sum of the price functionals on all trajectories. A single bound
 on this functional pays for all future comparisons. -/
 namespace MIPStar.Connes.Weighted
-open Crown AltPort Finset
+open Crown ThomGame.Analysis Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 noncomputable section

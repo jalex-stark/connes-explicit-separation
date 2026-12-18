@@ -1,13 +1,16 @@
-import Connes.Restack.Blocks
-import Connes.Restack.Change
+module
 
+public import Connes.Restack.Blocks
+public import Connes.Restack.Change
+
+@[expose] public section
 /-! FINITE2 §5. Embed into the amplified action and compress back.
 Both directions cost at most 2⁻¹⁶⁵ on square root energy, including the
 change of tuple, uniformly on operator contractions. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Twins (Full liftAction contract_product contract_adjoint hs_right hs_left energy_sandwich
   energy_adjoint)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder

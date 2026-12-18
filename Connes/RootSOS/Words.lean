@@ -1,6 +1,9 @@
-import Connes.RootSOS.Costs
-import Mathlib.Algebra.BigOperators.Group.List.Basic
+module
 
+public import Connes.RootSOS.Costs
+public import Mathlib.Algebra.BigOperators.Group.List.Basic
+
+@[expose] public section
 /-! KAZHDAN.md §2, soundness of the bounded area checker. A step inserts
 a cyclically shifted signed relator in either direction, then freely cancels.
 Only successful paths matter. We assume no completeness of a word algorithm. -/

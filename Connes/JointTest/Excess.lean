@@ -1,11 +1,14 @@
-import Connes.JointTest.Select
+module
 
+public import Connes.JointTest.Select
+
+@[expose] public section
 /-! The signed excess of CommonCut with the joint projection test.
 Replacing 2³² by 2³⁰ on diluted energy saves a factor sixteen after
 the squared-level integration and Young estimate. -/
 namespace MIPStar.Connes.JointTest
 open CommonCut (Route Schedule First excess excess_apply)
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open FaceTest (integrated)
 open Wide (outside outside_proj)
 open Refine (Channel)

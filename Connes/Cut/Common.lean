@@ -1,6 +1,9 @@
-import Connes.Cut.Count
-import GaoYuZhi.Interface
+module
 
+public import Connes.Cut.Count
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! SQUARES §4, a common cut with a single budget including all names and rows.
 The selection argument adapts GYZ, commit
 714041680d5a7125d0f475d63241e433fce65713, ThomGame/Analysis/
@@ -9,7 +12,7 @@ We keep the sum of the costs and include the case of zero error. -/
 
 namespace MIPStar.Connes.Cut
 
-open AltPort Matrix MeasureTheory Finset
+open ThomGame.Analysis Matrix MeasureTheory Finset
 open Set (Ioi)
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 

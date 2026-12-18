@@ -1,13 +1,16 @@
-import Connes.TightCharge.Rate
-import Connes.TightCharge.Hard
-import Connes.Layered.Dilute
-import Connes.TightCharge.One
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
+module
 
+public import Connes.TightCharge.Rate
+public import Connes.TightCharge.Hard
+public import Connes.Layered.Dilute
+public import Connes.TightCharge.One
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Four corrections in / near the domain of the original projection
 
@@ -19,7 +22,7 @@ Otherwise the new energy is at most one sixteenth of the old energy.
 
 namespace MIPStar.Connes.TightCharge
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Layered (dilute energy envelope envelope_step envelope_mono)
 open SixRepair (sum_distance)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

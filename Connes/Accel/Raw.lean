@@ -1,11 +1,14 @@
-import Connes.Weighted.Source
+module
 
+public import Connes.Weighted.Source
+
+@[expose] public section
 /-! Separate the generator displacements from the larger errors of
 derived words. This is needed for the long right-weighted section
 identities in the characteristic-19 calculation. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted ConnesSeven FiveSharp
+open ThomGame.Analysis Crown Weighted ConnesSeven FiveSharp
 variable {d : ℕ} {D : CMatrix d} {ε α β : ℝ}
   {x x' y y' : UnitaryMatrix d}
 

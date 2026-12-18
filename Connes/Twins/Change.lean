@@ -1,14 +1,17 @@
-import Connes.Twins.Product
-import Connes.Stack.Interface
-import Connes.Stack.Edit
+module
 
+public import Connes.Twins.Product
+public import Connes.Stack.Interface
+public import Connes.Stack.Edit
+
+@[expose] public section
 /-! FINITE2 §5. Treat the change of tuple as an intertwining problem
 with the identity as the map. This preserves the coefficient one on
 the square root of the input energy. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix Stack Cover
+open ThomGame.Analysis Matrix Stack Cover
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ} {U : Fin h → UnitaryMatrix d} {C : OverlapCover U n}

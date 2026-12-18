@@ -1,9 +1,12 @@
-import Connes.SchurCut.Launch
-import Connes.SlopeCut.Matrix
+module
 
+public import Connes.SchurCut.Launch
+public import Connes.SlopeCut.Matrix
+
+@[expose] public section
 /-! The sum of widths controls growth through the adjoint relation. -/
 namespace MIPStar.Connes.SchurCut
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open HighStart (Stage)
 open SlopeCut (advance)
 open OnePull (propagate)

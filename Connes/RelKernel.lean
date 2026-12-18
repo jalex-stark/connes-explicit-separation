@@ -1,7 +1,10 @@
-import Connes.Circuit
-import Mathlib.Algebra.Group.End
-import Mathlib.Tactic.IntervalCases
+module
 
+public import Connes.Circuit
+public import Mathlib.Algebra.Group.End
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 /-! A kernel checker for products of conjugates of the literal relators from Circuit.lean.
 No table produced outside Lean is trusted by this implication. -/
 namespace MIPStar.ConnesRel
@@ -122,7 +125,7 @@ theorem central (h : Relators l j) (hj : ∀ g : G, j * g = g * j) (hj2 : j*j = 
   have hw : Mark l (if flip then w.reverse else w) j := by
     cases flip
     · exact z
-    · simpa only [inv_eq_of_mul_eq_one_right hj2] using z.rev h
+    · simpa only [ite_true, inv_eq_of_mul_eq_one_right hj2] using z.rev h
   simpa only [MulAut.conj_apply, ← hj, mul_assoc, mul_inv_cancel, mul_one] using
     (token l c).ad h hw
 

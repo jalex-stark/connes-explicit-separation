@@ -1,10 +1,13 @@
-import Connes.SquareRect
+module
 
+public import Connes.SquareRect
+
+@[expose] public section
 /-! SQUARES `3.1 and 3.4. Right factors are passed to the opposite side
 only with a proved mirror estimate. Endpoints of a step may differ. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 noncomputable section
 variable {d k : ℕ} {a b : ℝ} {X Y Z : Rect d k} {u v w : U d} {s t : U k}
 

@@ -1,9 +1,12 @@
-import Mathlib
-import LeanMipstar.Game.Defs
-import LeanMipstar.Game.Basic
-import LeanMipstar.Spatial.Tensor
-import LeanMipstar.Game.Valid
+module
 
+public import Mathlib
+public import LeanMipstar.Game.Defs
+public import LeanMipstar.Game.Basic
+public import LeanMipstar.Spatial.Tensor
+public import LeanMipstar.Game.Valid
+
+@[expose] public section
 /-!
 # Conjugate-linear slices of a bipartite state
 

@@ -1,9 +1,12 @@
-import Connes.Accel.Raw
+module
 
+public import Connes.Accel.Raw
+
+@[expose] public section
 /-! Displacements and cyclic rotations at their actual input scales. -/
 namespace MIPStar.Connes.Accel.Raw
 
-open Weighted AltPort ConnesSeven Crown
+open Weighted ThomGame.Analysis ConnesSeven Crown
 
 variable {d : ℕ} {D : CMatrix d} {ε : ℝ} {B : Base d} (h : Raw B D ε)
 include h

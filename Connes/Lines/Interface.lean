@@ -1,11 +1,14 @@
-import Connes.Move.Scale
-import Connes.Twins.Interface
-import Connes.GyzInterface
+module
 
+public import Connes.Move.Scale
+public import Connes.Twins.Interface
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. Reconstruction on the larger matrix space. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 
 /-- Target form of (20), with the original trace denominator d. -/

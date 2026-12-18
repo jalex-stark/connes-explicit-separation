@@ -1,13 +1,16 @@
-import Connes.Stack.Column
-import Connes.Refine.Interface
-import Connes.GyzInterface
+module
 
+public import Connes.Stack.Column
+public import Connes.Refine.Interface
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §§4–5. Output of the stacking and pruning argument. Normalized
 rectangular estimates all use d, including the edit on the m-dimensional space. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Stack (Column)
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 

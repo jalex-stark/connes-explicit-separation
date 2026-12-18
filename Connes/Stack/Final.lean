@@ -1,14 +1,17 @@
-import Connes.Stack.Build
-import Connes.Stack.Cutoff
-import Connes.Stack.Prune
-import Connes.Stack.Edit
+module
 
+public import Connes.Stack.Build
+public import Connes.Stack.Cutoff
+public import Connes.Stack.Prune
+public import Connes.Stack.Edit
+
+@[expose] public section
 /-! FINITE2 §§4–5. From an overlap cover to the cut, pruned, doubled
 tuple, its scalar-gap partition and the original inclusion maps. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Cover
+open ThomGame.Analysis Matrix Cover
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d m n h : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}

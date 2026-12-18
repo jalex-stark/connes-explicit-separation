@@ -1,8 +1,11 @@
-import Connes.Accel.Moves
+module
 
+public import Connes.Accel.Moves
+
+@[expose] public section
 /-! Signed shear relators at the distinct input tolerances. -/
 namespace MIPStar.Connes.Accel.Raw
-open AltPort Crown ConnesSeven Weighted FiveSharp
+open ThomGame.Analysis Crown ConnesSeven Weighted FiveSharp
 variable {B : Base d} (h : Raw B D ε)
 include h
 

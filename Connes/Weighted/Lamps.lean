@@ -1,12 +1,15 @@
-import Connes.Weighted.Moves
+module
 
+public import Connes.Weighted.Moves
+
+@[expose] public section
 /-! Weighted form of the rotations and the ten unordered lamp pairs of
 CrownPairs.lean. After this step the five-power gap uses only the
 right-weighted section tests of FiveSharp. -/
 
 namespace MIPStar.Connes.Weighted
 
-open Crown ConnesSeven AltPort FiveSharp
+open Crown ConnesSeven ThomGame.Analysis FiveSharp
 
 variable {d : ℕ} {D : CMatrix d} {x y r x' y' : UnitaryMatrix d} {ε α β : ℝ}
 

@@ -1,6 +1,9 @@
-import Connes.Block.Norm
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
+module
 
+public import Connes.Block.Norm
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
+
+@[expose] public section
 /-! The real trace projection and its two contraction properties, NORMALIZATION.md §6.1.
 The negative-part proof uses the same test as the GYZ supplement
 (ThomGame/Analysis/MatrixConditionalExpectation.lean), over the real trace pairing. -/

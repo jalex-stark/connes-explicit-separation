@@ -1,6 +1,9 @@
-import Connes.LiftCut.Embed
-import Connes.LiftCut.Support
+module
 
+public import Connes.LiftCut.Embed
+public import Connes.LiftCut.Support
+
+@[expose] public section
 /-!
 # Locate the polar support in the recovered algebra
 
@@ -11,7 +14,7 @@ energy of a discontinuous function of the physical modulus.
 -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

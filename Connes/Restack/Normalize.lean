@@ -1,12 +1,15 @@
-import Connes.Twins.Normalize
-import Connes.Restack.Stacked
+module
 
+public import Connes.Twins.Normalize
+public import Connes.Restack.Stacked
+
+@[expose] public section
 /-! FINITE2 §5. Conversion between the two normalizations of condition
 (16) using the actual trace coverage of the stacked partial isometry. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Refine
+open ThomGame.Analysis Matrix Refine
 open Twins (scale_hs scale_root)
 open Stack (dimension_lower)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder

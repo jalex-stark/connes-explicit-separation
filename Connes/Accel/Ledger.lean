@@ -1,12 +1,15 @@
-import Connes.Weighted.Block
-import Connes.Accel.Fee
+module
 
+public import Connes.Weighted.Block
+public import Connes.Accel.Fee
+
+@[expose] public section
 /-! Keep the score cost on each heat path. Restriction to future
 blocks and recutting preserve this bound independently of the number
 of intermediate matrices. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted Finset
+open ThomGame.Analysis Crown Weighted Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k i : ℕ} {B : Base d} {X Y : CMatrix d} {e : ℝ}

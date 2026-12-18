@@ -1,11 +1,14 @@
-import Connes.Accel.Base
-import Connes.Weighted.Block
+module
 
+public import Connes.Accel.Base
+public import Connes.Weighted.Block
+
+@[expose] public section
 /-! Weighted sharp heat estimates, using the two lists of local
 relations at each matrix to invoke the two pointwise gaps. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k m : ℕ} {B : Base d} {X : CMatrix d} {a : ℝ}
 

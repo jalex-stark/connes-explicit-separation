@@ -1,11 +1,14 @@
-import Connes.ClipHalf
-import Connes.ClipTurn
+module
 
+public import Connes.ClipHalf
+public import Connes.ClipTurn
+
+@[expose] public section
 /-! CLIP §2. A ternary split reports a second binary sign when
 the first test succeeds. On the other branch the sign is unknown. -/
 namespace MIPStar.Connes.Clip
 
-open AltPort Matrix Square Trit
+open ThomGame.Analysis Matrix Square Trit
 noncomputable section
 variable {d k : ℕ} {δ : ℝ} {T : Rect d k} {P Q : M d} {A B : M k}
 

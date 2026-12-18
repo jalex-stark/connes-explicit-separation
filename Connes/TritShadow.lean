@@ -1,6 +1,9 @@
-import Connes.TritGame
-import Connes.Win.Main
+module
 
+public import Connes.TritGame
+public import Connes.Win.Main
+
+@[expose] public section
 /-! TRIT §5. Alice can also measure a copy of Bob's column. Their
 labels agree on the state. Reading just a physical side remains consistent
 even if the potentials on that matching have changed. -/

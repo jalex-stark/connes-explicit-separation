@@ -1,11 +1,14 @@
-import Connes.Stack.Column
+module
 
+public import Connes.Stack.Column
+
+@[expose] public section
 /-! FINITE2 §5. Converting between trace normalized by d and by m. Multiplying
 the energy by its denominator removes the normalization. -/
 
 namespace MIPStar.Connes.Stack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ}

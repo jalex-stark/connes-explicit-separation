@@ -1,6 +1,9 @@
-import Connes.TritAnswer
-import Connes.TritChoice
+module
 
+public import Connes.TritAnswer
+public import Connes.TritChoice
+
+@[expose] public section
 /-! TRIT §3. A binary answer agreeing with one of three alternatives
 transports its projection across the state. The cost is three amplitudes. -/
 namespace MIPStar.Connes.Trit
@@ -28,10 +31,10 @@ theorem coincide (P : Obs d) (Q : Obs k) (i : J) (j : K)
   have t (a : J) : Close δ (if a = i then face P a*T else 0) (face P a*T*reply Q j) := by
     by_cases e : a = i
     · have r := h a (opp j) (fun g => diff j (g.mpr e))
-      rw [if_pos e,Close]
+      rw [ite_eq_left e,Close]
       rw [reply,pick_other,Matrix.mul_sub,Matrix.mul_one] at r
       exact r
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       apply Close.symm
       rw [Close,sub_zero]
       exact h a j (fun g => e (g.mp rfl))

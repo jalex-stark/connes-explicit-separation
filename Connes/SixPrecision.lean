@@ -1,22 +1,25 @@
-import Connes.SixGate
-import Connes.Weighted.Itinerary
-import Connes.Weighted.Propagate
-import Connes.Accel.SumPath
-import Connes.Accel.Base
-import Connes.Weighted.Advance
-import Connes.Accel.Sharp
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
-import Connes.Accel.Six
-import Connes.Refine.Reconstruct
-import Connes.Ease.Main
+module
 
+public import Connes.SixGate
+public import Connes.Weighted.Itinerary
+public import Connes.Weighted.Propagate
+public import Connes.Accel.SumPath
+public import Connes.Accel.Base
+public import Connes.Weighted.Advance
+public import Connes.Accel.Sharp
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+public import Connes.Accel.Six
+public import Connes.Refine.Reconstruct
+public import Connes.Ease.Main
+
+@[expose] public section
 /-! RELATIVE §6. Couple the refined overlap estimate to the two different
 errors of the transported algebra. Both reconstructions use the same
 additional dimension. Only one weak estimate is needed on the lamp. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 
 /-- Reconstruction on the smaller padded dimension. -/

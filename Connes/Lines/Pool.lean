@@ -1,9 +1,12 @@
-import Connes.Lines.Orthogonal
+module
 
+public import Connes.Lines.Orthogonal
+
+@[expose] public section
 /-! FINITE2.md §6. Sum the auxiliary equations and pairing inequalities. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown Finset
+open ThomGame.Analysis Crown Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

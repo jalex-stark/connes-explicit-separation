@@ -1,5 +1,8 @@
-import Mathlib.Algebra.Group.Defs
+module
 
+public import Mathlib.Algebra.Group.Defs
+
+@[expose] public section
 /-! KAZHDAN.md §2. The six-shear relations are indexed by the ordered pairs
 12, 13, 21, 23, 31, 32. There are no torsion relations in this certificate. -/
 

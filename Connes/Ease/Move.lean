@@ -1,10 +1,13 @@
-import Connes.Ease.Prepare
-import Connes.Ease.Regular
+module
 
+public import Connes.Ease.Prepare
+public import Connes.Ease.Regular
+
+@[expose] public section
 /-! Transfer from the stacked algebra to a common padded dimension, FINITE2.md §7. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 /-- The two tests (20) and the intertwiner bounds (17) imply regularity on

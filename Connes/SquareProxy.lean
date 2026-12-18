@@ -1,10 +1,13 @@
-import Connes.SquarePair
+module
 
+public import Connes.SquarePair
+
+@[expose] public section
 /-! LINEAR §2, equations (1) and (2). The errors at two endpoints are
 intrinsic to one Bob side and can be paid using different gates. -/
 namespace MIPStar.Connes.Square.Magic
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 variable {d k : ℕ} {ε a b : ℝ} {T : Rect d k} {i j l : I}
   {x y : U d} {s t : U k}

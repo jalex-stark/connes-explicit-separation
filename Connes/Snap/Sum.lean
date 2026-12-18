@@ -1,9 +1,12 @@
-import Connes.ShortBand.Global
+module
 
+public import Connes.ShortBand.Global
+
+@[expose] public section
 /-! The short-energy form is additive across supported rectangles. -/
 namespace MIPStar.Connes.Snap
-open AltPort ShortBand Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis ShortBand Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

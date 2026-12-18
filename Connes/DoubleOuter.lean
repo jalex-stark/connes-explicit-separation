@@ -1,5 +1,8 @@
-import Connes.DoubleLoss
+module
 
+public import Connes.DoubleLoss
+
+@[expose] public section
 /-! DOUBLE §1. The first lift transports any pair of inner events.
 The inner tests at this stage apply only along outer edges. -/
 namespace MIPStar.Connes.Double

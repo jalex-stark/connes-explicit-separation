@@ -1,6 +1,9 @@
-import Connes.CrestDelta
-import Connes.SquareBudget
+module
 
+public import Connes.CrestDelta
+public import Connes.SquareBudget
+
+@[expose] public section
 /-! CREST §2. Use the actual number of comparisons of each occurrence.
 Pay for each unchanged right factor twice. -/
 namespace MIPStar.Connes.Crest

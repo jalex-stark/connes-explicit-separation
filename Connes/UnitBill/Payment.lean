@@ -1,9 +1,12 @@
-import Connes.UnitBill.Double
+module
 
+public import Connes.UnitBill.Double
+
+@[expose] public section
 /-! Test both penalties against the true subpartition of softly
 truncated weights. The common penalty costs its trace only once. -/
 namespace MIPStar.Connes.UnitBill
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel cap)
 open Occupied (W W_pos W_le)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

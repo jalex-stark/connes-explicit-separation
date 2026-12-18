@@ -1,6 +1,9 @@
-import Connes.ClipSound
-import Connes.ClipPerfect
+module
 
+public import Connes.ClipSound
+public import Connes.ClipPerfect
+
+@[expose] public section
 /-! CLIP §5. Bound memory in kernel reduction by checking lists in pieces. -/
 namespace MIPStar.Connes.Clip
 

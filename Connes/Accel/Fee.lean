@@ -1,12 +1,15 @@
-import Connes.Accel.Score
-import Connes.Accel.SharpCharge
+module
 
+public import Connes.Accel.Score
+public import Connes.Accel.SharpCharge
+
+@[expose] public section
 /-! Sum the two weighted gap estimates along all future blocks.
 The count only includes intermediate matrices, since the test measure
 at each one has total mass at most 11. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted Finset
+open ThomGame.Analysis Crown Weighted Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k : ℕ} {X D : CMatrix d} {B : Base d} {e θ : ℝ}

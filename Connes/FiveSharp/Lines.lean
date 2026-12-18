@@ -1,5 +1,8 @@
-import Connes.FiveSharp.Young
+module
 
+public import Connes.FiveSharp.Young
+
+@[expose] public section
 /-!
 # A cyclic energy compared with its exact grid displacement
 
@@ -10,7 +13,7 @@ This identity is used before taking any average over powers or over lines.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort
+open Crown Crown.Grid ThomGame.Analysis
 noncomputable section
 
 variable {d : ℕ} {X : CMatrix d} {e : ℝ}

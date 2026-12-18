@@ -1,5 +1,8 @@
-import Connes.DoubleRules
+module
 
+public import Connes.DoubleRules
+
+@[expose] public section
 /-! DOUBLE §3. A row may occur at many slots. Any departure
 from its designated slot requires a common equality test. -/
 namespace MIPStar.Connes.Double

@@ -1,5 +1,8 @@
-import Connes.SquareLink
+module
 
+public import Connes.SquareLink
+
+@[expose] public section
 /-! LINEAR §2. A telescoping walk pays the mirror costs of the
 unchanged suffix, once in each direction. -/
 namespace MIPStar.Connes.Square.Trial

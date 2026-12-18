@@ -1,5 +1,8 @@
-import Connes.ShortPole.Product
+module
 
+public import Connes.ShortPole.Product
+
+@[expose] public section
 /-!
 # Classification at the shorter mixing time
 
@@ -10,8 +13,8 @@ least half its mass in energy.
 -/
 namespace MIPStar.Connes.ShortPole
 
-open AltPort Bands
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Bands
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

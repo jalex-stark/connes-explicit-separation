@@ -1,11 +1,14 @@
-import Connes.Bands.Links
+module
 
+public import Connes.Bands.Links
+
+@[expose] public section
 /-! Each compressed matrix entry has almost the full source mass.
 All errors in the estimate are local to the two vertices. -/
 namespace MIPStar.Connes.Bands
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} {I : Type} [Fintype I] [DecidableEq I]
@@ -23,8 +26,8 @@ theorem overlap {P Q E : CMatrix m}
     (Complex.nonneg_iff.mp (normalizedTrace_mul_nonneg _ _
       (sub_nonneg.mpr hl) (sub_nonneg.mpr hr))).1
   rw [sub_mul,mul_sub,mul_sub,he.isIdempotentElem.eq,
-    (projection_le_iff_mul_eq_right hq he).mp hr,
-    (projection_le_iff_mul_eq_left hp he).mp hl,subtract,subtract,subtract] at h
+    (IsStarProjection.le_iff_mul_eq_right hq he).mp hr,
+    (IsStarProjection.le_iff_mul_eq_left hp he).mp hl,subtract,subtract,subtract] at h
   linarith only [h]
 
 theorem gram_product (X Y : CMatrix m) :

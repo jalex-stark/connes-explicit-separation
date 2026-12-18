@@ -1,11 +1,14 @@
-import Connes.ResetSigned
-import Connes.GyzInterface
+module
 
+public import Connes.ResetSigned
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! RESET §2. Lift the finite scalar average to an arbitrary corner.
 The lift also works on the zero projection. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
+open Matrix Finset ThomGame.Analysis
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 variable {m : ℕ} {E : CMatrix m}

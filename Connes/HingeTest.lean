@@ -1,11 +1,14 @@
-import Connes.Accel.Ledger
-import Connes.Accel.SumPath
+module
 
+public import Connes.Accel.Ledger
+public import Connes.Accel.SumPath
+
+@[expose] public section
 /-! HINGE §2. Add the four translated heat starts to the observations
 made at the block boundaries. They are needed for the second argument
 of the positive form. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted Finset Accel
+open ThomGame.Analysis Crown Weighted Finset Accel
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d n k i : ℕ} {X D : CMatrix d} {B : Base d} {q : ℝ}

@@ -1,5 +1,8 @@
-import Connes.Amplify.Product
+module
 
+public import Connes.Amplify.Product
+
+@[expose] public section
 /-! MUX §9. In the second tensor factor each player can choose a
 measurement as a function of that player's first answer. This extends
 Amplify.Tensor and Amplify.Product to local conditioning. -/
@@ -23,9 +26,9 @@ theorem adapted_sum {I J : Type} [Fintype I] [Fintype J]
   | h0 => simp
   | ha u v hu hv => rw [map_add,map_add,hu,hv]
   | ht x y =>
-    have hx : ∑ i, p i x = x := by rw [← ContinuousLinearMap.sum_apply,hp]; rfl
-    have hy (i) : ∑ j, q i j y = y := by rw [← ContinuousLinearMap.sum_apply,hq]; rfl
-    simp only [ContinuousLinearMap.sum_apply,pure_apply,one_apply]
+    have hx : ∑ i, p i x = x := by rw [← _root_.sum_apply,hp]; rfl
+    have hy (i) : ∑ j, q i j y = y := by rw [← _root_.sum_apply,hq]; rfl
+    simp only [_root_.sum_apply,pure_apply,one_apply]
     have v (i : I) : ∑ j, pureVec (p i x) (q i j y) = pureVec (p i x) y :=
       (map_sum (insertR (p i x)) (fun j => q i j y) Finset.univ).symm.trans
         (congrArg (insertR (p i x)) (hy i))

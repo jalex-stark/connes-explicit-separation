@@ -1,8 +1,11 @@
-import Connes.WideCell
+module
 
+public import Connes.WideCell
+
+@[expose] public section
 /-! DUO §1. Polar preparation of both rows away from the initial measurement. -/
 namespace MIPStar.Connes.Wide
-open Square AltPort Matrix Finset
+open Square ThomGame.Analysis Matrix Finset
 open Win (gray)
 open Nine (start seed stay round_left)
 noncomputable section

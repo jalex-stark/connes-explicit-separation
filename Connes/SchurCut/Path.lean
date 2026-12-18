@@ -1,9 +1,12 @@
-import Connes.SlopeCut.Advance
+module
 
+public import Connes.SlopeCut.Advance
+
+@[expose] public section
 /-! Explicit data for an initial cut paid for by the shared marker,
 followed by forward cuts at a fixed final growth bound. -/
 namespace MIPStar.Connes.SchurCut
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open Climb (imageBound row)
 
 open HighStart (Launch)

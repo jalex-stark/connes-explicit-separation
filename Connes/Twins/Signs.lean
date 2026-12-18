@@ -1,5 +1,8 @@
-import GaoYuZhi.Interface
+module
 
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2 §5. Two independent sign averages and the scaled unit-ball
 hypothesis. The single sign calculation extends the arguments of GYZ
 714041680d5a7125d0f475d63241e433fce65713, ThomGame/Analysis/
@@ -7,7 +10,7 @@ MatrixOrthogonalFamilyBounds.lean to any bounded signed family. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped BigOperators Matrix.Norms.L2Operator
 
 variable {d n h : ℕ} {U : Fin h → UnitaryMatrix d} {T : CMatrix d →ₗ[ℂ] CMatrix d}

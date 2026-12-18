@@ -1,10 +1,13 @@
-import Connes.Weighted.Project
-import Connes.Weighted.Repeat
-import Connes.Weighted.Weight
+module
 
+public import Connes.Weighted.Project
+public import Connes.Weighted.Repeat
+public import Connes.Weighted.Weight
+
+@[expose] public section
 /-! Quantitative weighted extraction for the signed circuit. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix FiveSharp
+open ThomGame.Analysis Crown Matrix FiveSharp
 variable {d k : ℕ} [NeZero d]
 
 theorem Corner.project_six {B : Base d} {P : CMatrix d} (h : Corner B P) :

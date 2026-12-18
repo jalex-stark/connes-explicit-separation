@@ -1,5 +1,8 @@
-import Connes.SquareRays
+module
 
+public import Connes.SquareRays
+
+@[expose] public section
 /-! LINEAR §2. Link orientation copies using a common endpoint or an
 identity test. Transport the representative on Alice's side by comparing
 its actions to Bob's oriented mirrors. -/

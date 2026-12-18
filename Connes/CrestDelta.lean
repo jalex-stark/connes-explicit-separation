@@ -1,5 +1,8 @@
-import Connes.SquareMate
+module
 
+public import Connes.SquareMate
+
+@[expose] public section
 /-! CREST §2. Budgeted algebra on the vector before cutting. A right
 factor costs twice its mirror error. Left multiplication is free. -/
 namespace MIPStar.Connes.Crest

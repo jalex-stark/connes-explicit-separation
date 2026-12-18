@@ -1,12 +1,15 @@
-import Connes.Twins.Blocks
-import Connes.Restack.Rows
+module
 
+public import Connes.Twins.Blocks
+public import Connes.Restack.Rows
+
+@[expose] public section
 /-! FINITE2 §5. The sum of energies over all rectangles is exactly the
 energy for the amplified action. Every norm uses the original denominator d. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Finset Refine
+open ThomGame.Analysis Matrix Finset Refine
 open Twins (liftAction amp norm_blocks energy_blocks block_sub block_amp two_signs)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 

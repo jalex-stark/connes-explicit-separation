@@ -11,7 +11,7 @@ absolute displacement allowance is increased to 2^16 times t. -/
 @[expose] public section
 namespace MIPStar.Connes.TightCharge
 
-open AltPort
+open ThomGame.Analysis
 open Pulse (Profile map_le choose_cut profile variance_nonneg round_le)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

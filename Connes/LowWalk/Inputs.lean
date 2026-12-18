@@ -1,10 +1,13 @@
-import Connes.Inset.Return
-import Connes.ThermalPotential
+module
 
+public import Connes.Inset.Return
+public import Connes.ThermalPotential
+
+@[expose] public section
 /-! The only smoother data needed for the auxiliary orbit walk. -/
 namespace MIPStar.Connes.LowWalk
 
-open Crown AltPort Weighted
+open Crown ThomGame.Analysis Weighted
 noncomputable section
 variable {d : ℕ} {δ β : ℝ}
 

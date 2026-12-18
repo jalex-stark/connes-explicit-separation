@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-! Scalar estimates for the reverse direction of NORMALIZATION.md, §6.
 The centring constant is chosen for zero mean. No bound on the heights is needed. -/
 namespace MIPStar.ConnesDrift

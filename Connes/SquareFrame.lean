@@ -1,5 +1,8 @@
-import Connes.SquarePhase
+module
 
+public import Connes.SquarePhase
+
+@[expose] public section
 /-! SQUARES §3.1. The four shifts form an exact action, independent of
 the state. Their signs on the first-row coordinates are approximate. -/
 namespace MIPStar.Connes.Square

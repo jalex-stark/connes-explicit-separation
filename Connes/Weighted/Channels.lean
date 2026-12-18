@@ -1,10 +1,13 @@
-import Connes.Weighted.Local
+module
 
+public import Connes.Weighted.Local
+
+@[expose] public section
 /-! All intermediate maps are positive unital contractions. Work with
 linear maps to sum price functionals before selecting a corner. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,9 +1,12 @@
-import Connes.HingePath
+module
 
+public import Connes.HingePath
+
+@[expose] public section
 /-! HINGE §1. A uniform endpoint estimate from the second three
 quarters of an inhomogeneous path. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Heat Accel Weighted Finset
+open ThomGame.Analysis Crown Heat Accel Weighted Finset
 variable {d h n : ℕ} [NeZero d] [NeZero h]
   {U : Fin h → UnitaryMatrix d} {X : CMatrix d} {f : ℕ → ℝ}
 

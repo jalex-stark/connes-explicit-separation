@@ -15,8 +15,8 @@ test rank. The argument uses the minimum-rank theorem of Gao–Yu–Zhi.
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort Cover
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Cover
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h n : ℕ}
 set_option exponentiation.threshold 2048

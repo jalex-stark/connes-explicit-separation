@@ -1,9 +1,12 @@
-import Connes.HighClip.Saturate
+module
 
+public import Connes.HighClip.Saturate
+
+@[expose] public section
 /-! A large isometric input space gives a large final projection.
 The column modulus equals one on this entire final projection. -/
 namespace MIPStar.Connes.HighClip
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open LiftCut (radius radius_nonneg cancel pair)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

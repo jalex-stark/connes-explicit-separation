@@ -1,5 +1,8 @@
-import Connes.SquarePath
+module
 
+public import Connes.SquarePath
+
+@[expose] public section
 /-! LINEAR §2. Work at one fixed unnormalized corner. Products in a
 gate telescope exactly. A mirror depends only on the oriented Bob side. -/
 namespace MIPStar.Connes.Square.Trial

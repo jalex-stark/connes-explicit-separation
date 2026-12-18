@@ -1,12 +1,15 @@
-import Connes.ResetCorner
-import Connes.GyzInterface
-import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+module
 
+public import Connes.ResetCorner
+public import Connes.GyzInterface
+public import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute
+
+@[expose] public section
 /-! RESET §4. Embed a self-adjoint test A as the real part of
 a unitary close in squared norm to the scalar i. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
+open Matrix Finset ThomGame.Analysis
 open scoped MatrixIndexCompat
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section

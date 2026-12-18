@@ -1,10 +1,13 @@
-import Connes.NinePolar
-import Connes.SquareSelector
+module
 
+public import Connes.NinePolar
+public import Connes.SquareSelector
+
+@[expose] public section
 /-! NINE §2. Transport from the origin to every Alice outcome on row one.
 Compressing a nontrivial shift back to the origin costs at most 30. -/
 namespace MIPStar.Connes.Nine
-open Square Win AltPort Matrix Finset
+open Square Win ThomGame.Analysis Matrix Finset
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ} (g : Magic T ε)
 

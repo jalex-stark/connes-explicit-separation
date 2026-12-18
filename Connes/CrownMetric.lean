@@ -1,13 +1,16 @@
-import Connes.AltMarkov
-import Connes.CrownSpec
-import GaoYuZhi.Interface
+module
 
+public import Connes.AltMarkov
+public import Connes.CrownSpec
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! SQUARES §5, FINITE2 §1. The group metric in both conversions is the unsquared
 normalized Hilbert–Schmidt norm. This file also identifies the GYZ and scratch norms. -/
 
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven ConnesRound ConnesALT AltPort Matrix
+open ConnesSeven ConnesRound ConnesALT ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator
 
 noncomputable section

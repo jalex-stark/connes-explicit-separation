@@ -1,6 +1,9 @@
-import Connes.SquareTrial
-import Connes.CrownWitness
+module
 
+public import Connes.SquareTrial
+public import Connes.CrownWitness
+
+@[expose] public section
 /-! A supported four-answer payload allowing rows on either side. -/
 namespace MIPStar.Connes.Weft
 open Square Crown

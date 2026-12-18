@@ -1,10 +1,13 @@
-import Connes.HingeCycle
-import Connes.HingeAccount
+module
 
+public import Connes.HingeCycle
+public import Connes.HingeAccount
+
+@[expose] public section
 /-! HINGE §4. Pass from a positive account to a cycle. The start
 at index one supplies both the endpoint and its four translates. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open Accel (score_lamp score_shear turn_other)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n m k : ℕ} [NeZero d] {a : ℝ} {B : Base d} {Z : CMatrix d}

@@ -1,17 +1,20 @@
-import Connes.Snap.Projection
-import Connes.Padding.Fixed
-import Connes.Padding.Distance
-import Connes.ShortPad.Charge
-import Connes.GyzInterface
-import Connes.ShortPad.Residual
-import Connes.CrownMetric
+module
 
+public import Connes.Snap.Projection
+public import Connes.Padding.Fixed
+public import Connes.Padding.Distance
+public import Connes.ShortPad.Charge
+public import Connes.GyzInterface
+public import Connes.ShortPad.Residual
+public import Connes.CrownMetric
+
+@[expose] public section
 /-! Reverse estimate in the short energy itself. -/
 namespace MIPStar.Connes.Snap
-open AltPort ShortBand
+open ThomGame.Analysis ShortBand
 open Padding (Big pull pull_norm)
 open ShortPad (algebra decompose residual)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]
 variable {t : Data m I} (a : t.Anchor)

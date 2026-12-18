@@ -1,6 +1,9 @@
-import Connes.FiniteSpec
-import Connes.FiniteGrouping
+module
 
+public import Connes.FiniteSpec
+public import Connes.FiniteGrouping
+
+@[expose] public section
 /-! If the two copies agree on the state, every correlation is symmetric.
 This is enough to pass both orientations after arbitrary grouping. -/
 namespace MIPStar.Connes.Sync
@@ -21,13 +24,13 @@ theorem mirror (h : Copies S) (q : Z) (i : I) :
   classical
   calc
     S.alice q i S.ψ = ∑ j, S.alice q i (S.bob q j S.ψ) := by
-      rw [← map_sum,← ContinuousLinearMap.sum_apply,S.bob_sum,ContinuousLinearMap.one_apply]
+      rw [← map_sum,← _root_.sum_apply,S.bob_sum,ContinuousLinearMap.one_apply]
     _ = S.alice q i (S.bob q i S.ψ) :=
       sum_eq_single i (fun j _ e => h q i j e.symm) (fun e => False.elim (e (mem_univ i)))
     _ = ∑ j, S.alice q j (S.bob q i S.ψ) :=
       (sum_eq_single i (fun j _ e => h q j i e) (fun e => False.elim (e (mem_univ i)))).symm
     _ = S.bob q i S.ψ := by
-      rw [← ContinuousLinearMap.sum_apply,S.alice_sum,ContinuousLinearMap.one_apply]
+      rw [← _root_.sum_apply,S.alice_sum,ContinuousLinearMap.one_apply]
 
 theorem same_corr (h : Copies S) (q t : Z) (i j : I) :
     S.corr q t i j = S.corr t q j i := by
@@ -58,7 +61,7 @@ theorem grouped (s : FiniteSpec n m a b X Y) (x : X → Z) (y : Y → Z)
   apply s.perfect (s.group (pull S x y) f g) pos
   intro p q _ u v e
   simp only [CoStrategy.corr,FiniteSpec.group,pull,Equiv.symm_apply_apply,FiniteSpec.collect,
-    ContinuousLinearMap.sum_apply,map_sum,inner_sum,Complex.re_sum]
+    _root_.sum_apply,map_sum,inner_sum,Complex.re_sum]
   refine sum_eq_zero fun i hi => sum_eq_zero fun j hj => ?_
   exact ok _ _ _ _ (by rw [(mem_filter.mp hi).2,(mem_filter.mp hj).2,e])
 

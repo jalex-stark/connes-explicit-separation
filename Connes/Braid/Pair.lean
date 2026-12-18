@@ -1,5 +1,8 @@
-import Connes.Sail.Lift
+module
 
+public import Connes.Sail.Lift
+
+@[expose] public section
 /-! Abstract constraints required of two oppositely oriented
 representations, before applying the row reduction. -/
 namespace MIPStar.Connes.Braid

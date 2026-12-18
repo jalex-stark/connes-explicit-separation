@@ -1,6 +1,9 @@
-import Connes.Refine.Cap
-import Connes.GyzInterface
+module
 
+public import Connes.Refine.Cap
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Two successive thresholds
 
@@ -11,7 +14,7 @@ threshold recovers the desired support exactly.
 -/
 namespace MIPStar.Connes.RootCover
 
-open AltPort
+open ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

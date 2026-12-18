@@ -1,4 +1,8 @@
-import Connes.Stack.Cutoff
+module
+
+public import Connes.Stack.Cutoff
+
+@[expose] public section
 /-! FINITE2 §4, directly selecting a threshold polar factor. We use the
 rectangular coarea estimate on T itself over [3/8,3/4]. Thus the initial
 projection is explicit and the lost mass is controlled by the positive
@@ -6,7 +10,7 @@ part of 1 - Tᴴ T, retaining the original normalization. -/
 
 namespace MIPStar.Connes.Restack
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 set_option exponentiation.threshold 1024

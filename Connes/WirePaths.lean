@@ -1,5 +1,8 @@
-import Connes.WirePlay
+module
 
+public import Connes.WirePlay
+
+@[expose] public section
 /-! WIRE §3. A losing event is a path of three binary projections.
 In each of four components at least one requested sign is wrong. -/
 namespace MIPStar.Connes.Wire

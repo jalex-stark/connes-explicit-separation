@@ -1,11 +1,14 @@
-import Connes.Aperture.Probe
-import Connes.Ramp.Stage
-import Connes.Radius.Coverage
+module
 
+public import Connes.Aperture.Probe
+public import Connes.Ramp.Stage
+public import Connes.Radius.Coverage
+
+@[expose] public section
 /-! Keep the Ramp pullback while tracking a half-identity target. -/
 namespace MIPStar.Connes.HalfStack
 
-open AltPort
+open ThomGame.Analysis
 open Ramp (growth growth_bound missing twice defect movement)
 open Refine (Channel)
 open Aperture (Seed)

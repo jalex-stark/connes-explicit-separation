@@ -1,16 +1,19 @@
-import Connes.SchurCut.Coverage
-import Connes.TracePot.Select
-import Connes.RootFlux.Energy
-import Connes.SingleVar.Scale
-import Connes.JointTest.Seed
+module
 
+public import Connes.SchurCut.Coverage
+public import Connes.TracePot.Select
+public import Connes.RootFlux.Energy
+public import Connes.SingleVar.Scale
+public import Connes.JointTest.Seed
+
+@[expose] public section
 /-!
 The ordinary CommonCut certificate still yields the geometric
 constraints and the initial deficit. Retain a second, sharper, bound
 for the later deficit after a high cut on the smoothed projections.
 -/
 namespace MIPStar.Connes.SchurCut
-open AltPort
+open ThomGame.Analysis
 open SingleVar (weighted)
 open CommonCut (First Route w w_pos bill bill_pos bill_cost)
 open Wide (lam)

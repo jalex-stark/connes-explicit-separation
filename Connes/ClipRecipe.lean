@@ -1,10 +1,13 @@
-import Connes.ClipForbidden
+module
 
+public import Connes.ClipForbidden
+
+@[expose] public section
 /-! CLIP §3. Recovery instructions for old questions. A shared
 test can be read in either order, with either orientation of either bit. -/
 namespace MIPStar.Connes.Clip
 
-open Matrix Square Trit AltPort
+open Matrix Square Trit ThomGame.Analysis
 open scoped MatrixOrder ComplexOrder
 noncomputable section
 variable {d k w l : ℕ} {T : Rect d k} {δ : ℝ} {P : Obs d}

@@ -1,5 +1,8 @@
-import Connes.Block.Stationary
+module
 
+public import Connes.Block.Stationary
+
+@[expose] public section
 /-! Compression and the total second moment in NORMALIZATION.md §6.2.
 A single Pythagorean decomposition pays for both the outside corner and the
 compressed commutator. Thus the bound also improves the constants in (8). -/

@@ -1,10 +1,13 @@
-import Connes.Accel.SharpCharge
-import Connes.Accel.Extract
+module
 
+public import Connes.Accel.SharpCharge
+public import Connes.Accel.Extract
+
+@[expose] public section
 /-! Strong weighted extraction with the sharper initial charge. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted Matrix FiveSharp
+open ThomGame.Analysis Crown Weighted Matrix FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d k m : ℕ} [NeZero d]
 

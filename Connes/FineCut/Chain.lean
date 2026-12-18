@@ -15,7 +15,7 @@ a convergent geometric majorant in Hilbert–Schmidt norm.
 @[expose] public section
 namespace MIPStar.Connes.FineCut
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero h] {U : Fin h → UnitaryMatrix d} {v : ℝ}

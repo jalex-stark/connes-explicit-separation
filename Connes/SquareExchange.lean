@@ -1,5 +1,8 @@
-import Connes.SquareTrial
+module
 
+public import Connes.SquareTrial
+
+@[expose] public section
 /-! LINEAR §2. Uniform exchange at a Bob side, valid for every gate
 testing the side and in either physical orientation. -/
 namespace MIPStar.Connes.Square

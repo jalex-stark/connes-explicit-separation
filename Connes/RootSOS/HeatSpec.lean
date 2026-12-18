@@ -1,6 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.Floor.Ring
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+
+@[expose] public section
 /-! FINITE2 §2. Parameters for the finite powers of ALT's lazy operator. -/
 namespace MIPStar.Connes.RootSOS
 

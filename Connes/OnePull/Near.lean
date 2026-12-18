@@ -1,21 +1,24 @@
-import Connes.OnePull.Direction
-import Connes.FoldBack.Plain
-import Connes.Cooling.Loss
-import Connes.Ramp.Round
-import Connes.Climb.Parameters
-import Connes.HalfStack.Stage
-import Connes.Radius.Coverage
-import Connes.Ramp.Stage
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.FineCut.Coarea
-import Connes.GyzInterface
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
+module
 
+public import Connes.OnePull.Direction
+public import Connes.FoldBack.Plain
+public import Connes.Cooling.Loss
+public import Connes.Ramp.Round
+public import Connes.Climb.Parameters
+public import Connes.HalfStack.Stage
+public import Connes.Radius.Coverage
+public import Connes.Ramp.Stage
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.FineCut.Coarea
+public import Connes.GyzInterface
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+
+@[expose] public section
 /-!
 # A single compression
 
@@ -24,7 +27,7 @@ Write M for the sum of the widths. The final projection Q satisfies
 Schwarz inequality to J Tʲ. This yields a distance of 2√M.
 -/
 namespace MIPStar.Connes.OnePull
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

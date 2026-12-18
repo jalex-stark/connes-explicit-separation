@@ -1,6 +1,9 @@
-import Connes.Stack.Column
-import Connes.Remedy.Weak
+module
 
+public import Connes.Stack.Column
+public import Connes.Remedy.Weak
+
+@[expose] public section
 /-!
 # The original stacked tuple and its independent spectral correction
 
@@ -11,7 +14,7 @@ local scalar gap. All column estimates retain d as denominator.
 
 namespace MIPStar.Connes.HalfStack
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ}

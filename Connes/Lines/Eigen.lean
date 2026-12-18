@@ -1,10 +1,13 @@
-import Connes.Lines.Test
+module
 
+public import Connes.Lines.Test
+
+@[expose] public section
 /-! FINITE2.md §6. For a positive operator, taking repeated squares cannot
 produce new eigendirections above zero. We apply this directly to matrices. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 noncomputable section
 
 variable {m h : ℕ} [NeZero m] (W : Fin h → UnitaryMatrix m)

@@ -1,7 +1,10 @@
-import Connes.CrownExact
-import Connes.CrownWalks
-import Mathlib.GroupTheory.Subgroup.Centralizer
+module
 
+public import Connes.CrownExact
+public import Connes.CrownWalks
+public import Mathlib.GroupTheory.Subgroup.Centralizer
+
+@[expose] public section
 /-! SQUARES §2. Work in the centralizer of the lamp sign to get a group
 in which the sign is central on every element, including unused labels. -/
 namespace MIPStar.Connes.Crown

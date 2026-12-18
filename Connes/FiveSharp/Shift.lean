@@ -1,5 +1,8 @@
-import Connes.FiveSharp.Lines
+module
 
+public import Connes.FiveSharp.Lines
+
+@[expose] public section
 /-!
 # Translation bounds on a single test matrix
 
@@ -10,7 +13,7 @@ an independent use on weighted test matrices.
 
 namespace MIPStar.Connes.FiveSharp
 
-open Crown Crown.Grid AltPort
+open Crown Crown.Grid ThomGame.Analysis
 noncomputable section
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {X : CMatrix d} {e δ : ℝ}

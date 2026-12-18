@@ -1,12 +1,14 @@
-import Connes.ResetCorner
-import Connes.GyzInterface
+module
 
+public import Connes.ResetCorner
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! RESET §5. Simultaneous repair on an arbitrary orthogonal family.
 The auxiliary alphabet is the product of the individual alphabets. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
-open scoped CPCompat
+open Matrix Finset ThomGame.Analysis
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator CStarAlgebra
 noncomputable section
 

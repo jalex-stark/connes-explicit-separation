@@ -1,6 +1,9 @@
-import Connes.ShortLine.Matrix
-import Connes.Snap.Line
+module
 
+public import Connes.ShortLine.Matrix
+public import Connes.Snap.Line
+
+@[expose] public section
 /-!
 # A local estimate for the input itself
 
@@ -9,9 +12,9 @@ Gao–Yu–Zhi Analysis/MatrixALTHighSpectralBounds
 (714041680d5a7125d0f475d63241e433fce65713). No power comparison is needed.
 -/
 namespace MIPStar.Connes.Snap
-open AltPort ShortPole
+open ThomGame.Analysis ShortPole
 open ShortLine (dirichlet)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]
 variable {t : Frame m I} {i j : I} {a r : ℝ} {W : CMatrix m}
@@ -55,7 +58,7 @@ theorem line (hb : Band t i j a) (ha : a ≤ 1/32) (hr : 0 ≤ r)
   have hh : ‖y-P y‖^2 ≤ 8*dirichlet T y + 20*r*‖y‖^2 := by
     by_cases hw : W = 0
     · unfold P
-      rw [matrixRectangleLineProjection_eq_zero _ _ _ hl ht hw,ContinuousLinearMap.zero_apply,sub_zero]
+      rw [matrixRectangleLineProjection_eq_zero _ _ _ hl ht hw,_root_.zero_apply,sub_zero]
       apply small _ hr
       apply symmetric_eigenbasis_norm_le B T hT b he _ (by norm_num)
       intro k

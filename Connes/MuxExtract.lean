@@ -1,15 +1,18 @@
-import Connes.MuxMeasure
-import Connes.SquarePhase
-import Connes.SquareSide
-import Connes.MuxFourier
-import Connes.MuxTrace
-import Connes.SquarePrecision
+module
 
+public import Connes.MuxMeasure
+public import Connes.SquarePhase
+public import Connes.SquareSide
+public import Connes.MuxFourier
+public import Connes.MuxTrace
+public import Connes.SquarePrecision
+
+@[expose] public section
 /-! MUX §6. From a uniform family of amplitude tests to an ordinary
 four-answer trial on a single normalized rectangular state. -/
 namespace MIPStar.Connes.Mux
 
-open Square Win AltPort Matrix
+open Square Win ThomGame.Analysis Matrix
 noncomputable section
 
 def unit (S : Rect d k) := ((size S : ℂ)⁻¹) • S

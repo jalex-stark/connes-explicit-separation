@@ -14,7 +14,7 @@ agrees exactly with the channel variance on the diagonal algebra.
 @[expose] public section
 namespace MIPStar.Connes.Vary
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

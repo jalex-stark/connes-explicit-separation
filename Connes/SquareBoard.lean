@@ -1,5 +1,8 @@
-import Connes.SquareSide
+module
 
+public import Connes.SquareSide
+
+@[expose] public section
 /-! SQUARES §1. A finite game table with separate question indices for
 rows, columns, gates and boxes. All answer bits are computed directly. -/
 namespace MIPStar.Connes.Square

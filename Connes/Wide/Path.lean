@@ -1,15 +1,18 @@
-import Connes.Wide.Candidate
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.GyzInterface
+module
 
+public import Connes.Wide.Candidate
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Use the finite-potential trajectory and telescoping of Gao–Yu–Zhi
 (MatrixALTSelectionTermination and MatrixALTSelectionFamily), now
 starting at zero and with the trace-tested candidates from Candidate. -/
 
 namespace MIPStar.Connes.Wide
 
-open AltPort
+open ThomGame.Analysis
 open Permit (Allowance)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

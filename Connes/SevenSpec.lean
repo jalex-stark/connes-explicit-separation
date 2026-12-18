@@ -1,6 +1,9 @@
-import Mathlib.Algebra.Group.Defs
-import Mathlib.Tactic.Group
+module
 
+public import Mathlib.Algebra.Group.Defs
+public import Mathlib.Tactic.Group
+
+@[expose] public section
 /-! A small hypothesis on groups of unitaries. The deduction of this
 particular hypothesis from the two commutant internalities is in
 KAZHDAN.md, NORMALIZATION.md and SEVEN.md. All letters are arbitrary
@@ -59,7 +62,7 @@ def Normalization (G : Type*) [Group G] : Prop :=
 /-- The order-five constraint as three products. -/
 theorem fifth {a b c : G} (h : a*a = b) (k : b*b = c) (l : c*a = 1) : a^5 = 1 := by
   rw [← k, ← h] at l
-  simpa only [← pow_two, ← pow_mul, ← pow_succ] using l
+  simpa only [← pow_two, ← pow_mul, ← pow_succ] using! l
 
 /-- Two products recover a conjugate. -/
 theorem by_ad {a b c d : G} (h : a*b = d) (k : c*a = d) : c = ad a b := by

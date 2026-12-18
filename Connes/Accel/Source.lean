@@ -1,11 +1,14 @@
-import Connes.Accel.Pairs
-import Connes.Accel.Powers
-import Connes.Accel.Walk
+module
 
+public import Connes.Accel.Pairs
+public import Connes.Accel.Powers
+public import Connes.Accel.Walk
+
+@[expose] public section
 /-! A single tolerance for every test after decoding, measured in
 multiples of the original generator displacement. -/
 namespace MIPStar.Connes.Accel.Raw
-open AltPort Crown ConnesSeven Weighted FiveSharp
+open ThomGame.Analysis Crown ConnesSeven Weighted FiveSharp
 
 variable {d : ℕ} {D : CMatrix d} {ε : ℝ} {B : Base d} (h : Raw B D ε)
 include h

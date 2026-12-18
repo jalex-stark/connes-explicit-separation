@@ -1,10 +1,13 @@
-import Connes.CrownCycle
+module
 
+public import Connes.CrownCycle
+
+@[expose] public section
 /-! SQUARES §5 and FINITE2 (1). Decode the 41 equations into the 17 unsigned
 inputs on four chosen unitaries, and transfer the final negative sign. -/
 namespace MIPStar.Connes.Crown
 
-open ConnesSeven ConnesCrown AltPort
+open ConnesSeven ConnesCrown ThomGame.Analysis
 
 noncomputable section
 variable {d : ℕ}

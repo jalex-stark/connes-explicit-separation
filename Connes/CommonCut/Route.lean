@@ -1,12 +1,15 @@
-import Connes.CommonCut.Terminal
-import Connes.Wide.Path
+module
 
+public import Connes.CommonCut.Terminal
+public import Connes.Wide.Path
+
+@[expose] public section
 /-! A completed trajectory from zero. Only its endpoint, scalar bounds
 and lower-rank obstruction are retained. -/
 
 namespace MIPStar.Connes.CommonCut
 
-open AltPort
+open ThomGame.Analysis
 open Wide (outside family candidate_of_test)
 open Permit (Quality)
 open Refine (Channel)

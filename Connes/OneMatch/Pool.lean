@@ -1,11 +1,14 @@
-import Connes.OneMatch.Peak
+module
 
+public import Connes.OneMatch.Peak
+
+@[expose] public section
 /-! Orthogonal assembly of all chosen high modes into one test. -/
 namespace MIPStar.Connes.OneMatch
 
-open Matrix AltPort Crown Finset
+open Matrix ThomGame.Analysis Crown Finset
 open Terminal (Window)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

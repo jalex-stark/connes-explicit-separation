@@ -1,6 +1,9 @@
-import Connes.DoubleCenter
-import Connes.WideOrigin
+module
 
+public import Connes.DoubleCenter
+public import Connes.WideOrigin
+
+@[expose] public section
 /-! DOUBLE §3. Transport both remaining payload events at any
 reachable pair. The two moves are common to all question pairs. -/
 namespace MIPStar.Connes.Double

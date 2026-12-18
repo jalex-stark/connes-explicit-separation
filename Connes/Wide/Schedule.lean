@@ -1,9 +1,12 @@
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
+module
 
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Scalar parameters for the half-level cover. The terminal test and the
 variance test both allow η proportional to γ². -/
 namespace MIPStar.Connes.Wide

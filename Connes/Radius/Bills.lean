@@ -1,14 +1,17 @@
-import Connes.Radius.Covariance
-import Connes.Charge.Compress
-import Connes.Vary.Levels
+module
 
+public import Connes.Radius.Covariance
+public import Connes.Charge.Compress
+public import Connes.Vary.Levels
+
+@[expose] public section
 /-! A test's covariance is transported exactly. Even for a redundant
 family of tests, the total charge is bounded by its value on each
 whole block summed once. -/
 
 namespace MIPStar.Connes.Radius
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h n m : ℕ} {U : Fin h → UnitaryMatrix d} {Q : Fin n → CMatrix d}

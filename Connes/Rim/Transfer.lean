@@ -1,5 +1,8 @@
-import Connes.Rim.Amplify
+module
 
+public import Connes.Rim.Amplify
+
+@[expose] public section
 /-!
 # Scaled estimates on the stacked action
 
@@ -8,9 +11,9 @@ All Hilbert–Schmidt quantities use the initial dimension d.
 -/
 namespace MIPStar.Connes.Rim
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open Twins (Full liftAction amp amp_norm_le)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d m n h : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}
 variable {Q : Fin n → CMatrix d} {M e κ β : ℝ}

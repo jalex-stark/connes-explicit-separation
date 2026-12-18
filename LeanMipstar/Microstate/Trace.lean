@@ -1,5 +1,8 @@
-import LeanMipstar.QInfo.Helstrom
+module
 
+public import LeanMipstar.QInfo.Helstrom
+
+@[expose] public section
 /-!
 # Normalized real trace estimates for the matrix approximation obstruction
 

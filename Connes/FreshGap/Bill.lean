@@ -1,6 +1,9 @@
-import Connes.FreshGap.Retrieval
-import Connes.TallGap.Control
+module
 
+public import Connes.FreshGap.Retrieval
+public import Connes.TallGap.Control
+
+@[expose] public section
 /-!
 # Costs at three successive powers of the smoother
 
@@ -10,7 +13,7 @@ mass by unitality of F and its trace adjoint T.
 -/
 namespace MIPStar.Connes.FreshGap
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Refine (Channel)
 open TallGap (Tuned)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

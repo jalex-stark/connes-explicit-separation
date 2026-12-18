@@ -1,5 +1,8 @@
-import Connes.Inset.Estimate
+module
 
+public import Connes.Inset.Estimate
+
+@[expose] public section
 /-!
 # Rotate the test before projecting
 
@@ -11,7 +14,7 @@ the distance bound and the separate near-inclusion step.
 -/
 namespace MIPStar.Connes.Inset
 
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open WordPush (word reach Inputs)
 open Terminal (Profile Regular)
 open scoped Matrix.Norms.L2Operator

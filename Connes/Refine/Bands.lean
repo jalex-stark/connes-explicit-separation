@@ -1,5 +1,8 @@
-import Connes.Refine.Matching
+module
 
+public import Connes.Refine.Matching
+
+@[expose] public section
 /-!
 # Dyadic powers on the retained rectangles
 
@@ -10,7 +13,7 @@ after 128 repetitions of the short power.
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Lines (gap heat_real)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

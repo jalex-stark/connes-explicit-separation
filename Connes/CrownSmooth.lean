@@ -1,12 +1,15 @@
-import Connes.CrownClosest
+module
 
+public import Connes.CrownClosest
+
+@[expose] public section
 /-! FINITE2 (3). Complete both finite smoothing arguments. No hypothesis
 about existence or correctness of a sum of squares is used in this file. -/
 
 namespace MIPStar.Connes.Crown
 
-open AltPort Finset RootSOS
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Finset RootSOS
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d : ℕ}
 

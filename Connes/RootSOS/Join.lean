@@ -1,5 +1,8 @@
-import Connes.RootSOS.Check
+module
 
+public import Connes.RootSOS.Check
+
+@[expose] public section
 /-! KAZHDAN.md §2. Keep the computationally large Boolean expression syntactically
 identical across chunk boundaries, with separate small addition proofs. -/
 

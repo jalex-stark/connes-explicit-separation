@@ -1,7 +1,10 @@
-import Connes.FiniteRules
-import Connes.WireLabels
-import Connes.TritMass
+module
 
+public import Connes.FiniteRules
+public import Connes.WireLabels
+public import Connes.TritMass
+
+@[expose] public section
 /-! WIRE §1. Alice reads either one branch of a split gate or one
 physical side of an old box. Bob reports just one sign of a gate.
 Reusing that sign can identify constraints coming from several gates. -/

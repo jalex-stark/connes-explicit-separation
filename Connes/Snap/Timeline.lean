@@ -1,11 +1,14 @@
-import Connes.QuickMatch.Pooled
-import Connes.Snap.Energy
-import Connes.CrownWeak
+module
 
+public import Connes.QuickMatch.Pooled
+public import Connes.Snap.Energy
+public import Connes.CrownWeak
+
+@[expose] public section
 /-! Compare the lazy one-step form with the short-time form. -/
 namespace MIPStar.Connes.Snap
-open AltPort Crown Terminal
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Crown Terminal
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m h : ℕ} [NeZero m] [NeZero h] (W : Fin h → UnitaryMatrix m)
 

@@ -1,13 +1,16 @@
-import Connes.Weighted.Moves
-import Connes.FiveSharp.WeightedPowers
+module
 
+public import Connes.Weighted.Moves
+public import Connes.FiveSharp.WeightedPowers
+
+@[expose] public section
 /-! A refined version of FiveSharp.WeightedHeis and WeightedPowers.
 The elementary shifts use the same section identities, now with
 different scales for displacement, order and centrality. -/
 
 namespace MIPStar.Connes.Accel
 
-open Crown Crown.Grid AltPort ConnesSeven FiveSharp
+open Crown Crown.Grid ThomGame.Analysis ConnesSeven FiveSharp
 variable {d : ℕ} {D : CMatrix d} {x y c u : UnitaryMatrix d} {θ : ℝ}
 
 structure Section (D : CMatrix d) (θ : ℝ) (x y : UnitaryMatrix d) : Prop where

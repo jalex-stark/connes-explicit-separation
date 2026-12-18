@@ -1,11 +1,14 @@
-import Connes.Lines.Powers
-import Connes.GyzInterface
+module
 
+public import Connes.Lines.Powers
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §6. Decay of the scalar mixing error at both power lengths,
 using Bernoulli's inequality in blocks of 2^70 steps. -/
 namespace MIPStar.Connes.Lines
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

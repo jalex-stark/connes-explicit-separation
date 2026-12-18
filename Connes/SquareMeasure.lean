@@ -1,9 +1,12 @@
-import Connes.SquareMate
+module
 
+public import Connes.SquareMate
+
+@[expose] public section
 /-! SQUARES §3.1. Four-answer observables in a projective measurement. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Matrix Dilate Finset
+open ThomGame.Analysis Matrix Dilate Finset
 noncomputable section
 variable {d : ℕ}
 

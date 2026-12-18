@@ -1,9 +1,12 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Connes.RootSOS.Check
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.Ring.Cast
-import Mathlib.Tactic.Ring
+module
 
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Connes.RootSOS.Check
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.Ring.Cast
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-! KAZHDAN.md §2. Exact coefficient collection without sorting. A permutation
 preserves the chosen labels and each coefficient is a difference of integer
 potentials at successive sites. The sum vanishes against all functions of the

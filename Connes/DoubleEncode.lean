@@ -1,6 +1,9 @@
-import Connes.DoublePlacement
-import Connes.DuoEncode
+module
 
+public import Connes.DoublePlacement
+public import Connes.DuoEncode
+
+@[expose] public section
 /-! DOUBLE §5. Two consecutive interval lookups. At empty
 slots there is just one filler instead of four possible answers. -/
 namespace MIPStar.Connes.Double

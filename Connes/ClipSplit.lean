@@ -1,10 +1,13 @@
-import Connes.ClipHalf
+module
 
+public import Connes.ClipHalf
+
+@[expose] public section
 /-! CLIP §2. Inside a projection a smaller projection and its
 relative complement give the two non-null answers. -/
 namespace MIPStar.Connes.Clip
 
-open Square AltPort Trit Matrix
+open Square ThomGame.Analysis Trit Matrix
 open scoped MatrixOrder ComplexOrder
 noncomputable section
 
@@ -14,8 +17,8 @@ def splitList (G P : M d) : I → M d := ![G,P-G,1-P,0]
 
 theorem split_pvm (g : IsStarProjection G) (p : IsStarProjection P) (e : G ≤ P) :
     Dilate.PVM (splitList G P) := by
-  have a := (projection_le_iff_mul_eq_left g p).mp e
-  have b := (projection_le_iff_mul_eq_right g p).mp e
+  have a := (IsStarProjection.le_iff_mul_eq_left g p).mp e
+  have b := (IsStarProjection.le_iff_mul_eq_right g p).mp e
   have f (i : I) : IsStarProjection (splitList G P i) := by
     fin_cases i
     · exact g
@@ -43,7 +46,7 @@ theorem trit_zero (g : IsStarProjection G) (p : IsStarProjection P) (e : G ≤ P
 theorem trit_one (g : IsStarProjection G) (p : IsStarProjection P) (e : G ≤ P) :
     face (trit g p e) 1 = (1-G)*P := by
   change P-G = _
-  rw [sub_mul,one_mul,(projection_le_iff_mul_eq_left g p).mp e]
+  rw [sub_mul,one_mul,(IsStarProjection.le_iff_mul_eq_left g p).mp e]
 
 #print axioms trit
 

@@ -7,7 +7,7 @@ public import Connes.GyzInterface
 @[expose] public section
 namespace MIPStar.Connes.Charge
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {m : ℕ} {A P : CMatrix m}
@@ -26,7 +26,7 @@ theorem high_cap (ha : 0 ≤ A) : high A ≤ cap A := by
   intro x hx
   by_cases hh : 1 ≤ x
   · simp [spectralStep,hh]
-  rw [spectralStep,if_neg hh]
+  rw [spectralStep,ite_eq_right hh]
   exact le_min (spectrum_nonneg_of_nonneg ha hx) zero_le_one
 
 theorem cap_support (ha : 0 ≤ A) (hp : IsStarProjection P) (hh : A * P = A) : cap A ≤ P := by
@@ -36,7 +36,7 @@ theorem cap_support (ha : 0 ≤ A) (hp : IsStarProjection P) (hh : A * P = A) : 
   intro x _
   by_cases hx : x = 0
   · simp [hx]
-  simp only [if_neg hx,min_le_right]
+  simp only [ite_eq_right hx,min_le_right]
 
 theorem small_cap (ha : 0 ≤ A) : (1-high A) * A * (1-high A) ≤ cap A := by
   have h (x : ℝ) (_ : x ∈ spectrum ℝ A) :

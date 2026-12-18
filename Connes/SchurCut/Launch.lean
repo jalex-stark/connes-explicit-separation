@@ -1,11 +1,14 @@
-import Connes.SchurCut.Seed
-import Connes.SchurCut.Path
+module
 
+public import Connes.SchurCut.Seed
+public import Connes.SchurCut.Path
+
+@[expose] public section
 /-! The first spectral cut uses only a mass bound for coarea. The
 weighted test, independently, controls the half-coverage deficit. -/
 namespace MIPStar.Connes.SchurCut
 open HighStart (Stage Launch)
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open Refine (Channel)
 open Aperture (Seed)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

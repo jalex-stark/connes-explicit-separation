@@ -1,6 +1,9 @@
-import Connes.Vary.Levels
-import Connes.GyzInterface
+module
 
+public import Connes.Vary.Levels
+public import Connes.GyzInterface
+
+@[expose] public section
 /-!
 # Integrating a signed test on spectral projections
 
@@ -10,7 +13,7 @@ projections can have arbitrary rank.
 -/
 namespace MIPStar.Connes.FaceTest
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero h] {U : Fin h → UnitaryMatrix d} {Z : CMatrix d}

@@ -1,10 +1,13 @@
-import Connes.CrownQuadratic
+module
 
+public import Connes.CrownQuadratic
+
+@[expose] public section
 /-! CROWN §2, FINITE2 (4). Add the ten inequalities and remove the three
 extra copies of each single square. There are five cyclic subgroups. -/
 namespace MIPStar.Connes.Crown
 
-open Finset AltPort Grid
+open Finset ThomGame.Analysis Grid
 
 theorem Form.five {E : Type*} [AddCommGroup E] [Module ℝ E] (b : Form E) (X : E)
     (F : Fin 5 → E) (η ε : ℝ)

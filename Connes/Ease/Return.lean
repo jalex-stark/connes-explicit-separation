@@ -1,11 +1,14 @@
-import Connes.Ease.Interface
-import Connes.CrownFinish
+module
 
+public import Connes.Ease.Interface
+public import Connes.CrownFinish
+
+@[expose] public section
 /-! FINITE2 §8 with separate distance and energy tolerances. The same
 normalization argument handles both the four and six independent unitaries. -/
 namespace MIPStar.Connes.Ease
 
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 

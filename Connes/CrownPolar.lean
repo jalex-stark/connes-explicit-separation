@@ -1,10 +1,13 @@
-import Connes.CrownDirichlet
+module
 
+public import Connes.CrownDirichlet
+
+@[expose] public section
 /-! Relative smoothing. Use the displacement of the initial vector to
 center the pairing at both ends of a one-sided action. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d h : ℕ}
 

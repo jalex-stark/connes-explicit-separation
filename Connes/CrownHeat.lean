@@ -1,13 +1,16 @@
-import Connes.CrownTwirlBound
-import Connes.RootSOS.Heat
+module
 
+public import Connes.CrownTwirlBound
+public import Connes.RootSOS.Heat
+
+@[expose] public section
 /-! FINITE2 (3). The same finite heat lemma applies to the five cyclic averages
 and to the shears. The results are combined only after bounding each separately. -/
 
 namespace MIPStar.Connes.Crown
 
-open AltPort RootSOS Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis RootSOS Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {d h : ℕ} {s β δ : ℝ} {n : ℕ}

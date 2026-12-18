@@ -1,9 +1,12 @@
-import Connes.MuxMeasure
+module
 
+public import Connes.MuxMeasure
+
+@[expose] public section
 /-! MUX §5. Squared amplitudes add under arbitrary coarsening.
 This is used for synchronization and for the mass of the origin pair. -/
 namespace MIPStar.Connes.Mux
-open Square AltPort Matrix Finset
+open Square ThomGame.Analysis Matrix Finset
 noncomputable section
 
 variable {d k : ℕ} {α β γ δ : Type}

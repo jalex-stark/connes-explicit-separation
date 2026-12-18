@@ -1,5 +1,8 @@
-import Connes.CrownGrid
+module
 
+public import Connes.CrownGrid
+
+@[expose] public section
 /-! FINITE2 §2. The two conditional expectations meet at squared angle 1/19.
 The identity follows by a linear change of the central coordinate in a finite sum. -/
 

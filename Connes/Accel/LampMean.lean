@@ -1,12 +1,15 @@
-import Connes.Accel.MeanTransfer
-import Connes.Accel.Coefficients
-import Connes.Weighted.Local
+module
 
+public import Connes.Accel.MeanTransfer
+public import Connes.Accel.Coefficients
+public import Connes.Weighted.Local
+
+@[expose] public section
 /-! The linear price of the lamp action uses the uniform measure on
 each four-dimensional grid of section shifts. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Crown.Grid Weighted FiveSharp Finset
+open ThomGame.Analysis Crown Crown.Grid Weighted FiveSharp Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 variable {d : ℕ} {X : CMatrix d} (B : Base d)

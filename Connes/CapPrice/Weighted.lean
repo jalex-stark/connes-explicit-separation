@@ -1,5 +1,8 @@
-import Connes.CapPrice.Bill
+module
 
+public import Connes.CapPrice.Bill
+
+@[expose] public section
 /-!
 # Repricing the greedy matching
 
@@ -9,9 +12,9 @@ weight and the trace of the discarded vertices are exclusive.
 -/
 namespace MIPStar.Connes.CapPrice
 open ShortBand (Data discard)
-open AltPort ShortPole ShortLine Finset
+open ThomGame.Analysis ShortPole ShortLine Finset
 open Bands (mass mass_pos mass_mono exchange gram subtract)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

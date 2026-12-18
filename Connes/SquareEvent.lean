@@ -1,11 +1,14 @@
-import Connes.SquareMeasure
+module
 
+public import Connes.SquareMeasure
+
+@[expose] public section
 /-! SQUARES §3, including partial comparisons. We allocate 32 times the
 largest forbidden-event amplitude at a given question pair. This simple
 triangle-inequality budget permits arbitrary weights later on. -/
 namespace MIPStar.Connes.Square
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 noncomputable section
 
 variable {d k : ℕ} {ε : ℝ} {p : Obs d} {q : Obs k} {X : Rect d k}
@@ -34,9 +37,9 @@ theorem compare (e : 0 ≤ ε) (f g : I → ℂ) (xf : ∀ i, ‖f i‖ ≤ 1) (
   rw [Matrix.mul_assoc (p.P i) _ (q.P j), Matrix.mul_assoc _ (q.pick b),
     Matrix.mul_assoc (p.P i) _ (q.P j), Matrix.mul_assoc _ (q.pick b),Obs.pick,Obs.at_right]
   cases v : b j
-  · simp only [bit, Bool.false_eq_true, if_false,zero_smul,Matrix.mul_zero]
+  · simp only [bit, Bool.false_eq_true, ite_false,zero_smul,Matrix.mul_zero]
     exact (Close.refl _).mono (by linarith)
-  simp only [bit,if_true,one_smul]
+  simp only [bit,ite_true,one_smul]
   rw [← Matrix.mul_assoc (p.P i) _ (q.P j), ← Matrix.mul_assoc (p.P i),p.at_left,
     Matrix.smul_mul,Matrix.smul_mul, Matrix.mul_assoc X (q.eval g),q.at_right,
     Matrix.mul_smul,Matrix.mul_smul,← Matrix.mul_assoc]

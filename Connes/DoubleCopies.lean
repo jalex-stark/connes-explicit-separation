@@ -1,6 +1,9 @@
-import Connes.DoublePlacement
-import Connes.Weft.Exact
+module
 
+public import Connes.DoublePlacement
+public import Connes.Weft.Exact
+
+@[expose] public section
 /-! DOUBLE §6. The regular representation answering an old row also
 provides its mirror. The new column is on the same Hilbert space. -/
 namespace MIPStar.Connes.Double

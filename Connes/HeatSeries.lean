@@ -1,8 +1,11 @@
-import Connes.HeatCircle
+module
 
+public import Connes.HeatCircle
+
+@[expose] public section
 /-! HEAT §2. Compare the five inputs with the expanded 95-letter average. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Crown.Grid Finset Weighted
+open ThomGame.Analysis Crown Crown.Grid Finset Weighted
 variable {d : ℕ} {L : Fin 5 → UnitaryMatrix d} {U : Fin 95 → UnitaryMatrix d} {δ : ℝ}
 
 structure Series (L : Fin 5 → UnitaryMatrix d) (U : Fin 95 → UnitaryMatrix d) (δ : ℝ) :

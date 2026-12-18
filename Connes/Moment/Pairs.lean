@@ -13,7 +13,7 @@ and j, only the two pairings (i,j) and (j,i) survive.
 @[expose] public section
 namespace MIPStar.Connes.Moment
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -28,14 +28,14 @@ theorem signs (i j k l : ι) (hij : i ≠ j) :
     have h (a b c : Bool) : finiteSign a * finiteSign b * (finiteSign a * finiteSign c) =
         finiteSign b * finiteSign c := by
       rw [mul_mul_mul_comm,←pow_two,finiteSign_sq,one_mul]
-    simp only [h,finiteSign_expect_mul,ite_true,if_neg hij.symm,ite_self,add_zero]
+    simp only [h,finiteSign_expect_mul,ite_true,ite_eq_right hij.symm,ite_self,add_zero]
   by_cases hl : i = l
   · subst l
     have h (a b c : Bool) : finiteSign a * finiteSign b * (finiteSign c * finiteSign a) =
         finiteSign b * finiteSign c := by
       rw [mul_comm (finiteSign c),mul_mul_mul_comm,←pow_two,finiteSign_sq,one_mul]
-    simp only [h,finiteSign_expect_mul,ite_true,if_neg hi,zero_add]
-  rw [if_neg hi,if_neg hl,zero_add]
+    simp only [h,finiteSign_expect_mul,ite_true,ite_eq_right hi,zero_add]
+  rw [ite_eq_right hi,ite_eq_right hl,zero_add]
   let f (ε : ι → Bool) := finiteSign (ε i) * finiteSign (ε j) *
     (finiteSign (ε k) * finiteSign (ε l))
   have he : (𝔼 ε, f ε) = -(𝔼 ε, f ε) := by

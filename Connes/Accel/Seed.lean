@@ -1,12 +1,15 @@
-import Connes.Accel.Bound
-import Connes.Weighted.Weight
-import Connes.Weighted.Phase
+module
 
+public import Connes.Accel.Bound
+public import Connes.Weighted.Weight
+public import Connes.Weighted.Phase
+
+@[expose] public section
 /-! Initial estimates for the variable target. The two exponents at
 selection account for normalization and both integrated costs. -/
 namespace MIPStar.Connes.Accel
 
-open AltPort Crown Weighted FiveSharp Matrix
+open ThomGame.Analysis Crown Weighted FiveSharp Matrix
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d k m : ℕ} [NeZero d] {B : Base d} {D : CMatrix d} {θ : ℝ}
 

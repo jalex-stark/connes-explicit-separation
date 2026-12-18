@@ -1,10 +1,13 @@
-import Connes.CrownReverse
+module
 
+public import Connes.CrownReverse
+
+@[expose] public section
 /-! FINITE2 §8. The cube of the lamp-normalizing rotation is approximately
 central for H. The reverse estimate keeps its translate close to A. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort ConnesRound ConnesALT ConnesSeven Matrix
+open ThomGame.Analysis ConnesRound ConnesALT ConnesSeven Matrix
 open scoped Matrix.Norms.L2Operator
 noncomputable section
 variable {d : ℕ} {A D : StarSubalgebra ℂ (CMatrix d)} {B : Base d}

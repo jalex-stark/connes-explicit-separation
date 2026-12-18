@@ -1,7 +1,10 @@
-import Connes.CrownCycle
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Data.Fintype.BigOperators
+module
 
+public import Connes.CrownCycle
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 /-! SQUARES §4, weighting the cut by the actual multiplicities in the program.
 Each name gets one slot for each of its possible occurrences in a single row.
 The finite combinatorics are kernel checks on the actual list of 41 words. -/
@@ -48,7 +51,7 @@ theorem fee_eq (g : Fin 27 → ℝ) (w : List Token) :
   | cons t w ih =>
     simp only [fee, occurrences, Nat.cast_add, Nat.cast_ite, Nat.cast_one,
       Nat.cast_zero, add_mul, ite_mul, one_mul, zero_mul, sum_add_distrib,
-      sum_ite_eq', mem_univ, if_true, ih]
+      sum_ite_eq', mem_univ, ite_true, ih]
 
 /-- Each occurrence in a row is paid for by a distinct slot. -/
 theorem fee_le_slots (g : Fin 27 → ℝ) (hg : ∀ i, 0 ≤ g i) (i : Fin 41) :

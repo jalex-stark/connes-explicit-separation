@@ -1,13 +1,16 @@
-import Connes.NineRead
-import Connes.DuoRules
-import Connes.SquarePrecision
-import Connes.WideRoute
-import Connes.MuxExtract
+module
 
+public import Connes.NineRead
+public import Connes.DuoRules
+public import Connes.SquarePrecision
+public import Connes.WideRoute
+public import Connes.MuxExtract
+
+@[expose] public section
 /-! DOUBLE §1. A reusable transport estimate. The projections may
 include other tests, already intersected before this move. -/
 namespace MIPStar.Connes.Double
-open Square Matrix AltPort
+open Square Matrix ThomGame.Analysis
 open Nine (start factor_norm read_pull size_pull)
 open Duo (Site edge)
 open Mux (Meter)

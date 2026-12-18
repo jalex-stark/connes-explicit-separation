@@ -7,14 +7,14 @@ public import Connes.GyzInterface
 # Repair outside two exceptional families
 
 Adapted from Gao–Yu–Zhi's FiniteUCPProjectionImprovement at the pin recorded
-in AltPort. We retain the exact sum of the two trace bounds, then spend it at
+in ThomGame.Analysis. We retain the exact sum of the two trace bounds, then spend it at
 the new dyadic parameters. This permits β = 2⁻⁴⁵⁵⁰ with α = 2⁻³⁰⁰⁰.
 -/
 @[expose] public section
 namespace MIPStar.Connes.Cover
 
-open MIPStar.Connes.AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] [NeZero h]
 

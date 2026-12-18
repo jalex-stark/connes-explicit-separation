@@ -1,7 +1,10 @@
-import Connes.Elementary
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.Group.Pi.Lemmas
+module
 
+public import Connes.Elementary
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.Group.Pi.Lemmas
+
+@[expose] public section
 /-! The Laurent shift model over the field of five elements, realized on
 functions on ℤ³ instead of on formal Laurent polynomials. -/
 namespace MIPStar.ConnesModel

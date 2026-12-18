@@ -1,5 +1,8 @@
-import Connes.Block.Signs
+module
 
+public import Connes.Block.Signs
+
+@[expose] public section
 /-! Two conditional marginals, clipped height differences, and the resulting
 squared-cost estimates in NORMALIZATION.md §§2 and 6.2. -/
 namespace MIPStar.Connes.Block

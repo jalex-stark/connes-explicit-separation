@@ -1,9 +1,12 @@
-import Connes.OneMatch.Peak
+module
 
+public import Connes.OneMatch.Peak
+
+@[expose] public section
 /-! Scale each high mode by the square root of its capped price fraction. -/
 namespace MIPStar.Connes.CapPrice
-open Matrix AltPort Crown
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open Matrix ThomGame.Analysis Crown
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 def cap (δ : ℝ) := min δ (1/32)

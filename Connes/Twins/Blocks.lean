@@ -1,11 +1,14 @@
-import Connes.Twins.Rows
+module
 
+public import Connes.Twins.Rows
+
+@[expose] public section
 /-! FINITE2 §5. The sum of energies over all rectangles is exactly the
 energy for the amplified action. Every norm uses the original denominator d. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix Finset Stack Cover
+open ThomGame.Analysis Matrix Finset Stack Cover
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ}

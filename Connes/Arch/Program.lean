@@ -1,6 +1,9 @@
-import Connes.CrestProgram
-import Connes.Fuse.Ledger
+module
 
+public import Connes.CrestProgram
+public import Connes.Fuse.Ledger
+
+@[expose] public section
 /-! Signed cycle program.
 Generated from the chosen signed cycles by emit_cert.py. -/
 namespace MIPStar.Connes.Arch

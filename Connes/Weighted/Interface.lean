@@ -1,12 +1,15 @@
-import Connes.CrownEnergy
+module
 
+public import Connes.CrownEnergy
+
+@[expose] public section
 /-! A corner of the nine-generator compressor tuple. The three lamps
 a, b, c are literal unitaries. The auxiliary z only occurs in the coarse
 relations and the final negative test. -/
 
 namespace MIPStar.Connes.Weighted
 
-open ConnesSeven Crown AltPort
+open ConnesSeven Crown ThomGame.Analysis
 
 noncomputable section
 

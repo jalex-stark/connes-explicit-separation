@@ -1,12 +1,15 @@
-import Connes.Weighted.Inputs
-import Connes.Weighted.Relations
+module
 
+public import Connes.Weighted.Inputs
+public import Connes.Weighted.Relations
+
+@[expose] public section
 /-! Displacements of all named generators, the rotation, and the
 auxiliary unitary z on the original weight. -/
 
 namespace MIPStar.Connes.Weighted.Basic
 
-open AltPort ConnesSeven Crown
+open ThomGame.Analysis ConnesSeven Crown
 
 variable {d : ℕ} {D : CMatrix d} {ε : ℝ} {B : Base d} (h : Basic B D ε)
 include h

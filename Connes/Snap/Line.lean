@@ -1,6 +1,9 @@
-import Connes.GyzInterface
-import Connes.ShortLine.Residual
+module
 
+public import Connes.GyzInterface
+public import Connes.ShortLine.Residual
+
+@[expose] public section
 /-!
 # Direct approximation of vectors of small short-time energy
 
@@ -8,7 +11,7 @@ The first term uses the separation of the low spectrum. The second is
 the squared sine of the angle paid for the chosen block isometry.
 -/
 namespace MIPStar.Connes.Snap
-open AltPort
+open ThomGame.Analysis
 open ShortLine (proj dirichlet residual angle)
 open scoped InnerProductSpace
 noncomputable section
@@ -23,7 +26,7 @@ theorem near (ht : T.toLinearMap.IsSymmetric) {b : ℝ} {u x : H}
     ‖y-proj x y‖^2 ≤ 8*dirichlet T y + 20*r*‖y‖^2 := by
   have h := angle hu hx (r:=15*r) (by linarith only [hs,residual ht he hb hn x])
   have hp := ((proj u-proj x).le_opNorm y).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
-  rw [ContinuousLinearMap.sub_apply] at hp
+  rw [_root_.sub_apply] at hp
   have hp' := pow_le_pow_left₀ (norm_nonneg _) hp 2
   rw [mul_pow,Real.sq_sqrt (by positivity)] at hp'
   have ha := norm_add_le (y-proj u y) (proj u y-proj x y)

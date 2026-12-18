@@ -1,6 +1,9 @@
-import Connes.Binary.BinaryAnswers
-import Connes.Binary.QuestionPair
+module
 
+public import Connes.Binary.BinaryAnswers
+public import Connes.Binary.QuestionPair
+
+@[expose] public section
 /-! Explicit obstructions to perfect commuting versus finite-dimensional
 separations for the trusted finite game description. -/
 namespace MIPStar.Connes.Binary

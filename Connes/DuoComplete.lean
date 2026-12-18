@@ -1,31 +1,34 @@
-import Connes.DuoEncode
-import Connes.NineGate
-import Connes.NineBob
-import Connes.MuxRules
-import Connes.Amplify.Table
-import Connes.Amplify.Labels
-import Connes.DuoRules
-import Connes.NineStrategy
-import Connes.MuxCompass
-import Connes.MuxProduct
-import Connes.SquarePerfect
-import Connes.NineRead
-import Connes.SquarePrecision
-import Connes.WideRoute
-import Connes.MuxExtract
-import Connes.NineSync
-import Connes.Weft.Interface
-import Connes.MuxMeasure
-import Connes.SquarePhase
-import Connes.SquareSide
-import Connes.MuxFourier
-import Connes.MuxTrace
-import Connes.DuoNaimark
-import Connes.WideOrigin
-import Connes.NineCollect
-import Connes.Binary.Main
-import LeanMipstar.Game.Valid
+module
 
+public import Connes.DuoEncode
+public import Connes.NineGate
+public import Connes.NineBob
+public import Connes.MuxRules
+public import Connes.Amplify.Table
+public import Connes.Amplify.Labels
+public import Connes.DuoRules
+public import Connes.NineStrategy
+public import Connes.MuxCompass
+public import Connes.MuxProduct
+public import Connes.SquarePerfect
+public import Connes.NineRead
+public import Connes.SquarePrecision
+public import Connes.WideRoute
+public import Connes.MuxExtract
+public import Connes.NineSync
+public import Connes.Weft.Interface
+public import Connes.MuxMeasure
+public import Connes.SquarePhase
+public import Connes.SquareSide
+public import Connes.MuxFourier
+public import Connes.MuxTrace
+public import Connes.DuoNaimark
+public import Connes.WideOrigin
+public import Connes.NineCollect
+public import Connes.Binary.Main
+public import LeanMipstar.Game.Valid
+
+@[expose] public section
 /-! DUO §7. A complete grid gives a valid explicit game at the
 least possible question counts for a perfect commuting separation. -/
 namespace MIPStar.Connes.Duo

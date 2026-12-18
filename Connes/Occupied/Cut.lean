@@ -1,9 +1,12 @@
-import Connes.RootCover.Variance
-import Connes.SmoothCover.Mass
+module
 
+public import Connes.RootCover.Variance
+public import Connes.SmoothCover.Mass
+
+@[expose] public section
 /-! Bound the spectral mass below a soft cut by unused rank. -/
 namespace MIPStar.Connes.Occupied
-open AltPort
+open ThomGame.Analysis
 open Refine (cap cap_pos)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
@@ -15,7 +18,7 @@ theorem scalar (hx : 0 ≤ x) (hu : x*x ≤ 1) (hs : 0 ≤ s) (hb : s ≤ 1/8) :
     x*x + 4/3*s^2*(x*x) ≤ high s x + 4/3*s^2*(if x = 0 then 0 else 1) := by
   by_cases hz : x = 0
   · simp [hz,high,hs]
-  rw [if_neg hz,mul_one,high,← min_add_add_right]
+  rw [ite_eq_right hz,mul_one,high,← min_add_add_right]
   apply le_min
   · exact add_le_add le_rfl (mul_le_of_le_one_right (by positivity) hu)
   rcases le_total x (1/4) with h|h

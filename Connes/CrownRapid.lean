@@ -1,10 +1,13 @@
-import Connes.CrownTuned
+module
 
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! Relative smoothing. These heat budgets apply to both tuples even
 at the larger input tolerance 2⁻⁴⁷²⁰. -/
 namespace MIPStar.Connes.Crown
 
-open RootSOS AltPort
+open RootSOS ThomGame.Analysis
 noncomputable section
 
 theorem rapid_budget {lam ε : ℝ} (hl : 1/512 ≤ lam) (hp : 0 ≤ ε)

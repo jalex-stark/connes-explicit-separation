@@ -1,12 +1,15 @@
-import Connes.Weighted.Channels
-import Connes.Weighted.Source
+module
 
+public import Connes.Weighted.Channels
+public import Connes.Weighted.Source
+
+@[expose] public section
 /-! A bound on the price of every pair after a prescribed number of
 averaging operations. Convexity prevents any dependence on the number
 of words in the expansion of the Markov average. -/
 namespace MIPStar.Connes.Weighted
 
-open Crown AltPort FiveSharp
+open Crown ThomGame.Analysis FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d h n k : ℕ} {D X : CMatrix d} {r t ε : ℝ} {B : Base d}

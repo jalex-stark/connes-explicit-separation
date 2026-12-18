@@ -1,12 +1,15 @@
-import Connes.Weighted.Transport
-import Connes.Weighted.Tests
-import Connes.Weighted.Dyadic
+module
 
+public import Connes.Weighted.Transport
+public import Connes.Weighted.Tests
+public import Connes.Weighted.Dyadic
+
+@[expose] public section
 /-! Telescope the 26 endpoint tests at the rank-normalized tolerance.
 All strong equations cost at most 44 occurrences including the residual.
 The negative equation uses the actual sign in both dimensions. -/
 namespace MIPStar.Connes.Weighted
-open AltPort Crown Matrix FiveSharp
+open ThomGame.Analysis Crown Matrix FiveSharp
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d : ℕ} {B : Base d} {P : CMatrix d} {F : Matrix (Fin d) (Fin P.rank) ℂ}

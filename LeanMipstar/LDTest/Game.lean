@@ -1,9 +1,12 @@
+module
+
 /-
 Copyright: lean-mipstar project.
 -/
-import Mathlib
-import LeanMipstar.Game.Basic
+public import Mathlib
+public import LeanMipstar.Game.Basic
 
+@[expose] public section
 /-!
 # The classical low-degree test game (paper lines 5055–5470)
 

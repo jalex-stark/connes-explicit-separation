@@ -1,5 +1,8 @@
-import Connes.Block.Main
+module
 
+public import Connes.Block.Main
+
+@[expose] public section
 /-!
 # A comparison with direct tests of signed conjugation
 

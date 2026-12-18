@@ -1,13 +1,16 @@
-import Connes.Move.Algebra
-import Connes.Move.Energy
-import GaoYuZhi.Interface
+module
 
+public import Connes.Move.Algebra
+public import Connes.Move.Energy
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §7. The two regularity inequalities follow by compression and
 energy estimates for the completed partial isometry. All traces now have the
 same denominator n. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,6 +1,9 @@
-import Connes.DoubleInner
-import Connes.DoublePlacement
+module
 
+public import Connes.DoubleInner
+public import Connes.DoublePlacement
+
+@[expose] public section
 /-! DOUBLE §3. Reconstruct a single question per old row even if
 some comparisons use different copies of that row. -/
 namespace MIPStar.Connes.Double

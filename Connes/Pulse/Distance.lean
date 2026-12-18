@@ -9,7 +9,7 @@ then rescale as in FineCut.Envelope. -/
 @[expose] public section
 namespace MIPStar.Connes.Pulse
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] {U : Fin h → UnitaryMatrix d} {β : ℝ}

@@ -1,7 +1,10 @@
-import Connes.Permit.Linear
-import Connes.Layered.Envelope
-import Connes.Charge.Positive
+module
 
+public import Connes.Permit.Linear
+public import Connes.Layered.Envelope
+public import Connes.Charge.Positive
+
+@[expose] public section
 /-!
 # A density majorizing all image energies for one input
 
@@ -12,7 +15,7 @@ needs to be tested against the resulting density.
 -/
 namespace MIPStar.Connes.TightCharge
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Layered (envelope envelope_mono sum_envelope factor)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

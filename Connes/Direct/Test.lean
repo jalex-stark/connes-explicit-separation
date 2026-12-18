@@ -1,7 +1,10 @@
-import Connes.Direct.Parameters
-import Connes.Direct.Signed
-import Connes.TerminalRegular
+module
 
+public import Connes.Direct.Parameters
+public import Connes.Direct.Signed
+public import Connes.TerminalRegular
+
+@[expose] public section
 /-!
 # Direct estimate for a central sign and a generator
 
@@ -11,7 +14,7 @@ The sign acts last and adds twice its generator displacement.
 -/
 namespace MIPStar.Connes.Direct
 
-open Crown AltPort ConnesALT ConnesRound ConnesSeven Matrix
+open Crown ThomGame.Analysis ConnesALT ConnesRound ConnesSeven Matrix
 open Terminal (Profile)
 open scoped Matrix.Norms.L2Operator
 noncomputable section

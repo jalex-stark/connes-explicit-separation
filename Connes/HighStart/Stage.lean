@@ -1,36 +1,39 @@
-import Connes.OnePull.Stage
-import Connes.FaceTest.Integral
-import Connes.Aperture.Probe
-import Connes.SixRepair.Rate
-import Connes.Layered.Exclusion
-import Connes.Layered.Dilute
-import Connes.Pulse.Family
-import Connes.Pulse.Rounding
-import Connes.Survey.Candidate
-import Connes.FineCut.Coarea
-import Connes.Refine.Interface
-import Connes.FineCut.Schedule
-import Connes.GyzInterface
-import Connes.Survey.Marker
-import Connes.SmoothCover.Family
-import Connes.Cover.Coverage
-import Connes.Resolve.Inverse
-import Connes.Refine.Variance
-import Connes.Refine.Round
-import Connes.Refine.Mass
-import Connes.Wide.Terminal
-import Connes.Wide.Path
-import Connes.RootCover.Energy
-import Connes.Wide.Endpoint
-import Connes.FaceTest.Distance
-import Connes.TallGap.Stacked
-import Connes.Pulse.Pair
-import Connes.CommonCut.Excess
-import Connes.CommonCut.Reserve
+module
 
+public import Connes.OnePull.Stage
+public import Connes.FaceTest.Integral
+public import Connes.Aperture.Probe
+public import Connes.SixRepair.Rate
+public import Connes.Layered.Exclusion
+public import Connes.Layered.Dilute
+public import Connes.Pulse.Family
+public import Connes.Pulse.Rounding
+public import Connes.Survey.Candidate
+public import Connes.FineCut.Coarea
+public import Connes.Refine.Interface
+public import Connes.FineCut.Schedule
+public import Connes.GyzInterface
+public import Connes.Survey.Marker
+public import Connes.SmoothCover.Family
+public import Connes.Cover.Coverage
+public import Connes.Resolve.Inverse
+public import Connes.Refine.Variance
+public import Connes.Refine.Round
+public import Connes.Refine.Mass
+public import Connes.Wide.Terminal
+public import Connes.Wide.Path
+public import Connes.RootCover.Energy
+public import Connes.Wide.Endpoint
+public import Connes.FaceTest.Distance
+public import Connes.TallGap.Stacked
+public import Connes.Pulse.Pair
+public import Connes.CommonCut.Excess
+public import Connes.CommonCut.Reserve
+
+@[expose] public section
 /-! A fixed final growth budget with a variable half-coverage bound. -/
 namespace MIPStar.Connes.HighStart
-open AltPort Ramp
+open ThomGame.Analysis Ramp
 open OnePull (up forward)
 open Refine (Channel)
 open Aperture (Seed)

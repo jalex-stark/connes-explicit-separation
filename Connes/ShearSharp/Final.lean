@@ -1,12 +1,15 @@
-import Connes.ShearSharp.Clip
-import GaoYuZhi.Interface
+module
 
+public import Connes.ShearSharp.Clip
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! A finite Markov weak gap with quadratic tolerance for approximate
 shear relations. The dimension and the tolerance are unrestricted. -/
 
 namespace MIPStar.Connes.ShearSharp
 
-open RootSOS Microstate ConnesRound ConnesALT AltPort Matrix
+open RootSOS Microstate ConnesRound ConnesALT ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator
 
 variable {d : ℕ}

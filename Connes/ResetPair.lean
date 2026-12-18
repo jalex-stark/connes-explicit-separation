@@ -1,10 +1,13 @@
-import Connes.ResetSpin
+module
 
+public import Connes.ResetSpin
+
+@[expose] public section
 /-! RESET §6. Two near-scalar unitaries for a contraction H detect
 at least half the squared commutator. -/
 namespace MIPStar.Connes.Reset
 
-open Matrix Finset AltPort
+open Matrix Finset ThomGame.Analysis
 open scoped MatrixIndexCompat
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section

@@ -1,8 +1,11 @@
-import Connes.OneMatch.Greedy
+module
 
+public import Connes.OneMatch.Greedy
+
+@[expose] public section
 /-! Each edge in an undirected matching supplies two disjoint directed tests. -/
 namespace MIPStar.Connes.CapPrice
-open AltPort Finset
+open ThomGame.Analysis Finset
 
 variable {I : Type} [DecidableEq I] {R : I → I → Prop} {M : Finset (I × I)}
 

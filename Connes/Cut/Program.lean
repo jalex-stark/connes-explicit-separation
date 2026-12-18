@@ -1,11 +1,14 @@
-import Connes.Cut.Round
+module
 
+public import Connes.Cut.Round
+
+@[expose] public section
 /-! SQUARES §4 for the explicit crown program. This is a finite-dimensional
 result. No assumption on the rank or singular values of T is used. -/
 
 namespace MIPStar.Connes.Cut
 
-open Crown AltPort Matrix
+open Crown ThomGame.Analysis Matrix
 
 variable {d k : ℕ}
 

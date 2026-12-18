@@ -1,10 +1,13 @@
-import Connes.CrownReady
-import GaoYuZhi.Interface
+module
 
+public import Connes.CrownReady
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! The input and padded dimensions for FINITE2.md §7. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 noncomputable section
 
 /-- Common spare dimension for all tuples at the same original dimension. -/

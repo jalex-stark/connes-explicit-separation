@@ -9,7 +9,7 @@ self-adjoint matrix. Positivity suffices for this restriction. -/
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {T : CMatrix d →ₗ[ℂ] CMatrix d} {X : CMatrix d}

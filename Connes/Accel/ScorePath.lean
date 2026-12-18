@@ -1,10 +1,13 @@
-import Connes.Accel.Ledger
-import Connes.Accel.SumPath
+module
 
+public import Connes.Accel.Ledger
+public import Connes.Accel.SumPath
+
+@[expose] public section
 /-! The normalized error along one complete heat path. Keeping the
 sum of squared errors saves ten places in the tolerance. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown Weighted Finset
+open ThomGame.Analysis Crown Weighted Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d r m n : ℕ} {B : Base d} {X : CMatrix d} {e a : ℝ}

@@ -1,8 +1,11 @@
-import Connes.ResidueDigit
+module
 
+public import Connes.ResidueDigit
+
+@[expose] public section
 /-! RESIDUE §2. Choose the short direction on the 19-cycle. -/
 namespace MIPStar.Connes.Residue.Clean
-open Crown Crown.Grid ConnesSeven AltPort
+open Crown Crown.Grid ConnesSeven ThomGame.Analysis
 
 variable {d : ℕ} {x y : UnitaryMatrix d} {δ : ℝ} (p : Clean δ x y)
 include p

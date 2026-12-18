@@ -1,12 +1,15 @@
-import Connes.RaceMatch.Data
+module
 
+public import Connes.RaceMatch.Data
+
+@[expose] public section
 /-! Normalize and recover as in Snap. The error sign is sufficient
 for recovery and no condition on the compression stage is required. -/
 namespace MIPStar.Connes.RaceMatch
-open Matrix AltPort Crown Terminal Finset
+open Matrix ThomGame.Analysis Crown Terminal Finset
 open RatioMatch (window ratio budget price_le times cancel pos sq_ratio)
 open Twins (scale_hs scale_root)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {n : ℕ}

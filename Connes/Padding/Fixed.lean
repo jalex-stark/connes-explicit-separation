@@ -1,12 +1,15 @@
-import Connes.Padding.Distance
-import Connes.Padding.Residual
-import Connes.CrownMetric
+module
 
+public import Connes.Padding.Distance
+public import Connes.Padding.Residual
+public import Connes.CrownMetric
+
+@[expose] public section
 /-! The compression of every contraction of the enlarged algebra is
 close to a fixed point in the sense of one application of the heat. -/
 namespace MIPStar.Connes.Padding
 
-open Matrix AltPort Bands Finset
+open Matrix ThomGame.Analysis Bands Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

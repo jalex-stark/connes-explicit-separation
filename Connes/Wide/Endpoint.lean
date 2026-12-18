@@ -1,12 +1,15 @@
-import Connes.Wide.Schedule
-import Connes.GyzInterface
+module
 
+public import Connes.Wide.Schedule
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! An endpoint bound for a resolvent and an independent low cut. -/
 
 namespace MIPStar.Connes.Wide
 
-open AltPort
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d : ℕ} {S : CMatrix d} {γ : ℝ}
 
@@ -26,10 +29,10 @@ theorem endpoint (hg : 0 < γ) (hs : 0 ≤ S) :
   have hl : 0 < lam γ := mul_pos hg (by norm_num)
   rw [←div_eq_mul_inv]
   by_cases ht : x ≤ 1/1024
-  · rw [if_pos ⟨hx₀,ht⟩]
+  · rw [ite_eq_left ⟨hx₀,ht⟩]
     exact (div_le_one_of_le₀ (le_add_of_nonneg_right hx₀)
       (add_nonneg hl.le hx₀)).trans (le_add_of_nonneg_right (by positivity))
-  rw [if_neg (fun h => ht h.2),zero_add,div_le_iff₀ (add_pos_of_pos_of_nonneg hl hx₀)]
+  rw [ite_eq_right (fun h => ht h.2),zero_add,div_le_iff₀ (add_pos_of_pos_of_nonneg hl hx₀)]
   have hi : (1/1024:ℝ) ≤ lam γ+x := by linarith only [hl,not_le.mp ht]
   refine le_trans ?_ (mul_le_mul_of_nonneg_left hi (div_nonneg hg.le (by norm_num)))
   unfold lam

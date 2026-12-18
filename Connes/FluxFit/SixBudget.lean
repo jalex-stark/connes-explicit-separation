@@ -1,8 +1,11 @@
-import Connes.ResidueGap
-import Connes.ThermalPotential
-import Connes.SignWalk.Main
-import Connes.RaceMatch.Final
+module
 
+public import Connes.ResidueGap
+public import Connes.ThermalPotential
+public import Connes.SignWalk.Main
+public import Connes.RaceMatch.Final
+
+@[expose] public section
 /-! A concrete budget for the full return comparison. -/
 
 namespace MIPStar.Connes.FluxFit.Six

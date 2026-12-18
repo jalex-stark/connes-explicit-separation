@@ -1,7 +1,10 @@
-import Connes.Block.Hull
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+module
 
+public import Connes.Block.Hull
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 /-! A finite second-moment average for a compact subset of a Euclidean space.
 This replaces the Haar average in NORMALIZATION.md §6.1. Among convex combinations
 of rank-one covariances choose the one of least Hilbert–Schmidt norm. Uniqueness
@@ -38,12 +41,12 @@ def cov (w : ι → ℝ) (z : ι → H) := ∑ i, w i • R (z i)
 omit [FiniteDimensional ℝ H] in
 theorem cov_apply (w : ι → ℝ) (z : ι → H) (x : H) :
     cov w z x = ∑ i, w i • (⟪z i,x⟫_ℝ • z i) := by
-  simp only [cov, R, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply, rankOne_apply]
+  simp only [cov, R, _root_.sum_apply, _root_.smul_apply, rankOne_apply]
 
 theorem pPair_cov (w : ι → ℝ) (z : ι → H) (T : H →L[ℝ] H) :
     pPair (cov w z) T = ∑ i, w i * ⟪z i, T (z i)⟫_ℝ := by
   simp_rw [← pPair_rank]
-  simp only [pPair, cov, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+  simp only [pPair, cov, _root_.sum_apply, _root_.smul_apply,
     sum_inner, real_inner_smul_left, Finset.mul_sum]
   exact sum_comm
 
@@ -67,7 +70,7 @@ theorem pPair_zero {P : H →L[ℝ] H} (h : pPair P P ≤ 0) : P = 0 := by
   have hz (i) : P (b i) = 0 := norm_eq_zero.mp <| sq_eq_zero_iff.mp (he i (mem_univ _))
   ext x
   rw [← b.sum_repr' x, map_sum]
-  simp only [map_smul, hz, smul_zero, sum_const_zero, ContinuousLinearMap.zero_apply]
+  simp only [map_smul, hz, smul_zero, sum_const_zero, _root_.zero_apply]
 
 theorem pPair_mid (P Q : H →L[ℝ] H) :
     pPair ((1/2 : ℝ) • (P+Q)) ((1/2 : ℝ) • (P+Q)) =
@@ -75,8 +78,8 @@ theorem pPair_mid (P Q : H →L[ℝ] H) :
   simp only [pPair, Finset.mul_sum, ← sum_add_distrib, ← sum_sub_distrib]
   apply sum_congr rfl
   intro i _
-  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right,
+  simp only [_root_.add_apply, _root_.sub_apply,
+    _root_.smul_apply, real_inner_smul_left, real_inner_smul_right,
     inner_add_left, inner_add_right, inner_sub_left, inner_sub_right]
   ring
 

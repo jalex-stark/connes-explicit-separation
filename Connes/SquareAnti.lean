@@ -1,10 +1,13 @@
-import Connes.SquareMagic
+module
 
+public import Connes.SquareMagic
+
+@[expose] public section
 /-! SQUARES §3.1. The two anticommutations require cancellation on
 the right, for which the opposite-side measurements are used explicitly. -/
 namespace MIPStar.Connes.Square
 
-open AltPort
+open ThomGame.Analysis
 noncomputable section
 variable {d k : ℕ} {ε : ℝ} {T : Rect d k}
 

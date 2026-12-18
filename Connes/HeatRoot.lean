@@ -1,8 +1,11 @@
-import Connes.HeatPath
+module
 
+public import Connes.HeatPath
+
+@[expose] public section
 /-! HEAT §1. A shorter path works at the new matching precisions. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Accel (Global)
 variable {d h n r : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d}
 

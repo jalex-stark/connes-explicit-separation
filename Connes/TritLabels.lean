@@ -1,6 +1,9 @@
-import Connes.SquareBoard
-import Mathlib.Logic.Equiv.Fin.Basic
+module
 
+public import Connes.SquareBoard
+public import Mathlib.Logic.Equiv.Fin.Basic
+
+@[expose] public section
 /-! TRIT §1. The two ordinary answers name entries of one fibre of
 a four-way measurement. The third answer denotes the entire other fibre. -/
 namespace MIPStar.Connes.Trit

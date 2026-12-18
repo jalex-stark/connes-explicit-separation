@@ -1,5 +1,8 @@
-import Connes.FiniteGrouping
+module
 
+public import Connes.FiniteGrouping
+
+@[expose] public section
 /-! WIRE §1. A finite list of implications with overlapping question pairs.
 Each pair receives one unit of weight. We keep the conjunction of all
 its constraints and remove pairs on which nobody can lose. -/

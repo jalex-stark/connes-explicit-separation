@@ -1,12 +1,15 @@
-import Connes.Move.Scale
-import Connes.Block.Expectation
-import GaoYuZhi.Interface
+module
 
+public import Connes.Move.Scale
+public import Connes.Block.Expectation
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! FINITE2.md §7. The half cut of the trace expectation is a projection in
 the original algebra, including when that algebra has large multiplicities. -/
 namespace MIPStar.Connes.Move
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

@@ -1,12 +1,15 @@
-import Connes.CascadeRun
+module
 
+public import Connes.CascadeRun
+
+@[expose] public section
 /-! CASCADE §5. Simultaneous displacement and energy estimates
 for twelve iterations of a completely positive channel. -/
 namespace MIPStar.Connes.Cascade
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open Weighted (budget budget_zero)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d r : ℕ} {G : Fin 9 → UnitaryMatrix d} {q : ℝ}
 

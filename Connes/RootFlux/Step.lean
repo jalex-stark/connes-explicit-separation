@@ -1,15 +1,18 @@
-import Connes.RootFlux.Balance
+module
 
+public import Connes.RootFlux.Balance
+
+@[expose] public section
 /-!
 # Integrate the single affine derivative bound
 
 Include the potential in the differentiated observable. The resulting
 upper bound is a constant function of t, so no separate estimate of
 the resolvent column integral is needed. The differentiability statements
-are the ones from SmoothCover and AltPort.
+are the ones from SmoothCover and ThomGame.Analysis.
 -/
 namespace MIPStar.Connes.RootFlux
-open AltPort MeasureTheory
+open ThomGame.Analysis MeasureTheory
 open SmoothCover (test test_smul test_sub test_upper test_resolvent_deriv)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

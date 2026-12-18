@@ -1,9 +1,12 @@
-import Connes.HeatDefect
+module
 
+public import Connes.HeatDefect
+
+@[expose] public section
 /-! HEAT §1. A squared defect after twice the number of lazy steps
 is the exact decrease of the Hilbert–Schmidt square at half time. -/
 namespace MIPStar.Connes.Heat
-open AltPort Crown Thermal
+open ThomGame.Analysis Crown Thermal
 open Accel (Global)
 variable {d h n : ℕ} [NeZero d] [NeZero h] {U : Fin h → UnitaryMatrix d} {q : ℝ}
 local notation "M" => matrixLazyMarkov U

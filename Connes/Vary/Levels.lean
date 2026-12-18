@@ -9,7 +9,7 @@ lie in its ambient projection and have at most its rank. -/
 @[expose] public section
 namespace MIPStar.Connes.Vary
 
-open AltPort Gauge
+open ThomGame.Analysis Gauge
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
@@ -40,7 +40,7 @@ theorem level_support (hp : IsStarProjection P) (hx : Charge.Test P X) (hs : 0 <
   intro x _
   by_cases hz : x = 0
   · simp [hz,spectralStep,not_le.mpr hs]
-  simp only [if_neg hz,spectralStep]
+  simp only [ite_eq_right hz,spectralStep]
   split_ifs <;> norm_num
 
 theorem level_rank (hx : Charge.Test P X) (hs : 0 < s) :

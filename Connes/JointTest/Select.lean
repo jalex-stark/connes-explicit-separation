@@ -1,14 +1,17 @@
-import Connes.JointTest.Candidate
-import Connes.CommonCut.Excess
-import Connes.FaceTest.Distance
-import Connes.CommonCut.Reserve
-import Connes.TallGap.Stacked
-import Connes.Pulse.Pair
+module
 
+public import Connes.JointTest.Candidate
+public import Connes.CommonCut.Excess
+public import Connes.FaceTest.Distance
+public import Connes.CommonCut.Reserve
+public import Connes.TallGap.Stacked
+public import Connes.Pulse.Pair
+
+@[expose] public section
 /-! Retain both exclusions for the same minimal projections. -/
 namespace MIPStar.Connes.JointTest
 
-open AltPort
+open ThomGame.Analysis
 open Wide (outside family)
 open CommonCut (Schedule Route terminal_bound)
 open Refine (Channel)

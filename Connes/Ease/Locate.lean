@@ -1,10 +1,13 @@
-import Connes.Ease.Scale
+module
 
+public import Connes.Ease.Scale
+
+@[expose] public section
 /-! The projection cut of Move.Locate at the new error scale. After integer
 rounding the same spare dimension covers the excess rank in both algebras. -/
 namespace MIPStar.Connes.Ease
 
-open Matrix AltPort
+open Matrix ThomGame.Analysis
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 noncomputable section
 

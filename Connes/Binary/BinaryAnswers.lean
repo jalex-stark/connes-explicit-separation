@@ -1,5 +1,8 @@
-import Connes.Binary.Vectors
+module
 
+public import Connes.Binary.Vectors
+
+@[expose] public section
 /-! For a nonclassically satisfiable binary game, two paths of implications
 give an explicit loss for every commuting strategy on every Hilbert space. -/
 namespace MIPStar.Connes.Binary

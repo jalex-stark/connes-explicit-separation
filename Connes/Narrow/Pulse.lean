@@ -1,19 +1,22 @@
-import Connes.CrestDelta
-import Connes.Dilate.Reindex
+module
 
+public import Connes.CrestDelta
+public import Connes.Dilate.Reindex
+
+@[expose] public section
 /-! An independent lamp rotation can be closed on three copies.
 A cyclic block lift preserves products and controls the ordinary
 Frobenius norm of each family of residuals. -/
 namespace MIPStar.Connes.Narrow
 
-open Square AltPort Matrix Dilate
+open Square ThomGame.Analysis Matrix Dilate
 noncomputable section
 
 abbrev Phase := Fin 3
 abbrev triple (d : ℕ) := Fintype.card (Phase × Fin d)
 variable {d k l : ℕ} {η : ℝ} {Z : Rect d k}
 
-private def array (r : Phase) (f : Phase → Rect d k) :
+def array (r : Phase) (f : Phase → Rect d k) :
     Matrix (Phase × Fin d) (Phase × Fin k) ℂ :=
   Matrix.of fun i j => if i.1+r = j.1 then f i.1 i.2 j.2 else 0
 

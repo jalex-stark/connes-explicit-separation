@@ -1,7 +1,10 @@
-import Connes.TightCharge.Linear
-import Connes.TightCharge.Correction
-import Connes.Permit.Allowance
+module
 
+public import Connes.TightCharge.Linear
+public import Connes.TightCharge.Correction
+public import Connes.Permit.Allowance
+
+@[expose] public section
 /-!
 # A single test for both compression and local energy
 
@@ -11,7 +14,7 @@ The half cut is at most twice its input in operator order.
 -/
 namespace MIPStar.Connes.TightCharge
 
-open AltPort Refine
+open ThomGame.Analysis Refine
 open Layered (dilute)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 

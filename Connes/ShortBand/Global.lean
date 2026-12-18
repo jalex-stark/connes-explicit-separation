@@ -1,6 +1,9 @@
-import Connes.Bands.Products
-import Connes.ShortBand.Entries
+module
 
+public import Connes.Bands.Products
+public import Connes.ShortBand.Entries
+
+@[expose] public section
 /-!
 # Uniform approximation by the compressed matrix entries
 
@@ -10,8 +13,8 @@ obey the same vertex estimate as the input.
 -/
 namespace MIPStar.Connes.ShortBand.Data.Anchor
 
-open AltPort Finset
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]

@@ -1,6 +1,9 @@
-import Connes.CrownTurn
-import Connes.Lamp
+module
 
+public import Connes.CrownTurn
+public import Connes.Lamp
+
+@[expose] public section
 /-! The four signed letters as actual permutations, CROWN.md §1.
 Combining the two order constraints also gives the three-letter model.
 The sign commutes with every generator and is not the identity. -/

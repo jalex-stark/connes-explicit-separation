@@ -1,13 +1,16 @@
-import Connes.SquareExtract
-import Connes.SquareGame
-import Connes.SquareScore
-import Connes.Dilate.Main
+module
 
+public import Connes.SquareExtract
+public import Connes.SquareGame
+public import Connes.SquareScore
+public import Connes.Dilate.Main
+
+@[expose] public section
 /-! LINEAR §2. Explicit upper bound on the finite tensor value in the
 trusted model. The hypotheses separate table reading from rigidity. -/
 namespace MIPStar.Connes.Square.Board
 
-open Crown AltPort
+open Crown ThomGame.Analysis
 noncomputable section
 variable {n m w b t : ℕ} {C : ℝ} {c : Board n m}
 

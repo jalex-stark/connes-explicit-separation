@@ -1,16 +1,19 @@
-import Connes.Gauge.Control
-import Connes.Pulse.Profile
+module
 
+public import Connes.Gauge.Control
+public import Connes.Pulse.Profile
+
+@[expose] public section
 /-! Clip the signed test as in Gauge, keeping the strong coefficient
 of the actual channel. Use unequal Young coefficients for the three
 terms. The resulting positive charge opens the half-rank argument. -/
 namespace MIPStar.Connes.TallGap
 
-open AltPort
+open ThomGame.Analysis
 open Gauge (tail_sum)
 open Moment (tail)
 open Refine (Channel)
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d} {β : ℝ}
 variable {c : Channel U β} {X : CMatrix d} {ι : Type} [Fintype ι]

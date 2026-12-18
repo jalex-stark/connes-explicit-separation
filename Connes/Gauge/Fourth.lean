@@ -13,7 +13,7 @@ factor A in the output 3A. This is necessary for a relative error.
 @[expose] public section
 namespace MIPStar.Connes.Gauge
 
-open AltPort Moment
+open ThomGame.Analysis Moment
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {ι : Type*} [Fintype ι] {d : ℕ}
@@ -75,7 +75,7 @@ private theorem one_word {X : ι → CMatrix d} (h : ∀ i, IsSelfAdjoint (X i))
     rw [StarMul.star_mul,(h i).star_eq] at hp
     rw [mul_add]
     exact le_add_of_nonneg_right (add_nonneg hp hp)
-  rw [paired X i j hij,if_neg hij,zero_add]
+  rw [paired X i j hij,ite_eq_right hij,zero_add]
 
 theorem fourth {X : ι → CMatrix d} (h : ∀ i, IsSelfAdjoint (X i))
     (hu : (∑ i, X i * X i) ≤ 1) :

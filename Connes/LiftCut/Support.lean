@@ -1,5 +1,8 @@
-import Connes.LiftCut.Rect
+module
 
+public import Connes.LiftCut.Rect
+
+@[expose] public section
 /-!
 # Rank and displacement from the support of the left modulus
 
@@ -10,7 +13,7 @@ The deficiency uses only one linear trace error against S.
 -/
 namespace MIPStar.Connes.LiftCut
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open Move (Small)
 open Spare (Recovered)
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

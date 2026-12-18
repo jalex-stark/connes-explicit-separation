@@ -1,13 +1,16 @@
-import Connes.RootSOS.HeatBridge
-import Connes.RootSOS.HeatEstimate
+module
 
+public import Connes.RootSOS.HeatBridge
+public import Connes.RootSOS.HeatEstimate
+
+@[expose] public section
 /-! FINITE2 §2. The finite heat-map estimates as the two-input ALT interface,
 including the specialization to six approximate shear unitaries. -/
 
 namespace MIPStar.Connes.RootSOS
 
-open AltPort
-open scoped Matrix.Norms.L2Operator MIPStar.Connes.AltPort.CPCompat
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator
 open scoped MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ}

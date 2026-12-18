@@ -1,7 +1,10 @@
-import Connes.DoubleData
-import Connes.DoublePaths
-import Connes.Weft.Equal
+module
 
+public import Connes.DoubleData
+public import Connes.DoublePaths
+public import Connes.Weft.Equal
+
+@[expose] public section
 /-! DOUBLE §4. The path and placement certificates. These finite
 checks use the Lean board, including its exact support lists. -/
 namespace MIPStar.Connes.Double

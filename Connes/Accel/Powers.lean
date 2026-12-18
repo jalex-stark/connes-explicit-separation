@@ -1,10 +1,13 @@
-import Connes.Accel.Section
+module
 
+public import Connes.Accel.Section
+
+@[expose] public section
 /-! Iterate the refined characteristic-19 section identity in both directions.
 This uses the order and right-suffix formulas of FiveSharp.WeightedPowers. -/
 namespace MIPStar.Connes.Accel
 
-open Crown Crown.Grid AltPort ConnesSeven FiveSharp
+open Crown Crown.Grid ThomGame.Analysis ConnesSeven FiveSharp
 variable {d : ℕ} {D : CMatrix d} {x y : UnitaryMatrix d} {θ : ℝ}
 
 private theorem digit (i : F) : (i.val : ℝ) ≤ 18 := by

@@ -1,9 +1,12 @@
-import Connes.SingleVar.Sum
+module
 
+public import Connes.SingleVar.Sum
+
+@[expose] public section
 /-! Apply the corner estimate to softly truncated roots. Their
 multiple by 4s is a subpartition with no change of support. -/
 namespace MIPStar.Connes.SingleVar
-open AltPort
+open ThomGame.Analysis
 open Refine (Channel cap cap_pos energy_scale)
 open RootCover (subpartition root_cut cap_energy)
 open Ramp (twice)

@@ -1,5 +1,8 @@
-import Connes.Rim.Bridge
+module
 
+public import Connes.Rim.Bridge
+
+@[expose] public section
 /-!
 # Tensor amplification of a UCP smoother on a stacked column
 
@@ -9,10 +12,10 @@ coverage estimate plays no role in these inequalities.
 
 namespace MIPStar.Connes.Rim
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open Twins (Full liftAction amp amp_norm_le norm_blocks energy_blocks block_sub block_amp
   two_signs)
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d m n h : ℕ} {U : Fin h → UnitaryMatrix d} {Q : Fin n → CMatrix d}
 

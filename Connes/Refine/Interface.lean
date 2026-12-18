@@ -1,6 +1,6 @@
 module
 
-public import GaoYuZhi.Interface
+public import Connes.GyzInterface
 
 /-!
 # Interfaces for the sharper finite-dimensional reconstruction
@@ -13,7 +13,7 @@ stacked dimension. Its two errors are deliberately separate.
 @[expose] public section
 namespace MIPStar.Connes.Refine
 
-open AltPort
+open ThomGame.Analysis
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h m : ℕ}

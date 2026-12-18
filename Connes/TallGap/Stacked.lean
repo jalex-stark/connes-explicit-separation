@@ -1,13 +1,16 @@
-import Connes.TallGap.Amount
-import Connes.Quota.Combine
-import Connes.HalfStack.Dimension
-import Connes.HalfStack.Interface
+module
 
+public import Connes.TallGap.Amount
+public import Connes.Quota.Combine
+public import Connes.HalfStack.Dimension
+public import Connes.HalfStack.Interface
+
+@[expose] public section
 /-! The actual coverage deficit controls the normalization ratio.
 Apply the repaired scalar gap criterion at the chosen test scale. -/
 namespace MIPStar.Connes.TallGap
 
-open AltPort Matrix Finset
+open ThomGame.Analysis Matrix Finset
 open HalfStack (Stage Stacked covered upper threshold_coverage)
 open Refine (Channel)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

@@ -1,6 +1,9 @@
-import Connes.RootSOS.Abstract
-import Connes.RootSOS.UnsignedFee
+module
 
+public import Connes.RootSOS.Abstract
+public import Connes.RootSOS.UnsignedFee
+
+@[expose] public section
 /-! KAZHDAN.md §2 with only the unsigned law tests. -/
 
 namespace MIPStar.Connes.RootSOS

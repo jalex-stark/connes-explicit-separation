@@ -12,7 +12,7 @@ are normalized by this dimension. Zero summands are permitted.
 @[expose] public section
 namespace MIPStar.Connes.Remedy
 
-open AltPort Matrix
+open ThomGame.Analysis Matrix
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {m n l h : ℕ}

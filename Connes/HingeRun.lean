@@ -1,10 +1,13 @@
-import Connes.HingeStep
-import Connes.CascadeRun
+module
 
+public import Connes.HingeStep
+public import Connes.CascadeRun
+
+@[expose] public section
 /-! HINGE §5. Iterate the cycles. The energy follows a rescaled
 Cascade inequality and the movement uses the tighter distance. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted
+open ThomGame.Analysis Crown Weighted
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k m : ℕ} [NeZero d] {B : Base d} {Z : CMatrix d} {q a : ℝ}
 

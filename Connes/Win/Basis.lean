@@ -1,12 +1,15 @@
-import Connes.Win.Statement
+module
 
+public import Connes.Win.Statement
+
+@[expose] public section
 /-! The regular Hilbert space for SQUARES.md §2.
 A label consists of two matrix indices and a group element. To implement the
 opposite action we swap the two indices and invert the group coordinate. -/
 namespace MIPStar.Connes.Win
 
 open ContinuousLinearMap
-open scoped InnerProductSpace
+open scoped InnerProductSpace lp
 
 noncomputable section
 

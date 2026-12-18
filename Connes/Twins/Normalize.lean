@@ -1,12 +1,15 @@
-import Connes.Twins.Interface
-import Connes.Stack.Final
+module
 
+public import Connes.Twins.Interface
+public import Connes.Stack.Final
+
+@[expose] public section
 /-! FINITE2 §5. Conversion between the two normalizations of condition
 (16) using the actual trace coverage of the stacked partial isometry. -/
 
 namespace MIPStar.Connes.Twins
 
-open AltPort Matrix Stack Cover
+open ThomGame.Analysis Matrix Stack Cover
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 
 variable {d m n h : ℕ} [NeZero d]

@@ -1,9 +1,12 @@
-import Connes.CrownRelative
+module
 
+public import Connes.CrownRelative
+
+@[expose] public section
 /-! Cauchy–Schwarz for the positive, possibly degenerate Dirichlet
 form in CrownDirichlet. -/
 namespace MIPStar.Connes.Accel
-open AltPort Crown
+open ThomGame.Analysis Crown
 
 theorem form_cs {E : Type*} [AddCommGroup E] [Module ℝ E] (f : Form E) (x y : E) :
     f.dot x y ≤ Real.sqrt (f.dot x x) * Real.sqrt (f.dot y y) := by

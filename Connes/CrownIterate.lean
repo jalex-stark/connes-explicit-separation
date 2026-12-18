@@ -1,11 +1,14 @@
-import Connes.CrownTuned
+module
 
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! Relative smoothing. Iteration in the completely positive category
 preserves the original amplification and trace properties. -/
 namespace MIPStar.Connes.Crown
 
-open AltPort
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {d h : ℕ} {U : Fin h → UnitaryMatrix d}
   {Φ : CMatrix d →CP CMatrix d} {s : ℝ}

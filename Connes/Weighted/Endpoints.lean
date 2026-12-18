@@ -1,5 +1,8 @@
-import Connes.ShearSharp.Transport
+module
 
+public import Connes.ShearSharp.Transport
+
+@[expose] public section
 /-! The actual two endpoints of every certificate rewrite suffice for
 the pointwise transport. Even for a zero coefficient we use the output
 of the stored walk. No condition on the label of a zero cell is needed. -/

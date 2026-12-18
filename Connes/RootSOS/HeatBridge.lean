@@ -1,12 +1,15 @@
-import Connes.RootSOS.Gap
-import GaoYuZhi.Interface
+module
 
+public import Connes.RootSOS.Gap
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! KAZHDAN.md §2 and FINITE2 §2. The normalized trace, lazy average and
 commutator energy in the six-shear certificate agree with the ALT port. -/
 
 namespace MIPStar.Connes.RootSOS
 
-open Microstate ConnesRound ConnesALT AltPort Matrix
+open Microstate ConnesRound ConnesALT ThomGame.Analysis Matrix
 open scoped Matrix.Norms.L2Operator
 
 variable {d h : ℕ}

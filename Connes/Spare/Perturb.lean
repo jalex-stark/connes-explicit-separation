@@ -1,10 +1,13 @@
-import Connes.Spare.Channel
+module
 
+public import Connes.Spare.Channel
+
+@[expose] public section
 /-! Perturb a compression by the distance between two rectangular
 contractions. All estimates take place before squaring. -/
 namespace MIPStar.Connes.Spare
 
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 

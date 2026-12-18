@@ -1,11 +1,14 @@
-import Connes.LiftCut.Regular
-import Connes.GyzInterface
+module
 
+public import Connes.LiftCut.Regular
+public import Connes.GyzInterface
+
+@[expose] public section
 /-! Saturation of a clipped column at a high input singular value.
 Scale by sixteen. Values above the cutoff become exactly one, so the
 clipped column is an isometry on a source projection of large rank. -/
 namespace MIPStar.Connes.HighClip
-open Matrix AltPort Crown Terminal
+open Matrix ThomGame.Analysis Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 variable {m n d h : ℕ}
@@ -67,9 +70,9 @@ theorem covers [NeZero d] (T : Matrix (Fin m) (Fin d) ℂ) :
   have h (x : ℝ) (hx : x ∈ spectrum ℝ A) :
       1 - spectralStep 1 x ≤ (256/127)*max (1/2-1/256*x^2) 0 := by
     by_cases hy : 1 ≤ x
-    · rw [spectralStep,if_pos hy,sub_self]
+    · rw [spectralStep,ite_eq_left hy,sub_self]
       exact mul_nonneg (by norm_num) (le_max_right _ _)
-    rw [spectralStep,if_neg hy]
+    rw [spectralStep,ite_eq_right hy]
     have he : x*x ≤ 1*1 := mul_self_le_mul_self (spectrum_nonneg_of_nonneg hp hx) (le_of_not_ge hy)
     linarith only [he, le_max_left (1/2-1/256*x^2) (0:ℝ)]
   have hh := cfc_mono (a:=A) h (A.finite_real_spectrum.continuousOn _)

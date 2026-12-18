@@ -1,11 +1,14 @@
-import Connes.Weighted.Bundle
-import Connes.Weighted.Propagate
+module
 
+public import Connes.Weighted.Bundle
+public import Connes.Weighted.Propagate
+
+@[expose] public section
 /-! From simultaneous prices to a single smoothing block. All errors
 are relative to the original projection norm a. -/
 namespace MIPStar.Connes.Weighted
 
-open AltPort Crown
+open ThomGame.Analysis Crown
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
 variable {d n k : ℕ} [NeZero d] {a e : ℝ} {B : Base d} {X : CMatrix d}
 

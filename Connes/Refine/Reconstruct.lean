@@ -1,17 +1,20 @@
-import Connes.Refine.Stack
-import Connes.Refine.Cost
-import Connes.TraceDual.Final
-import Connes.Cover.Repair
-import Connes.CrownTuned
+module
 
+public import Connes.Refine.Stack
+public import Connes.Refine.Cost
+public import Connes.TraceDual.Final
+public import Connes.Cover.Repair
+public import Connes.CrownTuned
+
+@[expose] public section
 /-! Finite reconstruction with a channel error of 2⁻⁵²⁰. The channel is
 an arbitrary bistochastic CP map satisfying the two uniform inequalities.
 No symmetry is assumed and its trace adjoint is constructed internally. -/
 
 namespace MIPStar.Connes.Refine
 
-open AltPort Matrix
-open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Matrix
+open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 
 variable {d h : ℕ} [NeZero d] [NeZero h]
 

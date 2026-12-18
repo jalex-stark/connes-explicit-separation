@@ -1,8 +1,11 @@
-import Connes.HingeSeed
+module
 
+public import Connes.HingeSeed
+
+@[expose] public section
 /-! HINGE §6. Ninety-one extra bits on the rectangular input. -/
 namespace MIPStar.Connes.Hinge
-open AltPort Crown Weighted Matrix
+open ThomGame.Analysis Crown Weighted Matrix
 open Accel (Raw raw_of_weight)
 variable {d k m : ℕ} [NeZero d]
 

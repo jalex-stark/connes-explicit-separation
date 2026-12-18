@@ -1,5 +1,8 @@
-import Connes.ShortPole.Polar
+module
 
+public import Connes.ShortPole.Polar
+
+@[expose] public section
 /-!
 # Products of short polar links
 
@@ -9,8 +12,8 @@ the short mixing estimate suffices to distinguish high directions.
 -/
 namespace MIPStar.Connes.ShortPole
 
-open AltPort Bands
-open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+open ThomGame.Analysis Bands
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section
 
 variable {m : ℕ} [NeZero m] {I : Type} [Fintype I] [DecidableEq I]
