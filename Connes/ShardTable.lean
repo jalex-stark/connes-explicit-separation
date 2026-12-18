@@ -34,7 +34,7 @@ noncomputable def labels :
   y := Equiv.refl _
   a := Equiv.refl _
   b := Equiv.refl _
-  law x y := by rw [Game.μ,Game.μ,amount,weight]; rfl
+  law x y := congrArg₂ (· / ·) (weight w s c l r x y) (amount w s c l r)
   accept x y u v := by
     change (table (fun _ _ => 1) (predicate w s c l r)).toGame.V x y u v = _
     rw [table_accept]

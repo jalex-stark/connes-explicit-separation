@@ -46,39 +46,39 @@ theorem unpad [NeZero d] (h : Near (1/4) (pad d u) (pad d v)) : Near (1/2) u v :
 theorem Base.Inputs.padded [NeZero d] (g : B.Inputs δ) : B.padded.Inputs δ := by
   constructor
   · simpa only [padded,map_pow,map_one]
-      using g.order.pad
+      using! g.order.pad
   · simpa only [padded,map_pow,map_one]
-      using g.cycle.pad
+      using! g.cycle.pad
   · simpa only [padded,map_ck,map_one]
-      using g.ra.pad
+      using! g.ra.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.rb.pad
+      using! g.rb.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.cd.pad
+      using! g.cd.pad
   · simpa only [padded,map_ck,map_one,z,map_pow]
-      using g.za.pad
+      using! g.za.pad
   · simpa only [padded,map_ck,map_one,z,map_pow]
-      using g.zr.pad
+      using! g.zr.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.na.pad
+      using! g.na.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.nb.pad
+      using! g.nb.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.tp.pad
+      using! g.tp.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.up.pad
+      using! g.up.pad
   · simpa only [padded,map_ck,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.qp.pad
+      using! g.qp.pad
   · simpa only [padded,map_ck,map_one]
-      using g.ta.pad
+      using! g.ta.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.tb.pad
+      using! g.tb.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.tc.pad
+      using! g.tc.pad
   · simpa only [padded,map_ck,map_one,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.te.pad
+      using! g.te.pad
   · simpa only [padded,map_ck,b,c,d1,e,u,v,p,q,map_ad,map_inv]
-      using g.move.pad
+      using! g.move.pad
 
 theorem Base.pad_h (B : Base d) :
     B.padded.H = (fun i => pad d (B.H i)) := by

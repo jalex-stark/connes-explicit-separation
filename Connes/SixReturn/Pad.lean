@@ -33,60 +33,60 @@ theorem pad_mark (B : Six d) :
 theorem pad_strong [NeZero d] (g : B.Strong δ) : (padded B).Strong δ := by
   constructor
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.oa.pad
+      map_inv,map_ck,map_one] using! g.oa.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.ob.pad
+      map_inv,map_ck,map_one] using! g.ob.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.oc.pad
+      map_inv,map_ck,map_one] using! g.oc.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.cycle.pad
+      map_inv,map_ck,map_one] using! g.cycle.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.ra.pad
+      map_inv,map_ck,map_one] using! g.ra.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.rb.pad
+      map_inv,map_ck,map_one] using! g.rb.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.cd.pad
+      map_inv,map_ck,map_one] using! g.cd.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.na.pad
+      map_inv,map_ck,map_one] using! g.na.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.nb.pad
+      map_inv,map_ck,map_one] using! g.nb.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.ca.pad
+      map_inv,map_ck,map_one] using! g.ca.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.cc.pad
+      map_inv,map_ck,map_one] using! g.cc.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.bc.pad
+      map_inv,map_ck,map_one] using! g.bc.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.bb.pad
+      map_inv,map_ck,map_one] using! g.bb.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.tp.pad
+      map_inv,map_ck,map_one] using! g.tp.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.up.pad
+      map_inv,map_ck,map_one] using! g.up.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.qp.pad
+      map_inv,map_ck,map_one] using! g.qp.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.ta.pad
+      map_inv,map_ck,map_one] using! g.ta.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.tb.pad
+      map_inv,map_ck,map_one] using! g.tb.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.tc.pad
+      map_inv,map_ck,map_one] using! g.tc.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.te.pad
+      map_inv,map_ck,map_one] using! g.te.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.move.pad
+      map_inv,map_ck,map_one] using! g.move.pad
 
 /-- The coarse centrality constraints survive the same extension. -/
 theorem pad_unsigned [NeZero d] (g : B.Unsigned δ η) : (padded B).Unsigned δ η := by
   constructor
   · exact pad_strong g.toStrong
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.za.pad
+      map_inv,map_ck,map_one] using! g.za.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.zb.pad
+      map_inv,map_ck,map_one] using! g.zb.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.zc.pad
+      map_inv,map_ck,map_one] using! g.zc.pad
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
-      map_inv,map_ck,map_one] using g.zr.pad
+      map_inv,map_ck,map_one] using! g.zr.pad
 
 #print axioms pad_mark
 #print axioms pad_unsigned

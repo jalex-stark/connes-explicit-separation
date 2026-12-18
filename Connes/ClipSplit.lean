@@ -8,7 +8,7 @@ relative complement give the two non-null answers. -/
 namespace MIPStar.Connes.Clip
 
 open Square ThomGame.Analysis Trit Matrix
-open scoped MatrixOrder ComplexOrder
+open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 
 variable {d : ℕ} {G P : M d}

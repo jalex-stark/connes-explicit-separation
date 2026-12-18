@@ -101,7 +101,7 @@ noncomputable def labels : Labels (p.played s) (p.cgame s).toGame where
   y := Equiv.refl _
   a := finProdFinEquiv
   b := finProdFinEquiv
-  law x y := by rw [Game.μ, Game.μ, cgame_total, cgame_weight]; rfl
+  law x y := congrArg₂ (· / ·) (p.cgame_weight s x y) (p.cgame_total s)
   accept x y u v := by
     change (table (fun _ _ => 1) (p.predicate s)).toGame.V x y
       (finProdFinEquiv u) (finProdFinEquiv v) = _

@@ -261,7 +261,7 @@ theorem walk24 : Crest.Bound s.Z (limit ε) 48
     (Crest.port (h46_13 s).flip (r20_13 s))
     (Crest.port (h46_01 s).flip (r4_01 s))
     (by decide)
-  simpa only [one_mul,mul_one] using e
+  simpa only [one_mul,mul_one] using! e
 
 theorem walk25 : Crest.Bound s.Z (limit ε) 48
     ((letters s 2)⁻¹ * (letters s 5) * (letters s 2) * (letters s 13)⁻¹) 1 := by

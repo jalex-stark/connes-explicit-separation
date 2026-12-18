@@ -202,7 +202,7 @@ theorem walk18 : Crest.Bound s.Z (limit ε) 48
     (Crest.port (h42_12 s) (r18_12 s))
     (Crest.port (h42_23 s) (Crest.back (r8_23 s)))
     (by decide)
-  simpa only [one_mul,mul_one] using e
+  simpa only [one_mul,mul_one] using! e
 
 theorem walk19 : Crest.Bound s.Z (limit ε) 48
     ((letters s 2) * (letters s 6) * (letters s 2)⁻¹ * (letters s 19)⁻¹) 1 := by
@@ -272,7 +272,7 @@ theorem walk25 : Crest.Bound s.Z (limit ε) 48
     (Crest.port (h49_13 s) (Crest.back (r30_13 s)))
     (Crest.port (h49_03 s).flip (Crest.back (r15_03 s)))
     (by decide)
-  simpa only [one_mul,mul_one] using e
+  simpa only [one_mul,mul_one] using! e
 
 theorem walk26 : Crest.Bound s.Z (limit ε) 48
     ((letters s 2)⁻¹ * (letters s 5) * (letters s 2) * (letters s 13)⁻¹) 1 := by
