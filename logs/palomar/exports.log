@@ -1,0 +1,36 @@
+Fri Dec 18 20:59:16 UTC 2026
+b8da1da4f341d4f5ca46bceae76c727e6b6556ef
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Targets Quot Quot.mk Quot.lift Quot.ind MIPStar.Connes.three_question_separation MIPStar.Connes.two_questions_do_not_suffice MIPStar.Connes.small_answer_separation propext Quot.sound Classical.choice Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam
+Statement dependencies mathlib plausible LeanSearchClient importGraph proofwidgets aesop Qq batteries Cli
+Running lean -o
+PalomarCanonical9e0bbc36deef958ec1f5/Challenge.lean:171:8: warning: declaration uses `sorry`
+PalomarCanonical9e0bbc36deef958ec1f5/Challenge.lean:178:8: warning: declaration uses `sorry`
+PalomarCanonical9e0bbc36deef958ec1f5/Challenge.lean:184:8: warning: declaration uses `sorry`
+Finished in 8.5s
+Running leanexport PalomarCanonical9e0bbc36deef958ec1f5.Challenge
+Finished in 24.9s
+challenge.export 59803476 bytes 5ac15b42c23348f8d7f1914fa07dc3586942e8af241c721ec8e4eb35057094b7
+Running leanexport Solution
+Finished in 49.7s
+solution.export 761681463 bytes c315e82aff97dd08ad563948da8ec76e127b2f64db6562efd732b1e0f120d895
+Running lake comparator
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Finished in 452.6s
+con-ron 3320352 bytes 114501083d8e1f042e72e1da743ecde3e13af6b630dc5e6dbfa4e8946b34b096
+Running con-ron --jobs=2
+Finished in 77.5s
+con-ron: accepted 81540 declarations (--verified)
+Local comparison and independent replay passed.
+Sampled RSS by executable (KiB, non-additive maxima, 2s intervals):
+con-ron 1471200
+lake 1391648
+lean 2871632
+leanchecker 1588688
+leanexport 7060688
+python3 31040
+sum 7086704
+Fri Dec 18 21:09:30 UTC 2026

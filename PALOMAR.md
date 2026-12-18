@@ -3,7 +3,8 @@
 **Local draft only.** Nothing has been submitted, registered or published
 through Palomar. The [licence file](LICENSE) is a placeholder. Two human
 names and the licence identifier in [formalization.yaml](formalization.yaml)
-remain placeholders. The local build and export checks are in progress.
+remain placeholders. A fresh build, both statement checks, the local
+comparator and independent kernel replay passed on macOS.
 
 ## What the comparator checks
 
@@ -55,8 +56,8 @@ From a clean checkout with elan and the pinned toolchain available, run
 lake exe cache get
 lake build
 lake build LeanMipstar
-lake env lean Check.lean
-lake env lean CheckTradeoff.lean
+lake env lean --tstack=65536 -j1 Check.lean
+lake env lean --tstack=65536 -j1 CheckTradeoff.lean
 ```
 
 The metadata parser, [v0.4 schema][schema] and comparator parser accept the
@@ -85,6 +86,45 @@ the search path. It compares the two exports with the pinned Lean version
 and passes the same solution export to `con-ron --jobs=2 --verified`.
 Use this local procedure only on trusted inputs. It lacks the registry's
 isolation and protection of build outputs.
+
+## Local evidence
+
+The [rebuild record](logs/palomar/rebuild.log) and
+[full build log](logs/palomar/build.log) refer to source commit
+`b8da1da4f341d4f5ca46bceae76c727e6b6556ef`. A clean clone on arm64 macOS
+started with no `.lake`, fetched the ten pinned packages and restored
+8,959 Mathlib cache files. It compiled 358 upstream analysis modules,
+1,163 local `Connes` modules, 11 local `LeanMipstar` modules and the
+Challenge and Solution. The build and both standalone checks took 33
+minutes 37 seconds together on a five-core allocation. The scheduler
+reported a peak of 5.4 GB. The logs include linter warnings. All three
+proof-hole warnings come from the statements in Challenge.
+
+All 1,116 axiom reports printed during the build use only the permitted
+axioms. The [two-game check](logs/palomar/check.log) and
+[tradeoff check](logs/palomar/tradeoff.log) contain 27 more such reports.
+Both outputs matched the initial development run byte for byte. The
+earlier [companion](logs/fresh-clone-check.log) and
+[Double](logs/double-rebuild-check.log) printouts of statements,
+definitions and axioms also occur in the first of these outputs, in the
+same order, up to the new `@[expose]` markers.
+
+The pinned verifier's package checks confirmed the Mathlib commit's
+official ancestry and the nine-package closure of its manifest. The
+other dependency, `thom_game`, is outside that trusted closure. The
+project and that package passed the verifier's test for committed build
+artifacts. No dependency shadows the two comparator modules.
+
+The [macOS comparison log](logs/palomar/exports.log) records the 36 export
+targets, file sizes, SHA-256 digests and verdicts. Lean's comparator
+matched the three statements to the isolated Challenge, then its default
+kernel accepted the solution. The independent `con-ron` checker from
+[Lean v4.37.0-rc2](https://github.com/leanprover/lean4/releases/tag/v4.37.0-rc2)
+accepted 81,540 declarations in verified mode on the identical solution
+export. The comparison took 452.6 seconds and the independent replay
+77.5 seconds. This was a local run on trusted inputs with
+`--trusted-local-exports`. The recorded sandbox warning matters. Neither
+this result nor the metadata checks constitute a registry preflight.
 
 ## Before any public action
 
