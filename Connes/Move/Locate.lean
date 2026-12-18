@@ -41,8 +41,9 @@ theorem trace_pad (d : ℕ) [NeZero d] :
   have hd : (0 : ℝ) < d := Nat.cast_pos.mpr (NeZero.pos d)
   have he : (extra d : ℝ) * 2^120 ≤ (d : ℝ) := by
     exact_mod_cast Nat.div_mul_le_self d (2^120)
-  simp only [matrixTraceReal,Matrix.trace_one,Fintype.card_fin,Complex.natCast_re,
-    size,Nat.cast_add,Complex.add_re]
+  have trace_id (n : ℕ) : matrixTraceReal d (1 : CMatrix n) = (n : ℝ) / d := by
+    simp [matrixTraceReal]
+  rw [trace_id, size, Nat.cast_add]
   apply (div_le_iff₀ hd).mpr
   linarith only [he]
 

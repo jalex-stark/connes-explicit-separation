@@ -5,8 +5,15 @@ public import Solution
 @[expose] public section
 open MIPStar
 
-/-! Prints the two headline statements, their axioms, the definitions of the two game values,
-and the sizes of the two games. -/
+/-! Prints the three comparator targets and their dependencies. Also inspects both
+witnesses and compares the main game with its supplied table. -/
+
+set_option pp.fullNames true in
+#check @MIPStar.Connes.three_question_separation
+set_option pp.fullNames true in
+#check @MIPStar.Connes.two_questions_do_not_suffice
+set_option pp.fullNames true in
+#check @MIPStar.Connes.small_answer_separation
 
 #print axioms MIPStar.Connes.three_question_separation
 #print axioms MIPStar.Connes.two_questions_do_not_suffice

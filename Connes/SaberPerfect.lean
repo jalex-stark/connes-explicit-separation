@@ -457,7 +457,7 @@ theorem fit24 (t : J) (p : K) :
   · change 1 *
       (((s.X 10) * (s.X 0) * (s.X 10)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 13)
     have a := s.walks.c2
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 10) * (s.X 0))⁻¹ *
       (((s.X 10))⁻¹)⁻¹ = (1:G) * (s.X 0)⁻¹
     group
@@ -533,7 +533,7 @@ theorem fit28 (t : J) (p : K) :
   · change 1 *
       (((s.X 4) * (s.X 13) * (s.X 4)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 13)
     have a := s.walks.c6
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 4) * (s.X 13))⁻¹ *
       (((s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 13)⁻¹
     group
@@ -604,7 +604,7 @@ theorem fit32 (t : J) (p : K) :
   · change 1 *
       (((s.X 0) * (s.X 4) * (s.X 0)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 18)
     have a := s.walks.c10
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · exact True.intro
   · exact True.intro
   · change ((s.X 0))⁻¹ *
@@ -621,7 +621,7 @@ theorem fit33 (t : J) (p : K) :
   · change 1 *
       (((s.X 11)⁻¹ * (s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 18)
     have a := s.walks.c28
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 11)⁻¹ * (s.X 4) * (s.X 11))⁻¹ *
       (1)⁻¹ = (1:G) * (s.X 4)⁻¹
     have a := s.walks.c11
@@ -720,7 +720,7 @@ theorem fit38 (t : J) (p : K) :
   · change 1 *
       (((s.X 6) * (s.X 0) * (s.X 6)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 0)
     have a := s.walks.c16
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 6) * (s.X 0))⁻¹ *
       (((s.X 6))⁻¹)⁻¹ = (1:G) * (s.X 0)⁻¹
     group
@@ -771,7 +771,7 @@ theorem fit40 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 6) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 19)
     have a := s.walks.c18
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
 
 theorem fit41 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 41) t p (table.slot 41 t p) := by
@@ -804,7 +804,7 @@ theorem fit42 (t : J) (p : K) :
   · change 1 *
       (((s.X 6) * (s.X 7) * (s.X 6)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 7)
     have a := s.walks.c20
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 6))⁻¹ *
       (((s.X 6) * (s.X 7))⁻¹)⁻¹ = (1:G) * (s.X 7)
     group
@@ -812,7 +812,7 @@ theorem fit42 (t : J) (p : K) :
   · change 1 *
       (((s.X 6) * (s.X 7))⁻¹)⁻¹ = (1:G) * (s.X 19)
     have a := s.walks.c29
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
 
 theorem fit43 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 43) t p (table.slot 43 t p) := by
@@ -831,7 +831,7 @@ theorem fit43 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 4) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 4)
     have a := s.walks.c21
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
 
 theorem fit44 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 44) t p (table.slot 44 t p) := by
@@ -861,7 +861,7 @@ theorem fit45 (t : J) (p : K) :
   · change 1 *
       (((s.X 11)⁻¹ * (s.X 12)⁻¹ * (s.X 5)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 14)
     have a := s.walks.c23
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · exact True.intro
   · exact True.intro
   · change ((s.X 11)⁻¹)⁻¹ *
@@ -904,7 +904,7 @@ theorem fit47 (t : J) (p : K) :
   · change 1 *
       (((s.X 2)⁻¹ * (s.X 5) * (s.X 2))⁻¹)⁻¹ = (1:G) * (s.X 13)
     have a := s.walks.c25
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base false a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base false a
   · change ((s.X 2)⁻¹ * (s.X 5))⁻¹ *
       (((s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 5)⁻¹
     group
@@ -934,7 +934,7 @@ theorem fit49 (t : J) (p : K) :
   · change 1 *
       (((s.X 15) * (s.X 9)⁻¹ * (s.X 15))⁻¹)⁻¹ = s.base.j * (s.X 9)
     have a := s.walks.c27
-    simpa only [inv_inv] using Sail.Sign.close_reverse s.base true a
+    simpa only [inv_inv] using! Sail.Sign.close_reverse s.base true a
   · change ((s.X 15) * (s.X 9)⁻¹)⁻¹ *
       (((s.X 15))⁻¹)⁻¹ = (1:G) * (s.X 9)
     group

@@ -29,7 +29,7 @@ theorem four_map (f : G →* H) {a r t y : G} (h : Four a r t y) :
   simp only [map_ad] at e
   refine ⟨e,?_⟩
   have g := congrArg f h.2.eq
-  simpa only [map_mul,map_pow] using g
+  simpa only [map_mul,map_pow] using! g
 
 theorem four_prod {a r t y : G} {b s u z : H} (h : Four a r t y) (k : Four b s u z) :
     Four (a,b) (r,s) (t,u) (y,z) := by

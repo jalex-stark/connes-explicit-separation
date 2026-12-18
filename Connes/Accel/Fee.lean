@@ -20,6 +20,7 @@ def invoice (B : Base d) (n k : ℕ) : CMatrix d →ₗ[ℝ] ℝ :=
   ∑ s : Stop n k, (score B).comp
     ((track B s.2 * (Weighted.block B n ^ s.1.val)).restrictScalars ℝ)
 
+set_option maxRecDepth 4096 in
 theorem invoice_eq (B : Base d) (n k : ℕ) (X : CMatrix d) :
     invoice B n k X = ∑ s : Stop n k,
       score B (track B s.2 ((Weighted.block B n ^ s.1.val) X)) := by

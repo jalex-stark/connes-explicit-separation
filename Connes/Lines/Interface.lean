@@ -38,8 +38,9 @@ def err : ℝ := ((1/2)^105)^3
 
 theorem steps_cast : (steps : ℝ) = 2^111 := by simp only [steps,Nat.cast_pow,Nat.cast_ofNat]
 
+set_option maxRecDepth 8192 in
 theorem total_cast : (total : ℝ) = 2^119 := by
-  norm_num [total, steps]
+  rw [total, Nat.cast_mul, steps_cast, Nat.cast_pow, Nat.cast_ofNat, ← pow_add]
 
 theorem rho_pos : 0 < rho := by unfold rho; positivity
 theorem delta_pos : 0 < delta := by unfold delta; positivity

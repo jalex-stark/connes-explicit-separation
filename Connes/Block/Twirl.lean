@@ -49,7 +49,7 @@ theorem twirl_comm (x : M d) {b : M d} (hb : b ∈ B) : F.twirl x * b = b * F.tw
     (LinearMap.mulRight ℝ (F.twirl x)) ?_ hb
   intro v hv
   have h := congrArg (· * v) (F.twirl_fixed hv x).symm
-  simpa only [conjBy_apply, Matrix.mul_assoc, unit_L hv.2, mul_one] using h
+  simpa only [conjBy_apply, Matrix.mul_assoc, unit_L hv.2, mul_one] using! h
 
 theorem twirl_orth (x : M d) {y : M d} (hy : ∀ b ∈ B, y*b = b*y) :
     ip y (F.twirl x) = ip y x := by
