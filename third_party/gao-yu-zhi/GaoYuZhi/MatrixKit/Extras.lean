@@ -3,13 +3,14 @@ module
 public import GaoYuZhi.MatrixKit
 public import Support.Contraction
 public import Support.Pairings
+public import Support.ProjectionOrder
 
 /-!
 # Additional matrix estimates
 
 The independent C⋆-algebra and Hilbert–Schmidt estimates are in `Support`.
 The adapters below use the analysis interface for the spectral cuts, Markov
-energy, ranks and rectangular polar decomposition.
+energy and rectangular polar decomposition.
 -/
 
 @[expose] public section
@@ -48,26 +49,6 @@ theorem matrixCoordinateEnergy_selfAdjoint_add_I_smul [NeZero d] (U : Fin h → 
   congr 1
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   exact hsNorm_commutator_re_im (U j) hA hB
-
-theorem matrixProjection_rank_pos {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {P : Matrix ι ι ℂ} (hP : IsStarProjection P) (hne : P ≠ 0) : 0 < P.rank := by
-  have ht := matrixTraceReal_projection_pos Nat.one_pos hP hne
-  rw [matrixTraceReal_projection_rank _ hP, Nat.cast_one, div_one] at ht
-  exact_mod_cast ht
-
-theorem matrixProjection_trace_le_half_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {r : ℕ} (hr : 0 < r) {P Q : Matrix ι ι ℂ} (hP : IsStarProjection P) (hQ : IsStarProjection Q) :
-    matrixTraceReal r P ≤ matrixTraceReal r Q / 2 ↔ 2 * P.rank ≤ Q.rank := by
-  rw [matrixTraceReal_projection_rank r hP, matrixTraceReal_projection_rank r hQ, le_div_iff₀
-    (by norm_num : (0 : ℝ) < 2), div_mul_eq_mul_div,
-    div_le_div_iff_of_pos_right (Nat.cast_pos.mpr hr : (0 : ℝ) < r), mul_comm]
-  norm_cast
-
-theorem matrixProjection_rank_sub_lt {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {P Q : Matrix ι ι ℂ} (hP : IsStarProjection P) (hQ : IsStarProjection Q)
-    (hle : Q ≤ P) (hne : Q ≠ 0) : (P - Q).rank < P.rank := by
-  have h := matrixProjection_rank_sub_add hP hQ hle
-  exact (Nat.lt_add_of_pos_right (matrixProjection_rank_pos hQ hne)).trans_eq h
 
 theorem rectHSNorm_rectAbs_commutator_sq_le {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (r : ℕ)

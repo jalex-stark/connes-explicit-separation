@@ -48,11 +48,12 @@ version without self-adjointness assumptions on the two outer factors.
 
 ## Truncation, pairings and overlap
 
-`Contraction.lean` and `Pairings.lean` provide 29 of the 38 public declarations
-in `GaoYuZhi/MatrixKit/Extras.lean` at `a25633d`. The code uses the
+`Contraction.lean`, `Pairings.lean` and `ProjectionOrder.lean` provide 32 of
+the 38 public declarations in `GaoYuZhi/MatrixKit/Extras.lean` at
+`a25633d`. The code uses the
 statements and defining conventions from that module. The proofs were
 written by a Codex agent from extracted signatures and Mathlib, without
-consulting the former proofs. The nine adapters in `Extras.lean` continue
+consulting the former proofs. The six adapters in `Extras.lean` continue
 to depend on results or definitions from the analysis interface.
 
 For norm truncation the scalar identity is exact. The new Gram eigenvalue
@@ -61,3 +62,33 @@ The matrix square-root comparison specializes Mathlib's
 `CFC.monotone_sqrt`. The projection overlap estimate follows from trace
 monotonicity, and the unitary commutator formula follows by applying the
 real and imaginary part decomposition to a conjugation difference.
+
+## Projection geometry
+
+The `Projection*.lean` modules supply 110 of the 111 public declarations in
+`GaoYuZhi/MatrixKit/Projections.lean` at `a25633d`. The only adapter left
+in that module sums a block-column norm identity using the Markov weights.
+The three rank comparisons formerly in `Extras.lean` also live in
+`ProjectionOrder.lean`.
+
+A Codex agent worked from extracted signatures and definition conventions,
+including the entries of the chosen projection frame and block unitary.
+While extracting a signature containing a named argument the agent also saw
+one elementary diagonal-product rewrite in the former proof of block-label
+orthogonality. The replacement uses the action on rows. These files retain
+the original type parameters and namespace for compatibility, so short
+definitions and standard library invocations may coincide.
+
+* `ProjectionOrder` derives rank and trace from the spectrum of an
+  idempotent. `ProjectionFrame` proves that the nonzero eigenvectors span
+  the given projection by comparing ranks. `ProjectionSupport` applies the
+  functional calculus on a finite spectrum.
+* `ProjectionDistance` bounds compression loss by splitting the discarded
+  entries into orthogonal parts. `ProjectionFamilies` selects a maximal
+  family by maximizing the rank of its sum.
+* `ProjectionPositive` obtains a maximizing projection for the trace of
+  the positive part. `ProjectionExpectation` tests against the negative
+  part to prove positivity of the trace projection. Applying positivity to
+  the Gram matrix of the residual gives the operator-norm bound.
+* `ProjectionCorners`, `ProjectionPinching` and `ProjectionColumn` handle
+  sums of disjoint corners, pinching and block-diagonal actions.
