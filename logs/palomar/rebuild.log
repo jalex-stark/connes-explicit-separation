@@ -1,0 +1,86 @@
+Fri Dec 18 20:25:33 UTC 2026
+Cloning into 'CLONE'...
+done.
+b8da1da4f341d4f5ca46bceae76c727e6b6556ef
+bc84812c94489d1e3e191baa1dc10d5eb684382d7fe9d2a5ab085e72c1c67e47  lean-toolchain
+497fefd68bb65a070f3c7d1c4a9e618bb94066d4cf2fce1ce1ee4596a0c1b099  lake-manifest.json
+4a99234f2516bcdaf0379446b65ed3dde7d6b048201674b55caa1e086d694c6f  comparator.json
+7ddedba6c3673b686fb9fb37a56399f3d31e3fdc7803404021723a2fd6cb495a  formalization.yaml
+13661557ef8381fe14d5586fc7550f2f36c89bddfe3c870322c96ab0df240bb6  Challenge.lean
+8734745d0fba15de9ea1aa9470e431fcb15e597ca63302e901bd3fd11f0847d9  Solution.lean
+0984df7b0dbae398576e4ea7f5f4bfaaf98c06100f53bd5ba2d37ecf33178e47  data/double_table.txt
+de4eac1a251ed55750c0f71a2a598c8133cd4252b3b2b703d008a5e4e9c3b5ec  tools/check_exports.py
+Lean (version 4.35.0-rc3, arm64-apple-darwin24.6.0, commit 470d5ce1400764999581fd26d5d72b00d990b0f4, Release)
+Lake version 5.0.0-src+470d5ce (Lean version 4.35.0-rc3)
+Lean confirmed all 1178 module headers.
+Challenge imports ('Mathlib',)
+Solution project imports incl self 942. Top-level modules {'Connes': 930, 'LeanMipstar': 11, 'Mathlib': 94, 'Solution': 1, 'ThomGame': 10}
+Check project imports incl self 943. Top-level modules {'Check': 1, 'Connes': 930, 'LeanMipstar': 11, 'Mathlib': 94, 'Solution': 1, 'ThomGame': 10}
+CheckTradeoff project imports incl self 1156. Top-level modules {'CheckTradeoff': 1, 'Connes': 1144, 'LeanMipstar': 11, 'Mathlib': 94, 'ThomGame': 10}
+Unresolved project imports []
+lake exe cache get
+No files to download
+Decompressed 8959 already-cached file(s)
+Completed successfully in 31076 ms!
+Fri Dec 18 20:26:49 UTC 2026
+Metadata v0.4 schema accepted
+Palomar metadata parser accepted: dict_keys(['version', 'project', 'classification', 'sources', 'related_formalizations', 'status', 'automation', 'fidelity', 'review', 'alignment'])
+Only structural checks. Human names and licence unresolved.
+Sources {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 1178}
+Comparator accepted ['MIPStar.Connes.three_question_separation', 'MIPStar.Connes.two_questions_do_not_suffice', 'MIPStar.Connes.small_answer_separation']
+Registry provenance substantive-development original
+Accepted packages 10 ['Cli', 'LeanSearchClient', 'Qq', 'aesop', 'batteries', 'importGraph', 'mathlib', 'plausible', 'proofwidgets', 'thom_game']
+Local pinned check passed
+Export declaration count 36
+lake build
+info: Connes/CarryTrade.lean:47:0: 'MIPStar.Connes.Carry.singleWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (10513 jobs).
+Fri Dec 18 20:57:26 UTC 2026
+Verified all 1116 axiom reports printed by Lake.
+Challenge placeholder warnings: 3
+Non-placeholder warnings: 71
+Built by package: [('Connes', 1163), ('ThomGame', 358), ('LeanMipstar', 11)]
+lake build LeanMipstar
+Build completed successfully (8987 jobs).
+Fri Dec 18 20:57:38 UTC 2026
+lake env lean --tstack=65536 -j1 Check.lean
+(424, 424, 1546)
+true
+Connes.Double.First.small : CGame
+(3, 3, 61, 58)
+(9, 9, 6735)
+true
+[(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 1), (1, 1, 1), (1, 2, 1), (2, 0, 1), (2, 1, 1), (2, 2, 1)]
+Game D matches data/double_table.txt byte for byte.
+Fri Dec 18 20:58:14 UTC 2026
+lake env lean --tstack=65536 -j1 CheckTradeoff.lean
+'MIPStar.Connes.Carry.singleWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+((3, 3, 58, 55), 9, 9, 6163, true)
+((10, 10, 16, 16), 100, 100, 11632, true)
+((11, 11, 16, 16), 121, 121, 14264, true)
+((13, 8, 16, 16), 104, 104, 12080, true)
+((14, 8, 16, 16), 112, 112, 13064, true)
+((17, 12, 16, 16), 204, 204, 24368, true)
+((13, 16, 16, 8), 208, 208, 12786, true)
+Verified 10 standard-axiom reports.
+Verified 17 standard-axiom reports.
+Both original tables and all seven tradeoff reports passed.
+Fri Dec 18 20:59:10 UTC 2026
+b8da1da4f341d4f5ca46bceae76c727e6b6556ef
+Fri Dec 18 20:59:10 UTC 2026
+
+Official dependency checks
+Snapshot b8da1da4f341d4f5ca46bceae76c727e6b6556ef
+Supported toolchain v4.35.0-rc3
+Mathlib pin [{'revision': '16efc2c756299924184fe015f6384ad6538d42c7', 'toolchain': 'leanprover/lean4:v4.35.0-rc3'}]
+Source path has no package shadowing for Challenge
+Source path has no package shadowing for Solution
+Official manifest closure and ancestry accepted ['Cli', 'LeanSearchClient', 'Qq', 'aesop', 'batteries', 'importGraph', 'mathlib', 'plausible', 'proofwidgets']
+No prebuilt artifacts found in project or ['thom_game']
+
+Comparison with earlier logs
+fresh-clone-check.log matched 20 lines of statements, definitions and axiom reports as an ordered subset.
+double-rebuild-check.log matched 34 lines of statements, definitions and axiom reports as an ordered subset.
+Both old game dimensions, weight counts, sums, win counts and Double's nine weights match.
+Only the leading @[expose] annotations were removed from the compared definition lines.
+The two Clip57 range tests are now a conjunction. Both current range checks are true.

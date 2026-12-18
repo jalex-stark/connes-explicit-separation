@@ -1,0 +1,86 @@
+@[expose] def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+structure MIPStar.Connes.Tradeoff.Single.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.Single.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.Single.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.Single.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.Single.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.Single.Result.nB : G.nB = 16
+  MIPStar.Connes.Tradeoff.Single.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.Single.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.Single.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.Single.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.Single.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 16) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : Single.Result G QA QB b
+structure MIPStar.Connes.Tradeoff.SingleRect.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nB : G.nB = 8
+  MIPStar.Connes.Tradeoff.SingleRect.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.SingleRect.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.SingleRect.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 8) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : SingleRect.Result G QA QB b
+@[expose] def MIPStar.Connes.Crown.tiny : ℕ → ℝ :=
+fun n => (1 / 2) ^ n
+Skew.no : ¬Crown.Witness (Crown.tiny 196)
+'MIPStar.Connes.Skew.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.no : ¬Crown.Witness (Crown.tiny 192)
+'MIPStar.Connes.Carry.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shard55.closed : Duo.Result Shard55.small 58 55 620
+'MIPStar.Connes.Tradeoff.Shard55.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single10.closed : Single.Result Single10.game 10 10 591
+'MIPStar.Connes.Tradeoff.Single10.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single11.closed : Single.Result Single11.game 11 11 541
+'MIPStar.Connes.Tradeoff.Single11.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single13x8.closed : Single.Result Single13x8.game 13 8 579
+'MIPStar.Connes.Tradeoff.Single13x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single14x8.closed : Single.Result Single14x8.game 14 8 529
+'MIPStar.Connes.Tradeoff.Single14x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single17x12.closed : Single.Result Single17x12.game 17 12 492
+'MIPStar.Connes.Tradeoff.Single17x12.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWing.closed : SingleRect.Result SingleWing.game 13 16 796
+'MIPStar.Connes.Tradeoff.SingleWing.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.paper : Duo.Result Double.First.small 61 58 562
+'MIPStar.Connes.Carry.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.other : Duo.Result Shard55.small 58 55 612
+'MIPStar.Connes.Carry.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.ten : Single.Result Single10.game 10 10 583
+'MIPStar.Connes.Carry.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.eleven : Single.Result Single11.game 11 11 533
+'MIPStar.Connes.Carry.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.thirteen : Single.Result Single13x8.game 13 8 571
+'MIPStar.Connes.Carry.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.fourteen : Single.Result Single14x8.game 14 8 521
+'MIPStar.Connes.Carry.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.seventeen : Single.Result Single17x12.game 17 12 484
+'MIPStar.Connes.Carry.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Carry.singleWing : SingleRect.Result SingleWing.game 13 16 788
+'MIPStar.Connes.Carry.singleWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+((3, 3, 58, 55), 9, 9, 6163, true)
+((10, 10, 16, 16), 100, 100, 11632, true)
+((11, 11, 16, 16), 121, 121, 14264, true)
+((13, 8, 16, 16), 104, 104, 12080, true)
+((14, 8, 16, 16), 112, 112, 13064, true)
+((17, 12, 16, 16), 204, 204, 24368, true)
+((13, 16, 16, 8), 208, 208, 12786, true)
