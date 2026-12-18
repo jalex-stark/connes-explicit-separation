@@ -71,8 +71,8 @@ theorem surface_layer [NeZero d] (h : IsHermitian D) (hD : hsNorm D = 1)
       Fintype.card ι * (2*r) := by
   have hi (i : ι) := (motion_layer h (U i)).1
   unfold surface
-  refine ⟨integrable_finset_sum _ (fun i _ => hi i), ?_⟩
-  rw [integral_finset_sum _ (fun i _ => hi i)]
+  refine ⟨integrable_finsetSum _ (fun i _ => hi i), ?_⟩
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   calc
     _ ≤ ∑ _i : ι, 2*r := by
       apply sum_le_sum

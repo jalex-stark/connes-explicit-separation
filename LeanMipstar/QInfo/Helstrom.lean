@@ -31,7 +31,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 /-- The trace of a product of two positive semidefinite matrices is nonnegative. -/
 lemma PosSemidef.trace_mul_nonneg {P Q : Matrix n n ℂ} (hP : P.PosSemidef) (hQ : Q.PosSemidef) :
     0 ≤ (P * Q).trace := by
-  obtain ⟨B, rfl⟩ := (posSemidef_iff_eq_conjTranspose_mul_self).1 hQ
+  obtain ⟨B, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp hQ.nonneg
   rw [← Matrix.mul_assoc, trace_mul_comm, ← Matrix.mul_assoc]
   exact (hP.mul_mul_conjTranspose_same B).trace_nonneg
 

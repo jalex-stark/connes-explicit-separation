@@ -119,7 +119,7 @@ theorem fail_comm : wide (E .r12 (sh bad)) * toggle ≠ toggle * wide (E .r12 (s
   have h := congrArg (fun t : Perm SpaceBit => (t (probe,false)).2) e
   change (wide (E .r12 (sh bad)) (flip (probe,false))).2 =
     (flip (wide (E .r12 (sh bad)) (probe,false))).2 at h
-  simp only [flip, wide_apply, ite_eq_left good_probe, ite_eq_right bad_probe] at h
+  simp only [flip, wide_apply, good_probe, bad_probe, ite_true, ite_false] at h
   contradiction
 
 /-- The precise obstruction word survives in the permutation representation. -/
@@ -132,7 +132,7 @@ theorem survives :
     simp [MulAut.conj_apply, mul_assoc]
   have hx : MulAut.conj (wide (s .r12))⁻¹ (wide (x .r12 .v)) =
       wide (E .r12 (sh bad)) := by
-    simpa only [MulAut.conj_apply, map_mul, map_inv] using congrArg wide bad_conj
+    simpa only [MulAut.conj_apply, map_mul, map_inv] using! congrArg wide bad_conj
   rw [map_mul, map_mul, hb, hx] at e'
   exact fail_comm e'
 

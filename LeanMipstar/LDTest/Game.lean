@@ -95,7 +95,7 @@ noncomputable def restrictPoly {d : ℕ} (g : LDPoly F m d) (u v : Fin m → F) 
 
 theorem eval_restrictPoly {d : ℕ} (g : LDPoly F m d) (u v : Fin m → F) (t : F) :
     (restrictPoly g u v).eval t = evalPoly g (u + t • v) := by
-  simp only [restrictPoly, evalPoly, eval_finset_sum, eval_mul, eval_C, eval_prod, eval_pow,
+  simp only [restrictPoly, evalPoly, eval_finsetSum, eval_mul, eval_C, eval_prod, eval_pow,
     eval_add, eval_X, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   refine sum_congr rfl fun e _ => ?_
   congr 1

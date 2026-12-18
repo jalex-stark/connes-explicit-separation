@@ -25,7 +25,7 @@ theorem variation (w : ι → ι → ℝ) (a k : ι → ℝ) (α ρ : ℝ)
         ∑ i, k i * spectralStep s (a i^2)) :
     α * (ρ * ∑ i, a i^2) ≤ finiteSquareVariation w a + ∑ i, k i * a i^2 := by
   have hI : Integrable (fun s => α * ρ * (∑ i, positiveSpectralStep s (a i ^ 2))) :=
-    (integrable_finset_sum Finset.univ
+    (integrable_finsetSum Finset.univ
       (fun i _ => positiveSpectralStep_integrable (a i ^ 2))).const_mul (α * ρ)
   have hK : ∀ i ∈ Finset.univ, Integrable (fun s => k i * positiveSpectralStep s (a i ^ 2)) :=
     fun i _ => (positiveSpectralStep_integrable (a i ^ 2)).const_mul (k i)
@@ -38,12 +38,12 @@ theorem variation (w : ι → ι → ℝ) (a k : ι → ℝ) (α ρ : ℝ)
       finiteWeightedEnergy, Finset.sum_const_zero, mul_zero, sub_self,
       zero_pow (by decide : 2 ≠ 0),zero_add,le_refl]
   have he := finiteWeightedEnergy_positive_levels_integrable w a
-  have hk := integrable_finset_sum Finset.univ hK
+  have hk := integrable_finsetSum Finset.univ hK
   have hh := integral_mono hI (he.add hk) hp
   simp only [Pi.add_apply] at hh
   rw [integral_add he hk,finiteWeightedEnergy_positive_levels_integral,integral_const_mul,
-    integral_finset_sum Finset.univ (fun i _ => positiveSpectralStep_integrable (a i ^ 2)),
-    integral_finset_sum Finset.univ hK] at hh
+    integral_finsetSum Finset.univ (fun i _ => positiveSpectralStep_integrable (a i ^ 2)),
+    integral_finsetSum Finset.univ hK] at hh
   simpa only [integral_const_mul,positiveSpectralStep_integral (sq_nonneg _),mul_assoc] using hh
 
 theorem scalar {α M K S E : ℝ} (ha : 0 ≤ α) (hm : 0 ≤ M) (hk : 0 ≤ K) (he : 0 ≤ E)

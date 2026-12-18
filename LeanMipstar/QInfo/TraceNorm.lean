@@ -87,10 +87,10 @@ theorem exists_unitary_mul_abs (A : Matrix n n ℂ) :
   let v : n → EuclideanSpace ℂ n := fun j =>
     WithLp.toLp 2 (fun i => (((√(μ j))⁻¹ : ℝ) : ℂ) * B i j)
   let s : Set n := {j | μ j ≠ 0}
-  have hv : Orthonormal ℂ (s.restrict v) := by
+  have hv : Orthonormal ℂ (s.domRestrict v) := by
     rw [orthonormal_iff_ite]
     rintro ⟨j, hj⟩ ⟨k, hk⟩
-    simp only [Set.restrict_apply, v, EuclideanSpace.inner_toLp_toLp, dotProduct,
+    simp only [Set.domRestrict_apply, v, EuclideanSpace.inner_toLp_toLp, dotProduct,
       Pi.star_apply, star_mul', Complex.star_def, Complex.conj_ofReal, Subtype.mk.injEq]
     have : ∀ i, (((√(μ k))⁻¹ : ℝ) : ℂ) * B i k * ((((√(μ j))⁻¹ : ℝ) : ℂ) * (starRingEnd ℂ) (B i j))
         = (((√(μ j))⁻¹ : ℝ) : ℂ) * (((√(μ k))⁻¹ : ℝ) : ℂ) * (star (B i j) * B i k) := by
@@ -173,7 +173,7 @@ lemma norm_le_one_of_mem_unitary {U : Matrix n n ℂ} (hU : U ∈ unitary (Matri
 /-- A diagonal entry is bounded by the operator norm. -/
 lemma norm_apply_self_le (X : Matrix n n ℂ) (i : n) : ‖X i i‖ ≤ ‖X‖ := by
   have h1 := l2_opNorm_mulVec X (EuclideanSpace.single i 1)
-  rw [EuclideanSpace.norm_single, norm_one, mul_one] at h1
+  rw [PiLp.norm_single, norm_one, mul_one] at h1
   refine le_trans ?_ h1
   refine le_of_eq_of_le ?_ (PiLp.norm_apply_le _ i)
   congr 1

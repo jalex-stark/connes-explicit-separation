@@ -40,7 +40,7 @@ theorem supported (hp : IsStarProjection P) (hy : 0 ≤ Y) (hle : Y ≤ P) : Y *
     rw [StarMul.star_mul,hp.one_sub.isSelfAdjoint.star_eq,hy.isSelfAdjoint.star_eq,
       ← mul_assoc,mul_assoc (1-P) Y Y]
     exact hu
-  have h := CStarRing.star_mul_self_eq_zero_iff.mp he
+  have h := star_mul_self_eq_zero.mp he
   rwa [mul_sub,mul_one,sub_eq_zero,eq_comm] at h
 
 theorem variance_cut (c : Channel U β) (hp : IsStarProjection P) (hq : IsStarProjection Q)

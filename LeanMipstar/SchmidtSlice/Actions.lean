@@ -26,13 +26,12 @@ variable (A C : E →L[ℂ] E) (B D : F →L[ℂ] F) (φ ψ : Space E F)
 
 omit [CompleteSpace E] [CompleteSpace F] in
 theorem pure_induction {p : Space E F → Prop} (hc : IsClosed {z | p z})
-    (h0 : p 0) (ha : ∀ x y, p x → p y → p (x + y))
+    (ha : ∀ x y, p x → p y → p (x + y))
     (ht : ∀ x y, p (pureVec x y)) (z : Space E F) : p z := by
   induction z using Completion.induction_on with
   | hp => exact hc
   | ih v =>
-    induction v using TensorProduct.induction_on with
-    | zero => simpa only [Completion.coe_zero] using h0
+    induction v using TensorProduct.inductionOn with
     | tmul x y => exact ht x y
     | add x y hx hy => simpa only [Completion.coe_add] using ha _ _ hx hy
 
@@ -52,12 +51,10 @@ theorem transfer (hA : A.IsPositive) (hB : B.IsPositive) :
     ⟪tensorOp A B φ, ψ⟫_ℂ = ⟪φ, tensorOp A B ψ⟫_ℂ := by
   induction φ using pure_induction with
   | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-  | h0 => simp
   | ha x y hx hy => rw [map_add, inner_add_left, inner_add_left, hx, hy]
   | ht x y =>
     induction ψ using pure_induction with
     | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-    | h0 => simp
     | ha u v hu hv => rw [map_add, inner_add_right, inner_add_right, hu, hv]
     | ht u v =>
       rw [pure_apply, pure_apply, pure_inner, pure_inner,
@@ -68,7 +65,6 @@ theorem product_apply :
     tensorOp A B (tensorOp C D ψ) = tensorOp (A * C) (B * D) ψ := by
   induction ψ using pure_induction with
   | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-  | h0 => simp
   | ha x y hx hy => rw [map_add, map_add, map_add, hx, hy]
   | ht x y =>
     rw [pure_apply, pure_apply, pure_apply]
@@ -78,7 +74,6 @@ omit [CompleteSpace E] [CompleteSpace F] in
 theorem sum_left : tensorOp (A + C) B ψ = tensorOp A B ψ + tensorOp C B ψ := by
   induction ψ using pure_induction with
   | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-  | h0 => simp
   | ha x y hx hy => rw [map_add, map_add, map_add, hx, hy]; abel
   | ht x y =>
     rw [pure_apply, pure_apply, pure_apply, add_apply]
@@ -88,7 +83,6 @@ omit [CompleteSpace E] [CompleteSpace F] in
 theorem sum_right : tensorOp A (B + D) ψ = tensorOp A B ψ + tensorOp A D ψ := by
   induction ψ using pure_induction with
   | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-  | h0 => simp
   | ha x y hx hy => rw [map_add, map_add, map_add, hx, hy]; abel
   | ht x y =>
     rw [pure_apply, pure_apply, pure_apply, add_apply]

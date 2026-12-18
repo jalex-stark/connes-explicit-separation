@@ -29,7 +29,6 @@ theorem tensor_sum {I J : Type} [Fintype I] [Fintype J]
   ext z
   induction z using pure_induction with
   | hc => exact isClosed_eq (by fun_prop) (by fun_prop)
-  | h0 => simp
   | ha u v hu hv => rw [map_add,map_add,hu,hv]
   | ht x y =>
     have hx : ∑ i, p i x = x := by rw [← _root_.sum_apply,hp]; rfl

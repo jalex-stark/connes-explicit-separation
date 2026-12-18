@@ -45,7 +45,7 @@ theorem coarea (ha : 15/16 ≤ a) (ha' : a ≤ 1) (hab : curve a ≤ b) (c x y :
   have hp (i : ι) : 0 ≤ 9/7 * (c i * weight (x i) (y i)) :=
     mul_nonneg (by norm_num) (mul_nonneg (hc i) (positive (hx i).1 (hx i).2 (hy i).1 (hy i).2))
   have hq (i : ι) : 0 ≤ c i * (y i-x i)^2 := mul_nonneg (hc i) (sq_nonneg _)
-  rw [intervalIntegral.integral_finset_sum]
+  rw [intervalIntegral.integral_finsetSum]
   · simp only [intervalIntegral.integral_const_mul]
     refine (Finset.sum_le_sum (s:=Finset.univ) (fun i _ =>
       edge (hx i).1 (hx i).2 (hy i).1 (hy i).2 ha ha' hab (hc i))).trans ?_

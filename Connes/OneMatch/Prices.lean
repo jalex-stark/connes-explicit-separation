@@ -39,7 +39,7 @@ theorem incident (hc : ∀ i j, 0 ≤ c i j) (hρ : 0 ≤ ρ) (e : M) {i : I}
     rcases (mem_finitePairEndpoints _ _).mp hi with rfl|rfl
     · rw [ite_eq_left rfl]
       exact le_add_of_nonneg_right (by split <;> first | exact hc _ _ | exact le_rfl)
-    rw [ite_cond_eq_true _ _ (eq_true rfl)]
+    rw [ite_eq_left_of_eq_true _ _ (eq_true rfl)]
     exact le_add_of_nonneg_left (by split <;> first | exact hc _ _ | exact le_rfl)
   exact (mul_le_mul_of_nonneg_left (he.trans (single_le_sum
     (fun f _ => toll_nonneg hc f i) (mem_univ e))) (by norm_num)).trans

@@ -56,7 +56,7 @@ theorem win (x : X) (y : Y) (u : Fin a) (v : Fin b) :
 
 theorem weight (x : Fin n) (y : Fin m) :
     s.played.w x y = ((s.pairs.map s.encode).count (x,y) : ℝ) := by
-  rw [played,CGame.toGame_w]
+  change (s.game.weight x.val y.val : ℝ) = _
   congr 1
   unfold CGame.weight
   change ((((s.pairs.map s.encode).map (fun t => (t.1.val,t.2.val,(1 : ℕ)))).filter

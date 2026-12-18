@@ -53,8 +53,8 @@ theorem layer (p : CMatrix d →ₗ[ℝ] ℝ) (h : IsHermitian D) :
       (fun s => spectralStep s (h.eigenvalues i ^ 2) * w i) (Ioi (0:ℝ)) :=
     (spectralStep_square_integrableOn _).mul_const _
   simp only [hp, hc]
-  refine ⟨integrable_finset_sum _ (fun i _ => hi i), ?_⟩
-  rw [integral_finset_sum _ (fun i _ => hi i)]
+  refine ⟨integrable_finsetSum _ (fun i _ => hi i), ?_⟩
+  rw [integral_finsetSum _ (fun i _ => hi i)]
   simp only [integral_mul_const, spectralStep_square_integral]
 
 #print axioms layer

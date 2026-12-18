@@ -27,8 +27,8 @@ namespace AutComposition
 
 variable {A : Type*} [Add A]
 
-theorem mul_apply (e f : AddAut A) (a : A) : (e * f) a = e (f a) := rfl
-theorem one_apply (a : A) : (1 : AddAut A) a = a := rfl
+@[simp] theorem mul_apply (e f : AddAut A) (a : A) : (e * f) a = e (f a) := rfl
+@[simp] theorem one_apply (a : A) : (1 : AddAut A) a = a := rfl
 theorem inv_apply_self (e : AddAut A) (a : A) : e⁻¹ (e a) = a := e.symm_apply_apply a
 theorem apply_inv_self (e : AddAut A) (a : A) : e (e⁻¹ a) = a := e.apply_symm_apply a
 
@@ -85,7 +85,7 @@ theorem comm_rev {G : Type} [Group G] {u v : G} (h : cm u v = 1) : cm v u = 1 :=
 theorem E_add (r : Pair) (f g : A →+ A) : E r (f+g) = E r f * E r g := by
   apply AddEquiv.ext
   intro x
-  cases r <;> simp [AutComposition.mul_apply, E_apply, row] <;> abel
+  cases r <;> simp [E_apply, row] <;> abel
 
 theorem E_zero (r : Pair) : E r (0 : A →+ A) = 1 := by
   apply AddEquiv.ext

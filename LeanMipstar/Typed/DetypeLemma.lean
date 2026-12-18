@@ -199,7 +199,7 @@ theorem povmPush_E_cases {f : A → B} (hf : Function.Injective f) (P : POVM A �
   by_cases hb : ∃ a, f a = b
   · obtain ⟨a, rfl⟩ := hb
     exact Or.inr ⟨a, povmPush_E_of_inj hf P a⟩
-  · push_neg at hb
+  · push Not at hb
     exact Or.inl (sum_eq_zero fun a _ => ite_eq_right (hb a))
 
 theorem povmPush_isProjective {f : A → B} (hf : Function.Injective f) {P : POVM A κ}
