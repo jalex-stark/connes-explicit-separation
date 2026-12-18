@@ -84,13 +84,13 @@ theorem average (B T : Alg d) (hBT : B ≤ T) {x : M d} (hx : x ∈ T) (hn : ‖
     exact hb u hu
   have hc : IsCompact S := by
     have h : IsClosed {z : M d | ∀ u ∈ unitsOf B, q (z-u*x*uᴴ) ≤ r} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       exact isClosed_iInter fun u => isClosed_iInter fun _ =>
         isClosed_le (continuous_q.comp (continuous_id.sub continuous_const)) continuous_const
     apply (isCompact_closedBall (0 : M d) 1).of_isClosed_subset
       (((alg_closed T).inter (isClosed_le continuous_norm continuous_const)).inter h)
     intro z hz
-    simpa only [Metric.mem_closedBall, dist_zero_right] using hz.1.2
+    simpa only [Metric.mem_closedBall, dist_zero_right] using! hz.1.2
   obtain ⟨z,hz,hmin⟩ := hc.exists_isMinOn ⟨x,hxS⟩ continuous_q.continuousOn
   refine ⟨z,hz.1.1,?_,?_⟩
   · intro b hb'

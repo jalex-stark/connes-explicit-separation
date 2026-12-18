@@ -487,7 +487,7 @@ theorem fit24 (t : J) (p : K) :
   · change 1 *
       (((s.X 3) * (s.X 0) * (s.X 3)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 4)
     have a := s.walks.c0
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 3))⁻¹ *
       (((s.X 3) * (s.X 0))⁻¹)⁻¹ = (1:G) * (s.X 0)
     group
@@ -506,7 +506,7 @@ theorem fit25 (t : J) (p : K) :
   · change 1 *
       (((s.X 3) * (s.X 4) * (s.X 3)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 5)
     have a := s.walks.c1
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 3))⁻¹ *
       (((s.X 3) * (s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 4)
     group
@@ -541,7 +541,7 @@ theorem fit27 (t : J) (p : K) :
   · change 1 *
       (((s.X 10) * (s.X 17) * (s.X 10)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 17)
     have a := s.walks.c3
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · exact True.intro
   · exact True.intro
   · change ((s.X 10))⁻¹ *
@@ -598,7 +598,7 @@ theorem fit30 (t : J) (p : K) :
   · change 1 *
       (((s.X 17) * (s.X 17) * (s.X 17))⁻¹)⁻¹ = (1:G) * (s.X 0)
     have a := s.walks.c6
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · exact True.intro
   · exact True.intro
   · change ((s.X 17))⁻¹ *
@@ -638,7 +638,7 @@ theorem fit32 (t : J) (p : K) :
   · change 1 *
       (((s.X 18) * (s.X 18) * (s.X 17))⁻¹)⁻¹ = (1:G) * (s.X 1)
     have a := s.walks.c8
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change 1 *
       (((s.X 18))⁻¹)⁻¹ = (1:G) * (s.X 18)
     group
@@ -684,7 +684,7 @@ theorem fit34 (t : J) (p : K) :
   · change 1 *
       (((s.X 1) * (s.X 4) * (s.X 1)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 4)
     have a := s.walks.c10
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
 
 theorem fit35 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 35) t p (table.slot 35 t p) := by
@@ -711,7 +711,7 @@ theorem fit36 (t : J) (p : K) :
   · change 1 *
       (((s.X 4) * (s.X 0) * (s.X 4)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 19)
     have a := s.walks.c12
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 4))⁻¹ *
       (((s.X 4) * (s.X 0))⁻¹)⁻¹ = (1:G) * (s.X 0)
     group
@@ -730,7 +730,7 @@ theorem fit37 (t : J) (p : K) :
   · change 1 *
       (((s.X 11)⁻¹ * (s.X 0))⁻¹)⁻¹ = (1:G) * (s.X 19)
     have a := s.walks.c33
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · exact True.intro
   · change ((s.X 11)⁻¹ * (s.X 0))⁻¹ *
       (((s.X 11)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 0)⁻¹
@@ -738,7 +738,7 @@ theorem fit37 (t : J) (p : K) :
   · change 1 *
       (((s.X 11)⁻¹ * (s.X 0) * (s.X 11))⁻¹)⁻¹ = (1:G) * (s.X 0)
     have a := s.walks.c13
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change 1 *
       (((s.X 11)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 11)⁻¹
     group
@@ -758,7 +758,7 @@ theorem fit38 (t : J) (p : K) :
   · change 1 *
       (((s.X 11) * (s.X 4) * (s.X 11)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 4)
     have a := s.walks.c14
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 11))⁻¹ *
       (((s.X 11) * (s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 4)
     group
@@ -782,7 +782,7 @@ theorem fit39 (t : J) (p : K) :
   · change 1 *
       (((s.X 7) * (s.X 2) * (s.X 7)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 20)
     have a := s.walks.c15
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
 
 theorem fit40 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 40) t p (table.slot 40 t p) := by
@@ -804,7 +804,7 @@ theorem fit40 (t : J) (p : K) :
   · change 1 *
       (((s.X 8)⁻¹ * (s.X 2))⁻¹)⁻¹ = (1:G) * (s.X 20)
     have a := s.walks.c34
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
 
 theorem fit41 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 41) t p (table.slot 41 t p) := by
@@ -897,7 +897,7 @@ theorem fit45 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 4) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 4)
     have a := s.walks.c21
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 2))⁻¹ *
       (((s.X 2) * (s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 4)
     group
@@ -916,7 +916,7 @@ theorem fit46 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 5) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 5)
     have a := s.walks.c22
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 2))⁻¹ *
       (((s.X 2) * (s.X 5))⁻¹)⁻¹ = (1:G) * (s.X 5)
     group
@@ -940,7 +940,7 @@ theorem fit47 (t : J) (p : K) :
   · change 1 *
       (((s.X 7) * (s.X 5) * (s.X 7)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 5)
     have a := s.walks.c23
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
 
 theorem fit48 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 48) t p (table.slot 48 t p) := by
@@ -950,7 +950,7 @@ theorem fit48 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 6) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 15)
     have a := s.walks.c24
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 2) * (s.X 6))⁻¹ *
       (((s.X 2))⁻¹)⁻¹ = (1:G) * (s.X 6)⁻¹
     group
@@ -990,7 +990,7 @@ theorem fit50 (t : J) (p : K) :
   · change 1 *
       (((s.X 6) * (s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 23)
     have a := s.walks.c26
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 6))⁻¹ *
       (1)⁻¹ = (1:G) * (s.X 6)⁻¹
     group
@@ -1007,7 +1007,7 @@ theorem fit51 (t : J) (p : K) :
   · change 1 *
       (((s.X 4) * (s.X 6) * (s.X 23)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 13)
     have a := s.walks.c27
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 4) * (s.X 6))⁻¹ *
       (((s.X 4))⁻¹)⁻¹ = (1:G) * (s.X 6)⁻¹
     group
@@ -1029,7 +1029,7 @@ theorem fit52 (t : J) (p : K) :
   · change 1 *
       (((s.X 13) * (s.X 12))⁻¹)⁻¹ = (1:G) * (s.X 22)
     have a := s.walks.c28
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 13))⁻¹ *
       (1)⁻¹ = (1:G) * (s.X 13)⁻¹
     group
@@ -1054,7 +1054,7 @@ theorem fit53 (t : J) (p : K) :
   · change 1 *
       (((s.X 12) * (s.X 13) * (s.X 22)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 15)
     have a := s.walks.c29
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 12))⁻¹ *
       (((s.X 12) * (s.X 13))⁻¹)⁻¹ = (1:G) * (s.X 13)
     group
@@ -1069,7 +1069,7 @@ theorem fit54 (t : J) (p : K) :
   · change 1 *
       (((s.X 2) * (s.X 10) * (s.X 2)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 14)
     have a := s.walks.c30
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
   · change ((s.X 2) * (s.X 10))⁻¹ *
       (((s.X 2))⁻¹)⁻¹ = (1:G) * (s.X 10)⁻¹
     group
@@ -1097,7 +1097,7 @@ theorem fit55 (t : J) (p : K) :
   · change 1 *
       (((s.X 6) * (s.X 14) * (s.X 6)⁻¹)⁻¹)⁻¹ = (1:G) * (s.X 16)
     have a := s.walks.c31
-    simpa only [inv_inv] using close_reverse s.base false a
+    simpa only [inv_inv] using! close_reverse s.base false a
 
 theorem fit56 (t : J) (p : K) :
     Board.SlotOK s.base.j (labels s) (points s 56) t p (table.slot 56 t p) := by
@@ -1111,7 +1111,7 @@ theorem fit56 (t : J) (p : K) :
   · change 1 *
       (((s.X 16) * (s.X 14) * (s.X 16)⁻¹)⁻¹)⁻¹ = s.base.j * (s.X 14)
     have a := s.walks.c32
-    simpa only [inv_inv] using close_reverse s.base true a
+    simpa only [inv_inv] using! close_reverse s.base true a
   · change ((s.X 16))⁻¹ *
       (((s.X 16) * (s.X 14))⁻¹)⁻¹ = (1:G) * (s.X 14)
     group

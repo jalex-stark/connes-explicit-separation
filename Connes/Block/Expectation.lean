@@ -21,7 +21,7 @@ theorem alg_closed : IsClosed (A : Set (M d)) :=
 theorem functional_mem {x : M d} (hx : x ∈ A) (h : IsSelfAdjoint x) (f : ℝ → ℝ) :
     cfc f x ∈ A := by
   rw [cfc_real_eq_complex f h]
-  exact StarAlgebra.elemental.le_of_mem (alg_closed A) hx (cfc_apply_mem_elemental _ _)
+  exact StarAlgebra.elemental.le_of_mem (alg_closed A) hx (cfc_mem_elemental _ _)
 
 theorem root_mem {x : M d} (hx : x ∈ A) (h : 0 ≤ x) : CFC.sqrt x ∈ A := by
   rw [CFC.sqrt_eq_real_sqrt _ h, cfcₙ_eq_cfc]

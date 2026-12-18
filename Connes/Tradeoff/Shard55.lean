@@ -1,6 +1,8 @@
 module
 
 public import Connes.SaberBoard
+public import Connes.ShardComplete
+public import Connes.ShardBorrow
 public import Connes.SkewSwing
 
 @[expose] public section

@@ -114,10 +114,10 @@ theorem compress {G : Type} [Group G] (s : Crown.Solution G) :
   · exact h14
   · exact h15
   · exact mul_inv_cancel _
-  · simpa only [inv_inv] using loop (commutes h18).inv_left
+  · simpa only [inv_inv] using! loop (commutes h18).inv_left
   · exact h19
   · exact mul_inv_cancel _
-  · simpa only [inv_inv] using loop (commutes h26).symm.inv_left
+  · simpa only [inv_inv] using! loop (commutes h26).symm.inv_left
   · exact next (rthree h12) h7 h8 h20 h21 h22 h23
   · exact rotated h24 h25
   · exact h27

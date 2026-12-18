@@ -28,7 +28,7 @@ theorem blend_sum (h : ∑ a, P a = 1) (Q : J → Op H) : ∑ a, blend P Q a = 1
 
 theorem below (h : ∑ a, P a = 1) (f : ∀ i, (P i).IsPositive) (i : J) : P i ≤ 1 := by
   rw [← h]
-  exact Finset.single_le_sum (fun j _ => (ContinuousLinearMap.nonneg_iff_isPositive _).mpr
+  exact Finset.single_le_sum (fun j _ => ContinuousLinearMap.nonneg_iff_isPositive.mpr
     (f j)) (Finset.mem_univ i)
 
 theorem sandwich {U V : Op H} (u : U.IsPositive) (v : V.IsPositive) :
@@ -40,9 +40,9 @@ theorem sandwich {U V : Op H} (u : U.IsPositive) (v : V.IsPositive) :
 
 theorem remain {U V : Op H} (u : U.IsPositive) (hu : U ≤ 1) (hv : V ≤ 1) :
     (U-U*V*U).IsPositive := by
-  have g := sandwich u ((ContinuousLinearMap.nonneg_iff_isPositive _).mp
+  have g := sandwich u (ContinuousLinearMap.nonneg_iff_isPositive.mp
     (sub_nonneg.mpr hv))
-  have h := Commute.mul_nonneg ((ContinuousLinearMap.nonneg_iff_isPositive _).mpr u)
+  have h := Commute.mul_nonneg (ContinuousLinearMap.nonneg_iff_isPositive.mpr u)
     (sub_nonneg.mpr hu) ((Commute.one_right U).sub_right (Commute.refl U))
   rw [mul_sub,mul_one] at h
   rw [mul_sub,mul_one,sub_mul] at g

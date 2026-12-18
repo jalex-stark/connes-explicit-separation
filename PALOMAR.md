@@ -60,7 +60,7 @@ lake env lean CheckTradeoff.lean
 
 The metadata parser, [v0.4 schema][schema] and comparator parser accept the
 file structure. This cannot establish the truth of declarations about people,
-provenance, rights or review. All 1,182 Lean sources begin with `module` and
+provenance, rights or review. All 1,178 Lean sources begin with `module` and
 pass the registry's static 10,000-line limit. The Challenge has 189 lines
 and 8,080 bytes. The ten package revisions in the manifest are full Git
 commit hashes.

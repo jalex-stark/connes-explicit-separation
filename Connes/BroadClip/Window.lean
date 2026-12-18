@@ -87,7 +87,7 @@ theorem upper_bound (Z : CMatrix d) (hk : 0 ≤ k) (a : ℝ) :
       clip (k*(x-a))*clip (k*(x-a)) ≤ spectralStep a x := by
     by_cases hx : a ≤ x
     · rw [spectralStep,ite_eq_left hx]
-      exact mul_le_one₀ (clip_upper _) (clip_lower _) (clip_upper _)
+      exact (mul_le_of_le_one_left (clip_lower _) (clip_upper _)).trans (clip_upper _)
     rw [spectralStep,ite_eq_right hx,clip,max_eq_right
       (mul_nonpos_of_nonneg_of_nonpos hk (sub_nonpos.mpr (le_of_not_ge hx))),
       min_eq_right zero_le_one,mul_zero]

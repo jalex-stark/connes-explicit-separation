@@ -1,6 +1,7 @@
 module
 
 public import Connes.Tradeoff.SingleRect
+public import Connes.BlockWing.SpanMain
 public import Connes.SkewSwing
 
 @[expose] public section

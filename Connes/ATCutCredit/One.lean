@@ -68,7 +68,7 @@ theorem one [NeZero d] [NeZero h] (a : Profile c) (hp : IsStarProjection p) (hq 
   obtain ⟨s,hs,hs'⟩ := BroadClip.choose_cut (fun _ : Unit => c.F q)
     (fun _ => hy.isSelfAdjoint.isHermitian) (fun _ => hy) (fun _ => hu) U
     hw.1 hw.2.1 hw.2.2.1 (show 0 ≤ 16*B by positivity)
-    (by simpa only [Fintype.sum_unique] using hk)
+    (by simpa only [Fintype.sum_unique] using! hk)
   simp only [Fintype.sum_unique] at hs'
   have hn : matrixCoordinateEnergy (dilute U) (matrixSpectralCut (c.F q) s) ≤ B := by
     rw [energy]

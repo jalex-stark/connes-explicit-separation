@@ -55,7 +55,7 @@ theorem band_sum (q : Obs k) (b : I) :
     (2:ℂ) • q.P b = band q b + pm (sign b 1) • (band q b * (q.row 1).val) := by
   apply q.ext
   intro a
-  have w : (q.row 1).val * q.P a = pm (sign a 1) • q.P a := q.at_right _ _
+  have w : (q.row 1).val * q.P a = pm (sign a 1) • q.P a := q.at_right (fun i => pm (sign i 1)) a
   rw [smul_mul_assoc,add_mul,smul_mul_assoc,mul_assoc,w,mul_smul_comm,band,Obs.pick,
     Obs.at_right,smul_smul,smul_smul]
   by_cases t : b=a

@@ -1,6 +1,8 @@
 module
 
 public import Connes.Tradeoff.Single
+public import Connes.Fold65Cycles
+public import Connes.Fold65Perfect
 public import Connes.SkewSwing
 
 @[expose] public section

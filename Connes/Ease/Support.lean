@@ -67,7 +67,7 @@ theorem supported (hz : IsStarProjection (Zᴴ*Z)) {hd : Z*Zᴴ ∈ D}
   · have hb := (matrixOpNorm_add_le X (-(a • (1 : CMatrix n)))).trans
       (add_le_add hn (show matrixOpNorm (-(a • (1 : CMatrix n))) ≤ 1 from by
         rw [matrixOpNorm_neg,matrixOpNorm_smul]
-        exact mul_le_one₀ ha (matrixOpNorm_nonneg _) matrixOpNorm_one_le))
+        exact (mul_le_of_le_one_left (matrixOpNorm_nonneg _) ha).trans matrixOpNorm_one_le))
     rw [← sub_eq_add_neg] at hb
     rw [matrixOpNorm_smul,show ‖(2:ℂ)⁻¹‖ = (2:ℝ)⁻¹ by norm_num]
     linarith only [hb]

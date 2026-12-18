@@ -31,14 +31,14 @@ theorem affine (B : Alg d) (x : M d) {r : ℝ}
     exact hb u hu
   have hc : IsCompact S := by
     have h : IsClosed {z : M d | ∀ u ∈ unitsOf B, q (z-u*x*uᴴ) ≤ q z - q x + r} := by
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       exact isClosed_iInter fun u => isClosed_iInter fun _ =>
         isClosed_le (continuous_q.comp (continuous_id.sub continuous_const))
           ((continuous_q.sub continuous_const).add continuous_const)
     apply (isCompact_closedBall (0 : M d) ‖x‖).of_isClosed_subset
       ((isClosed_le continuous_norm continuous_const).inter h)
     intro z hz
-    simpa only [Metric.mem_closedBall, dist_zero_right] using hz.1
+    simpa only [Metric.mem_closedBall, dist_zero_right] using! hz.1
   obtain ⟨z,hz,hmin⟩ := hc.exists_isMinOn ⟨x,hxS⟩ continuous_q.continuousOn
   refine ⟨z,?_,?_⟩
   · intro b hb'

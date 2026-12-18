@@ -50,7 +50,7 @@ theorem sign_rule : ∀ x j a b, x ≠ 0 → sign a j = colsign b j x →
 theorem diag (i : I) (j : J) :
     L (g.u 0 j) (g.atC i) = pm (ch i j) • g.atC i := by
   have w : (g.u 0 j).val * (g.p 0).P (gray i) =
-      pm (ch i j) • (g.p 0).P (gray i) := (g.p 0).at_right _ _
+      pm (ch i j) • (g.p 0).P (gray i) := (g.p 0).at_right (fun a => pm (sign a j)) (gray i)
   rw [L,Magic.atC,Obs.E,← Matrix.mul_assoc,w,Matrix.smul_mul]
 
 theorem cell (x : J) (hx : x ≠ 0) (j : J) (i : I) :

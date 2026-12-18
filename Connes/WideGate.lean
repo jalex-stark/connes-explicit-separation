@@ -17,7 +17,7 @@ theorem fixes (x : J) (hx : x ≠ 0) (a : I) (j : J) (i : I) :
     Close (5*ε) (target g x a * L (g.F (move j)) (g.atC i))
       (pm (phase x j i ^^ sign a j) • (target g x a * g.atC i)) := by
   have w : (g.p x).P a * (g.u x j).val = pm (sign a j) • (g.p x).P a :=
-    (g.p x).at_left _ _
+    (g.p x).at_left (fun i => pm (sign i j)) a
   have t := (cell g x hx j i).lproj ((g.p x).proj a)
   rw [Matrix.mul_smul,L,L,← Matrix.mul_assoc _ (g.u x j).val,w,Matrix.smul_mul,
     smul_smul,← pm_xor] at t
@@ -37,7 +37,7 @@ theorem connects (j : J) (b : I) :
       (pm (sign b 1) • (g.atC (hi j b) * Nine.cell g j b)) := by
   have w := Close.rproj (g.shift_step (move j) (lo j b)) ((g.q j).proj b)
   have s : ((g.q j).row 1).val * (g.q j).P b = pm (sign b 1) • (g.q j).P b :=
-    (g.q j).at_right _ _
+    (g.q j).at_right (fun i => pm (sign i 1)) b
   rw [jump,L,R,middle,Matrix.mul_assoc,Matrix.mul_assoc,s,Matrix.mul_smul] at w
   exact w
 

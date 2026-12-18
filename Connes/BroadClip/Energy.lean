@@ -14,7 +14,7 @@ theorem comm (A : CMatrix d) (ht : matrixOpNorm T ≤ 1) (hx : matrixOpNorm X �
     hsNorm (A*(T*X*T)-T*X*T*A)^2 ≤ 5*hsNorm (A*T-T*A)^2 + 5*hsNorm (A*X-X*A)^2 := by
   have hn : matrixOpNorm (T*X) ≤ 1 := by
     change ‖T*X‖ ≤ 1
-    exact (norm_mul_le _ _).trans (mul_le_one₀ ht (norm_nonneg _) hx)
+    exact (norm_mul_le _ _).trans ((mul_le_of_le_one_left (norm_nonneg _) ht).trans hx)
   have h1 := (hsNorm_commutator_mul_le A T X).trans
     (add_le_add (mul_le_of_le_one_right (hsNorm_nonneg _) hx)
       (mul_le_of_le_one_left (hsNorm_nonneg _) ht))

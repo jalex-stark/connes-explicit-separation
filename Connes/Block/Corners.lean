@@ -100,7 +100,7 @@ theorem diag_norm (h : P.I → ℝ) (hn : ∀ i, |h i| ≤ 1) : ‖P.diag h‖ �
   apply P.norm_pieces (fun i => P.comm i (P.diag_mem h))
   intro i
   rw [diag_R, norm_smul, Real.norm_eq_abs]
-  exact mul_le_one₀ (hn _) (norm_nonneg _) (P.norm _)
+  exact (mul_le_of_le_one_left (norm_nonneg _) (hn _)).trans (P.norm _)
 
 theorem diag_unit (h : P.I → ℝ) (hh : ∀ i, h i * h i = 1) :
     P.diag h ∈ unitary (M d) := by
