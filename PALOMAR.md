@@ -9,7 +9,8 @@ remain placeholders. The local build and export checks are in progress.
 
 [Challenge.lean](Challenge.lean) imports only Mathlib. It repeats the
 definitions used by the proof in [Defs.lean](LeanMipstar/Game/Defs.lean)
-and the definition of validity. Its three deliberate proof holes mark the
+and the definition of [validity](LeanMipstar/Game/Valid.lean). Its three
+deliberate proof holes mark the
 statements for [Solution.lean](Solution.lean). The two modules define the
 same names and must be built separately. The [comparator](comparator.json)
 permits only `propext`, `Quot.sound` and `Classical.choice`.
@@ -64,6 +65,26 @@ provenance, rights or review. All 1,178 Lean sources begin with `module` and
 pass the registry's static 10,000-line limit. The Challenge has 189 lines
 and 8,080 bytes. The ten package revisions in the manifest are full Git
 commit hashes.
+
+For a Linux checkout with a working bubblewrap installation, the normal
+statement check is `lake comparator --config comparator.json`. To compile
+the Challenge separately and inspect each exported file locally,
+[tools/check_exports.py](tools/check_exports.py) takes an unused work
+directory and the path of `con-ron` from Lean `v4.37.0-rc2`. It needs
+Python 3, this project's toolchain and the existing builds. From a
+trusted checkout, run
+
+```sh
+python3 tools/check_exports.py ../comparison --con-ron /path/to/con-ron
+```
+
+On macOS, the optional `--trusted-local-exports` switch skips bubblewrap
+for comparison of the two local exports. The driver builds the statement
+under a fresh module name with only Mathlib and its pinned dependencies on
+the search path. It compares the two exports with the pinned Lean version
+and passes the same solution export to `con-ron --jobs=2 --verified`.
+Use this local procedure only on trusted inputs. It lacks the registry's
+isolation and protection of build outputs.
 
 ## Before any public action
 
