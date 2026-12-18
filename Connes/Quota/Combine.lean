@@ -35,7 +35,7 @@ theorem combine (w : Capped E v g (4*b)) (hg : 0 ≤ g)
   let W := blend v S.tuple
   let P := (half w r).partition (by positivity) hp ho ht
     (fun i => reducing (hr i) (r.reducing i))
-  obtain ⟨Q,hne,hsize,_⟩ := MatrixScalarGapPartition.exists_nonzero W P
+  obtain ⟨Q,hne,hsize,_⟩ := MatrixKit.MatrixScalarGapPartition.exists_nonzero P
   have hn : NeZero (Fintype.card (Index h (Fintype.card S.sample))) := ⟨Fintype.card_pos.ne'⟩
   refine ⟨⟨_,hn,W,Q,hne,hsize,?_,?_⟩⟩
   · intro X

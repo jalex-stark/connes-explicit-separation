@@ -47,6 +47,7 @@ theorem select {a : ℝ} (B : OrthonormalBasis ι ℂ H) (b : ι → ℝ)
     (hn : ¬ ‖T‖ ≤ 1/2) {x : H} (hx : x ≠ 0)
     (hs : dirichlet T x ≤ 15/2*r*‖x‖^2) (y : H) :
     ‖y-proj x y‖^2 ≤ 8*dirichlet T y + 20*r*‖y‖^2 := by
+  classical
   haveI : FiniteDimensional ℂ H := Module.Finite.of_basis B.toBasis
   haveI : CompleteSpace H := FiniteDimensional.complete ℂ H
   have hex : ∃ i, 1-8/9*a ≤ b i ∧ b i ≤ 1 := by

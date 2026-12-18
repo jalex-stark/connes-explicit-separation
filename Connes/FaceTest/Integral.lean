@@ -50,11 +50,11 @@ theorem integrated {K : CMatrix d →ₗ[ℝ] ℝ}
   rw [he,hh,hk]
   refine (neg_le_iff_add_nonneg.mpr h).trans ?_
   have hr (i : Fin d) : (∑ j, w i j) = (1/(d:ℝ))/4 := by
-    haveI : NeZero d := ⟨by omega⟩
+    haveI : NeZero d := ⟨ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt)⟩
     rw [matrixEnergyWeight_row_sum]
     ring
   have hc (j : Fin d) : (∑ i, w i j) = (1/(d:ℝ))/4 := by
-    haveI : NeZero d := ⟨by omega⟩
+    haveI : NeZero d := ⟨ne_of_gt (Nat.lt_of_le_of_lt (Nat.zero_le _) j.isLt)⟩
     rw [matrixEnergyWeight_col_sum]
     ring
   exact Real.le_sqrt_of_sq_le
