@@ -54,7 +54,7 @@ private theorem cut_majorant {t : ℝ} (hy : 0 ≤ Y) (hy1 : Y ≤ 1) (ht : t �
     cfc_const_mul _ _ Y (Y.finite_real_spectrum.continuousOn _)] at hh
   exact hh
 
-private theorem probe [NeZero h] (U : Fin h → UnitaryMatrix d)
+private theorem probe [NeZero d] [NeZero h] (U : Fin h → UnitaryMatrix d)
     (hp : IsStarProjection p) (hy : 0 ≤ Y) (hy1 : Y ≤ 1)
     (htrace : (normalizedTrace Y).re ≤ (normalizedTrace p).re)
     (hover : 21/32 * (normalizedTrace p).re ≤ (normalizedTrace (p*Y)).re)

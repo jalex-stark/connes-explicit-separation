@@ -5,7 +5,7 @@ at least half the squared commutator. -/
 namespace MIPStar.Connes.Reset
 
 open Matrix Finset AltPort
-open scoped MatrixIndexCompat
+open scoped AltPort.CPCompat
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 

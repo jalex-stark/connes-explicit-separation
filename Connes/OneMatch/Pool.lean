@@ -17,6 +17,7 @@ theorem energy_sum (A X : I → CMatrix m)
     (ha : ∀ i, IsStarProjection (A i)) (hl : Pairwise fun i j => A i * A j = 0)
     (hx : ∀ i, A i * X i = X i) (hc : ∀ i j, Commute (A i) (W j).val) :
     matrixCoordinateEnergy W (∑ i, X i) = ∑ i, matrixCoordinateEnergy W (X i) := by
+  classical
   simp only [matrixCoordinateEnergy,← Finset.mul_sum]
   congr 1
   rw [sum_comm (s:=univ) (t:=univ) (f:=fun i : I => fun j : Fin h =>
