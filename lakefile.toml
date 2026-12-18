@@ -26,3 +26,9 @@ moreLeanArgs = ["--tstack=65536", "-j1"]
 name = "Connes"
 globs = ["Connes.+"]
 moreLeanArgs = ["--tstack=65536", "-j1"]
+
+# Elementary support from Mathlib, with no imports from the game or the analysis port.
+[[lean_lib]]
+name = "Support"
+globs = ["Support.+"]
+moreLeanArgs = ["-j1"]
