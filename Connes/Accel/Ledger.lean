@@ -65,13 +65,14 @@ theorem shift (h : Ledger B n k e X) {j : ℕ} (hi : i+j ≤ k) :
 theorem at_track (h : Ledger B n k e X) (he : 0 ≤ e)
     (hp : 0 ≤ X) (hu : X ≤ 1) (j : Track n) :
     Passed (track B j X) (8*e) (smallTest B) ∧ IsSelfAdjoint (track B j X) := by
-  have p := (sound_track B j).pos hp
-  refine ⟨score_tested B p ((sound_track B j).le_one hu) he ?_,p.isSelfAdjoint⟩
-  change scoreAt B (track B j X) ≤ e^2
-  have m := h 0 (Nat.zero_le _) j.1
+  rcases j with ⟨u,v⟩
+  have p := (sound_track B (u,v)).pos hp
+  have m := h 0 (Nat.zero_le _) u
   rw [pow_zero,Module.End.one_apply] at m
-  exact (single_le_sum (f:=fun r => scoreAt B (track B (j.1,r) X))
-    (fun r _ => score_pos B ((sound_track B (j.1,r)).pos hp)) (mem_univ j.2)).trans m
+  have bound : scoreAt B (track B (u,v) X) ≤ e^2 :=
+    (single_le_sum (f:=fun r => scoreAt B (track B (u,r) X))
+      (fun r _ => score_pos B ((sound_track B (u,r)).pos hp)) (mem_univ v)).trans m
+  exact ⟨score_tested B p ((sound_track B (u,v)).le_one hu) he bound, p.isSelfAdjoint⟩
 
 theorem at_start (h : Ledger B n k e X) (he : 0 ≤ e)
     (hp : 0 ≤ X) (hu : X ≤ 1) : Passed X (8*e) (smallTest B) := by
