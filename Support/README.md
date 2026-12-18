@@ -45,3 +45,19 @@ by the reflection `2F - 1` carries `C = UF - FU` to a matrix `K` of the
 same Hilbert–Schmidt norm with `KF - FK = C`. Cyclicity reduces the
 commutator estimate to this pairing bound. This argument also gives a
 version without self-adjointness assumptions on the two outer factors.
+
+## Truncation, pairings and overlap
+
+`Contraction.lean` and `Pairings.lean` provide 29 of the 38 public declarations
+in `GaoYuZhi/MatrixKit/Extras.lean` at `a25633d`. The code uses the
+statements and defining conventions from that module. The proofs were
+written by a Codex agent from extracted signatures and Mathlib, without
+consulting the former proofs. The nine adapters in `Extras.lean` continue
+to depend on results or definitions from the analysis interface.
+
+For norm truncation the scalar identity is exact. The new Gram eigenvalue
+is the smaller of the old eigenvalue and the square of the target norm.
+The matrix square-root comparison specializes Mathlib's
+`CFC.monotone_sqrt`. The projection overlap estimate follows from trace
+monotonicity, and the unitary commutator formula follows by applying the
+real and imaginary part decomposition to a conjugation difference.
