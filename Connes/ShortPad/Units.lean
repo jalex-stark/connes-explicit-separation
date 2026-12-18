@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Units
 import Connes.ShortPad.Isometry
 
 /-! Exact matrix units in the enlarged ambient space. -/
 /- Adapted locally from Padding.Units for the shorter high classes. -/
 namespace MIPStar.Connes.ShortPad
+open MIPStar.Connes.MatrixSupport
 
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)

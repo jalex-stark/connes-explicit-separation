@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Trace
 import Connes.Occupied.Coverage
 
 /-! Test a Lyapunov inequality on the positive spectral subspace of
 the excess. Both mixed terms have nonnegative trace there. -/
 namespace MIPStar.Connes.Coinage
+open MIPStar.Connes.MatrixSupport
 open AltPort
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

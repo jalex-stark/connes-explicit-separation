@@ -9,6 +9,7 @@ open Square Crown Braid
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 
+/-- The explicit three-question game D. -/
 def small := game w p Weft.Equal.board 61 58
 
 theorem enoughA : fits p.left 61 := by decide +kernel
@@ -24,11 +25,17 @@ theorem at_threshold {r : ℕ} (h : ¬ Witness (tiny r)) : Duo.Result small 61 5
   rw [show 2*r+178 = bits r 34 by unfold bits budget; omega]
   exact result wins (finite centers layout Weft.Equal.forces h)
 
+/-- Separation and minimality of both question counts. -/
 theorem closed : Duo.Result small 61 58 590 := by
   have h := at_threshold (r:=206) Hinge.Flux.no
   rw [show 2*206+178 = 590 by decide] at h
   exact h
 
+/-- All nine question pairs have unit weight before normalization. -/
+theorem uniform (x y : J) : small.toGame.w x y = 1 :=
+  weight w p Weft.Equal.board 61 58 x y
+
+#print axioms uniform
 #print axioms enoughA
 #print axioms enoughB
 #print axioms wins

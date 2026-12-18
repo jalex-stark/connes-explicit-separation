@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Frames
 import Connes.ShortPole.Polar
 
 /-!
@@ -8,6 +9,7 @@ scalar part of a diagonal corner by the exact trace. In particular
 the short mixing estimate suffices to distinguish high directions.
 -/
 namespace MIPStar.Connes.ShortPole
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Bands
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

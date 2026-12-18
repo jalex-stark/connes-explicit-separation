@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.Moment.Fourth
 public import Connes.GyzInterface
 
@@ -8,6 +9,7 @@ remainder whose mean square is at most 3/16 times the identity. -/
 
 @[expose] public section
 namespace MIPStar.Connes.Moment
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

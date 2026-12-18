@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Clamp
 import Connes.TerminalWindow
 import Connes.Refine.Recover
 import Connes.GyzInterface
@@ -5,6 +6,7 @@ import Connes.Refine.Scaled
 
 /-! Control the generator energy of a clipped eigenvector directly. -/
 namespace MIPStar.Connes.OneMatch
+open MIPStar.Connes.MatrixSupport
 
 open Matrix AltPort Crown Finset
 open Terminal (Window)

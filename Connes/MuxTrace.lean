@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Trace
 import Connes.MuxMeasure
 
 /-! MUX §5. Squared amplitudes add under arbitrary coarsening.
 This is used for synchronization and for the mass of the origin pair. -/
 namespace MIPStar.Connes.Mux
+open MIPStar.Connes.MatrixSupport
 open Square AltPort Matrix Finset
 noncomputable section
 

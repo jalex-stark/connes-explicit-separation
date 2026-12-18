@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Trace
 public import Connes.Charge.Weak
 
 /-!
@@ -11,6 +12,7 @@ A half-rank estimate with a small gap needs only a factor four.
 -/
 @[expose] public section
 namespace MIPStar.Connes.Quota
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Charge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

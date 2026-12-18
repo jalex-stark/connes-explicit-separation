@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.RootCover.Cap
 import Connes.Refine.Mass
 import Connes.GyzInterface
@@ -10,6 +11,7 @@ trace is then quadratic in the lost square-root columns. A full unit
 of coverage would require the stronger control of cross terms.
 -/
 namespace MIPStar.Connes.RootCover
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

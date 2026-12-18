@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortPole.Product
 
 /-!
@@ -9,6 +10,7 @@ half its mass in energy. A rectangle without a high direction has at
 least half its mass in energy.
 -/
 namespace MIPStar.Connes.ShortPole
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Bands
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

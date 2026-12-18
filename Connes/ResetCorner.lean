@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.ResetLift
 import Connes.GyzInterface
 
@@ -5,6 +6,7 @@ import Connes.GyzInterface
 A positive test with small support cannot retain more than half its
 mean squared mass after this randomization. -/
 namespace MIPStar.Connes.Reset
+open MIPStar.Connes.MatrixSupport
 
 open Matrix Finset AltPort
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator

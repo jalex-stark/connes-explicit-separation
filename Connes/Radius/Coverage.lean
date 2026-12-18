@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Trace
 public import Connes.Ramp.Round
 public import Connes.Gauge.Kadison
 
@@ -14,6 +15,7 @@ charges the variance linearly in the new coverage estimate.
 
 @[expose] public section
 namespace MIPStar.Connes.Radius
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Refine (Channel)

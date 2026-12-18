@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Clamp
 import Connes.RaceMatch.Mixing
 import Connes.CapPrice.Pooled
 import Connes.CapPrice.Sample
@@ -9,6 +10,7 @@ Adapt OneMatch.PriceBound and Pool. The corrected tuple costs 512
 on the input energy root, so the same absorption works at n ≥ 2³⁰. The sharper samples support a 4/5 polarization.
 -/
 namespace MIPStar.Connes.RaceMatch
+open MIPStar.Connes.MatrixSupport
 
 open Matrix AltPort Crown Terminal Finset
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

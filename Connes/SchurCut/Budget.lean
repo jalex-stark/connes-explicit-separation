@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Trace
 import Connes.SchurCut.Shift
 
 /-! The sum of omitted traces depends on the difference between total
 rank and total mass. The lower spectral components cost half their mass. -/
 namespace MIPStar.Connes.SchurCut
+open MIPStar.Connes.MatrixSupport
 open AltPort
 open Refine (cap cap_pos)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

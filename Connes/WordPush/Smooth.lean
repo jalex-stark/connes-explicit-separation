@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.WordPush.Words
 import Connes.ThermalReady
 import Connes.TerminalProfile
@@ -10,6 +11,7 @@ Repeated smoothing resets generator displacements to the original
 channel tolerance. The total price is linear in the word length.
 -/
 namespace MIPStar.Connes.WordPush
+open MIPStar.Connes.MatrixSupport
 
 open Crown AltPort
 open scoped Matrix.Norms.L2Operator

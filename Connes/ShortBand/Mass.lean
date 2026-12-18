@@ -1,7 +1,9 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortBand.Interface
 
 /-! Weighted rectangle sums for contractions. -/
 namespace MIPStar.Connes.ShortBand.Data
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Finset
 open Bands (mass mass_pos)

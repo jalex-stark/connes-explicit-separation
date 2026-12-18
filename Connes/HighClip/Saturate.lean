@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Clamp
 import Connes.LiftCut.Regular
 import Connes.GyzInterface
 
@@ -5,6 +6,7 @@ import Connes.GyzInterface
 Scale by sixteen. Values above the cutoff become exactly one, so the
 clipped column is an isometry on a source projection of large rank. -/
 namespace MIPStar.Connes.HighClip
+open MIPStar.Connes.MatrixSupport
 open Matrix AltPort Crown Terminal
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

@@ -9,6 +9,7 @@ and the sizes of the two games. -/
 #print axioms MIPStar.Connes.Clip57.commuting
 #print axioms MIPStar.Connes.Clip57.sizes
 #print axioms MIPStar.Connes.Double.First.closed
+#print axioms MIPStar.Connes.Double.First.uniform
 #print axioms MIPStar.Connes.Hinge.Flux.no
 #print axioms MIPStar.Connes.Binary.necessary
 
@@ -22,13 +23,34 @@ set_option pp.fullNames true in
 #print MIPStar.Game.qValue
 #print MIPStar.Game.coValue
 
+private def sizes (g : CGame) := (g.nX, g.nY, g.nA, g.nB)
+
+private def counts (g : CGame) :=
+  (g.weights.length, (g.weights.map (·.2.2)).sum, g.wins.length)
+
+private def inRange (g : CGame) : Bool :=
+  g.weights.all (fun (x,y,_) => x < g.nX && y < g.nY) &&
+  g.wins.all (fun (x,y,a,b) => x < g.nX && y < g.nY && a < g.nA && b < g.nB)
+
 #check (MIPStar.Connes.Clip57.game : MIPStar.CGame)
-#eval (MIPStar.Connes.Clip57.game.nX, MIPStar.Connes.Clip57.game.nY, MIPStar.Connes.Clip57.game.nA, MIPStar.Connes.Clip57.game.nB)
-#eval (MIPStar.Connes.Clip57.game.weights.length, (MIPStar.Connes.Clip57.game.weights.map (·.2.2)).sum, MIPStar.Connes.Clip57.game.wins.length)
-#eval MIPStar.Connes.Clip57.game.weights.all (fun e => e.1 < 150 && e.2.1 < 86)
-#eval MIPStar.Connes.Clip57.game.wins.all (fun e => e.1 < 150 && e.2.1 < 86 && e.2.2.1 < 3 && e.2.2.2 < 2)
+#eval sizes Connes.Clip57.game
+#eval counts Connes.Clip57.game
+#eval inRange Connes.Clip57.game
 
 #check (MIPStar.Connes.Double.First.small : MIPStar.CGame)
-#eval (MIPStar.Connes.Double.First.small.nX, MIPStar.Connes.Double.First.small.nY, MIPStar.Connes.Double.First.small.nA, MIPStar.Connes.Double.First.small.nB)
-#eval (MIPStar.Connes.Double.First.small.weights.length, (MIPStar.Connes.Double.First.small.weights.map (·.2.2)).sum, MIPStar.Connes.Double.First.small.wins.length)
-#eval MIPStar.Connes.Double.First.small.weights
+#eval sizes Connes.Double.First.small
+#eval counts Connes.Double.First.small
+#eval inRange Connes.Double.First.small
+#eval Connes.Double.First.small.weights
+
+/-- An executable comparison only. The proof does not read any data file. -/
+private def verifyTable (g : CGame) : IO Unit := do
+  let head := s!"G double {g.nX} {g.nY} {g.nA} {g.nB}"
+  let weights := g.weights.map fun (x,y,w) => s!"W {x} {y} {w}"
+  let wins := g.wins.map fun (x,y,a,b) => s!"V {x} {y} {a} {b}"
+  let actual := String.intercalate "\n" (head :: (weights ++ wins)) ++ "\n"
+  unless actual.toUTF8 == (← IO.FS.readBinFile "data/double_table.txt") do
+    throw (IO.userError "Game D differs from data/double_table.txt")
+  IO.println "Game D matches data/double_table.txt byte for byte."
+
+#eval verifyTable Connes.Double.First.small

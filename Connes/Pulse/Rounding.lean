@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.GyzInterface
 
 /-!
@@ -13,6 +14,7 @@ and reduces the operator envelope multiplier from three to two.
 
 @[expose] public section
 namespace MIPStar.Connes.Pulse
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder

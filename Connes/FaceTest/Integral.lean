@@ -1,3 +1,5 @@
+import Connes.MatrixSupport.Variation
+import Connes.MatrixSupport.Spectral
 import Connes.Vary.Levels
 import Connes.GyzInterface
 
@@ -9,6 +11,7 @@ bound used in Vary. Here the functional is signed and the level
 projections can have arbitrary rank.
 -/
 namespace MIPStar.Connes.FaceTest
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Gauge
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

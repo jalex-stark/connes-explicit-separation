@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Spectral
 import Connes.Gauge.Control
 import Connes.Pulse.Profile
 
@@ -5,6 +6,7 @@ import Connes.Pulse.Profile
 of the actual channel. Use unequal Young coefficients for the three
 terms. The resulting positive charge opens the half-rank argument. -/
 namespace MIPStar.Connes.TallGap
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Gauge (tail_sum)

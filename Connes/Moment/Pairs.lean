@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Signs
 public import Connes.GyzInterface
 
 /-!
@@ -12,6 +13,7 @@ and j, only the two pairings (i,j) and (j,i) survive.
 
 @[expose] public section
 namespace MIPStar.Connes.Moment
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

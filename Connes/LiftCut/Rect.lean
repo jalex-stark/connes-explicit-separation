@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.OneMatch.Pool
 import Connes.OneMatch.Prices
 import Connes.Bands.Interface
@@ -47,6 +48,7 @@ The denominator is arbitrary. This allows an isometric inclusion
 followed by the separate padding of the input dimension.
 -/
 namespace MIPStar.Connes.LiftCut
+open MIPStar.Connes.MatrixSupport
 
 open Matrix AltPort Crown Terminal
 open Move (Small)

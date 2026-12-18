@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.TracePot.Projection
 
 /-!
@@ -8,6 +9,7 @@ the eligibility cut 1/16. The positive-part loss against the buffer
 is controlled by the projection inequality.
 -/
 namespace MIPStar.Connes.TracePot
+open MIPStar.Connes.MatrixSupport
 open AltPort
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

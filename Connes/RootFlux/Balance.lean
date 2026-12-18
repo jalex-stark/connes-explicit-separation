@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.RootCover.Energy
 import Connes.GyzInterface
 
@@ -14,6 +15,7 @@ of [U,DF]=CF+DB. Thus the entire weighted norm can be paid from
 the input commutator and the potential drop.
 -/
 namespace MIPStar.Connes.RootFlux
+open MIPStar.Connes.MatrixSupport
 open AltPort
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

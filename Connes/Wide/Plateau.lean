@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Spectral
 import Connes.Survey.Candidate
 import Connes.FineCut.Coarea
 import Connes.Refine.Interface
@@ -15,6 +16,7 @@ Use a piecewise linear function on the square root of the accumulated
 matrix. Its value lies between the two closed low spectral cuts.
 -/
 namespace MIPStar.Connes.Wide
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Refine (Channel)

@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Clamp
 import Connes.TerminalWindow
 import Connes.Refine.Recover
 import Connes.GyzInterface
@@ -11,6 +12,7 @@ this gives an explicit lower bound against a contraction that
 also enjoys the energy monotonicity of the GYZ clipping lemma.
 -/
 namespace MIPStar.Connes.CapPrice
+open MIPStar.Connes.MatrixSupport
 
 open Matrix AltPort Crown Finset
 open Terminal (Window)

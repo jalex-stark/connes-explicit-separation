@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.Padding.Distance
 import Connes.Padding.Residual
 import Connes.CrownMetric
@@ -5,6 +6,7 @@ import Connes.CrownMetric
 /-! The compression of every contraction of the enlarged algebra is
 close to a fixed point in the sense of one application of the heat. -/
 namespace MIPStar.Connes.Padding
+open MIPStar.Connes.MatrixSupport
 
 open Matrix AltPort Bands Finset
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

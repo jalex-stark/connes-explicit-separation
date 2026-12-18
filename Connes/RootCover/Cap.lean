@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Spectral
 import Connes.Refine.Cap
 import Connes.GyzInterface
 
@@ -10,6 +11,7 @@ the sum of the inputs admits an operator bound. A second soft
 threshold recovers the desired support exactly.
 -/
 namespace MIPStar.Connes.RootCover
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

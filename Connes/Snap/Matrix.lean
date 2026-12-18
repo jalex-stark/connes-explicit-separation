@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortLine.Matrix
 import Connes.Snap.Line
 
@@ -9,6 +10,7 @@ Gao–Yu–Zhi Analysis/MatrixALTHighSpectralBounds
 (714041680d5a7125d0f475d63241e433fce65713). No power comparison is needed.
 -/
 namespace MIPStar.Connes.Snap
+open MIPStar.Connes.MatrixSupport
 open AltPort ShortPole
 open ShortLine (dirichlet)
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

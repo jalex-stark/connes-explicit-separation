@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.Gauge.Tail
 public import Connes.Gauge.Kadison
 public import Connes.Refine.Variance
@@ -10,6 +11,7 @@ public import Connes.GyzInterface
 
 @[expose] public section
 namespace MIPStar.Connes.Gauge
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Refine (Channel)

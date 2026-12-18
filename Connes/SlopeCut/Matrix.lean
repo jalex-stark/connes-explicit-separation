@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Variation
 import Connes.SlopeCut.Coarea
 
 /-!
@@ -7,6 +8,7 @@ The spectral weights are the ones of AltPort.MatrixSpectralCut.
 The two marginals give the variance term exactly.
 -/
 namespace MIPStar.Connes.SlopeCut
+open MIPStar.Connes.MatrixSupport
 open AltPort MeasureTheory Set
 open Pulse (variance variance_eq)
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

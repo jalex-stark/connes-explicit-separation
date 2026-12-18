@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.Climb.Parameters
 import Connes.Ramp.Round
 import Connes.Radius.Coverage
@@ -5,6 +6,7 @@ import Connes.Radius.Coverage
 /-! Transport the half-identity deficit through the forward channel,
 then charge the positive part of the cut error to its actual variance. -/
 namespace MIPStar.Connes.Cooling
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Radius (trace_cut)

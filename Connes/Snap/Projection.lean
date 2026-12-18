@@ -1,3 +1,6 @@
+import Connes.MatrixSupport.Units
+import Connes.MatrixSupport.Rectangles
+import Connes.MatrixSupport.Trace
 import Connes.Snap.Matrix
 import Connes.Snap.Sum
 
@@ -8,6 +11,7 @@ The forward error uses only the energy of the actual test on the
 short channel. The reverse bound uses only the prices of the blocks.
 -/
 namespace MIPStar.Connes.Snap
+open MIPStar.Connes.MatrixSupport
 open AltPort ShortBand Finset
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

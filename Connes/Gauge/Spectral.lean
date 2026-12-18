@@ -1,5 +1,7 @@
 module
 
+public import Connes.MatrixSupport.Variation
+public import Connes.MatrixSupport.Spectral
 public import Connes.GyzInterface
 
 /-! Spectral resolution into rank-one projections, for the positive-map
@@ -7,6 +9,7 @@ and coarea arguments. -/
 
 @[expose] public section
 namespace MIPStar.Connes.Gauge
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

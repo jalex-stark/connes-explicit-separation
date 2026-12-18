@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Variation
 public import Connes.Vary.Weights
 public import Connes.Charge.Aggregate
 
@@ -8,6 +9,7 @@ lie in its ambient projection and have at most its rank. -/
 
 @[expose] public section
 namespace MIPStar.Connes.Vary
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Gauge
 open Refine (Channel)

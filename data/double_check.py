@@ -1,11 +1,13 @@
 """Reconstruct the 3x3 table from the payload and slot assignments,
-then check every weight and winning entry against DoubleExport.lean.
+then check every weight and winning entry against the table compared with Lean by Check.lean.
 Counts and file output are supplementary, never Lean premises.
 """
 from pathlib import Path
 from itertools import product
 import hashlib, json
 from double_emit import compatible
+
+DATA = Path(__file__).resolve().parent
 
 def read(log):
     raw = Path(log).read_text().splitlines()
@@ -15,9 +17,9 @@ def read(log):
     return head,weights,wins
 
 def check():
-    f = json.loads(Path('double_braid41e_15_14_5.json').read_text())
+    f = json.loads((DATA / 'double_braid41e_15_14_5.json').read_text())
     masks = {(int(i)-1,int(j)-1):int(m,16) for i,j,m in
-             map(str.split,Path(f['src']).read_text().splitlines()[1:])}
+             map(str.split,(DATA / f['src']).read_text().splitlines()[1:])}
     left={u:i for i,u in enumerate(f['x']) if u is not None}
     left.update({u:0 for u in f['anchor']})
     right={v:j for j,v in enumerate(f['y'])}
@@ -32,7 +34,7 @@ def check():
         x,y=left[u],right[v]
         if y==-1:return x!=0 or a==b
         return (masks.get((x,y),0xffff)>>(4*a+b))&1
-    H,W,V=read('p2logs/DoubleExport.log')
+    H,W,V=read(DATA / 'double_table.txt')
     assert H==['G double 3 3 61 58']
     assert sorted(W)==[(x,y,1) for x,y in product(range(3),repeat=2)]
     match=set()
@@ -51,6 +53,6 @@ def check():
     text=''.join(' '.join(map(str,(tag,*t)))+'\n' for tag,L in [('W',W),('V',V)] for t in L)
     text=H[0]+'\n'+text
     print(hashlib.sha256(text.encode()).hexdigest())
-    Path('double_table.txt').write_text(text)
+    assert text.encode() == (DATA / 'double_table.txt').read_bytes()
 
 if __name__=='__main__':check()

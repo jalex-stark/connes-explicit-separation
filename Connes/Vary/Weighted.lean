@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Variation
 public import Connes.GyzInterface
 
 /-!
@@ -13,6 +14,7 @@ FiniteCheegerPositive, revision 714041680d5a7125d0f475d63241e433fce65713.
 
 @[expose] public section
 namespace MIPStar.Connes.Vary
+open MIPStar.Connes.MatrixSupport
 
 open AltPort MeasureTheory
 open scoped BigOperators

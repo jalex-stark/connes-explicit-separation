@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Trace
 import Connes.WordPush.Blend
 import Connes.Relax.Shift
 
@@ -10,6 +11,7 @@ identity forces both to be near √2. The negative relation is used in
 the original dimension only.
 -/
 namespace MIPStar.Connes.Orbit
+open MIPStar.Connes.MatrixSupport
 
 open Crown AltPort ConnesSeven Matrix
 open Relax (pad pad_range pad_dist_sq)

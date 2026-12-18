@@ -1,9 +1,11 @@
+import Connes.MatrixSupport.Trace
 import Connes.JointTest.Allowance
 import Connes.Wide.Terminal
 
 /-! Weighted perturbation as in Quota.Cap. Keep one budget for
 the hard cut and the tested energy in Wide.candidate_of_test. -/
 namespace MIPStar.Connes.JointTest
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Wide (Candidate outside leak_bound outside_proj)

@@ -1,9 +1,11 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortPad.Units
 
 /-! Sum the cost of adjoining coordinates using the same block
 weights as the original physical span approximation. -/
 /- Adapted locally from Padding.Charge for the shorter high classes. -/
 namespace MIPStar.Connes.ShortPad
+open MIPStar.Connes.MatrixSupport
 
 open Padding (size size_pos Column Big slot gram full away L basic lift pull push crop pull_lift
   lift_mul lift_star lift_proj small lift_norm pull_norm original lift_trace lift_hs cross split pull_error)

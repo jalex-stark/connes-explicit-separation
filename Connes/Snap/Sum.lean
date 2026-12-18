@@ -1,7 +1,9 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortBand.Global
 
 /-! The short-energy form is additive across supported rectangles. -/
 namespace MIPStar.Connes.Snap
+open MIPStar.Connes.MatrixSupport
 open AltPort ShortBand Finset
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

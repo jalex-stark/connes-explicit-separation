@@ -1,5 +1,7 @@
 module
 
+public import Connes.MatrixSupport.Variation
+public import Connes.MatrixSupport.Spectral
 public import Connes.Remedy.Median
 public import Connes.GyzInterface
 
@@ -9,6 +11,7 @@ revision 714041680d5a7125d0f475d63241e433fce65713. -/
 
 @[expose] public section
 namespace MIPStar.Connes.Remedy
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Matrix
 open scoped BigOperators MatrixOrder ComplexOrder Matrix.Norms.L2Operator

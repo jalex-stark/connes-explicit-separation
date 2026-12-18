@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Variation
 public import Connes.Gauge.Bills
 public import Connes.Vary.Weighted
 
@@ -13,6 +14,7 @@ agrees exactly with the channel variance on the diagonal algebra.
 
 @[expose] public section
 namespace MIPStar.Connes.Vary
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Gauge
 open Refine (Channel)

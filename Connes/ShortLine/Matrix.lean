@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Rectangles
 import Connes.ShortPole.Distinct
 import Connes.GyzInterface
 import Connes.ShortLine.Residual
@@ -11,6 +12,7 @@ on the short power. All its vectors are also eigenvectors of the long
 power. The long approximation uses the short classification.
 -/
 namespace MIPStar.Connes.ShortLine
+open MIPStar.Connes.MatrixSupport
 open AltPort ShortPole
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

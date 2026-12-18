@@ -1,3 +1,5 @@
+import Connes.MatrixSupport.Units
+import Connes.MatrixSupport.Rectangles
 import Connes.Bands.Products
 import Connes.ShortBand.Entries
 
@@ -9,6 +11,7 @@ space map. Its image need not be a subalgebra. The coefficients
 obey the same vertex estimate as the input.
 -/
 namespace MIPStar.Connes.ShortBand.Data.Anchor
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Finset
 open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra

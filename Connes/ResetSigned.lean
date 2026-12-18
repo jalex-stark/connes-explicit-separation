@@ -1,9 +1,11 @@
+import Connes.MatrixSupport.Signs
 import Connes.Remedy.Interface
 import Connes.GyzInterface
 
 /-! RESET §1. An exact finite scalar average, with no choice of weights.
 Each block uses a uniform signed permutation of its orthonormal basis. -/
 namespace MIPStar.Connes.Reset
+open MIPStar.Connes.MatrixSupport
 
 open Matrix Finset AltPort
 noncomputable section

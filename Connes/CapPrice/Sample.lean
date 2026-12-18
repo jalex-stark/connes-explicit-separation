@@ -1,3 +1,5 @@
+import Connes.MatrixSupport.Clamp
+import Connes.MatrixSupport.Trace
 import Connes.CapPrice.Scale
 import Connes.CapPrice.Clamp
 
@@ -9,6 +11,7 @@ estimate gives a scale-free pairing with the singular-value clamp.
 Each rectangle keeps its own defect instead of a common lower cutoff.
 -/
 namespace MIPStar.Connes.CapPrice
+open MIPStar.Connes.MatrixSupport
 
 open OneMatch (Edge clipped_energy)
 open Matrix AltPort Crown Finset

@@ -1,5 +1,7 @@
 module
 
+public import Connes.MatrixSupport.Trace
+public import Connes.MatrixSupport.Spectral
 public import Connes.Moment.Clip
 public import Connes.Moment.Basic
 
@@ -15,6 +17,7 @@ dependence.
 
 @[expose] public section
 namespace MIPStar.Connes.Moment
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open scoped CPCompat BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
