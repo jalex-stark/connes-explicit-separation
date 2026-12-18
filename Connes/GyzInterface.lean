@@ -43,9 +43,11 @@ The third-party directory has two parts.
 
 * `GaoYuZhi.MatrixKit` (11 modules): matrix, Hilbert-Schmidt, Markov/UCP,
   projection, spectral, polar, threshold-polar, Cheeger and bimodule-unit
-  support lemmas.  An AI agent rewrote these against Mathlib with the Gao-Yu-Zhi
-  files in view, and many lines coincide with theirs, so this repository treats
-  MatrixKit as derived from their work and keeps it with the port.
+  support lemmas. The original MatrixKit was written with the Gao–Yu–Zhi
+  proofs in view and is treated as derived from their work. Four modules
+  now act as compatibility layers for proofs in `Support/` using only Mathlib.
+  See `Support/README.md` for the scope of these replacements. The games
+  also use the lemmas in `Connes/MatrixSupport/` over this interface.
 -/
 
 @[expose] public section
