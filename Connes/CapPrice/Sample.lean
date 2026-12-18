@@ -89,8 +89,8 @@ theorem reverse_edge {A B : CMatrix m} (ha : IsStarProjection A) (hb : IsStarPro
     (e : Edge W n A B δ) : Edge W n B A δ := by
   obtain ⟨b,rfl,hb₁,hb₂,X,hx,hl,hr,hv⟩ := e
   refine ⟨b,rfl,hb₁,hb₂,star X,star_ne_zero.mpr hx,?_,?_,?_⟩
-  · simpa only [Matrix.star_mul,hb.isSelfAdjoint.star_eq] using congrArg star hr
-  · simpa only [Matrix.star_mul,ha.isSelfAdjoint.star_eq] using congrArg star hl
+  · simpa only [_root_.star_mul,hb.isSelfAdjoint.star_eq] using congrArg star hr
+  · simpa only [_root_.star_mul,ha.isSelfAdjoint.star_eq] using congrArg star hl
   rw [Complex.coe_smul] at hv ⊢
   rw [matrixLazyMarkov_pow_star W n X,hv,star_smul,star_trivial]
 

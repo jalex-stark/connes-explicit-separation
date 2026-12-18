@@ -40,8 +40,8 @@ def labels : Aut →* Perm Label where
   toFun g :=
     { toFun := fun f x => f (g⁻¹ x)
       invFun := fun f x => f (g x)
-      left_inv := by intro f; funext x; simp
-      right_inv := by intro f; funext x; simp }
+      left_inv := by intro f; funext x; simp [AutComposition.inv_apply_self]
+      right_inv := by intro f; funext x; simp [AutComposition.apply_inv_self] }
   map_one' := by apply Equiv.ext; intro f; funext x; simp
   map_mul' g h := by
     apply Equiv.ext

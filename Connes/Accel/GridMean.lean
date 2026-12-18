@@ -42,7 +42,7 @@ theorem linked_cube {f g : Array19 (CMatrix d)} {u : Array19 ℝ}
     (g:=fun j => avg fun k => (metric d).dot (f i j k) (g i j k)) (w i)
   have s := linked_avg (f:=fun _ => avg fun _ => avg fun _ => a)
     (g:=fun i => avg fun j => avg fun k => (metric d).dot (f i j k) (g i j k)) v
-  simpa only [avg_const] using s
+  simpa only [avg_const] using! s
 
 theorem link_lift_cube (x y : UnitaryMatrix d) {X : CMatrix d} {R : Array19 (CMatrix d)}
     {u : Array19 ℝ} {q : Array19 ℝ}

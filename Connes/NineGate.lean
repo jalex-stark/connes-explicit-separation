@@ -11,7 +11,7 @@ open Win (sign)
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ} (g : Magic T ε)
 
-set_option maxHeartbeats 800000 in
+set_option maxHeartbeats 3000000 in
 theorem near_row (j : J) (a b : I) (h : sign a j = sign b 1) :
     Close (32*ε) (target g a * (start g * cell g j b))
       (target g a * (g.atC (move j) * cell g j b)) := by

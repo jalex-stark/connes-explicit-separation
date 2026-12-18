@@ -108,7 +108,6 @@ theorem budget_row (u : Fin 27 → UnitaryMatrix d) (Z : Fin 41 → CMatrix d)
   have t := single_le_sum
     (f := fun j : Fin 41 => rectHSNorm 1 ((2 : ℂ) • Z j * P) ^ 2)
     (fun _ _ => sq_nonneg _) (mem_univ i)
-  dsimp only at t
   rw [Matrix.smul_mul, rectHSNorm_smul, Complex.norm_two, mul_pow,
     show (2 : ℝ)^2 = 4 by norm_num] at t
   exact t

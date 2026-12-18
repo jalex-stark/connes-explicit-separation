@@ -20,8 +20,7 @@ theorem hs_raw_sq (X : CMatrix d) :
 theorem raw_hs [NeZero d] (X : CMatrix d) :
     rectHSNorm 1 X = Real.sqrt d * hsNorm X := by
   have hd : 0 < (d:ℝ) := Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne d))
-  rw [← rectHSNorm_eq_hsNorm, rectHSNorm, rectHSNorm, Nat.cast_one, div_one,
-    Real.sqrt_div (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _),
+  rw [← rectHSNorm_eq_hsNorm, rectHSNorm, rectHSNorm, Nat.cast_one, Real.sqrt_one, div_one,
     mul_div_cancel₀ _ (Real.sqrt_pos.mpr hd).ne']
 
 theorem mass_layer (h : IsHermitian D) :

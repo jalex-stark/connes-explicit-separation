@@ -69,7 +69,7 @@ abbrev act (x : UnitaryMatrix d) := matrixUnitaryConjugation x
 theorem act_mul (x y : UnitaryMatrix d) (X : CMatrix d) :
     act (x*y) X = act x (act y X) := by
   change x.val*y.val*X*star (x.val*y.val) = x.val*(y.val*X*star y.val)*star x.val
-  simp only [Matrix.star_mul, mul_assoc]
+  simp only [_root_.star_mul, mul_assoc]
 
 theorem act_adj (x : UnitaryMatrix d) (X Y : CMatrix d) :
     (metric d).dot (act x X) Y = (metric d).dot X (act x⁻¹ Y) := by

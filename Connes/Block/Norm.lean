@@ -79,7 +79,7 @@ theorem q_eq_zero [NeZero d] (x : M d) : q x = 0 ↔ x = 0 := by
     exact q_zero
 
 theorem hmul {x y : M d} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ‖x * y‖ ≤ 1 :=
-  (norm_mul_le _ _).trans (mul_le_one₀ hx (norm_nonneg _) hy)
+  (norm_mul_le _ _).trans ((mul_le_mul hx hy (norm_nonneg _) zero_le_one).trans_eq (one_mul 1))
 
 theorem hadj {x : M d} (hx : ‖x‖ ≤ 1) : ‖xᴴ‖ ≤ 1 := by
   rwa [← star_eq_conjTranspose, norm_star]
@@ -87,11 +87,7 @@ theorem hadj {x : M d} (hx : ‖x‖ ≤ 1) : ‖xᴴ‖ ≤ 1 := by
 theorem unit_norm {u : M d} (hu : u ∈ unitary (M d)) : ‖u‖ ≤ 1 :=
   QInfo.norm_le_one_of_mem_unitary hu
 
-/-- The bundled C-star structure uses the ambient L2 operator norm. -/
-def operator (d : ℕ) : CStarAlgebra (M d) where
-
 theorem gram_le {x : M d} (hx : ‖x‖ ≤ 1) : xᴴ * x ≤ 1 := by
-  letI := operator d
   have h : 0 ≤ xᴴ*x := (posSemidef_conjTranspose_mul_self x).nonneg
   rw [← CStarAlgebra.norm_le_one_iff_of_nonneg _ h]
   exact hmul (hadj hx) hx

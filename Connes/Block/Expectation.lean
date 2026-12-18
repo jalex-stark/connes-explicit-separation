@@ -20,7 +20,6 @@ theorem alg_closed : IsClosed (A : Set (M d)) :=
 
 theorem functional_mem {x : M d} (hx : x ∈ A) (h : IsSelfAdjoint x) (f : ℝ → ℝ) :
     cfc f x ∈ A := by
-  letI := operator d
   rw [cfc_real_eq_complex f h]
   exact StarAlgebra.elemental.le_of_mem (alg_closed A) hx (cfc_apply_mem_elemental _ _)
 
@@ -128,7 +127,6 @@ theorem E_schwarz (x : M d) : (E A x)ᴴ * E A x ≤ E A (xᴴ * x) := by
 
 /-- Trace projection preserves the ambient operator unit ball. -/
 theorem E_contract {x : M d} (hx : ‖x‖ ≤ 1) : ‖E A x‖ ≤ 1 := by
-  letI := operator d
   have h := E_pos A (sub_nonneg.mpr (gram_le hx))
   rw [map_sub, E_one, sub_nonneg] at h
   have h' := (CStarAlgebra.norm_le_one_iff_of_nonneg ((E A x)ᴴ * E A x)

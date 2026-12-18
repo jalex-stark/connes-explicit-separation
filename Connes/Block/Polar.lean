@@ -70,7 +70,6 @@ theorem polar_of_invertible {x : M d} (hx : x ∈ A) (hi : IsUnit x) :
 
 /-- Polar extension, including singular elements. -/
 theorem polar_in {x : M d} (hx : x ∈ A) : ∃ u ∈ unitsOf A, 0 ≤ uᴴ*x := by
-  letI := operator d
   letI : CompactSpace (unitsOf A) := isCompact_iff_compactSpace.mp (compact_units A)
   let S := {p : M d × unitsOf A | 0 ≤ (p.2.val)ᴴ * p.1}
   have hc : IsClosed S :=
@@ -98,7 +97,6 @@ theorem two_unitaries {x : M d} (hx : x ∈ A) (hn : ‖x‖ ≤ 1) :
     rw [sub_nonneg, sq]
     simpa only [← star_eq_conjTranspose, hy.star_eq] using gram_le hyn
   let v := y + Complex.I • CFC.sqrt (1 - y^2)
-  letI := operator d
   have hv : v ∈ unitary (M d) := hy.self_add_I_smul_cfcSqrt_sub_sq_mem_unitary _ hyn
   have hvA : v ∈ A :=
     A.add_mem hyA (A.smul_mem (root_mem A (A.sub_mem A.one_mem (A.pow_mem hyA _)) ht) _)

@@ -14,7 +14,6 @@ noncomputable section
 variable {d : ℕ} {A B : Alg d}
 
 theorem norm_of_gram {x : M d} (h : xᴴ * x ≤ 1) : ‖x‖ ≤ 1 := by
-  letI := operator d
   have hx := (CStarAlgebra.norm_le_one_iff_of_nonneg (xᴴ*x)
     (posSemidef_conjTranspose_mul_self x).nonneg).mpr h
   rwa [← star_eq_conjTranspose, CStarRing.norm_star_mul_self, ← sq,
