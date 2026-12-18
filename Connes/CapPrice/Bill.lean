@@ -1,0 +1,27 @@
+import Connes.CapPrice.Both
+import Connes.CapPrice.Pooled
+import Connes.ShortBand.Weighted
+
+/-!
+# The bill for both orientations of the capped matching
+
+At an edge of defect δ, both orientations have equal testing weight
+min(δ,1/32) times the larger vertex mass. Together they pay for
+both endpoint prices. Only the matching is chosen using raw defects.
+-/
+namespace MIPStar.Connes.CapPrice
+
+open Matrix AltPort Crown Terminal Finset
+open scoped AltPort.CPCompat Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
+noncomputable section
+
+variable {m h : ℕ} {W : Fin h → UnitaryMatrix m} {g : ℝ} {w : Window}
+open OneMatch (price Edge total)
+open QuickMatch (Control)
+open Bands (mass)
+variable [NeZero m] [NeZero h]
+
+def unitCost (w : Window) := w.rho + 128 * limit w
+
+end
+end MIPStar.Connes.CapPrice
