@@ -1,0 +1,36 @@
+module
+
+public import Connes.BlockWing.Chain
+
+@[expose] public section
+/-! Amplitude budget and the rectangular game. -/
+namespace MIPStar.Connes.BlockWing
+
+open Matrix ThomGame.Analysis Square Trit Clip Crown Pack Prism
+noncomputable section
+variable {d k l w n m a h b j r i t u : ℕ} {T : Rect d k} {δ η : ℝ}
+  {Q : Clip.Bits w k} {X : Fin l → Obs d} {s : Scheme l w} {f : Plan l w}
+
+def Forbids (s : Scheme l w) (f : Plan l w) (a : ℕ) : Prop :=
+  ∀ {d k : ℕ} {T : Rect d k} {X : Fin l → Obs d} {Q : Clip.Bits w k},
+    size T = 1 → Feed s f T X Q (tiny a) → Opposed f T X (tiny a) → False
+
+theorem forbids {s' : Scheme u w} {g : Fin w → Probe (l+u)}
+    {z : Guide (l+u) w n m} {c : Board n m} {p : Wire.Plan n w} {C : ℝ}
+    (path : Chain s f i a) (e : complete f i = true) (v : Cross.Completes s s' t)
+    (x : supplied (Fin.append s s') g = true) (y : permits (Fin.append s s') z = true)
+    (b₁ : enough (Fin.append s s') z c p = true) (b₂ : Wire.usable c = true)
+    (hp : Arch.Reading c C) (hc : C ≤ 2^b) (a₀ : ¬ Witness (tiny r)) :
+    Forbids s f (cost r b t a) := by
+  intro d k T P Q ht ε o
+  obtain ⟨Y,y₀⟩ := rebuild path e v (l₁ := r+(b+13)+21) ε o
+  obtain ⟨w⟩ := bridge (tiny_pos _).le y₀ x y b₁
+  obtain ⟨d',k',Z,hz,⟨q⟩⟩ := Wire.simulation w ht b₂
+  apply a₀ (Arch.read_at q hp hc hz _)
+  rw [← mul_assoc _ 640,← mul_assoc _ (3*640),← mul_assoc _ (25*(3*640))]
+  exact (mul_le_mul_of_nonneg_right (show (32:ℝ)*(25*(3*640)) ≤ 2^21 by norm_num)
+    (tiny_pos _).le).trans (tiny_mul (by omega))
+
+#print axioms forbids
+end
+end MIPStar.Connes.BlockWing

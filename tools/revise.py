@@ -160,13 +160,13 @@ After the draft of this paper was written, AI agents produced further games of t
 
 | Lean theorem | Questions | Answers | Gap | Remark |
 |---|---|---|---|---|
-| [`Tradeoff.Shard55.closed`](../unbuilt/tradeoff/Shard55.lean.txt) | 3 × 3 | 58 × 55 | \(2^{-620}\) | two nested squares, as in the main game \(D\); fewer answers, smaller gap |
-| [`Tradeoff.Single10.closed`](../unbuilt/tradeoff/Single10.lean.txt) | 10 × 10 | 16 × 16 | \(2^{-591}\) | |
-| [`Tradeoff.Single11.closed`](../unbuilt/tradeoff/Single11.lean.txt) | 11 × 11 | 16 × 16 | \(2^{-541}\) | |
-| [`Tradeoff.Single13x8.closed`](../unbuilt/tradeoff/Single13x8.lean.txt) | 13 × 8 | 16 × 16 | \(2^{-579}\) | |
-| [`Tradeoff.Single14x8.closed`](../unbuilt/tradeoff/Single14x8.lean.txt) | 14 × 8 | 16 × 16 | \(2^{-529}\) | |
-| [`Tradeoff.Single17x12.closed`](../unbuilt/tradeoff/Single17x12.lean.txt) | 17 × 12 | 16 × 16 | \(2^{-492}\) | best gap in the table |
-| [`Tradeoff.SingleWing.closed`](../unbuilt/tradeoff/SingleWing.lean.txt) | 13 × 16 | 16 × 8 | \(2^{-796}\) | eight answers for Bob |
+| [`Tradeoff.Shard55.closed`](../Connes/Tradeoff/Shard55.lean) | 3 × 3 | 58 × 55 | \(2^{-620}\) | two nested squares, as in the main game \(D\); fewer answers, smaller gap |
+| [`Tradeoff.Single10.closed`](../Connes/Tradeoff/Single10.lean) | 10 × 10 | 16 × 16 | \(2^{-591}\) | |
+| [`Tradeoff.Single11.closed`](../Connes/Tradeoff/Single11.lean) | 11 × 11 | 16 × 16 | \(2^{-541}\) | |
+| [`Tradeoff.Single13x8.closed`](../Connes/Tradeoff/Single13x8.lean) | 13 × 8 | 16 × 16 | \(2^{-579}\) | |
+| [`Tradeoff.Single14x8.closed`](../Connes/Tradeoff/Single14x8.lean) | 14 × 8 | 16 × 16 | \(2^{-529}\) | |
+| [`Tradeoff.Single17x12.closed`](../Connes/Tradeoff/Single17x12.lean) | 17 × 12 | 16 × 16 | \(2^{-492}\) | best gap in the table |
+| [`Tradeoff.SingleWing.closed`](../Connes/Tradeoff/SingleWing.lean) | 13 × 16 | 16 × 8 | \(2^{-796}\) | eight answers for Bob |
 
 For orientation, the two games of §2 are 3 × 3 questions with 61 × 58 answers and gap \(2^{-590}\) (Lean-checked, not independently audited) and 150 × 86 questions with 3 × 2 answers and gap \(2^{-1235}\) (independently audited). The table shows that between those extremes a few more questions buy much smaller answer sets at a similar gap. None of these rows is claimed as a theorem of this paper.
 
