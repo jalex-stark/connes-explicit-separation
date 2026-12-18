@@ -38,7 +38,7 @@ private theorem other_right (i j l : μ) (h : l ≠ j) : W i j * E l = 0 := by
   conv_lhs => lhs; rw [← (hsupport i j).2]
   rw [mul_assoc, horth h.symm, mul_zero]
 
-include hE horth hsupport in
+include horth hsupport in
 theorem matrixUnitSpan_le_rectangle_sum [Fintype μ] :
     matrixUnitSpan W ≤ matrixRectangleSubmodule (∑ i, E i) (∑ i, E i) := by
   classical
@@ -78,12 +78,13 @@ theorem matrixUnitSpan_projection_compression [Fintype μ] (X : CMatrix d) :
       matrixSubmoduleTraceProjection (matrixUnitSpan W) X := by
   rw [← sub_eq_zero, ← map_sub]
   refine test_span W _ 0 (Submodule.zero_mem _) fun i j => ?_
-  have h := matrixUnitSpan_le_rectangle_sum E W hE horth hsupport
+  have h := matrixUnitSpan_le_rectangle_sum E W horth hsupport
     (matrixUnitSpan_unit_mem W i j)
   have hp := matrixProjection_sum E hE horth
   rw [sub_zero, star_sub, sub_mul, normalizedTrace_sub,
     matrixRectangle_pairing_compress_left _ _ _ _ hp hp h.1 h.2, sub_self]
 
+omit [NeZero d] in
 include hsupport in
 private theorem line_le (i j : μ) :
     (ℂ ∙ W i j) ≤ matrixRectangleSubmodule (E i) (E j) :=
@@ -149,7 +150,7 @@ theorem matrixUnitSpan_diagonal_identity {X : CMatrix d} (hX : X ∈ matrixUnitS
   · simp [sum_mul, mul_sum, fun k => hmul k k i j rfl, fun k => hmul i j k k h]
   · simp [hzero i j h]
 
-include hzero hmul hstar in
+include hmul hstar in
 theorem matrixUnitSpan_diagonal_projection : IsStarProjection (∑ i, W i i) :=
   (MatrixKit.matrixUnitSpan_sum_diag_proj o W hmul hstar).1
 
@@ -159,7 +160,7 @@ theorem mem_matrixUnitCompletionAlgebra_iff (X : CMatrix d) :
         ((1 - ∑ i, W i i) * B = B ∧ B * (1 - ∑ i, W i i) = B) ∧ A + B = X := by
   let R := 1 - ∑ i, W i i
   have hh : R * R = R :=
-    (matrixUnitSpan_diagonal_projection o W hzero hmul hstar).one_sub.isIdempotentElem.eq
+    (matrixUnitSpan_diagonal_projection o W hmul hstar).one_sub.isIdempotentElem.eq
   change (∃ A ∈ matrixUnitSpan W, ∃ Y, X = A + R * Y * R) ↔ _
   constructor
   · rintro ⟨A,hA,Y,rfl⟩

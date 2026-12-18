@@ -17,7 +17,14 @@ set_option pp.fullNames true in
 #check @MIPStar.Connes.Clip57.separation
 set_option pp.fullNames true in
 #check @MIPStar.Connes.Double.First.closed
+#check @MIPStar.Connes.Double.First.uniform
+#check @MIPStar.Connes.Hinge.Flux.no
+#check @MIPStar.Connes.Binary.necessary
 #print MIPStar.Connes.Duo.Result
+#print MIPStar.CGame.IsValid
+#print MIPStar.CGame.toGame
+#print MIPStar.Game.μ
+#print MIPStar.Game.winProb
 #print MIPStar.CGame.qValue
 #print MIPStar.CGame.coValue
 #print MIPStar.Game.qValue

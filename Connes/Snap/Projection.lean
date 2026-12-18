@@ -69,7 +69,7 @@ theorem projection (hx : matrixOpNorm X ≤ 1) :
     hsNorm (X - a.project X)^2 ≤
       8*matrixChannelEnergy (short t) X + 40*t.retained + 2*t.loss := by
   have h : a.project X ∈ matrixRectangleSubmodule t.sub t.sub :=
-    matrixUnitSpan_le_rectangle_sum t.block a.entry t.proj t.orth a.support
+    matrixUnitSpan_le_rectangle_sum t.block a.entry t.orth a.support
       (matrixSubmoduleTraceProjection_mem _ X)
   rw [Data.Anchor.pythagoras t.sub _ _ t.sub_proj h.1 h.2,add_comm]
   exact add_le_add (internal a hx) (matrixProjection_compression_loss_sq _ _ t.sub_proj hx)

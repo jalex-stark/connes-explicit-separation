@@ -21,7 +21,7 @@ variable {t : Data m I} (a : t.Anchor)
 def rest := 1 - ∑ i, unit a i i
 
 theorem rest_projection : IsStarProjection (rest a) :=
-  (matrixUnitSpan_diagonal_projection _ _ (unit_zero a) (unit_mul a) (unit_star a)).one_sub
+  (matrixUnitSpan_diagonal_projection _ _ (unit_mul a) (unit_star a)).one_sub
 
 theorem crop_rest : pull (rest a) = 1 - ∑ i, a.entry i i := by
   have h : pull (1 : Big m t.S) = 1 := by rw [crop, Matrix.mul_one,basic]
