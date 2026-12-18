@@ -1,6 +1,13 @@
 module
 
 public import Connes.CarryTrade
+public meta import Connes.Tradeoff.Shard55
+public meta import Connes.Tradeoff.Single10
+public meta import Connes.Tradeoff.Single11
+public meta import Connes.Tradeoff.Single13x8
+public meta import Connes.Tradeoff.Single14x8
+public meta import Connes.Tradeoff.Single17x12
+public meta import Connes.Tradeoff.SingleWing
 
 @[expose] public section
 /-!

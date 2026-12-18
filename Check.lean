@@ -1,6 +1,8 @@
 module
 
 public import Solution
+public meta import Connes.Clip57
+public meta import Connes.DoubleGames
 
 @[expose] public section
 open MIPStar
