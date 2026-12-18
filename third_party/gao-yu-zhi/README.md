@@ -31,3 +31,16 @@ from the same formalization or share lines with it. They are `Block/Polar`,
 The same caution applies to those portions. See individual source comments
 for citations including those in the additional game proofs. This list is
 historical and may be incomplete. No licence decision has been made.
+
+The additional game proofs also contain adaptations. Examples include
+Cheeger estimates in [Remedy](../../Connes/Remedy), the use of high
+directions and polar completion in [ShortPole](../../Connes/ShortPole),
+and spectral rounding in [ATCutCredit](../../Connes/ATCutCredit),
+[ProbeWindow](../../Connes/ProbeWindow) and [Pulse](../../Connes/Pulse).
+
+The [line comparison](OVERLAP.md) uses the Lean 4.35 branch and the pinned
+upstream Git objects. It is reproducible with
+[overlap.py](../../tools/analysis/overlap.py). The count includes statements
+and comments. Similarity alone cannot establish authorship, and changed
+names or formatting can obscure an adaptation. A rights review remains
+necessary before any public release.

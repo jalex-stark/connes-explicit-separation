@@ -86,15 +86,24 @@ def table(rows):
         cells.append(c)
     head, align, body = cells[0], cells[1], cells[2:]
     n = len(head)
-    longest = [max(len(r[i]) for r in [head] + body) for i in range(n)]
-    if n == 2: spec = r'>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.60\textwidth}'
-    elif n == 3: spec = r'>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}'
-    elif max(longest) > 40:
-        w = {True: 0.27, False: 0.15}
-        spec = ''.join(r'>{\raggedright\arraybackslash}p{%.2f\textwidth}' % w[longest[i] > 30] for i in range(n))
+    if not all(len(r) == n for r in cells):
+        raise ValueError("wrong number of table cells")
+    # Fractions of the available width after subtracting intercolumn padding.
+    by_heading = {
+        "Work": (0.232, 0.145, 0.114, 0.275, 0.232),
+        "Lean theorem": (0.346, 0.129, 0.113, 0.089, 0.321),
+        "Construction": (0.310, 0.180, 0.185, 0.323),
+        "Level": (0.213, 0.350, 0.435),
+    }
+    widths = by_heading.get(head[0], {2: (0.354, 0.644), 3: (0.204, 0.396, 0.398)}.get(n))
+    out = [r'{\small', r'\setlength{\tabcolsep}{4pt}']
+    if widths:
+        assert len(widths) == n and sum(widths) <= 1
+        out.append(r'\setlength{\cellpool}{\dimexpr\linewidth-%d\tabcolsep\relax}' % (2*(n-1)))
+        spec = ''.join(r'>{\raggedright\arraybackslash}p{%.3f\cellpool}' % w for w in widths)
     else:
         spec = ''.join('r' if a.endswith(':') else 'l' for a in align)
-    out = [r'{\small', r'\begin{longtable}{%s}' % spec, r'\toprule']
+    out += [r'\begin{longtable}{@{}%s@{}}' % spec, r'\toprule']
     out.append(' & '.join(r'\textbf{%s}' % inline(h) if h else '' for h in head) + r' \\')
     out.append(r'\midrule\endhead')
     for r in body:
@@ -162,7 +171,7 @@ while i < len(L):
             elif h.startswith('Appendix A.'):
                 out.append(r'\appendix' + '\n' + r'\section{%s}' % inline(h[len('Appendix A.'):].strip()))
             else:
-                out.append(r'\section{%s}' % inline(re.sub(r'^\d+\.\s*', '', h)))
+                out.append(r'\section{%s}' % inline(re.sub(r'^(?:\d+|Appendix [A-Z])\.\s*', '', h)))
         else:
             mm = re.match(r'^([A-Z0-9]+\.\d+)\.\s*(.*)$', h)
             out.append((r'\subsection{%s}' % inline(mm.group(2))) if mm else (r'\subsection*{%s}' % inline(h)))
@@ -208,7 +217,6 @@ flush(); close_list()
 PRE = r'''\documentclass[11pt,a4paper]{article}
 % Hand-maintained preamble; body generated from PAPER.md by tools/md2tex.py.
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
@@ -216,15 +224,17 @@ PRE = r'''\documentclass[11pt,a4paper]{article}
 \usepackage{fancyvrb}
 \usepackage{microtype}
 \usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
-% Artifact repository.
-\newcommand{\repourl}{https://github.com/jalex-stark/connes-explicit-separation/blob/main}
+% Links resolve from paper/paper.pdf to this local checkout.
+\newcommand{\repourl}{..}
 \newcommand{\repo}[2]{\href{\repourl/#1}{#2}}
 \newcommand{\code}[1]{\texttt{#1}}
-\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\newlength{\cellpool}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{\fill}
 \setlength{\parskip}{4pt plus 1pt}
 \sloppy
 \begin{document}
 '''
 body = '\n'.join(out)
+body = body.replace(r'{e+|\alpha_{uv}|z_0\over\|S\|_{\rm F}}', r'\frac{e+|\alpha_{uv}|z_0}{\|S\|_{\rm F}}')
 body = re.sub(r'\n{3,}', '\n\n', body)
 open(dst, 'w').write(PRE + body + '\n\\end{document}\n')

@@ -2,6 +2,12 @@
 
 Reviewer: Claude (AI). Date: 2026-12-17. Input: the Codex agent's draft, kept unchanged in `notes/PAPER_DRAFT_ASTRA.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
 
+**Historical review.** The statements about the proof tree and audit
+below refer to the earlier development. This branch directly imports the
+upstream package and builds the main, companion and Appendix B games.
+See [the current verification record](PALOMAR.md#local-evidence). The
+prior review did not cover the Lean 4.35 port or its registry packaging.
+
 Every edit to the draft is made by `tools/revise.py`, so `python3 tools/revise.py notes/PAPER_DRAFT_ASTRA.md tools/linkmap.json paper/PAPER.md` reproduces the reviewed text and a diff of the two files shows exactly what changed.
 
 This review is not a referee report. I checked the draft against the Lean sources, the notes and the local copies of the cited preprints, and I recomputed the arithmetic. I did not verify the hard analytic sections line by line, and at the time of this review I ran no Lean builds (§4 records the later ones).
@@ -77,7 +83,7 @@ No mathematical statement of the draft was altered other than the items above.
 
 ## 4. Update, 18 December 2026
 
-The repository was restructured after the review above. Where this section and the earlier ones disagree, this one is current; paths of the form `lean/…` and `lean-unaudited/…` above are now `Connes/…` and `unbuilt/…`.
+The repository was restructured after the review above. This section supersedes the earlier ones as of the first 18 December checkout; paths of the form `lean/…` and `lean-unaudited/…` above are now `Connes/…` and `unbuilt/…`.
 
 1. **A correction to my own earlier statement.** I had written that the audited closure needed only four modules of the surrounding project. That was wrong: its files imported 876 of them. A dependency analysis at the level of kernel constants shows that seven are actually used, and those seven are included.
 2. **Nothing is withheld any more** (replaces doubt 18). The author accepted publishing the third-party code with credit so that the proof can be rebuilt. Another AI agent first reduced it from 369 ported modules to 89, replacing the rest by an 11-module library (`MatrixKit`). That agent described MatrixKit as original; I compared it with the port and found that between 8% and 47% of the long lines of each file are verbatim the same, so it is published as derived work, inside `third_party/gao-yu-zhi/`. Seventeen `Connes` modules that adapt upstream code are listed in the README there. The licence question is open (doubt 18 in substance remains).

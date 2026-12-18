@@ -1,7 +1,13 @@
-> Historical release tooling for Lean 4.28. The Palomar branch instead
-> imports the upstream analysis directly on Lean 4.35. Its archival scripts
-> and data under `tools/` are outside both proof trees.
-> The archived scripts support the earlier source layout only.
+# Checking source overlap
+
+Run `python3 tools/analysis/overlap.py .lake/packages/thom_game` from the
+repository root after fetching dependencies to reproduce the [line
+comparison](../../third_party/gao-yu-zhi/OVERLAP.md). The script reads the
+pinned upstream Git objects and compares them with the local proof tree.
+
+The remaining notes describe historical Lean 4.28 tooling. The current
+branch imports the upstream package directly on Lean 4.35. The archived
+scripts and data below apply only to the earlier source layout.
 
 # How the public tree was cut out of the working development
 
