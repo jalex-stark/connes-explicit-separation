@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.GyzInterface
 
 /-!
@@ -13,6 +14,7 @@ window [1/2,9/16], so the displacement factor drops to 16/7.
 
 @[expose] public section
 namespace MIPStar.Connes.ProbeWindow
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder

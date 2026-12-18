@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.GyzInterface
 
 /-!
@@ -12,6 +13,7 @@ All four thresholds lie in [1/16,15/16].
 
 @[expose] public section
 namespace MIPStar.Connes.ATCutCredit
+open MIPStar.Connes.MatrixSupport
 
 open AltPort Set
 open scoped BigOperators Matrix.Norms.L2Operator MatrixOrder ComplexOrder

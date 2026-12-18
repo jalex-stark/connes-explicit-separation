@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Variation
 import Connes.BroadClip.Coarea
 
 /-!
@@ -7,6 +8,7 @@ The spectral weights are the ones of AltPort.MatrixSpectralCut.
 The two marginals give the variance term exactly.
 -/
 namespace MIPStar.Connes.BroadClip
+open MIPStar.Connes.MatrixSupport
 open AltPort MeasureTheory Set
 open Pulse (variance)
 open SlopeCut (weight_sum)

@@ -1,3 +1,4 @@
+import Connes.MatrixSupport.Spectral
 import Connes.SchurCut.Assemble
 
 /-!
@@ -7,6 +8,7 @@ R is zero on the upper cut at b. T is supported on the upper cut at a.
 Between these levels their squared sum dominates one.
 -/
 namespace MIPStar.Connes.BroadClip
+open MIPStar.Connes.MatrixSupport
 open AltPort
 open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder CStarAlgebra
 noncomputable section

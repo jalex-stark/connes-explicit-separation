@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Trace
 import Connes.ATCutCost.Assemble
 import Connes.HeatPair
 
 /-! Retain the displacement pairing from Heat in the Pulse channel. -/
 namespace MIPStar.Connes.ATCutCost
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Refine (Channel)

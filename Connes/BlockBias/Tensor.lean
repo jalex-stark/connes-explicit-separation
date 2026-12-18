@@ -1,8 +1,10 @@
+import Connes.MatrixSupport.Trace
 import Connes.BlockBias.Read
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! Tensor two copies of a rectangular state and reindex their coordinates. -/
 namespace MIPStar.Connes.BlockBias
+open MIPStar.Connes.MatrixSupport
 
 open Square AltPort Matrix
 open scoped Kronecker

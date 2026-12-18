@@ -1,5 +1,6 @@
 module
 
+public import Connes.MatrixSupport.Spectral
 public import Connes.Moment.Clip
 public import Connes.ATCutCost.Basic
 
@@ -15,6 +16,7 @@ dependence.
 
 @[expose] public section
 namespace MIPStar.Connes.ATCutCost
+open MIPStar.Connes.MatrixSupport
 
 open AltPort
 open Moment (tail tail_total self_adjoint)
