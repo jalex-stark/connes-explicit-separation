@@ -32,6 +32,7 @@ theorem coef_sum : ∑ p, coef p = 1 := by
 def toll (U : Fin 6 → UnitaryMatrix d) : CMatrix d →ₗ[ℝ] ℝ :=
   ∑ p : Site, coef p • probe (endpoints U p)
 
+set_option maxRecDepth 4096 in
 theorem toll_eq (U : Fin 6 → UnitaryMatrix d) (X : CMatrix d) :
     toll U X = ∑ p : Site, coef p * probe (endpoints U p) X := by
   simp only [toll,LinearMap.sum_apply,LinearMap.smul_apply,smul_eq_mul]

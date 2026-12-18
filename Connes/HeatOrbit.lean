@@ -56,7 +56,6 @@ theorem exception (hδ : 0 ≤ δ) (k : Fin 5)
   have a := charge (L:=L) (Y:=Y) (Z:=Z) (Equiv.refl _) (δ:=2*δ) (by positivity)
     (fun i => if i = k then (8*speed L Y + 2*δ)^2 else 0) (by
       intro i
-      dsimp only
       by_cases b : i = k
       · subst i
         rw [ite_eq_left rfl]
