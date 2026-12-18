@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import subprocess
@@ -26,8 +27,12 @@ List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outPa
 def run(argv, **kwargs):
     print("Running", Path(argv[0]).name, argv[1], flush=True)
     start = time.monotonic()
-    subprocess.run(argv, check=True, **kwargs)
+    result = subprocess.run(argv, **kwargs)
+    if result.returncode and result.stdout:
+        print(result.stdout, flush=True)
+    result.check_returncode()
     print(f"Finished in {time.monotonic() - start:.1f}s", flush=True)
+    return result
 
 
 def digest(path):
@@ -113,7 +118,16 @@ def main():
         command.append("--inadvisably-no-sandbox")
     run(command, cwd=work, env=env)
     digest(checker)
-    run([checker, "--jobs=2", "--verified", b], cwd=work, env=env)
+    # Also require an explicit verified verdict from the independent checker.
+    result = run([checker, "--jobs=2", "--verified", b], cwd=work, env=env,
+                 text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(result.stdout, end="", flush=True)
+    verdicts = [s for s in result.stdout.splitlines() if re.match(
+        r"^con-ron: (?:accepted |rejected:|invalid:|declined:|not implemented yet:|error:)", s)]
+    if len(verdicts) != 1 or not re.fullmatch(
+        r"con-ron: accepted [1-9][0-9]* declarations \(--verified\)(?: t=[0-9.]+s)?", verdicts[0]
+    ):
+        raise SystemExit("The independent checker did not return a single verified verdict.")
     print("Local comparison and independent replay passed.", flush=True)
 
 

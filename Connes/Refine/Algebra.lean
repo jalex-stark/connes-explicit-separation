@@ -83,16 +83,29 @@ theorem build {r e w : ℝ} (hr : 0 ≤ r) (hrs : r ≤ 1/1024)
   · rw [hzero i j hij,map_zero,sub_zero,hsNorm_zero]
     norm_num
 
+private theorem build_power {h : ℕ} [NeZero h] {W : Fin h → UnitaryMatrix m}
+    (P : MatrixScalarGapPartition W gap) (hne : ∀ i, P.E i ≠ 0)
+    (n : ℕ) (hn : steps ≤ n) (S : Finset (Fin P.n))
+    (hm : (normalizedTrace (1 - ∑ i : S, P.E i.val)).re ≤ (1/2)^107)
+    (hbds : ∀ i ∈ S, ∀ j ∈ S, ∀ (a : ℝ) (X : CMatrix m), X ≠ 0 →
+      P.E i * X = X → X * P.E j = X → heat W n X = (a : ℂ) • X →
+      (-rho ≤ a ∧ a ≤ rho) ∨ (1-rho ≤ a ∧ a ≤ 1)) :
+    ∃ D : StarSubalgebra ℂ (CMatrix m),
+      matrixMixedNorm (heat W n - matrixTraceProjection D) ≤ (1/2)^49 :=
+  build rho_pos.le rho_small loss_bound (matrixMarkovPowerCP W n) (matrixLazyMarkov_pow_one W n)
+    (matrixLazyMarkov_pow_trace W n) (matrixLazyMarkov_pow_pairing W n)
+    P.E P.projection hne P.orthogonal (P.markov_pow_bimodule n)
+    (mixing P hne n hn) S hm hbds
+
+private theorem steps_le_total : steps ≤ total := by decide +kernel
+
 /-- The long channel is uniformly close in mixed norm to a trace expectation. -/
 theorem approximate {h : ℕ} [NeZero h] {W : Fin h → UnitaryMatrix m}
     (P : MatrixScalarGapPartition W gap) (hne : ∀ i, P.E i ≠ 0) (hs : NormalSmooth W) :
     ∃ D : StarSubalgebra ℂ (CMatrix m),
       matrixMixedNorm (heat W total - matrixTraceProjection D) ≤ (1/2)^49 := by
   obtain ⟨S,_,hm,hbds⟩ := retain P hne hs
-  exact build rho_pos.le rho_small loss_bound (matrixMarkovPowerCP W total) (matrixLazyMarkov_pow_one W total)
-    (matrixLazyMarkov_pow_trace W total) (matrixLazyMarkov_pow_pairing W total)
-    P.E P.projection hne P.orthogonal (P.markov_pow_bimodule total)
-    (mixing P hne total (by norm_num [total,steps])) S hm hbds
+  exact build_power P hne total steps_le_total S hm hbds
 
 end
 end MIPStar.Connes.Refine
