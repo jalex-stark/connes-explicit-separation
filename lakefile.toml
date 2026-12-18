@@ -1,0 +1,28 @@
+name = "connes-explicit-separation"
+version = "0.1.0"
+defaultTargets = ["Connes"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.28.0"
+
+# Trusted base: definitions of games and their values, and a few matrix lemmas.
+# Built with the options of the project these files come from.
+[[lean_lib]]
+name = "LeanMipstar"
+globs = ["LeanMipstar.+"]
+leanOptions = { relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+# Third-party: port of Gao-Yu-Zhi's analysis files. See third_party/gao-yu-zhi/README.md.
+[[lean_lib]]
+name = "GaoYuZhi"
+srcDir = "third_party/gao-yu-zhi"
+globs = ["GaoYuZhi.+"]
+moreLeanArgs = ["--tstack=65536", "-j1"]
+
+# This project.
+[[lean_lib]]
+name = "Connes"
+globs = ["Connes.+"]
+moreLeanArgs = ["--tstack=65536", "-j1"]

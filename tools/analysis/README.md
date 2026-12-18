@@ -1,0 +1,31 @@
+# How the public tree was cut out of the working development
+
+The proofs were developed inside a larger private Lean project, under the
+module prefix `scratch.connes.`, on top of that project's own library
+(`LeanMipstar`). The public tree is the part that
+`MIPStar.Connes.Clip57.separation` needs:
+
+- the 581 modules of prefix `scratch.connes.` in the import closure of
+  `scratch.connes.Clip57`, taken from the private branch on which the
+  third-party part had been reduced to 89 ported modules (commit `883bb8f`
+  there);
+- 7 modules of `LeanMipstar`. The working files import far more of that
+  library than they use. `Needed.lean` computes the kernel-level dependency
+  closure of a theorem (every constant reachable through types and values)
+  and lists the modules that contain at least one such constant; for this
+  theorem the answer within `LeanMipstar` was these seven modules, and an
+  import of any other `LeanMipstar` module is replaced by that module's own
+  imports.
+
+`../needed_modules.txt` is the resulting list (588 modules).
+`../restructure.py` copies those modules, renames them
+(`scratch.connes.AltPort.X` and `scratch.connes.MatrixKit.X` to `GaoYuZhi.…`
+under `third_party/gao-yu-zhi/`, everything else to `Connes.…`), rewrites the
+import lines, sends every import of a third-party module from our side to
+`GaoYuZhi.Interface`, and writes that interface module. Apart from import
+lines and the hand-written `Connes/GyzInterface.lean` (in `../overrides/`,
+which carries no declarations), no source line is changed. The fresh-clone
+build recorded in `logs/` is the check that nothing needed was lost.
+
+`Needed.lean` is kept as a record of method. It does not run in this
+repository, because it imports the original module names.

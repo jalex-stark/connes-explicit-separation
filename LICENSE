@@ -9,9 +9,10 @@ cited or built upon here.
 The Lean sources depend on Mathlib (Apache License 2.0), which is fetched by
 lake and is not included here.
 
-The files listed in lean/WITHHELD.sha256, which are not included, are ported
-or adapted from Gao, Yu and Zhi's formalization, which remains theirs. Other
-Lean files here cite and use their results; see the file headers.
+The directory third_party/gao-yu-zhi/ is not covered by this file. It holds
+Lean files ported from, or derived from, Gao, Yu and Zhi's formalization,
+which carries no licence and remains theirs; see the README in that
+directory, which also lists modules under Connes/ that adapt their code.
 
 TODO before submission: choose a license. Journals that publish formal
 artifacts generally expect an open-source one (Apache-2.0 would match

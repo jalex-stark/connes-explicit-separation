@@ -1,0 +1,42 @@
+'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.sizes' depends on axioms: [propext, Quot.sound]
+'MIPStar.Connes.Double.First.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Hinge.Flux.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Binary.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Clip57.separation : MIPStar.Connes.Clip57.game.coValue = 1 ∧
+  MIPStar.Connes.Clip57.game.qValue ≤ 1 - (1 / 2) ^ 1235 ∧ MIPStar.Connes.Clip57.game.qValue < 1
+MIPStar.Connes.Double.First.closed : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 590
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+def MIPStar.CGame.qValue : CGame → ℝ :=
+fun C => C.toGame.qValue
+def MIPStar.CGame.coValue : CGame → ℝ :=
+fun C => C.toGame.coValue
+def MIPStar.Game.qValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ ιA ιB x x_1 x_2 x_3 S, G.winProb S.corr = v}
+def MIPStar.Game.coValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ S, G.winProb S.corr = v}
+(150, 86, 3, 2)
+(424, 424, 1546)
+true
+true
+(3, 3, 61, 58)
+(9, 9, 6735)
+[(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 1), (1, 1, 1), (1, 2, 1), (2, 0, 1), (2, 1, 1), (2, 2, 1)]
+exit 0
