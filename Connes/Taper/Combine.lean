@@ -6,7 +6,7 @@ public import Connes.Taper.Local
 /-! Combine complementary compressions at a common side. -/
 namespace MIPStar.Connes.Taper
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ : ℝ}
   {Q : Clip.Bits w k} {g : Registers T Q δ}

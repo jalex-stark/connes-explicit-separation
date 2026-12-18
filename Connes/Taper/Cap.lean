@@ -8,7 +8,7 @@ selector to its active branch vanish. We record the even and odd terms
 separately so they can be compared across two different gates. -/
 namespace MIPStar.Connes.Taper
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 
 variable {d k w : ℕ} {T : Rect d k} {δ : ℝ}

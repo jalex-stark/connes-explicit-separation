@@ -7,7 +7,7 @@ public import Connes.Prism.Sound
 /-! Combining the recovery stages before applying the directional program. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Crown Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Crown Prism
 open scoped MatrixOrder ComplexOrder
 noncomputable section
 variable {d k l w n t a b u : ℕ} {δ : ℝ} {T : Rect d k} {Q : Clip.Bits w k}

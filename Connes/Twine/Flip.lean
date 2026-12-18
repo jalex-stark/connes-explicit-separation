@@ -8,7 +8,7 @@ remaining terms PX and XP. Therefore a vanishing compression gives
 the missing anticommutation. -/
 namespace MIPStar.Connes.Twine
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k : ℕ} {T Y Z : Rect d k} {δ α β η : ℝ}
   {p q x b : U d} {v u : U k}

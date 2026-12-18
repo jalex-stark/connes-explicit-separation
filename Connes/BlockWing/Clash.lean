@@ -8,7 +8,7 @@ left. The rectangular game uses a binary comparison. The synchronous
 game supplies the bound on the two slots directly. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k w l : ℕ} {T : Rect d k} {δ η : ℝ}
   {X : Fin l → Obs d} {Y : Fin l → Obs k} {Q : Clip.Bits w k}

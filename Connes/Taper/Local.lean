@@ -7,7 +7,7 @@ public import Connes.Taper.Cap
 suffix preserving that selector. -/
 namespace MIPStar.Connes.Taper
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ η : ℝ}
   {Q : Clip.Bits w k} {g : Registers T Q δ}

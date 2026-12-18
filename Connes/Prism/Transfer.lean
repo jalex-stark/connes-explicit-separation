@@ -7,7 +7,7 @@ public import Connes.Cross.Facts
 /-! Transfer the polynomial identity between mirrors of binary projections. -/
 namespace MIPStar.Connes.Prism
 
-open Matrix ThomGame.Analysis Square Trit Cross
+open Matrix ThomGame.Analysis Square Trit MIPStar.Connes.Cross
 noncomputable section
 variable {d k w : ℕ} {P R : M d} {A B : M k} {a δ : ℝ} {T : Rect d k}
 

@@ -8,7 +8,7 @@ an operator W fixing the positive P subspace. An X which anticommutes with W
 therefore has zero compression to that subspace. -/
 namespace MIPStar.Connes.Twine
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {δ α β η : ℝ}
   {p q r w x b : U d} {v u : U k}

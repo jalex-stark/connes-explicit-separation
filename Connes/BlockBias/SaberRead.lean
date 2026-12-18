@@ -30,31 +30,31 @@ theorem balance (m : ∀ i, Step η Z Z (X i) (Y i)) (h : 0 ≤ η)
   · intro i
     have e : Bound Z η 187056 (X i*V*(V*X i)⁻¹) 1 := by
       fin_cases i
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c1
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c1
       · have y : X 1*V*(V*X 1)⁻¹ = 1 := by
           have r : X 1*V = V*X 1 := by simp only [V,mul_assoc]
           rw [r,mul_inv_cancel]
         change Bound Z η 187056 (X 1*V*(V*X 1)⁻¹) 1
         rw [y]
         exact f.c2
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c3
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c4
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c5
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c6
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c7
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c8
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c9
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c10
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c11
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c12
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c13
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c14
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c15
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c16
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c17
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c18
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c19
-      · simpa only [V,mul_inv_rev,mul_assoc] using f.c20
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c3
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c4
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c5
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c6
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c7
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c8
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c9
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c10
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c11
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c12
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c13
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c14
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c15
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c16
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c17
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c18
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c19
+      · simpa only [V,mul_inv_rev,mul_assoc] using! f.c20
     have q : Moves Z η 3 V W := ((moves (m 1)).mul (moves (m 1))).mul (moves (m 1))
     exact (e.strip (q.mul (moves (m i)))).weaken (j := 200100) (by decide) h
 

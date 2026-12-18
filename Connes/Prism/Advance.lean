@@ -6,7 +6,7 @@ public import Connes.Prism.Layer
 /-! Advance the active layer after the designated auxiliary anticommutations. -/
 namespace MIPStar.Connes.Prism
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k l w n t : ℕ} {δ η : ℝ} {T : Rect d k} {Q : Clip.Bits w k}
   {X : Fin l → Obs d} {s : Scheme l w} {f : Plan l w}

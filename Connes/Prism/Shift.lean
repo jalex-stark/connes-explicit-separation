@@ -8,7 +8,7 @@ public import Connes.Twine.Circuit
 anticommutators to occurrences in each recovery stage. -/
 namespace MIPStar.Connes.Prism
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k l w t n : ℕ} {δ : ℝ} {T : Rect d k} {Q : Clip.Bits w k}
   {s : Scheme l w} {f : Plan l w} {g : Registers T Q δ}

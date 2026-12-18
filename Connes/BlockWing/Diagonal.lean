@@ -7,7 +7,7 @@ public import Connes.BlockWing.Slot
 The mirror of the label is only used at the initial state. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k : ℕ} {T Y : Rect d k} {δ a : ℝ}
   {P F G : M d} {B S : U d} {V : U k}

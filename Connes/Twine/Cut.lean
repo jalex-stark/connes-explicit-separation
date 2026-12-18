@@ -7,7 +7,7 @@ public import Connes.Twine.Portion
 own selector is already preserved with the initial test error. -/
 namespace MIPStar.Connes.Twine
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ a b : ℝ} {Q : Clip.Bits w k}
   {g : Registers T Q δ} {p q : Pin w} {i j : J} {x : I} {F : Scene g} {m n : ℕ}

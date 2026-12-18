@@ -9,7 +9,7 @@ namespace MIPStar.Connes.BlockWing.Span
 
 open Square Prism
 
-open Matrix ThomGame.Analysis Trit Clip Cross Taper
+open Matrix ThomGame.Analysis Trit Clip MIPStar.Connes.Cross Taper
 
 set_option maxRecDepth 65536
 set_option maxHeartbeats 2500000

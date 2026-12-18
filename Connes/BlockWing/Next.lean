@@ -6,7 +6,7 @@ public import Connes.BlockWing.Stage
 /-! The bounds from Prism.Advance with the extended activation rule. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k l w n t : ℕ} {δ η : ℝ} {T : Rect d k} {Q : Clip.Bits w k}
   {X : Fin l → Obs d} {s : Scheme l w} {f : Plan l w}

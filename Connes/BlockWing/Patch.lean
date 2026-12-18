@@ -7,7 +7,7 @@ public import Connes.BlockWing.Control
 compression. The comparison uses only mirrors of the two keys. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k w n : ℕ} {T : Rect d k} {δ a : ℝ}
   {Q : Clip.Bits w k} {g : Registers T Q δ} {p q s : Pin w}

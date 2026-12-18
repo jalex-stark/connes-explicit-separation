@@ -6,7 +6,7 @@ public import Connes.Prism.Advance
 /-! Combining the recovery stages before applying the directional program. -/
 namespace MIPStar.Connes.Prism
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Crown
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Crown
 open scoped MatrixOrder ComplexOrder
 noncomputable section
 variable {d k l w n t a b u : ℕ} {δ : ℝ} {T : Rect d k} {Q : Clip.Bits w k}

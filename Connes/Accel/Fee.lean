@@ -16,18 +16,26 @@ variable {d n k : ℕ} {X D : CMatrix d} {B : Base d} {e θ : ℝ}
 
 abbrev Stop (n k : ℕ) := Fin (k+1) × Track n
 
-def invoice (B : Base d) (n k : ℕ) : CMatrix d →ₗ[ℝ] ℝ :=
-  ∑ s : Stop n k, (score B).comp
+/-- Sum the given linear functional along the blocks before specializing
+it to the certificate. -/
+def invoiceFor (B : Base d) (n k : ℕ) (p : CMatrix d →ₗ[ℝ] ℝ) : CMatrix d →ₗ[ℝ] ℝ :=
+  ∑ s : Stop n k, p.comp
     ((track B s.2 * (Weighted.block B n ^ s.1.val)).restrictScalars ℝ)
 
-set_option maxRecDepth 4096 in
+private theorem invoiceFor_eq (B : Base d) (n k : ℕ) (p : CMatrix d →ₗ[ℝ] ℝ)
+    (X : CMatrix d) :
+    invoiceFor B n k p X = ∑ s : Stop n k,
+      p (track B s.2 ((Weighted.block B n ^ s.1.val) X)) := by
+  rw [invoiceFor, LinearMap.sum_apply]
+  rfl
+
+def invoice (B : Base d) (n k : ℕ) : CMatrix d →ₗ[ℝ] ℝ :=
+  invoiceFor B n k (score B)
+
 theorem invoice_eq (B : Base d) (n k : ℕ) (X : CMatrix d) :
     invoice B n k X = ∑ s : Stop n k,
-      score B (track B s.2 ((Weighted.block B n ^ s.1.val) X)) := by
-  rw [invoice,LinearMap.sum_apply]
-  apply sum_congr rfl
-  intro s _
-  rw [LinearMap.comp_apply,LinearMap.restrictScalars_apply,Module.End.mul_apply]
+      score B (track B s.2 ((Weighted.block B n ^ s.1.val) X)) :=
+  invoiceFor_eq B n k (score B) X
 
 theorem invoice_count :
     (Fintype.card (Stop (2^21) 5120):ℝ) * (11 *

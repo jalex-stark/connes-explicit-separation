@@ -6,7 +6,7 @@ public import Connes.Cross.Sound
 /-! The partial branch proof with a separate budget for each direction. -/
 namespace MIPStar.Connes.Twine
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross
 noncomputable section
 variable {d k : ℕ}
 section

@@ -7,7 +7,7 @@ public import Connes.BlockWing.Pair
 activation can be handled on ordinary registers alone. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k w n : ℕ} {T : Rect d k} {δ : ℝ}
   {Q : Clip.Bits w k} {g : Registers T Q δ} {p q r u : Pin w}

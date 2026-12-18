@@ -8,7 +8,7 @@ public import Connes.BlockWing.Clash
 come from disjoint slots. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ a : ℝ} {P H F G J : M d}
   {Q : Clip.Bits w k} {g : Registers T Q δ} {q : Pin w}

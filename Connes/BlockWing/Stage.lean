@@ -8,7 +8,7 @@ public import Connes.Prism.Advance
 conditional readings even before the reported sign has a mirror. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k l w n t : ℕ} {δ : ℝ} {T : Rect d k} {Q : Clip.Bits w k}
   {X : Fin l → Obs d} {s : Scheme l w} {f : Plan l w} {g : Registers T Q δ}

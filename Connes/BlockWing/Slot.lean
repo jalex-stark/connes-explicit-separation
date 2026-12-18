@@ -8,7 +8,7 @@ public import Connes.Taper.Combine
 approximate positive eigenspace on the state, from both sides. -/
 namespace MIPStar.Connes.BlockWing
 
-open Matrix ThomGame.Analysis Square Trit Clip Cross Prism
+open Matrix ThomGame.Analysis Square Trit Clip MIPStar.Connes.Cross Prism
 noncomputable section
 variable {d k w : ℕ} {T : Rect d k} {δ : ℝ}
   {Q : Clip.Bits w k} {g : Registers T Q δ}
