@@ -48,14 +48,14 @@ def labels : Aut →* Perm Label where
     intro f
     funext x
     change f ((g*h)⁻¹ x) = f (h⁻¹ (g⁻¹ x))
-    rw [mul_inv_rev, AddAut.mul_apply]
+    rw [mul_inv_rev, AutComposition.mul_apply]
 
 theorem fixes (g : Aut) (h : ∀ v, protectedCol (g v) ↔ protectedCol v) :
     labels g protectedCol = protectedCol := by
   funext x
   change protectedCol (g⁻¹ x) = protectedCol x
   have e := h (g⁻¹ x)
-  rw [AddAut.apply_inv_self] at e
+  rw [AutComposition.apply_inv_self] at e
   exact propext e.symm
 
 theorem moved :
@@ -68,7 +68,7 @@ theorem moved :
       ← map_mul, inv_mul_cancel, map_one, Perm.one_apply]
   have u := congrFun e (g probe19)
   change protectedCol (g⁻¹ (g probe19)) = protectedCol (g probe19) at u
-  rw [AddAut.inv_apply_self] at u
+  rw [AutComposition.inv_apply_self] at u
   exact probe_change (u.mp protected_probe)
 
 local instance flagOrder : LinearOrder Label := linearOrderOfSTO WellOrderingRel

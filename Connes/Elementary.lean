@@ -9,6 +9,32 @@ public import Mathlib.Tactic.Abel
 @[expose] public section
 /-! Transvections over any additive abelian group. These will act on
 triples of integer exponents and on triples of coefficient functions. -/
+namespace MIPStar
+
+/-- In this construction, the group of additive automorphisms is written
+multiplicatively. Its product is the composition that Mathlib now writes
+as addition in `AddAut`. Keep this notation local to MIPStar. -/
+scoped instance {A : Type*} [Add A] : Group (AddAut A) where
+  mul f g := f + g
+  one := 0
+  inv f := -f
+  mul_assoc := add_assoc
+  one_mul := zero_add
+  mul_one := add_zero
+  inv_mul_cancel := neg_add_cancel
+
+namespace AutComposition
+
+variable {A : Type*} [Add A]
+
+theorem mul_apply (e f : AddAut A) (a : A) : (e * f) a = e (f a) := rfl
+theorem one_apply (a : A) : (1 : AddAut A) a = a := rfl
+theorem inv_apply_self (e : AddAut A) (a : A) : e⁻¹ (e a) = a := e.symm_apply_apply a
+theorem apply_inv_self (e : AddAut A) (a : A) : e (e⁻¹ a) = a := e.apply_symm_apply a
+
+end AutComposition
+end MIPStar
+
 namespace MIPStar.ConnesModel
 open ConnesRel
 
@@ -59,7 +85,7 @@ theorem comm_rev {G : Type} [Group G] {u v : G} (h : cm u v = 1) : cm v u = 1 :=
 theorem E_add (r : Pair) (f g : A →+ A) : E r (f+g) = E r f * E r g := by
   apply AddEquiv.ext
   intro x
-  cases r <;> simp [AddAut.mul_apply, E_apply, row] <;> abel
+  cases r <;> simp [AutComposition.mul_apply, E_apply, row] <;> abel
 
 theorem E_zero (r : Pair) : E r (0 : A →+ A) = 1 := by
   apply AddEquiv.ext

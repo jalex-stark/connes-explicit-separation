@@ -120,8 +120,11 @@ def embA [DecidableEq ιA] [DecidableEq ιB] (a : ιA) : Matrix (ιA × ιB) ιB
 lemma traceB_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceB ρ = ∑ b : ιB, (embB (ιA := ιA) b).conjTranspose * ρ * embB b := by
   ext i j
-  simp only [traceB_apply, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply, embB, of_apply]
+  simp only [traceB_apply, Matrix.sum_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
+  change ρ (i, b) (j, b) = ∑ q,
+    (∑ p, star (if p = (i, b) then (1 : ℂ) else 0) * ρ p q) *
+      (if q = (j, b) then (1 : ℂ) else 0)
   rw [Finset.sum_eq_single (j, b) (fun p _ hp => by simp [hp]) (by simp)]
   rw [Finset.sum_eq_single (i, b) (fun p _ hp => by simp [hp]) (by simp)]
   simp
@@ -129,8 +132,11 @@ lemma traceB_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB
 lemma traceA_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceA ρ = ∑ a : ιA, (embA (ιB := ιB) a).conjTranspose * ρ * embA a := by
   ext i j
-  simp only [traceA_apply, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply, embA, of_apply]
+  simp only [traceA_apply, Matrix.sum_apply]
   refine Finset.sum_congr rfl fun a _ => ?_
+  change ρ (a, i) (a, j) = ∑ q,
+    (∑ p, star (if p = (a, i) then (1 : ℂ) else 0) * ρ p q) *
+      (if q = (a, j) then (1 : ℂ) else 0)
   rw [Finset.sum_eq_single (a, j) (fun p _ hp => by simp [hp]) (by simp)]
   rw [Finset.sum_eq_single (a, i) (fun p _ hp => by simp [hp]) (by simp)]
   simp

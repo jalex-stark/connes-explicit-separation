@@ -59,14 +59,14 @@ theorem act_add (e : AddAut Z) (f g : Poly) : act e (f+g) = act e f + act e g :=
 theorem act_trn (e : AddAut Z) (d : Z) (f : Poly) :
     act e (trn d f) = trn (e d) (act e f) := by
   funext n
-  simp only [act, trn_apply, map_sub, AddAut.inv_apply_self]
+  simp only [act, trn_apply, map_sub, AutComposition.inv_apply_self]
 
 theorem conjugate (r : Pair) (e : AddAut Z) (d : Z) :
     ad (subst19 e) (E r (trn d)) = E r (trn (e d)) := by
   rw [ad, mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro v
-  cases r <;> simp only [AddAut.mul_apply, E_apply, subst19_apply, row, change, act_add, act_trn]
+  cases r <;> simp only [AutComposition.mul_apply, E_apply, subst19_apply, row, change, act_add, act_trn]
 
 def x1 : Z := (3,0,0)
 def x2 : Z := (0,3,0)

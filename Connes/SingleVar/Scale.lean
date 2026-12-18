@@ -28,7 +28,7 @@ theorem weighted (hd : ∀ i, 0 ≤ D i) (hu : ∑ i, D i ≤ 1) (hs : 0 < s)
     (fun i => matrixSpectralCut (D i) (s^2))
     (fun i => matrixSpectralCut_isStarProjection (hd i).isSelfAdjoint.isHermitian _)
     (fun i => smul_nonneg (by positivity) (cap_pos _ _))
-    (fun i => by dsimp only; rw [mul_smul_comm,←root_cut (hd i) hs.le,supported]) hx
+    (fun i => by rw [mul_smul_comm,←root_cut (hd i) hs.le,supported]) hx
   have hh (i : Fin n) (Y : CMatrix d) :
       (normalizedTrace ((4*s) • cap (CFC.sqrt (D i)) s * ((4*s) • cap (CFC.sqrt (D i)) s)*Y)).re =
       (4*s)^2 * (normalizedTrace (W (D i) s * Y)).re := by

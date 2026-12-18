@@ -22,7 +22,7 @@ theorem three_question_separation :
       (∀ x y, G.toGame.w x y = 1) ∧ G.coValue = 1 ∧ G.qValue ≤ 1 - (1 / 2 : ℝ)^590 := by
   obtain ⟨valid, x, y, a, b, _, co, q, _, _⟩ := Double.First.closed
   exact ⟨Double.First.small, valid, x, y, a, b,
-    Double.weight Double.First.w Double.First.p Weft.Equal.board 61 58, co, q⟩
+    Double.First.uniform, co, q⟩
 
 /-- For every game with commuting value one and strictly smaller finite-dimensional value,
 each player must receive at least three possible questions. -/

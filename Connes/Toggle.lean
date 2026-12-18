@@ -41,7 +41,7 @@ theorem good_iff (r : Pair) (d : Z) (hd : 0 ≤ d.1) (v : V) :
         by first | assumption | apply supp_rev hd <;> assumption⟩
   constructor
   · intro h
-    simpa only [AddAut.inv_apply_self] using back _ h
+    simpa only [AutComposition.inv_apply_self] using back _ h
   · rintro ⟨h, k, l⟩
     cases r <;> simp only [E_apply, row, Good] <;>
       exact ⟨by first | assumption | apply supp_add hd <;> assumption,

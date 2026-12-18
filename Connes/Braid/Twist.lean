@@ -41,20 +41,20 @@ theorem back_cube : back ^ 3 = 1 := by
   apply AddEquiv.ext
   intro x
   rw [pow_succ,pow_two]
-  simp [back,AddAut.mul_apply]
+  simp [back,AutComposition.mul_apply]
 
 theorem back_b : ad back b0 = a0 := by
   rw [ad,mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro x
-  simp [back,b0,a0,AddAut.mul_apply,E_apply,row,trn_zero,add_comm]
+  simp [back,b0,a0,AutComposition.mul_apply,E_apply,row,trn_zero,add_comm]
 
 theorem back_a : ad back a0 = root := by
   rw [ad,mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro x
   rw [root,e_inv]
-  simp [back,a0,AddAut.mul_apply,E_apply,row,trn_zero]
+  simp [back,a0,AutComposition.mul_apply,E_apply,row,trn_zero]
 
 theorem fixes_root (e : AddAut Z) : ad (subst19 e) root = root := by
   have h : Commute (subst19 e) (E .r12 (trn 0)) := by

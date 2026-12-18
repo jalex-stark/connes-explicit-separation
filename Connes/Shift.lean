@@ -91,7 +91,7 @@ theorem sub_add (e : AddAut Z) (f g : Coeff) : sub e (f+g) = sub e f + sub e g :
 theorem sub_sh (e : AddAut Z) (d : Z) (f : Coeff) :
     sub e (sh d f) = sh (e d) (sub e f) := by
   funext n
-  simp only [sub, sh_apply, map_sub, AddAut.inv_apply_self]
+  simp only [sub, sh_apply, map_sub, AutComposition.inv_apply_self]
 
 /-- The semidirect product relation in the Laurent model. -/
 theorem conj_sh (r : Pair) (e : AddAut Z) (d : Z) :
@@ -99,7 +99,7 @@ theorem conj_sh (r : Pair) (e : AddAut Z) (d : Z) :
   rw [MulAut.conj_apply, mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro v
-  cases r <;> simp only [AddAut.mul_apply, E_apply, rho_apply, row, subst, sub_add, sub_sh]
+  cases r <;> simp only [AutComposition.mul_apply, E_apply, rho_apply, row, subst, sub_add, sub_sh]
 
 /-- Named root generators. -/
 def x (r : Pair) (i : L) : AddAut V := E r (sh (idx i))
@@ -123,8 +123,8 @@ theorem shear_four : (s .r12 * (s .r21)⁻¹ * s .r12)^4 = 1 := by
   have h : (sigma .r12 * (sigma .r21)⁻¹ * sigma .r12)^4 = 1 := by
     apply AddEquiv.ext
     intro z
-    simp only [show 4 = 2+2 from rfl, pow_add, pow_two, sigma, AddAut.mul_apply,
-      AddAut.one_apply, E_apply, E_inv, row, AddMonoidHom.id_apply, AddMonoidHom.neg_apply]
+    simp only [show 4 = 2+2 from rfl, pow_add, pow_two, sigma, AutComposition.mul_apply,
+      AutComposition.one_apply, E_apply, E_inv, row, AddMonoidHom.id_apply, AddMonoidHom.neg_apply]
     ext <;> abel_nf
   simpa only [s, map_mul, map_pow, map_inv, map_one] using congrArg rho h
 

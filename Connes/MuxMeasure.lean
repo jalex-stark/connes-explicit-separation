@@ -96,11 +96,11 @@ theorem at_obs (f : α → I) (v : I → ℂ) (a : α) :
     rw [mul_smul_comm,mul_bunch,ite_eq_right hi.symm,smul_zero]
   · simp
 
-set_option maxHeartbeats 800000 in
 theorem commute (f g : α → I) (u v : Bits) :
     (p.obs f).spin u * (p.obs g).spin v = (p.obs g).spin v * (p.obs f).spin u := by
   apply Subtype.ext
-  change (p.obs f).eval _ * (p.obs g).eval _ = (p.obs g).eval _ * (p.obs f).eval _
+  change (p.obs f).eval (fun i => pm (u i)) * (p.obs g).eval (fun i => pm (v i)) =
+    (p.obs g).eval (fun i => pm (v i)) * (p.obs f).eval (fun i => pm (u i))
   apply p.ext
   intro a
   rw [Matrix.mul_assoc,Matrix.mul_assoc,obs_at,obs_at,Matrix.mul_smul,Matrix.mul_smul,

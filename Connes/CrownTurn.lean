@@ -44,13 +44,13 @@ theorem pace_a : ad pace a0 = b0 := by
   rw [ad, mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro v
-  simp only [a0, b0, AddAut.mul_apply, pace_apply, turn, E_apply, row, trn_zero, map_add]
+  simp only [a0, b0, AutComposition.mul_apply, pace_apply, turn, E_apply, row, trn_zero, map_add]
 
 theorem pace_b : ad pace b0 = c0 := by
   rw [ad, mul_inv_eq_iff_eq_mul]
   apply AddEquiv.ext
   intro v
-  simp only [b0, c0, AddAut.mul_apply, pace_apply, turn, E_apply, row, trn_zero,
+  simp only [b0, c0, AutComposition.mul_apply, pace_apply, turn, E_apply, row, trn_zero,
     map_add, trn_twice, show x1+back = up by decide]
 
 /-- Total exponent degree. -/
@@ -106,9 +106,9 @@ theorem high_spin (i : ℤ) (f : Poly) : high i (act spin f) ↔ high i f := by
   constructor
   · intro h z hz
     have hh := h (spin z) (by rw [e]; exact hz)
-    rwa [act, AddAut.inv_apply_self] at hh
+    rwa [act, AutComposition.inv_apply_self] at hh
   · intro h z hz
-    exact h (spin⁻¹ z) (by rw [← e, AddAut.apply_inv_self]; exact hz)
+    exact h (spin⁻¹ z) (by rw [← e, AutComposition.apply_inv_self]; exact hz)
 
 theorem keep_r (v : Col) : protectedCol (r0 v) ↔ protectedCol v := by
   simp only [r0, subst19_apply, protectedCol, change, high_spin]

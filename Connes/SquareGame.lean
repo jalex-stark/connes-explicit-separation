@@ -50,7 +50,7 @@ theorem win_iff (x : Fin n) (y : Fin m) (a b : I) :
 
 theorem weight (x : Fin n) (y : Fin m) :
     c.played.w x y = (c.samples.count (x,y) : ℝ) := by
-  rw [played,CGame.toGame_w]
+  change (c.game.weight x.val y.val : ℝ) = _
   congr 1
   unfold CGame.weight
   change (((c.samples.map (fun t => (t.1.val,t.2.val,(1 : ℕ)))).filter
