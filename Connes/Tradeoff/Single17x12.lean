@@ -1,3 +1,5 @@
+import Connes.Fold65Cycles
+import Connes.Fold65Perfect
 import Connes.Tradeoff.Single
 import Connes.SkewSwing
 
