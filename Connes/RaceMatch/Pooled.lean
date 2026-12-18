@@ -60,6 +60,7 @@ theorem pool {w : Window} (hw : Works w g) (ht : Control w W)
     (hc : ∀ i j, Commute (A i) (W j).val)
     (h : ∀ i, Sample W w.steps (u i) (A i) (B i) (V i)) :
     (∑ i, u i * hsNorm (V i)^2) ≤ limit w := by
+  classical
   let D := fun i => u i • V i
   let X := fun i => matrixRectClamp (V i)
   have hd (i) : A i * D i = D i := by unfold D; rw [Matrix.mul_smul,(h i).left]
