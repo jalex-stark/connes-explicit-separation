@@ -20,17 +20,13 @@ open scoped BigOperators
 variable {ι μ : Type*} {d : ℕ}
 
 /-- The selected coordinate changes under the cube involution. -/
-theorem finiteSignFlip_same (i : ι) (ε : ι → Bool) : finiteSignFlip i ε i = !(ε i) := by
-  classical
-  change (if i = i then !(ε i) else ε i) = _
-  exact if_pos rfl
+theorem finiteSignFlip_same (i : ι) (ε : ι → Bool) : finiteSignFlip i ε i = !(ε i) :=
+  MatrixKit.finiteSignFlip_same i ε
 
 /-- The involution fixes every other coordinate. -/
 theorem finiteSignFlip_other (i j : ι) (hji : j ≠ i) (ε : ι → Bool) :
-    finiteSignFlip i ε j = ε j := by
-  classical
-  change (if j = i then !(ε j) else ε j) = _
-  exact if_neg hji
+    finiteSignFlip i ε j = ε j :=
+  MatrixKit.finiteSignFlip_other i j hji ε
 
 variable [Fintype μ]
 
@@ -47,18 +43,13 @@ theorem matrixSignSum_sandwich (E : μ → CMatrix d) (ε : μ → Bool) (X : CM
 
 /-- Factoring a fixed matrix from a real-valued average. -/
 theorem matrix_expect_real_smul [DecidableEq μ] (f : μ → ℝ) (X : CMatrix d) :
-    (𝔼 i, f i • X) = (𝔼 i, f i) • X := by
-  rw [expect, expect, smul_assoc, sum_smul]
+    (𝔼 i, f i • X) = (𝔼 i, f i) • X :=
+  MatrixKit.average_real_smul f X
 
 /-- Averaging the two-sided product keeps precisely the diagonal pairs. -/
 theorem matrixSignSum_expect_sandwich [DecidableEq μ] (E : μ → CMatrix d) (X : CMatrix d) :
     (𝔼 ε : μ → Bool, finiteSignSum E ε * X * finiteSignSum E ε) = matrixBlockPinch E X := by
-  simp only [matrixSignSum_sandwich, expect_sum_comm, matrix_expect_real_smul,
-    finiteSign_expect_mul, matrixBlockPinch]
-  refine sum_congr rfl fun i _ => ?_
-  rw [sum_eq_single i]
-  · simp
-  · exact fun j _ h => by simp [h.symm]
-  · simp
+  simp only [matrixSignSum_sandwich]
+  exact MatrixKit.sign_diagonal (fun i j => E i * X * E j)
 
 end MIPStar.Connes.MatrixSupport
