@@ -60,7 +60,7 @@ theorem isDensity_pureState {ψ : ι → ℂ} (hψ : star ψ ⬝ᵥ ψ = 1) : Is
 lemma pureState_mul_pureState (ψ φ : ι → ℂ) :
     pureState ψ * pureState φ = (star ψ ⬝ᵥ φ) • vecMulVec ψ (star φ) := by
   ext i j
-  simp only [pureState, vecMulVec_apply, mul_apply, Matrix.smul_apply, smul_eq_mul, dotProduct,
+  simp only [pureState, vecMulVec_apply, Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul, dotProduct,
     Pi.star_apply]
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun k _ => by ring

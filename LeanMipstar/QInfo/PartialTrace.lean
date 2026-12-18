@@ -120,7 +120,7 @@ def embA [DecidableEq ιA] [DecidableEq ιB] (a : ιA) : Matrix (ιA × ιB) ιB
 lemma traceB_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceB ρ = ∑ b : ιB, (embB (ιA := ιA) b).conjTranspose * ρ * embB b := by
   ext i j
-  simp only [traceB_apply, Matrix.sum_apply, mul_apply, conjTranspose_apply, embB, of_apply]
+  simp only [traceB_apply, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply, embB, of_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
   rw [Finset.sum_eq_single (j, b) (fun p _ hp => by simp [hp]) (by simp)]
   rw [Finset.sum_eq_single (i, b) (fun p _ hp => by simp [hp]) (by simp)]
@@ -129,7 +129,7 @@ lemma traceB_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB
 lemma traceA_eq_sum [DecidableEq ιA] [DecidableEq ιB] (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceA ρ = ∑ a : ιA, (embA (ιB := ιB) a).conjTranspose * ρ * embA a := by
   ext i j
-  simp only [traceA_apply, Matrix.sum_apply, mul_apply, conjTranspose_apply, embA, of_apply]
+  simp only [traceA_apply, Matrix.sum_apply, Matrix.mul_apply, conjTranspose_apply, embA, of_apply]
   refine Finset.sum_congr rfl fun a _ => ?_
   rw [Finset.sum_eq_single (a, j) (fun p _ hp => by simp [hp]) (by simp)]
   rw [Finset.sum_eq_single (a, i) (fun p _ hp => by simp [hp]) (by simp)]
@@ -161,7 +161,7 @@ lemma traceB_kronecker_one_mul [DecidableEq ιB] (M : Matrix ιA ιA ℂ)
     (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceB ((M ⊗ₖ (1 : Matrix ιB ιB ℂ)) * ρ) = M * traceB ρ := by
   ext i j
-  simp only [traceB_apply, mul_apply, kroneckerMap_apply, one_apply, Fintype.sum_prod_type,
+  simp only [traceB_apply, Matrix.mul_apply, kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
     Finset.mul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -174,7 +174,7 @@ lemma traceB_mul_kronecker_one [DecidableEq ιB] (M : Matrix ιA ιA ℂ)
     (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceB (ρ * (M ⊗ₖ (1 : Matrix ιB ιB ℂ))) = traceB ρ * M := by
   ext i j
-  simp only [traceB_apply, mul_apply, kroneckerMap_apply, one_apply, Fintype.sum_prod_type,
+  simp only [traceB_apply, Matrix.mul_apply, kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
     Finset.sum_mul]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun a _ => ?_
@@ -187,7 +187,7 @@ lemma traceA_one_kronecker_mul [DecidableEq ιA] (M : Matrix ιB ιB ℂ)
     (ρ : Matrix (ιA × ιB) (ιA × ιB) ℂ) :
     traceA (((1 : Matrix ιA ιA ℂ) ⊗ₖ M) * ρ) = M * traceA ρ := by
   ext i j
-  simp only [traceA_apply, mul_apply, kroneckerMap_apply, one_apply, Fintype.sum_prod_type,
+  simp only [traceA_apply, Matrix.mul_apply, kroneckerMap_apply, Matrix.one_apply, Fintype.sum_prod_type,
     Finset.mul_sum]
   calc _ = ∑ a, ∑ b', M i b' * ρ (a, b') (a, j) := by
         refine Finset.sum_congr rfl fun a _ => ?_
@@ -215,12 +215,12 @@ def coeffMatrix (ψ : ιA × ιB → ℂ) : Matrix ιA ιB ℂ := Matrix.of fun 
 /-- The reduced state on `A` of a pure state: `tr_B |ψ⟩⟨ψ| = Ψ Ψᴴ`. -/
 theorem traceB_pureState (ψ : ιA × ιB → ℂ) :
     traceB (pureState ψ) = coeffMatrix ψ * (coeffMatrix ψ)ᴴ := by
-  ext i j; simp [traceB_apply, pureState_apply, coeffMatrix, mul_apply]
+  ext i j; simp [traceB_apply, pureState_apply, coeffMatrix, Matrix.mul_apply]
 
 /-- The reduced state on `B` of a pure state: `tr_A |ψ⟩⟨ψ| = Ψᵀ (Ψᵀ)ᴴ`. -/
 theorem traceA_pureState (ψ : ιA × ιB → ℂ) :
     traceA (pureState ψ) = (coeffMatrix ψ)ᵀ * ((coeffMatrix ψ)ᵀ)ᴴ := by
-  ext i j; simp [traceA_apply, pureState_apply, coeffMatrix, mul_apply]
+  ext i j; simp [traceA_apply, pureState_apply, coeffMatrix, Matrix.mul_apply]
 
 /-! ### Three systems -/
 

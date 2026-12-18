@@ -32,7 +32,11 @@ inductive LDType
   | Point
   | ALine
   | DLine
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype LDType where
+  elems := {.Point, .ALine, .DLine}
+  complete i := by cases i <;> simp
 
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F] {m : ℕ} [NeZero m]
   (enum : F ≃ Fin (Fintype.card F))

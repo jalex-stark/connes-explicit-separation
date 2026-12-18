@@ -27,7 +27,7 @@ theorem rect_action (A : Matrix μ ι ℂ) (B : Matrix ν κ ℂ) (ψ : ι × κ
     rect ((A ⊗ₖ B) *ᵥ ψ) = A * rect ψ * Bᵀ := by
   ext i k
   simp only [rect,of_apply,mulVec,dotProduct,Fintype.sum_prod_type,kronecker_apply,
-    mul_apply,transpose_apply,Finset.sum_mul]
+    Matrix.mul_apply,transpose_apply,Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 

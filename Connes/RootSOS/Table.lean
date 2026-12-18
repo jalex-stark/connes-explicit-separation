@@ -9394,11 +9394,11 @@ def wordTable : List ℕ :=
    162, 66, 179, 163, 67, 83, 197, 101,
    0]
 
-/-- The full 269/1000 certificate. Each cell has two offset integers, two
-index pairs, a word key, and up to three 13-bit rewrite instructions. -/
 end CertData
 
 open CertData in
+/-- The full 269/1000 certificate. Each cell has two offset integers, two
+index pairs, a word key, and up to three 13-bit rewrite instructions. -/
 def cert : Witness where
   cell i j := ((cellRowTable.getD i 0) >>> (145 * j)) % 44601490397061246283071436545296723011960832
   rootRow i := rootRowTable.getD i 0

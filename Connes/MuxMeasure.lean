@@ -96,6 +96,7 @@ theorem at_obs (f : α → I) (v : I → ℂ) (a : α) :
     rw [mul_smul_comm,mul_bunch,ite_eq_right hi.symm,smul_zero]
   · simp
 
+set_option maxHeartbeats 800000 in
 theorem commute (f g : α → I) (u v : Bits) :
     (p.obs f).spin u * (p.obs g).spin v = (p.obs g).spin v * (p.obs f).spin u := by
   apply Subtype.ext

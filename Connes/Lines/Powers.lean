@@ -62,11 +62,11 @@ theorem form_bounds (n : ℕ) (X : CMatrix m) :
       (inner ℂ (finiteMatrixHilbertEquiv m Y)
         ((1 - lazyHilbertAverage V) (finiteMatrixHilbertEquiv m Y))).re =
           matrixCoordinateEnergy W Y := by
-    rw [_root_.sub_apply,ContinuousLinearMap.one_apply,
+    rw [_root_.sub_apply,one_apply_eq_self,
       ← matrixLazyMarkov_hilbert,← map_sub,finiteMatrixHilbert_inner]
     exact matrixLazyMarkov_energy W Y
   rw [← matrixLazyMarkov_pow_hilbert,he,he,_root_.sub_apply,
-    ContinuousLinearMap.one_apply,← matrixLazyMarkov_pow_hilbert,← map_sub,
+    one_apply_eq_self,← matrixLazyMarkov_pow_hilbert,← map_sub,
     finiteMatrixHilbert_inner] at hb
   rw [metric_complex]
   exact hb

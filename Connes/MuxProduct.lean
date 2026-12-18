@@ -28,7 +28,7 @@ theorem adapted_sum {I J : Type} [Fintype I] [Fintype J]
   | ht x y =>
     have hx : ∑ i, p i x = x := by rw [← _root_.sum_apply,hp]; rfl
     have hy (i) : ∑ j, q i j y = y := by rw [← _root_.sum_apply,hq]; rfl
-    simp only [_root_.sum_apply,pure_apply,one_apply]
+    simp only [_root_.sum_apply,pure_apply,one_apply_eq_self]
     have v (i : I) : ∑ j, pureVec (p i x) (q i j y) = pureVec (p i x) y :=
       (map_sum (insertR (p i x)) (fun j => q i j y) Finset.univ).symm.trans
         (congrArg (insertR (p i x)) (hy i))

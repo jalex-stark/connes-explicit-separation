@@ -14,7 +14,7 @@ system below is exactly Reset.System from the enclosing project.
 namespace MIPStar.Connes.Quota
 
 open ThomGame.Analysis Matrix Finset Reset
-open scoped MatrixIndexCompat MatrixOrder ComplexOrder Matrix.Norms.L2Operator
+open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 
 variable {m n l : ℕ} {H X : CMatrix m} {E D : Fin n → CMatrix m}

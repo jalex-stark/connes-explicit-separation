@@ -24,13 +24,13 @@ theorem mirror (h : Copies S) (q : Z) (i : I) :
   classical
   calc
     S.alice q i S.ψ = ∑ j, S.alice q i (S.bob q j S.ψ) := by
-      rw [← map_sum,← _root_.sum_apply,S.bob_sum,ContinuousLinearMap.one_apply]
+      rw [← map_sum,← _root_.sum_apply,S.bob_sum,one_apply_eq_self]
     _ = S.alice q i (S.bob q i S.ψ) :=
       sum_eq_single i (fun j _ e => h q i j e.symm) (fun e => False.elim (e (mem_univ i)))
     _ = ∑ j, S.alice q j (S.bob q i S.ψ) :=
       (sum_eq_single i (fun j _ e => h q j i e) (fun e => False.elim (e (mem_univ i)))).symm
     _ = S.bob q i S.ψ := by
-      rw [← _root_.sum_apply,S.alice_sum,ContinuousLinearMap.one_apply]
+      rw [← _root_.sum_apply,S.alice_sum,one_apply_eq_self]
 
 theorem same_corr (h : Copies S) (q t : Z) (i j : I) :
     S.corr q t i j = S.corr t q j i := by

@@ -73,7 +73,7 @@ theorem exists_unitary_mul_abs (A : Matrix n n ℂ) :
   have hcol : ∀ j k, ∑ i, star (B i j) * B i k = if j = k then (μ j : ℂ) else 0 := by
     intro j k
     have := congrFun (congrFun hB j) k
-    simpa [mul_apply, diagonal_apply] using this
+    simpa [Matrix.mul_apply, diagonal_apply] using this
   have hzero : ∀ j, μ j = 0 → ∀ i, B i j = 0 := by
     intro j hj i
     have h1 := hcol j j
@@ -110,7 +110,7 @@ theorem exists_unitary_mul_abs (A : Matrix n n ℂ) :
     ext j k
     have := (orthonormal_iff_ite.1 b.orthonormal) j k
     rw [EuclideanSpace.inner_eq_star_dotProduct] at this
-    simp only [mul_apply, conjTranspose_apply, V, of_apply, one_apply]
+    simp only [Matrix.mul_apply, conjTranspose_apply, V, of_apply, Matrix.one_apply]
     rw [← this, dotProduct]
     refine Finset.sum_congr rfl fun i _ => ?_
     simp [mul_comm]

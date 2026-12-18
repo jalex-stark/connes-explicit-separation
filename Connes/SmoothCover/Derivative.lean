@@ -29,7 +29,7 @@ theorem test_resolvent_deriv (hl : 0 < lam) (hs : 0 ≤ S) (hf : IsStarProjectio
     HasDerivAt (fun s => -test U E (matrixAffineResolvent lam S F s))
       (test U E (matrixAffineResolvent lam S F t * F * matrixAffineResolvent lam S F t)) t := by
   have h := (test_deriv (matrixAffineResolvent_hasDerivAt hl hs hf.nonneg ht) U E).neg
-  simpa only [neg_mul, test_neg, neg_neg] using h
+  simpa only [neg_mul, test_neg, neg_neg] using! h
 
 private theorem rf_bound (hl : 0 < lam) (hs : 0 ≤ S) (hf : IsStarProjection F)
     (ht : 0 ≤ t) (U : CMatrix d) :

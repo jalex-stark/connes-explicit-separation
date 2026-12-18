@@ -22,7 +22,7 @@ variable {m : ℕ} [NeZero m]
 
 theorem density (f : CMatrix m →ₗ[ℝ] ℝ) :
     ∃ A : CMatrix m, ∀ X, (normalizedTrace (A * X)).re = f X := by
-  let k : CMatrix m →ₗ[ℂ] ℂ := LinearMap.extendTo𝕜' f
+  let k : CMatrix m →ₗ[ℂ] ℂ := Module.Dual.extendRCLike f
   let F : CMatrix m →ₗ[ℂ] CMatrix m := k.smulRight 1
   let z := LinearMap.adjoint (matrixMapHilbert F).toLinearMap
     (finiteMatrixHilbertEquiv m 1)
@@ -33,8 +33,7 @@ theorem density (f : CMatrix m →ₗ[ℝ] ℝ) :
       (finiteMatrixHilbertEquiv m X) (finiteMatrixHilbertEquiv m 1)
   rw [h, star_one, one_mul, show F X = k X • (1:CMatrix m) from rfl,
     normalizedTrace_smul, normalizedTrace_one, mul_one]
-  change ((f X:ℂ) - Complex.I * f (Complex.I • X)).re = f X
-  simp
+  exact Module.Dual.re_extendRCLike_apply (𝕜 := ℂ) f X
 
 theorem positive (f : CMatrix m →ₗ[ℝ] ℝ) (h : ∀ X, 0 ≤ X → 0 ≤ f X) :
     ∃ D : CMatrix m, 0 ≤ D ∧ ∀ X, IsSelfAdjoint X → (normalizedTrace (D * X)).re = f X := by

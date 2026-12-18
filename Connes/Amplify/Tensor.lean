@@ -20,7 +20,7 @@ variable {a c : H →L[ℂ] H} {b d : K →L[ℂ] K}
 theorem tensor_comm (hac : a*c = c*a) (hbd : b*d = d*b) :
     tensorOp a b * tensorOp c d = tensorOp c d * tensorOp a b := by
   ext z
-  rw [mul_apply,mul_apply,product_apply,product_apply,hac,hbd]
+  rw [mul_apply_eq_comp,mul_apply_eq_comp,product_apply,product_apply,hac,hbd]
 
 theorem tensor_sum {I J : Type} [Fintype I] [Fintype J]
     (p : I → H →L[ℂ] H) (q : J → K →L[ℂ] K) (hp : ∑ i, p i = 1)
@@ -34,7 +34,7 @@ theorem tensor_sum {I J : Type} [Fintype I] [Fintype J]
   | ht x y =>
     have hx : ∑ i, p i x = x := by rw [← _root_.sum_apply,hp]; rfl
     have hy : ∑ j, q j y = y := by rw [← _root_.sum_apply,hq]; rfl
-    simp only [_root_.sum_apply,pure_apply,one_apply]
+    simp only [_root_.sum_apply,pure_apply,one_apply_eq_self]
     have v (i : I) : ∑ j, pureVec (p i x) (q j y) = pureVec (p i x) y :=
       (map_sum (insertR (p i x)) (fun j => q j y) Finset.univ).symm.trans
         (congrArg (insertR (p i x)) hy)

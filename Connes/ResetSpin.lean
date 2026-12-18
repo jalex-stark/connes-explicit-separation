@@ -10,7 +10,6 @@ a unitary close in squared norm to the scalar i. -/
 namespace MIPStar.Connes.Reset
 
 open Matrix Finset ThomGame.Analysis
-open scoped MatrixIndexCompat
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 

@@ -27,7 +27,7 @@ theorem block_mul_left (U : Fin h → UnitaryMatrix d) (k : Fin h)
   simp only [liftAction, matrixBlockUnitary, block, Matrix.mul_apply, Fintype.sum_sigma]
   rw [Finset.sum_eq_single i]
   · simp
-  · intro l _ hli; simp [Ne.symm hli]
+  · intro l _ hli; simp [Matrix.blockDiagonal'_apply', Ne.symm hli]
   · intro h; exact absurd (Finset.mem_univ i) h
 
 theorem block_mul_right (U : Fin h → UnitaryMatrix d) (k : Fin h)
@@ -37,7 +37,7 @@ theorem block_mul_right (U : Fin h → UnitaryMatrix d) (k : Fin h)
   simp only [liftAction, matrixBlockUnitary, block, Matrix.mul_apply, Fintype.sum_sigma]
   rw [Finset.sum_eq_single j]
   · simp
-  · intro l _ hlj; simp [hlj]
+  · intro l _ hlj; simp [Matrix.blockDiagonal'_apply', hlj]
   · intro h; exact absurd (Finset.mem_univ j) h
 
 theorem norm_blocks (X : Full n d) :

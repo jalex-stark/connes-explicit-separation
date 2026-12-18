@@ -68,7 +68,7 @@ theorem binary_gap (C : CGame) (ha : C.nA ≤ 2) (hb : C.nB ≤ 2) :
 /-- Two or fewer Alice questions. -/
 theorem questions_left (C : CGame) (hx : C.nX ≤ 2) :
     Perfect C.toGame ∨ C.coValue ≤ 1 - 1 / (2 * width C.nA^2 * weight C) := by
-  simpa only [Fintype.card_fin] using small_questions (budget C) hx
+  simpa only [Fintype.card_fin] using! small_questions (budget C) hx
 
 /-- Two or fewer Bob questions. -/
 theorem questions_right (C : CGame) (hy : C.nY ≤ 2) :

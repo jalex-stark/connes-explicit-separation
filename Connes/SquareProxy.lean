@@ -40,7 +40,6 @@ theorem Pair.exchange (p : g.Pair i j x s) (h : i ≠ j)
   have w : g.proxy i j s - R s (g.atC j) =
       R s (g.atC i) * g.W i j - R s (g.atC j) * g.W j i := by
     have r := congrArg (fun q => R s (g.atC j) * q) (g.complement h)
-    dsimp at r
     rw [Matrix.mul_add,Matrix.mul_one] at r
     unfold proxy
     rw [R,Matrix.add_mul,Matrix.add_mul]
@@ -65,7 +64,7 @@ theorem Pair.off (p : g.Pair i j x s) (h : i ≠ j) (li : l ≠ i) (lj : l ≠ j
   rw [← Matrix.mul_assoc _ _ (g.W i j), ← Matrix.mul_assoc _ _ s.val,
     atC,atC,Matrix.mul_add,← Matrix.mul_assoc _ _ T,← Matrix.mul_assoc _ _ T,
     Obs.Eorth _ li,Obs.Eorth _ lj] at m
-  simpa only [Matrix.zero_mul,zero_add] using m
+  simpa only [Matrix.zero_mul,zero_add] using! m
 
 #print axioms Pair.exchange
 #print axioms Pair.diagonal

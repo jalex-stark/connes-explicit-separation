@@ -63,7 +63,7 @@ theorem commute (v w : Fin 4 → G) (n t : ℤ) (x y : Fin 4 → ℤ) :
     effect .L v n x * effect .R w t y = effect .R w t y * effect .L v n x := by
   apply op_ext .L
   intro i k g
-  rw [mul_apply, mul_apply, effect_R, effect_apply, map_sum, map_sum]
+  rw [mul_apply_eq_comp, mul_apply_eq_comp, effect_R, effect_apply, map_sum, map_sum]
   simp only [map_smul, effect_R, effect_apply .L, Finset.smul_sum]
   rw [sum_comm]
   refine sum_congr rfl fun l _ => sum_congr rfl fun j _ => ?_
@@ -83,7 +83,7 @@ theorem effect_sum (s : Face) (v : Fin 4 → G) {n : ℤ} {f : Fin 4 → Fin 4 �
   have hn : (n : ℂ) ≠ 0 := by exact_mod_cast hf.pos.ne'
   apply op_ext s
   intro i k g
-  simp only [_root_.sum_apply,effect_apply,one_apply]
+  simp only [_root_.sum_apply,effect_apply,one_apply_eq_self]
   rw [sum_comm]
   simp only [← Finset.sum_smul, ← Finset.mul_sum, gram_cast hf]
   rw [sum_eq_single i]

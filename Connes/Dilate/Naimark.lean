@@ -33,7 +33,7 @@ theorem stack (E : POVM (Fin 4) ι) :
   have h (a : Fin 4) : Wᴴ * coord (Prod.fst : Fin 4 × ι → Fin 4) a * W = E.E a := by
     rw [hR a,Matrix.mul_assoc]
     ext i j
-    simp only [W,coord,mul_apply,conjTranspose_apply,of_apply,diagonal_apply,
+    simp only [W,coord,Matrix.mul_apply,conjTranspose_apply,of_apply,diagonal_apply,
       Fintype.sum_prod_type,Prod.mk.injEq]
     simp [ite_and,Finset.sum_ite_eq,Finset.sum_ite_eq']
   refine ⟨W,?_,h⟩

@@ -86,7 +86,7 @@ theorem cap_energy {h : ℕ} (V : Fin h → UnitaryMatrix d) (hd : 0 ≤ D) (s :
       first | rw [max_eq_left hx] | rw [max_eq_right hx]
       first | rw [max_eq_left hy] | rw [max_eq_right hy]
       constructor <;> linarith only [le_abs_self (x-y),neg_le_abs (x-y),hx,hy]
-  simpa only [one_pow,one_mul] using matrixCoordinateEnergy_cfc_le V
+  simpa only [one_pow,one_mul] using! matrixCoordinateEnergy_cfc_le V
     hd.isSelfAdjoint.isHermitian (fun x => max (x-s) 0) (le_of_lt zero_lt_one) hl
 
 end

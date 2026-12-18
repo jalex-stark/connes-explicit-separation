@@ -74,9 +74,11 @@ noncomputable def regroup (k n d : ℕ) :
   map_mul' X Y := by
     apply CStarMatrix.ext
     intro i j
+    change block (∑ r, X i.1 r * Y r j.1) i.2 j.2 =
+      ∑ r : Fin k × Fin n, block (X i.1 r.1) i.2 r.2 * block (Y r.1 j.1) r.2 j.2
     ext a b
-    simp only [CStarMatrix.mul_apply, CStarMatrix.ofMatrix_apply, block, Matrix.sum_apply,
-      Matrix.mul_apply, Fintype.sum_sigma, Fintype.sum_prod_type]
+    simp only [block, Matrix.sum_apply, Matrix.mul_apply, Fintype.sum_sigma,
+      Fintype.sum_prod_type]
 
 set_option maxHeartbeats 600000 in
 /-- The amplified operator is contractive in the actual operator norm. -/

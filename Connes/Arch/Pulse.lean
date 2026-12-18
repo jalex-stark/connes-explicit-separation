@@ -28,7 +28,7 @@ theorem turn_mul (r s : Phase) (f : Phase → Rect d k) (g : Phase → Rect k l)
   rw [turn,turn,turn,asFin_mul]
   congr 1
   ext ⟨i,a⟩ ⟨j,b⟩
-  simp only [array,of_apply,mul_apply,Fintype.sum_prod_type]
+  simp only [array,of_apply,Matrix.mul_apply,Fintype.sum_prod_type]
   rw [Finset.sum_eq_single (i+r)]
   · by_cases h : i+(r+s) = j <;> simp [add_assoc,h]
   · intro z _ h
@@ -59,7 +59,7 @@ theorem turn_one : turn 0 (fun _ => (1 : M d)) = 1 := by
 theorem turn_sub (r : Phase) (f g : Phase → Rect d k) :
     turn r f - turn r g = turn r (fun i => f i - g i) := by
   ext i j
-  simp only [turn,asFin,reindex_apply,submatrix_apply,array,of_apply,sub_apply]
+  simp only [turn,asFin,reindex_apply,submatrix_apply,array,of_apply,Matrix.sub_apply]
   split <;> simp
 
 theorem turn_size (r : Phase) (f : Phase → Rect d k) :
@@ -102,7 +102,7 @@ def pulse (r : Phase) (f : Phase → U d) : U (doubled d) := by
     rw [turn_star,turn_mul,add_neg_cancel]
     convert turn_one (d:=d) using 2
     funext i
-    simpa only [add_neg_cancel_right] using (f i).property.2
+    simpa only [add_neg_cancel_right] using! (f i).property.2
 
 theorem pulse_mul (r s : Phase) (f g : Phase → U d) :
     pulse r f * pulse s g = pulse (r+s) (fun i => f i * g (i+r)) := by

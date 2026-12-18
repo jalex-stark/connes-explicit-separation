@@ -33,10 +33,10 @@ theorem scalar (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (u : ℂ) :
 theorem diagonal (x : Fin d → ℝ) (hx : ∀ i, 0 ≤ x i) (V : CMatrix d) :
     let A := Matrix.diagonal (fun i => (x i : ℂ))
     ∃ E : CMatrix d, A*E + E*A = V*A - A*V := by
-  refine ⟨fun i j => (V i j*x j - x i*V i j) / (x i + x j : ℂ),?_⟩
+  refine ⟨Matrix.of fun i j => (V i j*x j - x i*V i j) / (x i + x j : ℂ),?_⟩
   ext i j
   simp only [Matrix.add_apply,Matrix.sub_apply,Matrix.diagonal_mul,Matrix.mul_diagonal]
-  exact scalar _ _ (hx i) (hx j) _
+  exact scalar _ _ (hx i) (hx j) (V i j)
 
 theorem solve (hD : 0 ≤ D) (V : CMatrix d) :
     ∃ E : CMatrix d, D*E + E*D = V*D - D*V := by

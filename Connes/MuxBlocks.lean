@@ -44,11 +44,11 @@ theorem coord_family (f : ι → α) : Family (coord f) := by
     ext i j
     by_cases hij : i = j
     · subst j
-      rw [diagonal_apply_eq,zero_apply]
+      rw [diagonal_apply_eq,Matrix.zero_apply]
       by_cases he : f i = a
       · rw [ite_eq_left he,ite_eq_right (he ▸ h),mul_zero]
       · rw [ite_eq_right he,zero_mul]
-    · rw [diagonal_apply_ne _ hij,zero_apply]
+    · rw [diagonal_apply_ne _ hij,Matrix.zero_apply]
   · ext i j
     rw [Matrix.sum_apply]
     by_cases h : i = j

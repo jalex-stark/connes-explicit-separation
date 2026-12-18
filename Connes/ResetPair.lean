@@ -8,7 +8,6 @@ at least half the squared commutator. -/
 namespace MIPStar.Connes.Reset
 
 open Matrix Finset ThomGame.Analysis
-open scoped MatrixIndexCompat
 open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator
 noncomputable section
 
@@ -24,7 +23,7 @@ theorem cost_at_scalar {U : CMatrix m} (hx : matrixOpNorm X ≤ 1) :
     apply (rectHSNorm_sub_le m (Y*X) (X*Y)).trans
     have a := (hsNorm_mul_le_right Y X).trans (mul_le_mul_of_nonneg_left hx (hsNorm_nonneg _))
     have b := (hsNorm_mul_le_left X Y).trans (mul_le_mul_of_nonneg_right hx (hsNorm_nonneg _))
-    simpa only [mul_one,one_mul,two_mul] using add_le_add a b
+    simpa only [mul_one,one_mul,two_mul] using! add_le_add a b
   rw [eq]
   apply (pow_le_pow_left₀ (hsNorm_nonneg _) f 2).trans
   rw [mul_pow]

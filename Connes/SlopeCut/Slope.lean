@@ -48,7 +48,6 @@ theorem width (hm : 0 < m) :
     rw [show (16:ℝ) = 4^2 by norm_num, Real.sqrt_sq (by norm_num)]
   rw [curve,curve,sub_sub_cancel,sub_sub_cancel,eq]
   have h := congrArg (fun x : ℝ => x^3) (Real.sq_sqrt (show 0 ≤ 2*m by positivity))
-  dsimp at h
   linarith only [h,pow_nonneg hm.le 3]
 
 private theorem cubic (u v : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) :

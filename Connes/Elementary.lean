@@ -1,6 +1,7 @@
 module
 
 public import Connes.Transport
+public import Mathlib.Algebra.Group.End
 public import Mathlib.Algebra.Group.Hom.End
 public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Tactic.Abel
