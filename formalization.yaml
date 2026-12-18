@@ -112,7 +112,7 @@ alignment:
     - source: "paper/PAPER.md, section 2, game D"
       lean: "MIPStar.Connes.three_question_separation"
       module: "Solution"
-      note: "Double.First.closed and Double.weight"
+      note: "Double.First.closed and Double.First.uniform"
     - source: "paper/PAPER.md, section 5.6"
       lean: "MIPStar.Connes.two_questions_do_not_suffice"
       module: "Solution"

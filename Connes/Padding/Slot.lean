@@ -32,7 +32,8 @@ def slot (j : Option J) : Column m J := fun k i =>
 theorem gram [DecidableEq J] (i j : Option J) :
     (slot i)ᴴ * slot j = if i = j then (1 : CMatrix m) else 0 := by
   ext k l
-  rw [Matrix.mul_apply,Finset.sum_eq_single (Fintype.equivFin _ (i,k))]
+  change (∑ p, star (slot i p k) * slot j p l) = _
+  rw [Finset.sum_eq_single (Fintype.equivFin _ (i,k))]
   · by_cases h : i = j <;> simp [slot,h,Matrix.one_apply]
   · intro p _ hp
     simp [slot,hp]
