@@ -1,0 +1,1820 @@
+Fri Dec 18 16:43:29 UTC 2026
+251492edfa58129178f16cfa56a86ed89da6f0bd
+⚠ [8026/8030] Built GaoYuZhi.MatrixKit.Basic (16s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Basic.lean:920:60: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8027/8030] Replayed GaoYuZhi.MatrixKit.Finite
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Finite.lean:326:49: unused variable `hg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Finite.lean:363:6: This simp argument is unused:
+  max_eq_right (h1.trans h2)
+
+Hint: Omit it from the simp argument list.
+  simp [max_eq_right h1, min_eq_left h1, max_eq_right h2, min_eq_left h2,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵m̵a̵x̵_̵e̵q̵_̵r̵i̵g̵h̵t̵ ̵(̵h̵1̵.̵t̵r̵a̵n̵s̵ ̵h̵2̵)̵] at hab hbc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Finite.lean:366:45: This simp argument is unused:
+  max_eq_left h2
+
+Hint: Omit it from the simp argument list.
+  simp [max_eq_right h1, min_eq_left h1, m̵a̵x̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵h̵2̵,̵ ̵min_eq_right h2, max_eq_left h2] at hab hbc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Finite.lean:369:45: This simp argument is unused:
+  max_eq_left h2
+
+Hint: Omit it from the simp argument list.
+  simp [max_eq_right h1, min_eq_left h1, m̵a̵x̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵h̵2̵,̵ ̵min_eq_right h2, max_eq_left h2] at hab hbc ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Finite.lean:384:31: unused variable `hy`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8028/8031] Built GaoYuZhi.MatrixKit.Markov (21s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:112:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.lazyHilbertAverage_nonneg`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:210:79: unused variable `hT1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8029/8034] Built GaoYuZhi.MatrixKit.Projections (23s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:216:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjection_sum`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:473:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixPartialIsometry_mul_initial`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:527:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_mul_sq_le_of_final_le_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:550:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_frame_mul`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:819:8: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjectionCompletion_none`:
+  [Fintype ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:822:8: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjectionCompletion_some`:
+  [Fintype ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:825:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjectionCompletion_isStarProjection`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:832:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjectionCompletion_orthogonal`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:859:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjectionCompletion_sum`:
+  [Fintype ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:864:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixOrthogonalSum_complement_orthogonal`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:999:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRetainedBlockProjection_isStarProjection`:
+  [Fintype μ]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype μ] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1008:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRetainedBlockProjection_trace`:
+  [Fintype μ]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype μ] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1020:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSubprojection_sum_trace_loss`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1348:26: `Matrix.toEuclideanLin_apply` has been deprecated: Use `Matrix.toLpLin_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (M : Matrix m n R) (v : WithLp p (n → R)), ((Matrix.toLpLin p q) M) v = WithLp.toLp q (M *ᵥ v.ofLp)
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : EuclideanSpace 𝕜 n), (Matrix.toEuclideanLin M) v = WithLp.toLp 2 (M *ᵥ v.ofLp)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1436:29: `Matrix.toEuclideanLin_apply` has been deprecated: Use `Matrix.toLpLin_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {m : Type u_1} {n : Type u_2} {R : Type u_4} [inst : Fintype n] [inst_1 : DecidableEq n] [inst_2 : CommRing R]
+    (p q : ENNReal) (M : Matrix m n R) (v : WithLp p (n → R)), ((Matrix.toLpLin p q) M) v = WithLp.toLp q (M *ᵥ v.ofLp)
+instead of
+  ∀ {𝕜 : Type u_3} [inst : RCLike 𝕜] {m : Type u_7} {n : Type u_8} [inst_1 : Fintype n] [inst_2 : DecidableEq n]
+    (M : Matrix m n 𝕜) (v : EuclideanSpace 𝕜 n), (Matrix.toEuclideanLin M) v = WithLp.toLp 2 (M *ᵥ v.ofLp)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1261:57: This simp argument is unused:
+  Matrix.reindexLinearEquiv_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [matrixDoubleBlocks, matrixSumReindex, M̵a̵t̵r̵i̵x̵.̵r̵e̵i̵n̵d̵e̵x̵L̵i̵n̵e̵a̵r̵E̵q̵u̵i̵v̵_̵a̵p̵p̵l̵y̵,̵Matrix.reindex_apply,
+            Matrix.submatrix_apply, Algebra.algebraMap_eq_smul_one, Matrix.smul_apply,
+            Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1262:10: This simp argument is unused:
+  Matrix.reindex_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [matrixDoubleBlocks, matrixSumReindex, Matrix.reindexLinearEquiv_apply,
+            M̵a̵t̵r̵i̵x̵.̵r̵e̵i̵n̵d̵e̵x̵_̵a̵p̵p̵l̵y̵,̵ ̵Matrix.submatrix_apply, Algebra.algebraMap_eq_smul_one, Matrix.smul_apply,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1262:32: This simp argument is unused:
+  Matrix.submatrix_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [matrixDoubleBlocks, matrixSumReindex, Matrix.reindexLinearEquiv_apply,
+            Matrix.reindex_apply, M̵a̵t̵r̵i̵x̵.̵s̵u̵b̵m̵a̵t̵r̵i̵x̵_̵a̵p̵p̵l̵y̵,̵ ̵Algebra.algebraMap_eq_smul_one,
+  ̵  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵Matrix.smul_apply, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1330:12: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply, u, w,
+              M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1330:27: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply, u, w,
+              Matrix.mulVec,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1333:12: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.one_apply, u, w,
+              M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1333:27: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.one_apply, u, w,
+              Matrix.mulVec,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1352:62: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mulVec, dotProduct, Finset.mul_sum, F̵i̵n̵se̵t.̵s̵u̵m̵_̵m̵u̵l̵,̵ ̵s̵t̵ar_mul, star_sum,
+            Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1414:10: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply,
+           ̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1414:25: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂, Matrix.one_apply,
+           ̵ ̵Matrix.mulVec,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1416:10: This simp argument is unused:
+  Matrix.mulVec
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.one_apply,
+           ̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵,̵ ̵dotProduct]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1416:25: This simp argument is unused:
+  dotProduct
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.one_apply,
+           ̵ ̵Matrix.mulVec,̵ ̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1440:62: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.mulVec, dotProduct, Finset.mul_sum, F̵i̵n̵se̵t.̵s̵u̵m̵_̵m̵u̵l̵,̵ ̵s̵t̵ar_mul, star_sum,
+            Matrix.star_eq_conjTranspose, Matrix.conjTranspose_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1479:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixBlockPinch_idempotent`:
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1492:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixBlockPinch_trace_pairing`:
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1584:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixCorner_cross_mul`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1599:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixCorner_sum_block_left`:
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1608:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixCorner_sum_block_right`:
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1617:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixCorner_sum_gram`:
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1649:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_orthogonal_sum_sq`:
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1715:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixBlockColumn_gram`:
+  [Fintype ι]
+  [DecidableEq ι]
+  [DecidableEq μ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] [DecidableEq μ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1745:17: This simp argument is unused:
+  hpj
+
+Hint: Omit it from the simp argument list.
+  simp [hpi, hp̵j̵,̵ ̵h̵ij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Projections.lean:1777:19: This simp argument is unused:
+  hkj
+
+Hint: Omit it from the simp argument list.
+  simp [hki, hk̵j̵,̵ ̵h̵1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8030/8034] Built GaoYuZhi.MatrixKit.Spectral (15s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:411:60: unused variable `hX`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:882:5: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8031/8037] Built GaoYuZhi.MatrixKit.Polar (16s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:35:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_isHermitian`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:39:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_sub`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:43:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrix_fromBlocks_diagonal_nonneg`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_fromBlocks_sq`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:76:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_nonneg`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:82:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_mul_self`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:208:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectPolar_mul_support`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:290:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_of_initial_projection`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:310:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_unitary_right_intertwine`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:511:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjection_compression_gram`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:525:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_ge_gram_of_gram_le_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:44: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, m̵u̵l̵_̵o̵n̵e̵,̵ ̵Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:53: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, mul_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8032/8037] Built GaoYuZhi.MatrixKit (1.9s)
+✔ [8033/8037] Built GaoYuZhi.MatrixKit.Extras (8.1s)
+⚠ [8034/8037] Built GaoYuZhi.MatrixProjectionImprovementStep (3.6s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:72: This simp argument is unused:
+  rectHSNorm
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, r̵e̵c̵t̵H̵S̵N̵o̵r̵m̵,̵ ̵matrixTraceReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:84: This simp argument is unused:
+  matrixTraceReal
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, rectHSNorm,̵ ̵m̵a̵t̵r̵i̵x̵T̵r̵a̵c̵e̵R̵e̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8035/8037] Built GaoYuZhi.MatrixMarkovProjectionImprovement (2.2s)
+✔ [8036/8038] Built GaoYuZhi.FiniteUCPProjectionImprovement (2.1s)
+✔ [8037/8044] Built GaoYuZhi.MatrixPolarSupport (2.2s)
+✔ [8038/8044] Built GaoYuZhi.MatrixCoverageDefect (5.2s)
+✔ [8039/8044] Built GaoYuZhi.MatrixCoverageBounds (5.9s)
+✔ [8040/8044] Built GaoYuZhi.MatrixPositiveResolvent (2.9s)
+✔ [8041/8044] Built GaoYuZhi.MatrixResolventDerivative (2.6s)
+✔ [8042/8044] Built GaoYuZhi.MatrixProjectionMixing (2.9s)
+✔ [8043/8049] Built GaoYuZhi.MatrixProjectionPolarTransport (3.4s)
+✔ [8044/8049] Built GaoYuZhi.MatrixProjectionResolventDifference (2.7s)
+✔ [8045/8049] Built GaoYuZhi.MatrixResolventDifferenceBounds (7.5s)
+✔ [8046/8049] Built GaoYuZhi.MatrixResolventFamilies (2.9s)
+✔ [8047/8049] Built GaoYuZhi.MatrixDiagonalDouble (2.5s)
+✔ [8048/8061] Built GaoYuZhi.MatrixUnitaryDouble (2.3s)
+✔ [8049/8061] Built GaoYuZhi.MatrixResolventPotential (2.8s)
+✔ [8050/8073] Built GaoYuZhi.MatrixResolventPotentialPositive (3.5s)
+✔ [8051/8073] Built GaoYuZhi.MatrixResolventDissipation (5.5s)
+✔ [8052/8076] Built GaoYuZhi.MatrixResolventCoverage (3.0s)
+✔ [8053/8076] Built GaoYuZhi.MatrixResolventDifferentialBound (3.9s)
+✔ [8054/8076] Built GaoYuZhi.MatrixResolventSpectralRounding (2.8s)
+✔ [8055/8076] Built GaoYuZhi.MatrixFiniteResolventRounding (1.9s)
+✔ [8056/8076] Built GaoYuZhi.MatrixResolventIntegratedBound (2.7s)
+✔ [8057/8076] Built GaoYuZhi.MatrixResolventRoundedCoverage (2.7s)
+✔ [8058/8076] Built GaoYuZhi.MatrixResolventEndpoint (3.6s)
+✔ [8059/8076] Built GaoYuZhi.MatrixResolventRoundingThreshold (2.3s)
+✔ [8060/8077] Built GaoYuZhi.MatrixResolventSelfAdjointBound (3.0s)
+✔ [8061/8081] Built GaoYuZhi.MatrixResolventUnitaryBound (2.2s)
+✔ [8062/8081] Built GaoYuZhi.MatrixKit.Cheeger (20s)
+✔ [8063/8082] Built GaoYuZhi.MatrixInverseSqrtCommutator (3.6s)
+✔ [8064/8083] Built GaoYuZhi.MatrixContractionUnitaryPair (4.4s)
+✔ [8065/8083] Built GaoYuZhi.MatrixResolventCoreCommutator (2.8s)
+⚠ [8066/8083] Built GaoYuZhi.MatrixKit.BimoduleUnits (17s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/BimoduleUnits.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.symmetric_eigenbasis_norm_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8067/8085] Built GaoYuZhi.MatrixUCPCornerMoments (2.5s)
+✔ [8068/8085] Built GaoYuZhi.MatrixCornerUnitaryPair (2.2s)
+✔ [8069/8085] Built GaoYuZhi.MatrixResolventFactorCommutator (3.7s)
+✔ [8070/8085] Built GaoYuZhi.MatrixRightClampMoments (3.1s)
+✔ [8071/8085] Built GaoYuZhi.MatrixUCPRectangularMoments (2.8s)
+✔ [8072/8085] Built GaoYuZhi.MatrixResolventFamilyEnergy (2.5s)
+✔ [8073/8085] Built GaoYuZhi.MatrixALTTruncation (2.7s)
+✔ [8074/8085] Built GaoYuZhi.MatrixALTLowSpectralTransport (2.5s)
+✔ [8075/8085] Built GaoYuZhi.MatrixALTDiagonalSpectrum (2.5s)
+✔ [8076/8085] Built GaoYuZhi.MatrixALTSelectionPotential (3.3s)
+✔ [8077/8085] Built GaoYuZhi.MatrixALTSelectionIncrement (2.6s)
+✔ [8078/8085] Built GaoYuZhi.MatrixALTSelectionOverlap (3.2s)
+✔ [8079/8085] Built GaoYuZhi.MatrixALTSelectionStep (2.5s)
+✔ [8080/8085] Built GaoYuZhi.MatrixALTSelectionTermination (2.2s)
+✔ [8081/8093] Built GaoYuZhi.MatrixALTSelectionFamily (2.4s)
+✔ [8082/8093] Built GaoYuZhi.MatrixALTOrthogonalSelection (2.1s)
+✔ [8083/8097] Built GaoYuZhi.MatrixALTSelectionExpansion (2.1s)
+✔ [8084/8097] Built GaoYuZhi.MatrixPinchingPythagoras (2.2s)
+✔ [8085/8098] Built GaoYuZhi.MatrixALTCompressedExpansion (2.2s)
+✔ [8086/8100] Built GaoYuZhi.MatrixPartitionUnitaryPair (2.3s)
+✔ [8087/8100] Built GaoYuZhi.MatrixKit.ThresholdPolar (10s)
+✔ [8088/8100] Built GaoYuZhi.MatrixPartitionUnitaryTuple (2.4s)
+✔ [8089/8100] Built GaoYuZhi.MatrixClosedLowSpectralCoarea (3.3s)
+✔ [8090/8100] Built GaoYuZhi.MatrixDoubledCompressionEnergy (2.6s)
+✔ [8091/8100] Built GaoYuZhi.MatrixALTTerminalCoverage (4.9s)
+✔ [8092/8100] Built GaoYuZhi.MatrixProjectionCutNorm (2.5s)
+✔ [8093/8100] Built GaoYuZhi.MatrixProjectionDeletionEnergy (2.9s)
+✔ [8094/8100] Built GaoYuZhi.MatrixReducingFamilyEnergy (2.3s)
+✔ [8095/8100] Built GaoYuZhi.MatrixProjectionPruningStep (2.6s)
+✔ [8096/8100] Built GaoYuZhi.MatrixProjectionPruning (2.7s)
+✔ [8097/8100] Built GaoYuZhi.MatrixPrunedFamily (2.2s)
+✔ [8098/8100] Built GaoYuZhi.MatrixPrunedDoubledExpansion (2.5s)
+✔ [8099/8103] Built GaoYuZhi.MatrixALTLemma4_2 (2.2s)
+✔ [8100/8103] Built GaoYuZhi.MatrixPolarMinRankCompletion (2.2s)
+✔ [8101/8103] Built GaoYuZhi.MatrixPolarFourthMomentDistance (2.5s)
+✔ [8102/8122] Built GaoYuZhi.MatrixALTHighPolarBounds (3.8s)
+✔ [8103/8145] Built GaoYuZhi.MatrixKrausRepresentation (2.9s)
+✔ [8104/8174] Built GaoYuZhi.MatrixChannelEnergy (2.9s)
+✔ [8105/8174] Built Connes.Win.Statement (7.0s)
+✔ [8106/8174] Built GaoYuZhi.MatrixChannelEnergySeminorm (2.7s)
+⚠ [8107/8174] Built LeanMipstar.Game.Basic (8.4s)
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [8108/8174] Built Connes.CrownForm (2.3s)
+info: Connes/CrownForm.lean:107:0: 'MIPStar.Connes.Crown.Form.pair_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8109/8174] Built GaoYuZhi.MatrixChannelProductEnergy (2.6s)
+ℹ [8110/8174] Built Connes.SquareScore (5.4s)
+info: Connes/SquareScore.lean:68:0: 'MIPStar.Connes.Square.event_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareScore.lean:69:0: 'MIPStar.Connes.Square.perfect_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8111/8174] Built Connes.CrownGrid (2.9s)
+info: Connes/CrownGrid.lean:172:0: 'MIPStar.Connes.Crown.Grid.P_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownGrid.lean:173:0: 'MIPStar.Connes.Crown.Grid.Q_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownGrid.lean:174:0: 'MIPStar.Connes.Crown.Grid.Z_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8113/8615] Built GaoYuZhi.MatrixChannelEigenEnergy (2.5s)
+ℹ [8114/8615] Built Connes.CrownAngle (2.1s)
+info: Connes/CrownAngle.lean:60:0: 'MIPStar.Connes.Crown.Grid.array_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8115/8615] Built LeanMipstar.QInfo.Density (5.0s)
+✔ [8116/8615] Built GaoYuZhi.MatrixALTHighPolarCompletion (2.6s)
+✔ [8117/8615] Built Connes.SevenSpec (1.7s)
+✔ [8118/8615] Built Connes.RootSOS.Spec (940ms)
+✔ [8119/8615] Built Connes.RootSOS.HeatSpec (1.9s)
+ℹ [8120/8615] Built Connes.Block.Hull (2.8s)
+info: Connes/Block/Hull.lean:50:0: 'MIPStar.Connes.Block.compact_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8121/8615] Built Connes.DriftClip (3.3s)
+info: Connes/DriftClip.lean:134:0: 'MIPStar.ConnesDrift.downhill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/DriftClip.lean:135:0: 'MIPStar.ConnesDrift.uphill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/DriftClip.lean:136:0: 'MIPStar.ConnesDrift.centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8122/8615] Built Connes.Circuit (10s)
+info: Connes/Circuit.lean:2819:0: 'MIPStar.ConnesCircuit.consequence' depends on axioms: [propext]
+ℹ [8123/8615] Built Connes.Win.Basis (6.7s)
+info: Connes/Win/Basis.lean:99:0: 'MIPStar.Connes.Win.wire_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8124/8615] Built Connes.Win.Signs (5.2s)
+info: Connes/Win/Signs.lean:82:0: 'MIPStar.Connes.Win.alice_complete' depends on axioms: [propext]
+info: Connes/Win/Signs.lean:83:0: 'MIPStar.Connes.Win.bob_complete' depends on axioms: [propext, Quot.sound]
+info: Connes/Win/Signs.lean:84:0: 'MIPStar.Connes.Win.magic_signs' depends on axioms: [propext]
+info: Connes/Win/Signs.lean:85:0: 'MIPStar.Connes.Win.gate_signs' depends on axioms: [propext]
+✔ [8125/8615] Built LeanMipstar.QInfo.PartialTrace (5.8s)
+✔ [8126/8615] Built GaoYuZhi.MatrixHighProductBounds (2.8s)
+ℹ [8127/8615] Built Connes.Lamp (2.3s)
+info: Connes/Lamp.lean:125:0: 'MIPStar.ConnesLamp.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lamp.lean:126:0: 'MIPStar.ConnesLamp.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lamp.lean:127:0: 'MIPStar.ConnesLamp.light_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lamp.lean:128:0: 'MIPStar.ConnesLamp.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lamp.lean:129:0: 'MIPStar.ConnesLamp.sign_ne' depends on axioms: [propext, Quot.sound]
+ℹ [8128/8615] Built Connes.CrownSpec (1.7s)
+info: Connes/CrownSpec.lean:100:0: 'MIPStar.ConnesCrown.separate' depends on axioms: [propext]
+info: Connes/CrownSpec.lean:101:0: 'MIPStar.ConnesCrown.cube' depends on axioms: [propext]
+info: Connes/CrownSpec.lean:102:0: 'MIPStar.ConnesCrown.signed' depends on axioms: [propext]
+✔ [8129/8615] Built Connes.RootSOS.Costs (2.2s)
+ℹ [8130/8615] Built Connes.RootSOS.HeatScalar (2.7s)
+info: Connes/RootSOS/HeatScalar.lean:37:0: 'MIPStar.Connes.RootSOS.heat_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8131/8615] Built Connes.Block.Purity (4.6s)
+info: Connes/Block/Purity.lean:117:0: 'MIPStar.Connes.Block.invariant_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8132/8615] Built Connes.DriftFlow (3.6s)
+info: Connes/DriftFlow.lean:110:0: 'MIPStar.ConnesDrift.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/DriftFlow.lean:111:0: 'MIPStar.ConnesDrift.centred' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/DriftFlow.lean:112:0: 'MIPStar.ConnesDrift.Flow.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/DriftFlow.lean:113:0: 'MIPStar.ConnesDrift.Flow.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8133/8615] Built Connes.RelKernel (1.8s)
+ℹ [8134/8615] Built Connes.Win.Effects (9.5s)
+info: Connes/Win/Effects.lean:92:0: 'MIPStar.Connes.Win.effect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/Effects.lean:93:0: 'MIPStar.Connes.Win.effect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/Effects.lean:94:0: 'MIPStar.Connes.Win.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8135/8615] Built LeanMipstar.QInfo.TraceNorm (8.0s)
+✔ [8136/8615] Built GaoYuZhi.MatrixHighDirectionObstruction (2.6s)
+ℹ [8137/8615] Built Connes.RootSOS.Words (2.3s)
+info: Connes/RootSOS/Words.lean:224:0: 'MIPStar.Connes.RootSOS.walk_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Words.lean:225:0: 'MIPStar.Connes.RootSOS.unsigned_charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8138/8615] Built Connes.RootSOS.HeatParams (3.1s)
+info: Connes/RootSOS/HeatParams.lean:71:0: 'MIPStar.Connes.RootSOS.heatSteps_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatParams.lean:72:0: 'MIPStar.Connes.RootSOS.heatSteps_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8139/8615] Built Connes.RelActors (25s)
+ℹ [8140/8615] Built Connes.Win.State (9.5s)
+info: Connes/Win/State.lean:75:0: 'MIPStar.Connes.Win.state_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/State.lean:76:0: 'MIPStar.Connes.Win.effect_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8141/8615] Built LeanMipstar.QInfo.Helstrom (7.1s)
+warning: LeanMipstar/QInfo/Helstrom.lean:31:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+✔ [8142/8615] Built GaoYuZhi.MatrixALTHighOrthogonality (2.9s)
+✔ [8143/8615] Built Connes.RootSOS.Check (1.7s)
+✔ [8144/8615] Built Connes.RelOrbit (9.7s)
+ℹ [8145/8615] Built Connes.Win.Overlap (6.9s)
+info: Connes/Win/Overlap.lean:71:0: 'MIPStar.Connes.Win.edge_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/Overlap.lean:72:0: 'MIPStar.Connes.Win.miss_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8146/8615] Built LeanMipstar.Microstate.Trace (5.0s)
+✔ [8147/8615] Built GaoYuZhi.MatrixALTHighDirections (2.3s)
+ℹ [8148/8615] Built Connes.RootSOS.Balance (2.4s)
+info: Connes/RootSOS/Balance.lean:149:0: 'MIPStar.Connes.RootSOS.Witness.Rows.collect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Balance.lean:150:0: 'MIPStar.Connes.RootSOS.Witness.Rows.transport_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Balance.lean:151:0: 'MIPStar.Connes.RootSOS.Witness.Rows.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8149/8615] Built Connes.RootSOS.Join (1.6s)
+✔ [8150/8615] Built Connes.RootSOS.Table (7.0s)
+ℹ [8151/8615] Built Connes.RootSOS.Factor (2.6s)
+info: Connes/RootSOS/Factor.lean:135:0: 'MIPStar.Connes.RootSOS.Witness.Factor.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8152/8615] Built Connes.RelSpec (1.8s)
+ℹ [8153/8615] Built Connes.Win.Main (6.6s)
+info: Connes/Win/Main.lean:67:0: 'MIPStar.Connes.Win.forbidden_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/Main.lean:68:0: 'MIPStar.Connes.Win.strategy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Win/Main.lean:69:0: 'MIPStar.Connes.Win.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8154/8615] Built Connes.Round (8.3s)
+info: Connes/Round.lean:138:0: 'MIPStar.ConnesRound.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Round.lean:139:0: 'MIPStar.ConnesRound.round_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Round.lean:140:0: 'MIPStar.ConnesRound.round_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8155/8615] Built GaoYuZhi.MatrixALTHighUniqueness (2.2s)
+ℹ [8156/8615] Built Connes.RootSOS.UnsignedFee (6.6s)
+info: Connes/RootSOS/UnsignedFee.lean:239:0: 'MIPStar.Connes.RootSOS.unsignedChecked' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8157/8615] Built Connes.RootSOS.Batch09 (31s)
+✔ [8158/8615] Built Connes.RootSOS.Batch08 (31s)
+✔ [8159/8615] Built Connes.RootSOS.Batch07 (31s)
+✔ [8160/8615] Built Connes.RootSOS.Batch06 (30s)
+✔ [8161/8615] Built Connes.RootSOS.Batch05 (30s)
+✔ [8162/8615] Built Connes.RootSOS.Batch04 (29s)
+✔ [8163/8615] Built Connes.RootSOS.Batch03 (30s)
+✔ [8164/8615] Built Connes.RootSOS.Batch02 (27s)
+✔ [8165/8615] Built Connes.RootSOS.Batch01 (28s)
+✔ [8166/8615] Built Connes.RootSOS.Batch00 (28s)
+ℹ [8167/8615] Built Connes.RootSOS.Form (2.2s)
+info: Connes/RootSOS/Form.lean:97:0: 'MIPStar.Connes.RootSOS.Witness.Rows.form_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8168/8615] Built Connes.Transport (1.7s)
+info: Connes/Transport.lean:54:0: 'MIPStar.ConnesRel.presentation_map' depends on axioms: [propext, Quot.sound]
+info: Connes/Transport.lean:55:0: 'MIPStar.ConnesRel.subgroup_normalization' depends on axioms: [propext, Quot.sound]
+ℹ [8169/8615] Built Connes.AltStatement (7.5s)
+info: Connes/AltStatement.lean:98:0: 'MIPStar.ConnesALT.Internality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltStatement.lean:99:0: 'MIPStar.ConnesALT.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltStatement.lean:100:0: 'MIPStar.ConnesALT.null_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltStatement.lean:101:0: 'MIPStar.ConnesALT.inside_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8170/8615] Built GaoYuZhi.MatrixALTHighSpectralBounds (3.8s)
+ℹ [8171/8615] Built Connes.RootSOS.FactorChecks (1.6s)
+info: Connes/RootSOS/FactorChecks.lean:61:0: 'MIPStar.Connes.RootSOS.factorChecked' depends on axioms: [propext, Quot.sound]
+ℹ [8172/8615] Built Connes.RootSOS.RowChecks (1.6s)
+info: Connes/RootSOS/RowChecks.lean:61:0: 'MIPStar.Connes.RootSOS.rowsChecked' depends on axioms: [propext, Quot.sound]
+ℹ [8173/8615] Built Connes.Elementary (2.8s)
+info: Connes/Elementary.lean:95:0: 'MIPStar.ConnesModel.root' depends on axioms: [propext, Quot.sound]
+✔ [8174/8615] Built Connes.Block.Statement (4.8s)
+ℹ [8175/8615] Built Connes.AltMarkov (7.0s)
+info: Connes/AltMarkov.lean:102:0: 'MIPStar.ConnesALT.energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltMarkov.lean:103:0: 'MIPStar.ConnesALT.energy_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltMarkov.lean:104:0: 'MIPStar.ConnesALT.markov_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltMarkov.lean:105:0: 'MIPStar.ConnesALT.markov_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/AltMarkov.lean:106:0: 'MIPStar.ConnesALT.markov_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8176/8615] Built GaoYuZhi.MatrixALTHighProjectionBound (3.7s)
+ℹ [8177/8615] Built Connes.RootSOS.Checked (1.9s)
+info: Connes/RootSOS/Checked.lean:22:0: 'MIPStar.Connes.RootSOS.totalChecked' depends on axioms: [propext]
+info: Connes/RootSOS/Checked.lean:23:0: 'MIPStar.Connes.RootSOS.emptyChecked' depends on axioms: [propext]
+info: Connes/RootSOS/Checked.lean:24:0: 'MIPStar.Connes.RootSOS.posChecked' depends on axioms: [propext]
+info: Connes/RootSOS/Checked.lean:25:0: 'MIPStar.Connes.RootSOS.negChecked' depends on axioms: [propext]
+ℹ [8178/8615] Built Connes.Shift (2.3s)
+info: Connes/Shift.lean:128:0: 'MIPStar.ConnesModel.conj_sh' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8179/8615] Built Connes.Block.Norm (8.8s)
+info: Connes/Block/Norm.lean:198:0: 'MIPStar.Connes.Block.q_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Norm.lean:199:0: 'MIPStar.Connes.Block.q_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8180/8615] Built Connes.RootSOS.Interface (4.6s)
+✔ [8181/8615] Built GaoYuZhi.MatrixALTHighPolarApproximation (3.8s)
+ℹ [8182/8615] Built Connes.RootSOS.Abstract (2.5s)
+info: Connes/RootSOS/Abstract.lean:124:0: 'MIPStar.Connes.RootSOS.orbit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Abstract.lean:125:0: 'MIPStar.Connes.RootSOS.exact_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8183/8615] Built Connes.ShearModel (1.9s)
+info: Connes/ShearModel.lean:65:0: 'MIPStar.ConnesModel.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8184/8615] Built Connes.Block.Expectation (12s)
+info: Connes/Block/Expectation.lean:136:0: 'MIPStar.Connes.Block.E_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Expectation.lean:137:0: 'MIPStar.Connes.Block.E_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8185/8615] Built Connes.RootSOS.HS (7.0s)
+info: Connes/RootSOS/HS.lean:130:0: 'MIPStar.Connes.RootSOS.signed_of_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HS.lean:131:0: 'MIPStar.Connes.RootSOS.hs_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HS.lean:132:0: 'MIPStar.Connes.RootSOS.q_contract_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8186/8615] Built GaoYuZhi.MatrixALTRectangleApproximation (3.3s)
+ℹ [8187/8615] Built Connes.RootSOS.Unsigned (2.0s)
+info: Connes/RootSOS/Unsigned.lean:28:0: 'MIPStar.Connes.RootSOS.unsigned_orbit_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8188/8615] Built Connes.Toggle (7.5s)
+info: Connes/Toggle.lean:141:0: 'MIPStar.ConnesModel.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Toggle.lean:142:0: 'MIPStar.ConnesModel.survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Toggle.lean:143:0: 'MIPStar.ConnesModel.violation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8189/8615] Built Connes.Block.Resolution (9.7s)
+info: Connes/Block/Resolution.lean:206:0: 'MIPStar.Connes.Block.spectral_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Resolution.lean:207:0: 'MIPStar.Connes.Block.central_resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8190/8615] Built Connes.Block.Polar (12s)
+info: Connes/Block/Polar.lean:132:0: 'MIPStar.Connes.Block.two_unitaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Polar.lean:133:0: 'MIPStar.Connes.Block.polar_best' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8191/8615] Built Connes.RootSOS.Conjugate (7.1s)
+info: Connes/RootSOS/Conjugate.lean:108:0: 'MIPStar.Connes.RootSOS.ad_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Conjugate.lean:109:0: 'MIPStar.Connes.RootSOS.ad_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Conjugate.lean:110:0: 'MIPStar.Connes.RootSOS.ad_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8192/8615] Built GaoYuZhi.MatrixALTHighTransitivity (2.8s)
+ℹ [8193/8615] Built Connes.ShearSharp.Transport (2.1s)
+info: Connes/ShearSharp/Transport.lean:52:0: 'MIPStar.Connes.ShearSharp.basis_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Transport.lean:53:0: 'MIPStar.Connes.ShearSharp.orbit_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8194/8615] Built Connes.Spin (2.9s)
+info: Connes/Spin.lean:143:0: 'MIPStar.ConnesSeven.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8195/8615] Built Connes.Block.Corners (7.6s)
+info: Connes/Block/Corners.lean:126:0: 'MIPStar.Connes.Block.Resolution.norm_pieces' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Corners.lean:127:0: 'MIPStar.Connes.Block.Resolution.diag_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8196/8615] Built Connes.Block.Correction (10s)
+info: Connes/Block/Correction.lean:134:0: 'MIPStar.Connes.Block.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Correction.lean:135:0: 'MIPStar.Connes.Block.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8197/8615] Built Connes.RootSOS.Gap (9.4s)
+info: Connes/RootSOS/Gap.lean:85:0: 'MIPStar.Connes.RootSOS.exact_conjugation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Gap.lean:86:0: 'MIPStar.Connes.RootSOS.conjugation_gap_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Gap.lean:87:0: 'MIPStar.Connes.RootSOS.unsigned_conjugation_gap_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Gap.lean:88:0: 'MIPStar.Connes.RootSOS.conjugation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Gap.lean:89:0: 'MIPStar.Connes.RootSOS.unsigned_conjugation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Gap.lean:90:0: 'MIPStar.Connes.RootSOS.unsigned_markov_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8198/8615] Built GaoYuZhi.MatrixALTHighEquivalence (2.5s)
+ℹ [8199/8615] Built Connes.Weighted.Endpoints (2.2s)
+info: Connes/Weighted/Endpoints.lean:65:0: 'MIPStar.Connes.Weighted.endpoint_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8200/8615] Built Connes.CrownRing (2.3s)
+info: Connes/CrownRing.lean:143:0: 'MIPStar.ConnesCrown.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8201/8615] Built Connes.Block.Frame (10s)
+info: Connes/Block/Frame.lean:135:0: 'MIPStar.Connes.Block.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Frame.lean:136:0: 'MIPStar.Connes.Block.Frame.P_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Frame.lean:137:0: 'MIPStar.Connes.Block.Frame.left_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8202/8615] Built GaoYuZhi.MatrixALTHighIsometry (4.1s)
+ℹ [8203/8615] Built Connes.CrownTurn (2.0s)
+info: Connes/CrownTurn.lean:132:0: 'MIPStar.ConnesCrown.pace_a' depends on axioms: [propext, Quot.sound]
+info: Connes/CrownTurn.lean:133:0: 'MIPStar.ConnesCrown.pace_b' depends on axioms: [propext, Quot.sound]
+info: Connes/CrownTurn.lean:134:0: 'MIPStar.ConnesCrown.keep_pace' depends on axioms: [propext, Quot.sound]
+info: Connes/CrownTurn.lean:135:0: 'MIPStar.ConnesCrown.probe_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8204/8615] Built Connes.Block.Weights (9.3s)
+info: Connes/Block/Weights.lean:106:0: 'MIPStar.Connes.Block.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Weights.lean:107:0: 'MIPStar.Connes.Block.Weights.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8205/8615] Built GaoYuZhi.MatrixIsometryUnits (2.5s)
+✔ [8206/8615] Built GaoYuZhi.MatrixALTClassIsometries (2.3s)
+ℹ [8207/8615] Built Connes.CrownModel (2.7s)
+info: Connes/CrownModel.lean:157:0: 'MIPStar.ConnesCrown.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownModel.lean:158:0: 'MIPStar.ConnesCrown.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownModel.lean:159:0: 'MIPStar.ConnesCrown.odd_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownModel.lean:160:0: 'MIPStar.ConnesCrown.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownModel.lean:161:0: 'MIPStar.ConnesCrown.three_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8208/8615] Built Connes.Block.Deviation (7.0s)
+info: Connes/Block/Deviation.lean:127:0: 'MIPStar.Connes.Block.Frame.err_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8209/8615] Built GaoYuZhi.MatrixALTClassMatrixUnits (2.6s)
+ℹ [8210/8615] Built Connes.Block.Retained (11s)
+info: Connes/Block/Retained.lean:144:0: 'MIPStar.Connes.Block.Weights.keep_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Retained.lean:145:0: 'MIPStar.Connes.Block.Weights.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Retained.lean:146:0: 'MIPStar.Connes.Block.Weights.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8211/8615] Built GaoYuZhi.MatrixALTUnitProjectionBound (3.5s)
+ℹ [8212/8615] Built Connes.Block.Signs (8.1s)
+info: Connes/Block/Signs.lean:103:0: 'MIPStar.Connes.Block.q_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Signs.lean:104:0: 'MIPStar.Connes.Block.sign_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Signs.lean:105:0: 'MIPStar.Connes.Block.uphill_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8213/8615] Built GaoYuZhi.MatrixALTUnitOrZeroBound (3.1s)
+ℹ [8214/8615] Built Connes.Block.Stationary (6.6s)
+info: Connes/Block/Stationary.lean:114:0: 'MIPStar.Connes.Block.marginalL' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Stationary.lean:115:0: 'MIPStar.Connes.Block.marginalR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Stationary.lean:116:0: 'MIPStar.Connes.Block.gradient_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Stationary.lean:117:0: 'MIPStar.Connes.Block.reverse_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8215/8615] Built GaoYuZhi.Interface (1.8s)
+ℹ [8216/8615] Built Connes.Block.Pinch (7.1s)
+info: Connes/Block/Pinch.lean:102:0: 'MIPStar.Connes.Block.pinch_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Pinch.lean:103:0: 'MIPStar.Connes.Block.pinch_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8217/8615] Built Connes.RootSOS.HeatBridge (6.4s)
+info: Connes/RootSOS/HeatBridge.lean:43:0: 'MIPStar.Connes.RootSOS.port_hs_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatBridge.lean:44:0: 'MIPStar.Connes.RootSOS.port_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatBridge.lean:45:0: 'MIPStar.Connes.RootSOS.port_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatBridge.lean:46:0: 'MIPStar.Connes.RootSOS.shear_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8218/8615] Built Connes.CrownMetric (6.5s)
+info: Connes/CrownMetric.lean:117:0: 'MIPStar.Connes.Crown.hs_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownMetric.lean:118:0: 'MIPStar.Connes.Crown.Near.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownMetric.lean:119:0: 'MIPStar.Connes.Crown.Near.conjugate_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8219/8615] Built Connes.RootSOS.HeatEstimate (12s)
+info: Connes/RootSOS/HeatEstimate.lean:128:0: 'MIPStar.Connes.RootSOS.heat_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatEstimate.lean:129:0: 'MIPStar.Connes.RootSOS.heat_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatEstimate.lean:130:0: 'MIPStar.Connes.RootSOS.heat_distance_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatEstimate.lean:131:0: 'MIPStar.Connes.RootSOS.heat_tuned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatEstimate.lean:132:0: 'MIPStar.Connes.RootSOS.heat_uniform_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/HeatEstimate.lean:133:0: 'MIPStar.Connes.RootSOS.heat_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8220/8615] Built Connes.TraceDual.Final (5.3s)
+info: Connes/TraceDual/Final.lean:80:0: 'MIPStar.Connes.TraceDual.exists_trace_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8221/8615] Built Connes.Twins.Interface (2.4s)
+⚠ [8222/8615] Built Connes.Twins.Product (6.0s)
+warning: Connes/Twins/Product.lean:38:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Twins.hs_right`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Connes/Twins/Product.lean:95:0: 'MIPStar.Connes.Twins.weighted_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Product.lean:96:0: 'MIPStar.Connes.Twins.energy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Product.lean:97:0: 'MIPStar.Connes.Twins.energy_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8223/8615] Built Connes.Twins.Signs (4.2s)
+info: Connes/Twins/Signs.lean:95:0: 'MIPStar.Connes.Twins.ball_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Signs.lean:96:0: 'MIPStar.Connes.Twins.two_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8224/8615] Built Connes.Twins.Amp (5.0s)
+info: Connes/Twins/Amp.lean:95:0: 'MIPStar.Connes.Twins.amp_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8225/8615] Built Connes.FineCut.Window (2.3s)
+ℹ [8226/8615] Built Connes.Weighted.Window (4.4s)
+info: Connes/Weighted/Window.lean:90:0: 'MIPStar.Connes.Weighted.gate_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Window.lean:91:0: 'MIPStar.Connes.Weighted.window_coarea' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8227/8615] Built Connes.GyzInterface (1.9s)
+✔ [8228/8615] Built Connes.Refine.Interface (2.9s)
+✔ [8229/8615] Built Connes.Dilate.Statement (4.7s)
+ℹ [8230/8615] Built Connes.Block.Centers (7.3s)
+info: Connes/Block/Centers.lean:69:0: 'MIPStar.Connes.Block.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Centers.lean:70:0: 'MIPStar.Connes.Block.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8231/8615] Built Connes.ShearSharp.Movement (6.6s)
+info: Connes/ShearSharp/Movement.lean:82:0: 'MIPStar.Connes.ShearSharp.step_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Movement.lean:83:0: 'MIPStar.Connes.ShearSharp.step_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Movement.lean:84:0: 'MIPStar.Connes.ShearSharp.step_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8232/8615] Built Connes.CrownCycle (8.3s)
+info: Connes/CrownCycle.lean:246:0: 'MIPStar.Connes.Crown.rows_of_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8233/8615] Built Connes.RootSOS.Heat (13s)
+info: Connes/RootSOS/Heat.lean:85:0: 'MIPStar.Connes.RootSOS.shear_weak_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Heat.lean:86:0: 'MIPStar.Connes.RootSOS.shear_weak_gap_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Heat.lean:87:0: 'MIPStar.Connes.RootSOS.heat_control_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Heat.lean:88:0: 'MIPStar.Connes.RootSOS.heat_control_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Heat.lean:89:0: 'MIPStar.Connes.RootSOS.heat_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/RootSOS/Heat.lean:90:0: 'MIPStar.Connes.RootSOS.shear_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8234/8615] Built Connes.FineCut.Straddle (2.3s)
+ℹ [8235/8615] Built Connes.Weighted.MatrixWindow (3.8s)
+info: Connes/Weighted/MatrixWindow.lean:70:0: 'MIPStar.Connes.Weighted.matrix_window_coarea' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8236/8615] Built Connes.Stack.Cutoff (6.3s)
+info: Connes/Stack/Cutoff.lean:82:0: 'MIPStar.Connes.Stack.threshold_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Cutoff.lean:83:0: 'MIPStar.Connes.Stack.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8237/8615] Built Connes.Stack.Column (2.6s)
+✔ [8238/8615] Built Connes.Cover.Operator (2.8s)
+✔ [8239/8615] Built Connes.Cover.Interface (2.8s)
+✔ [8240/8615] Built Connes.SmoothCover.Test (2.7s)
+ℹ [8241/8615] Built Connes.SquareRect (8.0s)
+info: Connes/SquareRect.lean:118:0: 'MIPStar.Connes.Square.Close.lproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareRect.lean:119:0: 'MIPStar.Connes.Square.Close.rproj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8242/8615] Built Connes.Dilate.Rect (5.6s)
+info: Connes/Dilate/Rect.lean:46:0: 'MIPStar.Connes.Dilate.rect_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Rect.lean:47:0: 'MIPStar.Connes.Dilate.rect_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8243/8615] Built Connes.Dilate.Blocks (6.1s)
+info: Connes/Dilate/Blocks.lean:115:0: 'MIPStar.Connes.Dilate.coord_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Blocks.lean:116:0: 'MIPStar.Connes.Dilate.rotation_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Blocks.lean:117:0: 'MIPStar.Connes.Dilate.compress_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8244/8615] Built Connes.Block.Global (9.3s)
+info: Connes/Block/Global.lean:58:0: 'MIPStar.Connes.Block.SignedBound.gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Global.lean:59:0: 'MIPStar.Connes.Block.SignedBound.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8245/8615] Built Connes.ShearSharp.Clip (6.7s)
+info: Connes/ShearSharp/Clip.lean:67:0: 'MIPStar.Connes.ShearSharp.clip_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Clip.lean:68:0: 'MIPStar.Connes.ShearSharp.clip_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Clip.lean:69:0: 'MIPStar.Connes.ShearSharp.orbit_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8246/8615] Built Connes.CrownLetters (8.2s)
+ℹ [8247/8615] Built Connes.CrownWalks (7.5s)
+info: Connes/CrownWalks.lean:122:0: 'MIPStar.Connes.Crown.Rows.walks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8248/8615] Built Connes.CrownExact (5.9s)
+info: Connes/CrownExact.lean:63:0: 'MIPStar.Connes.Crown.exact_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8249/8615] Built Connes.Cut.Count (5.9s)
+info: Connes/Cut/Count.lean:86:0: 'MIPStar.Connes.Cut.occurrences_le' depends on axioms: [propext]
+info: Connes/Cut/Count.lean:87:0: 'MIPStar.Connes.Cut.card_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Count.lean:88:0: 'MIPStar.Connes.Cut.fee_with_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8250/8615] Built Connes.CrownInputs (7.7s)
+info: Connes/CrownInputs.lean:192:0: 'MIPStar.Connes.Crown.Rows.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownInputs.lean:193:0: 'MIPStar.Connes.Crown.Rows.final' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownInputs.lean:194:0: 'MIPStar.Connes.Crown.no_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8251/8615] Built Connes.FineCut.Coarea (2.3s)
+ℹ [8252/8615] Built Connes.Restack.Cutoff (4.4s)
+info: Connes/Restack/Cutoff.lean:44:0: 'MIPStar.Connes.Restack.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8253/8615] Built Connes.Stack.Scale (3.3s)
+info: Connes/Stack/Scale.lean:54:0: 'MIPStar.Connes.Stack.scale_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Scale.lean:55:0: 'MIPStar.Connes.Stack.error_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8254/8615] Built Connes.Stack.Range (4.8s)
+info: Connes/Stack/Range.lean:52:0: 'MIPStar.Connes.Stack.label_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Range.lean:53:0: 'MIPStar.Connes.Stack.label_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8255/8615] Built Connes.Stack.Energy (3.4s)
+info: Connes/Stack/Energy.lean:67:0: 'MIPStar.Connes.Stack.energy_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Energy.lean:68:0: 'MIPStar.Connes.Stack.pieces_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8256/8615] Built Connes.Restack.Interface (2.8s)
+✔ [8257/8615] Built Connes.Stack.Interface (2.8s)
+✔ [8258/8615] Built Connes.Cover.Parameters (2.5s)
+✔ [8259/8615] Built Connes.SmoothCover.Derivative (2.6s)
+ℹ [8260/8615] Built Connes.SquareMate (5.9s)
+info: Connes/SquareMate.lean:90:0: 'MIPStar.Connes.Square.Step.comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareMate.lean:91:0: 'MIPStar.Connes.Square.Step.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareMate.lean:92:0: 'MIPStar.Connes.Square.AtVec.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8261/8615] Built Connes.Dilate.Reindex (5.4s)
+info: Connes/Dilate/Reindex.lean:51:0: 'MIPStar.Connes.Dilate.asFin_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Reindex.lean:52:0: 'MIPStar.Connes.Dilate.Family.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Reindex.lean:53:0: 'MIPStar.Connes.Dilate.Family.toFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8262/8615] Built Connes.Dilate.Naimark (6.8s)
+info: Connes/Dilate/Naimark.lean:55:0: 'MIPStar.Connes.Dilate.J_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Naimark.lean:56:0: 'MIPStar.Connes.Dilate.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8263/8615] Built Connes.Block.Replacement (10s)
+info: Connes/Block/Replacement.lean:83:0: 'MIPStar.Connes.Block.signed_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Replacement.lean:84:0: 'MIPStar.Connes.Block.signed_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Replacement.lean:85:0: 'MIPStar.Connes.Block.remove_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8264/8615] Built Connes.ShearSharp.Final (8.6s)
+info: Connes/ShearSharp/Final.lean:64:0: 'MIPStar.Connes.ShearSharp.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Final.lean:65:0: 'MIPStar.Connes.ShearSharp.shear_weak_gap_of_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Final.lean:66:0: 'MIPStar.Connes.ShearSharp.shear_weak_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Final.lean:67:0: 'MIPStar.Connes.ShearSharp.shear_weak_gap_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ShearSharp/Final.lean:68:0: 'MIPStar.Connes.ShearSharp.shear_weak_gap_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8265/8615] Built Connes.CrownSolution (5.5s)
+info: Connes/CrownSolution.lean:50:0: 'MIPStar.Connes.Crown.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8266/8615] Built Connes.Cut.Telescope (6.9s)
+info: Connes/Cut/Telescope.lean:107:0: 'MIPStar.Connes.Cut.Cross.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Telescope.lean:108:0: 'MIPStar.Connes.Cut.cross_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Telescope.lean:109:0: 'MIPStar.Connes.Cut.target_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Telescope.lean:110:0: 'MIPStar.Connes.Cut.cross_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8267/8615] Built Connes.Cut.Common (9.8s)
+info: Connes/Cut/Common.lean:144:0: 'MIPStar.Connes.Cut.low_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Common.lean:145:0: 'MIPStar.Connes.Cut.weighted_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Common.lean:146:0: 'MIPStar.Connes.Cut.weighted_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Common.lean:147:0: 'MIPStar.Connes.Cut.weighted_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8268/8615] Built Connes.CrownPairs (6.0s)
+info: Connes/CrownPairs.lean:171:0: 'MIPStar.Connes.Crown.Base.Inputs.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownPairs.lean:172:0: 'MIPStar.Connes.Crown.Base.Inputs.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8269/8615] Built Connes.Stack.Build (3.9s)
+info: Connes/Stack/Build.lean:111:0: 'MIPStar.Connes.Stack.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8270/8615] Built Connes.Stack.Transport (5.3s)
+info: Connes/Stack/Transport.lean:118:0: 'MIPStar.Connes.Stack.move_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Transport.lean:119:0: 'MIPStar.Connes.Stack.energy_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8271/8615] Built Connes.Stack.Edit (5.3s)
+info: Connes/Stack/Edit.lean:68:0: 'MIPStar.Connes.Stack.repeat_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Edit.lean:69:0: 'MIPStar.Connes.Stack.edit_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Edit.lean:70:0: 'MIPStar.Connes.Stack.double_edit_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8272/8615] Built Connes.Restack.Rows (7.1s)
+info: Connes/Restack/Rows.lean:92:0: 'MIPStar.Connes.Restack.liftJ_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Rows.lean:93:0: 'MIPStar.Connes.Restack.signed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Rows.lean:94:0: 'MIPStar.Connes.Restack.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8273/8615] Built Connes.Twins.Rows (7.2s)
+info: Connes/Twins/Rows.lean:91:0: 'MIPStar.Connes.Twins.liftJ_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Rows.lean:92:0: 'MIPStar.Connes.Twins.signed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Rows.lean:93:0: 'MIPStar.Connes.Twins.signed_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8274/8615] Built Connes.Refine.Numbers (2.7s)
+✔ [8275/8615] Built Connes.Cover.Repair (2.1s)
+✔ [8276/8615] Built Connes.SmoothCover.Integrate (2.7s)
+ℹ [8277/8615] Built Connes.CrestDelta (5.9s)
+info: Connes/CrestDelta.lean:85:0: 'MIPStar.Connes.Crest.Bound.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestDelta.lean:86:0: 'MIPStar.Connes.Crest.Bound.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8278/8615] Built Connes.SquareMeasure (6.3s)
+info: Connes/SquareMeasure.lean:131:0: 'MIPStar.Connes.Square.Obs.spin_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareMeasure.lean:132:0: 'MIPStar.Connes.Square.Obs.pick_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8279/8615] Built Connes.Dilate.Main (6.9s)
+info: Connes/Dilate/Main.lean:63:0: 'MIPStar.Connes.Dilate.convert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Dilate/Main.lean:64:0: 'MIPStar.Connes.Dilate.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8280/8615] Built Connes.Block.Main (11s)
+info: Connes/Block/Main.lean:63:0: 'MIPStar.Connes.Block.normalize_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Main.lean:64:0: 'MIPStar.Connes.Block.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Block/Main.lean:65:0: 'MIPStar.Connes.Block.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8281/8615] Built Connes.CrestProgram (6.2s)
+ℹ [8282/8615] Built Connes.ClipTurn (8.5s)
+info: Connes/ClipTurn.lean:99:0: 'MIPStar.Connes.Clip.through_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ClipTurn.lean:100:0: 'MIPStar.Connes.Clip.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8283/8615] Built Connes.Cut.Round (8.0s)
+info: Connes/Cut/Round.lean:84:0: 'MIPStar.Connes.Cut.rounded_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Round.lean:85:0: 'MIPStar.Connes.Cut.rounded_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Round.lean:86:0: 'MIPStar.Connes.Cut.normalize_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Round.lean:87:0: 'MIPStar.Connes.Cut.round_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8284/8615] Built Connes.CrownHeis (6.7s)
+info: Connes/CrownHeis.lean:124:0: 'MIPStar.Connes.Crown.Grid.shift_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownHeis.lean:125:0: 'MIPStar.Connes.Crown.Grid.shift_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8285/8615] Built Connes.CrownShears (5.8s)
+info: Connes/CrownShears.lean:81:0: 'MIPStar.Connes.Crown.Base.Inputs.shear_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8286/8615] Built Connes.Stack.Expansion (3.8s)
+info: Connes/Stack/Expansion.lean:50:0: 'MIPStar.Connes.Stack.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8287/8615] Built Connes.Twins.Change (5.3s)
+info: Connes/Twins/Change.lean:56:0: 'MIPStar.Connes.Twins.edit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Change.lean:57:0: 'MIPStar.Connes.Twins.edit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8288/8615] Built Connes.Restack.Edit (3.4s)
+info: Connes/Restack/Edit.lean:29:0: 'MIPStar.Connes.Restack.double_edit_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8289/8615] Built Connes.Twins.Blocks (6.8s)
+info: Connes/Twins/Blocks.lean:83:0: 'MIPStar.Connes.Twins.norm_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Blocks.lean:84:0: 'MIPStar.Connes.Twins.energy_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Blocks.lean:85:0: 'MIPStar.Connes.Twins.liftJ_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Blocks.lean:86:0: 'MIPStar.Connes.Twins.lifted_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8290/8615] Built Connes.Cover.Selection (3.2s)
+✔ [8291/8615] Built Connes.SmoothCover.Family (2.5s)
+ℹ [8292/8615] Built Connes.SquareEvent (6.2s)
+info: Connes/SquareEvent.lean:75:0: 'MIPStar.Connes.Square.agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareEvent.lean:76:0: 'MIPStar.Connes.Square.restrict_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareEvent.lean:77:0: 'MIPStar.Connes.Square.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8293/8615] Built Connes.CrestGroup (6.5s)
+info: Connes/CrestGroup.lean:75:0: 'MIPStar.Connes.Crest.cube' depends on axioms: [propext]
+info: Connes/CrestGroup.lean:76:0: 'MIPStar.Connes.Crest.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestGroup.lean:77:0: 'MIPStar.Connes.Crest.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8294/8615] Built Connes.CrestMirrors (5.7s)
+info: Connes/CrestMirrors.lean:44:0: 'MIPStar.Connes.Crest.mirrors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8295/8615] Built Connes.CrestChords (8.8s)
+info: Connes/CrestChords.lean:81:0: 'MIPStar.Connes.Crest.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestChords.lean:82:0: 'MIPStar.Connes.Crest.qp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestChords.lean:83:0: 'MIPStar.Connes.Crest.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8296/8615] Built Connes.CrestCyclic (8.4s)
+info: Connes/CrestCyclic.lean:76:0: 'MIPStar.Connes.Crest.lamp_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestCyclic.lean:77:0: 'MIPStar.Connes.Crest.order_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestCyclic.lean:78:0: 'MIPStar.Connes.Crest.rotation_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8297/8615] Built Connes.Cut.Program (11s)
+info: Connes/Cut/Program.lean:72:0: 'MIPStar.Connes.Cut.common_corner_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Program.lean:73:0: 'MIPStar.Connes.Cut.common_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Program.lean:74:0: 'MIPStar.Connes.Cut.program_of_intertwining_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Program.lean:75:0: 'MIPStar.Connes.Cut.program_of_intertwining_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cut/Program.lean:76:0: 'MIPStar.Connes.Cut.program_of_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8298/8615] Built Connes.CrownPowers (5.0s)
+info: Connes/CrownPowers.lean:93:0: 'MIPStar.Connes.Crown.Grid.Local.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownPowers.lean:94:0: 'MIPStar.Connes.Crown.Grid.Local.inverse_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownPowers.lean:95:0: 'MIPStar.Connes.Crown.Grid.P_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8299/8615] Built Connes.Stack.Prune (5.0s)
+info: Connes/Stack/Prune.lean:73:0: 'MIPStar.Connes.Stack.partition_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Prune.lean:74:0: 'MIPStar.Connes.Stack.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8300/8615] Built Connes.Restack.Change (5.5s)
+info: Connes/Restack/Change.lean:50:0: 'MIPStar.Connes.Restack.edit_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Change.lean:51:0: 'MIPStar.Connes.Restack.edit_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8301/8615] Built Connes.Restack.Blocks (5.3s)
+info: Connes/Restack/Blocks.lean:39:0: 'MIPStar.Connes.Restack.liftJ_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Blocks.lean:40:0: 'MIPStar.Connes.Restack.lifted_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8302/8615] Built Connes.Cover.Leakage (2.7s)
+ℹ [8303/8615] Built Connes.SquareMagic (6.1s)
+info: Connes/SquareMagic.lean:96:0: 'MIPStar.Connes.Square.Magic.good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareMagic.lean:97:0: 'MIPStar.Connes.Square.Magic.commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareMagic.lean:98:0: 'MIPStar.Connes.Square.Magic.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8304/8615] Built Connes.CrestExact (5.5s)
+info: Connes/CrestExact.lean:142:0: 'MIPStar.Connes.Crest.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestExact.lean:143:0: 'MIPStar.Connes.Crest.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8305/8615] Built Connes.CrownHS (7.5s)
+info: Connes/CrownHS.lean:161:0: 'MIPStar.Connes.Crown.dot_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownHS.lean:162:0: 'MIPStar.Connes.Crown.Near.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownHS.lean:163:0: 'MIPStar.Connes.Crown.disp_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8306/8615] Built Connes.Stack.Final (8.1s)
+info: Connes/Stack/Final.lean:70:0: 'MIPStar.Connes.Stack.dimension_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Final.lean:71:0: 'MIPStar.Connes.Stack.prune_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Stack/Final.lean:72:0: 'MIPStar.Connes.Stack.exists_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8307/8615] Built Connes.Restack.Prune (4.7s)
+info: Connes/Restack/Prune.lean:67:0: 'MIPStar.Connes.Restack.prune' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8308/8615] Built Connes.Restack.Bridge (7.8s)
+info: Connes/Restack/Bridge.lean:70:0: 'MIPStar.Connes.Restack.compress_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Bridge.lean:71:0: 'MIPStar.Connes.Restack.embed_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Bridge.lean:72:0: 'MIPStar.Connes.Restack.compress_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8309/8615] Built Connes.Cover.Coverage (2.6s)
+ℹ [8310/8615] Built Connes.SquareAnti (5.7s)
+info: Connes/SquareAnti.lean:50:0: 'MIPStar.Connes.Square.Magic.cb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareAnti.lean:51:0: 'MIPStar.Connes.Square.Magic.da' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8311/8615] Built Connes.CrownAverage (6.5s)
+info: Connes/CrownAverage.lean:110:0: 'MIPStar.Connes.Crown.Grid.Local.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8312/8615] Built Connes.Twins.Normalize (4.5s)
+info: Connes/Twins/Normalize.lean:55:0: 'MIPStar.Connes.Twins.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Twins/Normalize.lean:56:0: 'MIPStar.Connes.Twins.normalize_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8313/8615] Built Connes.Restack.Stacked (6.8s)
+info: Connes/Restack/Stacked.lean:57:0: 'MIPStar.Connes.Restack.prune_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Stacked.lean:58:0: 'MIPStar.Connes.Restack.exists_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8314/8615] Built Connes.Cover.Rounding (2.4s)
+ℹ [8315/8615] Built Connes.SquarePhase (5.8s)
+info: Connes/SquarePhase.lean:65:0: 'MIPStar.Connes.Square.Slide.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquarePhase.lean:66:0: 'MIPStar.Connes.Square.Slide.prepend' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8316/8615] Built Connes.CrownQuadratic (7.1s)
+warning: Connes/CrownQuadratic.lean:26:8: automatically included section variable(s) unused in theorem `_private.Connes.CrownQuadratic.0.MIPStar.Connes.Crown.pointwise`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/CrownQuadratic.lean:68:13: This simp argument is unused:
+  lift19
+
+Hint: Omit it from the simp argument list.
+  simp only [l̵i̵f̵t̵1̵9̵,̵ ̵act_dot] at sqs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Connes/CrownQuadratic.lean:104:0: 'MIPStar.Connes.Crown.Grid.Local.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownQuadratic.lean:105:0: 'MIPStar.Connes.Crown.Grid.Local.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8317/8615] Built Connes.Restack.Normalize (4.5s)
+info: Connes/Restack/Normalize.lean:50:0: 'MIPStar.Connes.Restack.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Normalize.lean:51:0: 'MIPStar.Connes.Restack.normalize_pruned' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8318/8615] Built Connes.Cover.Final (2.0s)
+ℹ [8319/8615] Built Connes.SquareFrame (6.3s)
+info: Connes/SquareFrame.lean:109:0: 'MIPStar.Connes.Square.Magic.F_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareFrame.lean:110:0: 'MIPStar.Connes.Square.Magic.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8320/8615] Built Connes.CrownFive (5.9s)
+info: Connes/CrownFive.lean:52:0: 'MIPStar.Connes.Crown.Base.Inputs.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8321/8615] Built Connes.SmoothCover.Route (2.6s)
+ℹ [8322/8615] Built Connes.SquareFourier (8.5s)
+info: Connes/SquareFourier.lean:93:0: 'MIPStar.Connes.Square.Magic.shift_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8323/8615] Built Connes.CrownEnergy (7.0s)
+info: Connes/CrownEnergy.lean:86:0: 'MIPStar.Connes.Crown.Base.markov_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownEnergy.lean:87:0: 'MIPStar.Connes.Crown.Base.Inputs.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8324/8615] Built Connes.Refine.History (2.8s)
+✔ [8325/8615] Built Connes.SmoothCover.Raw (3.1s)
+ℹ [8326/8615] Built Connes.SquareOrigin (6.7s)
+info: Connes/SquareOrigin.lean:35:0: 'MIPStar.Connes.Square.Magic.origin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8327/8615] Built Connes.Weighted.Price (7.4s)
+info: Connes/Weighted/Price.lean:69:0: 'MIPStar.Connes.Weighted.price_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Price.lean:70:0: 'MIPStar.Connes.Weighted.sq_le_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Price.lean:71:0: 'MIPStar.Connes.Weighted.weighted_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8328/8615] Built Connes.Weighted.Interface (5.3s)
+ℹ [8329/8615] Built Connes.CrownCompare (6.3s)
+info: Connes/CrownCompare.lean:108:0: 'MIPStar.Connes.Crown.Base.powers_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownCompare.lean:109:0: 'MIPStar.Connes.Crown.Base.weighted_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8330/8615] Built Connes.SmoothCover.Signs (2.5s)
+✔ [8331/8615] Built Connes.SmoothCover.Spectral (2.7s)
+✔ [8332/8615] Built Connes.SmoothCover.Energy (2.1s)
+ℹ [8333/8615] Built Connes.SquareSelector (6.5s)
+info: Connes/SquareSelector.lean:71:0: 'MIPStar.Connes.Square.Magic.W_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8334/8615] Built Connes.Weighted.Layer (6.5s)
+info: Connes/Weighted/Layer.lean:57:0: 'MIPStar.Connes.Weighted.layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8335/8615] Built Connes.SixGap.Pairs (5.5s)
+ℹ [8336/8615] Built Connes.SixPush (6.7s)
+info: Connes/SixPush.lean:106:0: 'MIPStar.Connes.Weighted.Six.Small.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8337/8615] Built Connes.CrownPropagate (6.9s)
+info: Connes/CrownPropagate.lean:108:0: 'MIPStar.Connes.Crown.Base.Small.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8338/8615] Built Connes.CrownWeak (5.6s)
+info: Connes/CrownWeak.lean:24:0: 'MIPStar.Connes.Crown.Base.Inputs.weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8339/8615] Built Connes.SmoothCover.Separation (2.3s)
+ℹ [8340/8615] Built Connes.SquarePair (5.6s)
+info: Connes/SquarePair.lean:73:0: 'MIPStar.Connes.Square.Magic.compare_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8341/8615] Built Connes.Weighted.Surface (7.5s)
+info: Connes/Weighted/Surface.lean:82:0: 'MIPStar.Connes.Weighted.mass_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Surface.lean:83:0: 'MIPStar.Connes.Weighted.surface_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8342/8615] Built Connes.Weighted.Middle (6.2s)
+info: Connes/Weighted/Middle.lean:51:0: 'MIPStar.Connes.Weighted.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8343/8615] Built Connes.FiveSharp.WeightedNear (5.2s)
+✔ [8344/8615] Built Connes.FiveSharp.Young (5.2s)
+ℹ [8345/8615] Built Connes.CrownTwirl (7.4s)
+info: Connes/CrownTwirl.lean:56:0: 'MIPStar.Connes.Crown.rotateCP' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8346/8615] Built Connes.SmoothCover.Trim (2.6s)
+✔ [8347/8615] Built Connes.SmoothCover.Mass (3.7s)
+ℹ [8348/8615] Built Connes.SquareProxy (10s)
+info: Connes/SquareProxy.lean:67:0: 'MIPStar.Connes.Square.Magic.Pair.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareProxy.lean:68:0: 'MIPStar.Connes.Square.Magic.Pair.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareProxy.lean:69:0: 'MIPStar.Connes.Square.Magic.Pair.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8349/8615] Built Connes.Weighted.Transport (7.5s)
+info: Connes/Weighted/Transport.lean:97:0: 'MIPStar.Connes.Weighted.lift_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Transport.lean:98:0: 'MIPStar.Connes.Weighted.lift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8350/8615] Built Connes.Weighted.Measured (6.4s)
+info: Connes/Weighted/Measured.lean:117:0: 'MIPStar.Connes.Weighted.Measured.comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Measured.lean:118:0: 'MIPStar.Connes.Weighted.Measured.of_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8351/8615] Built Connes.FiveSharp.WeightedHeis (5.6s)
+✔ [8352/8615] Built Connes.FiveSharp.Lines (5.4s)
+ℹ [8353/8615] Built Connes.CrownTwirlBound (6.8s)
+info: Connes/CrownTwirlBound.lean:79:0: 'MIPStar.Connes.Crown.Base.Inputs.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownTwirlBound.lean:80:0: 'MIPStar.Connes.Crown.rotate_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8354/8615] Built Connes.SmoothCover.Leakage (3.1s)
+ℹ [8355/8615] Built Connes.SquareInference (8.6s)
+info: Connes/SquareInference.lean:43:0: 'MIPStar.Connes.Square.Magic.Pair.infer_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareInference.lean:44:0: 'MIPStar.Connes.Square.Magic.Pair.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8356/8615] Built Connes.Weighted.Relations (5.6s)
+ℹ [8357/8615] Built Connes.Weighted.Rows (7.2s)
+info: Connes/Weighted/Rows.lean:150:0: 'MIPStar.Connes.Weighted.read_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8358/8615] Built Connes.FiveSharp.WeightedPowers (5.9s)
+✔ [8359/8615] Built Connes.FiveSharp.Shift (5.5s)
+✔ [8360/8615] Built Connes.SixGap.Shears (5.4s)
+ℹ [8361/8615] Built Connes.CrownHeat (7.8s)
+info: Connes/CrownHeat.lean:100:0: 'MIPStar.Connes.Crown.Base.Inputs.heat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownHeat.lean:101:0: 'MIPStar.Connes.Crown.Base.other_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8362/8615] Built Connes.Refine.Channel (2.7s)
+✔ [8363/8615] Built Connes.SquareSide (5.1s)
+ℹ [8364/8615] Built Connes.Weighted.Inputs (6.5s)
+info: Connes/Weighted/Inputs.lean:148:0: 'MIPStar.Connes.Weighted.Decoded.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8365/8615] Built Connes.Weighted.Tests (5.7s)
+info: Connes/Weighted/Tests.lean:103:0: 'MIPStar.Connes.Weighted.slot_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Tests.lean:104:0: 'MIPStar.Connes.Weighted.tested_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8366/8615] Built Connes.FiveSharp.Transport (5.6s)
+ℹ [8367/8615] Built Connes.CrownDirichlet (7.3s)
+info: Connes/CrownDirichlet.lean:63:0: 'MIPStar.Connes.Crown.heat_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8368/8615] Built Connes.CrownClosest (6.6s)
+info: Connes/CrownClosest.lean:80:0: 'MIPStar.Connes.Crown.near_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownClosest.lean:81:0: 'MIPStar.Connes.Crown.Base.Inputs.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8369/8615] Built Connes.Refine.Variance (2.6s)
+ℹ [8370/8615] Built Connes.SquareBoard (5.2s)
+info: Connes/SquareBoard.lean:93:0: 'MIPStar.Connes.Square.Board.Edge.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareBoard.lean:94:0: 'MIPStar.Connes.Square.Board.tested_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8371/8615] Built Connes.Weighted.Moves (6.7s)
+info: Connes/Weighted/Moves.lean:125:0: 'MIPStar.Connes.Weighted.Basic.movePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Moves.lean:126:0: 'MIPStar.Connes.Weighted.Basic.moveShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8372/8615] Built Connes.FiveSharp.Five (5.6s)
+ℹ [8373/8615] Built Connes.CrownPolar (6.7s)
+info: Connes/CrownPolar.lean:54:0: 'MIPStar.Connes.Crown.near_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8374/8615] Built Connes.CrownScale (5.1s)
+info: Connes/CrownScale.lean:45:0: 'MIPStar.Connes.Crown.relative_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8375/8615] Built Connes.CrownSmooth (11s)
+info: Connes/CrownSmooth.lean:122:0: 'MIPStar.Connes.Crown.Base.smooth_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownSmooth.lean:123:0: 'MIPStar.Connes.Crown.Base.smooth_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownSmooth.lean:124:0: 'MIPStar.Connes.Crown.Base.Inputs.channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8376/8615] Built Connes.Refine.Geometry (2.7s)
+✔ [8377/8615] Built Connes.Refine.Diagonal (2.9s)
+✔ [8378/8615] Built Connes.Refine.Scaled (3.1s)
+✔ [8379/8615] Built Connes.Cove57Table (5.6s)
+ℹ [8380/8615] Built Connes.SquareTrial (5.3s)
+info: Connes/SquareTrial.lean:73:0: 'MIPStar.Connes.Square.Trial.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8381/8615] Built Connes.TritLabels (5.2s)
+info: Connes/TritLabels.lean:67:0: 'MIPStar.Connes.Trit.box_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritLabels.lean:68:0: 'MIPStar.Connes.Trit.answer_slot' depends on axioms: [propext, Quot.sound]
+info: Connes/TritLabels.lean:69:0: 'MIPStar.Connes.Trit.shade_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritLabels.lean:70:0: 'MIPStar.Connes.Trit.idxA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritLabels.lean:71:0: 'MIPStar.Connes.Trit.idxB' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8382/8615] Built Connes.SquareGame (5.9s)
+info: Connes/SquareGame.lean:89:0: 'MIPStar.Connes.Square.Board.win_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareGame.lean:90:0: 'MIPStar.Connes.Square.Board.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareGame.lean:91:0: 'MIPStar.Connes.Square.Board.unit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8383/8615] Built Connes.Accel.Section (6.2s)
+info: Connes/Accel/Section.lean:101:0: 'MIPStar.Connes.Accel.Section.central_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8384/8615] Built Connes.Weighted.Shears (6.0s)
+info: Connes/Weighted/Shears.lean:144:0: 'MIPStar.Connes.Weighted.Basic.relator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8385/8615] Built Connes.Weighted.Lamps (6.7s)
+info: Connes/Weighted/Lamps.lean:153:0: 'MIPStar.Connes.Weighted.Basic.local19' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8386/8615] Built Connes.SixGap.Powers (6.1s)
+✔ [8387/8615] Built Connes.FiveSharp.Final (5.2s)
+ℹ [8388/8615] Built Connes.CrownBlockStep (6.8s)
+info: Connes/CrownBlockStep.lean:55:0: 'MIPStar.Connes.Crown.relative_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8389/8615] Built Connes.CrownReady (8.0s)
+info: Connes/CrownReady.lean:67:0: 'MIPStar.Connes.Crown.Base.Inputs.ready_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownReady.lean:68:0: 'MIPStar.Connes.Crown.Base.Inputs.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8390/8615] Built Connes.Refine.Round (3.1s)
+✔ [8391/8615] Built Connes.Refine.Cap (2.0s)
+✔ [8392/8615] Built Connes.Cove57Edges (9.1s)
+ℹ [8393/8615] Built Connes.SquareExchange (8.5s)
+info: Connes/SquareExchange.lean:68:0: 'MIPStar.Connes.Square.Trial.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareExchange.lean:69:0: 'MIPStar.Connes.Square.Trial.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8394/8615] Built Connes.Cove57Size (6.0s)
+info: Connes/Cove57Size.lean:14:0: 'MIPStar.Connes.Cove57.mass' depends on axioms: [propext, Quot.sound]
+ℹ [8395/8615] Built Connes.SquarePerfect (6.4s)
+info: Connes/SquarePerfect.lean:73:0: 'MIPStar.Connes.Square.Board.co_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8396/8615] Built Connes.FiniteSpec (7.5s)
+info: Connes/FiniteSpec.lean:115:0: 'MIPStar.Connes.FiniteSpec.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/FiniteSpec.lean:116:0: 'MIPStar.Connes.FiniteSpec.event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/FiniteSpec.lean:117:0: 'MIPStar.Connes.FiniteSpec.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8397/8615] Built Connes.Accel.Powers (6.5s)
+info: Connes/Accel/Powers.lean:99:0: 'MIPStar.Connes.Accel.Section.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Powers.lean:100:0: 'MIPStar.Connes.Accel.Section.inverse_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8398/8615] Built Connes.Weighted.Walk (6.1s)
+info: Connes/Weighted/Walk.lean:137:0: 'MIPStar.Connes.Weighted.Basic.endpoint_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8399/8615] Built Connes.SixGap.Final (4.5s)
+ℹ [8400/8615] Built Connes.Accel.GridMean (6.0s)
+info: Connes/Accel/GridMean.lean:74:0: 'MIPStar.Connes.Accel.linked_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/GridMean.lean:75:0: 'MIPStar.Connes.Accel.hs_mean_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8401/8615] Built Connes.CrownSpare (5.0s)
+info: Connes/CrownSpare.lean:59:0: 'MIPStar.Connes.Crown.Base.spare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownSpare.lean:60:0: 'MIPStar.Connes.Crown.step_dists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8402/8615] Built Connes.Restack.Transfer (6.0s)
+info: Connes/Restack/Transfer.lean:48:0: 'MIPStar.Connes.Restack.transfer_ucp' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8403/8615] Built Connes.Move.Interface (4.7s)
+ℹ [8404/8615] Built Connes.CrownTuned (5.2s)
+info: Connes/CrownTuned.lean:76:0: 'MIPStar.Connes.Crown.tuned_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8405/8615] Built Connes.FineCut.Envelope (3.2s)
+✔ [8406/8615] Built Connes.Refine.Test (3.2s)
+✔ [8407/8615] Built Connes.Refine.Mass (3.0s)
+ℹ [8408/8615] Built Connes.SquarePath (10s)
+info: Connes/SquarePath.lean:70:0: 'MIPStar.Connes.Square.Trial.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquarePath.lean:71:0: 'MIPStar.Connes.Square.Trial.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquarePath.lean:72:0: 'MIPStar.Connes.Square.Trial.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8409/8615] Built Connes.SquareWalk (5.0s)
+info: Connes/SquareWalk.lean:26:0: 'MIPStar.Connes.Square.close_forward' depends on axioms: [propext]
+info: Connes/SquareWalk.lean:27:0: 'MIPStar.Connes.Square.close_reverse' depends on axioms: [propext]
+ℹ [8410/8615] Built Connes.TritGame (5.1s)
+info: Connes/TritGame.lean:92:0: 'MIPStar.Connes.Trit.has_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritGame.lean:93:0: 'MIPStar.Connes.Trit.has_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritGame.lean:94:0: 'MIPStar.Connes.Trit.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8411/8615] Built Connes.FiniteGrouping (6.9s)
+info: Connes/FiniteGrouping.lean:61:0: 'MIPStar.Connes.FiniteSpec.group_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8412/8615] Built Connes.Weighted.Source (6.8s)
+info: Connes/Weighted/Source.lean:115:0: 'MIPStar.Connes.Weighted.Basic.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8413/8615] Built Connes.Accel.MeanShift (5.8s)
+info: Connes/Accel/MeanShift.lean:92:0: 'MIPStar.Connes.Accel.MeanShift.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8414/8615] Built Connes.SixGap.Compare (5.2s)
+ℹ [8415/8615] Built Connes.CrownRelative (8.5s)
+info: Connes/CrownRelative.lean:58:0: 'MIPStar.Connes.Crown.Base.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownRelative.lean:59:0: 'MIPStar.Connes.Crown.Base.relative_of_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8416/8615] Built Connes.Restack.Final (8.0s)
+info: Connes/Restack/Final.lean:39:0: 'MIPStar.Connes.Restack.stack_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Restack/Final.lean:40:0: 'MIPStar.Connes.Restack.stack' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8417/8615] Built Connes.Move.Pad (5.9s)
+info: Connes/Move/Pad.lean:95:0: 'MIPStar.Connes.Move.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Pad.lean:96:0: 'MIPStar.Connes.Move.pad_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8418/8615] Built Connes.Weighted.Dyadic (4.9s)
+ℹ [8419/8615] Built Connes.CrownRapid (6.8s)
+info: Connes/CrownRapid.lean:51:0: 'MIPStar.Connes.Crown.rapid_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8420/8615] Built Connes.CrownIterate (9.3s)
+info: Connes/CrownIterate.lean:92:0: 'MIPStar.Connes.Crown.Improvement.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownIterate.lean:93:0: 'MIPStar.Connes.Crown.Improvement.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8421/8615] Built Connes.CrownFixed (6.0s)
+info: Connes/CrownFixed.lean:43:0: 'MIPStar.Connes.Crown.Base.Inputs.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8422/8615] Built Connes.FineCut.Exclusion (2.4s)
+✔ [8423/8615] Built Connes.Refine.Coverage (2.3s)
+ℹ [8424/8615] Built Connes.SquareRays (8.8s)
+info: Connes/SquareRays.lean:74:0: 'MIPStar.Connes.Square.Trial.ray_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareRays.lean:75:0: 'MIPStar.Connes.Square.Trial.Exchange.ray_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareRays.lean:76:0: 'MIPStar.Connes.Square.Trial.identity_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8425/8615] Built Connes.Cove57Points (6.1s)
+ℹ [8426/8615] Built Connes.TritShadow (6.4s)
+info: Connes/TritShadow.lean:48:0: 'MIPStar.Connes.Trit.copy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritShadow.lean:49:0: 'MIPStar.Connes.Trit.side_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8427/8615] Built Connes.TritChoice (5.3s)
+info: Connes/TritChoice.lean:84:0: 'MIPStar.Connes.Trit.choose_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritChoice.lean:85:0: 'MIPStar.Connes.Trit.Fixed.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritChoice.lean:86:0: 'MIPStar.Connes.Trit.extend_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8428/8615] Built Connes.TritAnswer (5.8s)
+info: Connes/TritAnswer.lean:92:0: 'MIPStar.Connes.Trit.face_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritAnswer.lean:93:0: 'MIPStar.Connes.Trit.face_proj' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8429/8615] Built Connes.TritMass (4.9s)
+info: Connes/TritMass.lean:41:0: 'MIPStar.Connes.Trit.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8430/8615] Built Connes.WireLabels (5.1s)
+info: Connes/WireLabels.lean:102:0: 'MIPStar.Connes.Wire.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WireLabels.lean:103:0: 'MIPStar.Connes.Wire.pair_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8431/8615] Built Connes.FiniteRules (6.8s)
+info: Connes/FiniteRules.lean:83:0: 'MIPStar.Connes.Rule.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/FiniteRules.lean:84:0: 'MIPStar.Connes.Rule.fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8432/8615] Built Connes.Accel.Raw (6.1s)
+info: Connes/Accel/Raw.lean:89:0: 'MIPStar.Connes.Accel.decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8433/8615] Built Connes.Accel.MeanTransfer (5.9s)
+info: Connes/Accel/MeanTransfer.lean:73:0: 'MIPStar.Connes.Accel.MeanShift.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/MeanTransfer.lean:74:0: 'MIPStar.Connes.Accel.MeanShift.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8434/8615] Built Connes.Accel.Pairing (6.8s)
+info: Connes/Accel/Pairing.lean:55:0: 'MIPStar.Connes.Accel.cost_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Pairing.lean:56:0: 'MIPStar.Connes.Accel.step_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8435/8615] Built Connes.Accel.Scalar (6.0s)
+info: Connes/Accel/Scalar.lean:49:0: 'MIPStar.Connes.Accel.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Scalar.lean:50:0: 'MIPStar.Connes.Accel.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8436/8615] Built Connes.Move.Scale (6.4s)
+info: Connes/Move/Scale.lean:68:0: 'MIPStar.Connes.Move.Recovered.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8437/8615] Built Connes.Move.Gram (7.3s)
+info: Connes/Move/Gram.lean:68:0: 'MIPStar.Connes.Move.Small.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Gram.lean:69:0: 'MIPStar.Connes.Move.Small.push' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8438/8615] Built Connes.Weighted.Tuple (6.7s)
+info: Connes/Weighted/Tuple.lean:86:0: 'MIPStar.Connes.Weighted.Coupled.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8439/8615] Built Connes.Weighted.HeatPath (8.7s)
+info: Connes/Weighted/HeatPath.lean:94:0: 'MIPStar.Connes.Weighted.heat_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/HeatPath.lean:95:0: 'MIPStar.Connes.Weighted.path_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8440/8615] Built Connes.Weighted.Pick (6.5s)
+info: Connes/Weighted/Pick.lean:68:0: 'MIPStar.Connes.Weighted.pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8441/8615] Built Connes.CrownReach (8.6s)
+warning: Connes/CrownReach.lean:43:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Crown.positive_ready`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Connes/CrownReach.lean:67:0: 'MIPStar.Connes.Crown.positive_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownReach.lean:68:0: 'MIPStar.Connes.Crown.Improvement.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8442/8615] Built Connes.CrownEdit (7.7s)
+info: Connes/CrownEdit.lean:76:0: 'MIPStar.Connes.Crown.Regular.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownEdit.lean:77:0: 'MIPStar.Connes.Crown.Regular.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8443/8615] Built Connes.FineCut.Schedule (2.7s)
+✔ [8444/8615] Built Connes.Refine.Layer (2.0s)
+✔ [8445/8615] Built Connes.FineCut.First (3.5s)
+ℹ [8446/8615] Built Connes.SquareLink (7.3s)
+info: Connes/SquareLink.lean:71:0: 'MIPStar.Connes.Square.Trial.blank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareLink.lean:72:0: 'MIPStar.Connes.Square.Trial.Reads.across' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8447/8615] Built Connes.Cove57Perfect (33s)
+info: Connes/Cove57Perfect.lean:1185:0: 'MIPStar.Connes.Cove57.fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cove57Perfect.lean:1186:0: 'MIPStar.Connes.Cove57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8448/8615] Built Connes.TritViews (5.4s)
+info: Connes/TritViews.lean:58:0: 'MIPStar.Connes.Trit.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8449/8615] Built Connes.TritPad (6.4s)
+info: Connes/TritPad.lean:83:0: 'MIPStar.Connes.Trit.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8450/8615] Built Connes.TritTest (6.4s)
+info: Connes/TritTest.lean:99:0: 'MIPStar.Connes.Trit.Probe.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritTest.lean:100:0: 'MIPStar.Connes.Trit.Probe.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritTest.lean:101:0: 'MIPStar.Connes.Trit.Probe.sum_ind' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8451/8615] Built Connes.WirePins (5.1s)
+info: Connes/WirePins.lean:81:0: 'MIPStar.Connes.Wire.address_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8452/8615] Built Connes.WireGame (4.0s)
+info: Connes/WireGame.lean:94:0: 'MIPStar.Connes.Wire.has_box' depends on axioms: [propext, Quot.sound]
+info: Connes/WireGame.lean:95:0: 'MIPStar.Connes.Wire.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WireGame.lean:96:0: 'MIPStar.Connes.Wire.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8453/8615] Built Connes.Accel.Moves (6.7s)
+info: Connes/Accel/Moves.lean:138:0: 'MIPStar.Connes.Accel.Raw.movePowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Moves.lean:139:0: 'MIPStar.Connes.Accel.Raw.moveShears' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8454/8615] Built Connes.Accel.Path (7.1s)
+info: Connes/Accel/Path.lean:76:0: 'MIPStar.Connes.Accel.Path.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8455/8615] Built Connes.Lines.Interface (4.8s)
+ℹ [8456/8615] Built Connes.Move.Round (7.4s)
+info: Connes/Move/Round.lean:73:0: 'MIPStar.Connes.Move.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8457/8615] Built Connes.Move.Algebra (6.3s)
+info: Connes/Move/Algebra.lean:49:0: 'MIPStar.Connes.Move.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Algebra.lean:50:0: 'MIPStar.Connes.Move.pull_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Algebra.lean:51:0: 'MIPStar.Connes.Move.push_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8458/8615] Built Connes.Move.Complete (6.3s)
+info: Connes/Move/Complete.lean:78:0: 'MIPStar.Connes.Move.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8459/8615] Built Connes.Move.Energy (7.5s)
+info: Connes/Move/Energy.lean:80:0: 'MIPStar.Connes.Move.energy_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Energy.lean:81:0: 'MIPStar.Connes.Move.energy_push' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Energy.lean:82:0: 'MIPStar.Connes.Move.energy_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8460/8615] Built Connes.Weighted.Project (5.8s)
+info: Connes/Weighted/Project.lean:35:0: 'MIPStar.Connes.Weighted.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8461/8615] Built Connes.Weighted.Pointwise (5.8s)
+info: Connes/Weighted/Pointwise.lean:70:0: 'MIPStar.Connes.Weighted.shear_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8462/8615] Built Connes.SixChannel (7.3s)
+info: Connes/SixChannel.lean:80:0: 'MIPStar.Connes.Weighted.Six.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8463/8615] Built Connes.CrownReverse (8.6s)
+info: Connes/CrownReverse.lean:60:0: 'MIPStar.Connes.Crown.Regular.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownReverse.lean:61:0: 'MIPStar.Connes.Crown.Regular.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownReverse.lean:62:0: 'MIPStar.Connes.Crown.Regular.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8464/8615] Built Connes.FineCut.Chain (2.6s)
+✔ [8465/8615] Built Connes.Refine.Prune (2.4s)
+✔ [8466/8615] Built Connes.FineCut.Second (2.9s)
+ℹ [8467/8615] Built Connes.SquareWords (5.0s)
+info: Connes/SquareWords.lean:46:0: 'MIPStar.Connes.Square.Trial.Hit.letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareWords.lean:47:0: 'MIPStar.Connes.Square.Trial.prod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareWords.lean:48:0: 'MIPStar.Connes.Square.Trial.prod4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8468/8615] Built Connes.TritKraus (5.9s)
+info: Connes/TritKraus.lean:91:0: 'MIPStar.Connes.Trit.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritKraus.lean:92:0: 'MIPStar.Connes.Trit.right_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/TritKraus.lean:93:0: 'MIPStar.Connes.Trit.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8469/8615] Built Connes.WireWin (6.6s)
+info: Connes/WireWin.lean:82:0: 'MIPStar.Connes.Wire.exactPlay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WireWin.lean:83:0: 'MIPStar.Connes.Wire.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WireWin.lean:84:0: 'MIPStar.Connes.Wire.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8470/8615] Built Connes.ClipQuery (5.0s)
+info: Connes/ClipQuery.lean:85:0: 'MIPStar.Connes.Clip.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8471/8615] Built Connes.Accel.Triads (6.8s)
+info: Connes/Accel/Triads.lean:75:0: 'MIPStar.Connes.Accel.Raw.relator' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8472/8615] Built Connes.Accel.Pairs (7.1s)
+info: Connes/Accel/Pairs.lean:147:0: 'MIPStar.Connes.Accel.Raw.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8473/8615] Built Connes.Accel.SumPath (7.4s)
+info: Connes/Accel/SumPath.lean:96:0: 'MIPStar.Connes.Accel.Fees.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8474/8615] Built Connes.Accel.Polar (6.1s)
+info: Connes/Accel/Polar.lean:66:0: 'MIPStar.Connes.Accel.Estimate.relative_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8475/8615] Built Connes.Lines.Powers (7.9s)
+info: Connes/Lines/Powers.lean:75:0: 'MIPStar.Connes.Lines.form_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8476/8615] Built Connes.Move.Regular (7.7s)
+info: Connes/Move/Regular.lean:86:0: 'MIPStar.Connes.Move.Recovered.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8477/8615] Built Connes.Move.Locate (7.9s)
+info: Connes/Move/Locate.lean:65:0: 'MIPStar.Connes.Move.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Move/Locate.lean:66:0: 'MIPStar.Connes.Move.Recovered.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8478/8615] Built Connes.Weighted.Local (5.5s)
+info: Connes/Weighted/Local.lean:41:0: 'MIPStar.Connes.Weighted.Tested.gapT' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Local.lean:42:0: 'MIPStar.Connes.Weighted.Tested.gapH' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8479/8615] Built Connes.Accel.Coefficients (11s)
+info: Connes/Accel/Coefficients.lean:62:0: 'MIPStar.Connes.Accel.coef_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Coefficients.lean:63:0: 'MIPStar.Connes.Accel.toll_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8480/8615] Built Connes.CrownFinish (11s)
+info: Connes/CrownFinish.lean:100:0: 'MIPStar.Connes.Crown.Base.Inputs.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownFinish.lean:101:0: 'MIPStar.Connes.Crown.rigid_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownFinish.lean:102:0: 'MIPStar.Connes.Crown.rigid_generic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8481/8615] Built Connes.Refine.Cost (2.6s)
+✔ [8482/8615] Built Connes.FineCut.Coverage (3.9s)
+✔ [8483/8615] Built Connes.FineCut.Trial (4.1s)
+ℹ [8484/8615] Built Connes.SquareBudget (9.1s)
+info: Connes/SquareBudget.lean:73:0: 'MIPStar.Connes.Square.Trial.via_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareBudget.lean:74:0: 'MIPStar.Connes.Square.Trial.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareBudget.lean:75:0: 'MIPStar.Connes.Square.Trial.Rep.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8485/8615] Built Connes.WireShadow (5.6s)
+info: Connes/WireShadow.lean:95:0: 'MIPStar.Connes.Wire.shadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8486/8615] Built Connes.Accel.Walk (5.7s)
+info: Connes/Accel/Walk.lean:88:0: 'MIPStar.Connes.Accel.Raw.endpoint_errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8487/8615] Built Connes.Accel.Combine (6.6s)
+info: Connes/Accel/Combine.lean:71:0: 'MIPStar.Connes.Accel.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8488/8615] Built Connes.Lines.Tests (8.4s)
+info: Connes/Lines/Tests.lean:58:0: 'MIPStar.Connes.Lines.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lines/Tests.lean:59:0: 'MIPStar.Connes.Lines.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8489/8615] Built Connes.Lines.Mixing (8.6s)
+info: Connes/Lines/Mixing.lean:59:0: 'MIPStar.Connes.Lines.mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lines/Mixing.lean:60:0: 'MIPStar.Connes.Lines.not_bad_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8490/8615] Built Connes.Lines.Test (7.5s)
+info: Connes/Lines/Test.lean:79:0: 'MIPStar.Connes.Lines.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8491/8615] Built Connes.Move.Widen (7.4s)
+info: Connes/Move/Widen.lean:77:0: 'MIPStar.Connes.Move.Recovered.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8492/8615] Built Connes.Weighted.Rotation (5.9s)
+info: Connes/Weighted/Rotation.lean:50:0: 'MIPStar.Connes.Weighted.Tested.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8493/8615] Built Connes.Weighted.Channels (7.1s)
+info: Connes/Weighted/Channels.lean:90:0: 'MIPStar.Connes.Weighted.sound_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Channels.lean:91:0: 'MIPStar.Connes.Weighted.sound_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8494/8615] Built Connes.Accel.LampMean (7.1s)
+info: Connes/Accel/LampMean.lean:108:0: 'MIPStar.Connes.Accel.lamp_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8495/8615] Built Connes.Accel.EndpointMean (5.5s)
+info: Connes/Accel/EndpointMean.lean:65:0: 'MIPStar.Connes.Accel.endpoint_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8496/8615] Built Connes.CrownPad (6.8s)
+info: Connes/CrownPad.lean:94:0: 'MIPStar.Connes.Crown.Base.Inputs.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownPad.lean:95:0: 'MIPStar.Connes.Crown.unpad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8497/8615] Built Connes.SixReturn.Generic (9.4s)
+info: Connes/SixReturn/Generic.lean:100:0: 'MIPStar.Connes.SixReturn.Control.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Generic.lean:101:0: 'MIPStar.Connes.SixReturn.Control.edit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Generic.lean:102:0: 'MIPStar.Connes.SixReturn.Control.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Generic.lean:103:0: 'MIPStar.Connes.SixReturn.Control.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8498/8615] Built Connes.CrownWitness (7.7s)
+info: Connes/CrownWitness.lean:39:0: 'MIPStar.Connes.Crown.no_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrownWitness.lean:40:0: 'MIPStar.Connes.Crown.no_witness_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8499/8615] Built Connes.FineCut.Obstruction (3.4s)
+✔ [8500/8615] Built Connes.Cove57Paths (22s)
+ℹ [8501/8615] Built Connes.CrestPrice (5.5s)
+info: Connes/CrestPrice.lean:45:0: 'MIPStar.Connes.Crest.cycle3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestPrice.lean:46:0: 'MIPStar.Connes.Crest.cycle4' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8502/8615] Built Connes.WirePerfect (6.5s)
+info: Connes/WirePerfect.lean:67:0: 'MIPStar.Connes.Wire.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8503/8615] Built Connes.Accel.Source (6.1s)
+info: Connes/Accel/Source.lean:97:0: 'MIPStar.Connes.Accel.Raw.tested' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8504/8615] Built Connes.Accel.Iterate (7.1s)
+info: Connes/Accel/Iterate.lean:96:0: 'MIPStar.Connes.Accel.Active.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8505/8615] Built Connes.Lines.Witness (7.5s)
+info: Connes/Lines/Witness.lean:92:0: 'MIPStar.Connes.Lines.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8506/8615] Built Connes.Lines.Eigen (5.5s)
+info: Connes/Lines/Eigen.lean:56:0: 'MIPStar.Connes.Lines.lift_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8507/8615] Built Connes.Move.Main (6.7s)
+info: Connes/Move/Main.lean:22:0: 'MIPStar.Connes.Move.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8508/8615] Built Connes.Weighted.Propagate (6.5s)
+info: Connes/Weighted/Propagate.lean:102:0: 'MIPStar.Connes.Weighted.Tested.inverse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8509/8615] Built Connes.Accel.Mixture (7.3s)
+info: Connes/Accel/Mixture.lean:93:0: 'MIPStar.Connes.Accel.mixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Mixture.lean:94:0: 'MIPStar.Connes.Accel.mixed_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8510/8615] Built Connes.Weighted.Travel (6.1s)
+info: Connes/Weighted/Travel.lean:82:0: 'MIPStar.Connes.Weighted.Travel.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Travel.lean:83:0: 'MIPStar.Connes.Weighted.Travel.rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8511/8615] Built Connes.Accel.ShearMean (6.1s)
+info: Connes/Accel/ShearMean.lean:45:0: 'MIPStar.Connes.Accel.shear_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8512/8615] Built Connes.SixReturn.Pad (6.6s)
+info: Connes/SixReturn/Pad.lean:88:0: 'MIPStar.Connes.SixReturn.pad_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Pad.lean:89:0: 'MIPStar.Connes.SixReturn.pad_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8513/8615] Built Connes.SixReturn.Reverse (10s)
+info: Connes/SixReturn/Reverse.lean:52:0: 'MIPStar.Connes.SixReturn.Control.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Reverse.lean:53:0: 'MIPStar.Connes.SixReturn.Control.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8514/8615] Built Connes.SquareExtract (8.8s)
+info: Connes/SquareExtract.lean:63:0: 'MIPStar.Connes.Square.Trial.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareExtract.lean:64:0: 'MIPStar.Connes.Square.no_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8515/8615] Built Connes.FineCut.Layer (2.6s)
+✔ [8516/8615] Built Connes.Cove57Hits (6.8s)
+ℹ [8517/8615] Built Connes.ClipOrigin (5.0s)
+info: Connes/ClipOrigin.lean:59:0: 'MIPStar.Connes.Clip.occurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8518/8615] Built Connes.Accel.Uniform (8.6s)
+info: Connes/Accel/Uniform.lean:61:0: 'MIPStar.Connes.Accel.Global.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Uniform.lean:62:0: 'MIPStar.Connes.Accel.Global.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8519/8615] Built Connes.Lines.Orthogonal (5.2s)
+info: Connes/Lines/Orthogonal.lean:35:0: 'MIPStar.Connes.Lines.orthogonal_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8520/8615] Built Connes.Ease.Interface (4.7s)
+ℹ [8521/8615] Built Connes.Accel.Controls (6.8s)
+info: Connes/Accel/Controls.lean:42:0: 'MIPStar.Connes.Accel.turn_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Controls.lean:81:0: 'MIPStar.Connes.Accel.inverse_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8522/8615] Built Connes.Accel.Potential (8.8s)
+info: Connes/Accel/Potential.lean:85:0: 'MIPStar.Connes.Accel.pot_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Potential.lean:86:0: 'MIPStar.Connes.Accel.pot_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8523/8615] Built Connes.Weighted.Itinerary (5.8s)
+info: Connes/Weighted/Itinerary.lean:67:0: 'MIPStar.Connes.Weighted.Basic.check_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Itinerary.lean:68:0: 'MIPStar.Connes.Weighted.place_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8524/8615] Built Connes.Accel.Score (9.4s)
+info: Connes/Accel/Score.lean:81:0: 'MIPStar.Connes.Accel.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Score.lean:82:0: 'MIPStar.Connes.Accel.score_shear' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Score.lean:83:0: 'MIPStar.Connes.Accel.score_lamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8525/8615] Built Connes.SixReturn.Main (15s)
+info: Connes/SixReturn/Main.lean:98:0: 'MIPStar.Connes.SixReturn.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:99:0: 'MIPStar.Connes.SixReturn.central' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:100:0: 'MIPStar.Connes.SixReturn.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:101:0: 'MIPStar.Connes.SixReturn.close_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:102:0: 'MIPStar.Connes.SixReturn.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:103:0: 'MIPStar.Connes.SixReturn.impossible_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixReturn/Main.lean:104:0: 'MIPStar.Connes.SixReturn.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8526/8615] Built Connes.CrestWalks (8.3s)
+info: Connes/CrestWalks.lean:167:0: 'MIPStar.Connes.Crest.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/CrestWalks.lean:168:0: 'MIPStar.Connes.Crest.converted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8527/8615] Built Connes.SquareQuantum (7.9s)
+info: Connes/SquareQuantum.lean:68:0: 'MIPStar.Connes.Square.Board.one_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareQuantum.lean:69:0: 'MIPStar.Connes.Square.Board.trial_of_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SquareQuantum.lean:70:0: 'MIPStar.Connes.Square.Board.q_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8528/8615] Built Connes.Cove57Links (6.0s)
+ℹ [8529/8615] Built Connes.ClipPerfect (6.6s)
+info: Connes/ClipPerfect.lean:49:0: 'MIPStar.Connes.Clip.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8530/8615] Built Connes.Accel.Base (9.3s)
+info: Connes/Accel/Base.lean:84:0: 'MIPStar.Connes.Accel.base_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Base.lean:85:0: 'MIPStar.Connes.Accel.base_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8531/8615] Built Connes.Lines.Pool (6.0s)
+info: Connes/Lines/Pool.lean:59:0: 'MIPStar.Connes.Lines.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8532/8615] Built Connes.Ease.Return (10s)
+info: Connes/Ease/Return.lean:160:0: 'MIPStar.Connes.Ease.Control.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Return.lean:161:0: 'MIPStar.Connes.Ease.Control.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Return.lean:162:0: 'MIPStar.Connes.Ease.Control.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8533/8615] Built Connes.Ease.Pad (6.1s)
+info: Connes/Ease/Pad.lean:88:0: 'MIPStar.Connes.Ease.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Pad.lean:89:0: 'MIPStar.Connes.Ease.pad_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8534/8615] Built Connes.Ease.Support (7.0s)
+info: Connes/Ease/Support.lean:73:0: 'MIPStar.Connes.Ease.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Support.lean:74:0: 'MIPStar.Connes.Ease.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8535/8615] Built Connes.Accel.MixedPrice (5.4s)
+info: Connes/Accel/MixedPrice.lean:45:0: 'MIPStar.Connes.Accel.Mixed.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8536/8615] Built Connes.Weighted.Bundle (7.6s)
+info: Connes/Weighted/Bundle.lean:86:0: 'MIPStar.Connes.Weighted.Basic.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Bundle.lean:87:0: 'MIPStar.Connes.Weighted.paid_of_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Bundle.lean:88:0: 'MIPStar.Connes.Weighted.Paid.recut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8537/8615] Built Connes.SquareThreshold (6.8s)
+info: Connes/SquareThreshold.lean:46:0: 'MIPStar.Connes.Square.Board.at_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8538/8615] Built Connes.Cove57Cycles (10s)
+info: Connes/Cove57Cycles.lean:413:0: 'MIPStar.Connes.Cove57.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Cove57Cycles.lean:414:0: 'MIPStar.Connes.Cove57.canRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8539/8615] Built Connes.Accel.Six (9.2s)
+info: Connes/Accel/Six.lean:71:0: 'MIPStar.Connes.Accel.six_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Six.lean:72:0: 'MIPStar.Connes.Accel.six_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8540/8615] Built Connes.Lines.Matching (6.5s)
+info: Connes/Lines/Matching.lean:41:0: 'MIPStar.Connes.Lines.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8541/8615] Built Connes.Ease.Shift (8.0s)
+info: Connes/Ease/Shift.lean:117:0: 'MIPStar.Connes.Ease.Independent.pad_unsigned' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Shift.lean:118:0: 'MIPStar.Connes.Ease.Independent.pad_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Shift.lean:182:0: 'MIPStar.Connes.Ease.Four.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Shift.lean:183:0: 'MIPStar.Connes.Ease.Four.pad_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Shift.lean:187:0: 'MIPStar.Connes.Ease.unpad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8542/8615] Built Connes.Ease.Scale (5.5s)
+info: Connes/Ease/Scale.lean:46:0: 'MIPStar.Connes.Ease.recover_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8543/8615] Built Connes.Ease.Regular (9.0s)
+info: Connes/Ease/Regular.lean:77:0: 'MIPStar.Connes.Ease.pull_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Regular.lean:78:0: 'MIPStar.Connes.Ease.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8544/8615] Built Connes.Accel.Cost (8.3s)
+info: Connes/Accel/Cost.lean:74:0: 'MIPStar.Connes.Accel.pot_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Cost.lean:75:0: 'MIPStar.Connes.Accel.charge_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8545/8615] Built Connes.Weighted.Select (6.1s)
+info: Connes/Weighted/Select.lean:40:0: 'MIPStar.Connes.Weighted.Basic.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8546/8615] Built Connes.Weighted.Block (6.7s)
+info: Connes/Weighted/Block.lean:62:0: 'MIPStar.Connes.Weighted.Paid.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8547/8615] Built Connes.SquarePrecision (6.5s)
+info: Connes/SquarePrecision.lean:55:0: 'MIPStar.Connes.Square.Board.precise' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8548/8615] Built Connes.Lines.Bands (6.8s)
+info: Connes/Lines/Bands.lean:68:0: 'MIPStar.Connes.Lines.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8549/8615] Built Connes.Ease.Locate (7.9s)
+info: Connes/Ease/Locate.lean:59:0: 'MIPStar.Connes.Ease.fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Locate.lean:60:0: 'MIPStar.Connes.Ease.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8550/8615] Built Connes.Accel.SharpCharge (6.5s)
+info: Connes/Accel/SharpCharge.lean:38:0: 'MIPStar.Connes.Accel.Raw.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8551/8615] Built Connes.Accel.Bound (6.5s)
+info: Connes/Accel/Bound.lean:38:0: 'MIPStar.Connes.Accel.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8552/8615] Built Connes.Weighted.Weight (6.2s)
+info: Connes/Weighted/Weight.lean:57:0: 'MIPStar.Connes.Weighted.start_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8553/8615] Built Connes.Accel.WeightedStep (7.0s)
+info: Connes/Accel/WeightedStep.lean:78:0: 'MIPStar.Connes.Accel.weighted_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8554/8615] Built Connes.Weighted.Timing (6.8s)
+info: Connes/Weighted/Timing.lean:72:0: 'MIPStar.Connes.Weighted.short_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8555/8615] Built Connes.Weighted.Drain (6.9s)
+info: Connes/Weighted/Drain.lean:63:0: 'MIPStar.Connes.Weighted.Paid.drain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8556/8615] Built Connes.WirePlay (6.6s)
+info: Connes/WirePlay.lean:94:0: 'MIPStar.Connes.Wire.from_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WirePlay.lean:95:0: 'MIPStar.Connes.Wire.Play.row_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WirePlay.lean:96:0: 'MIPStar.Connes.Wire.Play.box_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8557/8615] Built Connes.Lines.Algebra (9.1s)
+info: Connes/Lines/Algebra.lean:87:0: 'MIPStar.Connes.Lines.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lines/Algebra.lean:88:0: 'MIPStar.Connes.Lines.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8558/8615] Built Connes.Ease.Prepare (7.4s)
+info: Connes/Ease/Prepare.lean:77:0: 'MIPStar.Connes.Ease.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8559/8615] Built Connes.Accel.Fee (7.2s)
+info: Connes/Accel/Fee.lean:72:0: 'MIPStar.Connes.Accel.Raw.invoice_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8560/8615] Built Connes.Weighted.Precision (5.5s)
+info: Connes/Weighted/Precision.lean:67:0: 'MIPStar.Connes.Weighted.Basic.charge_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8561/8615] Built Connes.Accel.Phase (6.9s)
+info: Connes/Accel/Phase.lean:43:0: 'MIPStar.Connes.Accel.weighted_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8562/8615] Built Connes.Weighted.ShortBlock (6.6s)
+info: Connes/Weighted/ShortBlock.lean:40:0: 'MIPStar.Connes.Weighted.Paid.short_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8563/8615] Built Connes.Weighted.Phase (6.9s)
+info: Connes/Weighted/Phase.lean:54:0: 'MIPStar.Connes.Weighted.Stage.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8564/8615] Built Connes.WirePaths (6.8s)
+info: Connes/WirePaths.lean:86:0: 'MIPStar.Connes.Wire.Play.reject' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8565/8615] Built Connes.Lines.Main (8.6s)
+info: Connes/Lines/Main.lean:40:0: 'MIPStar.Connes.Lines.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Lines/Main.lean:41:0: 'MIPStar.Connes.Lines.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8566/8615] Built Connes.Ease.Move (6.3s)
+info: Connes/Ease/Move.lean:22:0: 'MIPStar.Connes.Ease.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8567/8615] Built Connes.Accel.Ledger (7.1s)
+info: Connes/Accel/Ledger.lean:90:0: 'MIPStar.Connes.Accel.ledger_of_invoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Ledger.lean:91:0: 'MIPStar.Connes.Accel.Ledger.recut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8568/8615] Built Connes.Weighted.Transit (7.2s)
+info: Connes/Weighted/Transit.lean:75:0: 'MIPStar.Connes.Weighted.Paid.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8569/8615] Built Connes.Weighted.Seed (6.3s)
+info: Connes/Weighted/Seed.lean:58:0: 'MIPStar.Connes.Weighted.seed_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8570/8615] Built Connes.Accel.Seed (6.8s)
+info: Connes/Accel/Seed.lean:61:0: 'MIPStar.Connes.Accel.seed_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8571/8615] Built Connes.Weighted.Repeat (8.5s)
+info: Connes/Weighted/Repeat.lean:76:0: 'MIPStar.Connes.Weighted.Start.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Weighted/Repeat.lean:77:0: 'MIPStar.Connes.Weighted.Start.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8572/8615] Built Connes.ClipHalf (8.5s)
+info: Connes/ClipHalf.lean:86:0: 'MIPStar.Connes.Clip.round_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8573/8615] Built Connes.WireRead (8.7s)
+info: Connes/WireRead.lean:61:0: 'MIPStar.Connes.Wire.Play.loses' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8574/8615] Built Connes.Refine.Pairing (6.0s)
+ℹ [8575/8615] Built Connes.Ease.Main (10s)
+info: Connes/Ease/Main.lean:89:0: 'MIPStar.Connes.Ease.close' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Main.lean:90:0: 'MIPStar.Connes.Ease.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Ease/Main.lean:91:0: 'MIPStar.Connes.Ease.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8576/8615] Built Connes.Accel.ScorePath (6.7s)
+info: Connes/Accel/ScorePath.lean:45:0: 'MIPStar.Connes.Accel.score_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8577/8615] Built Connes.Weighted.Advance (6.9s)
+info: Connes/Weighted/Advance.lean:43:0: 'MIPStar.Connes.Weighted.Stage.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8578/8615] Built Connes.Weighted.Final (6.6s)
+info: Connes/Weighted/Final.lean:30:0: 'MIPStar.Connes.Weighted.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8579/8615] Built Connes.ClipSplit (6.4s)
+info: Connes/ClipSplit.lean:48:0: 'MIPStar.Connes.Clip.trit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8580/8615] Built Connes.ClipMeet (10s)
+info: Connes/ClipMeet.lean:66:0: 'MIPStar.Connes.Clip.meet_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ClipMeet.lean:67:0: 'MIPStar.Connes.Clip.near_of_meet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ClipMeet.lean:68:0: 'MIPStar.Connes.Clip.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8581/8615] Built Connes.WireReturn (7.0s)
+info: Connes/WireReturn.lean:65:0: 'MIPStar.Connes.Wire.Play.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8582/8615] Built Connes.Refine.Witness (5.4s)
+ℹ [8583/8615] Built Connes.Accel.LedgerStep (6.8s)
+info: Connes/Accel/LedgerStep.lean:37:0: 'MIPStar.Connes.Accel.ledger_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8584/8615] Built Connes.Accel.Advance (6.9s)
+info: Connes/Accel/Advance.lean:36:0: 'MIPStar.Connes.Accel.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8585/8615] Built Connes.Weighted.AdaptiveCorner (6.2s)
+info: Connes/Weighted/AdaptiveCorner.lean:56:0: 'MIPStar.Connes.Weighted.Stage.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8586/8615] Built Connes.SixGate (6.6s)
+info: Connes/SixGate.lean:25:0: 'MIPStar.Connes.Weighted.from_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8587/8615] Built Connes.ClipSynthesize (6.0s)
+info: Connes/ClipSynthesize.lean:75:0: 'MIPStar.Connes.Clip.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8588/8615] Built Connes.WireStrategy (7.0s)
+info: Connes/WireStrategy.lean:56:0: 'MIPStar.Connes.Wire.Play.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8589/8615] Built Connes.Refine.Matching (5.2s)
+ℹ [8590/8615] Built Connes.Accel.LedgerPhase (6.9s)
+info: Connes/Accel/LedgerPhase.lean:43:0: 'MIPStar.Connes.Accel.ledger_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8591/8615] Built Connes.Accel.Recurrence (8.7s)
+info: Connes/Accel/Recurrence.lean:35:0: 'MIPStar.Connes.Accel.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Recurrence.lean:36:0: 'MIPStar.Connes.Accel.adaptive_rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8592/8615] Built Connes.Accel.Project (6.2s)
+info: Connes/Accel/Project.lean:39:0: 'MIPStar.Connes.Accel.project_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8593/8615] Built Connes.ClipRead (7.5s)
+info: Connes/ClipRead.lean:104:0: 'MIPStar.Connes.Clip.read_raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/ClipRead.lean:105:0: 'MIPStar.Connes.Clip.supplies' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8594/8615] Built Connes.WireSound (8.4s)
+info: Connes/WireSound.lean:47:0: 'MIPStar.Connes.Wire.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/WireSound.lean:48:0: 'MIPStar.Connes.Wire.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8595/8615] Built Connes.Refine.Bands (5.4s)
+ℹ [8596/8615] Built Connes.Accel.Schedule (10s)
+info: Connes/Accel/Schedule.lean:48:0: 'MIPStar.Connes.Accel.Schedule.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Schedule.lean:74:0: 'MIPStar.Connes.Accel.Schedule.rounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/Schedule.lean:75:0: 'MIPStar.Connes.Accel.Schedule.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8597/8615] Built Connes.Accel.Extract (6.6s)
+info: Connes/Accel/Extract.lean:24:0: 'MIPStar.Connes.Accel.extract_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8598/8615] Built Connes.ClipForbidden (6.7s)
+info: Connes/ClipForbidden.lean:65:0: 'MIPStar.Connes.Clip.Plays.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8599/8615] Built Connes.Wire57 (9.2s)
+info: Connes/Wire57.lean:72:0: 'MIPStar.Connes.Wire57.valid' depends on axioms: [propext, Quot.sound]
+info: Connes/Wire57.lean:73:0: 'MIPStar.Connes.Wire57.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8600/8615] Built Connes.Refine.Algebra (5.4s)
+ℹ [8601/8615] Built Connes.Accel.Sharp (6.0s)
+info: Connes/Accel/Sharp.lean:50:0: 'MIPStar.Connes.Accel.extract_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8602/8615] Built Connes.ClipRecipe (6.6s)
+info: Connes/ClipRecipe.lean:57:0: 'MIPStar.Connes.Clip.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8603/8615] Built Connes.Refine.Recover (5.6s)
+ℹ [8604/8615] Built Connes.Accel.LedgerSeed (7.4s)
+info: Connes/Accel/LedgerSeed.lean:40:0: 'MIPStar.Connes.Accel.ledger_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Accel/LedgerSeed.lean:73:0: 'MIPStar.Connes.Accel.project_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8605/8615] Built Connes.ClipBridge (6.6s)
+info: Connes/ClipBridge.lean:49:0: 'MIPStar.Connes.Clip.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8606/8615] Built Connes.Refine.Stack (4.8s)
+ℹ [8607/8615] Built Connes.Accel.Balanced (7.2s)
+info: Connes/Accel/Balanced.lean:33:0: 'MIPStar.Connes.Accel.extract_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8608/8615] Built Connes.ClipSound (6.6s)
+info: Connes/ClipSound.lean:46:0: 'MIPStar.Connes.Clip.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8609/8615] Built Connes.Refine.Reconstruct (4.8s)
+✔ [8610/8615] Built Connes.ClipChunks (4.9s)
+✔ [8611/8615] Built Connes.FineCut.Reconstruct (4.8s)
+✔ [8612/8615] Built Connes.FineCut.Sharp (4.7s)
+ℹ [8613/8615] Built Connes.SixBalanced (11s)
+info: Connes/SixBalanced.lean:50:0: 'MIPStar.Connes.Crown.gives372' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixBalanced.lean:51:0: 'MIPStar.Connes.Crown.rigid_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/SixBalanced.lean:52:0: 'MIPStar.Connes.Crown.no_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8614/8615] Built Connes.Clip57 (75s)
+info: Connes/Clip57.lean:803:0: 'MIPStar.Connes.Clip57.supplied' depends on axioms: [propext]
+info: Connes/Clip57.lean:804:0: 'MIPStar.Connes.Clip57.permits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Clip57.lean:805:0: 'MIPStar.Connes.Clip57.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/Clip57.lean:806:0: 'MIPStar.Connes.Clip57.honest' depends on axioms: [propext, Quot.sound]
+info: Connes/Clip57.lean:807:0: 'MIPStar.Connes.Clip57.sizes' depends on axioms: [propext, Quot.sound]
+info: Connes/Clip57.lean:808:0: 'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (8615 jobs).
+build exit 0
+Fri Dec 18 17:45:59 UTC 2026

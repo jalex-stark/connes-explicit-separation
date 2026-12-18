@@ -44,7 +44,7 @@ Every check so far was made by an AI system.
 
 | Path | What |
 |---|---|
-| `paper/PAPER.md`, `paper/paper.tex` | The paper. PAPER_PDF_NOTE |
+| `paper/PAPER.md`, `paper/paper.tex` | The paper. **The LaTeX has not been compiled** (no TeX engine was available where it was written), so there is no PDF yet. `paper.tex` is generated from `PAPER.md` by `tools/md2tex.py` and passes only the engine-free check `tools/lint_tex.py`. |
 | `Connes/` | Our Lean development for game `C`: 481 modules. |
 | `LeanMipstar/` | 7 modules from the surrounding project: the definitions of games and of the two values (`Game/Defs.lean`), and supporting lemmas. `Game/Defs.lean` is what gives the theorems their meaning; read it first. |
 | `third_party/gao-yu-zhi/` | 89 modules ported from Gao, Yu and Zhi's formalization, an 11-module library derived from it, and the one interface module through which `Connes` uses them. **Not ours, and unlicensed upstream**; see the README there. |
@@ -73,7 +73,7 @@ lake env lean Check.lean
 
 Expected output of the last command is in `logs/fresh-clone-check.log`: axioms `[propext, Classical.choice, Quot.sound]` for `Clip57.separation`; sizes `(150, 86, 3, 2)`; and `(424, 424, 1546)` for the number of weighted question pairs, the sum of the weights, and the number of winning tuples.
 
-FRESH_CLONE_NOTE
+This was run on 18 December 2026 from a fresh clone of commit `251492edfa58129178f16cfa56a86ed89da6f0bd`, on one core: 62 minutes, peak memory 4 GB, `Build completed successfully`, and the output above (`logs/fresh-clone-build.log`, `logs/fresh-clone-check.log`). Later commits change only documentation and logs. One difference from the commands above: the Mathlib sources and build products at the pinned revision were copied from a local checkout instead of being fetched with `lake exe cache get`, so that step itself was not exercised. The run was made by an AI on the author's machine, not by an outside party.
 
 ## How this tree relates to the working development
 
@@ -89,7 +89,7 @@ See `REVIEW.md` for the full list. The main ones:
 2. The paper's main theorem (game `D`) cannot be rebuilt from this repository. Its proof has to be moved onto the reduced third-party code first.
 3. The numerical gaps rest on quantitative lemmas that exist only in Lean; the paper describes but does not prove them.
 4. The third-party code has no licence. Its port to this Lean version, its reduction to 89 modules and the support library derived from it were all made by AI agents, and nobody has compared the result with upstream statement by statement.
-5. PAPER_GAP_NOTE
+5. The LaTeX has not been compiled.
 6. The prose proof of the qualitative gap quotes a 2026 preprint (Alekseev–Liu–Thom) for its key analytic input.
 7. The original audit note records one open item in its own words: "The finite-quotient sanity check (marked element sent to −1) is unresolved."
 
