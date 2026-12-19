@@ -1,94 +1,103 @@
-import Connes.Phase3Gap.Glacier
+import Connes.Phase3Gap.Fjord
 
 /-! Statements, axioms and optional table comparisons for the additional bounds. -/
 open MIPStar.Connes
 
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.gull
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.wren
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.finch
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.tern
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.kite
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plover
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.murre
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.auk
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.falcon
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.heron
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.pipit
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.rook
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.paper
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.balanced
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.saber
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.trade
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.half
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.foil
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.knot
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.bend
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.cord
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.reed
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.flint
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.pearl
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.star
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.lark
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quill
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.ten
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.eleven
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.thirteen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.fourteen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.seventeen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.wing
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.rectangle
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.nest
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.five
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.four
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.woven
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.loom
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.bay
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.twill
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.kestrel
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.jet
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.drake
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.spur
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.merlin
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.cygnet
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quayfive
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quaysix
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quayseven
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quayeight
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.quaynine
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.dockeleven
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.docktwelve
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.dockfourteen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.docksixteen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.dockeighteen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.docktwentyfour
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.dockthirtytwo
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.twine
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.taper
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.harp
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.binaryBalanced
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.binaryNarrow
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.hex
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.sept
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.oct
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.braidfive
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.braidsix
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.braidseven
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.braidnine
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.pine
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.elm
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.oak
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.aspen
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.ash
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.maple
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.cedar
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.fir
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.spruce
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainFold
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainBraid
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainSaber
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainEqual
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainLeft
-#print axioms MIPStar.Connes.Phase3Gap.Glacier.plainRight
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.gull
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.wren
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.finch
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.tern
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.kite
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plover
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.murre
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.auk
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.falcon
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.heron
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.pipit
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.rook
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.paper
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.balanced
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.saber
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.trade
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.half
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.foil
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.knot
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.bend
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.cord
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.reed
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.flint
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.pearl
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.star
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.lark
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quill
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.ten
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.eleven
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.thirteen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.fourteen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.seventeen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.wing
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.rectangle
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.nest
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.five
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.four
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.woven
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.loom
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.bay
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.twill
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.kestrel
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.jet
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.drake
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.spur
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.merlin
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.cygnet
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quayfive
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quaysix
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quayseven
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quayeight
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.quaynine
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.dockeleven
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.docktwelve
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.dockfourteen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.docksixteen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.dockeighteen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.docktwentyfour
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.dockthirtytwo
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.twine
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.taper
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.harp
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.binaryBalanced
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.binaryNarrow
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.skiff
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.sloop
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plum
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plumGrid
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.irisRoute
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.iris
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.nacre
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.hex
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.sept
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.oct
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.braidfive
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.braidsix
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.braidseven
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.braidnine
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.pine
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.elm
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.oak
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.aspen
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.ash
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.maple
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.cedar
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.fir
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.spruce
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainFold
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainBraid
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainSaber
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainEqual
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainLeft
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.plainRight
 #print axioms MIPStar.Connes.Phase3Small.Half.uniform
 #print axioms MIPStar.Connes.Phase3Small.Foil.uniform
 #print axioms MIPStar.Connes.Phase3Small.Knot.uniform
@@ -115,6 +124,8 @@ open MIPStar.Connes
 #print axioms MIPStar.Connes.Phase3Small.Kestrel.uniform
 #print axioms MIPStar.Connes.Phase3Small.Merlin.uniform
 #print axioms MIPStar.Connes.Phase3Small.Cygnet.uniform
+#print axioms MIPStar.Connes.Phase3Small.Skiff.uniform
+#print axioms MIPStar.Connes.Phase3Small.Sloop.uniform
 #print axioms MIPStar.Connes.Phase3Gap.Four.unit_weights
 #print axioms MIPStar.Connes.Phase3Gap.Five.unit_weights
 #print axioms MIPStar.Connes.Phase3Gap.Hex.unit_weights
@@ -153,94 +164,104 @@ open MIPStar.Connes
 #print axioms MIPStar.Connes.Phase3Gap.Fir.unit_weights
 #print axioms MIPStar.Connes.Phase3Gap.Spruce.unit_weights
 #print axioms MIPStar.Connes.Phase3Wing.Nest.unit_weights
+#print axioms MIPStar.Connes.Phase3Wing.PlumGrid.unit_weights
 
 set_option pp.fullNames true
-#check @MIPStar.Connes.Phase3Gap.Glacier.gull
-#check @MIPStar.Connes.Phase3Gap.Glacier.wren
-#check @MIPStar.Connes.Phase3Gap.Glacier.finch
-#check @MIPStar.Connes.Phase3Gap.Glacier.tern
-#check @MIPStar.Connes.Phase3Gap.Glacier.kite
-#check @MIPStar.Connes.Phase3Gap.Glacier.plover
-#check @MIPStar.Connes.Phase3Gap.Glacier.murre
-#check @MIPStar.Connes.Phase3Gap.Glacier.auk
-#check @MIPStar.Connes.Phase3Gap.Glacier.falcon
-#check @MIPStar.Connes.Phase3Gap.Glacier.heron
-#check @MIPStar.Connes.Phase3Gap.Glacier.pipit
-#check @MIPStar.Connes.Phase3Gap.Glacier.rook
-#check @MIPStar.Connes.Phase3Gap.Glacier.paper
-#check @MIPStar.Connes.Phase3Gap.Glacier.balanced
-#check @MIPStar.Connes.Phase3Gap.Glacier.saber
-#check @MIPStar.Connes.Phase3Gap.Glacier.trade
-#check @MIPStar.Connes.Phase3Gap.Glacier.half
-#check @MIPStar.Connes.Phase3Gap.Glacier.foil
-#check @MIPStar.Connes.Phase3Gap.Glacier.knot
-#check @MIPStar.Connes.Phase3Gap.Glacier.bend
-#check @MIPStar.Connes.Phase3Gap.Glacier.cord
-#check @MIPStar.Connes.Phase3Gap.Glacier.reed
-#check @MIPStar.Connes.Phase3Gap.Glacier.flint
-#check @MIPStar.Connes.Phase3Gap.Glacier.pearl
-#check @MIPStar.Connes.Phase3Gap.Glacier.star
-#check @MIPStar.Connes.Phase3Gap.Glacier.lark
-#check @MIPStar.Connes.Phase3Gap.Glacier.quill
-#check @MIPStar.Connes.Phase3Gap.Glacier.ten
-#check @MIPStar.Connes.Phase3Gap.Glacier.eleven
-#check @MIPStar.Connes.Phase3Gap.Glacier.thirteen
-#check @MIPStar.Connes.Phase3Gap.Glacier.fourteen
-#check @MIPStar.Connes.Phase3Gap.Glacier.seventeen
-#check @MIPStar.Connes.Phase3Gap.Glacier.wing
-#check @MIPStar.Connes.Phase3Gap.Glacier.rectangle
-#check @MIPStar.Connes.Phase3Gap.Glacier.nest
-#check @MIPStar.Connes.Phase3Gap.Glacier.five
-#check @MIPStar.Connes.Phase3Gap.Glacier.four
-#check @MIPStar.Connes.Phase3Gap.Glacier.woven
-#check @MIPStar.Connes.Phase3Gap.Glacier.loom
-#check @MIPStar.Connes.Phase3Gap.Glacier.bay
-#check @MIPStar.Connes.Phase3Gap.Glacier.twill
-#check @MIPStar.Connes.Phase3Gap.Glacier.kestrel
-#check @MIPStar.Connes.Phase3Gap.Glacier.jet
-#check @MIPStar.Connes.Phase3Gap.Glacier.drake
-#check @MIPStar.Connes.Phase3Gap.Glacier.spur
-#check @MIPStar.Connes.Phase3Gap.Glacier.merlin
-#check @MIPStar.Connes.Phase3Gap.Glacier.cygnet
-#check @MIPStar.Connes.Phase3Gap.Glacier.quayfive
-#check @MIPStar.Connes.Phase3Gap.Glacier.quaysix
-#check @MIPStar.Connes.Phase3Gap.Glacier.quayseven
-#check @MIPStar.Connes.Phase3Gap.Glacier.quayeight
-#check @MIPStar.Connes.Phase3Gap.Glacier.quaynine
-#check @MIPStar.Connes.Phase3Gap.Glacier.dockeleven
-#check @MIPStar.Connes.Phase3Gap.Glacier.docktwelve
-#check @MIPStar.Connes.Phase3Gap.Glacier.dockfourteen
-#check @MIPStar.Connes.Phase3Gap.Glacier.docksixteen
-#check @MIPStar.Connes.Phase3Gap.Glacier.dockeighteen
-#check @MIPStar.Connes.Phase3Gap.Glacier.docktwentyfour
-#check @MIPStar.Connes.Phase3Gap.Glacier.dockthirtytwo
-#check @MIPStar.Connes.Phase3Gap.Glacier.twine
-#check @MIPStar.Connes.Phase3Gap.Glacier.taper
-#check @MIPStar.Connes.Phase3Gap.Glacier.harp
-#check @MIPStar.Connes.Phase3Gap.Glacier.binaryBalanced
-#check @MIPStar.Connes.Phase3Gap.Glacier.binaryNarrow
-#check @MIPStar.Connes.Phase3Gap.Glacier.hex
-#check @MIPStar.Connes.Phase3Gap.Glacier.sept
-#check @MIPStar.Connes.Phase3Gap.Glacier.oct
-#check @MIPStar.Connes.Phase3Gap.Glacier.braidfive
-#check @MIPStar.Connes.Phase3Gap.Glacier.braidsix
-#check @MIPStar.Connes.Phase3Gap.Glacier.braidseven
-#check @MIPStar.Connes.Phase3Gap.Glacier.braidnine
-#check @MIPStar.Connes.Phase3Gap.Glacier.pine
-#check @MIPStar.Connes.Phase3Gap.Glacier.elm
-#check @MIPStar.Connes.Phase3Gap.Glacier.oak
-#check @MIPStar.Connes.Phase3Gap.Glacier.aspen
-#check @MIPStar.Connes.Phase3Gap.Glacier.ash
-#check @MIPStar.Connes.Phase3Gap.Glacier.maple
-#check @MIPStar.Connes.Phase3Gap.Glacier.cedar
-#check @MIPStar.Connes.Phase3Gap.Glacier.fir
-#check @MIPStar.Connes.Phase3Gap.Glacier.spruce
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainFold
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainBraid
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainSaber
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainEqual
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainLeft
-#check @MIPStar.Connes.Phase3Gap.Glacier.plainRight
+#check @MIPStar.Connes.Phase3Gap.Fjord.gull
+#check @MIPStar.Connes.Phase3Gap.Fjord.wren
+#check @MIPStar.Connes.Phase3Gap.Fjord.finch
+#check @MIPStar.Connes.Phase3Gap.Fjord.tern
+#check @MIPStar.Connes.Phase3Gap.Fjord.kite
+#check @MIPStar.Connes.Phase3Gap.Fjord.plover
+#check @MIPStar.Connes.Phase3Gap.Fjord.murre
+#check @MIPStar.Connes.Phase3Gap.Fjord.auk
+#check @MIPStar.Connes.Phase3Gap.Fjord.falcon
+#check @MIPStar.Connes.Phase3Gap.Fjord.heron
+#check @MIPStar.Connes.Phase3Gap.Fjord.pipit
+#check @MIPStar.Connes.Phase3Gap.Fjord.rook
+#check @MIPStar.Connes.Phase3Gap.Fjord.paper
+#check @MIPStar.Connes.Phase3Gap.Fjord.balanced
+#check @MIPStar.Connes.Phase3Gap.Fjord.saber
+#check @MIPStar.Connes.Phase3Gap.Fjord.trade
+#check @MIPStar.Connes.Phase3Gap.Fjord.half
+#check @MIPStar.Connes.Phase3Gap.Fjord.foil
+#check @MIPStar.Connes.Phase3Gap.Fjord.knot
+#check @MIPStar.Connes.Phase3Gap.Fjord.bend
+#check @MIPStar.Connes.Phase3Gap.Fjord.cord
+#check @MIPStar.Connes.Phase3Gap.Fjord.reed
+#check @MIPStar.Connes.Phase3Gap.Fjord.flint
+#check @MIPStar.Connes.Phase3Gap.Fjord.pearl
+#check @MIPStar.Connes.Phase3Gap.Fjord.star
+#check @MIPStar.Connes.Phase3Gap.Fjord.lark
+#check @MIPStar.Connes.Phase3Gap.Fjord.quill
+#check @MIPStar.Connes.Phase3Gap.Fjord.ten
+#check @MIPStar.Connes.Phase3Gap.Fjord.eleven
+#check @MIPStar.Connes.Phase3Gap.Fjord.thirteen
+#check @MIPStar.Connes.Phase3Gap.Fjord.fourteen
+#check @MIPStar.Connes.Phase3Gap.Fjord.seventeen
+#check @MIPStar.Connes.Phase3Gap.Fjord.wing
+#check @MIPStar.Connes.Phase3Gap.Fjord.rectangle
+#check @MIPStar.Connes.Phase3Gap.Fjord.nest
+#check @MIPStar.Connes.Phase3Gap.Fjord.five
+#check @MIPStar.Connes.Phase3Gap.Fjord.four
+#check @MIPStar.Connes.Phase3Gap.Fjord.woven
+#check @MIPStar.Connes.Phase3Gap.Fjord.loom
+#check @MIPStar.Connes.Phase3Gap.Fjord.bay
+#check @MIPStar.Connes.Phase3Gap.Fjord.twill
+#check @MIPStar.Connes.Phase3Gap.Fjord.kestrel
+#check @MIPStar.Connes.Phase3Gap.Fjord.jet
+#check @MIPStar.Connes.Phase3Gap.Fjord.drake
+#check @MIPStar.Connes.Phase3Gap.Fjord.spur
+#check @MIPStar.Connes.Phase3Gap.Fjord.merlin
+#check @MIPStar.Connes.Phase3Gap.Fjord.cygnet
+#check @MIPStar.Connes.Phase3Gap.Fjord.quayfive
+#check @MIPStar.Connes.Phase3Gap.Fjord.quaysix
+#check @MIPStar.Connes.Phase3Gap.Fjord.quayseven
+#check @MIPStar.Connes.Phase3Gap.Fjord.quayeight
+#check @MIPStar.Connes.Phase3Gap.Fjord.quaynine
+#check @MIPStar.Connes.Phase3Gap.Fjord.dockeleven
+#check @MIPStar.Connes.Phase3Gap.Fjord.docktwelve
+#check @MIPStar.Connes.Phase3Gap.Fjord.dockfourteen
+#check @MIPStar.Connes.Phase3Gap.Fjord.docksixteen
+#check @MIPStar.Connes.Phase3Gap.Fjord.dockeighteen
+#check @MIPStar.Connes.Phase3Gap.Fjord.docktwentyfour
+#check @MIPStar.Connes.Phase3Gap.Fjord.dockthirtytwo
+#check @MIPStar.Connes.Phase3Gap.Fjord.twine
+#check @MIPStar.Connes.Phase3Gap.Fjord.taper
+#check @MIPStar.Connes.Phase3Gap.Fjord.harp
+#check @MIPStar.Connes.Phase3Gap.Fjord.binaryBalanced
+#check @MIPStar.Connes.Phase3Gap.Fjord.binaryNarrow
+#check @MIPStar.Connes.Phase3Gap.Fjord.skiff
+#check @MIPStar.Connes.Phase3Gap.Fjord.sloop
+#check @MIPStar.Connes.Phase3Gap.Fjord.plum
+#check @MIPStar.Connes.Phase3Gap.Fjord.plumGrid
+#check @MIPStar.Connes.Phase3Gap.Fjord.irisRoute
+#check @MIPStar.Connes.Phase3Gap.Fjord.iris
+#check @MIPStar.Connes.Phase3Gap.Fjord.nacre
+#check @MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
+#check @MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow
+#check @MIPStar.Connes.Phase3Gap.Fjord.hex
+#check @MIPStar.Connes.Phase3Gap.Fjord.sept
+#check @MIPStar.Connes.Phase3Gap.Fjord.oct
+#check @MIPStar.Connes.Phase3Gap.Fjord.braidfive
+#check @MIPStar.Connes.Phase3Gap.Fjord.braidsix
+#check @MIPStar.Connes.Phase3Gap.Fjord.braidseven
+#check @MIPStar.Connes.Phase3Gap.Fjord.braidnine
+#check @MIPStar.Connes.Phase3Gap.Fjord.pine
+#check @MIPStar.Connes.Phase3Gap.Fjord.elm
+#check @MIPStar.Connes.Phase3Gap.Fjord.oak
+#check @MIPStar.Connes.Phase3Gap.Fjord.aspen
+#check @MIPStar.Connes.Phase3Gap.Fjord.ash
+#check @MIPStar.Connes.Phase3Gap.Fjord.maple
+#check @MIPStar.Connes.Phase3Gap.Fjord.cedar
+#check @MIPStar.Connes.Phase3Gap.Fjord.fir
+#check @MIPStar.Connes.Phase3Gap.Fjord.spruce
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainFold
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainBraid
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainSaber
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainEqual
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainLeft
+#check @MIPStar.Connes.Phase3Gap.Fjord.plainRight
 #check @MIPStar.Connes.Phase3Small.Half.uniform
 #check @MIPStar.Connes.Phase3Small.Foil.uniform
 #check @MIPStar.Connes.Phase3Small.Knot.uniform
@@ -267,6 +288,8 @@ set_option pp.fullNames true
 #check @MIPStar.Connes.Phase3Small.Kestrel.uniform
 #check @MIPStar.Connes.Phase3Small.Merlin.uniform
 #check @MIPStar.Connes.Phase3Small.Cygnet.uniform
+#check @MIPStar.Connes.Phase3Small.Skiff.uniform
+#check @MIPStar.Connes.Phase3Small.Sloop.uniform
 #check @MIPStar.Connes.Phase3Gap.Four.unit_weights
 #check @MIPStar.Connes.Phase3Gap.Five.unit_weights
 #check @MIPStar.Connes.Phase3Gap.Hex.unit_weights
@@ -305,6 +328,7 @@ set_option pp.fullNames true
 #check @MIPStar.Connes.Phase3Gap.Fir.unit_weights
 #check @MIPStar.Connes.Phase3Gap.Spruce.unit_weights
 #check @MIPStar.Connes.Phase3Wing.Nest.unit_weights
+#check @MIPStar.Connes.Phase3Wing.PlumGrid.unit_weights
 
 #print MIPStar.Connes.Duo.Result
 #print MIPStar.Connes.Phase3Gap.Five.Result
@@ -313,8 +337,12 @@ set_option pp.fullNames true
 #print MIPStar.Connes.Tradeoff.SingleRect.Result
 #print MIPStar.Connes.Phase3Weft.Result
 #print MIPStar.Connes.Phase3Wing.RectResult
+#print MIPStar.Connes.Phase3Wing.Plum.Result
+#print MIPStar.Connes.Phase3Wing.PlumGrid.Result
+#print MIPStar.Connes.Phase3Wing.Iris.Result
 #print MIPStar.Connes.Phase3Wing.Harp.Result
 #print MIPStar.Connes.Phase3Wing.Lace.Result
+#print MIPStar.Connes.Phase3Gap.FlintBinary.Result
 #print MIPStar.Connes.Phase3Gap.Binary.Result
 #print MIPStar.Connes.Phase3Wing.Nest.Result
 
@@ -354,6 +382,8 @@ private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
 #eval verify "Kestrel" "Kestrel" Phase3Small.Kestrel.small
 #eval verify "Merlin" "Merlin" Phase3Small.Merlin.small
 #eval verify "Cygnet" "Cygnet" Phase3Small.Cygnet.small
+#eval verify "Skiff" "Skiff" Phase3Small.Skiff.small
+#eval verify "Sloop" "Sloop" Phase3Small.Sloop.small
 #eval verify "Four" "Four" Phase3Gap.Four.small
 #eval verify "Five" "Five" Phase3Gap.Five.small
 #eval verify "Hex" "Hex" Phase3Gap.Hex.small
@@ -392,6 +422,7 @@ private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
 #eval verify "Fir" "Fir" Phase3Gap.Fir.small
 #eval verify "Spruce" "Spruce" Phase3Gap.Spruce.small
 #eval verify "Nest" "nest" Phase3Wing.Nest.game
+#eval verify "PlumGrid" "plumgrid" Phase3Wing.PlumGrid.game
 #eval verify "First" "First" Double.First.small
 #eval verify "Borrow" "Borrow" Shard.Borrow.small
 #eval verify "SaberCase" "SaberCase" Shard.SaberCase.small
@@ -409,6 +440,12 @@ private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
 #eval verify "Equal" "Equal" Weft.Equal.board.game
 #eval verify "SaberLeft" "SaberLeft" Tradeoff.Saber39x40.board.game
 #eval verify "SaberRight" "SaberRight" Saber.Balance.board.game
+#eval verify "IrisRoute" "irisroute" Phase3Wing.IrisRoute.game
+#eval verify "Plum" "plum" Phase3Wing.Plum.smaller
+#eval verify "Iris" "iris" Phase3Wing.Iris.smaller
+#eval verify "Nacre" "nacre" Phase3Wing.Nacre.game
+#eval verify "SilicaBalanced" "silicabalanced" Phase3Wing.Silica.balanced
+#eval verify "SilicaThin" "silicathin" Phase3Wing.Silica.thin
 #eval verify "Harp" "harp" Phase3Wing.Harp.game
 #eval verify "Twine" "twine" Twine.Short.game
 #eval verify "Taper" "taper" Taper.Line.game

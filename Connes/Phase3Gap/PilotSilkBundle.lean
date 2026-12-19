@@ -1,0 +1,72 @@
+import Connes.Phase3Gap.SilkBundle
+import Connes.Phase3Gap.PilotBundle
+
+namespace MIPStar.Connes.Phase3Gap
+open Square Crown Tradeoff
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 32768
+namespace BraidFive
+
+theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
+    (pc : 8 ≤ C) (hb : ((5:ℕ):ℝ)*((5:ℕ):ℝ)*(Phase3Wing.Heddle.Bundle.fee 0*C)^2 ≤ (2:ℝ)^b) :
+    Bundle.Result small 5 5 40 40 (2*i+b) := by
+  obtain ⟨G,_,⟨v⟩⟩ := Braid.solution
+  have hg := Double.transfer Weft.Equal.valid v.base.nontrivial v.base.involution
+    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
+  exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
+    (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
+    Weft.Equal.valid once read pc hb
+
+#print axioms fixed
+
+end BraidFive
+
+namespace BraidSix
+
+theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
+    (pc : 8 ≤ C) (hb : ((6:ℕ):ℝ)*((6:ℕ):ℝ)*(Phase3Wing.Heddle.Bundle.fee 0*C)^2 ≤ (2:ℝ)^b) :
+    Bundle.Result small 6 6 31 31 (2*i+b) := by
+  obtain ⟨G,_,⟨v⟩⟩ := Braid.solution
+  have hg := Double.transfer Weft.Equal.valid v.base.nontrivial v.base.involution
+    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
+  exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
+    (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
+    Weft.Equal.valid once read pc hb
+
+#print axioms fixed
+
+end BraidSix
+
+namespace BraidSeven
+
+theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
+    (pc : 8 ≤ C) (hb : ((7:ℕ):ℝ)*((7:ℕ):ℝ)*(Phase3Wing.Heddle.Bundle.fee 0*C)^2 ≤ (2:ℝ)^b) :
+    Bundle.Result small 7 7 28 28 (2*i+b) := by
+  obtain ⟨G,_,⟨v⟩⟩ := Braid.solution
+  have hg := Double.transfer Weft.Equal.valid v.base.nontrivial v.base.involution
+    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
+  exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
+    (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
+    Weft.Equal.valid once read pc hb
+
+#print axioms fixed
+
+end BraidSeven
+
+namespace BraidNine
+
+theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
+    (pc : 8 ≤ C) (hb : ((9:ℕ):ℝ)*((9:ℕ):ℝ)*(Phase3Wing.Heddle.Bundle.fee 0*C)^2 ≤ (2:ℝ)^b) :
+    Bundle.Result small 9 9 25 25 (2*i+b) := by
+  obtain ⟨G,_,⟨v⟩⟩ := Braid.solution
+  have hg := Double.transfer Weft.Equal.valid v.base.nontrivial v.base.involution
+    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
+  exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
+    (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
+    Weft.Equal.valid once read pc hb
+
+#print axioms fixed
+
+end BraidNine
+
+end MIPStar.Connes.Phase3Gap
