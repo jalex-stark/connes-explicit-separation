@@ -1,0 +1,104 @@
+import Connes.Phase3Obstruction.BriskTip
+
+/-! Evaluate the new panel and shear prices as in CentralRate. -/
+namespace MIPStar.Connes.Phase3Obstruction.Brisk
+open Model (rateLamp boundLamp pathSmall pathPos potTrack potBlocks probeBudget reduced)
+open Central.Exchange (Combo combo)
+open AltPort Crown Weighted Hinge Accel FiveSharp Finset
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
+set_option maxHeartbeats 580000
+set_option maxRecDepth 12000
+noncomputable section
+variable {d n k i : ℕ} [NeZero d] {X D : CMatrix d} {B : Base d} {ε L θ : ℝ}
+
+
+def baseCost (B : Base d) (n : ℕ) (X : CMatrix d) : ℝ :=
+  (∑ i : Fin 3, Aggregate.factor (.inl i) * Aggregate.slotPrice B n (.inl i) X) +
+    4/25 * (∑ i : Fin 4, Aggregate.slotPrice B n (.inr (.inl i)) X) +
+    Aggregate.slotPrice B n (.inr (.inr 1)) X
+
+theorem sumEq (B : Base d) (n : ℕ) (X : CMatrix d) :
+    first B n X + last B n X = baseCost B n X + 2/9 * Credit.localChecks B n X := by
+  rw [firstEq,lastEq,baseCost]
+  ring
+
+theorem plainInvoice (u : Raw B D ε)
+    (h : ∀ j : Track n, Combo D (track B j X) L)
+    (g : ∀ j t, Combo D (probeAt B n 0 j t X) L) :
+    baseCost B n X ≤
+      (n+1:ℝ)*(1/576*Central.Exchange.shearRate ε L + (1/64+1)*rateLamp ε L) +
+        ((n/2:ℕ):ℝ)*(16/25*rateLamp ε L) + rateTip ε L := by
+  have l (j : Fin 3) : Aggregate.slotPrice B n (.inl j) X ≤
+      (n+1:ℝ)*(if j = 0 then Central.Exchange.shearRate ε L else rateLamp ε L) := by
+    rw [Aggregate.slotLane]
+    apply le_trans (b:=∑ _t : Fin (n+1), if j = 0 then Central.Exchange.shearRate ε L else rateLamp ε L)
+    · apply sum_le_sum
+      intro t _
+      rw [Aggregate.lanePrice]
+      split
+      · exact Central.Exchange.shearBound u (h (j,t))
+      · exact boundLamp u (h (j,t))
+    · simp
+  have m : (∑ j : Fin 4, Aggregate.slotPrice B n (.inr (.inl j)) X) ≤
+      4*(((n/2:ℕ):ℝ)*rateLamp ε L) := by
+    apply le_trans (b:=∑ _j : Fin 4, ∑ _t : Fin (n/2), rateLamp ε L)
+    · apply sum_le_sum
+      intro j _
+      rw [Aggregate.slotMove]
+      exact sum_le_sum fun t _ => boundLamp u (g j (Aggregate.halfTime n t))
+    · simp
+  have t (j : Fin 2) : Aggregate.slotPrice B n (.inr (.inr j)) X ≤ rateTip ε L := by
+    rw [Aggregate.slotTip]
+    exact boundTip u (h (0,tipTime n j)).1
+  unfold baseCost
+  have l₀ := l 0
+  have l₁ := l 1
+  have l₂ := l 2
+  norm_num only [if_true,if_pos rfl,if_neg (by decide : (1 : Fin 3) ≠ 0),
+    if_neg (by decide : (2 : Fin 3) ≠ 0)] at l₀ l₁ l₂
+  have s₃ (f : Fin 3 → ℝ) : ∑ j, f j = f 0 + (f 1 + f 2) := by
+    simp only [Fin.sum_univ_succ,Finset.univ_eq_empty,sum_empty,add_zero]; rfl
+  rw [s₃]
+  norm_num only [Aggregate.factor,if_true,if_pos rfl,if_neg (by decide : (1:Fin 3) ≠ 0),
+    if_neg (by decide : (2:Fin 3) ≠ 0),if_neg (by decide : (2:Fin 3) ≠ 1),
+    if_neg (by decide : (1:Fin 2) ≠ 0)]
+  linarith only [l₀,l₁,l₂,m,t 1]
+
+theorem plainUnit (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (hi : i ≤ k) (n : ℕ) :
+    baseCost B n ((Weighted.block B n ^ i) (D^2)) ≤
+      (n+1:ℝ)*(1/576*Central.Exchange.shearRate (2*θ) (reduced n k * θ^2) + (1/64+1)*rateLamp (2*θ) (reduced n k * θ^2)) +
+        ((n/2:ℕ):ℝ)*(16/25*rateLamp (2*θ) (reduced n k * θ^2)) +
+        rateTip (2*θ) (reduced n k * θ^2) := by
+  have m := mul_le_mul_of_nonneg_left (pathSmall u n)
+    (show (0:ℝ) ≤ 101/100*k+1 by positivity)
+  have p := pathPos B D n
+  apply plainInvoice u
+  · intro j
+    have a := (mixed_track B j).mul ((mixed_block B n).pow i)
+    apply combo a hd
+    rw [Module.End.mul_apply]
+    unfold reduced
+    linarith only [potTrack B D ((Weighted.block B n ^ i) D) j,potBlocks B D n i,m,
+      mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hi) p,
+      mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) p,sq_nonneg θ]
+  · intro j t
+    have ht : disp (out B j) D ≤ 7*(2*θ) := by rw [out,disp_inv]; exact u.moveG _
+    rw [probeAt,pow_zero,Module.End.mul_apply,Module.End.mul_apply,Module.End.one_apply]
+    apply combo (mixed_probe B n i j t) hd
+    unfold reduced
+    linarith only [probeBudget hi B D j t,m,pow_le_pow_left₀ (disp_pos _ _) ht 2]
+
+def netNode (n k : ℕ) : ℝ :=
+  (n+1:ℝ)*(1/576*Central.Exchange.shearRate 2 (reduced n k) + (1/64+1)*rateLamp 2 (reduced n k)) +
+        ((n/2:ℕ):ℝ)*(16/25*rateLamp 2 (reduced n k)) +
+    rateTip 2 (reduced n k)
+
+theorem netRate (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (hi : i ≤ k) (n : ℕ) :
+    baseCost B n ((Weighted.block B n ^ i) (D^2)) ≤ netNode n k * θ^2 := by
+  apply (plainUnit u hd hi n).trans_eq
+  unfold netNode Central.Exchange.shearRate rateLamp rateTip
+  ring
+
+#print axioms netRate
+end
+end MIPStar.Connes.Phase3Obstruction.Brisk
