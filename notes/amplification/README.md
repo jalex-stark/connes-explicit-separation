@@ -6,6 +6,6 @@ These PDFs are paper arguments by an AI agent (Codex, "Astra"), internally audit
 |---|---|
 | `subspace.pdf` ("Subspace inspection for comparison games", 18 pp.) | 31-bit construction: independent uniform 31-bit questions per player, commuting value 1, finite value ≤ 0.495 (answers < 2^10393 bits) or ≤ 0.4999 (answers < 2^993 bits); fixed-width amplification (Section 8). |
 | `amplification.pdf` ("Short questions for a commuting-perfect game", 30 pp.) | 121-bit alternative with smaller answers (< 2^625 bits). |
-| `communication.pdf` ("Four messages at half gap", 60 pp.) | Total-communication bounds (both questions and answers, both players); current smallest paper bound 14,533,858 bits ≈ 1.82 MB for finite value < 0.499978. |
+| `communication.pdf` ("Four messages at half gap", 60 pp.) | Total-communication bounds (both questions and answers, both players); current smallest paper bound 13,467,400 bits ≈ 1.68 MB for finite value < 0.499942 (earlier: 14,533,858 bits ≈ 1.82 MB). |
 
 See the main README section "UNVERIFIED: amplification to gap 1/2".
