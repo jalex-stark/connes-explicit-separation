@@ -2,7 +2,7 @@
 
 **Draft. AI-written. Not peer reviewed. No human has checked the mathematics. See the scope of the checks below.**
 
-This repository holds a draft paper and the Lean 4 formalization behind it. The [main theorem](Connes/DoubleGames.lean), [companion theorem](Connes/Clip57.lean) and [seven Appendix B games](Connes/Tradeoff) all build with `lake build`. The [paper](paper/PAPER.md) states the original exponents. This tree also proves [stronger bounds for the same tables](#what-the-proofs-establish).
+This repository holds a draft paper and the Lean 4 formalization behind it. The [main theorem](Connes/DoubleGames.lean), [companion theorem](Connes/Clip57.lean) and [seven Appendix B games](Connes/Tradeoff) all build with `lake build`. The [paper](paper/PAPER.md) states the original exponents in its prose. This tree also proves [stronger bounds for the same tables](#what-the-proofs-establish): for the main game, **b = 294** (`Phase3Gap.July.paper`) and, by a further agent, **b = 288** (`AgyGap.AgyDouble.paper`). The prose proof supports only b = 590; the sharper exponents are Lean-only.
 
 ## The claim, and how it compares
 
@@ -11,12 +11,12 @@ Two explicit two-player nonlocal games, each with commuting-operator value exact
 | | Questions | Answers | Finite-dimensional value | Status of the Lean proof |
 |---|---|---|---|---|
 | Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Audited by a second AI before dependency reduction. The reduced proof was rebuilt from a fresh clone.** |
-| Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−590 | **Rebuilt from a fresh clone using the reduced interface. Independent audit remains open.** |
+| Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−294 (Lean; the prose proof gives 2^−590; a further Lean theorem gives 2^−288) | **Built with standard axioms only. Not independently audited.** The 590 theorem was rebuilt from a fresh clone; the 294 and 288 theorems were built incrementally in this tree (see below). |
 
 Either is an explicit witness that C_qa ≠ C_qc. The comparison below is in the same quantity and the same model throughout (commuting value 1; bound on the supremum over finite-dimensional strategies, equivalently over C_qa).
 
 - **Ji, Natarajan, Vidick, Wright, Yuen** (MIP* = RE, arXiv:2001.04383) proved the separation first, with a constant gap (value ≤ 1/2), by a game that is not explicit in any practical sense.
-- **Gao, Yu, Zhi** (arXiv:2610.10248) gave the smallest previous explicit game with a stated gap that we know of: a binary linear system game with 1,417,152 × 1,889,684 questions, 8 × 2 answers and 1 − ω_q ≥ 2^−2^50003, formalized in Lean by them. The audited game `C` has fewer questions (150 × 86), smaller answer sets (3 × 2) and a gap exponent of 1,235 in place of 2^50003. The unaudited game `D` has 3 × 3 questions, which its Lean theorem says is minimal on each side, and exponent 590, but larger answer sets (61 × 58).
+- **Gao, Yu, Zhi** (arXiv:2610.10248) gave the smallest previous explicit game with a stated gap that we know of: a binary linear system game with 1,417,152 × 1,889,684 questions, 8 × 2 answers and 1 − ω_q ≥ 2^−2^50003, formalized in Lean by them. The audited game `C` has fewer questions (150 × 86), smaller answer sets (3 × 2) and a gap exponent of 1,235 in place of 2^50003. The unaudited game `D` has 3 × 3 questions, which its Lean theorem says is minimal on each side, and gap 2^−294 in Lean (2^−590 in the prose) against Gao–Yu–Zhi's 1,417,152 × 1,889,684 questions, 8 × 2 answers and 2^−2^50003, but larger answer sets (61 × 58).
 - **Gao, Yu, Zhi** (arXiv:2612.09484) separate synchronous correlations with 8 questions and 2 answers and prove equality at 4 questions. That is not a perfect game and has no numerical gap; it covers a regime (synchronous, two answers) that our games do not.
 - **Wang, Zhi** (arXiv:2610.01536) give a degree-72 polynomial in six variables whose trace is ≥ 3/4 on matrices and −1 in a group von Neumann algebra, with approximation threshold 2^−2^55226. It is a statement about traces, not a game.
 - **Coladangelo, Stark** (arXiv:1804.05116) separated C_q from C_qs with question sets of sizes 4 and 5 and three answers. That is a different, lower level of the hierarchy.
@@ -35,20 +35,46 @@ The names in this section have prefix `MIPStar.Connes.`. Read the [definitions o
 * [Clip57.separation](Connes/Clip57.lean) proves the value statements for the companion game. `Clip57.sizes` proves the dimensions and **at most** 424 weights. Executing the definition gives 424 weights summing to 424 and 1,546 winning tuples. An AI reviewer audited this theorem and the definitions it uses before the third-party code was reduced. The original 865-module audit log was not retained. The [earlier build](logs/fresh-clone-build.log) and [check](logs/fresh-clone-check.log) document a subsequent reduced, companion-only build.
 * The [Appendix B proofs](Connes/Tradeoff) use [Skew.no](Connes/SkewSwing.lean) at tolerance 2⁻¹⁹⁶. There is also a stronger bound at the same game definitions, using [Carry.no](Connes/CarryGames.lean) at 2⁻¹⁹². See [Carry.paper](Connes/CarryGames.lean) for the main game and [CarryTrade](Connes/CarryTrade.lean) for the other seven.
 
-Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. The last two columns give theorem names, with the usual prefix `MIPStar.Connes.`.
+Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. "Carry" is `Carry.*` in [CarryGames.lean](Connes/CarryGames.lean) / [CarryTrade.lean](Connes/CarryTrade.lean); "July" is [Phase3Gap/July.lean](Connes/Phase3Gap/July.lean) (Astra); "Agy" is [AgyGap/Wave1.lean](Connes/AgyGap/Wave1.lean), with [AgyGap/AgyDouble.lean](Connes/AgyGap/AgyDouble.lean) for the main game (a Gemini-based agent, "agy"). Theorem names have the prefix `MIPStar.Connes.`. Only the paper exponents have prose proofs.
 
-| Questions | Answers | Paper b | Carry b | Paper theorem | Stronger theorem |
-|---|---|---:|---:|---|---|
-| 3 × 3 | 61 × 58 | 590 | 562 | [Double.First.closed](Connes/DoubleGames.lean) | `Carry.paper` |
-| 3 × 3 | 58 × 55 | 620 | 612 | [Tradeoff.Shard55.closed](Connes/Tradeoff/Shard55.lean) | `Carry.other` |
-| 10 × 10 | 16 × 16 | 591 | 583 | [Tradeoff.Single10.closed](Connes/Tradeoff/Single10.lean) | `Carry.ten` |
-| 11 × 11 | 16 × 16 | 541 | 533 | [Tradeoff.Single11.closed](Connes/Tradeoff/Single11.lean) | `Carry.eleven` |
-| 13 × 8 | 16 × 16 | 579 | 571 | [Tradeoff.Single13x8.closed](Connes/Tradeoff/Single13x8.lean) | `Carry.thirteen` |
-| 14 × 8 | 16 × 16 | 529 | 521 | [Tradeoff.Single14x8.closed](Connes/Tradeoff/Single14x8.lean) | `Carry.fourteen` |
-| 17 × 12 | 16 × 16 | 492 | 484 | [Tradeoff.Single17x12.closed](Connes/Tradeoff/Single17x12.lean) | `Carry.seventeen` |
-| 13 × 16 | 16 × 8 | 796 | 788 | [Tradeoff.SingleWing.closed](Connes/Tradeoff/SingleWing.lean) | `Carry.singleWing` |
+| Questions | Answers | Paper b | Carry b | July b | Agy b | Paper theorem |
+|---|---|---:|---:|---:|---:|---|
+| 3 × 3 | 61 × 58 | 590 | 562 | 294 | **288** (Wave1: 289) | [Double.First.closed](Connes/DoubleGames.lean) |
+| 3 × 3 | 58 × 55 | 620 | 612 | 340 | **334** | [Tradeoff.Shard55.closed](Connes/Tradeoff/Shard55.lean) |
+| 10 × 10 | 16 × 16 | 591 | 583 | 307 | **301** | [Tradeoff.Single10.closed](Connes/Tradeoff/Single10.lean) |
+| 11 × 11 | 16 × 16 | 541 | 533 | 288 | **282** | [Tradeoff.Single11.closed](Connes/Tradeoff/Single11.lean) |
+| 13 × 8 | 16 × 16 | 579 | 571 | 307 | **301** | [Tradeoff.Single13x8.closed](Connes/Tradeoff/Single13x8.lean) |
+| 14 × 8 | 16 × 16 | 529 | 521 | 288 | **282** | [Tradeoff.Single14x8.closed](Connes/Tradeoff/Single14x8.lean) |
+| 17 × 12 | 16 × 16 | 492 | 484 | 285 | **279** | [Tradeoff.Single17x12.closed](Connes/Tradeoff/Single17x12.lean) |
+| 13 × 16 | 16 × 8 | 796 | 788 | 349 | **343** | [Tradeoff.SingleWing.closed](Connes/Tradeoff/SingleWing.lean) |
+
+### Further games (Lean only, no prose, not audited)
+
+`July.lean` and `AgyGap/Wave1.lean` each prove about 100 game statements; the files list them all. A selection from `AgyGap.Wave1` (perfect games: commuting value exactly 1 unless noted):
+
+| Theorem | Questions | Answers | b |
+|---|---|---|---:|
+| `Wave1.tern` | 3 × 3 | 50 × 46 | 290 |
+| `Wave1.kite` / `plover` / `murre` | 3 × 3 | 49 × 49 / 49 × 48 / 50 × 45 | 292 |
+| `Wave1.plainFold` (`Fold65` table, 238 unit-weight question pairs) | 65 × 45 | 4 × 4 | 261 |
+| `Wave1.dockthirtytwo` | 32 × 32 | 8 × 8 | 316 |
+| `Wave1.spinelBalanced` | 92 × 92 | 2 × 2 | 330 — **not a perfect game**: coValue = 4997/5256 and qValue ≤ 4997/5256 − (65/22348512)·2⁻³³⁰ |
+| `Wave1.spinelThin` | 126 × 60 | 2 × 2 | 330 — not perfect: coValue = 4037/4200, qValue ≤ 4037/4200 − (13/3425520)·2⁻³³⁰ |
+
+Spinel gives binary-answer separations of the values but not a perfect commuting correlation outside C_qa in the sense of the main game.
+
+**Build status of the ported modules.** `Phase3Gap.July`, `AgyGap.Wave1`, `AgyGap.AgyDouble` and their dependencies (about 420 modules, copied from the development tree with import paths adjusted) were built with `lake build` in this tree; see [logs/agygap-port.log](logs/agygap-port.log) for the axiom reports. They have not been part of a fresh-clone build or of the replay checks below.
 
 The checks below are mechanical. Independent review of the main game, Appendix B and the stronger bounds remains open.
+
+## UNVERIFIED: amplification to gap 1/2 (paper claims, not formally verified)
+
+**Nothing in this section is formally verified or human-reviewed.** These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-19:
+
+* **Question bits.** A game with independent uniform questions of **31 bits per player**, a deterministic predicate, commuting value 1 and finite-dimensional value **≤ 0.495** (answers fewer than 2^10393 bits), or **≤ 0.4999** with answers fewer than 2^993 bits via a capped power. Lower bound: at least **3 question bits** per player (log₂ 7 unrounded) for any game with commuting value 1 and finite value ≤ 1/2. Exact minimum open.
+* **Total communication** (both questions and both answers, both players). Smallest current paper bound: **14,533,858 bits ≈ 1.82 MB** (each message padded to whole bytes) for finite value < 0.499978, by a two-step "one-parameter directions" construction. An earlier construction, a three-stage repetition schedule of **47 × 179 × 3** from the base game, gives **463,089,040 bits ≈ 58 MB** for finite value < 0.499985. A bound below 1 MB is open.
+
+Context: cubic bounds for entangled parallel repetition have been announced (OpenAI, "Ten Advances"; ECCC TR26-199; arXiv:2610.21410). They are **unrefereed**, and the constructions above do not rely on them.
 
 ## Rebuilding
 
