@@ -39,3 +39,28 @@ point are counted in the full closure.
 ## Commits, remaining candidates and final checks
 
 Pending. Checks will include both complete printed outputs and an axiom audit.
+
+### Checkpoint at 23:30 UTC
+
+* `49ae2f7` records the inventory. Smoke build `1220-d182` passed
+  (`Connes.Dinur.BridgeFourier.Average`). Fresh baseline job `1220-26de` is
+  running from `.local/astra/base`. Both timed builds use nine threads,
+  the same local copy of the nine pinned dependencies and no project
+  build products. Build time excludes the two check scripts.
+* `6df88dc` removed ten unneeded modules and five imports from Headlines.
+  These cover two older charge tables, terminal laws, allocation and endpoint
+  proofs, and unused ramp moments. No other target imported them.
+* `9f09f8d` kept the folded Meridian proof in AgyTicket for its sole importer,
+  Dinur.SignalTicket, dropping two other profiles and the unused Ticket
+  variant. The original Dinur ticket construction is untouched.
+* `5316069` replaced all four stored root tables with one checked Newton
+  recurrence, eliminating 4,439 lines net. The two auxiliary lower bounds
+  are unchanged. The new calculation sets the integer scale to 10⁹, checks
+  each proposed root by squaring, and propagates the final iterate by
+  monotonicity. Job `1220-23b0` built CurveStep, CurveResult and ProductRoots
+  in 3.2, 15 and 5.8 seconds respectively (module durations). The seven
+  original modules sum to 172.8 seconds in the older port log. These sums
+  are diagnostics only, not measurements of the end-to-end speedup.
+* Current union 3,342 modules, 301,218 lines, 13,378,569 bytes. GapFormal
+  alone 1,335 modules, 95,695 lines, 4,040,169 bytes. Next, audit proof
+  reachability and break the 886-module chain of imports.
