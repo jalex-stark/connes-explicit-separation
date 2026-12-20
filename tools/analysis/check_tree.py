@@ -9,7 +9,13 @@ import argparse
 import re
 
 ROOT = Path(__file__).resolve().parents[2]
-ROOTS = ("Connes.Clip57", "Connes.DoubleGames", "Connes.CarryTrade")
+ROOTS = (
+    "Connes.Clip57",
+    "Connes.DoubleGames",
+    "Connes.CarryTrade",
+    "Connes.Phase3Gap.Fjord",
+    "Connes.LowerBd.Bits",
+)
 PREFIXES = ("Connes", "LeanMipstar", "GaoYuZhi", "Support")
 PORT = ROOT / "third_party" / "gao-yu-zhi"
 IMPORT = re.compile(r"^(?:public )?import ([\w.]+)\s*(?:--.*)?$", re.M)

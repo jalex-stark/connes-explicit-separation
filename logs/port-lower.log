@@ -1,0 +1,131 @@
+[heavy] job 1220-03fc started (12 GB, 3 cores)
+Fresh worktree at d2d34bf plus the new lower bounds. No project build products. Only pinned dependencies and their caches copied locally.
+Sun Dec 20 18:31:37 UTC 2026
+mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+plausible 55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3
+LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843
+importGraph 85b59af46828c029a9168f2f9c35119bd0721e6e
+proofwidgets be3b2e63b1bbf496c478cef98b86972a37c1417d
+aesop f642a64c76df8ba9cb53dba3b919425a0c2aeaf1
+Qq b8f98e9087e02c8553945a2c5abf07cec8e798c3
+batteries 495c008c3e3f4fb4256ff5582ddb3abf3198026f
+Cli 4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e
+LEAN_NUM_THREADS=3
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+$ lake build Connes.LowerBd.Bits
+✔ [8026/8055] Built LeanMipstar.Game.Defs (33s)
+⚠ [8027/8055] Built LeanMipstar.Game.Basic (8.4s)
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8028/8055] Built Connes.LowerBd.FiveWords (5.5s)
+✔ [8029/8055] Built Connes.LowerBd.Forms (9.3s)
+✔ [8030/8055] Built Connes.LowerBd.FiveTable (5.7s)
+✔ [8031/8055] Built Connes.LowerBd.FiveForm (5.8s)
+✔ [8032/8055] Built Connes.LowerBd.Square (6.3s)
+✔ [8033/8055] Built Connes.LowerBd.FiveCheck (5.9s)
+✔ [8034/8055] Built Connes.LowerBd.Three (7.1s)
+✔ [8035/8055] Built Connes.LowerBd.FiveSigns (5.1s)
+✔ [8036/8055] Built Connes.LowerBd.Signs (6.4s)
+✔ [8037/8055] Built Connes.LowerBd.FiveData (6.9s)
+✔ [8038/8055] Built Connes.LowerBd.Cover (6.7s)
+✔ [8039/8055] Built Connes.LowerBd.FiveDilation (6.7s)
+✔ [8040/8055] Built Connes.LowerBd.FiveCosets (5.4s)
+✔ [8041/8055] Built Connes.LowerBd.Moments (6.0s)
+✔ [8042/8055] Built Connes.LowerBd.FiveBlocks (5.6s)
+✔ [8043/8055] Built Connes.LowerBd.Games (6.1s)
+✔ [8044/8055] Built Connes.LowerBd.Detector (6.2s)
+✔ [8045/8055] Built Connes.LowerBd.Rows (6.3s)
+✔ [8046/8055] Built Connes.LowerBd.FourBound (5.8s)
+✔ [8047/8055] Built Connes.LowerBd.Ternary (5.5s)
+✔ [8048/8055] Built Connes.LowerBd.Viable (5.6s)
+✔ [8049/8055] Built Connes.LowerBd.Four (5.9s)
+✔ [8050/8055] Built Connes.LowerBd.Pair (5.3s)
+✔ [8051/8055] Built Connes.LowerBd.FiveTrees (109s)
+✔ [8052/8055] Built Connes.LowerBd.FiveCert (7.1s)
+✔ [8053/8055] Built Connes.LowerBd.FiveExperiment (5.9s)
+✔ [8054/8055] Built Connes.LowerBd.Five (5.2s)
+✔ [8055/8055] Built Connes.LowerBd.Bits (4.9s)
+Build completed successfully (8055 jobs).
+Sun Dec 20 18:35:14 UTC 2026
+$ lake env lean -j1 -s 65536 CheckLowerBd.lean
+LowerBd.three_needs_four : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)
+LowerBd.binary_needs_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nA ≤ 2 → 6 ≤ C.nX) ∧ (C.nB ≤ 2 → 6 ≤ C.nY)
+LowerBd.three_two_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 2 → 4 ≤ C.nX ∧ 6 ≤ C.nY
+LowerBd.small_answers_questions : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 3 → 4 ≤ C.nX ∧ 4 ≤ C.nY
+LowerBd.total_size : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → 144 ≤ C.nX * C.nY * C.nA * C.nB
+LowerBd.total_bits : ∀ (C : CGame),
+  C.coValue = 1 →
+    C.qValue < 1 → Real.logb 2 144 ≤ Real.logb 2 ↑C.nX + Real.logb 2 ↑C.nY + Real.logb 2 ↑C.nA + Real.logb 2 ↑C.nB
+LowerBd.fixed_bits : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 8 ≤ Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+'MIPStar.LowerBd.three_needs_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.binary_needs_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.three_two_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.small_answers_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sun Dec 20 18:35:32 UTC 2026
+[heavy] job 1220-03fc done: exit 0, peak memory 4.6 GB of 12 GB declared, 1.3 cores on average of 3, 3m55s. Peak was under half of what was declared; declare about 6 GB next time. Averaged 1.3 cores of 3 declared; declare about 3 next time.
