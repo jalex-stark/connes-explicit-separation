@@ -4,6 +4,29 @@
 
 This repository holds a draft paper and the Lean 4 formalization behind it. The [main theorem](Connes/DoubleGames.lean), [companion theorem](Connes/Clip57.lean) and [seven Appendix B games](Connes/Tradeoff) all build with `lake build`. The [paper](paper/PAPER.md) states the original exponents in its prose. This tree also proves [stronger bounds for the same tables](#what-the-proofs-establish): for the main game, **b = 294** (`Phase3Gap.July.paper`) and, by a further agent, **b = 288** (`AgyGap.AgyDouble.paper`). The prose proof supports only b = 590; the sharper exponents are Lean-only.
 
+## What is new
+
+In the author's assessment (priority claims are the author's; corrections welcome):
+
+1. **Minimal questions (lead result).** A perfect commuting-operator strategy separated from all finite-dimensional strategies with **3 × 3 questions**, which is minimal. The closest explicit predecessor we know is Gao–Yu–Zhi (arXiv:2610.10248), with 1,417,152 × 1,889,684 questions. That two questions per player cannot suffice goes back to Gisin–Méthot–Scarani (2006) for ordinary pseudo-telepathy; here the commuting-operator version is proved in Lean ([Binary.necessary](Connes/Binary/Main.lean)).
+2. **Small answers: no priority claimed.** Harris (2023, arXiv:2305.18116, p. 21) gives a graph, not explicit, with χ_qc(G) = 3 < χ_qa(G), hence a separation with 3 answers per player. A 3-versus-2-answer separation follows by a simple reduction: Alice answers a colour; Bob receives a vertex and a proposed colour and answers yes or no; near-perfect consistency lets Bob recover a 3-colour measurement. Our contribution here is an explicit, small, quantitatively separated and machine-checked game: companion game `C` (150 × 86 questions, 3 × 2 answers, in this repo). A smaller 97 × 59-question, 3 × 2-answer game (`Jasper.jasper`, b = 370) is proved in the development tree, not yet in this repo.
+3. **Small bits.** MIP* = RE (§12.3) already gives commuting value 1 against finite-dimensional value ≤ 1/2, and Natarajan–Zhang's constant-question-length hypercompression has unspecified constants. We know of no comparable concrete communication bounds. Ours are below; they come from **separate constructions**, not one game.
+
+| Result | Communication | Status |
+|---|---|---|
+| Gap 1 − 2^−294 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 14.9 bits total | Lean. In this repo the main theorem gives 2^−590; 2^−294 and 2^−288 are verified in the development tree only. Dev-tree games of similar size reach b ≈ 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
+| Finite value ≤ 0.495 | 31 question bits per player, answers unrestricted | Lean theorem `GapFormal.questions31`, proved in the development tree and independently rebuilt 2026-12-19; **not yet in this repo**. |
+| Finite value < 0.5 | 6,657,612 bits ≈ 832,202 bytes total | Paper proof; **Lean formalization in progress, not complete**. |
+| Finite value ≤ 1/2 (best current bound, as of 2026-12-20 ET) | 3,725,248 bits ≈ 465,656 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+
+## Related work
+
+- Gisin, Méthot, Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities* (2006).
+- Ji, Natarajan, Vidick, Wright, Yuen, *MIP* = RE* (arXiv:2001.04383).
+- Natarajan, Zhang, constant-question-length compression / hypercompression for MIP*.
+- Harris, *Universality of graph homomorphism games and the quantum coloring problem* (2023, arXiv:2305.18116).
+- Gao, Yu, Zhi, arXiv:2610.10248 (explicit binary linear system game separation, formalized in Lean) and arXiv:2612.09484 (synchronous separation with 8 questions and 2 answers).
+
 ## The claim, and how it compares
 
 Two explicit two-player nonlocal games, each with commuting-operator value exactly 1 and a proved upper bound on the value over all finite-dimensional tensor-product strategies:
@@ -72,7 +95,7 @@ The checks below are mechanical. Independent review of the main game, Appendix B
 **Nothing in this section is formally verified or human-reviewed.** These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-19:
 
 * **Question bits.** A game with independent uniform questions of **31 bits per player**, a deterministic predicate, commuting value 1 and finite-dimensional value **≤ 0.495** (answers fewer than 2^10393 bits). *This one is now proved in Lean in the development tree, not yet in this repo:* `MIPStar.GapFormal.questions31 : ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000`, standard axioms only, rebuilt from source independently of the authoring agent (2026-12-19). A variant with finite value **≤ 0.4999** and answers fewer than 2^993 bits via a capped power is paper-only. Lower bound: at least **3 question bits** per player (log₂ 7 unrounded) for any game with commuting value 1 and finite value ≤ 1/2. Exact minimum open.
-* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound as of 2026-12-19 20:30 UTC: **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials; not in the copied PDF, which predates it). Earlier bounds that day: 11,372,808 bits ≈ 1.42 MB, 13,467,400 bits ≈ 1.68 MB (the best bound in `notes/amplification/communication.pdf`), 14,533,858 bits ≈ 1.82 MB and 463,089,040 bits ≈ 58 MB. These bounds are still moving. Paper arguments only; Lean covers arithmetic steps conditional on the operator and game reductions.
+* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound as of 2026-12-20 (ET): **3,725,248 bits ≈ 465,656 bytes** (development ledger `Dinur/TOTAL.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); its Lean formalization is in progress and not complete. Earlier bounds: 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
 
 Context: cubic bounds for entangled parallel repetition have been announced (OpenAI, "Ten Advances"; ECCC TR26-199; arXiv:2610.21410). They are **unrefereed**, and the constructions above do not rely on them.
 
