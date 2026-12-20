@@ -1,5 +1,6 @@
 import Connes.GapFormal.SlotPerfect
 import Connes.GapFormal.CurveResult
+import Connes.GapFormal.Schedules
 
 /-! costfirst.tex. The intermediate game on 65,536 independent coordinates. -/
 noncomputable section
