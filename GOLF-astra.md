@@ -86,3 +86,20 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   BeamRun, BeamTransfer, CountMesh, LumenCheck, LumenLimit, LumenRun, Rates}
   unused by the repository roots. These nine files are unchanged and need
   coordination for the repository-wide no-orphans inventory.
+
+### Checkpoint at 23:52 UTC
+
+* The incremental run caught two transitive dependencies. `1c57d3d` imports
+  BridgeJoin.Predicate for Simulate and Samples for WidthLaw. The rerun
+  `1220-6b95` passed both modules, Capped, PackedTable, SecantWidths,
+  TrialWitness and the two product-code targets. ApplyMotion and TwoBudgets
+  had already passed in the first run.
+* `7df722b` shares the correlation, finite and commuting value proofs for
+  the equal and three-fifths mixtures. Both game definitions retain their
+  original formulas. An equality identifies the equal mixture with the
+  general one at weight 1/2. Dropped the separate tensorization argument,
+  which had no users. The current union has 3,300 modules, 296,801 lines
+  and 13,162,440 bytes. GapFormal has 1,302 modules, 92,882 lines and
+  3,913,998 bytes. The public statements and the axiom checks are intact.
+* Testing a replacement of both remaining Bernstein coefficient tables by
+  one determinant proof. The fresh baseline is still running.
