@@ -1,4 +1,5 @@
 import Connes.GapFormal.FactorSchedule
+import Connes.GapFormal.WeightedGame
 import Connes.GapFormal.ProductRoots
 
 /-! PRODUCT_CODE.md §4 and correl.tex, eq:update. The final repetition after the

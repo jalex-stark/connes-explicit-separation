@@ -1,4 +1,4 @@
-import Connes.GapFormal.Correlated
+import Connes.Dinur.Power
 import Connes.Dinur.Rate
 
 /-! Dinur/paper/correl.tex, eq:update. Convert the sharp game recurrence into the
@@ -92,24 +92,4 @@ theorem scale_sequence (p : ℕ → ℝ) {ρ δ : ℝ}
     exact hw.trans_eq (by ring)
   refine ⟨x,d,bounds,hx,init,scale_start bounds hn hb init,?_⟩
   simp only [x,k,min_self]
-
-variable {X Y U V ι κ : Type} [Fintype X] [Fintype Y] [Fintype U] [Fintype V]
-  [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-  [Nonempty U] [Nonempty V] {G : Game X Y U V} {ρ δ : ℝ}
-
-/-- Any positive-score joint strategy has a scaled log-survival process satisfying the exact
-input inequalities of the integer schedule verifier (eq:update). -/
-theorem scaled_process (cmp : Comparison G) (ht : G.total ≠ 0)
-    (hq : G.qValue ≤ 1 - δ) (hd : 0 < δ) (mc : Correlation G ρ)
-    (hr : 0 ≤ ρ) (hu : ρ < 1) (hb : 0 < B) (hg : 2/(1-ρ) ≤ (A:ℝ)/B)
-    (hn : 0 < n) (S : Play n X Y U V ι κ) (hs : 0 < (G.pow n).winProb S.corr) :
-    ∃ x d : ℕ → ℝ, Rate.Bounds A B n x d ∧ Monotone x ∧ x 0 = 0 ∧
-      (M:ℝ) ≤ x 1 ∧ x n = (M:ℝ) * (-Real.log ((G.pow n).winProb S.corr)) / δ := by
-  have h := scale_sequence (chances G S) (chances_zero S ht) (chances_mono S G)
-    (hs.trans_eq (chances_all S G).symm) hd hu hb hg hn
-    (fun _ hi => correlated_step S cmp ht hq hd.le mc hr hu hi)
-  simpa only [chances_all] using h
-
-#print axioms scale_sequence
-#print axioms scaled_process
 end MIPStar.GapFormal

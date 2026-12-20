@@ -1,4 +1,5 @@
-import Connes.GapFormal.WeightedGame
+import Connes.GapFormal.FactorsSharp
+import Connes.GapFormal.Scale
 
 /-! PRODUCT_CODE.md §4 and correl.tex, eq:update. Apply a certified sharp schedule
 to independent factors with different question and answer alphabets. -/

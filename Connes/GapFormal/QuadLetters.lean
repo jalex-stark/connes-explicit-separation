@@ -1,5 +1,4 @@
 import Connes.GapFormal.ScaleFromCubic
-import Connes.GapFormal.Correlated
 
 /-! Dinur/paper/costpower.tex, eq:quadratic. One side after fixing
 the inspected hyperplane. We only use pairwise independence outside it. -/

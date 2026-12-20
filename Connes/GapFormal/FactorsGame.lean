@@ -1,4 +1,4 @@
-import Connes.GapFormal.Schedules
+import Connes.GapFormal.Games
 
 /-! PRODUCT_CODE.md §2. Independent coordinates with distinct finite alphabets. -/
 noncomputable section

@@ -1,4 +1,5 @@
 import Connes.GapFormal.FactorsPerfect
+import Connes.GapFormal.Sharp
 
 /-! PRODUCT_CODE.md §2, power.tex lem:expose. Resample any one heterogeneous pair. -/
 noncomputable section
