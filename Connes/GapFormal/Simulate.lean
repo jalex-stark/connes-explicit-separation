@@ -1,3 +1,4 @@
+import Connes.Dinur.BridgeJoin.Predicate
 import Connes.GapFormal.Laws
 
 /-! Dinur/paper/costproduct.tex, maximum lengths. Simulate the player's

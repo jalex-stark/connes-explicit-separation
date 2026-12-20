@@ -1,3 +1,4 @@
+import Connes.GapFormal.Samples
 import Connes.GapFormal.Laws
 import Connes.Dinur.SlotTail
 
