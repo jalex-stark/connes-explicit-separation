@@ -1,9 +1,4 @@
-import Connes.GapFormal.RampHardMoments
 import Connes.GapFormal.Questions
-import Connes.GapFormal.Combined
-import Connes.GapFormal.TerminalLaws
-import Connes.GapFormal.BeamCharges
-import Connes.GapFormal.LumenCharges
 import Connes.GapFormal.BinaryMessages
 import Connes.GapFormal.PacketLayout
 import Connes.GapFormal.ProductSharp
