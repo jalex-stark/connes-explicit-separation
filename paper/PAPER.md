@@ -898,6 +898,31 @@ AI agents subsequently produced the following related games. Six use a single Me
 
 For orientation, the two games of §2 are 3 × 3 questions with 61 × 58 answers and gap \(2^{-590}\) (Lean-checked, not independently audited) and 150 × 86 questions with 3 × 2 answers and gap \(2^{-1235}\) (independently audited). The table shows that between those extremes a few more questions buy much smaller answer sets at a similar gap. None of these rows is claimed as a theorem of this paper.
 
+## What is new, and related work (author's assessment)
+
+In the author's assessment (priority claims are the author's; corrections welcome):
+
+1. **Minimal questions (lead result).** A perfect commuting-operator strategy separated from all finite-dimensional strategies with **3 × 3 questions**, which is minimal. The closest explicit predecessor we know is Gao–Yu–Zhi (arXiv:2610.10248), with 1,417,152 × 1,889,684 questions. That two questions per player cannot suffice goes back to Gisin–Méthot–Scarani (2006) for ordinary pseudo-telepathy; here the commuting-operator version is proved in Lean ([Binary.necessary](../Connes/Binary/Main.lean)), which shows that each player separately needs at least three questions; so 3 × 3 is minimal on each side.
+2. **Small answers: no priority claimed.** Harris (2023, arXiv:2305.18116, p. 21) gives a graph, not explicit, with χ_qc(G) = 3 < χ_qa(G), hence a separation with 3 answers per player. A 3-versus-2-answer separation follows by a simple reduction: Alice answers a colour; Bob receives a vertex and a proposed colour and answers yes or no; near-perfect consistency lets Bob recover a 3-colour measurement. Our contribution here is an explicit, small, quantitatively separated and machine-checked game: companion game `C` (150 × 86 questions, 3 × 2 answers, in this repo). A smaller 97 × 59-question, 3 × 2-answer game (`Jasper.jasper`, b = 370) is proved in the development tree, not yet in this repo.
+3. **Small bits.** MIP* = RE (§12.3) already gives, without concrete sizes, commuting value 1 against finite-dimensional value ≤ 1/2, and Natarajan–Zhang's constant-question-length hypercompression has unspecified constants. We know of no comparable concrete communication bounds. Ours are below; they come from **separate constructions**, not one game.
+
+| Result | Communication | Status |
+|---|---|---|
+| Gap 1 − 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 14.9 bits total | Lean (2^−590 in this repo; 2^−294 and 2^−288 in the development tree only). Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
+| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, proved in the development tree and independently rebuilt 2026-12-19; **not yet in this repo**. |
+| Finite value < 0.5 | 6,657,612 bits ≈ 832,202 bytes total | Paper proof; **Lean formalization in progress, not complete**; not human-reviewed. |
+| Finite value ≤ 1/2 (best current bound, ledger as of 2026-12-20 12:38 ET) | 3,639,920 bits ≈ 454,990 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+
+### Related work
+
+- Gisin, Méthot, Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities* (2006).
+- Ji, Natarajan, Vidick, Wright, Yuen, *MIP* = RE* (arXiv:2001.04383).
+- Natarajan, Zhang, constant-question-length compression / hypercompression for MIP*.
+- Harris, *Universality of graph homomorphism games and the quantum coloring problem* (2023, arXiv:2305.18116).
+- Gao, Yu, Zhi, arXiv:2610.10248 (explicit binary linear system game separation, formalized in Lean) and arXiv:2612.09484 (synchronous separation with 8 questions and 2 answers).
+
+Statuses: "Lean (development tree)" means built with standard axioms in the lean-mipstar development tree but not in the accompanying repository; "paper proof" means an unverified AI-written argument with no human review.
+
 ## References
 
 * V. Alekseev, J. Liu and A. Thom, *Spectral gap, internality of relative commutants, and non-hyperlinear groups*, arXiv:2609.37761 (2026).
