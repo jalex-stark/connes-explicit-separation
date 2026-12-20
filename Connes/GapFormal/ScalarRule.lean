@@ -50,25 +50,14 @@ theorem Certificate.scalar (h : Certificate t k c) (ht : 1 ≤ t) (hk : 1 ≤ k)
   · change (m+w-m)^2 ≤ D
     rwa [add_sub_cancel_left]
 
-/-- Nonnegativity of each cubic in the Bernstein representation (eq:ext). -/
-def cubic (a b c d j : ℝ) := a + b*j + c*j^2 + d*j^3
+/-- Interpolate between endpoint values of a concave quadratic (sec:moving). -/
+lemma concave_quad {a b c l r x : ℝ} (ha : a ≤ 0) (hl : l ≤ x) (hr : x ≤ r)
+    (u : 0 ≤ a*l^2+b*l+c) (v : 0 ≤ a*r^2+b*r+c) : 0 ≤ a*x^2+b*x+c := by
+  rcases (hl.trans hr).eq_or_lt with he | he
+  · rwa [le_antisymm (hr.trans_eq he.symm) hl]
+  apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr he)
+  linarith only [mul_nonneg (sub_nonneg.mpr hr) u,mul_nonneg (sub_nonneg.mpr hl) v,
+    mul_nonneg (mul_nonneg (neg_nonneg.mpr ha) (sub_pos.mpr he).le)
+      (mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hr))]
 
-/-- Certify the cubic on the positive ray using signs or a quadratic discriminant (eq:ext). -/
-lemma cubic_nn (a b c d j : ℝ) (hj : 0 ≤ j)
-    (h : 0 ≤ a ∧ 0 ≤ c ∧ 0 ≤ d ∧ (0 ≤ b ∨ b^2 ≤ 4*a*c)) :
-    0 ≤ cubic a b c d j := by
-  obtain ⟨ha,hc,hd,hb⟩ := h
-  unfold cubic
-  refine add_nonneg ?_ (by positivity)
-  rcases hb with h | h
-  · positivity
-  rcases ha.eq_or_lt with ha | ha
-  · rw [← ha,mul_zero,zero_mul] at h
-    have he := sq_eq_zero_iff.mp (le_antisymm h (sq_nonneg _))
-    rw [he,zero_mul,← ha]
-    positivity
-  · simpa only [one_pow,mul_one,one_mul] using quadratic ha h 1 j
-
-#print axioms Certificate.scalar
-#print axioms cubic_nn
 end MIPStar.GapFormal.Moving

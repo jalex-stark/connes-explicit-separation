@@ -1,8 +1,7 @@
 import Connes.GapFormal.Midpoint
 import Connes.GapFormal.TrialBound
 import Connes.GapFormal.TiltRate
-import Connes.GapFormal.SlopeSecantD
-import Connes.GapFormal.SlopeSecantE
+import Connes.GapFormal.Secants
 
 /-! Dinur/paper/costdirect.tex eq:separate and costweighted.tex eq:tilt.
 Price the mixed law, pure lines, last claims, prefix and cross separately. -/
