@@ -64,3 +64,25 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
 * Current union 3,342 modules, 301,218 lines, 13,378,569 bytes. GapFormal
   alone 1,335 modules, 95,695 lines, 4,040,169 bytes. Next, audit proof
   reachability and break the 886-module chain of imports.
+
+### Checkpoint at 23:43 UTC
+
+* `50f623d` proves homogeneous repetition by specialization of the independent
+  product theorem and drops the second induction, Test and old numerical
+  corollaries. The heterogeneous proof already handles a constant family.
+  Job `1220-62c5` passed through ProductSharp, Correlated, Schedules and Tables.
+* `21d7a39` removes seventeen unused modules of Beam and Lumen estimates,
+  preserving the play average, integer game encoding, vector refinements and
+  the two charge inequalities still needed for ScalePrice.
+* `879dcbb` removes four old slope certificates. The inspection fee proof
+  still needs both secant certificates and the midpoint result. Focused
+  rebuild of the changed dependencies submitted as `1220-8d3c`.
+* The working union now has 3,311 modules, 297,193 lines and 13,177,032 bytes.
+  GapFormal alone has 1,313 modules, 93,274 lines and 3,928,590 bytes.
+  Baseline timing pending. Lean declaration profile `1220-ef91` shows
+  significant time in repeated intermediate axiom prints, including 5.1 s
+  for priceSecantD and 2.7 s for priceSecantE. Keep the public axiom checks.
+* Outside scope, the import audit now leaves Dinur.{BeamCheck, BeamLimit,
+  BeamRun, BeamTransfer, CountMesh, LumenCheck, LumenLimit, LumenRun, Rates}
+  unused by the repository roots. These nine files are unchanged and need
+  coordination for the repository-wide no-orphans inventory.
