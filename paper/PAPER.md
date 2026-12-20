@@ -910,12 +910,12 @@ In the author's assessment (priority claims are the author's; corrections welcom
 |---|---|---|
 | Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
 | Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](../Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](../CheckQuestions.lean); [build log](../logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt 2026-12-19, the ported one not yet). |
-| Finite value < 0.499978 | 6,657,612 bits (832,202 bytes, each message rounded up to whole bytes) total | Lean theorem `scale_price_bytes` in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
+| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean theorem in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
 | Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 15:10 ET) | 3,365,968 bits ≈ 420,746 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
 
 ### Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the porting commit on 2026-12-20, standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20 ([log](../logs/lowerbd-fresh-clone.log)), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
 
 | Theorem | Statement |
 |---|---|
@@ -923,11 +923,11 @@ Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT
 | `LowerBd.binary_needs_six` | at most 2 answers on a side ⇒ at least 6 questions on that side |
 | `LowerBd.small_answers_questions` | at most 3 answers on both sides ⇒ at least 4 questions on each side |
 | `LowerBd.three_two_six` | answers at most 3 × 2 ⇒ questions at least 4 × 6 |
-| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (each side has questions × answers ≥ 12) |
+| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (via `LowerBd.local_products`: each side has questions × answers ≥ 12) |
 | `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 bits |
 | `LowerBd.fixed_bits` | with each message rounded up to whole bits, total ≥ 8 bits |
 
-The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound and covers unequal alphabet sizes.
+The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound (`LowerBd.ternary_gap`, not among the checked headline statements) and covers unequal alphabet sizes.
 
 At gap one half (finite value ≤ 1/2), the development tree also proves `half_minimum` (nX · nY · nA · nB ≥ 1540), `half_fixed_bits` (at least 12 bits with per-message rounding) and `half_ternary_needs_fourteen` (a side with three answers needs at least 14 questions). These are **not yet ported** to this repo and await an independent rebuild.
 

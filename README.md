@@ -16,7 +16,7 @@ In the author's assessment (priority claims are the author's; corrections welcom
 |---|---|---|
 | Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
 | Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](CheckQuestions.lean); [build log](logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt 2026-12-19, the ported one not yet). |
-| Finite value < 0.499978 | 6,657,612 bits (832,202 bytes, each message rounded up to whole bytes) total | Lean theorem `scale_price_bytes` in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
+| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean theorem in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
 | Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 15:10 ET) | 3,365,968 bits ≈ 420,746 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
 
 ## Related work
@@ -30,7 +30,7 @@ In the author's assessment (priority claims are the author's; corrections welcom
 
 ## Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the porting commit on 2026-12-20, standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20 ([log](logs/lowerbd-fresh-clone.log)), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
 
 | Theorem | Statement |
 |---|---|
@@ -38,11 +38,11 @@ Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md
 | `LowerBd.binary_needs_six` | at most 2 answers on a side ⇒ at least 6 questions on that side |
 | `LowerBd.small_answers_questions` | at most 3 answers on both sides ⇒ at least 4 questions on each side |
 | `LowerBd.three_two_six` | answers at most 3 × 2 ⇒ questions at least 4 × 6 |
-| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (each side has questions × answers ≥ 12) |
+| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (via `LowerBd.local_products`: each side has questions × answers ≥ 12) |
 | `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 bits |
 | `LowerBd.fixed_bits` | with each message rounded up to whole bits, total ≥ 8 bits |
 
-The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound and covers unequal alphabet sizes.
+The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound (`LowerBd.ternary_gap`, not among the checked headline statements) and covers unequal alphabet sizes.
 
 At gap one half (finite value ≤ 1/2), the development tree also proves `half_minimum` (nX · nY · nA · nB ≥ 1540), `half_fixed_bits` (at least 12 bits with per-message rounding) and `half_ternary_needs_fourteen` (a side with three answers needs at least 14 questions). These are **not yet ported** to this repo and await an independent rebuild.
 
@@ -111,10 +111,10 @@ The checks below are mechanical. Independent review of the main game, Appendix B
 
 ## UNVERIFIED: amplification to gap 1/2 (paper claims, not formally verified)
 
-**Nothing in this section is formally verified or human-reviewed.** These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-19:
+**Except where marked, nothing in this section is formally verified or human-reviewed.** The marked exceptions are `questions31` (Lean, in this repo) and the 832 kB bound (Lean, development tree only). These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-20:
 
 * **Question bits.** A game with independent uniform questions of **31 bits per player**, a deterministic predicate, commuting value 1 and finite-dimensional value **≤ 0.495** (answers fewer than 2^10393 bits). *This one is proved in Lean in this repo* ([Questions.lean](Connes/GapFormal/Questions.lean)): `MIPStar.GapFormal.questions31 : ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000`, standard axioms only, the development-tree version rebuilt from source independently of the authoring agent (2026-12-19); the ported version has the porting agent's build log only. A variant with finite value **≤ 0.4999** and answers fewer than 2^993 bits via a capped power is paper-only. Lower bound: at least **3 question bits** per player (log₂ 7 unrounded) for any game with commuting value 1 and finite value ≤ 1/2. Exact minimum open.
-* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound (ledger read 2026-12-20 15:10 ET): **3,365,968 bits ≈ 420,746 bytes** (development ledger `Dinur/TOTAL.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); it is a Lean theorem (`scale_price_bytes`) in the development tree; the port to this repo is in progress and an independent rebuild is pending. Earlier bounds: 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
+* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound (ledger read 2026-12-20 15:10 ET): **3,365,968 bits ≈ 420,746 bytes** (development ledger `Dinur/TOTAL.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); it is a Lean theorem in the development tree; the port to this repo is in progress and an independent rebuild is pending. Earlier bounds: 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
 
 Context: cubic bounds for entangled parallel repetition have been announced (OpenAI, "Ten Advances"; ECCC TR26-199; arXiv:2610.21410). They are **unrefereed**, and the constructions above do not rely on them.
 
