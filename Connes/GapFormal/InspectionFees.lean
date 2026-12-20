@@ -1,3 +1,4 @@
+import Connes.GapFormal.Midpoint
 import Connes.GapFormal.TrialBound
 import Connes.GapFormal.TiltRate
 import Connes.GapFormal.SlopeSecantD

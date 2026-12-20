@@ -1,8 +1,4 @@
-import Connes.GapFormal.Midpoint
-import Connes.GapFormal.Slope180
-import Connes.GapFormal.Slope190
-import Connes.GapFormal.Slope410
-import Connes.GapFormal.Slope775
+import Connes.GapFormal.ScalarDual
 
 /-! Dinur/paper/costmoving.tex, eq:ext and eq:displace in diagonal coordinates.
 Use the scalar estimate once for each real and imaginary component. -/
