@@ -1,4 +1,5 @@
 import Connes.GapFormal.LinearMatching
+import Connes.GapFormal.Readout
 
 /-! Dinur/paper/costrest.tex eq:inspect. Freeze the inspected positions
 before the mixed exposure. Arbitrary full-string measurements are still

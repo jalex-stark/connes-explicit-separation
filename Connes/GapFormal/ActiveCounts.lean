@@ -1,4 +1,5 @@
 import Connes.GapFormal.CoinCharge
+import Connes.GapFormal.Outcomes
 
 /-! Dinur/paper/costrest.tex eq:inspect. The coin is active with the
 posterior probability of the active roles given the visible pair. When it

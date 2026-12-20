@@ -1,4 +1,5 @@
 import Connes.GapFormal.ActiveCounts
+import Connes.GapFormal.Covariance
 
 /-! Dinur/paper/costrest.tex eq:inspect. Use the actual survival conditional
 on the visible draw to take the covariance. Integrating out any remaining

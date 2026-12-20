@@ -1,11 +1,10 @@
 import Connes.GapFormal.Exterior
-import Connes.GapFormal.LocalCost
 
 /-! Dinur/paper/costexpose.tex, lem:exposed. The remaining analytic
 claim concerns local projective measurements and vector-valued functions. -/
 noncomputable section
 namespace MIPStar.GapFormal.Signal
-open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin Connes.Dinur.Transfer
+open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Image Finset Matrix
 open scoped MatrixOrder Kronecker ComplexOrder
 set_option maxHeartbeats 1200000
@@ -41,36 +40,4 @@ theorem separate {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [Deci
   simp only [Exposure.both,expose,← Matrix.sub_mulVec,← tensor_sub_l,← tensor_sub_r,
     mulVec_mulVec,← mul_kronecker_mul,L.fixed,R.fixed,sq_factor,L.exact_gram,R.exact_gram]
   exact ⟨R.right ψ x y hm,L.left ψ x y hn⟩
-
-/-- One-trial task after simultaneous dilation and projection accounting (lem:exposed). -/
-def VectorCost (G : Game X Y A B) (price : J → Penalty)
-    (r : Rates) (a : Price) (w : X → Y → ℝ) : Prop :=
-  ∀ (U V : Type) [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
-    (S : Exposure G price U V), Separate S → Dues r a (avg G (loss S)) (avg G S.D)
-      (avg G (fun x y => w x y * BridgeJoin.sq (S.z x y)))
-
-/-- The reduction uses one PVM per local prompt and only finitely many prices. Sums over all
-flags are handled separately by the homogeneous branch lemma (lem:exposed). -/
-theorem VectorCost.localCost [Nonempty A] [Nonempty B] [Fintype J] {r : Rates} {a : Price}
-    {w : X → Y → ℝ} (h : VectorCost G price r a w) : LocalCost G r a w := by
-  intro ι κ _ _ _ _ ψ M N e f he hf hM hN
-  obtain ⟨L⟩ := refinement price M e (leftLaw G) (left_nn G)
-    (fun _ => posterior_total _) he hM
-  obtain ⟨R⟩ := refinement price N f (rightLaw G) (right_nn G)
-    (fun _ => posterior_total _) hf hN
-  let S := expose L R ψ
-  have hL : avg G (loss S) = fresh G ψ e f := by
-    have inv (b : Bool) (r : ℝ) : (if !b then r else 0) = (if b then 0 else r) := by
-      cases b <;> rfl
-    change avg G (fun x y => event ((expose L R ψ).z x y)
-      (L.P x).toProjectors (R.P y).toProjectors (reject G x y)) = _
-    simp only [fresh,event,reject,expose_law,inv]
-  have hz (x y) : BridgeJoin.sq (S.z x y) = pair ψ (M x) (N y) := by
-    change BridgeJoin.sq ((L.V x ⊗ₖ R.V y) *ᵥ ψ) = _
-    rw [sq_factor,L.exact_gram,R.exact_gram]
-  have hD : avg G S.D = leftCost G ψ M N + rightCost G ψ M N := expose_cost L R ψ
-  simpa only [hz,hD,hL] using h _ _ S (separate L R ψ)
-
-#print axioms separate
-#print axioms VectorCost.localCost
 end MIPStar.GapFormal.Signal
