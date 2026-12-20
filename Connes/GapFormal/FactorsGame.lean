@@ -17,10 +17,6 @@ def game (G : ∀ i, Game (X i) (Y i) (A i) (B i)) :
   w_nonneg _ _ := prod_nonneg fun i _ => (G i).w_nonneg _ _
   V x y a b := decide (∀ i, (G i).V (x i) (y i) (a i) (b i) = true)
 
-/-- The identical-coordinate construction is the library's original power (PRODUCT_CODE.md §2). -/
-lemma constant {U V C D : Type} (G : Game U V C D) :
-    game (fun _ : Fin n => G) = G.pow n := rfl
-
 variable [∀ i, Fintype (X i)] [∀ i, Fintype (Y i)]
 
 /-- Factor a double sum of coordinate products over dependent tuples (PRODUCT_CODE.md §2). -/
@@ -60,7 +56,6 @@ lemma chance (p : ∀ i, Corr (X i) (Y i) (A i) (B i)) :
   simp only [game,corr,Game.ite_forall_prod]
   exact sum_pi (fun i a b => if (G i).V (x i) (y i) a b then p i (x i) (y i) a b else 0)
 
-#print axioms constant
 #print axioms law
 #print axioms chance
 end MIPStar.GapFormal.Independent

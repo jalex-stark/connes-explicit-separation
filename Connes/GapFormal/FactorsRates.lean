@@ -26,14 +26,6 @@ lemma chances_all (G : ∀ i, Game (X i) (Y i) (A i) (B i)) :
     chances G S n = (game G).winProb S.corr :=
   (layer_all _).trans (survive_all G S)
 
-/-- Layer survival decreases weakly as the layer size grows (eq:correl). -/
-lemma chances_mono (G : ∀ i, Game (X i) (Y i) (A i) (B i)) : Antitone (chances G S) :=
-  layer_antitone (survive_mono G S) (survive_nn S G)
-
-/-- Layer survival is nonnegative (eq:correl). -/
-lemma chances_nn (G : ∀ i, Game (X i) (Y i) (A i) (B i)) (j : ℕ) : 0 ≤ chances G S j :=
-  div_nonneg (sum_nonneg fun T _ => survive_nn S G T) (Nat.cast_nonneg _)
-
 variable [∀ i, Nonempty (A i)] [∀ i, Nonempty (B i)]
 
 /-- The sharp weighted rate from averaging the fixed-set result. The parameter a may be chosen
