@@ -1,4 +1,5 @@
-import Connes.LowerBd.Four
+import Connes.LowerBd.Ternary
+import Connes.LowerBd.Square
 
 /-!
 # Elementary small-alphabet prerequisites

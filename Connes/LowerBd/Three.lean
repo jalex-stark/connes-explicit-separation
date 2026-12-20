@@ -138,15 +138,5 @@ theorem ternary_deficit (Q : Row B H) (R : Row C H) (u : H) (hu : sq 1 u = 1)
   have hnc : (Fintype.card C : ℝ) ≤ 3 := by exact_mod_cast hn
   linarith only [hnc, (R.energy u).trans hu.le, double_energy Q R 2 (by norm_num) u hu]
 
-/-- Unequal alphabets are also possible, including two against eight. -/
-theorem mixed_deficit (Q : Row B H) (R : Row C H) (u : H) (hu : sq 1 u = 1)
-    (hm : Fintype.card B ≤ 2) (hn : Fintype.card C ≤ 8) :
-    totalTest Q R 230 3 u ≤ -115 := by
-  rw [test_identity Q R 230 3 u hu]
-  apply (linear_in_rows (M := 2) (by exact_mod_cast hm) (by norm_num)
-    (scalar_row_bound R 3 u hu) (by norm_num) _).trans
-  have hnc : (Fintype.card C : ℝ) ≤ 8 := by exact_mod_cast hn
-  linarith only [hnc, (R.energy u).trans hu.le, double_energy Q R 3 (by norm_num) u hu]
-
 end
 end MIPStar.LowerBd

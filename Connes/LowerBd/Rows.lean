@@ -135,49 +135,35 @@ theorem account_obstruction (q : Labels G z J) (r : Labels G t K) (hw : Scale G 
   · exact .inr (.inl (account_fails S q hw e))
   · exact .inr (.inr (account_fails S r hw e))
 
-include l
+/-- Some question defeats all candidate answers in a proposed list if no winner exists. -/
+theorem blocked_list {I : Type*} {x : I → X} (hx : Function.Surjective x)
+    (ht : G.total ≠ 0) (hn : ¬ Winner G) (a : I → A) :
+    ∃ y, ∀ b, ∃ i, Bad G (x i) y (a i) b := by
+  by_contra! h
+  choose g hg using h
+  have e : ∀ t, ∃ a, ∀ y, ¬ Bad G t y a (g y) := fun t =>
+    let ⟨i, hi⟩ := hx t; ⟨a i, fun y => hi ▸ hg y i⟩
+  choose f hf using e
+  exact hn (winner_of_safe ht f g hf)
 
-/-- Three questions with effective widths r, 3, 3. -/
-theorem ternary_labels (q : Labels G z J) (r : Labels G t K) (hw : Scale G W)
-    (hx : ThreeRows x z t) (hi : 1 ≤ Fintype.card I) (hj : Fintype.card J ≤ 3)
-    (hk : Fintype.card K ≤ 3) :
-    Winner G ∨ G.coValue ≤ 1 - 1/(8316 * Fintype.card I * W) := by
-  by_cases hn : Winner G
-  · exact .inl hn
-  right
-  have hi' : 1 ≤ (Fintype.card I : ℝ) := by exact_mod_cast hi
-  have hM := one_le_mul_of_one_le_of_one_le
-    (one_le_mul_of_one_le_of_one_le (by norm_num : (1 : ℝ) ≤ 8316) hi') hw.one
-  by_cases ht : G.total = 0
-  · rw [no_weight ht]
-    exact sub_nonneg.mpr (div_le_self zero_le_one hM)
-  apply uniform_loss hM
-  intro H _ _ _ T
-  have hl := mul_nonneg hw.pos.le (sub_nonneg.mpr (G.winProb_le_one T.corr_isProb))
-  rw [mul_assoc]
-  exact ternary_cost _ _ _ T.ψ (unit_sq T) hl
-    (account_obstruction T l q r hw ht hn hx) hi hj hk
+theorem Ledger.reply_cost {D : Type*} [Fintype D] {F : Y → Row D H} {L : ℝ}
+    (P : Ledger F L A) (a : A) (y : Y) : ∑ d, P.cost a y d ≤ L :=
+  (P.one_question a y).trans ((single_le_sum (fun a _ => sum_nonneg fun y _ =>
+    sum_nonneg fun d _ => P.nn a y d) (mem_univ a)).trans P.debit_le)
 
-/-- Three questions with effective widths r, 2, 8. -/
-theorem mixed_labels (q : Labels G z J) (r : Labels G t K) (hw : Scale G W)
-    (hx : ThreeRows x z t) (hj : Fintype.card J ≤ 2) (hk : Fintype.card K ≤ 8) :
-    Winner G ∨ G.coValue ≤ 1 - 1/(460 * (16 + 146 * Fintype.card I) * W) := by
-  by_cases hn : Winner G
-  · exact .inl hn
-  right
-  have hi' : 1 ≤ (16 : ℝ) + 146 * Fintype.card I := by
-    linarith only [Nat.cast_nonneg (α := ℝ) (Fintype.card I)]
-  have hM := one_le_mul_of_one_le_of_one_le
-    (one_le_mul_of_one_le_of_one_le (by norm_num : (1 : ℝ) ≤ 460) hi') hw.one
-  by_cases ht : G.total = 0
-  · rw [no_weight ht]
-    exact sub_nonneg.mpr (div_le_self zero_le_one hM)
-  apply uniform_loss hM
-  intro H _ _ _ T
-  have hl := mul_nonneg hw.pos.le (sub_nonneg.mpr (G.winProb_le_one T.corr_isProb))
-  rw [mul_assoc]
-  exact mixed_cost _ _ _ T.ψ (unit_sq T) hl
-    (account_obstruction T l q r hw ht hn hx) hj hk
+/-- Cover a possibly shorter alphabet by a list of k questions. -/
+theorem cover_fin {n k : ℕ} (hp : 0 < n) (hn : n ≤ k) :
+    ∃ f : Fin k → Fin n, Function.Surjective f :=
+  ⟨fun i => ⟨min i.val (n-1), by omega⟩, fun j => ⟨⟨j.val, by omega⟩, by simp only [Fin.ext_iff]; omega⟩⟩
+
+/-- Pad an answer alphabet with zero effects. -/
+def pad {n k : ℕ} {G : Game X Y (Fin n) B} (hp : 0 < n) (hn : n ≤ k) (x : X) :
+    Labels G x (Fin k) where
+  key a := ⟨a.val, by omega⟩
+  pick b := ⟨min b.val (n-1), by omega⟩
+  safe a y b h := by
+    have he : (⟨min a.val (n-1), by omega⟩ : Fin n) = a := by simp only [Fin.ext_iff]; omega
+    rwa [he] at h
 
 end
 end MIPStar.LowerBd

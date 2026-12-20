@@ -115,34 +115,5 @@ theorem cover_lower {K s : ℝ} (hk : 0 ≤ K) (hs : 0 ≤ s) (u : H) (ho : Obst
   simp only [test_sum, P.row.total, sum_neg_distrib, ← mul_sum] at h
   exact (neg_le_neg (mul_le_mul_of_nonneg_left (sum_debits P Q R s) (sq_nonneg K))).trans h
 
-/-- Three rows, two of width at most three. The first width is unrestricted. -/
-theorem ternary_cost (u : H) (hu : sq 1 u = 1) (hl : 0 ≤ L) (ho : Obstructs P Q R u)
-    (hr : 1 ≤ Fintype.card A) (hm : Fintype.card B ≤ 3) (hn : Fintype.card C ≤ 3) :
-    1 ≤ 8316 * Fintype.card A * L := by
-  have h := (cover_lower P Q R (K := 66) (s := 2) (by norm_num) (by norm_num) u ho).trans
-    (ternary_deficit Q.row R.row u hu hm hn)
-  have ha : 1 ≤ (Fintype.card A : ℝ) := by exact_mod_cast hr
-  have hb : (Fintype.card B : ℝ) ≤ 3 := by exact_mod_cast hm
-  have hc : (Fintype.card C : ℝ) ≤ 3 := by exact_mod_cast hn
-  have hbc := mul_le_mul hb hc (Nat.cast_nonneg _) (by norm_num)
-  have hab := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg (α := ℝ) (Fintype.card A))
-  have hac := mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg (α := ℝ) (Fintype.card A))
-  linarith only [h, mul_le_mul_of_nonneg_right hbc hl, mul_le_mul_of_nonneg_right ha hl,
-    mul_le_mul_of_nonneg_right hab hl, mul_le_mul_of_nonneg_right hac hl]
-
-/-- The same estimate with two and eight answers on the last two rows. -/
-theorem mixed_cost (u : H) (hu : sq 1 u = 1) (hl : 0 ≤ L) (ho : Obstructs P Q R u)
-    (hm : Fintype.card B ≤ 2) (hn : Fintype.card C ≤ 8) :
-    1 ≤ 460 * (16 + 146 * Fintype.card A) * L := by
-  have h := (cover_lower P Q R (K := 230) (s := 3) (by norm_num) (by norm_num) u ho).trans
-    (mixed_deficit Q.row R.row u hu hm hn)
-  have hb : (Fintype.card B : ℝ) ≤ 2 := by exact_mod_cast hm
-  have hc : (Fintype.card C : ℝ) ≤ 8 := by exact_mod_cast hn
-  have hbc := mul_le_mul hb hc (Nat.cast_nonneg _) (by norm_num)
-  have hab := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg (α := ℝ) (Fintype.card A))
-  have hac := mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg (α := ℝ) (Fintype.card A))
-  linarith only [h, mul_le_mul_of_nonneg_right hbc hl, mul_le_mul_of_nonneg_right hab hl,
-    mul_le_mul_of_nonneg_right hac hl]
-
 end
 end MIPStar.LowerBd

@@ -1,6 +1,6 @@
 import Connes.LowerBd.FiveExperiment
 import Connes.LowerBd.FiveDilation
-import Connes.LowerBd.Four
+import Connes.LowerBd.Ternary
 
 /-!
 # Five binary questions force equality or a commuting gap

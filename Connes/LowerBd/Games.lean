@@ -196,9 +196,6 @@ theorem flip_one (h : G.coValue = 1) : (flip G).coValue = 1 :=
 /-- Bob's measurement as a row. -/
 def bob (y : Y) : Row B H := ⟨S.bob y, S.bob_pos y, S.bob_sum y⟩
 
-/-- Alice's measurement as a row. -/
-def alice (x : X) : Row A H := ⟨S.alice x, S.alice_pos x, S.alice_sum x⟩
-
 omit [Fintype X] [Fintype Y] in
 theorem unit_sq : sq 1 S.ψ = 1 := by rw [sq_id, S.norm_ψ, one_pow]
 
