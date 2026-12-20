@@ -4,7 +4,7 @@
 
 AUTHOR_NAME (AUTHOR_AFFILIATION, AUTHOR_EMAIL)
 
-> **Status of this draft.** Appendix C also cites results that exist only in the development tree or as unverified paper arguments; it says which. AI systems produced the mathematics, formal proofs and text under human direction (Appendix A.4). No human has checked them line by line. The repository builds the Lean proofs of the main theorem, the companion theorem and the games in Appendix B. An independent AI audit covered the companion theorem in §6.3 before the reduction of its third-party dependencies. The other statements await independent audit. See Appendix A.2.
+> **Status of this draft.** Appendix C also cites results that exist only in the development tree or as unverified paper arguments; it says which. AI systems produced the mathematics, formal proofs and text under human direction (Appendix A.4). No human has checked them line by line. The repository builds the Lean proofs of the main theorem, the companion theorem, the games in Appendix B, and the lower bounds and 31-bit theorem of Appendix C. An independent AI audit covered the companion theorem in §6.3 before the reduction of its third-party dependencies. The other statements await independent audit. See Appendix A.2.
 
 **Abstract.** We describe an explicit two-player nonlocal game with three questions per player, asked uniformly, and 61 and 58 answers, whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most \(1-2^{-590}\). Its perfect commuting correlation therefore lies outside the closure \(C_{\rm qa}\) of the finite-dimensional quantum correlations, which gives an explicit instance of the separation \(C_{\rm qa}\ne C_{\rm qc}\) first proved by Ji, Natarajan, Vidick, Wright and Yuen, whose game has a constant gap but is not explicit in any practical sense. The smallest explicit game with these two properties and a stated gap that we know of is the binary linear system game of Gao, Yu and Zhi (arXiv:2610.10248): 1,417,152 × 1,889,684 questions, 8 × 2 answers, and \(1-\omega_{\rm q}\ge 2^{-2^{50003}}\), also formalized in Lean. Measured in the same quantity and the same model, the present game has nine question pairs in place of about \(2.7\times10^{12}\), and a gap exponent of 590 in place of \(2^{50003}\), at the price of larger answer sets. This comparison is for the three-question game, whose formal proof has not been independently audited; the audited companion game below improves on the same benchmark in questions, answers and gap. No game with two questions for either player can have these two properties (§5.6). The game is obtained by nesting two Mermin–Peres magic squares in front of a 41 × 41 table of tests for a finitely presented group in which a central involution cannot survive in approximate matrix models, in the line of recent constructions of Alekseev–Liu–Thom, Gao–Yu–Zhi and Wang–Zhi. The accompanying Lean 4 repository contains a rebuildable formal proof using Mathlib. Independent audit of this statement remains open. A companion game with 150 × 86 questions, 3 × 2 answers and gap \(2^{-1235}\) is formalized as well and is the part of the development that has been independently audited (by a second AI system): against Gao–Yu–Zhi's game it has fewer questions by a factor of about \(2\times10^{8}\) in the number of question pairs, smaller answer sets, and a gap exponent of 1235 in place of \(2^{50003}\). Earlier work proves things this paper does not: Ji et al. obtain a constant gap and the full complexity statement, Gao, Yu and Zhi compute the classical value of their game and treat synchronous two-answer correlations (arXiv:2612.09484), and Wang and Zhi (arXiv:2610.01536) give a polynomial form of the failure of Connes' embedding conjecture. The exposition aims to be a readable human proof; the numerical value of the gap rests on two quantitative lemmas that are proved only in Lean.
 
@@ -909,15 +909,34 @@ In the author's assessment (priority claims are the author's; corrections welcom
 | Result | Communication | Status |
 |---|---|---|
 | Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
-| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, proved in the development tree and independently rebuilt 2026-12-19; **not yet in this repo**. |
-| Finite value < 0.499978 | 6,657,612 bits (832,202 bytes, each message rounded up to whole bytes) total | Paper proof; **Lean formalization in progress, not complete**; not human-reviewed. |
-| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 12:38 ET) | 3,639,920 bits ≈ 454,990 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](../Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](../CheckQuestions.lean); [build log](../logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt 2026-12-19, the ported one not yet). |
+| Finite value < 0.499978 | 6,657,612 bits (832,202 bytes, each message rounded up to whole bytes) total | Lean theorem `scale_price_bytes` in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
+| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 15:10 ET) | 3,365,968 bits ≈ 420,746 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+
+### Lower bounds
+
+Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the porting commit on 2026-12-20, standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+
+| Theorem | Statement |
+|---|---|
+| `LowerBd.three_needs_four` | at most 3 questions on a side ⇒ at least 4 answers on that side |
+| `LowerBd.binary_needs_six` | at most 2 answers on a side ⇒ at least 6 questions on that side |
+| `LowerBd.small_answers_questions` | at most 3 answers on both sides ⇒ at least 4 questions on each side |
+| `LowerBd.three_two_six` | answers at most 3 × 2 ⇒ questions at least 4 × 6 |
+| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (each side has questions × answers ≥ 12) |
+| `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 bits |
+| `LowerBd.fixed_bits` | with each message rounded up to whole bits, total ≥ 8 bits |
+
+The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound and covers unequal alphabet sizes.
+
+At gap one half (finite value ≤ 1/2), the development tree also proves `half_minimum` (nX · nY · nA · nB ≥ 1540), `half_fixed_bits` (at least 12 bits with per-message rounding) and `half_ternary_needs_fourteen` (a side with three answers needs at least 14 questions). These are **not yet ported** to this repo and await an independent rebuild.
 
 ### Related work
 
 - Gisin, Méthot, Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities* (2006).
 - Ji, Natarajan, Vidick, Wright, Yuen, *MIP* = RE* (arXiv:2001.04383).
 - Natarajan, Zhang, constant-question-length compression / hypercompression for MIP*.
+- Zambrini Cruzeiro, Cabello, *Nature's simplest perfect strategy* (arXiv:2611.36617).
 - Harris, *Universality of graph homomorphism games and the quantum coloring problem* (2023, arXiv:2305.18116).
 - Gao, Yu, Zhi, arXiv:2610.10248 (explicit binary linear system game separation, formalized in Lean) and arXiv:2612.09484 (synchronous separation with 8 questions and 2 answers).
 
@@ -926,6 +945,7 @@ Gaps are written 1 − 2^−b. "Development tree" means built with standard axio
 ## References
 
 - N. Gisin, A. A. Méthot, V. Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities*, 2006.
+- E. Zambrini Cruzeiro, A. Cabello, *Nature's simplest perfect strategy*, arXiv:2611.36617.
 - S. J. Harris, *Universality of graph homomorphism games and the quantum coloring problem*, arXiv:2305.18116, 2023.
 - A. Natarajan, T. Zhang, constant-question-length (hyper)compression for MIP*.
 
