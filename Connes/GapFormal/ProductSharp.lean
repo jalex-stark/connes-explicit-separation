@@ -1,5 +1,5 @@
 import Connes.GapFormal.FactorSchedule
-import Connes.GapFormal.WeightedGame
+import Connes.GapFormal.LawMixture
 import Connes.GapFormal.ProductRoots
 
 /-! PRODUCT_CODE.md §4 and correl.tex, eq:update. The final repetition after the
@@ -14,13 +14,8 @@ theorem Law.threeFifths_bounds {X Y A B : Type} [Fintype X] [Fintype Y]
     (cmp : Comparison G) (hq : G.qValue ≤ 1 - (79/80)/1024) (hc : G.coValue = 1) :
     Comparison (Law.threeFifths G) ∧ Correlation (Law.threeFifths G) (3/5) ∧
     (Law.threeFifths G).qValue ≤ 1 - (3/5)*((79/80)/1024) ∧
-    (Law.threeFifths G).coValue = 1 := by
-  let r : Set.Icc (0:ℝ) 1 := ⟨3/5,by norm_num,by norm_num⟩
-  have ht := Connes.Amplify.nonzero_of_perfect G hc
-  have c := Law.weighted_correlation G r (Law.unit G) ht
-  rw [mul_one] at c
-  exact ⟨Law.weighted_compare G r cmp,c,Law.weighted_finite G r ht hq,
-    Law.weighted_perfect G r hc⟩
+    (Law.threeFifths G).coValue = 1 :=
+  Law.bounds G ⟨3/5,by norm_num,by norm_num⟩ cmp hq hc
 
 /-- The terminal exponent in PRODUCT_CODE.md §4 gives a strict bound below one half. -/
 lemma product_terminal_rate :

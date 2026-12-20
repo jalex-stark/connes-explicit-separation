@@ -2,6 +2,7 @@ import Connes.GapFormal.Questions
 import Connes.GapFormal.Correlated
 import Connes.GapFormal.BinaryMessages
 import Connes.GapFormal.PacketLayout
+import Connes.GapFormal.ProductCode
 import Connes.GapFormal.ProductSharp
 import Connes.GapFormal.TicketBlock
 

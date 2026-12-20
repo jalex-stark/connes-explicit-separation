@@ -1,4 +1,5 @@
-import Connes.GapFormal.LawValues
+import Connes.GapFormal.LawMixture
+import Connes.GapFormal.CorrelatedProduct
 
 /-! PRODUCT_CODE.md §2. Change the question law and repeat in a fixed order. -/
 namespace MIPStar.GapFormal
@@ -15,12 +16,12 @@ theorem product_code {h : ℕ} {X Y A B : Fin (2*h) → Type}
     (hq : ∀ i, (G i).qValue ≤ 1 - δ) (hc : ∀ i, (G i).coValue = 1) (hh : 0 < h) :
     (Independent.game (fun i => Law.half (G i))).coValue = 1 ∧
     (Independent.game (fun i => Law.half (G i))).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/30)) := by
-  have ht := fun i => Connes.Amplify.nonzero_of_perfect (G i) (hc i)
-  have k := correlated_product (fun i => Law.half (G i))
-    (fun i => Law.compare _ (cmp i)) (fun i => Law.correlation _ (Law.unit _) (ht i))
-    (by norm_num) (by norm_num) (div_nonneg hd (by norm_num))
-    (fun i => Law.finite _ (ht i) (hq i)) (fun i => Law.perfect _ (hc i)) hh
-  exact ⟨k.1,k.2.trans_eq (by congr 1; ring)⟩
+  let r : Set.Icc (0:ℝ) 1 := ⟨1/2,by norm_num,by norm_num⟩
+  have b := fun i => Law.bounds (G i) r (cmp i) (hq i) (hc i)
+  simp only [Law.half_eq]
+  have k := correlated_product (fun i => Law.weighted (G i) r)
+    (fun i => (b i).1) (fun i => (b i).2.1) r.2.1 (by norm_num [r])
+    (mul_nonneg r.2.1 hd) (fun i => (b i).2.2.1) (fun i => (b i).2.2.2) hh
+  exact ⟨k.1,k.2.trans_eq (by congr 1; dsimp [r]; ring)⟩
 
-#print axioms product_code
 end MIPStar.GapFormal
