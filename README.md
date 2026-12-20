@@ -15,9 +15,11 @@ In the author's assessment (priority claims are the author's; corrections welcom
 | Result | Communication | Status |
 |---|---|---|
 | Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
-| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](CheckQuestions.lean); [build log](logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt 2026-12-19, the ported one not yet). |
-| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean theorem in the development tree; port to this repo in progress, independent rebuild pending; not human-reviewed. |
-| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 15:10 ET) | 3,365,968 bits ≈ 420,746 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](CheckQuestions.lean); [build log](logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt from source 2026-12-19, the ported one not yet). |
+| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean, **in this repo**: `GapFormal.scale_price` and `GapFormal.scale_price_bytes` ([ScalePrice.lean](Connes/GapFormal/ScalePrice.lean); bits and bytes defined in [MessageBits.lean](Connes/GapFormal/MessageBits.lean) as Σ ⌈log₂ n⌉ over the four alphabets, and Σ ⌈⌈log₂ n⌉/8⌉), checked by [CheckGapFormal.lean](CheckGapFormal.lean); [build log](logs/port-gapformal.log) from the porting agent's fresh project build. The development-tree version was independently rebuilt from source 2026-12-20 (1,281 modules, standard axioms), reusing the upstream game layer as compiled. Not human-reviewed. |
+| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 17:02 ET) | 3,253,008 bits ≈ 406,626 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+
+Also in this repo: `GapFormal.correlated_power` ([Correlated.lean](Connes/GapFormal/Correlated.lean)), a conditional repetition theorem. If a comparison game `G` (the predicate is equality of two finite labels) has correlation bound ρ < 1 between its questions, commuting value 1 and finite value ≤ 1 − δ, then for h > 0 the 2h-fold independent power has commuting value 1 and finite value ≤ exp(−2hδ / (3(1 + 2/(1 − ρ)))). Same build log and standard axioms.
 
 ## Related work
 
@@ -30,7 +32,7 @@ In the author's assessment (priority claims are the author's; corrections welcom
 
 ## Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20 ([log](logs/lowerbd-fresh-clone.log)), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, with the development-tree versions also independently rebuilt 2026-12-20 ([log](logs/lowerbd-fresh-clone.log)), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
 
 | Theorem | Statement |
 |---|---|
@@ -44,7 +46,15 @@ Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md
 
 The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound (`LowerBd.ternary_gap`, not among the checked headline statements) and covers unequal alphabet sizes.
 
-At gap one half (finite value ≤ 1/2), the development tree also proves `half_minimum` (nX · nY · nA · nB ≥ 1540), `half_fixed_bits` (at least 12 bits with per-message rounding) and `half_ternary_needs_fourteen` (a side with three answers needs at least 14 questions). These are **not yet ported** to this repo and await an independent rebuild.
+The development tree also proves the following. They are **not ported** to this repo and **not independently rebuilt** (only the authoring session's own builds):
+
+* `three_two_five_six`: with finite value < 1 and answers at most 3 × 2, questions are at least 5 × 6 (strengthens the 4 × 6 row above).
+* At gap one half (commuting value 1, finite value ≤ 1/2):
+  * `half_large`: on each side, at least 5 questions and 3 answers. At most 5 questions ⇒ at least 9 answers; at most 6 ⇒ at least 7; at most 7 ⇒ at least 6. At most 4 answers ⇒ at least 10 questions; at most 3 answers ⇒ at least 16 questions.
+  * `half_1680`: nX · nY · nA · nB ≥ 1680 (supersedes the earlier `half_minimum`, ≥ 1540).
+  * `half_twelve`: nA + nB ≥ 12.
+  * `half_fixed_bits`: at least 12 bits in total with per-message rounding.
+  * `half_free_total`: if the question distribution is a product of the two marginals, nX · nY · nA · nB ≥ 2916.
 
 ## The claim, and how it compares
 
@@ -111,10 +121,10 @@ The checks below are mechanical. Independent review of the main game, Appendix B
 
 ## UNVERIFIED: amplification to gap 1/2 (paper claims, not formally verified)
 
-**Except where marked, nothing in this section is formally verified or human-reviewed.** The marked exceptions are `questions31` (Lean, in this repo) and the 832 kB bound (Lean, development tree only). These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-20:
+**Except where marked, nothing in this section is formally verified or human-reviewed.** The marked exceptions are `questions31`, the 832 kB bound (`scale_price_bytes`) and `correlated_power`, all Lean in this repo. These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. They are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-20:
 
 * **Question bits.** A game with independent uniform questions of **31 bits per player**, a deterministic predicate, commuting value 1 and finite-dimensional value **≤ 0.495** (answers fewer than 2^10393 bits). *This one is proved in Lean in this repo* ([Questions.lean](Connes/GapFormal/Questions.lean)): `MIPStar.GapFormal.questions31 : ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000`, standard axioms only, the development-tree version rebuilt from source independently of the authoring agent (2026-12-19); the ported version has the porting agent's build log only. A variant with finite value **≤ 0.4999** and answers fewer than 2^993 bits via a capped power is paper-only. Lower bound: at least **3 question bits** per player (log₂ 7 unrounded) for any game with commuting value 1 and finite value ≤ 1/2. Exact minimum open.
-* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound (ledger read 2026-12-20 15:10 ET): **3,365,968 bits ≈ 420,746 bytes** (development ledger `Dinur/TOTAL.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); it is a Lean theorem in the development tree; the port to this repo is in progress and an independent rebuild is pending. Earlier bounds: 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
+* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound (ledger read 2026-12-20 17:02 ET): **3,253,008 bits ≈ 406,626 bytes** (development ledger `Dinur/TOTAL.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); it is a Lean theorem in this repo (`GapFormal.scale_price_bytes`; see the table above for its build status). Earlier bounds: 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
 
 Context: cubic bounds for entangled parallel repetition have been announced (OpenAI, "Ten Advances"; ECCC TR26-199; arXiv:2610.21410). They are **unrefereed**, and the constructions above do not rely on them.
 

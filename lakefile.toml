@@ -7,7 +7,8 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.28.0"
 
-# Trusted base: definitions of games and their values, and a few matrix lemmas.
+# Definitions of games and their values (Game/Defs.lean, the trusted base), plus
+# supporting lemmas and proofs (matrix lemmas, NPA compactness, parallel repetition).
 # Built with the options of the project these files come from.
 [[lean_lib]]
 name = "LeanMipstar"
