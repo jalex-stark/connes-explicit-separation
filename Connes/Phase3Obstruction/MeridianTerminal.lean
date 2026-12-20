@@ -1,0 +1,97 @@
+import Connes.Phase3Obstruction.MeridianScalar
+
+/-! The measured cut of LumenTerminal with the new movement schedule. -/
+namespace MIPStar.Connes.Phase3Obstruction.Meridian.Wind
+open Lumen.Wind (State)
+open Lumen (focus)
+open Prism (energy)
+open Solar (rate)
+open AltPort Crown Weighted Hinge FiveSharp Accel
+open scoped Matrix.Norms.L2Operator MatrixOrder ComplexOrder
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 12000
+variable {d n : ℕ} [NeZero d] {B : Base d} {P Q : CMatrix d}
+variable {r k e q l j z f w b m g : ℕ}
+
+theorem terminal (h : State B n P Q r k e q (l+1))
+    (hn : n = 15000) (xs : List ℕ)
+    (ht : r ≤ 123 ∧ 1 ≤ q ∧ xs.length = k ∧ Meridian.Wind.runs true k q (4*e) z xs = true ∧
+       Meridian.route k q (4*e) xs + 5*z ≤ b + 34*(4*e) ∧ 1000*z ≤ b ∧ xs ≠ [] ∧ b < g ∧
+       4*(34*e)^2+15*g*b ≤ 15*g^2 ∧
+       18*z*g+18*z*5000*q+5*4750*q*(34*e+b+5000*q) ≤ 5*f^2 ∧ 80000*q ≤ f ∧
+       l+1 ≤ r ∧ 100*(34*e+b+5000*q) ≤ 2^(r-(l+1))) :
+    ∃ R, IsStarProjection R ∧ hsNorm (P-R) ≤ Weighted.budget l (hsNorm P) ∧
+      focus B R ≤ (f*Weighted.budget r (hsNorm P))^2 ∧ Passed R (1/100*(f*Weighted.budget r (hsNorm P))) (targetTest B) := by
+  obtain ⟨hr,hq,hk,hv,hb,hz,hnil,hbg,hg,hf,ht,hl,hm⟩ := ht
+  have ha := hsNorm_nonneg P
+  let a := Weighted.budget r (hsNorm P)
+  have h₀ : 0 ≤ a := budget_nonneg _ ha
+  have hs : hsNorm Q ≤ 2*hsNorm P := by
+    rw [two_mul]
+    exact (hs_triangle P Q).trans (add_le_add_right (h.near.trans (budget_self _ ha)) _)
+  obtain ⟨v,s,c⟩ := h.paid
+  have v₀ := s.pos
+  have e₀ : Real.sqrt (energy B Q) ≤ (↑(4*e:ℕ):ℝ)*(v/4) := by
+    push_cast
+    linarith only [c]
+  obtain ⟨x,y,x₁,eq,sy,ey,ly,dy⟩ := stages (v:=v) xs (by omega) hv s (by ring) (by positivity) e₀
+    (.inl rfl) hn hr hq ha h.proj.nonneg (sub_nonneg.mp h.proj.one_sub_nonneg) hs
+  have hx := ((sound_block B n).pow xs.length).pos h.proj.nonneg
+  have hy := sy.bound hx hq h₀
+  have x₀ : 0 ≤ x := (show 0 ≤ v/4 by positivity).trans x₁
+  have xy : x ≤ y := le_of_sq_le_sq (by linarith only [eq,sq_nonneg v]) sy.pos
+  let Y := (Weighted.block B n ^ xs.length) Q
+  have hu : Y ≤ 1 := ((sound_block B n).pow xs.length).le_one (sub_nonneg.mp h.proj.one_sub_nonneg)
+  have hb' : (Meridian.route k q (4*e) xs : ℝ)+5*z ≤ b + 34*(4*(e:ℝ)) := by exact_mod_cast hb
+  have hy₀ : x ≤ a := xy.trans hy
+  have v₁ : v ≤ a := s.bound h.proj.nonneg hq h₀
+  have qa : 0 ≤ (q:ℝ)*a := by positivity
+  let S := 34*(e:ℝ)*v+b*x+5000*(q*a)
+  have d' : hsNorm (Q-Y)+5*(z*x) ≤ S := by
+    rw [Nat.cast_mul,Nat.cast_ofNat] at dy
+    unfold S Y
+    linarith only [dy,mul_le_mul_of_nonneg_right hb' x₀,qa]
+  have z' : 1000*(z*x) ≤ S := by
+    unfold S
+    linarith only [mul_le_mul_of_nonneg_right
+      (show 1000*(z:ℝ) ≤ b by exact_mod_cast hz) x₀,show 0 ≤ (e:ℝ)*v by positivity,qa]
+  have w' : 5000*((q:ℝ)*a) ≤ S := le_add_of_nonneg_left (by positivity)
+  have hly := ly.resolve_left (fun f => hnil f.2)
+  rw [show k-xs.length=0 by omega] at hly sy
+  rw [show level 0*q=q by norm_num [level]] at hly
+  rw [show rate 0 = 24/5 by simp [Solar.rate]] at hly
+  have hLamp : Real.sqrt (cost B.powers Y) ≤ 24/5*(q*x) := by
+    unfold Y
+    linarith only [hly]
+  let v' := Real.sqrt (Solar.Paid.first B n Y)
+  have c₁ : Solar.Paid.first B n Y = v'^2 := (Real.sq_sqrt (Solar.Paid.firstPos B n hx)).symm
+  have c₂ : 0 ≤ extras B (rotateMap B.r Y) := extras_pos B ((sound_rotate _).pos hx)
+  have t := sy.cap
+  rw [Lumen.Paid.reserve,LinearMap.add_apply,Solar.Paid.reserve,Lumen.Paid.auditEq,pow_zero,
+      Module.End.one_apply,Nat.cast_zero,zero_mul,add_zero] at t
+  change (q*y)^2 + (Solar.Paid.first B n Y + 1/1024*extras B (rotateMap B.r Y)) ≤ (q*a)^2 at t
+  have d₁ : ((q:ℝ)*x)^2 + v'^2 ≤ (q*a)^2 := by
+    linarith only [t,c₁,c₂,pow_le_pow_left₀ (show 0 ≤ (q:ℝ)*x by positivity)
+      (mul_le_mul_of_nonneg_left xy (Nat.cast_nonneg _)) 2]
+  have d₂ : extras B (rotateMap B.r Y) ≤ (32*(q*a))^2 := by
+    linarith only [t,c₁,sq_nonneg v',sq_nonneg (q*y)]
+  obtain ⟨R,hp,hd,he,hw⟩ := Lumen.project h.proj hx hu ey hLamp c₁.le qa
+    (by positivity) (Real.sqrt_nonneg _) d₁ d₂ z' w' d'
+  refine ⟨R,hp,?_,he.trans (Meridian.scalar v₁ hy₀ hy sy.pos h₀ eq hbg hg hf),?_⟩
+  · apply (triangle _ Q _).trans
+    have step : hsNorm (Q-R) ≤ Weighted.budget (l+1) (hsNorm P) := by
+      apply hd.trans
+      have t := scalarBound ha hl hm
+      push_cast at t
+      unfold S
+      change 100*(34*(e:ℝ)+b+5000*q)*a ≤ _ at t
+      linarith only [t,mul_le_mul_of_nonneg_left v₁ (Nat.cast_nonneg (α:=ℝ) e),
+        mul_le_mul_of_nonneg_left hy₀ (Nat.cast_nonneg (α:=ℝ) b)]
+    exact (add_le_add h.near step).trans_eq (budget_double _ _)
+  · intro i
+    apply WeightedNear.mono (hw i)
+    change _ ≤ 1/100*(f*a)
+    linarith only [mul_le_mul_of_nonneg_right (show 80000*(q:ℝ) ≤ f by exact_mod_cast ht) h₀]
+
+#print axioms terminal
+end MIPStar.Connes.Phase3Obstruction.Meridian.Wind

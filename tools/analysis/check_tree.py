@@ -16,6 +16,7 @@ ROOTS = (
     "Connes.Phase3Gap.Fjord",
     "Connes.LowerBd.Bits",
     "Connes.GapFormal.Questions",
+    "Connes.GapFormal.Headlines",
 )
 PREFIXES = ("Connes", "LeanMipstar", "GaoYuZhi", "Support")
 PORT = ROOT / "third_party" / "gao-yu-zhi"
