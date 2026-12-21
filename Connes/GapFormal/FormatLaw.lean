@@ -31,8 +31,16 @@ def profile (s : Style) (i : Format) := if style i = s then fraction s else 0
 lemma physical_width (i : Format) :
     W.h 1 .line*profile .line i + W.h 1 .batch*profile .batch i +
       W.h 1 .full*profile .full i + W.h 1 .short*profile .short i = marginal i := by
-  fin_cases i <;> norm_num [W.h,W.P,W.J,W.A,W.I,W.C,W.B,W.L,W.R,W.u,W.F,W.both,
-    profile,style,fraction,marginal,SecantRun.weights] <;> simp
+  let rep : Style → Format
+    | .line => 0
+    | .batch => 1
+    | .full => 2
+    | .short => 3
+  have e : marginal i = marginal (rep (style i)) := by fin_cases i <;> rfl
+  rw [e]
+  unfold profile
+  cases style i <;> simp [rep,W.h,fraction,marginal,SecantRun.weights] <;>
+    norm_num [W.P,W.J,W.A,W.I,W.C,W.B,W.L,W.R,W.u,W.F,W.both]
 
 namespace Menu
 variable (m : Menu X) (f : X → Format)
