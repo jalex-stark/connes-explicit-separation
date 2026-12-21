@@ -1,6 +1,4 @@
-import Connes.GapFormal.TicketStage
-import Connes.GapFormal.Advance
-import Connes.GapFormal.Charges
+import Connes.GapFormal.NamedQuestions
 
 /-! Dinur/paper/schedules.tex, first binary amplification. Both values
 of the same uniformly sampled affine game, with the mirrors needed later. -/
@@ -50,17 +48,12 @@ theorem stage59 : Stage 59 0.000317 := by
   obtain ⟨L⟩ := layouts.2.1
   exact stage66.closed (by norm_num) (by norm_num) W (by decide) L cap59
 
-/-- Target 2. Existence statement: there is a finite game with a deterministic predicate, two
-uniform independent 31-bit questions and a gap exceeding one half (thm:main). The witness is
-obtained through classical choice; no table is produced. -/
+/-- The same named witness as questions31_answers, with independent uniform questions. -/
 theorem questions31 :
     ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧
       (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000 := by
-  obtain ⟨W⟩ := schedule_families.2.2.1
-  obtain ⟨L⟩ := layouts.2.2
-  have h := stage59.terminal (by norm_num) le_rfl W (by decide) L cap31
-  rw [show (495/1000 : ℝ) = 0.495 by norm_num]
-  exact h
+  obtain ⟨x,y,h,p,q,_⟩ := questions31Game_spec
+  exact ⟨questions31Game,x,y,h,p,q⟩
 
 end
 

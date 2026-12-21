@@ -1,0 +1,2400 @@
+[heavy] job 1221-097a started (22 GB, 8 cores)
+Mon Dec 21 18:40:41 UTC 2026
+Branch phase3/linden based on 13c4e3e5f51b6cb69cd14af14cc7091ee26c6c63
+Fresh worktree, no local build products. Only the manifest dependencies were cached.
+mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
+plausible 55c8532eb21ec9f6d565d51d96b8ca50bd1fbef3
+LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843
+importGraph 85b59af46828c029a9168f2f9c35119bd0721e6e
+proofwidgets be3b2e63b1bbf496c478cef98b86972a37c1417d
+aesop f642a64c76df8ba9cb53dba3b919425a0c2aeaf1
+Qq b8f98e9087e02c8553945a2c5abf07cec8e798c3
+batteries 495c008c3e3f4fb4256ff5582ddb3abf3198026f
+Cli 4f10f47646cb7d5748d6f423f4a07f98f7bbcc9e
+LEAN_NUM_THREADS=8
+Lean (version 4.28.0, arm64-apple-darwin24.6.0, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+$ lake build Connes.GapFormal.Questions Connes.GapFormal.Headlines
+✔ [8025/8134] Built Connes.Dinur.BridgeFourier.Average (5.6s)
+✔ [8026/8134] Built Connes.Dinur.BridgeFiber.Motions (6.3s)
+✔ [8027/8134] Built Connes.Dinur.Inspection (6.3s)
+✔ [8028/8134] Built Connes.Dinur.Bridge (6.8s)
+✔ [8029/8134] Built Connes.Dinur.BridgeLift.Convex (6.7s)
+✔ [8030/8134] Built Connes.Dinur.BridgeClosed.Scalar (3.1s)
+✔ [8031/8134] Built Connes.Dinur.BridgeFourier.Condition (2.2s)
+✔ [8032/8134] Built Connes.Dinur.Power (3.0s)
+✔ [8033/8134] Built Connes.Dinur.BridgeFourier.Frame (2.8s)
+✔ [8034/8137] Built Connes.Dinur.BridgePath.MaskNumbers (3.3s)
+✔ [8035/8140] Built Connes.Dinur.BridgePVM.Coordinates (4.0s)
+✔ [8036/8141] Built Connes.Dinur.BridgeLift.Quadrature (4.6s)
+✔ [8037/8141] Built Connes.Dinur.BridgeFourier.Contract (2.3s)
+✔ [8038/8145] Built Connes.Dinur.BridgeJoin.Pair (4.1s)
+✔ [8039/8145] Built Connes.Dinur.BridgeFiber.Variance (4.2s)
+✔ [8040/8146] Built Connes.Dinur.BridgePVM.Reflect (6.0s)
+✔ [8041/8149] Built Connes.Dinur.BridgeFourier.Characters (3.3s)
+✔ [8042/8149] Built Support.HilbertSchmidt (5.3s)
+✔ [8043/8149] Built Support.Finite (4.1s)
+✔ [8044/8149] Built Connes.Dinur.BridgeJoin.Event (3.8s)
+✔ [8045/8152] Built Connes.Dinur.BridgeLift.Spectral (4.8s)
+✔ [8046/8152] Built Connes.Dinur.BridgeWalsh.Norm (4.4s)
+✔ [8047/8155] Built Connes.Dinur.BridgeFiber.Balanced (4.1s)
+✔ [8048/8155] Built GaoYuZhi.MatrixKit.Finite (2.2s)
+✔ [8049/8157] Built Connes.Dinur.BridgeFourier.Incidence (3.7s)
+✔ [8050/8157] Built Connes.Dinur.BridgePVM.Refine (4.2s)
+✔ [8051/8160] Built Connes.Dinur.BridgePath.Signs (3.9s)
+✔ [8052/8160] Built Connes.Dinur.BridgeJoin.Stack (4.2s)
+✔ [8053/8160] Built Connes.Dinur.BridgeLift.Resolvent (3.8s)
+✔ [8054/8160] Built Connes.Dinur.BridgeFiber.Symmetry (3.8s)
+✔ [8055/8160] Built Connes.Dinur.BridgeFourier.Existence (2.3s)
+✔ [8056/8160] Built Support.Operator (6.2s)
+✔ [8057/8160] Built Connes.Dinur.BridgeFourier.Matrix (2.8s)
+✔ [8058/8160] Built Support.Contraction (4.7s)
+✔ [8059/8160] Built Connes.Dinur.BridgeFiber.Uniform (3.2s)
+✔ [8060/8160] Built Connes.Dinur.BridgePath.Chord (3.5s)
+✔ [8061/8160] Built Connes.Dinur.BridgeJoin.Side (3.8s)
+✔ [8062/8160] Built Connes.Dinur.BridgeLift.Factor (3.7s)
+✔ [8063/8161] Built GaoYuZhi.MatrixKit.Basic (2.3s)
+✔ [8064/8161] Built Support.ProjectionColumn (2.7s)
+✔ [8065/8161] Built Support.Pairings (3.9s)
+✔ [8066/8161] Built LeanMipstar.Game.Defs (22s)
+✔ [8067/8161] Built Connes.Dinur.BridgeFiber.Flags (3.6s)
+✔ [8068/8167] Built Connes.Dinur.BridgeFiber.Affine (3.0s)
+✔ [8069/8167] Built Connes.Dinur.BridgePath.Walk (3.5s)
+✔ [8070/8167] Built Connes.Dinur.BridgeHybrid.Group (4.0s)
+✔ [8071/8167] Built Connes.Dinur.BridgeJoin.Realize (3.9s)
+✔ [8072/8167] Built Support.ProjectionOrder (3.9s)
+✔ [8073/8167] Built Connes.Dinur.BridgeFiber.Counting (4.1s)
+✔ [8074/8167] Built Connes.Dinur.BridgePath.Rms (3.4s)
+✔ [8075/8167] Built Connes.Dinur.BridgePath.Square (3.9s)
+✔ [8076/8167] Built Connes.Dinur.BridgeHybrid.Stack (3.9s)
+✔ [8077/8167] Built Connes.Dinur.BridgeJoin.Branches (3.6s)
+✔ [8078/8167] Built Connes.Dinur.BridgeFourier.Mixed (10s)
+✔ [8079/8167] Built Support.ProjectionSupport (3.3s)
+✔ [8080/8167] Built Support.ProjectionFamilies (3.6s)
+✔ [8081/8167] Built Support.ProjectionFrame (3.9s)
+✔ [8082/8167] Built Support.ProjectionDistance (3.2s)
+✔ [8083/8172] Built Connes.Dinur.BridgeFiber.Rank (3.7s)
+✔ [8084/8172] Built Support.ProjectionExpectation (5.1s)
+⚠ [8085/8172] Built LeanMipstar.Game.Basic (10s)
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8086/8172] Built Connes.Dinur.BridgeHybrid.Opposite (3.3s)
+✔ [8087/8172] Built Connes.Dinur.BridgePath.Spectral (4.1s)
+✔ [8088/8172] Built Connes.Dinur.BridgePath.Average (4.5s)
+✔ [8089/8172] Built Connes.Dinur.BridgeJoin.Charge (4.7s)
+✔ [8090/8184] Built Support.ProjectionCorners (3.0s)
+✔ [8091/8184] Built Connes.Dinur.BridgeFiber.Seed (5.1s)
+✔ [8092/8184] Built Connes.Dinur.BridgeHybrid.Loss (3.7s)
+✔ [8093/8184] Built Support.ProjectionPositive (6.3s)
+✔ [8094/8199] Built Connes.Dinur.BridgePath.Interface (3.8s)
+✔ [8095/8199] Built Connes.Dinur.BridgePath.Counting (4.3s)
+✔ [8096/8199] Built Connes.Dinur.BridgeJoin.Transfer (3.0s)
+✔ [8097/8199] Built Support.ProjectionPinching (3.0s)
+⚠ [8098/8199] Built LeanMipstar.ParRep.Pow (8.1s)
+warning: LeanMipstar/ParRep/Pow.lean:37:41: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8099/8204] Built Connes.Dinur.BridgeHybrid.Consistent (3.4s)
+✔ [8100/8206] Built Connes.Dinur.BridgeFiber.Domination (4.2s)
+✔ [8101/8270] Built Connes.Dinur.BridgePath.Path (3.6s)
+✔ [8102/8274] Built Connes.Dinur.BridgePath.Tail (3.0s)
+⚠ [8103/8274] Built GaoYuZhi.MatrixKit.Markov (23s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:112:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.lazyHilbertAverage_nonneg`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:210:79: unused variable `hT1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8104/8274] Built Connes.Dinur.BridgePath.Source (4.3s)
+✔ [8105/8274] Built Connes.Dinur.BridgeJoin.Readout (4.4s)
+✔ [8106/8277] Built Connes.Dinur.BridgeHybrid.Closed (3.0s)
+✔ [8107/8277] Built GaoYuZhi.MatrixKit.Projections (3.4s)
+✔ [8108/8277] Built Connes.Dinur.BridgeFiber.Plan (5.2s)
+✔ [8109/8277] Built Connes.CrownForm (3.6s)
+✔ [8110/8277] Built Connes.Dinur.BridgePath.Geometry (5.0s)
+✔ [8111/8277] Built Connes.Dinur.BridgeJoin.Reweight (4.7s)
+✔ [8112/8277] Built Connes.GapFormal.Games (8.3s)
+✔ [8113/8277] Built Connes.Dinur.BridgeFourier.Prefix (4.0s)
+✔ [8114/8277] Built Connes.Win.Statement (8.7s)
+✔ [8115/8277] Built Connes.SquareScore (8.8s)
+✔ [8116/8277] Built Connes.Dinur.BridgeFiber.Bits (4.3s)
+✔ [8117/8277] Built Connes.CrownGrid (3.9s)
+✔ [8118/8277] Built Connes.Dinur.BridgeFiber.Selected (4.5s)
+✔ [8119/8285] Built Connes.Dinur.BridgePath.Four (4.2s)
+✔ [8120/8285] Built Connes.Dinur.BridgePath.Walsh (3.9s)
+✔ [8121/8296] Built Connes.Dinur.BridgePath.Caps (4.9s)
+✔ [8122/8296] Built Connes.CrownAngle (3.5s)
+✔ [8123/8296] Built Connes.Dinur.BridgeJoin.Mass (5.0s)
+✔ [8124/8332] Built Connes.Dinur.BridgeFiber.Positions (4.4s)
+✔ [8125/8487] Built Connes.Dinur.BridgeFourier.Raw (4.9s)
+✔ [8126/8487] Built Connes.Dinur.BridgePath.Plane (4.5s)
+✔ [8127/8487] Built Connes.SevenSpec (2.4s)
+✔ [8128/8487] Built Connes.RootSOS.Spec (2.0s)
+✔ [8129/8487] Built Connes.Dinur.BridgePath.Extension (4.2s)
+✔ [8130/8487] Built Connes.Dinur.BridgeJoin.Move (4.7s)
+✔ [8131/8487] Built Connes.CrownSpec (2.5s)
+✔ [8132/8487] Built Connes.DriftClip (4.2s)
+✔ [8133/8489] Built Connes.Dinur.BridgePath.Labels (4.4s)
+✔ [8134/8489] Built Connes.RootSOS.Costs (3.1s)
+✔ [8135/8489] Built LeanMipstar.QInfo.Density (8.1s)
+⚠ [8136/8495] Built GaoYuZhi.MatrixKit.Spectral (17s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:411:60: unused variable `hX`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:882:5: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8137/8495] Built Connes.Dinur.BridgeWalsh.Cell (4.1s)
+✔ [8138/8509] Built Connes.Dinur.BridgePath.Normalize (4.6s)
+✔ [8139/8509] Built Connes.Dinur.BridgeJoin.Unit (4.8s)
+✔ [8140/8509] Built Connes.DriftFlow (4.5s)
+✔ [8141/8509] Built Connes.Block.Hull (4.4s)
+✔ [8142/8509] Built Connes.RootSOS.Words (4.0s)
+✔ [8143/8509] Built Connes.Dinur.BridgeWalsh.Cross (5.3s)
+✔ [8144/8509] Built Connes.Dinur.BridgePath.Sampler (5.9s)
+✔ [8145/8509] Built Connes.Dinur.BridgeHybrid.Bound (5.6s)
+✔ [8146/8509] Built Connes.Dinur.BridgeJoin.Predicate (6.9s)
+✔ [8147/8509] Built Connes.Block.Purity (7.2s)
+✔ [8148/8512] Built Connes.Inset.Curve (4.3s)
+✔ [8149/8512] Built LeanMipstar.QInfo.PartialTrace (11s)
+✔ [8150/8512] Built Connes.RootSOS.Check (2.8s)
+✔ [8151/8514] Built Connes.Dinur.BridgeWalsh.Reduction (3.8s)
+✔ [8152/8514] Built Connes.Dinur.BridgeJoin.Game (9.3s)
+✔ [8153/8514] Built Connes.Dinur.BridgePath.Dual (3.4s)
+✔ [8154/8514] Built Connes.Inset.Loss (4.3s)
+✔ [8155/8514] Built Connes.Dinur.BridgeJoin.Prior (5.2s)
+✔ [8156/8514] Built Connes.RootSOS.Join (3.2s)
+✔ [8157/8514] Built Connes.RootSOS.Factor (4.5s)
+✔ [8158/8514] Built Connes.RootSOS.Balance (3.9s)
+✔ [8159/8545] Built Connes.RootSOS.Form (4.1s)
+✔ [8160/8545] Built Connes.Dinur.BridgePath.List (4.9s)
+✔ [8161/8600] Built Connes.Dinur.BridgeWalsh.One (5.7s)
+✔ [8162/8681] Built Connes.Dinur.BridgeJoin.Guarantee (5.1s)
+✔ [8163/8681] Built Connes.Dinur.BridgeWalsh.Code (5.5s)
+⚠ [8164/8683] Built GaoYuZhi.MatrixKit.Polar (21s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:35:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_isHermitian`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:39:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_sub`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:43:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrix_fromBlocks_diagonal_nonneg`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_fromBlocks_sq`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:76:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_nonneg`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:82:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_mul_self`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:208:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectPolar_mul_support`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:290:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_of_initial_projection`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:310:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_unitary_right_intertwine`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:511:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjection_compression_gram`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:525:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_ge_gram_of_gram_le_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:44: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, m̵u̵l̵_̵o̵n̵e̵,̵ ̵Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:53: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, mul_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8165/8683] Built Connes.RelKernel (2.1s)
+✔ [8166/8694] Built Connes.RootSOS.Table (9.8s)
+✔ [8167/8694] Built Connes.Dinur.BridgePath.Binary (3.0s)
+✔ [8168/8694] Built Connes.Charge.Separate (3.7s)
+✔ [8169/8694] Built Connes.RelSpec (2.5s)
+✔ [8170/8694] Built Connes.Dinur.BridgeJoin.Trial (4.3s)
+✔ [8171/8694] Built GaoYuZhi.MatrixKit (3.1s)
+✔ [8172/8694] Built LeanMipstar.QInfo.TraceNorm (15s)
+✔ [8173/8694] Built Connes.Dinur.BridgeWalsh.Game (8.5s)
+✔ [8174/8694] Built Connes.RootSOS.UnsignedFee (8.9s)
+✔ [8175/8694] Built Connes.RootSOS.Batch04 (40s)
+✔ [8176/8694] Built Connes.RootSOS.Batch05 (42s)
+✔ [8177/8694] Built Connes.RootSOS.Batch06 (42s)
+✔ [8178/8694] Built Connes.RootSOS.Batch08 (43s)
+✔ [8179/8694] Built Connes.RootSOS.Batch09 (43s)
+✔ [8180/8694] Built Connes.RootSOS.Batch07 (43s)
+✔ [8181/8694] Built Connes.RootSOS.Batch02 (37s)
+✔ [8182/8694] Built Connes.RootSOS.Batch03 (40s)
+✔ [8183/8780] Built Connes.Dinur.BridgePath.Family (4.5s)
+✔ [8184/8780] Built GaoYuZhi.MatrixKit.Extras (3.6s)
+✔ [8185/8780] Built Connes.Elementary (4.4s)
+✔ [8186/8787] Built Connes.Dinur.BridgeJoin.Dominate (4.6s)
+✔ [8187/8787] Built Connes.Shift (2.6s)
+✔ [8188/8787] Built GaoYuZhi.MatrixKrausRepresentation (4.1s)
+✔ [8189/8787] Built Connes.Dinur.BridgeClosed.Matching (7.0s)
+⚠ [8190/8787] Built LeanMipstar.QInfo.Helstrom (9.1s)
+warning: LeanMipstar/QInfo/Helstrom.lean:31:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+✔ [8191/8787] Built Connes.Win.Signs (7.2s)
+✔ [8192/8787] Built Connes.Win.Basis (8.6s)
+✔ [8193/8787] Built GaoYuZhi.MatrixPolarSupport (2.6s)
+✔ [8194/8787] Built GaoYuZhi.MatrixCoverageDefect (5.7s)
+⚠ [8195/8787] Built GaoYuZhi.MatrixProjectionImprovementStep (3.9s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:72: This simp argument is unused:
+  rectHSNorm
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, r̵e̵c̵t̵H̵S̵N̵o̵r̵m̵,̵ ̵matrixTraceReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:84: This simp argument is unused:
+  matrixTraceReal
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, rectHSNorm,̵ ̵m̵a̵t̵r̵i̵x̵T̵r̵a̵c̵e̵R̵e̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8196/8787] Built Connes.Dinur.BridgeJoin.Winning (2.8s)
+✔ [8197/8787] Built Connes.Spin (1.8s)
+✔ [8198/8787] Built GaoYuZhi.MatrixChannelEnergy (3.2s)
+✔ [8199/8787] Built GaoYuZhi.MatrixKit.ThresholdPolar (11s)
+✔ [8200/8787] Built GaoYuZhi.MatrixMarkovProjectionImprovement (2.4s)
+✔ [8201/8787] Built Connes.GapFormal.Segment (6.3s)
+✔ [8202/8789] Built LeanMipstar.Microstate.Trace (6.1s)
+✔ [8203/8789] Built Connes.Dinur.BridgeJoin.Fixed (3.1s)
+✔ [8204/8792] Built GaoYuZhi.FiniteUCPProjectionImprovement (2.6s)
+✔ [8205/8792] Built GaoYuZhi.MatrixCoverageBounds (6.3s)
+✔ [8206/8795] Built GaoYuZhi.MatrixChannelEnergySeminorm (3.2s)
+✔ [8207/8795] Built Connes.Win.Effects (9.1s)
+✔ [8208/8795] Built Connes.CrownRing (2.0s)
+✔ [8209/8795] Built Connes.Lamp (2.9s)
+✔ [8210/8795] Built GaoYuZhi.MatrixPositiveResolvent (3.6s)
+✔ [8211/8795] Built GaoYuZhi.MatrixKit.Cheeger (20s)
+✔ [8212/8797] Built Connes.Dinur.BridgeJoin.Code (5.2s)
+✔ [8213/8797] Built GaoYuZhi.MatrixChannelProductEnergy (2.7s)
+✔ [8214/8801] Built Connes.Round (6.2s)
+✔ [8215/8801] Built Connes.CrownTurn (2.2s)
+✔ [8216/8801] Built GaoYuZhi.MatrixProjectionResolventDifference (3.0s)
+✔ [8217/8801] Built GaoYuZhi.MatrixResolventDerivative (2.9s)
+✔ [8218/8801] Built Connes.RootSOS.Batch00 (32s)
+✔ [8219/8801] Built Connes.RootSOS.Batch01 (32s)
+✔ [8220/8804] Built GaoYuZhi.MatrixChannelEigenEnergy (2.9s)
+✔ [8221/8805] Built Connes.CrownModel (2.7s)
+✔ [8222/8805] Built GaoYuZhi.MatrixProjectionMixing (3.3s)
+✔ [8223/8806] Built GaoYuZhi.MatrixResolventPotential (3.1s)
+✔ [8224/8806] Built Connes.Win.State (8.9s)
+✔ [8225/8806] Built Connes.RootSOS.FactorChecks (1.7s)
+✔ [8226/8809] Built Connes.AltStatement (5.6s)
+✔ [8227/8809] Built Connes.RootSOS.RowChecks (1.6s)
+✔ [8228/8810] Built GaoYuZhi.MatrixProjectionPolarTransport (3.5s)
+✔ [8229/8811] Built GaoYuZhi.MatrixResolventDifferenceBounds (7.7s)
+✔ [8230/8811] Built GaoYuZhi.MatrixContractionUnitaryPair (4.5s)
+✔ [8231/8812] Built GaoYuZhi.MatrixResolventPotentialPositive (3.8s)
+✔ [8232/8813] Built Connes.RootSOS.Checked (2.3s)
+✔ [8233/8813] Built Connes.Dinur.BridgeJoin.Verifier (12s)
+✔ [8234/8816] Built Connes.Block.Statement (5.4s)
+✔ [8235/8816] Built Connes.Win.Overlap (6.6s)
+✔ [8236/8816] Built GaoYuZhi.MatrixCornerUnitaryPair (2.6s)
+✔ [8237/8816] Built GaoYuZhi.MatrixResolventFamilies (3.3s)
+✔ [8238/8817] Built Connes.AltMarkov (5.6s)
+✔ [8239/8817] Built Connes.RootSOS.Abstract (2.7s)
+✔ [8240/8817] Built GaoYuZhi.MatrixPinchingPythagoras (3.0s)
+✔ [8241/8822] Built GaoYuZhi.MatrixFiniteResolventRounding (2.6s)
+⚠ [8242/8822] Built GaoYuZhi.MatrixKit.BimoduleUnits (18s)
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/BimoduleUnits.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.symmetric_eigenbasis_norm_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8243/8822] Built GaoYuZhi.MatrixResolventDissipation (5.9s)
+✔ [8244/8824] Built GaoYuZhi.MatrixDiagonalDouble (3.1s)
+✔ [8245/8824] Built Connes.ShearSharp.Transport (2.3s)
+✔ [8246/8824] Built Connes.Win.Main (6.7s)
+✔ [8247/8824] Built GaoYuZhi.MatrixResolventCoverage (3.4s)
+✔ [8248/8826] Built Connes.Dinur.BridgeJoin.PowerGame (8.4s)
+✔ [8249/8826] Built GaoYuZhi.MatrixPartitionUnitaryPair (2.9s)
+✔ [8250/8826] Built Connes.Block.Norm (8.1s)
+✔ [8251/8826] Built Connes.Weighted.Endpoints (1.9s)
+✔ [8252/8867] Built GaoYuZhi.MatrixUnitaryDouble (2.6s)
+✔ [8253/8867] Built GaoYuZhi.MatrixResolventDifferentialBound (4.6s)
+✔ [8254/8867] Built GaoYuZhi.MatrixUCPCornerMoments (2.8s)
+✔ [8255/8867] Built Connes.RootSOS.Interface (5.5s)
+✔ [8256/8867] Built GaoYuZhi.MatrixPartitionUnitaryTuple (2.6s)
+✔ [8257/8867] Built GaoYuZhi.MatrixResolventSpectralRounding (3.3s)
+✔ [8258/8868] Built GaoYuZhi.MatrixUCPRectangularMoments (3.5s)
+✔ [8259/8873] Built GaoYuZhi.MatrixResolventIntegratedBound (3.5s)
+✔ [8260/8873] Built GaoYuZhi.MatrixRightClampMoments (3.9s)
+✔ [8261/8873] Built Connes.GapFormal.BinaryCode (7.6s)
+✔ [8262/8873] Built Connes.Amplify.Table (6.6s)
+✔ [8263/8873] Built Connes.Amplify.Labels (6.5s)
+✔ [8264/8873] Built GaoYuZhi.MatrixDoubledCompressionEnergy (3.1s)
+✔ [8265/8873] Built GaoYuZhi.MatrixResolventRoundedCoverage (3.2s)
+✔ [8266/8876] Built Connes.RootSOS.HS (6.9s)
+✔ [8267/8878] Built GaoYuZhi.MatrixALTTruncation (3.2s)
+✔ [8268/8878] Built GaoYuZhi.MatrixProjectionCutNorm (2.9s)
+✔ [8269/8993] Built GaoYuZhi.MatrixResolventRoundingThreshold (2.6s)
+✔ [8270/8994] Built GaoYuZhi.MatrixResolventEndpoint (4.0s)
+✔ [8271/8994] Built LeanMipstar.Spatial.Tensor (6.6s)
+✔ [8272/9000] Built Connes.Block.Expectation (12s)
+✔ [8273/9000] Built GaoYuZhi.MatrixALTDiagonalSpectrum (2.8s)
+✔ [8274/9004] Built GaoYuZhi.MatrixProjectionDeletionEnergy (3.3s)
+✔ [8275/9004] Built LeanMipstar.Game.Valid (6.2s)
+✔ [8276/9004] Built GaoYuZhi.MatrixResolventSelfAdjointBound (3.6s)
+✔ [8277/9004] Built Connes.RootSOS.Conjugate (6.4s)
+✔ [8278/9006] Built GaoYuZhi.MatrixReducingFamilyEnergy (3.1s)
+✔ [8279/9006] Built Connes.Binary.Graph (6.6s)
+✔ [8280/9007] Built GaoYuZhi.MatrixProjectionPruningStep (3.4s)
+✔ [8281/9083] Built GaoYuZhi.MatrixResolventUnitaryBound (2.4s)
+✔ [8282/9083] Built Connes.Binary.Effects (9.4s)
+✔ [8283/9095] Built Connes.Block.Resolution (8.4s)
+✔ [8284/9095] Built Connes.Binary.Base (7.4s)
+✔ [8285/9095] Built GaoYuZhi.MatrixProjectionPruning (2.0s)
+✔ [8286/9113] Built LeanMipstar.SchmidtSlice.Slice (9.2s)
+✔ [8287/9113] Built Connes.SkewForm (2.6s)
+✔ [8288/9296] Built Connes.RootSOS.Gap (5.2s)
+✔ [8289/9296] Built Connes.Block.Polar (11s)
+✔ [8290/9296] Built GaoYuZhi.MatrixInverseSqrtCommutator (3.8s)
+✔ [8291/9296] Built GaoYuZhi.MatrixPrunedFamily (2.6s)
+✔ [8292/9296] Built Connes.SkewGrid (2.7s)
+✔ [8293/9296] Built GaoYuZhi.MatrixPolarMinRankCompletion (2.7s)
+✔ [8294/9296] Built Connes.Binary.Swap (6.3s)
+✔ [8295/9296] Built GaoYuZhi.MatrixResolventCoreCommutator (3.2s)
+✔ [8296/9296] Built Connes.Block.Corners (7.1s)
+✔ [8297/9296] Built GaoYuZhi.MatrixPrunedDoubledExpansion (2.8s)
+✔ [8298/9296] Built GaoYuZhi.MatrixPolarFourthMomentDistance (2.8s)
+✔ [8299/9356] Built GaoYuZhi.MatrixALTLemma4_2 (2.6s)
+✔ [8300/9356] Built Connes.Block.Correction (7.6s)
+✔ [8301/9643] Built GaoYuZhi.MatrixResolventFactorCommutator (4.2s)
+✔ [8302/9643] Built Connes.Phase3Obstruction.FareTable (8.6s)
+✔ [8303/9645] Built Connes.Binary.Incidence (5.6s)
+✔ [8304/9654] Built GaoYuZhi.MatrixALTHighPolarBounds (3.0s)
+✔ [8305/9654] Built Connes.Binary.Singleton (6.2s)
+✔ [8306/9654] Built LeanMipstar.SchmidtSlice.Actions (11s)
+✔ [8307/9657] Built GaoYuZhi.MatrixResolventFamilyEnergy (2.8s)
+✔ [8308/9657] Built Connes.Dinur.BridgeWalsh.Tangent (3.6s)
+✔ [8309/9657] Built GaoYuZhi.MatrixALTHighPolarCompletion (3.1s)
+✔ [8310/9657] Built Connes.Block.Frame (7.1s)
+✔ [8311/9657] Built Connes.Phase3Obstruction.RayTable (8.5s)
+✔ [8312/9657] Built GaoYuZhi.MatrixALTLowSpectralTransport (2.8s)
+✔ [8313/9657] Built Connes.Binary.Literals (6.8s)
+✔ [8314/9657] Built Connes.Binary.QuestionPair (7.2s)
+✔ [8315/9657] Built Connes.GapFormal.Tables (6.4s)
+✔ [8316/9657] Built Connes.Win.Projective (8.1s)
+✔ [8317/9657] Built GaoYuZhi.MatrixClosedLowSpectralCoarea (3.4s)
+✔ [8318/9657] Built GaoYuZhi.MatrixHighProductBounds (2.0s)
+✔ [8319/9657] Built Connes.Dinur.BridgeWalsh.Direct (3.2s)
+✔ [8320/9657] Built Connes.Phase3Obstruction.RaySigns (2.5s)
+✔ [8321/9661] Built GaoYuZhi.MatrixALTSelectionPotential (3.8s)
+✔ [8322/9661] Built GaoYuZhi.MatrixHighDirectionObstruction (2.0s)
+✔ [8323/9661] Built Connes.Phase3Obstruction.RayTransport (2.1s)
+✔ [8324/9665] Built Connes.Dinur.BridgeWalsh.Bilateral (3.1s)
+✔ [8325/9665] Built Connes.Block.Weights (6.5s)
+✔ [8326/9665] Built Connes.GapFormal.Charges (8.5s)
+✔ [8327/9670] Built Connes.Binary.Vectors (6.8s)
+✔ [8328/9670] Built GaoYuZhi.MatrixALTSelectionIncrement (2.9s)
+✔ [8329/9670] Built Connes.Amplify.Tensor (13s)
+✔ [8330/9670] Built GaoYuZhi.MatrixALTHighOrthogonality (3.3s)
+✔ [8331/9670] Built Connes.GapFormal.Average (5.7s)
+✔ [8332/9670] Built Connes.GapFormal.Entropy (5.7s)
+✔ [8333/9670] Built GaoYuZhi.MatrixALTSelectionOverlap (3.8s)
+✔ [8334/9674] Built GaoYuZhi.MatrixALTHighDirections (2.8s)
+✔ [8335/9674] Built Connes.GapFormal.TerminalScore (6.9s)
+✔ [8336/9674] Built Connes.Block.Deviation (7.4s)
+✔ [8337/9674] Built Connes.GapFormal.Subsets (6.8s)
+✔ [8338/9674] Built GaoYuZhi.MatrixALTHighUniqueness (2.7s)
+✔ [8339/9674] Built Connes.Binary.BinaryAnswers (7.7s)
+✔ [8340/9674] Built GaoYuZhi.MatrixALTSelectionStep (3.0s)
+✔ [8341/9681] Built Connes.Amplify.Product (7.5s)
+✔ [8342/9681] Built Connes.Dinur.CountLaw (2.7s)
+✔ [8343/9681] Built Connes.GapFormal.Variance (7.4s)
+✔ [8344/9681] Built Connes.GapFormal.Conditional (6.3s)
+✔ [8345/9681] Built GaoYuZhi.MatrixALTSelectionTermination (2.5s)
+✔ [8346/9681] Built GaoYuZhi.MatrixALTHighSpectralBounds (4.0s)
+✔ [8347/9681] Built Connes.GapFormal.Weyl (6.7s)
+✔ [8348/9681] Built Connes.GapFormal.Sharp (5.8s)
+✔ [8349/9686] Built Connes.Binary.Main (5.8s)
+✔ [8350/9686] Built Connes.Dinur.CountDual (2.7s)
+✔ [8351/9686] Built Connes.Block.Retained (6.8s)
+✔ [8352/9686] Built GaoYuZhi.MatrixALTSelectionFamily (2.6s)
+✔ [8353/9686] Built Connes.MuxProduct (6.7s)
+✔ [8354/9686] Built GaoYuZhi.MatrixALTHighProjectionBound (3.9s)
+✔ [8355/9686] Built Connes.GapFormal.FactorsGame (7.3s)
+✔ [8356/9686] Built Connes.GapFormal.Branch (5.5s)
+✔ [8357/9688] Built Connes.Dinur.ShiftCost (3.6s)
+✔ [8358/9688] Built GaoYuZhi.MatrixALTOrthogonalSelection (2.6s)
+✔ [8359/9688] Built GaoYuZhi.MatrixALTSelectionExpansion (2.3s)
+✔ [8360/9688] Built Connes.GapFormal.Laws (5.6s)
+✔ [8361/9688] Built Connes.Block.Signs (6.2s)
+✔ [8362/9690] Built Connes.Dinur.SlotTail (2.0s)
+✔ [8363/9690] Built Connes.Dinur.TrialCost (3.2s)
+✔ [8364/9690] Built GaoYuZhi.MatrixALTHighPolarApproximation (4.1s)
+✔ [8365/9690] Built GaoYuZhi.MatrixALTCompressedExpansion (2.6s)
+✔ [8366/9690] Built Connes.Dinur.DirectCost (2.5s)
+✔ [8367/9694] Built Connes.GapFormal.FactorsSample (6.5s)
+✔ [8368/9694] Built Connes.GapFormal.Mirrors (7.5s)
+✔ [8369/9698] Built GaoYuZhi.MatrixALTRectangleApproximation (3.6s)
+✔ [8370/9698] Built GaoYuZhi.MatrixALTTerminalCoverage (5.2s)
+✔ [8371/9700] Built Connes.GapFormal.ScalarDual (7.3s)
+✔ [8372/9700] Built Connes.Dinur.InspectLaw (3.2s)
+✔ [8373/9700] Built Connes.Block.Stationary (6.2s)
+✔ [8374/9700] Built Connes.GapFormal.Draw (5.0s)
+✔ [8375/9700] Built Connes.GapFormal.Lens (4.2s)
+✔ [8376/9700] Built GaoYuZhi.MatrixALTHighTransitivity (3.6s)
+✔ [8377/9700] Built Connes.GapFormal.Codec (6.2s)
+✔ [8378/9701] Built GaoYuZhi.MatrixALTHighEquivalence (2.7s)
+✔ [8379/9702] Built Connes.GapFormal.FactorsCost (7.9s)
+✔ [8380/9711] Built Connes.GapFormal.Penalty (7.9s)
+✔ [8381/9711] Built Connes.Block.Pinch (6.0s)
+✔ [8382/9712] Built Connes.GapFormal.Feasible (7.8s)
+✔ [8383/9716] Built Connes.Dinur.SecantTransfer (7.5s)
+✔ [8384/9716] Built Connes.GapFormal.Midpoint (7.8s)
+✔ [8385/9716] Built Connes.GapFormal.Capped (5.4s)
+✔ [8386/9716] Built GaoYuZhi.MatrixALTHighIsometry (3.9s)
+✔ [8387/9716] Built Connes.GapFormal.LinearMatching (6.5s)
+✔ [8388/9716] Built Connes.GapFormal.Coins (7.8s)
+✔ [8389/9716] Built Connes.Block.Centers (7.3s)
+✔ [8390/9716] Built Connes.GapFormal.FactorsTests (8.2s)
+✔ [8391/9727] Built Connes.Dinur.SecantPacking (6.4s)
+✔ [8392/9727] Built Connes.GapFormal.Covariance (8.2s)
+✔ [8393/9727] Built GaoYuZhi.MatrixALTClassIsometries (2.4s)
+✔ [8394/9727] Built Connes.GapFormal.Exposure (10s)
+✔ [8395/9740] Built GaoYuZhi.MatrixIsometryUnits (2.5s)
+✔ [8396/9740] Built Connes.GapFormal.Menu (8.6s)
+✔ [8397/9741] Built GaoYuZhi.MatrixALTClassMatrixUnits (2.0s)
+✔ [8398/9741] Built Connes.GapFormal.FactorsRates (5.0s)
+✔ [8399/9741] Built Connes.GapFormal.Secants (8.3s)
+✔ [8400/9744] Built Connes.Block.Global (6.5s)
+✔ [8401/9744] Built Connes.GapFormal.ActiveTilt (6.0s)
+✔ [8402/9744] Built Connes.GapFormal.MessageBits (6.1s)
+✔ [8403/9744] Built Connes.GapFormal.RootBudget (6.3s)
+✔ [8404/9744] Built Connes.GapFormal.Exterior (7.4s)
+✔ [8405/9744] Built GaoYuZhi.MatrixALTUnitProjectionBound (4.0s)
+✔ [8406/9744] Built Connes.GapFormal.CorrelatedProduct (5.0s)
+✔ [8407/9763] Built Connes.GapFormal.PrismDelete (7.8s)
+✔ [8408/9773] Built GaoYuZhi.MatrixALTUnitOrZeroBound (4.3s)
+✔ [8409/9773] Built Connes.Block.Replacement (7.3s)
+✔ [8410/9773] Built Connes.GapFormal.OneMask (7.5s)
+✔ [8411/9776] Built Connes.GapFormal.BinaryMessages (7.2s)
+✔ [8412/9776] Built Connes.GapFormal.SecantWidths (8.3s)
+✔ [8413/9779] Built GaoYuZhi.Interface (3.1s)
+✔ [8414/9779] Built Connes.GapFormal.IntervalCoords (2.6s)
+✔ [8415/9779] Built Connes.GapFormal.Correlated (6.6s)
+✔ [8416/9779] Built Connes.GapFormal.Coupled (9.7s)
+✔ [8417/9779] Built Connes.Dinur.Block (4.7s)
+✔ [8418/9779] Built Connes.GapFormal.SyncSwap (9.8s)
+✔ [8419/9779] Built Connes.Block.Main (9.3s)
+✔ [8420/9779] Built Connes.TraceDual.Final (5.4s)
+✔ [8421/9779] Built Connes.RootSOS.HeatBridge (8.3s)
+✔ [8422/9779] Built Connes.FineCut.Window (3.6s)
+✔ [8423/9779] Built Connes.GapFormal.InspectedTrial (10s)
+✔ [8424/9779] Built Connes.GapFormal.ReplyCodec (9.9s)
+✔ [8425/9779] Built Connes.CrownMetric (8.8s)
+✔ [8426/9779] Built Connes.Twins.Signs (4.1s)
+✔ [8427/9779] Built Connes.Twins.Interface (3.9s)
+✔ [8428/9779] Built Connes.GyzInterface (3.2s)
+✔ [8429/9779] Built Connes.Twins.Amp (4.8s)
+✔ [8430/9779] Built Connes.Refine.Interface (4.3s)
+⚠ [8431/9779] Built Connes.Twins.Product (4.0s)
+warning: Connes/Twins/Product.lean:38:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Twins.hs_right`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8432/9779] Built Connes.Weighted.Window (4.8s)
+✔ [8433/9779] Built Connes.Dinur.Rate (4.3s)
+✔ [8434/9779] Built Connes.FineCut.Straddle (3.8s)
+✔ [8435/9779] Built Connes.Dilate.Statement (7.5s)
+✔ [8436/9779] Built Connes.GapFormal.ApplyMotion (9.6s)
+✔ [8437/9779] Built Connes.Direct.Signed (8.4s)
+✔ [8438/9779] Built Connes.Block.Twirl (9.1s)
+✔ [8439/9779] Built Connes.ATCutCost.Basic (3.3s)
+✔ [8440/9779] Built Connes.Inset.Heights (9.0s)
+✔ [8441/9779] Built Connes.ShearSharp.Movement (8.5s)
+✔ [8442/9779] Built Connes.GapFormal.InspectionCap (7.6s)
+✔ [8443/9779] Built Connes.MatrixSupport.Rectangles (3.5s)
+✔ [8444/9779] Built Connes.CrownCycle (7.3s)
+✔ [8445/9779] Built Connes.ShortLine.Angle (4.4s)
+✔ [8446/9779] Built Connes.OneMatch.Greedy (3.8s)
+✔ [8447/9779] Built Connes.MatrixSupport.Frames (3.4s)
+✔ [8448/9779] Built Connes.Charge.Cap (2.0s)
+✔ [8449/9779] Built Connes.HalfStack.Polar (4.9s)
+✔ [8450/9779] Built Connes.Moment.Basic (3.5s)
+✔ [8451/9779] Built Connes.MatrixSupport.Signs (3.6s)
+✔ [8452/9779] Built Connes.Charge.Positive (5.4s)
+✔ [8453/9779] Built Connes.Cover.Operator (4.4s)
+✔ [8454/9779] Built Connes.MatrixSupport.Variation (4.7s)
+✔ [8455/9779] Built Connes.SmoothCover.Test (4.3s)
+✔ [8456/9779] Built Connes.Cover.Interface (4.1s)
+✔ [8457/9779] Built Connes.Remedy.Interface (2.8s)
+✔ [8458/9779] Built Connes.Stack.Cutoff (5.5s)
+✔ [8459/9779] Built Connes.Stack.Column (3.6s)
+✔ [8460/9779] Built Connes.FineCut.Coarea (3.5s)
+✔ [8461/9779] Built Connes.MatrixSupport.Trace (4.6s)
+✔ [8462/9779] Built Connes.Weighted.MatrixWindow (4.4s)
+✔ [8463/9779] Built Connes.GapFormal.CurveStep (4.3s)
+✔ [8464/9779] Built Connes.SquareRect (8.4s)
+⚠ [8465/9779] Built Connes.MuxBlocks (8.5s)
+warning: Connes/MuxBlocks.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.Family.conj`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxBlocks.lean:98:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.compress_rotation`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8466/9779] Built Connes.Dilate.Rect (8.2s)
+✔ [8467/9779] Built Connes.Dilate.Blocks (9.0s)
+✔ [8468/9779] Built Connes.ATCutTwirl.Bicommutant (8.9s)
+✔ [8469/9779] Built Connes.GapFormal.ThreeEvents (9.3s)
+✔ [8470/9779] Built Connes.GapFormal.TwoBudgets (9.6s)
+✔ [8471/9779] Built Connes.GapFormal.TraceOrder (10s)
+✔ [8472/9779] Built Connes.MatrixSupport.Units (4.1s)
+✔ [8473/9779] Built Connes.Inset.Global (7.4s)
+✔ [8474/9779] Built Connes.ShearSharp.Clip (7.3s)
+✔ [8475/9779] Built Connes.ShortLine.Residual (4.2s)
+✔ [8476/9779] Built Connes.GapFormal.FormatLaw (8.0s)
+✔ [8477/9779] Built Connes.CapPrice.Both (4.5s)
+✔ [8478/9779] Built Connes.CrownExact (8.2s)
+✔ [8479/9779] Built Connes.OneMatch.Prices (4.9s)
+✔ [8480/9779] Built Connes.Cut.Common (8.3s)
+✔ [8481/9779] Built Connes.CrownWalks (10s)
+✔ [8482/9779] Built Connes.Moment.Pairs (3.4s)
+✔ [8483/9779] Built Connes.CrownInputs (8.8s)
+✔ [8484/9779] Built Connes.Cut.Telescope (8.0s)
+✔ [8485/9779] Built Connes.CrownLetters (12s)
+✔ [8486/9779] Built Connes.Charge.Cone (3.0s)
+✔ [8487/9779] Built Connes.Resolve.Inverse (3.5s)
+✔ [8488/9779] Built Connes.Vary.Weighted (3.0s)
+✔ [8489/9779] Built Connes.MatrixSupport.Spectral (3.3s)
+✔ [8490/9779] Built Connes.SmoothCover.Derivative (3.4s)
+⚠ [8491/9779] Built Connes.Remedy.Median (3.4s)
+warning: Connes/Remedy/Median.lean:20:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Remedy.median`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8492/9779] Built Connes.Cover.Parameters (3.8s)
+✔ [8493/9779] Built Connes.Remedy.Weak (3.3s)
+✔ [8494/9779] Built Connes.Remedy.Blend (3.7s)
+✔ [8495/9779] Built Connes.ResetSigned (4.7s)
+✔ [8496/9779] Built Connes.Restack.Cutoff (4.4s)
+✔ [8497/9779] Built Connes.Twins.Blocks (4.1s)
+✔ [8498/9779] Built Connes.Rim.Rows (5.1s)
+✔ [8499/9779] Built Connes.Stack.Scale (4.0s)
+✔ [8500/9779] Built Connes.Restack.Interface (5.2s)
+✔ [8501/9779] Built Connes.Stack.Energy (5.2s)
+✔ [8502/9779] Built Connes.Stack.Range (5.3s)
+✔ [8503/9779] Built Connes.Pulse.Active (3.9s)
+✔ [8504/9779] Built Connes.SixRepair.Rate (4.6s)
+✔ [8505/9779] Built Connes.NinePolar (6.0s)
+✔ [8506/9779] Built Connes.SquareMate (8.9s)
+✔ [8507/9779] Built Connes.MuxReindex (8.0s)
+⚠ [8508/9779] Built Connes.MuxNaimark (9.6s)
+warning: Connes/MuxNaimark.lean:22:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.J_iso`:
+  [DecidableEq α]
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxNaimark.lean:25:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.stack`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8509/9779] Built Connes.Dilate.Reindex (9.5s)
+✔ [8510/9779] Built Connes.ATCutTwirl.Commutator (9.8s)
+✔ [8511/9779] Built Connes.Dilate.Naimark (10s)
+✔ [8512/9779] Built Connes.GapFormal.CrossPayment (10s)
+✔ [8513/9779] Built Connes.Snap.Line (4.6s)
+✔ [8514/9779] Built Connes.GapFormal.TiltRate (9.0s)
+✔ [8515/9779] Built Connes.Gauge.Fourth (4.3s)
+✔ [8516/9779] Built Connes.ShearSharp.Final (7.8s)
+✔ [8517/9779] Built Connes.Moment.Fourth (3.8s)
+✔ [8518/9779] Built Connes.CrownSolution (7.4s)
+✔ [8519/9779] Built Connes.GapFormal.MenuTable (8.3s)
+✔ [8520/9779] Built Connes.ClipTurn (8.2s)
+✔ [8521/9779] Built Connes.GapFormal.OrderedBlocks (10s)
+✔ [8522/9779] Built Connes.Gauge.Spectral (3.6s)
+✔ [8523/9779] Built Connes.Cut.Round (6.6s)
+✔ [8524/9779] Built Connes.ATCutCredit.Rounding (4.0s)
+✔ [8525/9779] Built Connes.Pulse.Rounding (3.9s)
+✔ [8526/9779] Built Connes.ProbeWindow.Rounding (4.3s)
+✔ [8527/9779] Built Connes.SmoothCover.Integrate (3.2s)
+✔ [8528/9779] Built Connes.Remedy.SelfAdjoint (2.7s)
+✔ [8529/9779] Built Connes.MatrixSupport.Clamp (4.9s)
+✔ [8530/9779] Built Connes.Refine.Numbers (3.1s)
+✔ [8531/9779] Built Connes.Cover.Repair (2.8s)
+✔ [8532/9779] Built Connes.CrownPairs (9.6s)
+✔ [8533/9779] Built Connes.Charge.Aggregate (3.4s)
+✔ [8534/9779] Built Connes.ResetLift (5.2s)
+✔ [8535/9779] Built Connes.HalfStack.Interface (5.3s)
+✔ [8536/9779] Built Connes.Stack.Transport (5.4s)
+✔ [8537/9779] Built Connes.Restack.Rows (5.6s)
+✔ [8538/9779] Built Connes.Stack.Edit (4.6s)
+✔ [8539/9779] Built Connes.Stack.Build (4.8s)
+✔ [8540/9779] Built Connes.TightCharge.Rate (4.7s)
+✔ [8541/9779] Built Connes.SlopeCut.Slope (5.1s)
+✔ [8542/9779] Built Connes.Pulse.Coarea (3.2s)
+✔ [8543/9779] Built Connes.Moment.Clip (4.7s)
+✔ [8544/9779] Built Connes.CrestDelta (8.0s)
+⚠ [8545/9779] Built Connes.MuxMain (9.0s)
+warning: Connes/MuxMain.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.gram`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8546/9779] Built Connes.SquareMeasure (10s)
+✔ [8547/9779] Built Connes.Dilate.Main (9.1s)
+✔ [8548/9779] Built Connes.Phase3Obstruction.RayGap (8.0s)
+✔ [8549/9779] Built Connes.CrestProgram (9.2s)
+✔ [8550/9779] Built Connes.ATCutTwirl.Deviation (11s)
+✔ [8551/9779] Built Connes.Gauge.Kadison (3.0s)
+✔ [8552/9779] Built Connes.Remedy.Full (3.2s)
+✔ [8553/9779] Built Connes.SmoothCover.Family (3.6s)
+✔ [8554/9779] Built Connes.Cover.Selection (3.8s)
+✔ [8555/9779] Built Connes.GapFormal.MenuResult (7.1s)
+✔ [8556/9779] Built Connes.GapFormal.OffControl (8.9s)
+✔ [8557/9779] Built Connes.Radius.Covariance (4.8s)
+✔ [8558/9779] Built Connes.Twins.Change (4.1s)
+✔ [8559/9779] Built Connes.Stack.Expansion (4.7s)
+✔ [8560/9779] Built Connes.Restack.Blocks (4.3s)
+✔ [8561/9779] Built Connes.CrownShears (8.3s)
+✔ [8562/9779] Built Connes.CrownHeis (8.9s)
+✔ [8563/9779] Built Connes.Restack.Edit (3.7s)
+✔ [8564/9779] Built Connes.ResetCorner (8.7s)
+✔ [8565/9779] Built Connes.Gauge.Tail (4.2s)
+✔ [8566/9779] Built Connes.ATCutCost.Uniform (4.6s)
+✔ [8567/9779] Built Connes.Moment.Step (4.5s)
+✔ [8568/9779] Built Connes.SlopeCut.Coarea (5.1s)
+✔ [8569/9779] Built Connes.DuoNaimark (9.6s)
+✔ [8570/9779] Built Connes.Narrow.Pulse (10s)
+✔ [8571/9779] Built Connes.SquareEvent (10s)
+✔ [8572/9779] Built Connes.Arch.Pulse (11s)
+✔ [8573/9779] Built Connes.CrestMirrors (10s)
+✔ [8574/9779] Built Connes.Remedy.Corner (3.7s)
+✔ [8575/9779] Built Connes.CrestGroup (11s)
+✔ [8576/9779] Built Connes.RootCover.Sylvester (4.0s)
+✔ [8577/9779] Built Connes.CrestCyclic (13s)
+✔ [8578/9779] Built Connes.Cover.Leakage (4.2s)
+✔ [8579/9779] Built Connes.CrestChords (13s)
+✔ [8580/9779] Built Connes.Stack.Prune (4.4s)
+✔ [8581/9779] Built Connes.Radius.Transport (5.2s)
+✔ [8582/9779] Built Connes.Rim.Bridge (5.1s)
+✔ [8583/9779] Built Connes.Restack.Change (4.9s)
+✔ [8584/9779] Built Connes.ResetBlocks (6.3s)
+✔ [8585/9779] Built Connes.GapFormal.TiledCost (10s)
+✔ [8586/9779] Built Connes.SlopeCut.Matrix (4.8s)
+✔ [8587/9779] Built Connes.CrownPowers (8.0s)
+✔ [8588/9779] Built Connes.ResetSpin (6.5s)
+✔ [8589/9779] Built Connes.GapFormal.TrialBound (14s)
+✔ [8590/9779] Built Connes.Cover.Coverage (3.8s)
+✔ [8591/9779] Built Connes.Stack.Final (3.6s)
+✔ [8592/9779] Built Connes.SquareMagic (7.4s)
+✔ [8593/9779] Built Connes.RootCover.Test (5.4s)
+✔ [8594/9779] Built Connes.CrestExact (7.3s)
+✔ [8595/9779] Built Connes.Restack.Prune (3.8s)
+✔ [8596/9779] Built Connes.Rim.Amplify (3.7s)
+✔ [8597/9779] Built Connes.Restack.Bridge (3.5s)
+✔ [8598/9779] Built Connes.BroadClip.Cubic (3.5s)
+✔ [8599/9779] Built Connes.Cover.Rounding (3.6s)
+✔ [8600/9779] Built Connes.ResetPair (5.2s)
+✔ [8601/9779] Built Connes.Twins.Normalize (4.3s)
+✔ [8602/9779] Built Connes.ResidueSlide (9.1s)
+✔ [8603/9779] Built Connes.CrownHS (9.6s)
+✔ [8604/9779] Built Connes.SquareAnti (7.9s)
+✔ [8605/9779] Built Connes.Rim.Transfer (4.6s)
+✔ [8606/9779] Built Connes.Restack.Stacked (5.4s)
+✔ [8607/9779] Built Connes.RootCover.Energy (8.2s)
+✔ [8608/9779] Built Connes.Cover.Final (3.1s)
+✔ [8609/9779] Built Connes.BroadClip.Coarea (4.2s)
+✔ [8610/9779] Built Connes.Sail.Pair (8.7s)
+✔ [8611/9779] Built Connes.ResetMain (4.3s)
+✔ [8612/9779] Built Connes.GapFormal.Tuned (15s)
+✔ [8613/9779] Built Connes.Restack.Normalize (5.2s)
+✔ [8614/9779] Built Connes.ResidueDigit (9.0s)
+✔ [8615/9779] Built Connes.CrownAverage (9.0s)
+✔ [8616/9779] Built Connes.SmoothCover.Route (4.4s)
+✔ [8617/9779] Built Connes.Fuse.Ledger (9.6s)
+✔ [8618/9779] Built Connes.RootFlux.Balance (7.0s)
+✔ [8619/9779] Built Connes.MuxMeasure (9.7s)
+✔ [8620/9779] Built Connes.SquarePhase (8.0s)
+✔ [8621/9779] Built Connes.BroadClip.Matrix (4.1s)
+✔ [8622/9779] Built Connes.Quota.Spin (4.8s)
+✔ [8623/9779] Built Connes.Refine.History (4.3s)
+✔ [8624/9779] Built Connes.Sail.Lift (8.3s)
+✔ [8625/9779] Built Connes.Sail.Close (8.2s)
+✔ [8626/9779] Built Connes.SmoothCover.Raw (4.0s)
+✔ [8627/9779] Built Connes.GapFormal.ResolvedRoot (9.2s)
+✔ [8628/9779] Built Connes.CrownFive (7.8s)
+✔ [8629/9779] Built Connes.ResidueWalk (8.6s)
+✔ [8630/9779] Built Connes.GapFormal.SeparateRead (11s)
+✔ [8631/9779] Built Connes.RootFlux.Step (5.1s)
+✔ [8632/9779] Built Connes.Narrow.Program (8.6s)
+✔ [8633/9779] Built Connes.Arch.Program (9.0s)
+✔ [8634/9779] Built Connes.SmoothCover.Spectral (4.4s)
+✔ [8635/9779] Built Connes.MuxTrace (9.0s)
+✔ [8636/9779] Built Connes.Sail.Pulse (8.6s)
+✔ [8637/9779] Built Connes.SquareFrame (9.7s)
+✔ [8638/9779] Built Connes.SmoothCover.Energy (3.6s)
+✔ [8639/9779] Built Connes.Braid.Twist (9.6s)
+✔ [8640/9779] Built Connes.SmoothCover.Signs (3.7s)
+✔ [8641/9779] Built Connes.Braid.Pair (8.6s)
+✔ [8642/9779] Built Connes.SmoothCover.Separation (3.7s)
+✔ [8643/9779] Built Connes.RootFlux.Energy (6.4s)
+✔ [8644/9779] Built Connes.CrownEnergy (8.9s)
+✔ [8645/9779] Built Connes.GapFormal.ForwardChange (8.7s)
+✔ [8646/9779] Built Connes.BlockBias.SaberProgram (9.3s)
+✔ [8647/9779] Built Connes.SmoothCover.Trim (4.2s)
+✔ [8648/9779] Built Connes.Braid.Program (11s)
+✔ [8649/9779] Built Connes.SquareFourier (10s)
+✔ [8650/9779] Built Connes.SmoothCover.Mass (5.5s)
+✔ [8651/9779] Built Connes.Narrow.Lamp (13s)
+✔ [8652/9779] Built Connes.Braid.Dual (9.9s)
+✔ [8653/9779] Built Connes.Braid.Record (9.1s)
+✔ [8654/9779] Built Connes.WordPush.Words (6.7s)
+✔ [8655/9779] Built Connes.Weighted.Interface (9.2s)
+✔ [8656/9779] Built Connes.SmoothCover.Leakage (4.8s)
+✔ [8657/9779] Built Connes.CrownCompare (9.2s)
+✔ [8658/9779] Built Connes.Weighted.Price (9.6s)
+✔ [8659/9779] Built Connes.GapFormal.AlignCut (10s)
+✔ [8660/9779] Built Connes.SquareOrigin (8.7s)
+✔ [8661/9779] Built Connes.Twine.Pair (8.3s)
+✔ [8662/9779] Built Connes.Arch.Reflect (15s)
+✔ [8663/9779] Built Connes.WordPush.Blend (8.9s)
+✔ [8664/9779] Built Connes.Braid.Model (12s)
+✔ [8665/9779] Built Connes.Refine.Channel (4.6s)
+✔ [8666/9779] Built Connes.BlockBias.SaberBase (30s)
+✔ [8667/9779] Built Connes.SixGap.Pairs (9.2s)
+✔ [8668/9779] Built Connes.Braid.Exact (30s)
+✔ [8669/9779] Built Connes.SixPush (9.4s)
+✔ [8670/9779] Built Connes.CrownWeak (8.3s)
+✔ [8671/9779] Built Connes.Weighted.Layer (8.8s)
+✔ [8672/9779] Built Connes.CrownPropagate (10s)
+✔ [8673/9779] Built Connes.Moment.Channel (5.5s)
+✔ [8674/9779] Built Connes.Refine.Variance (6.1s)
+✔ [8675/9779] Built Connes.SquareSelector (10s)
+✔ [8676/9779] Built Connes.GapFormal.ReportGrouping (13s)
+✔ [8677/9779] Built Connes.BlockBias.SaberPeriod (51s)
+✔ [8678/9779] Built Connes.Twine.Model (15s)
+✔ [8679/9779] Built Connes.Weighted.Middle (10s)
+✔ [8680/9779] Built Connes.FiveSharp.WeightedNear (10s)
+✔ [8681/9779] Built Connes.FiveSharp.Young (9.4s)
+✔ [8682/9779] Built Connes.Weighted.Surface (8.6s)
+✔ [8683/9779] Built Connes.Braid.Assemble (14s)
+✔ [8684/9779] Built Connes.Refine.Geometry (3.4s)
+✔ [8685/9779] Built Connes.Gauge.Clip (3.4s)
+✔ [8686/9779] Built Connes.CrownTwirl (8.7s)
+✔ [8687/9779] Built Connes.Refine.Diagonal (4.8s)
+✔ [8688/9779] Built Connes.Refine.Scaled (5.0s)
+✔ [8689/9779] Built Connes.NineAlice (9.2s)
+✔ [8690/9779] Built Connes.SquarePair (9.4s)
+✔ [8691/9779] Built Connes.FiveSharp.WeightedHeis (10s)
+✔ [8692/9779] Built Connes.Weighted.Measured (11s)
+✔ [8693/9779] Built Connes.GapFormal.MatrixEvent (16s)
+✔ [8694/9779] Built Connes.BlockBias.SaberExact (16s)
+✔ [8695/9779] Built Connes.Weighted.Transport (10s)
+✔ [8696/9779] Built Connes.FiveSharp.Lines (10s)
+✔ [8697/9779] Built Connes.Gauge.Estimate (4.5s)
+✔ [8698/9779] Built Connes.Refine.Round (5.2s)
+✔ [8699/9779] Built Connes.Refine.Cap (4.7s)
+✔ [8700/9779] Built Connes.CrownTwirlBound (10s)
+✔ [8701/9779] Built Connes.NineReturn (10s)
+✔ [8702/9779] Built Connes.SquareProxy (11s)
+✔ [8703/9779] Built Connes.Weighted.Relations (10s)
+✔ [8704/9779] Built Connes.FiveSharp.WeightedPowers (11s)
+✔ [8705/9779] Built Connes.Weighted.Rows (12s)
+✔ [8706/9779] Built Connes.Gauge.Control (5.8s)
+✔ [8707/9779] Built Connes.FineCut.Envelope (6.2s)
+✔ [8708/9779] Built Connes.GapFormal.AddressDrift (11s)
+✔ [8709/9779] Built Connes.FiveSharp.Shift (9.0s)
+✔ [8710/9779] Built Connes.Refine.Test (5.8s)
+✔ [8711/9779] Built Connes.GapFormal.AddressGap (11s)
+✔ [8712/9779] Built Connes.Refine.Mass (5.0s)
+✔ [8713/9779] Built Connes.RootCover.Cap (7.2s)
+✔ [8714/9779] Built Connes.SixGap.Shears (9.6s)
+✔ [8715/9779] Built Connes.CrownHeat (10s)
+✔ [8716/9779] Built Connes.SquareInference (11s)
+✔ [8717/9779] Built Connes.NineBob (11s)
+✔ [8718/9779] Built Connes.FineCut.Exclusion (5.3s)
+✔ [8719/9779] Built Connes.Weighted.Tests (11s)
+✔ [8720/9779] Built Connes.Weighted.Inputs (13s)
+✔ [8721/9779] Built Connes.BlockBias.SaberVector (124s)
+✔ [8722/9779] Built Connes.Refine.Coverage (5.8s)
+✔ [8723/9780] Built Connes.ResidueMove (12s)
+✔ [8724/9780] Built Connes.GapFormal.EnlargeLedger (14s)
+✔ [8725/9780] Built Connes.GapFormal.ThreeOrigins (14s)
+✔ [8726/9780] Built Connes.FiveSharp.Transport (13s)
+✔ [8727/9780] Built Connes.GapFormal.AnchorGap (12s)
+✔ [8728/9780] Built Connes.Braid.Vector (124s)
+✔ [8729/9780] Built Connes.RootCover.Half (7.3s)
+✔ [8730/9780] Built Connes.CrownSmooth (9.2s)
+✔ [8731/9780] Built Connes.FineCut.Schedule (7.1s)
+✔ [8732/9780] Built Connes.CrownScale (11s)
+✔ [8733/9780] Built Connes.CrownDirichlet (12s)
+✔ [8734/9780] Built Connes.Refine.Layer (7.5s)
+✔ [8735/9780] Built Connes.NineRead (13s)
+✔ [8736/9780] Built Connes.SquareSide (13s)
+✔ [8737/9780] Built Connes.WideStripe (14s)
+✔ [8738/9780] Built Connes.Weighted.Moves (13s)
+✔ [8739/9789] Built Connes.FineCut.First (6.8s)
+✔ [8740/9789] Built Connes.Ramp.Parameters (5.0s)
+✔ [8741/9789] Built Connes.Survey.Candidate (5.4s)
+✔ [8742/9789] Built Connes.ResiduePairs (11s)
+✔ [8743/9789] Built Connes.RootCover.Variance (10s)
+✔ [8744/9789] Built Connes.FiveSharp.Five (12s)
+✔ [8745/9789] Built Connes.CrownReady (12s)
+✔ [8746/9789] Built Connes.Refine.Prune (6.1s)
+✔ [8747/9789] Built Connes.CrownPolar (12s)
+✔ [8748/9793] Built Connes.GapFormal.SamplerDetection (17s)
+✔ [8749/9793] Built Connes.SquareBoard (12s)
+✔ [8750/9793] Built Connes.WideBob (13s)
+✔ [8751/9793] Built Connes.FineCut.Second (7.9s)
+✔ [8752/9793] Built Connes.Wide.Schedule (6.9s)
+✔ [8753/9793] Built Connes.Weighted.Shears (18s)
+✔ [8754/9793] Built Connes.Weighted.Lamps (16s)
+✔ [8755/9793] Built Connes.WideCell (20s)
+✔ [8756/9793] Built Connes.Aperture.Compare (10s)
+✔ [8757/9793] Built Connes.Accel.Section (18s)
+✔ [8758/9793] Built Connes.SchurCut.Cut (11s)
+✔ [8759/9793] Built Connes.Wide.Plateau (13s)
+✔ [8760/9793] Built Connes.Occupied.Cut (12s)
+✔ [8761/9793] Built Connes.Refine.Cost (7.7s)
+✔ [8762/9794] Built Connes.FiveSharp.Final (14s)
+✔ [8763/9794] Built Connes.SixGap.Powers (17s)
+✔ [8764/9794] Built Connes.Move.Interface (14s)
+✔ [8765/9794] Built Connes.Restack.Transfer (16s)
+✔ [8766/9794] Built Connes.CrownBlockStep (14s)
+✔ [8767/9794] Built Connes.CrownTuned (15s)
+✔ [8768/9794] Built Connes.GapFormal.ChallengeLaw (16s)
+✔ [8769/9794] Built Connes.MuxRules (13s)
+✔ [8770/9794] Built Connes.GapFormal.SampledStages (19s)
+✔ [8771/9794] Built Connes.SaberTable (16s)
+✔ [8772/9794] Built Connes.Cove57Table (16s)
+✔ [8773/9794] Built Connes.Braid.FrameTable (15s)
+✔ [8774/9794] Built Connes.TritLabels (14s)
+✔ [8775/9794] Built Connes.SquareTrial (14s)
+✔ [8776/9794] Built Connes.SquareGame (15s)
+✔ [8777/9794] Built Connes.FineCut.Trial (10s)
+✔ [8778/9794] Built Connes.Wide.Endpoint (7.6s)
+✔ [8779/9794] Built Connes.Fold65Table (13s)
+✔ [8780/9794] Built Connes.Weighted.Walk (12s)
+✔ [8781/9794] Built Connes.WideAlice (12s)
+✔ [8782/9794] Built Connes.Occupied.Budget (12s)
+✔ [8783/9794] Built Connes.Accel.Powers (14s)
+✔ [8784/9794] Built Connes.ResidueGap (12s)
+✔ [8785/9794] Built Connes.Accel.GridMean (13s)
+✔ [8786/9794] Built Connes.Move.Pad (12s)
+✔ [8787/9794] Built Connes.Restack.Final (12s)
+✔ [8788/9794] Built Connes.CrownEdit (13s)
+✔ [8789/9794] Built Connes.WordPush.Mix (13s)
+✔ [8790/9794] Built Connes.Weighted.Dyadic (13s)
+✔ [8791/9794] Built Connes.CrownIterate (14s)
+✔ [8792/9794] Built Connes.CrownSpare (14s)
+✔ [8793/9796] Built Connes.MuxCompass (17s)
+✔ [8794/9796] Built Connes.GapFormal.RimNumber (18s)
+✔ [8795/9796] Built Connes.GapFormal.CurveCov (19s)
+✔ [8796/9796] Built Connes.GapFormal.AllComparisons (18s)
+✔ [8797/9796] Built Connes.Survey.Marker (5.6s)
+✔ [8798/9810] Built Connes.SquareExchange (12s)
+✔ [8799/9810] Built Connes.SaberEdges (19s)
+✔ [8800/9810] Built Connes.SquarePerfect (11s)
+✔ [8801/9810] Built Connes.Charge.Compress (5.6s)
+✔ [8802/9810] Built Connes.FiniteSpec (11s)
+✔ [8803/9810] Built Connes.Pulse.Profile (6.0s)
+✔ [8804/9810] Built Connes.Cove57Edges (21s)
+✔ [8805/9810] Built Connes.Braid.FrameEdges (20s)
+✔ [8806/9810] Built Connes.Dinur.Slots (15s)
+✔ [8807/9810] Built Connes.Occupied.Coverage (13s)
+✔ [8808/9810] Built Connes.Move.Scale (13s)
+✔ [8809/9810] Built Connes.SkewSlide (16s)
+✔ [8810/9810] Built Connes.Weighted.Source (17s)
+✔ [8811/9810] Built Connes.Accel.MeanShift (16s)
+✔ [8812/9810] Built Connes.WideGate (19s)
+✔ [8813/9810] Built Connes.Fold65Edges (25s)
+✔ [8814/9810] Built Connes.Move.Gram (11s)
+✔ [8815/9810] Built Connes.CrownReverse (10s)
+✔ [8816/9810] Built Connes.CrownReach (11s)
+✔ [8817/9810] Built Connes.Weighted.Pointwise (11s)
+✔ [8818/9810] Built Connes.Weighted.Tuple (13s)
+✔ [8819/9810] Built Connes.Weighted.Pick (12s)
+✔ [8820/9810] Built Connes.Accel.Pairing (12s)
+✔ [8821/9810] Built Connes.SixGap.Compare (13s)
+✔ [8822/9810] Built Connes.Accel.Scalar (12s)
+✔ [8823/9810] Built Connes.Ramp.Dual (6.2s)
+✔ [8824/9810] Built Connes.GapFormal.RightEnergy (11s)
+✔ [8825/9810] Built Connes.Charge.Weak (6.2s)
+✔ [8826/9810] Built Connes.GapFormal.SumStage (13s)
+✔ [8827/9810] Built Connes.SquarePath (11s)
+✔ [8828/9810] Built Connes.TallGap.Estimate (8.5s)
+✔ [8829/9810] Built Connes.NineStrategy (11s)
+✔ [8830/9810] Built Connes.GapFormal.FromRecovery (15s)
+✔ [8831/9810] Built Connes.GapFormal.RimVectors (17s)
+✔ [8832/9810] Built Connes.Layered.Dilute (5.1s)
+✔ [8833/9810] Built Connes.SquareWalk (11s)
+✔ [8834/9810] Built Connes.BroadClip.Leak (6.8s)
+✔ [8835/9810] Built Connes.Pulse.Distance (4.0s)
+✔ [8836/9810] Built Connes.SchurCut.Scalar (8.4s)
+✔ [8837/9810] Built Connes.Coinage.Threshold (6.7s)
+✔ [8838/9810] Built Connes.TritGame (11s)
+✔ [8839/9810] Built Connes.Sync.Four (10s)
+✔ [8840/9810] Built Connes.FiniteGrouping (11s)
+✔ [8841/9810] Built Connes.Lines.Interface (9.2s)
+✔ [8842/9810] Built Connes.Coinage.Lyapunov (12s)
+✔ [8843/9810] Built Connes.Dinur.Ticket (13s)
+✔ [8844/9810] Built Connes.SkewFare (14s)
+✔ [8845/9810] Built Connes.Move.Round (15s)
+✔ [8846/9810] Built Connes.Accel.MeanTransfer (15s)
+✔ [8847/9819] Built Connes.Accel.Raw (16s)
+✔ [8848/9819] Built Connes.WideRoute (15s)
+✔ [8849/9819] Built Connes.Move.Complete (15s)
+✔ [8850/9819] Built Connes.Move.Algebra (16s)
+✔ [8851/9835] Built Connes.Move.Energy (15s)
+✔ [8852/9835] Built Connes.Weighted.Local (11s)
+✔ [8853/9835] Built Connes.CrownFinish (11s)
+✔ [8854/9835] Built Connes.Ramp.Round (7.4s)
+✔ [8855/9835] Built Connes.Weighted.Project (13s)
+✔ [8856/9835] Built Connes.SixChannel (13s)
+✔ [8857/9835] Built Connes.Quota.Cap (6.4s)
+✔ [8858/9835] Built Connes.GapFormal.Integrand (13s)
+✔ [8859/9835] Built Connes.Accel.Path (14s)
+✔ [8860/9835] Built Connes.Accel.Coefficients (24s)
+✔ [8861/9835] Built Connes.SquareRays (13s)
+✔ [8862/9835] Built Connes.GapFormal.RankOneDegree (16s)
+✔ [8863/9835] Built Connes.Layered.Envelope (6.8s)
+✔ [8864/9835] Built Connes.GapFormal.RimPlane (17s)
+✔ [8865/9835] Built Connes.GapFormal.WireResult (19s)
+✔ [8866/9835] Built Connes.Braid.FramePoints (15s)
+✔ [8867/9835] Built Connes.Pulse.Family (6.7s)
+✔ [8868/9835] Built Connes.Fold65Points (16s)
+✔ [8869/9835] Built Connes.Cove57Points (16s)
+✔ [8870/9835] Built Connes.SchurCut.Shift (6.3s)
+✔ [8871/9835] Built Connes.SaberPoints (13s)
+✔ [8872/9835] Built Connes.TritAnswer (13s)
+✔ [8873/9835] Built Connes.TritShadow (13s)
+✔ [8874/9835] Built Connes.Coinage.Row (8.4s)
+✔ [8875/9835] Built Connes.Sync.Mirror (13s)
+✔ [8876/9835] Built Connes.NineCollect (13s)
+✔ [8877/9835] Built Connes.FiniteRules (13s)
+✔ [8878/9835] Built Connes.WireLabels (14s)
+✔ [8879/9835] Built Connes.Lines.Powers (16s)
+✔ [8880/9835] Built Connes.Dinur.TicketMatch (15s)
+✔ [8881/9835] Built Connes.SkewDigit (15s)
+✔ [8882/9835] Built Connes.CarryShift (15s)
+✔ [8883/9835] Built Connes.Move.Locate (14s)
+✔ [8884/9835] Built Connes.WideOrigin (15s)
+✔ [8885/9835] Built Connes.Move.Regular (15s)
+✔ [8886/9835] Built Connes.Accel.Moves (18s)
+✔ [8887/9835] Built Connes.Weighted.Rotation (12s)
+✔ [8888/9835] Built Connes.Ramp.Stage (5.9s)
+✔ [8889/9835] Built Connes.Quota.Combine (7.6s)
+✔ [8890/9835] Built Connes.FullCap.Split (7.3s)
+✔ [8891/9835] Built Connes.CrownWitness (12s)
+✔ [8892/9835] Built Connes.Weighted.Channels (13s)
+✔ [8893/9835] Built Connes.Radius.Coverage (12s)
+✔ [8894/9835] Built Connes.SixReturn.Main (12s)
+✔ [8895/9835] Built Connes.Accel.SumPath (12s)
+✔ [8896/9835] Built Connes.Accel.Polar (12s)
+✔ [8897/9835] Built Connes.Permit.Linear (6.9s)
+✔ [8898/9835] Built Connes.Layered.Exclusion (6.7s)
+✔ [8899/9835] Built Connes.Accel.LampMean (13s)
+✔ [8900/9835] Built Connes.Accel.EndpointMean (12s)
+✔ [8901/9835] Built Connes.SquareLink (12s)
+✔ [8902/9835] Built Connes.TightCharge.One (5.6s)
+✔ [8903/9835] Built Connes.GapFormal.RimAdapt (15s)
+✔ [8904/9835] Built Connes.GapFormal.LocalRecovery (11s)
+✔ [8905/9835] Built Connes.SchurCut.Budget (8.8s)
+✔ [8906/9835] Built Connes.TritViews (8.0s)
+✔ [8907/9835] Built Connes.TritPad (7.5s)
+✔ [8908/9835] Built Connes.TritTest (6.5s)
+✔ [8909/9835] Built Connes.UnitBill.Double (3.6s)
+✔ [8910/9835] Built Connes.WireGame (6.5s)
+✔ [8911/9835] Built Connes.Lines.Test (7.3s)
+✔ [8912/9835] Built Connes.WirePins (7.9s)
+✔ [8913/9835] Built Connes.Lines.Mixing (7.6s)
+✔ [8914/9835] Built Connes.SkewWalk (6.9s)
+✔ [8915/9835] Built Connes.Relax.Domain (7.2s)
+✔ [8916/9835] Built Connes.ATCutPad.Domain (6.0s)
+✔ [8917/9835] Built Connes.Ease.Interface (7.4s)
+✔ [8918/9835] Built Connes.Ramp.Test (3.8s)
+✔ [8919/9835] Built Connes.Braid.FramePerfect (35s)
+✔ [8920/9835] Built Connes.Accel.Pairs (9.3s)
+✔ [8921/9835] Built Connes.SaberPerfect (33s)
+✔ [8922/9835] Built Connes.Weighted.Propagate (8.5s)
+✔ [8923/9835] Built Connes.Accel.Triads (8.0s)
+✔ [8924/9835] Built Connes.FullCap.Cap (4.6s)
+✔ [8925/9835] Built Connes.Weft.Interface (7.4s)
+✔ [8926/9835] Built Connes.Climb.Parameters (3.9s)
+✔ [8927/9835] Built Connes.Weighted.Itinerary (7.5s)
+✔ [8928/9835] Built Connes.Cove57Perfect (41s)
+✔ [8929/9835] Built Connes.TightCharge.Linear (5.3s)
+✔ [8930/9835] Built Connes.Permit.Allowance (4.8s)
+✔ [8931/9835] Built Connes.Fold65Perfect (49s)
+✔ [8932/9835] Built Connes.Accel.Combine (9.7s)
+✔ [8933/9835] Built Connes.Aperture.Probe (5.9s)
+✔ [8934/9835] Built Connes.TightCharge.Hard (5.8s)
+✔ [8935/9835] Built Connes.Accel.Mixture (11s)
+✔ [8936/9835] Built Connes.Accel.ShearMean (8.8s)
+✔ [8937/9835] Built Connes.SquareWords (8.0s)
+✔ [8938/9844] Built Connes.SchurCut.Coverage (6.1s)
+✔ [8939/9844] Built Connes.ATCutMass.Coverage (6.6s)
+✔ [8940/9844] Built Connes.UnitBill.Payment (5.1s)
+✔ [8941/9844] Built Connes.GapFormal.RimFrequency (10s)
+✔ [8942/9844] Built Connes.GapFormal.BatchCov (9.8s)
+✔ [8943/9844] Built Connes.TritKraus (9.4s)
+✔ [8944/9844] Built Connes.Sync.Raw (10s)
+✔ [8945/9844] Built Connes.ClipQuery (8.1s)
+✔ [8946/9844] Built Connes.Lines.Witness (7.4s)
+✔ [8947/9844] Built Connes.WireWin (7.9s)
+✔ [8948/9844] Built Connes.Gauge.Bills (4.2s)
+✔ [8949/9844] Built Connes.SkewLink (8.8s)
+✔ [8950/9844] Built Connes.Relax.Pad (9.0s)
+✔ [8951/9844] Built Connes.ATCutPad.Pad (8.9s)
+✔ [8952/9844] Built Connes.Ease.Support (9.3s)
+✔ [8953/9844] Built Connes.Accel.Controls (9.6s)
+✔ [8954/9844] Built Connes.WeftGame (8.1s)
+✔ [8955/9844] Built Connes.Accel.Walk (8.6s)
+✔ [8956/9844] Built Connes.Weft.Layout (8.1s)
+✔ [8957/9844] Built Connes.Cooling.Loss (6.7s)
+✔ [8958/9844] Built Connes.DuoRules (7.4s)
+✔ [8959/9844] Built Connes.Weighted.Phase (7.3s)
+✔ [8960/9844] Built Connes.ATCutCredit.Envelope (4.8s)
+✔ [8961/9844] Built Connes.Weighted.Weight (7.2s)
+✔ [8962/9844] Built Connes.Wide.Candidate (5.0s)
+✔ [8963/9845] Built Connes.HalfStack.Stage (5.5s)
+✔ [8964/9845] Built Connes.TightCharge.Correction (4.9s)
+✔ [8965/9845] Built Connes.Dinur.TicketBox (8.1s)
+✔ [8966/9845] Built Connes.UnitBill.Launch (4.7s)
+✔ [8967/9845] Built Connes.Accel.Iterate (8.9s)
+✔ [8968/9845] Built Connes.Accel.Potential (9.3s)
+✔ [8969/9845] Built Connes.SquareBudget (8.5s)
+✔ [8970/9845] Built Connes.SquareExtract (8.3s)
+✔ [8971/9845] Built Connes.Accel.Score (10s)
+✔ [8972/9845] Built Connes.GapFormal.TileDraw (9.1s)
+✔ [8973/9845] Built Connes.GapFormal.LocalLines (8.4s)
+✔ [8974/9845] Built Connes.Vary.Weights (4.6s)
+✔ [8975/9845] Built Connes.Pack.Layout (8.5s)
+✔ [8976/9845] Built Connes.Weft.Zero (9.1s)
+✔ [8977/9845] Built Connes.Lines.Orthogonal (8.5s)
+✔ [8978/9845] Built Connes.WireShadow (8.8s)
+✔ [8979/9845] Built Connes.SkewLines (8.2s)
+✔ [8980/9845] Built Connes.Relax.Scale (7.2s)
+✔ [8981/9845] Built Connes.ATCutPad.Scale (7.5s)
+✔ [8982/9845] Built Connes.Relax.Shift (9.2s)
+✔ [8983/9845] Built Connes.Accel.Source (8.4s)
+✔ [8984/9845] Built Connes.Weft.Part (7.9s)
+✔ [8985/9845] Built Connes.ATCutPad.Shift (9.0s)
+✔ [8986/9845] Built Connes.DoubleRules (7.5s)
+✔ [8987/9845] Built Connes.DuoSmall (7.4s)
+✔ [8988/9845] Built Connes.ATCutCredit.Hard (4.5s)
+✔ [8989/9845] Built Connes.Weighted.Repeat (6.0s)
+✔ [8990/9845] Built Connes.ATCutCredit.Numeric (5.8s)
+✔ [8991/9845] Built Connes.Wide.Terminal (4.6s)
+✔ [8992/9845] Built Connes.Wide.Path (4.6s)
+✔ [8993/9845] Built Connes.FoldBack.Kadison (5.4s)
+✔ [8994/9845] Built Connes.ProbeWindow.Repair (4.5s)
+✔ [8995/9845] Built Connes.HalfStack.Dimension (5.4s)
+✔ [8996/9845] Built Connes.Weighted.Advance (8.1s)
+✔ [8997/9845] Built Connes.TightCharge.Allowance (5.5s)
+✔ [8998/9845] Built Connes.GapFormal.LawMixture (9.2s)
+✔ [8999/9845] Built Connes.Accel.Uniform (8.1s)
+✔ [9000/9845] Built Connes.Dinur.TicketPerfect (8.0s)
+✔ [9001/9845] Built Connes.Accel.MixedPrice (8.5s)
+✔ [9002/9845] Built Connes.CrestPrice (7.0s)
+✔ [9003/9845] Built Connes.SquarePrecision (6.3s)
+✔ [9004/9845] Built Connes.CrestWalks (9.7s)
+✔ [9005/9845] Built Connes.Vary.Levels (2.0s)
+✔ [9006/9845] Built Connes.GapFormal.SourceResult (6.1s)
+✔ [9007/9845] Built Connes.GapFormal.TileLower (9.9s)
+✔ [9008/9845] Built Connes.GapFormal.MarchEnlarge (9.2s)
+✔ [9009/9845] Built Connes.Pack.Game (5.7s)
+✔ [9010/9845] Built Connes.Braid.FramePaths (20s)
+✔ [9011/9845] Built Connes.SaberPaths (19s)
+✔ [9012/9845] Built Connes.Lines.Pool (6.3s)
+✔ [9013/9845] Built Connes.Weft.Exact (6.6s)
+✔ [9014/9845] Built Connes.ClipOrigin (6.6s)
+✔ [9015/9845] Built Connes.Cove57Paths (24s)
+✔ [9016/9845] Built Connes.SkewChart (7.4s)
+✔ [9017/9845] Built Connes.Relax.Locate (6.9s)
+✔ [9018/9861] Built Connes.Orbit.Anticommuting (8.0s)
+✔ [9019/9861] Built Connes.Weft.Track (8.1s)
+✔ [9020/9861] Built Connes.DuoData (7.3s)
+✔ [9021/9861] Built Connes.DoublePlacement (7.6s)
+✔ [9022/9861] Built Connes.ATCutCredit.Mixed (4.8s)
+✔ [9023/9861] Built Connes.ATCutCredit.One (4.8s)
+✔ [9024/9861] Built Connes.DuoEncode (7.8s)
+✔ [9025/9861] Built Connes.SixGate (6.8s)
+✔ [9026/9861] Built Connes.FoldBack.Plain (3.0s)
+✔ [9027/9861] Built Connes.CommonCut.Schedule (4.0s)
+✔ [9028/9861] Built Connes.ProbeWindow.Allowance (4.1s)
+✔ [9029/9861] Built Connes.JointTest.Allowance (4.2s)
+✔ [9030/9861] Built Connes.Weighted.AdaptiveCorner (7.6s)
+✔ [9031/9861] Built Connes.Accel.Base (7.7s)
+✔ [9032/9861] Built Connes.Sync.Main (7.5s)
+✔ [9033/9861] Built Connes.Accel.Cost (8.3s)
+✔ [9034/9861] Built Connes.Fuse.Blank (7.7s)
+✔ [9035/9861] Built Connes.Dinur.Mirrors (10s)
+✔ [9036/9861] Built Connes.NineSync (7.4s)
+✔ [9037/9861] Built Connes.WirePlay (8.1s)
+✔ [9038/9861] Built Connes.MuxExtract (6.6s)
+✔ [9039/9861] Built Connes.Radius.Bills (5.0s)
+✔ [9040/9861] Built Connes.Phase3Gap.Parity (7.1s)
+✔ [9041/9861] Built Connes.FaceTest.Integral (4.9s)
+✔ [9042/9861] Built Connes.EnergyBlocks (8.5s)
+✔ [9043/9861] Built Connes.Arch.Read (8.9s)
+✔ [9044/9861] Built Connes.GapFormal.RecordResult (10s)
+✔ [9045/9861] Built Connes.Lines.Main (6.5s)
+✔ [9046/9861] Built Connes.GapFormal.TileBound (11s)
+✔ [9047/9861] Built Connes.GapFormal.MarchBound (9.2s)
+✔ [9048/9861] Built Connes.Braid.FrameHits (8.6s)
+✔ [9049/9861] Built Connes.SaberHits (8.6s)
+✔ [9050/9861] Built Connes.ClipPerfect (6.3s)
+✔ [9051/9861] Built Connes.SkewMeasure (5.0s)
+✔ [9052/9861] Built Connes.Cove57Hits (8.3s)
+✔ [9053/9861] Built Connes.Relax.Prepare (7.2s)
+✔ [9054/9861] Built Connes.ATCutMass.Balance (4.8s)
+✔ [9055/9861] Built Connes.DoubleData (7.3s)
+✔ [9056/9861] Built Connes.Weft.Swap (7.8s)
+✔ [9057/9861] Built Connes.ShardRules (7.4s)
+✔ [9058/9861] Built Connes.DoubleCopies (7.5s)
+✔ [9059/9861] Built Connes.DoubleEncode (6.8s)
+✔ [9060/9861] Built Connes.ATCutCost.Numeric (4.1s)
+✔ [9061/9861] Built Connes.FreshGap.Retrieval (3.7s)
+✔ [9062/9861] Built Connes.CommonCut.Terminal (4.0s)
+✔ [9063/9861] Built Connes.SplitGap.Numeric (4.2s)
+✔ [9064/9861] Built Connes.OnePull.Direction (3.9s)
+✔ [9065/9861] Built Connes.ATCutCredit.Repair (3.9s)
+✔ [9066/9888] Built Connes.ProbeWindow.Candidate (3.8s)
+✔ [9067/9888] Built Connes.Phase3Gap.Point (9.9s)
+✔ [9068/9888] Built Connes.JointTest.Candidate (3.0s)
+✔ [9069/9888] Built Connes.FaceTest.Distance (5.3s)
+✔ [9070/9889] Built Connes.Accel.Six (8.5s)
+✔ [9071/9889] Built Connes.GapFormal.Inspection (8.3s)
+✔ [9072/9889] Built Connes.Accel.SharpCharge (8.3s)
+✔ [9073/9889] Built Connes.DuoComplete (8.4s)
+✔ [9074/9889] Built Connes.WirePaths (9.2s)
+⚠ [9075/9889] Built Connes.EnergyPick (8.3s)
+warning: Connes/EnergyPick.lean:34:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9076/9889] Built Connes.DoubleRoute (8.8s)
+✔ [9077/9889] Built Connes.SaberLinks (9.4s)
+✔ [9078/9889] Built Connes.Refine.Pairing (9.9s)
+✔ [9079/9889] Built Connes.Braid.FrameLinks (9.6s)
+✔ [9080/9889] Built Connes.Pack.Source (8.9s)
+✔ [9081/9889] Built Connes.GapFormal.MarchLabels (10s)
+✔ [9082/9889] Built Connes.GapFormal.PrismKey (11s)
+✔ [9083/9889] Built Connes.SkewSelf (8.3s)
+✔ [9084/9889] Built Connes.SkewPair (8.7s)
+✔ [9085/9889] Built Connes.ATCutMass.Movement (4.8s)
+✔ [9086/9889] Built Connes.SingleVar.Corner (5.4s)
+✔ [9087/9889] Built Connes.TerminalProfile (7.6s)
+✔ [9088/9889] Built Connes.Cove57Links (8.3s)
+✔ [9089/9889] Built Connes.CommonCut.Route (3.2s)
+✔ [9090/9889] Built Connes.Weft.Derive (8.4s)
+✔ [9091/9889] Built Connes.ShardEncode (7.9s)
+✔ [9092/9889] Built Connes.DoublePerfect (8.1s)
+✔ [9093/9889] Built Connes.DoubleTable (7.7s)
+✔ [9094/9889] Built Connes.OnePull.Near (3.7s)
+✔ [9095/9891] Built Connes.ProbeWindow.Joint (3.9s)
+✔ [9096/9891] Built Connes.ProbeWindow.Path (3.6s)
+✔ [9097/9891] Built Connes.GapFormal.Scale (3.8s)
+✔ [9098/9891] Built Connes.TallGap.Control (4.3s)
+✔ [9099/9891] Built Connes.Phase3Gap.PointRaw (6.0s)
+✔ [9100/9891] Built Connes.GapFormal.ProductCode (6.6s)
+✔ [9101/9891] Built Connes.CascadeBudget (7.1s)
+✔ [9102/9891] Built Connes.Accel.Sharp (7.2s)
+✔ [9103/9891] Built Connes.Accel.Fee (7.9s)
+✔ [9104/9891] Built Connes.WireRead (7.5s)
+✔ [9105/9891] Built Connes.ClipHalf (8.0s)
+✔ [9106/9891] Built Connes.DoubleLoss (6.9s)
+⚠ [9107/9891] Built Connes.FocusBits (7.3s)
+warning: Connes/FocusBits.lean:46:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9108/9891] Built Connes.SaberCycles (7.7s)
+✔ [9109/9891] Built Connes.GapFormal.AffinePower (12s)
+✔ [9110/9891] Built Connes.Refine.Witness (6.8s)
+✔ [9111/9891] Built Connes.ATCutMass.Step (4.3s)
+✔ [9112/9891] Built Connes.Braid.FrameCycles (7.7s)
+✔ [9113/9891] Built Connes.SingleVar.Sum (4.3s)
+✔ [9114/9891] Built Connes.Pack.Blend (8.5s)
+✔ [9115/9891] Built Connes.SkewFlat (7.7s)
+✔ [9117/9894] Built Connes.TerminalRegular (7.0s)
+✔ [9118/9894] Built Connes.CommonCut.Geometry (4.4s)
+✔ [9119/9894] Built Connes.OnePull.Stage (4.8s)
+✔ [9120/9894] Built Connes.Cove57Cycles (7.9s)
+✔ [9121/9894] Built Connes.GapFormal.ProductRoots (5.3s)
+✔ [9122/9894] Built Connes.ShardTable (6.1s)
+✔ [9123/9894] Built Connes.TallGap.Test (3.4s)
+✔ [9124/9894] Built Connes.GapFormal.HiddenSlots (12s)
+✔ [9125/9894] Built Connes.FreshGap.Bill (4.5s)
+✔ [9126/9894] Built Connes.GapFormal.FactorSchedule (5.9s)
+✔ [9127/9894] Built Connes.Phase3Gap.PointDelta (7.2s)
+✔ [9128/9894] Built Connes.CascadeCombine (7.2s)
+✔ [9129/9894] Built Connes.Accel.Ledger (7.6s)
+✔ [9130/9894] Built Connes.WireReturn (7.7s)
+✔ [9131/9894] Built Connes.DoubleOuter (7.4s)
+✔ [9132/9894] Built Connes.ClipMeet (7.8s)
+✔ [9133/9894] Built Connes.ClipSplit (7.0s)
+✔ [9134/9894] Built Connes.FocusFrame (7.0s)
+✔ [9135/9894] Built Connes.ATCutMass.Repair (4.2s)
+✔ [9136/9894] Built Connes.Refine.Matching (7.6s)
+✔ [9137/9894] Built Connes.GapFormal.Closed (8.1s)
+✔ [9138/9894] Built Connes.SingleVar.Scale (5.4s)
+✔ [9139/9894] Built Connes.SplitGap.Retrieval (3.8s)
+✔ [9140/9894] Built Connes.CommonCut.First (5.0s)
+✔ [9141/9894] Built Connes.Pack.Vectors (7.7s)
+✔ [9142/9894] Built Connes.Weft.Equal (7.8s)
+✔ [9143/9894] Built Connes.SkewSum (7.8s)
+✔ [9144/9894] Built Connes.TallGap.Amount (3.0s)
+✔ [9145/9894] Built Connes.GapFormal.ProductSharp (7.2s)
+✔ [9146/9894] Built Connes.CascadeRun (7.7s)
+✔ [9147/9894] Built Connes.Accel.ScorePath (7.5s)
+✔ [9148/9894] Built Connes.GapFormal.Schedules (7.8s)
+✔ [9149/9894] Built Connes.GapFormal.LeakCharge (9.7s)
+✔ [9150/9894] Built Connes.HingeTest (7.6s)
+✔ [9151/9894] Built Connes.WireStrategy (7.7s)
+✔ [9152/9894] Built Connes.DoublePaths (6.7s)
+✔ [9153/9894] Built Connes.ATCutMass.Candidate (3.0s)
+✔ [9154/9894] Built Connes.ClipSynthesize (7.3s)
+✔ [9155/9894] Built Connes.JointTest.Leak (4.3s)
+✔ [9156/9894] Built Connes.CommonCut.Reserve (4.8s)
+✔ [9157/9894] Built Connes.CommonCut.Probe (5.4s)
+✔ [9158/9894] Built Connes.FocusCorner (7.9s)
+✔ [9159/9894] Built Connes.Refine.Bands (7.7s)
+✔ [9160/9894] Built Connes.TallGap.Stacked (3.4s)
+✔ [9161/9894] Built Connes.Pack.Perfect (5.7s)
+✔ [9162/9894] Built Connes.GapFormal.SquarePlay (9.7s)
+✔ [9163/9894] Built Connes.SkewGap (6.7s)
+✔ [9164/9894] Built Connes.CascadeIterate (6.5s)
+✔ [9165/9894] Built Connes.Accel.LedgerStep (6.4s)
+✔ [9166/9894] Built Connes.GapFormal.ReportCost (7.6s)
+✔ [9167/9894] Built Connes.HingePot (6.9s)
+✔ [9168/9894] Built Connes.HingeAccount (6.8s)
+✔ [9169/9894] Built Connes.WireSound (6.5s)
+✔ [9170/9894] Built Connes.ATCutMass.Path (3.8s)
+✔ [9171/9894] Built Connes.DoubleFirst (8.1s)
+✔ [9172/9894] Built Connes.DoubleCorners (6.2s)
+✔ [9173/9894] Built Connes.CommonCut.Excess (3.4s)
+✔ [9174/9894] Built Connes.ClipRead (6.6s)
+✔ [9175/9894] Built Connes.FocusPair (7.3s)
+✔ [9176/9894] Built Connes.Refine.Algebra (7.5s)
+✔ [9177/9894] Built Connes.SkewLamps (6.7s)
+✔ [9178/9894] Built Connes.GapFormal.ClosedMirrors (7.9s)
+✔ [9179/9894] Built Connes.ThermalStep (7.4s)
+✔ [9180/9894] Built Connes.Accel.LedgerPhase (7.1s)
+✔ [9181/9894] Built Connes.HingeFee (6.0s)
+✔ [9182/9894] Built Connes.GapFormal.BatchFloor (8.2s)
+✔ [9183/9894] Built Connes.DoubleCenter (6.2s)
+✔ [9184/9894] Built Connes.ClipForbidden (6.7s)
+✔ [9185/9894] Built Connes.FocusAttempt (6.7s)
+✔ [9186/9894] Built Connes.Refine.Recover (6.0s)
+✔ [9187/9894] Built Connes.GapFormal.Advance (6.5s)
+✔ [9188/9894] Built Connes.ThermalDistance (6.3s)
+✔ [9189/9894] Built Connes.GapFormal.PricesJ (6.4s)
+✔ [9190/9894] Built Connes.Accel.Schedule (6.6s)
+✔ [9191/9894] Built Connes.HingePrice (6.6s)
+✔ [9192/9894] Built Connes.GapFormal.OriginalLeak (7.7s)
+✔ [9193/9894] Built Connes.DoubleInner (6.6s)
+✔ [9194/9894] Built Connes.ClipRecipe (6.7s)
+✔ [9195/9894] Built Connes.Refine.Stack (6.3s)
+✔ [9196/9894] Built Connes.FocusPaths (6.8s)
+✔ [9197/9894] Built Connes.ThermalReady (5.8s)
+✔ [9198/9894] Built Connes.TerminalWindow (5.9s)
+✔ [9199/9894] Built Connes.Accel.LedgerSeed (7.9s)
+✔ [9200/9894] Built Connes.DoubleRestore (8.0s)
+✔ [9201/9894] Built Connes.Refine.Reconstruct (7.7s)
+✔ [9202/9894] Built Connes.ClipBridge (7.8s)
+✔ [9203/9894] Built Connes.ATCutCost.Control (7.8s)
+✔ [9204/9894] Built Connes.GapFormal.PositiveMean (10s)
+✔ [9205/9894] Built Connes.FocusRays (7.9s)
+✔ [9206/9894] Built Connes.GapFormal.BatchIdentity (11s)
+✔ [9207/9894] Built Connes.WordPush.Smooth (5.8s)
+✔ [9208/9894] Built Connes.ThermalPair (6.7s)
+✔ [9209/9894] Built Connes.CapPrice.Clamp (7.7s)
+✔ [9210/9894] Built Connes.OneMatch.Power (7.9s)
+✔ [9211/9894] Built Connes.TerminalLink (7.4s)
+✔ [9212/9894] Built Connes.ShardAgree (7.3s)
+✔ [9213/9894] Built Connes.Bands.Interface (7.8s)
+✔ [9214/9894] Built Connes.DoubleSound (6.7s)
+✔ [9215/9894] Built Connes.Accel.Balanced (5.6s)
+✔ [9216/9894] Built Connes.ClipSound (5.2s)
+✔ [9217/9894] Built Connes.FocusLinks (7.5s)
+✔ [9218/9894] Built Connes.Pulse.Pair (7.9s)
+✔ [9219/9894] Built Connes.ATCutCost.Bill (8.8s)
+✔ [9220/9894] Built Connes.ThermalPotential (8.4s)
+✔ [9221/9894] Built Connes.OneMatch.Peak (7.9s)
+✔ [9222/9894] Built Connes.ShardRestore (7.5s)
+✔ [9223/9894] Built Connes.Bands.Links (5.9s)
+✔ [9224/9894] Built Connes.GapFormal.ViewInsertion (11s)
+✔ [9225/9894] Built Connes.DoubleComplete (5.5s)
+✔ [9226/9894] Built Connes.ClipChunks (7.5s)
+✔ [9227/9894] Built Connes.BlockBias.Read (7.8s)
+✔ [9228/9894] Built Connes.JointTest.Select (7.8s)
+✔ [9229/9894] Built Connes.FocusWords (8.2s)
+✔ [9230/9894] Built Connes.CapPrice.Scale (8.7s)
+✔ [9231/9894] Built Connes.TerminalData (5.0s)
+✔ [9232/9894] Built Connes.OneMatch.Pool (6.8s)
+✔ [9233/9894] Built Connes.HighStart.Stage (9.6s)
+✔ [9234/9894] Built Connes.HeatPair (6.3s)
+✔ [9235/9894] Built Connes.HeatDefect (7.2s)
+✔ [9236/9894] Built Connes.ShardSound (7.0s)
+✔ [9237/9894] Built Connes.Bands.Products (7.1s)
+✔ [9238/9894] Built Connes.BlockBias.Tensor (7.6s)
+✔ [9239/9894] Built Connes.TracePot.Projection (8.4s)
+✔ [9240/9894] Built Connes.GapFormal.DualSpectrum (10s)
+✔ [9241/9894] Built Connes.JointTest.Excess (7.2s)
+✔ [9242/9894] Built Connes.FocusWitness (6.3s)
+✔ [9243/9894] Built Connes.TerminalNormalize (5.5s)
+✔ [9244/9894] Built Connes.GapFormal.GeometricTrace (11s)
+✔ [9245/9894] Built Connes.CapPrice.Sample (6.9s)
+✔ [9246/9894] Built Connes.HighStart.Path (5.5s)
+✔ [9247/9894] Built Connes.HeatBound (6.2s)
+✔ [9248/9894] Built Connes.HeatPath (6.6s)
+✔ [9249/9894] Built Connes.ShardComplete (7.2s)
+✔ [9250/9894] Built Connes.BlockBias.Sector (7.0s)
+✔ [9251/9894] Built Connes.Padding.Slot (7.9s)
+✔ [9252/9894] Built Connes.ATCutMass.Leakage (7.4s)
+✔ [9253/9894] Built Connes.JointTest.Distance (6.3s)
+✔ [9254/9894] Built Connes.FocusBoard (5.5s)
+✔ [9255/9894] Built Connes.TracePot.Potential (10s)
+✔ [9256/9894] Built Connes.GapFormal.GroveEstimate (10s)
+✔ [9257/9894] Built Connes.Direct.Parameters (5.7s)
+✔ [9258/9894] Built Connes.Phase3Gap.Shortcut (6.5s)
+✔ [9259/9894] Built Connes.SixThermal (5.3s)
+✔ [9260/9894] Built Connes.Phase3Gap.QuickPair (7.1s)
+✔ [9261/9894] Built Connes.SlopeCut.Path (6.1s)
+✔ [9262/9894] Built Connes.HeatRoot (6.6s)
+✔ [9263/9894] Built Connes.GapFormal.JointData (8.7s)
+✔ [9264/9894] Built Connes.HingePath (7.4s)
+✔ [9265/9894] Built Connes.JointTest.Seed (6.3s)
+✔ [9266/9894] Built Connes.Padding.Metric (6.9s)
+✔ [9267/9894] Built Connes.Phase3Small.Rules (7.1s)
+✔ [9268/9894] Built Connes.BlockBias.Crop (7.3s)
+✔ [9269/9894] Built Connes.Phase3Weft.Scoring (5.4s)
+✔ [9270/9894] Built Connes.ProbeWindow.Select (6.2s)
+✔ [9271/9894] Built Connes.TracePot.Select (5.8s)
+✔ [9272/9894] Built Connes.Direct.Move (7.5s)
+✔ [9273/9894] Built Connes.Phase3Gap.QuickSide (7.5s)
+✔ [9274/9894] Built Connes.Direct.Test (8.1s)
+✔ [9275/9894] Built Connes.Phase3Gap.ShiftFive (7.9s)
+✔ [9276/9894] Built Connes.SlopeCut.Advance (7.9s)
+✔ [9277/9894] Built Connes.HeatCircle (7.6s)
+✔ [9278/9894] Built Connes.HingeRoot (6.0s)
+✔ [9279/9894] Built Connes.SplitGap.Test (6.8s)
+✔ [9280/9894] Built Connes.GapFormal.SpectralTest (11s)
+✔ [9281/9894] Built Connes.FullCap.Amount (7.5s)
+✔ [9282/9894] Built Connes.Padding.Distance (7.6s)
+✔ [9283/9894] Built Connes.Phase3Small.Outer (7.8s)
+✔ [9284/9894] Built Connes.Padding.Residual (7.6s)
+✔ [9285/9894] Built Connes.BlockBias.Echo (8.1s)
+✔ [9286/9894] Built Connes.ATCutMass.Select (7.6s)
+✔ [9287/9894] Built Connes.ProbeWindow.Excess (7.0s)
+✔ [9288/9894] Built Connes.Direct.Regular (6.9s)
+✔ [9289/9894] Built Connes.WordPush.Correct (6.9s)
+✔ [9290/9894] Built Connes.ATCutMass.Reserve (8.0s)
+✔ [9291/9894] Built Connes.Phase3Gap.QuickPaths (7.3s)
+✔ [9292/9894] Built Connes.SchurCut.Reserve (8.3s)
+✔ [9293/9894] Built Connes.SchurCut.Path (5.8s)
+✔ [9294/9894] Built Connes.ATCutMass.Start (6.2s)
+✔ [9295/9894] Built Connes.HeatSeries (5.0s)
+✔ [9296/9894] Built Connes.Phase3Small.Paths (7.2s)
+✔ [9297/9894] Built Connes.SplitGap.Amount (7.7s)
+✔ [9298/9894] Built Connes.Padding.Fixed (7.1s)
+✔ [9299/9894] Built Connes.ProbeWindow.Distance (7.5s)
+✔ [9300/9894] Built Connes.HingeReach (9.3s)
+✔ [9301/9894] Built Connes.Orbit.Gradient (5.5s)
+✔ [9302/9894] Built Connes.BlockBias.SaberRead (10s)
+✔ [9303/9894] Built Connes.Phase3Gap.QuickLink (6.9s)
+✔ [9304/9894] Built Connes.SignWalk.Signed (7.4s)
+✔ [9305/9894] Built Connes.SignWalk.Correct (7.8s)
+✔ [9306/9894] Built Connes.SchurCut.Seed (6.0s)
+✔ [9307/9894] Built Connes.GapFormal.SpectralPrice (15s)
+✔ [9308/9894] Built Connes.HeatOrbit (7.0s)
+✔ [9309/9894] Built Connes.Phase3Small.Projection (6.4s)
+✔ [9310/9894] Built Connes.SplitGap.Stacked (6.7s)
+✔ [9311/9894] Built Connes.Spare.Channel (6.0s)
+✔ [9312/9894] Built Connes.ProbeWindow.Seed (7.4s)
+✔ [9313/9894] Built Connes.SaberSeal (7.3s)
+✔ [9314/9894] Built Connes.Orbit.Support (7.6s)
+✔ [9315/9894] Built Connes.SchurCut.Launch (7.3s)
+✔ [9316/9894] Built Connes.Phase3Gap.FastFoldPaths (8.7s)
+✔ [9317/9894] Built Connes.HeatMove (6.4s)
+✔ [9318/9894] Built Connes.Phase3Small.Delivery (5.0s)
+✔ [9319/9894] Built Connes.GapFormal.LiftChannel (11s)
+✔ [9320/9894] Built Connes.Spare.Perturb (6.6s)
+✔ [9321/9894] Built Connes.Spare.Recovered (6.9s)
+✔ [9322/9894] Built Connes.ATCutCost.Test (6.9s)
+✔ [9323/9894] Built Connes.ATCutMass.Seed (6.9s)
+✔ [9324/9894] Built Connes.Inset.Pinch (6.8s)
+✔ [9325/9894] Built Connes.SchurCut.Advance (6.3s)
+✔ [9326/9894] Built Connes.HeatShear (7.3s)
+✔ [9327/9894] Built Connes.Phase3Small.Sound (7.2s)
+✔ [9328/9894] Built Connes.Phase3Gap.FastFoldHits (9.5s)
+✔ [9329/9894] Built Connes.ATCutPad.Config (6.9s)
+✔ [9330/9894] Built Connes.LiftCut.Rect (7.7s)
+✔ [9331/9894] Built Connes.ATCutCost.Amount (7.1s)
+✔ [9332/9894] Built Connes.GapFormal.PassLift (8.0s)
+✔ [9333/9894] Built Connes.GapFormal.AveragePrice (10s)
+✔ [9334/9894] Built Connes.ATCutMass.Launch (6.8s)
+✔ [9335/9894] Built Connes.Inset.Estimate (6.9s)
+✔ [9336/9894] Built Connes.SchurCut.Assemble (7.1s)
+✔ [9337/9894] Built Connes.HeatJoint (7.7s)
+✔ [9338/9894] Built Connes.HingeTurn (7.8s)
+✔ [9339/9894] Built Connes.Phase3Small.Coding (7.6s)
+✔ [9340/9894] Built Connes.LiftCut.Support (6.5s)
+✔ [9341/9894] Built Connes.LiftCut.Embed (6.7s)
+✔ [9342/9894] Built Connes.ATCutCost.Stacked (6.7s)
+✔ [9343/9894] Built Connes.ATCutMass.Advance (6.1s)
+✔ [9344/9894] Built Connes.Inset.Return (6.3s)
+✔ [9345/9894] Built Connes.GapFormal.PassCollapse (8.6s)
+✔ [9346/9894] Built Connes.BroadClip.Window (6.6s)
+✔ [9347/9894] Built Connes.HeatPolar (5.9s)
+✔ [9348/9894] Built Connes.GapFormal.CompressedPair (10s)
+✔ [9349/9894] Built Connes.Phase3Small.Snap (6.3s)
+✔ [9350/9894] Built Connes.LiftCut.Complete (6.1s)
+✔ [9351/9894] Built Connes.HingeSpin (6.7s)
+✔ [9352/9894] Built Connes.LiftCut.Locate (6.3s)
+✔ [9353/9894] Built Connes.LowWalk.Inputs (5.9s)
+✔ [9354/9894] Built Connes.BroadClip.Support (6.4s)
+✔ [9355/9894] Built Connes.GapFormal.PanelMass (9.2s)
+✔ [9356/9894] Built Connes.Phase3Gap.FastFoldLinks (25s)
+✔ [9357/9894] Built Connes.HeatCycle (8.3s)
+✔ [9358/9894] Built Connes.Phase3Small.Zig (6.4s)
+✔ [9359/9894] Built Connes.HingeCycle (6.1s)
+✔ [9360/9894] Built Connes.LiftCut.Project (5.6s)
+✔ [9361/9894] Built Connes.GapFormal.PromptVariance (7.7s)
+✔ [9362/9894] Built Connes.ShortWalk.Mix (5.4s)
+✔ [9363/9894] Built Connes.BroadClip.Energy (7.1s)
+✔ [9364/9894] Built Connes.BroadClip.Variance (7.3s)
+✔ [9365/9894] Built Connes.HeatGain (7.9s)
+✔ [9366/9894] Built Connes.Phase3Small.Corners (7.7s)
+✔ [9367/9894] Built Connes.ATCutPad.Regular (7.0s)
+✔ [9368/9894] Built Connes.HingeStep (5.0s)
+✔ [9369/9894] Built Connes.LiftCut.Regular (7.6s)
+✔ [9370/9894] Built Connes.Phase3Gap.FastFold (10s)
+✔ [9371/9894] Built Connes.ShortWalk.Moment (6.5s)
+✔ [9372/9894] Built Connes.GapFormal.ActiveCloud (9.2s)
+✔ [9373/9894] Built Connes.HeatChannels (7.5s)
+✔ [9374/9894] Built Connes.Phase3Small.Polar (7.4s)
+✔ [9375/9894] Built Connes.HingeRun (7.3s)
+✔ [9376/9894] Built Connes.BroadClip.Expense (8.4s)
+✔ [9377/9894] Built Connes.RaceMatch.Mixing (6.6s)
+✔ [9378/9894] Built Connes.HighClip.Saturate (8.5s)
+✔ [9379/9894] Built Connes.QuickMatch.Pooled (5.2s)
+✔ [9380/9894] Built Connes.SignWalk.Budget (7.6s)
+✔ [9381/9894] Built Connes.HeatApply (7.0s)
+✔ [9382/9894] Built Connes.HeatTightChannels (7.3s)
+✔ [9383/9894] Built Connes.HingeTail (6.8s)
+✔ [9384/9894] Built Connes.BroadClip.Coverage (7.3s)
+✔ [9385/9894] Built Connes.GapFormal.StackDrop (9.8s)
+✔ [9386/9894] Built Connes.Phase3Gap.FoldRows (10s)
+✔ [9387/9894] Built Connes.HighClip.Range (6.3s)
+✔ [9388/9894] Built Connes.HighClip.Functional (6.8s)
+✔ [9389/9894] Built Connes.CapPrice.Pooled (6.8s)
+✔ [9390/9894] Built Connes.ShortPole.Fourth (7.8s)
+✔ [9391/9894] Built Connes.Phase3Small.Flow (14s)
+✔ [9392/9894] Built Connes.HeatMatching (6.8s)
+✔ [9393/9894] Built Connes.SignWalk.Select (7.1s)
+✔ [9394/9894] Built Connes.Phase3Obstruction.Distance (7.2s)
+✔ [9395/9894] Built Connes.SkewShears (6.9s)
+✔ [9396/9894] Built Connes.HingeSchedule (7.3s)
+✔ [9397/9894] Built Connes.BroadClip.Batch (7.8s)
+✔ [9398/9894] Built Connes.HighClip.Locate (7.8s)
+✔ [9399/9894] Built Connes.RaceMatch.Pooled (7.3s)
+✔ [9400/9894] Built Connes.Phase3Small.FastLift (6.6s)
+✔ [9401/9894] Built Connes.ShortPole.Polar (7.4s)
+✔ [9402/9894] Built Connes.SignWalk.Return (5.9s)
+✔ [9403/9894] Built Connes.Phase3Obstruction.Quad (5.7s)
+✔ [9404/9894] Built Connes.GapFormal.GroveActive (13s)
+✔ [9405/9894] Built Connes.SkewHeat (6.1s)
+✔ [9406/9894] Built Connes.Phase3Obstruction.RayRows (7.0s)
+✔ [9407/9894] Built Connes.HingeSeed (6.8s)
+✔ [9408/9894] Built Connes.ATCutPad.Project (6.4s)
+✔ [9409/9894] Built Connes.BroadClip.Step (7.3s)
+✔ [9410/9894] Built Connes.HighClip.Project (5.8s)
+✔ [9411/9894] Built Connes.Phase3Small.Capture (5.6s)
+✔ [9412/9894] Built Connes.ATCutPad.Main (5.5s)
+✔ [9413/9894] Built Connes.ShortPole.Product (6.9s)
+✔ [9414/9894] Built Connes.SignWalk.Main (6.6s)
+✔ [9415/9894] Built Connes.Phase3Obstruction.Minor (6.7s)
+✔ [9416/9894] Built Connes.Phase3Obstruction.Orbit (7.1s)
+✔ [9417/9894] Built Connes.ATCutTwirl.Return (8.2s)
+✔ [9418/9894] Built Connes.HingeExtract (5.8s)
+✔ [9419/9894] Built Connes.GapFormal.GroveRecovery (9.4s)
+✔ [9420/9894] Built Connes.GapFormal.MeanLeakage (8.2s)
+✔ [9421/9894] Built Connes.GapFormal.WordTransfer (10s)
+✔ [9422/9894] Built Connes.ATCutPad.Energy (6.4s)
+✔ [9423/9894] Built Connes.BroadClip.Press (6.5s)
+✔ [9424/9894] Built Connes.HighClip.Energy (6.4s)
+✔ [9425/9894] Built Connes.Phase3Small.BitLift (6.6s)
+✔ [9426/9894] Built Connes.Phase3Obstruction.ChainTight (6.8s)
+✔ [9427/9894] Built Connes.ShortPole.Links (7.1s)
+✔ [9428/9894] Built Connes.ATCutTwirl.Main (6.5s)
+✔ [9429/9894] Built Connes.BroadClip.Path (6.4s)
+✔ [9430/9894] Built Connes.Phase3Gap.TightTurn (6.0s)
+✔ [9431/9894] Built Connes.HighClip.Prepare (7.4s)
+✔ [9432/9894] Built Connes.ShortPole.Distinct (5.8s)
+✔ [9433/9894] Built Connes.GapFormal.EnergyPrice (11s)
+✔ [9434/9894] Built Connes.BroadClip.Anchor (6.4s)
+✔ [9435/9894] Built Connes.Phase3Weft.Hinge (6.0s)
+✔ [9436/9894] Built Connes.GapFormal.RemainderPrice (13s)
+✔ [9437/9894] Built Connes.ATCutPad.Prepare (6.4s)
+✔ [9438/9894] Built Connes.ShortLine.Matrix (5.5s)
+✔ [9439/9894] Built Connes.ATCutCost.Assemble (5.5s)
+✔ [9440/9894] Built Connes.Phase3Weft.Column (6.0s)
+✔ [9441/9894] Built Connes.ShortBand.Interface (5.8s)
+✔ [9442/9894] Built Connes.GapFormal.ChargeActive (8.6s)
+✔ [9443/9894] Built Connes.Snap.Matrix (7.2s)
+✔ [9444/9894] Built Connes.ATCutCost.Channel (5.0s)
+✔ [9445/9894] Built Connes.Phase3Weft.Row (5.5s)
+✔ [9446/9894] Built Connes.GapFormal.RetainedGain (7.1s)
+✔ [9447/9894] Built Connes.ShortBand.Mass (7.5s)
+✔ [9448/9894] Built Connes.ShortBand.Heat (7.7s)
+✔ [9449/9894] Built Connes.ATCutMass.Channel (6.6s)
+✔ [9450/9894] Built Connes.GapFormal.TraceResult (9.2s)
+✔ [9451/9894] Built Connes.Phase3Weft.Average (6.0s)
+✔ [9452/9894] Built Connes.GapFormal.RampBounds (11s)
+✔ [9453/9894] Built Connes.ShortBand.Weighted (5.6s)
+✔ [9454/9894] Built Connes.ShortBand.Entries (5.0s)
+✔ [9455/9894] Built Connes.Phase3Weft.Recover (5.6s)
+✔ [9456/9894] Built Connes.CapPrice.Bill (4.0s)
+✔ [9457/9894] Built Connes.ShortBand.Global (5.3s)
+✔ [9458/9894] Built Connes.Phase3Weft.Charges (5.8s)
+✔ [9459/9894] Built Connes.RaceMatch.Heat (14s)
+✔ [9460/9894] Built Connes.GapFormal.ScaleCertificate (13s)
+✔ [9461/9894] Built Connes.CapPrice.Weighted (6.1s)
+✔ [9462/9894] Built Connes.RaceMatch.Bill (6.4s)
+✔ [9463/9894] Built Connes.Snap.Sum (6.8s)
+✔ [9464/9894] Built Connes.ShortPad.Support (7.0s)
+✔ [9465/9894] Built Connes.Phase3Weft.Billed (6.0s)
+✔ [9466/9894] Built Connes.RaceMatch.Weighted (5.5s)
+✔ [9467/9894] Built Connes.Snap.Projection (5.9s)
+✔ [9468/9894] Built Connes.ShortPad.Isometry (5.8s)
+✔ [9469/9894] Built Connes.Phase3Weft.Strong (5.6s)
+✔ [9470/9894] Built Connes.GapFormal.RampDigest (10s)
+✔ [9471/9894] Built Connes.ShortPad.Units (5.4s)
+✔ [9472/9894] Built Connes.Phase3Weft.Exact (5.3s)
+✔ [9473/9894] Built Connes.GapFormal.RampReduction (8.0s)
+✔ [9474/9894] Built Connes.ShortPad.Charge (6.0s)
+✔ [9475/9894] Built Connes.ShortPad.Residual (6.0s)
+✔ [9476/9894] Built Connes.GapFormal.RampTriangle (5.0s)
+✔ [9477/9894] Built Connes.Snap.Energy (5.9s)
+✔ [9478/9894] Built Connes.Snap.Distance (6.0s)
+✔ [9479/9894] Built Connes.GapFormal.BlockWeights (6.1s)
+✔ [9480/9894] Built Connes.Snap.Timeline (4.9s)
+✔ [9481/9894] Built Connes.Snap.Model (4.9s)
+✔ [9482/9894] Built Connes.GapFormal.BlockMoment (9.4s)
+✔ [9483/9894] Built Connes.RatioMatch.Scale (5.1s)
+✔ [9484/9894] Built Connes.GapFormal.BlockOffCost (6.4s)
+✔ [9485/9894] Built Connes.HeatSign (5.3s)
+✔ [9486/9894] Built Connes.RaceMatch.Data (5.0s)
+✔ [9487/9894] Built Connes.GapFormal.FlowStationary (10s)
+✔ [9488/9894] Built Connes.RaceMatch.Recover (5.8s)
+✔ [9489/9894] Built Connes.GapFormal.BlockJoint (7.6s)
+✔ [9490/9894] Built Connes.GapFormal.FlowPair (8.7s)
+✔ [9491/9894] Built Connes.RaceMatch.Final (5.6s)
+✔ [9492/9894] Built Connes.ATCutPad.Matching (5.6s)
+✔ [9493/9894] Built Connes.GapFormal.PromptIncidence (7.8s)
+✔ [9494/9894] Built Connes.HeatRace (5.2s)
+✔ [9495/9894] Built Connes.ATCutMassFit.SixBudget (6.0s)
+✔ [9496/9894] Built Connes.GapFormal.FlowDeficit (8.6s)
+✔ [9497/9894] Built Connes.HingeGames (5.1s)
+✔ [9498/9894] Built Connes.GapFormal.FlowDomain (6.9s)
+✔ [9499/9894] Built Connes.Phase3Obstruction.Start (5.3s)
+✔ [9500/9894] Built Connes.Phase3Obstruction.Mass57Cover (10s)
+✔ [9501/9894] Built Connes.Phase3Obstruction.Mass62Cover (10s)
+✔ [9502/9894] Built Connes.Phase3Obstruction.Mass65Cover (10s)
+✔ [9503/9894] Built Connes.Phase3Obstruction.Signs (8.5s)
+✔ [9504/9894] Built Connes.Phase3Obstruction.Panel (8.5s)
+✔ [9505/9894] Built Connes.Phase3Obstruction.Stage (8.5s)
+✔ [9506/9894] Built Connes.GapFormal.FlowStop (9.5s)
+✔ [9507/9894] Built Connes.Phase3Obstruction.Falling (9.1s)
+✔ [9508/9894] Built Connes.Phase3Obstruction.Mass57Budget (9.9s)
+✔ [9509/9894] Built Connes.Phase3Obstruction.Mass62Budget (9.7s)
+✔ [9510/9894] Built Connes.Phase3Obstruction.Mass65Budget (9.8s)
+✔ [9511/9894] Built Connes.Phase3Obstruction.Arcs (7.1s)
+✔ [9512/9894] Built Connes.Phase3Obstruction.Thin (7.3s)
+✔ [9513/9894] Built Connes.Phase3Obstruction.Short (7.6s)
+✔ [9514/9894] Built Connes.Phase3Obstruction.Triads (8.8s)
+✔ [9515/9894] Built Connes.Phase3Obstruction.Wide (7.1s)
+✔ [9516/9894] Built Connes.Phase3Obstruction.Flex (5.7s)
+✔ [9517/9894] Built Connes.Phase3Obstruction.Fund (6.0s)
+✔ [9518/9894] Built Connes.GapFormal.FlowStart (13s)
+✔ [9519/9894] Built Connes.Phase3Obstruction.ThreeSigns (5.7s)
+✔ [9520/9894] Built Connes.Phase3Obstruction.Shade (5.6s)
+✔ [9521/9894] Built Connes.Phase3Obstruction.Flexible (6.2s)
+✔ [9522/9894] Built Connes.Phase3Obstruction.Pump (6.1s)
+✔ [9523/9894] Built Connes.Phase3Obstruction.Rate (6.3s)
+✔ [9524/9894] Built Connes.Phase3Obstruction.FareSigns (7.5s)
+✔ [9525/9894] Built Connes.Phase3Obstruction.FlexLines (6.1s)
+✔ [9526/9894] Built Connes.Phase3Obstruction.Firm (6.2s)
+✔ [9527/9894] Built Connes.Phase3Obstruction.Meter (6.4s)
+✔ [9528/9894] Built Connes.Phase3Obstruction.Flat (6.8s)
+✔ [9529/9894] Built Connes.GapFormal.FlowPlayer (13s)
+✔ [9530/9894] Built Connes.Phase3Obstruction.AngleMean (5.8s)
+✔ [9531/9894] Built Connes.Phase3Obstruction.CompactSeries (5.8s)
+✔ [9532/9894] Built Connes.Phase3Obstruction.Levels (5.0s)
+✔ [9533/9894] Built Connes.Phase3Obstruction.Plain (6.0s)
+⚠ [9534/9894] Built Connes.Phase3Obstruction.Heat31 (6.2s)
+warning: Connes/Phase3Obstruction/Heat31.lean:21:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.ninePairing`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9535/9894] Built Connes.GapFormal.HarmonicSylvester (10s)
+✔ [9536/9894] Built Connes.Phase3Obstruction.Oriented (7.5s)
+✔ [9537/9894] Built Connes.Phase3Obstruction.Residual (7.4s)
+✔ [9538/9894] Built Connes.Phase3Obstruction.Precise (8.7s)
+✔ [9539/9894] Built Connes.Phase3Obstruction.CrossPrice (6.3s)
+✔ [9540/9894] Built Connes.Phase3Obstruction.OrientationCost (7.1s)
+✔ [9541/9894] Built Connes.GapFormal.RawPayment (9.5s)
+✔ [9542/9894] Built Connes.GapFormal.HarmonicLocal (10s)
+✔ [9543/9894] Built Connes.Phase3Obstruction.AngleSum (4.9s)
+✔ [9544/9894] Built Connes.Phase3Obstruction.OrientedWalk (5.0s)
+✔ [9545/9894] Built Connes.Phase3Obstruction.LocalAngle (4.9s)
+✔ [9546/9894] Built Connes.GapFormal.HarmonicSide (7.8s)
+✔ [9547/9894] Built Connes.Phase3Obstruction.OrientedLines (5.0s)
+✔ [9548/9894] Built Connes.Phase3Obstruction.Tip (5.5s)
+✔ [9549/9894] Built Connes.Phase3Obstruction.OrientedResidual (5.7s)
+✔ [9550/9894] Built Connes.GapFormal.HarmonicSecond (8.9s)
+✔ [9551/9894] Built Connes.Phase3Obstruction.SmallBill (5.8s)
+✔ [9552/9894] Built Connes.Phase3Obstruction.OrientedGap (5.1s)
+✔ [9553/9894] Built Connes.Phase3Obstruction.Exchange (6.0s)
+✔ [9554/9894] Built Connes.Phase3Obstruction.CenterVariance (5.9s)
+✔ [9555/9894] Built Connes.GapFormal.HarmonicControl (9.0s)
+✔ [9556/9894] Built Connes.Phase3Obstruction.Positive (5.4s)
+✔ [9557/9894] Built Connes.Phase3Obstruction.CenterPairs (5.6s)
+✔ [9558/9894] Built Connes.Phase3Obstruction.FourSlots (5.2s)
+✔ [9559/9894] Built Connes.Phase3Obstruction.CenterMotion (5.5s)
+✔ [9560/9894] Built Connes.GapFormal.RawAverage (12s)
+✔ [9561/9894] Built Connes.Phase3Obstruction.GroupResidual (5.7s)
+✔ [9562/9894] Built Connes.Phase3Obstruction.SteepTilt (5.5s)
+✔ [9563/9894] Built Connes.GapFormal.RawPair (6.8s)
+✔ [9564/9894] Built Connes.Phase3Obstruction.JointLines (6.1s)
+✔ [9565/9894] Built Connes.GapFormal.ScoreMoment (8.0s)
+✔ [9566/9894] Built Connes.Phase3Obstruction.SteepGap (4.7s)
+✔ [9567/9894] Built Connes.Phase3Obstruction.JointAngles (7.3s)
+✔ [9568/9894] Built Connes.GapFormal.DecodePrices (7.5s)
+✔ [9569/9894] Built Connes.Phase3Obstruction.SharpLinks (6.9s)
+✔ [9570/9894] Built Connes.Phase3Obstruction.SteepBound (7.1s)
+✔ [9571/9894] Built Connes.GapFormal.RawTravel (9.6s)
+✔ [9572/9894] Built Connes.Phase3Obstruction.JointSum (6.5s)
+✔ [9573/9894] Built Connes.GapFormal.RawEdge (5.8s)
+✔ [9574/9894] Built Connes.GapFormal.DecodePad (10s)
+✔ [9575/9894] Built Connes.Phase3Obstruction.JointGap (6.1s)
+✔ [9576/9894] Built Connes.GapFormal.RawRemote (7.0s)
+✔ [9577/9894] Built Connes.Phase3Obstruction.JointInterface (5.6s)
+✔ [9578/9894] Built Connes.GapFormal.DecodeIncident (8.0s)
+✔ [9579/9894] Built Connes.GapFormal.RawFloor (7.6s)
+✔ [9580/9894] Built Connes.Phase3Obstruction.SharpJoint (7.4s)
+✔ [9581/9894] Built Connes.Phase3Obstruction.AggregateTurn (7.4s)
+✔ [9582/9894] Built Connes.GapFormal.DecodeModes (8.7s)
+✔ [9583/9894] Built Connes.Phase3Obstruction.SharpAngles (6.9s)
+✔ [9584/9894] Built Connes.Phase3Obstruction.AggregateFleet (7.6s)
+✔ [9585/9894] Built Connes.GapFormal.RawSides (10s)
+✔ [9586/9894] Built Connes.GapFormal.RestoreAll (5.8s)
+✔ [9587/9894] Built Connes.Phase3Obstruction.AggregateQuotas (5.6s)
+✔ [9588/9894] Built Connes.Phase3Obstruction.SharpSum (6.5s)
+✔ [9589/9894] Built Connes.GapFormal.DecodeTau (6.9s)
+⚠ [9590/9894] Built Connes.Phase3Obstruction.CreditEntries (6.3s)
+warning: Connes/Phase3Obstruction/CreditEntries.lean:23:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Credit.ordPos`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9591/9894] Built Connes.Phase3Obstruction.SharpGap (6.3s)
+✔ [9592/9894] Built Connes.GapFormal.PlaneKernel (9.2s)
+✔ [9593/9894] Built Connes.Phase3Obstruction.CreditReserve (6.6s)
+✔ [9594/9894] Built Connes.Phase3Obstruction.CreditInputs (6.8s)
+✔ [9595/9894] Built Connes.Phase3Obstruction.Tangent (6.7s)
+✔ [9596/9894] Built Connes.Phase3Obstruction.SharpFees (7.2s)
+✔ [9597/9894] Built Connes.GapFormal.PlaneAsymmetric (8.4s)
+✔ [9598/9894] Built Connes.Phase3Obstruction.BriskFees (7.4s)
+✔ [9599/9894] Built Connes.Phase3Obstruction.TangentAxis (7.8s)
+✔ [9600/9894] Built Connes.Phase3Obstruction.ModelSection (7.7s)
+✔ [9601/9894] Built Connes.Phase3Obstruction.TangentLift (8.3s)
+✔ [9602/9894] Built Connes.GapFormal.PlaneRectangle (6.6s)
+✔ [9603/9894] Built Connes.Phase3Obstruction.BriskLamp (7.6s)
+✔ [9604/9894] Built Connes.Phase3Obstruction.TangentCross (7.5s)
+✔ [9605/9894] Built Connes.Phase3Obstruction.TangentAngles (7.7s)
+✔ [9606/9894] Built Connes.Phase3Obstruction.ModelWalk (8.4s)
+✔ [9607/9894] Built Connes.GapFormal.WideLine (7.8s)
+⚠ [9608/9894] Built Connes.Phase3Obstruction.TangentSum (6.1s)
+warning: Connes/Phase3Obstruction/TangentSum.lean:19:5: unused variable `hv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9609/9894] Built Connes.Phase3Obstruction.ModelArcs (5.7s)
+✔ [9610/9894] Built Connes.Phase3Obstruction.ModelReplica (6.2s)
+✔ [9611/9894] Built Connes.Phase3Obstruction.TangentGap (6.3s)
+✔ [9612/9894] Built Connes.GapFormal.CorrectStatistic (7.6s)
+✔ [9613/9894] Built Connes.Phase3Obstruction.ModelTransfer (6.3s)
+✔ [9614/9894] Built Connes.GapFormal.WidePairs (8.5s)
+✔ [9615/9894] Built Connes.Phase3Obstruction.ModelAverage (5.9s)
+✔ [9616/9894] Built Connes.GapFormal.ScaleFromCubic (5.9s)
+✔ [9617/9894] Built Connes.Phase3Obstruction.ModelPanel (5.6s)
+✔ [9618/9894] Built Connes.GapFormal.WideLegal (9.4s)
+✔ [9619/9894] Built Connes.GapFormal.QuadScreen (7.9s)
+✔ [9620/9894] Built Connes.Phase3Obstruction.HalfPotential (6.4s)
+✔ [9621/9894] Built Connes.GapFormal.WideModes (8.8s)
+✔ [9622/9894] Built Connes.GapFormal.QuadIncidence (7.2s)
+✔ [9623/9894] Built Connes.Phase3Obstruction.ModelBudget (5.8s)
+✔ [9624/9894] Built Connes.GapFormal.WideRecover (6.7s)
+✔ [9625/9894] Built Connes.Phase3Obstruction.ModelRate (6.1s)
+✔ [9626/9894] Built Connes.GapFormal.QuadSecond (7.7s)
+✔ [9627/9894] Built Connes.Phase3Obstruction.ModelInvoice (5.3s)
+✔ [9628/9894] Built Connes.GapFormal.PadDecoder (9.6s)
+✔ [9629/9894] Built Connes.Phase3Obstruction.BriskEntries (5.6s)
+✔ [9630/9894] Built Connes.Phase3Obstruction.BriskReserve (6.3s)
+✔ [9631/9894] Built Connes.Phase3Obstruction.BriskTip (7.2s)
+✔ [9632/9894] Built Connes.Phase3Obstruction.BriskShade (5.3s)
+⚠ [9633/9894] Built Connes.Phase3Obstruction.BriskInvoice (5.3s)
+warning: Connes/Phase3Obstruction/BriskInvoice.lean:19:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Brisk.sumEq`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9634/9894] Built Connes.Phase3Obstruction.CapeLayer (6.6s)
+✔ [9635/9894] Built Connes.Phase3Obstruction.BriskBill (6.3s)
+✔ [9636/9894] Built Connes.Phase3Obstruction.LensTrace (7.3s)
+✔ [9637/9894] Built Connes.Phase3Obstruction.CapeTransfer (5.0s)
+⚠ [9638/9894] Built Connes.Phase3Obstruction.FarePrice (6.8s)
+warning: Connes/Phase3Obstruction/FarePrice.lean:36:15: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9639/9894] Built Connes.Phase3Obstruction.LensFrame (6.8s)
+✔ [9640/9894] Built Connes.Phase3Obstruction.SpurLocal (6.8s)
+✔ [9641/9894] Built Connes.Phase3Obstruction.FareShear (5.9s)
+✔ [9642/9894] Built Connes.Phase3Obstruction.LensPolar (6.4s)
+✔ [9643/9894] Built Connes.Phase3Obstruction.SpurFees (5.9s)
+✔ [9644/9894] Built Connes.Phase3Obstruction.FareFlat (7.1s)
+✔ [9645/9894] Built Connes.Phase3Obstruction.LensProduct (6.8s)
+✔ [9646/9894] Built Connes.Phase3Obstruction.SpurShear (6.1s)
+✔ [9647/9894] Built Connes.Phase3Obstruction.FareWalk (6.4s)
+✔ [9648/9894] Built Connes.Phase3Obstruction.LensRelator (6.6s)
+✔ [9649/9894] Built Connes.Phase3Obstruction.SpurMeter (5.6s)
+✔ [9650/9894] Built Connes.Phase3Obstruction.LensWords (5.6s)
+✔ [9651/9894] Built Connes.Phase3Obstruction.FareArcs (6.2s)
+✔ [9652/9894] Built Connes.Phase3Obstruction.SpurInputs (5.5s)
+✔ [9653/9894] Built Connes.Phase3Obstruction.FareAverage (6.5s)
+✔ [9654/9894] Built Connes.Phase3Obstruction.JoinCredit (5.9s)
+✔ [9655/9894] Built Connes.Phase3Obstruction.FarePanel (5.7s)
+✔ [9656/9894] Built Connes.Phase3Obstruction.JoinSplit (5.0s)
+✔ [9657/9894] Built Connes.Phase3Obstruction.FareRate (5.8s)
+✔ [9658/9894] Built Connes.Phase3Obstruction.TangentTurn (5.8s)
+⚠ [9659/9894] Built Connes.Phase3Obstruction.FareInvoice (6.5s)
+warning: Connes/Phase3Obstruction/FareInvoice.lean:14:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9660/9894] Built Connes.Phase3Obstruction.TangentLamp (5.9s)
+✔ [9661/9894] Built Connes.Phase3Obstruction.FareBill (5.1s)
+✔ [9662/9894] Built Connes.Phase3Obstruction.TangentMove (5.2s)
+✔ [9663/9894] Built Connes.Phase3Obstruction.HaloBill (6.2s)
+✔ [9664/9894] Built Connes.Phase3Obstruction.TangentInput (6.2s)
+✔ [9665/9894] Built Connes.Phase3Obstruction.HaloPick (5.4s)
+✔ [9666/9894] Built Connes.Phase3Obstruction.TangentLength (5.1s)
+✔ [9667/9894] Built Connes.Phase3Obstruction.TangentGain (5.4s)
+✔ [9668/9894] Built Connes.Phase3Obstruction.TangentReach (4.9s)
+✔ [9669/9894] Built Connes.Phase3Obstruction.FareTriple (6.1s)
+✔ [9670/9894] Built Connes.Phase3Obstruction.ScaleBound (5.7s)
+⚠ [9671/9894] Built Connes.Phase3Obstruction.FareTravel (6.1s)
+warning: Connes/Phase3Obstruction/FareTravel.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.powers`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9672/9894] Built Connes.Phase3Obstruction.ScaleTwin (5.7s)
+✔ [9673/9894] Built Connes.Phase3Obstruction.FareLength (6.4s)
+✔ [9674/9894] Built Connes.Phase3Obstruction.MercuryHeat (5.2s)
+✔ [9675/9894] Built Connes.Phase3Obstruction.FareGain (5.7s)
+✔ [9676/9894] Built Connes.Phase3Obstruction.MercuryMoment (5.7s)
+✔ [9677/9894] Built Connes.Phase3Obstruction.PrismSquare (6.1s)
+✔ [9678/9894] Built Connes.Phase3Obstruction.MercurySigns (6.0s)
+✔ [9679/9894] Built Connes.Phase3Obstruction.PrismShape (6.3s)
+✔ [9680/9894] Built Connes.Phase3Obstruction.MercuryBudget (6.1s)
+✔ [9681/9894] Built Connes.Phase3Obstruction.PrismSites (5.8s)
+✔ [9682/9894] Built Connes.Phase3Obstruction.MercuryReturn (6.3s)
+✔ [9683/9894] Built Connes.Phase3Obstruction.PrismEnergy (6.2s)
+✔ [9684/9894] Built Connes.Phase3Obstruction.MercuryMain (5.0s)
+✔ [9685/9894] Built Connes.Phase3Obstruction.PrismTravel (5.6s)
+✔ [9686/9894] Built Connes.Phase3Obstruction.CometLength (6.0s)
+✔ [9687/9894] Built Connes.Phase3Obstruction.MercurySix (6.4s)
+✔ [9688/9894] Built Connes.Phase3Obstruction.PrismReach (6.8s)
+✔ [9689/9894] Built Connes.Phase3Obstruction.CometMoves (4.9s)
+✔ [9690/9894] Built Connes.Phase3Obstruction.PrismPath (5.9s)
+✔ [9691/9894] Built Connes.Phase3Obstruction.CometJoint (5.6s)
+✔ [9692/9894] Built Connes.Phase3Obstruction.PrismDensity (5.7s)
+✔ [9693/9894] Built Connes.Phase3Obstruction.CometTotal (5.5s)
+✔ [9694/9894] Built Connes.Phase3Obstruction.PrismPay (5.8s)
+✔ [9695/9894] Built Connes.Phase3Obstruction.RayRegular (6.2s)
+✔ [9696/9894] Built Connes.Phase3Obstruction.PrismArea (5.3s)
+✔ [9697/9894] Built Connes.Phase3Obstruction.RayBounds (5.2s)
+✔ [9698/9894] Built Connes.Phase3Obstruction.PrismCut (5.3s)
+✔ [9699/9894] Built Connes.Phase3Obstruction.PrismTransfer (5.6s)
+✔ [9700/9894] Built Connes.Phase3Obstruction.PrismState (5.5s)
+✔ [9701/9894] Built Connes.Phase3Obstruction.PrismShade (5.8s)
+✔ [9702/9894] Built Connes.Phase3Obstruction.HaloTest (5.5s)
+✔ [9703/9894] Built Connes.Phase3Obstruction.HaloAverage (5.5s)
+✔ [9704/9894] Built Connes.Phase3Obstruction.HaloArea (5.2s)
+✔ [9705/9894] Built Connes.Phase3Obstruction.HaloWords (5.7s)
+✔ [9706/9894] Built Connes.Phase3Obstruction.RayPath (5.8s)
+✔ [9707/9894] Built Connes.Phase3Obstruction.RayAverage (5.7s)
+✔ [9708/9894] Built Connes.Phase3Obstruction.RayArea (5.5s)
+✔ [9709/9894] Built Connes.Phase3Obstruction.RayProjection (5.5s)
+✔ [9710/9894] Built Connes.Phase3Obstruction.RayStrong (9.2s)
+✔ [9711/9894] Built Connes.Phase3Obstruction.RayCorner (5.2s)
+✔ [9712/9894] Built Connes.Phase3Obstruction.RayScalar (5.3s)
+✔ [9713/9894] Built Connes.Phase3Obstruction.RayTerminal (7.2s)
+✔ [9714/9894] Built Connes.Phase3Obstruction.RayFinish (5.2s)
+✔ [9715/9894] Built Connes.Phase3Obstruction.LedgerShear (6.1s)
+✔ [9716/9894] Built Connes.Phase3Obstruction.LedgerSigns (6.5s)
+✔ [9717/9894] Built Connes.Phase3Obstruction.LedgerMotion (6.6s)
+✔ [9718/9894] Built Connes.Phase3Obstruction.LedgerInvoice (4.9s)
+✔ [9719/9894] Built Connes.Phase3Gap.Pilot (5.7s)
+✔ [9720/9894] Built Connes.Phase3Obstruction.AtlasSection (5.7s)
+✔ [9721/9894] Built Connes.Phase3Obstruction.AtlasWalk (5.3s)
+✔ [9722/9894] Built Connes.Phase3Obstruction.AtlasTransfer (5.2s)
+✔ [9723/9894] Built Connes.Phase3Obstruction.AtlasAverage (4.6s)
+✔ [9724/9894] Built Connes.Phase3Obstruction.AtlasMoments (5.1s)
+✔ [9725/9894] Built Connes.Phase3Obstruction.AtlasCore (5.9s)
+✔ [9726/9894] Built Connes.Phase3Obstruction.AtlasReplica (5.6s)
+✔ [9727/9894] Built Connes.Phase3Obstruction.AtlasFlat (5.8s)
+✔ [9728/9894] Built Connes.Phase3Obstruction.AtlasFlatBill (5.2s)
+✔ [9729/9894] Built Connes.Phase3Obstruction.AtlasRate (4.0s)
+✔ [9730/9894] Built Connes.Phase3Obstruction.AtlasTip (6.1s)
+✔ [9731/9894] Built Connes.Phase3Obstruction.CompassSection (6.6s)
+✔ [9732/9894] Built Connes.Phase3Gap.ChiselBasic (7.2s)
+✔ [9733/9894] Built Connes.Phase3Gap.Chisel (5.5s)
+✔ [9734/9894] Built Connes.Phase3Obstruction.CompassDigit (6.3s)
+⚠ [9735/9894] Built Connes.Phase3Gap.ChiselScale (5.3s)
+warning: Connes/Phase3Gap/ChiselScale.lean:40:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9736/9894] Built Connes.Phase3Obstruction.CompassWalk (5.3s)
+✔ [9737/9894] Built Connes.Phase3Obstruction.CompassTransfer (5.4s)
+✔ [9738/9894] Built Connes.Phase3Obstruction.CompassVariance (5.4s)
+✔ [9739/9894] Built Connes.Phase3Obstruction.CompassCost (5.7s)
+✔ [9740/9894] Built Connes.Phase3Obstruction.FlintChart (5.3s)
+✔ [9741/9894] Built Connes.Phase3Obstruction.FlintCosts (5.6s)
+✔ [9742/9894] Built Connes.Phase3Obstruction.FlintPair (5.7s)
+✔ [9743/9894] Built Connes.Phase3Obstruction.FlintFlat (5.6s)
+✔ [9744/9894] Built Connes.Phase3Obstruction.FlintFlatMean (5.6s)
+✔ [9745/9894] Built Connes.Phase3Obstruction.FlintGrid (5.3s)
+✔ [9746/9894] Built Connes.Phase3Obstruction.FlintCharge (5.8s)
+✔ [9747/9894] Built Connes.Phase3Obstruction.FlintAngles (6.2s)
+✔ [9748/9894] Built Connes.Phase3Obstruction.FlintGap (6.2s)
+✔ [9749/9894] Built Connes.Phase3Obstruction.FlintShift (5.9s)
+✔ [9750/9894] Built Connes.Phase3Obstruction.FlintRates (5.5s)
+✔ [9751/9894] Built Connes.Phase3Obstruction.FlintMoves (5.5s)
+✔ [9752/9894] Built Connes.Phase3Obstruction.FlintCost (5.9s)
+✔ [9753/9894] Built Connes.Phase3Obstruction.FlintCross (5.4s)
+✔ [9754/9894] Built Connes.Phase3Obstruction.FlintStart (5.5s)
+✔ [9755/9894] Built Connes.Phase3Obstruction.FlintReach (5.9s)
+✔ [9756/9894] Built Connes.Phase3Obstruction.FlintTotal (6.1s)
+✔ [9757/9894] Built Connes.Phase3Obstruction.FlintDistance (5.5s)
+✔ [9758/9894] Built Connes.Phase3Obstruction.FlintHeat (6.1s)
+✔ [9759/9894] Built Connes.Phase3Obstruction.FlintSix (8.6s)
+✔ [9760/9894] Built Connes.Phase3Obstruction.FlintResult (5.5s)
+✔ [9761/9894] Built Connes.Phase3Obstruction.NorthCopy (5.6s)
+✔ [9762/9894] Built Connes.Phase3Obstruction.NorthPair (5.4s)
+✔ [9763/9894] Built Connes.Phase3Obstruction.NorthCost (5.3s)
+✔ [9764/9894] Built Connes.Phase3Obstruction.NorthVariance (5.6s)
+✔ [9765/9894] Built Connes.Phase3Obstruction.NorthMoments (5.2s)
+✔ [9766/9894] Built Connes.Phase3Obstruction.NorthPanel (5.8s)
+✔ [9767/9894] Built Connes.Phase3Obstruction.NorthRate (5.6s)
+✔ [9768/9894] Built Connes.Phase3Obstruction.NorthInvoice (5.9s)
+✔ [9769/9894] Built Connes.Phase3Obstruction.NorthBill (6.2s)
+✔ [9770/9894] Built Connes.Phase3Obstruction.NorthPick (5.3s)
+✔ [9771/9894] Built Connes.Phase3Obstruction.ZephyrBound (5.3s)
+✔ [9772/9894] Built Connes.Phase3Obstruction.ZephyrGain (5.8s)
+✔ [9773/9894] Built Connes.Phase3Obstruction.ZephyrPath (5.6s)
+✔ [9774/9894] Built Connes.Phase3Obstruction.ZephyrShade (6.0s)
+✔ [9775/9894] Built Connes.Phase3Obstruction.ZephyrTerminal (7.4s)
+✔ [9776/9894] Built Connes.Phase3Obstruction.ZephyrResult (5.1s)
+✔ [9777/9894] Built Connes.Phase3Obstruction.DawnAxis (6.1s)
+✔ [9778/9894] Built Connes.Phase3Obstruction.DawnPanel (5.9s)
+✔ [9779/9894] Built Connes.Phase3Obstruction.DawnTilt (5.4s)
+✔ [9780/9894] Built Connes.Phase3Obstruction.DawnPair (5.6s)
+✔ [9781/9894] Built Connes.Phase3Obstruction.DawnAngles (6.8s)
+⚠ [9782/9894] Built Connes.Phase3Obstruction.DawnSum (5.9s)
+warning: Connes/Phase3Obstruction/DawnSum.lean:19:5: unused variable `np`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9783/9894] Built Connes.Phase3Obstruction.DawnLamp (5.7s)
+✔ [9784/9894] Built Connes.Phase3Obstruction.DawnMoments (6.1s)
+✔ [9785/9894] Built Connes.Phase3Obstruction.DawnShuffle (6.8s)
+✔ [9786/9894] Built Connes.Phase3Obstruction.DawnDigit (6.2s)
+✔ [9787/9894] Built Connes.Phase3Obstruction.DawnWalk (5.6s)
+✔ [9788/9894] Built Connes.Phase3Obstruction.DawnCopy (5.4s)
+✔ [9789/9894] Built Connes.Phase3Obstruction.DawnReplica (5.4s)
+✔ [9790/9894] Built Connes.Phase3Obstruction.DawnVariance (5.8s)
+✔ [9791/9894] Built Connes.Phase3Obstruction.DawnCharge (5.3s)
+✔ [9792/9894] Built Connes.Phase3Obstruction.DawnPanelRate (5.2s)
+✔ [9793/9894] Built Connes.Phase3Obstruction.DawnFlat (5.8s)
+✔ [9794/9894] Built Connes.Phase3Obstruction.DawnFlatRate (5.2s)
+✔ [9795/9894] Built Connes.Phase3Obstruction.DawnRate (5.3s)
+✔ [9796/9894] Built Connes.Phase3Obstruction.DuneShear (5.8s)
+✔ [9797/9894] Built Connes.Phase3Obstruction.DuneLamp (5.8s)
+✔ [9798/9894] Built Connes.Phase3Obstruction.DuneSlots (7.2s)
+✔ [9799/9894] Built Connes.Phase3Obstruction.DuneReserve (6.4s)
+✔ [9800/9894] Built Connes.Phase3Obstruction.DuneSplit (5.8s)
+✔ [9801/9894] Built Connes.Phase3Obstruction.DuneTime (6.1s)
+✔ [9802/9894] Built Connes.Phase3Obstruction.DuneInput (5.0s)
+✔ [9803/9894] Built Connes.Phase3Obstruction.DuneLength (6.4s)
+✔ [9804/9894] Built Connes.Phase3Obstruction.DuneGain (5.5s)
+✔ [9805/9894] Built Connes.Phase3Obstruction.DuneTravel (6.6s)
+✔ [9806/9894] Built Connes.Phase3Obstruction.DuneBound (5.1s)
+✔ [9807/9894] Built Connes.Phase3Obstruction.DuneAdvance (6.0s)
+✔ [9808/9894] Built Connes.Phase3Obstruction.DunePath (6.3s)
+✔ [9809/9894] Built Connes.Phase3Obstruction.DuneShade (6.5s)
+✔ [9810/9894] Built Connes.Phase3Obstruction.DuneTerminal (7.8s)
+✔ [9811/9894] Built Connes.Phase3Obstruction.DuneInvoice (5.0s)
+✔ [9812/9894] Built Connes.Phase3Obstruction.DuneBill (6.2s)
+✔ [9813/9894] Built Connes.Phase3Obstruction.EmberTable (41s)
+✔ [9814/9894] Built Connes.Phase3Obstruction.EmberCounts (6.0s)
+✔ [9815/9894] Built Connes.Phase3Obstruction.EmberSteps (5.2s)
+✔ [9816/9894] Built Connes.Phase3Obstruction.EmberCollect (5.3s)
+✔ [9817/9894] Built Connes.Phase3Obstruction.EmberNorm (4.9s)
+✔ [9818/9894] Built Connes.Phase3Obstruction.EmberGap (5.5s)
+✔ [9819/9894] Built Connes.Phase3Obstruction.EmberRates (5.3s)
+✔ [9820/9894] Built Connes.Phase3Obstruction.EmberPanel (5.7s)
+✔ [9821/9894] Built Connes.Phase3Obstruction.EmberTransfer (5.3s)
+✔ [9822/9894] Built Connes.Phase3Obstruction.EmberMain (6.3s)
+✔ [9823/9894] Built Connes.Phase3Obstruction.EmberFlat (5.6s)
+✔ [9824/9894] Built Connes.Phase3Obstruction.EmberAngles (6.8s)
+✔ [9825/9894] Built Connes.Phase3Obstruction.EmberSum (5.8s)
+✔ [9826/9894] Built Connes.Phase3Obstruction.EmberModels (5.5s)
+✔ [9827/9894] Built Connes.Phase3Obstruction.EmberLamp (5.4s)
+✔ [9828/9894] Built Connes.Phase3Obstruction.EmberMoves (5.6s)
+✔ [9829/9894] Built Connes.Phase3Obstruction.EmberCost (5.0s)
+✔ [9830/9894] Built Connes.Phase3Obstruction.EmberCross (6.1s)
+✔ [9831/9894] Built Connes.Phase3Obstruction.EmberStart (5.8s)
+✔ [9832/9894] Built Connes.Phase3Obstruction.EmberCentral (5.8s)
+✔ [9833/9894] Built Connes.Phase3Obstruction.EmberReach (6.1s)
+✔ [9834/9894] Built Connes.Phase3Obstruction.EmberTotal (6.1s)
+✔ [9835/9894] Built Connes.Phase3Obstruction.EmberDistance (5.4s)
+✔ [9836/9894] Built Connes.Phase3Obstruction.EmberEarly (5.8s)
+✔ [9837/9894] Built Connes.Phase3Obstruction.EmberHeat (5.5s)
+✔ [9838/9894] Built Connes.Phase3Obstruction.EmberSix (5.5s)
+✔ [9839/9894] Built Connes.Phase3Obstruction.BirchShift (5.6s)
+✔ [9840/9894] Built Connes.Phase3Obstruction.BirchGap (5.5s)
+✔ [9841/9894] Built Connes.Phase3Obstruction.BirchDistance (5.6s)
+✔ [9842/9894] Built Connes.Phase3Obstruction.BirchEarly (5.9s)
+✔ [9843/9894] Built Connes.Phase3Obstruction.BirchAppend (5.5s)
+✔ [9844/9894] Built Connes.Phase3Obstruction.BirchPot (5.6s)
+✔ [9845/9894] Built Connes.Phase3Obstruction.BirchChannel (5.6s)
+✔ [9846/9894] Built Connes.Phase3Obstruction.BirchReady (8.7s)
+✔ [9847/9894] Built Connes.Phase3Obstruction.BirchSix (6.0s)
+✔ [9848/9894] Built Connes.Phase3Obstruction.BirchResult (5.5s)
+✔ [9849/9894] Built Connes.Phase3Gap.MaltProfile (6.5s)
+✔ [9850/9894] Built Connes.Phase3Gap.Malt (6.7s)
+✔ [9851/9894] Built Connes.Dinur.TicketLoss (5.9s)
+✔ [9852/9894] Built Connes.Dinur.TicketGame (5.5s)
+✔ [9853/9894] Built Connes.GapFormal.Ticket (6.0s)
+✔ [9854/9894] Built Connes.GapFormal.QuadFirst (8.5s)
+✔ [9855/9894] Built Connes.GapFormal.TicketStage (9.4s)
+✔ [9856/9894] Built Connes.GapFormal.TicketBlock (5.8s)
+✔ [9857/9894] Built Connes.GapFormal.FirstPosition (9.4s)
+✔ [9858/9894] Built Connes.GapFormal.NamedQuestions (8.0s)
+✔ [9859/9894] Built Connes.GapFormal.Questions (5.8s)
+✔ [9860/9894] Built Connes.GapFormal.FirstSelector (8.5s)
+✔ [9861/9894] Built Connes.GapFormal.FirstSeparate (8.0s)
+✔ [9862/9894] Built Connes.GapFormal.RollNeed (6.0s)
+✔ [9863/9894] Built Connes.GapFormal.RollForget (8.8s)
+✔ [9864/9894] Built Connes.GapFormal.RollBound (14s)
+✔ [9865/9894] Built Connes.GapFormal.ArcPair (10s)
+✔ [9866/9894] Built Connes.GapFormal.ArcIdeal (10s)
+✔ [9867/9894] Built Connes.GapFormal.SlotSame (7.6s)
+✔ [9868/9894] Built Connes.GapFormal.SlotRates (9.5s)
+✔ [9869/9894] Built Connes.GapFormal.SlotLower (10s)
+✔ [9870/9894] Built Connes.GapFormal.SlotPower (19s)
+✔ [9871/9894] Built Connes.GapFormal.MenuLower (9.5s)
+✔ [9872/9894] Built Connes.GapFormal.GaitTests (7.2s)
+✔ [9873/9894] Built Connes.GapFormal.FolioDirect (11s)
+✔ [9874/9894] Built Connes.GapFormal.FolioAgree (12s)
+✔ [9875/9894] Built Connes.GapFormal.CastLower (12s)
+✔ [9876/9894] Built Connes.GapFormal.Stage2Game (9.3s)
+✔ [9877/9894] Built Connes.GapFormal.FeedGeom (14s)
+✔ [9878/9894] Built Connes.GapFormal.FeedResult (20s)
+✔ [9879/9894] Built Connes.GapFormal.CircuitArray (6.9s)
+✔ [9880/9894] Built Connes.GapFormal.CircuitMul (5.9s)
+✔ [9881/9894] Built Connes.GapFormal.CircuitInput (6.8s)
+✔ [9882/9894] Built Connes.GapFormal.CircuitFull (6.4s)
+✔ [9883/9894] Built Connes.GapFormal.WiringTerms (7.6s)
+✔ [9884/9894] Built Connes.GapFormal.WiringCover (6.8s)
+✔ [9885/9894] Built Connes.GapFormal.WiringObserve (9.6s)
+✔ [9886/9894] Built Connes.GapFormal.WiringData (8.1s)
+✔ [9887/9894] Built Connes.GapFormal.ReferenceCut (16s)
+✔ [9888/9894] Built Connes.GapFormal.ReferenceSlice (8.3s)
+✔ [9889/9894] Built Connes.GapFormal.EncodingBlocks (23s)
+✔ [9890/9894] Built Connes.GapFormal.EncodingSource (14s)
+✔ [9891/9894] Built Connes.GapFormal.NamedScalePrice (5.8s)
+✔ [9892/9894] Built Connes.GapFormal.ScalePrice (5.1s)
+✔ [9893/9894] Built Connes.GapFormal.PacketLayout (5.9s)
+ℹ [9894/9894] Built Connes.GapFormal.Headlines (38s)
+info: Connes/GapFormal/Headlines.lean:86:0: 'MIPStar.GapFormal.correlated_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:87:0: 'MIPStar.GapFormal.questions31' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:88:0: 'MIPStar.GapFormal.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:89:0: 'MIPStar.GapFormal.scale_price_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:90:0: 'MIPStar.GapFormal.scale_price_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:91:0: 'MIPStar.GapFormal.scale_price_flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:92:0: 'MIPStar.GapFormal.messageBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:93:0: 'MIPStar.GapFormal.messageBytes_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:94:0: 'MIPStar.GapFormal.correlated_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:95:0: 'MIPStar.GapFormal.product_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:96:0: 'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:97:0: 'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9894 jobs).
+Mon Dec 21 19:34:54 UTC 2026
+$ lake env lean -j1 -s 65536 CheckQuestions.lean
+MIPStar.GapFormal.questions31 : ∃ C,
+  C.nX = 2 ^ 31 ∧
+    C.nY = 2 ^ 31 ∧ (∀ (x : Fin C.nX) (y : Fin C.nY), C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495 / 1000
+'MIPStar.GapFormal.questions31' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.GapFormal.questions31Game : MIPStar.CGame
+MIPStar.GapFormal.questions31Game_spec : have C := MIPStar.GapFormal.questions31Game;
+C.nX = 2 ^ 31 ∧
+  C.nY = 2 ^ 31 ∧
+    (∀ (x : Fin C.nX) (y : Fin C.nY), C.toGame.w x y = 1) ∧
+      C.coValue = 1 ∧
+        C.qValue ≤ 495 / 1000 ∧
+          C.nA = 2 ^ MIPStar.GapFormal.questions31AnswerBits ∧ C.nB = 2 ^ MIPStar.GapFormal.questions31AnswerBits
+MIPStar.GapFormal.questions31AnswerBits_range : 2 ^ 10392 < MIPStar.GapFormal.questions31AnswerBits ∧
+  MIPStar.GapFormal.questions31AnswerBits < 2 ^ 10393
+MIPStar.GapFormal.questions31_answers : ∃ C,
+  C.nX = 2 ^ 31 ∧
+    C.nY = 2 ^ 31 ∧
+      (∀ (x : Fin C.nX) (y : Fin C.nY), C.toGame.w x y = 1) ∧
+        C.coValue = 1 ∧ C.qValue ≤ 495 / 1000 ∧ C.nA ≤ 2 ^ (2 ^ 10393 - 1) ∧ C.nB ≤ 2 ^ (2 ^ 10393 - 1)
+'MIPStar.GapFormal.questions31Game' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.questions31Game_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.questions31AnswerBits_range' depends on axioms: [propext]
+'MIPStar.GapFormal.questions31_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lake env lean -j1 -s 65536 CheckGapFormal.lean
+MIPStar.GapFormal.scale_price : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧ C.nA ≤ 2 ^ 1268503 ∧ C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612
+MIPStar.GapFormal.scale_price_bytes : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧
+            C.nA ≤ 2 ^ 1268503 ∧
+              C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+@MIPStar.GapFormal.correlated_power : ∀ {X Y A B : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A]
+  [inst_3 : Fintype B] [Nonempty A] [Nonempty B] (G : MIPStar.Game X Y A B) {ρ δ : ℝ} {h : ℕ},
+  MIPStar.GapFormal.Comparison G →
+    MIPStar.GapFormal.Correlation G ρ →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            G.qValue ≤ 1 - δ →
+              G.coValue = 1 →
+                0 < h →
+                  (G.pow (2 * h)).coValue = 1 ∧
+                    (G.pow (2 * h)).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+def MIPStar.GapFormal.messageBits : MIPStar.CGame → ℕ :=
+fun C => Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+def MIPStar.GapFormal.messageBytes : MIPStar.CGame → ℕ :=
+fun C => (Nat.clog 2 C.nX + 7) / 8 + (Nat.clog 2 C.nY + 7) / 8 + (Nat.clog 2 C.nA + 7) / 8 + (Nat.clog 2 C.nB + 7) / 8
+def MIPStar.GapFormal.Comparison : {X Y A B : Type} → MIPStar.Game X Y A B → Prop :=
+fun {X Y A B} G => ∃ C x f g, ∀ (x : X) (y : Y) (a : A) (b : B), G.V x y a b = Bool.true ↔ f x y a = g x y b
+def MIPStar.GapFormal.avg : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → (X → Y → ℝ) → ℝ :=
+fun {X Y A B} [Fintype X] [Fintype Y] G v => ∑ x, ∑ y, G.μ x y * v x y
+def MIPStar.GapFormal.Correlation : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → ℝ → Prop :=
+fun {X Y A B} [Fintype X] [Fintype Y] G ρ =>
+  ∀ (f : X → ℝ) (g : Y → ℝ),
+    (MIPStar.GapFormal.avg G fun x x_1 => f x) = 0 →
+      (MIPStar.GapFormal.avg G fun x y => g y) = 0 →
+        |MIPStar.GapFormal.avg G fun x y => f x * g y| ≤
+          ρ * √(MIPStar.GapFormal.avg G fun x x_1 => f x ^ 2) * √(MIPStar.GapFormal.avg G fun x y => g y ^ 2)
+def MIPStar.Game.pow.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → MIPStar.Game X Y A B → (n : ℕ) → MIPStar.Game (Fin n → X) (Fin n → Y) (Fin n → A) (Fin n → B) :=
+fun {X} {Y} {A} {B} G n =>
+  { w := fun x y => ∏ i, G.w (x i) (y i), w_nonneg := ⋯,
+    V := fun x y a b => Decidable.decide (∀ (i : Fin n), G.V (x i) (y i) (a i) (b i) = Bool.true) }
+MIPStar.GapFormal.scale_price_trials : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    have C := s.packet 4048 2060302 1268503;
+    (G.pow 4048).qValue ≤ 4992542905 / 9998852543 ∧
+      C.coValue = 1 ∧
+        C.qValue ≤ 4992542905 / 9998852543 + 4 * Real.exp (-(87 / 10)) ∧
+          C.qValue < 499978 / 1000000 ∧
+            C.qValue < 1 / 2 ∧
+              C.nX ≤ 2 ^ 2060303 ∧
+                C.nY ≤ 2 ^ 2060303 ∧
+                  C.nA ≤ 2 ^ 1268503 ∧
+                    C.nB ≤ 2 ^ 1268503 ∧
+                      MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+MIPStar.GapFormal.scale_price_flagged : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    let C := s.packet 4048 2060302 1268503;
+    C.coValue = 1 ∧
+      C.qValue < 499978 / 1000000 ∧
+        C.qValue < 1 / 2 ∧
+          MIPStar.GapFormal.messageBits C ≤ 6657612 ∧
+            MIPStar.GapFormal.messageBytes C ≤ 832202 ∧
+              C.nX = C.nY ∧
+                C.nX ≤ 2 ^ 2060302 + 1 ∧
+                  C.nA = 2 ^ 1268503 ∧
+                    C.nB = 2 ^ 1268503 ∧
+                      ∃ E,
+                        E ((Fintype.equivFin (c.Packet 4048 2060302)) Option.none) = (Bool.true, fun x => Bool.false) ∧
+                          ∀ (x_2 : Fin 4048 → X),
+                            (E ((Fintype.equivFin (c.Packet 4048 2060302)) (c.send 2060302 x_2))).1 = Bool.true ↔
+                              2060302 < ∑ i, MIPStar.GapFormal.ScalePrice.widths.ask (c.kind (x_2 i))
+MIPStar.GapFormal.messageBits_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBits C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin x → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin y → Bool) ∧ Nonempty (Fin C.nA ↪ Fin a → Bool) ∧ Nonempty (Fin C.nB ↪ Fin b → Bool)
+MIPStar.GapFormal.messageBytes_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBytes C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin (8 * x) → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin (8 * y) → Bool) ∧
+            Nonempty (Fin C.nA ↪ Fin (8 * a) → Bool) ∧ Nonempty (Fin C.nB ↪ Fin (8 * b) → Bool)
+@MIPStar.GapFormal.correlated_product : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type}
+  [inst : (i : Fin (2 * h)) → Fintype (X i)] [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)]
+  [inst_2 : (i : Fin (2 * h)) → Fintype (A i)] [inst_3 : (i : Fin (2 * h)) → Fintype (B i)]
+  [∀ (i : Fin (2 * h)), Nonempty (A i)] [∀ (i : Fin (2 * h)), Nonempty (B i)]
+  (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {ρ δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Correlation (G i) ρ) →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+              (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+                0 < h →
+                  (MIPStar.GapFormal.Independent.game G).coValue = 1 ∧
+                    (MIPStar.GapFormal.Independent.game G).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+@MIPStar.GapFormal.product_code : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type} [inst : (i : Fin (2 * h)) → Fintype (X i)]
+  [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)] [inst_2 : (i : Fin (2 * h)) → Fintype (A i)]
+  [inst_3 : (i : Fin (2 * h)) → Fintype (B i)] [∀ (i : Fin (2 * h)), Nonempty (A i)]
+  [∀ (i : Fin (2 * h)), Nonempty (B i)] (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    0 ≤ δ →
+      (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+        (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+          0 < h →
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).coValue = 1 ∧
+              (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).qValue ≤
+                Real.exp (-(2 * ↑h * δ / 30))
+MIPStar.GapFormal.ticket_product_start : (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game
+        (2 ^ 281)).coValue =
+    1 ∧
+  (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game (2 ^ 281)).qValue ≤ 1 / 80
+@MIPStar.GapFormal.product_code_sharp : ∀ {X Y A B : Fin 15000 → Type} [inst : (i : Fin 15000) → Fintype (X i)]
+  [inst_1 : (i : Fin 15000) → Fintype (Y i)] [inst_2 : (i : Fin 15000) → Fintype (A i)]
+  [inst_3 : (i : Fin 15000) → Fintype (B i)] [∀ (i : Fin 15000), Nonempty (A i)] [∀ (i : Fin 15000), Nonempty (B i)]
+  (G : (i : Fin 15000) → MIPStar.Game (X i) (Y i) (A i) (B i)),
+  (∀ (i : Fin 15000), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin 15000), (G i).qValue ≤ 1 - 79 / 80 / 1024) →
+      (∀ (i : Fin 15000), (G i).coValue = 1) →
+        (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).coValue = 1 ∧
+          (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue ≤
+              Real.exp (-(704 / 1000)) ∧
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue < 1 / 2
+'MIPStar.GapFormal.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBytes_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.GapFormal.scalePriceGame : MIPStar.CGame
+MIPStar.GapFormal.scalePriceGame_spec : have C := MIPStar.GapFormal.scalePriceGame;
+C.coValue = 1 ∧
+  C.qValue < 499978 / 1000000 ∧
+    C.qValue < 1 / 2 ∧
+      C.nX ≤ 2 ^ 2060303 ∧
+        C.nY ≤ 2 ^ 2060303 ∧
+          C.nA ≤ 2 ^ 1268503 ∧
+            C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+'MIPStar.GapFormal.scalePriceGame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scalePriceGame_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ python3 -B tools/analysis/check_tree.py
+Connes.Clip57 imports 544 local modules including itself
+Connes.DoubleGames imports 985 local modules including itself
+Connes.Tradeoff.Shard55 imports 1105 local modules including itself
+Connes.Tradeoff.Single10 imports 1095 local modules including itself
+Connes.Tradeoff.Single11 imports 1064 local modules including itself
+Connes.Tradeoff.Single13x8 imports 1094 local modules including itself
+Connes.Tradeoff.Single14x8 imports 1064 local modules including itself
+Connes.Tradeoff.Single17x12 imports 1072 local modules including itself
+Connes.Tradeoff.SingleWing imports 1138 local modules including itself
+Connes.Phase3Gap.Fjord imports 1830 local modules including itself
+Connes.LowerBd.Bits imports 7 local modules including itself
+Connes.GapFormal.Questions imports 1632 local modules including itself
+Connes.GapFormal.Headlines imports 1869 local modules including itself
+Deprecated holds 1671 modules; 9 modules outside it are imported only from there
+Included modules 2300 Connes 2172, LeanMipstar 12, GaoYuZhi 101, Support 15
+The only direct import from the port into the game library is GaoYuZhi.Interface.
+Mon Dec 21 19:35:59 UTC 2026
+[heavy] job 1221-097a done: exit 0, peak memory 14.2 GB of 22 GB declared, 3.7 cores on average of 8, 55m17s. Averaged 3.7 cores of 8 declared; declare about 10 next time.

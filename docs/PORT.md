@@ -2,7 +2,7 @@
 
 All files below belong to the existing Lake libraries. The default `Connes` target
 builds their proofs. The check files at the repository root print the statements
-and axiom sets. Each theorem listed here uses exactly `propext`, `Classical.choice`
+and axiom sets. The only axioms are `propext`, `Classical.choice`
 and `Quot.sound`. The game and value definitions are the release's
 [LeanMipstar.Game.Defs](../LeanMipstar/Game/Defs.lean).
 
@@ -61,6 +61,58 @@ theorem fixed_bits (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
     8 ≤ Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
 ```
 
+## Named games and the answer length
+
+Both [referees](GAMES.md) have fixed, noncomputable names. The proofs build the
+named games from the trial data before proving the bounds. Both original existential
+theorems now use these names as their witnesses. The two names, both game specifications and
+`questions31_answers` use exactly `propext`, `Classical.choice` and `Quot.sound`.
+The arithmetic lemma `questions31AnswerBits_range` uses only `propext`.
+The [build and check log](../logs/port-named-games.log) covers both modules and
+[CheckQuestions.lean](../CheckQuestions.lean) and [CheckGapFormal.lean](../CheckGapFormal.lean).
+
+[NamedQuestions.lean](../Connes/GapFormal/NamedQuestions.lean) defines
+`MIPStar.GapFormal.questions31Game : CGame` by enumerating the actual terminal
+inspection. Counting all pairs of affine maps at each stage gives the same exact
+power of two for each answer alphabet. The exponent is the length of either
+fixed-width answer, strictly between `2^10392` and `2^10393` bits.
+
+```lean
+namespace MIPStar.GapFormal
+
+theorem questions31AnswerBits_range :
+    2^10392 < questions31AnswerBits ∧ questions31AnswerBits < 2^10393
+
+theorem questions31Game_spec :
+    let C := questions31Game
+    C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧
+      C.qValue ≤ 495/1000 ∧ C.nA = 2^questions31AnswerBits ∧ C.nB = 2^questions31AnswerBits
+
+theorem questions31_answers :
+    ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧
+      C.coValue = 1 ∧ C.qValue ≤ 495/1000 ∧
+      C.nA ≤ 2^(2^10393-1) ∧ C.nB ≤ 2^(2^10393-1)
+
+end MIPStar.GapFormal
+```
+
+[NamedScalePrice.lean](../Connes/GapFormal/NamedScalePrice.lean) defines
+`MIPStar.GapFormal.scalePriceGame : CGame` using the two finite fields, the cubic
+source and the physical protocol. The trial and the capped product are the same
+ones used by `scale_price_trial`, `scale_price_trials` and `scale_price_bytes`.
+
+```lean
+namespace MIPStar.GapFormal
+
+theorem scalePriceGame_spec :
+    let C := scalePriceGame
+    C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
+      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
+      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
+
+end MIPStar.GapFormal
+```
+
 ## Independent uniform questions
 
 [Questions.lean](../Connes/GapFormal/Questions.lean) closes the two intermediate
@@ -100,7 +152,8 @@ outside the default build. `lake build Deprecated` builds both.
 
 [CheckGapFormal.lean](../CheckGapFormal.lean) prints the theorem types, definitions
 and axioms. [Headlines.lean](../Connes/GapFormal/Headlines.lean) checks the main
-signatures in a single environment. `Connes.GapFormal` now has 242 modules, 17 of them used for `questions31`. The
+signatures in a single environment. `Connes.GapFormal` has 244 modules at the named-games port,
+18 of them used for `questions31`. The
 [build and check log](../logs/port-gapformal.log) is of the earlier layout of the
 same statements (1,349 modules, 66 for `questions31`) and their local dependencies.
 See [BUILD.md](BUILD.md) for the logs of the current tree.

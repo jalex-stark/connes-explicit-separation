@@ -36,3 +36,8 @@ set_option pp.fullNames true
 #print axioms MIPStar.GapFormal.product_code
 #print axioms MIPStar.GapFormal.ticket_product_start
 #print axioms MIPStar.GapFormal.product_code_sharp
+
+#check @MIPStar.GapFormal.scalePriceGame
+#check @MIPStar.GapFormal.scalePriceGame_spec
+#print axioms MIPStar.GapFormal.scalePriceGame
+#print axioms MIPStar.GapFormal.scalePriceGame_spec
