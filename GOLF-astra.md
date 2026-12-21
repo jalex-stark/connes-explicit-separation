@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 265,392 |
-| Local bytes | 13,830,602 | 11,765,888 |
+| Local lines | 306,916 | 265,117 |
+| Local bytes | 13,830,602 | 11,754,767 |
 | GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 71,088 |
-| GapFormal bytes | 4,487,811 | 2,969,343 |
+| GapFormal lines | 101,301 | 70,813 |
+| GapFormal bytes | 4,487,811 | 2,958,222 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -316,3 +316,23 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   summary and total then passed together (`1220-cb77`).
 * Working union 2,126 modules, 265,392 lines and 11,765,888 bytes. No
   headline changes. Both fresh timing measurements remain outstanding.
+
+### Checkpoint at 01:25 UTC
+
+* First integrated attempt `1220-00d7` passed Questions, TicketBlock and
+  both new price branches. It exposed two missing imports after pruning.
+  `ee205ba` removes an obsolete Moving namespace in ReplyCodec.
+  `5389b26` makes PrismDelete stand alone with five Mathlib imports.
+  An isolated run with the five imports passed in 7.25 s (`1220-1354`).
+* CheckQuestions already passes on the working branch. The reported
+  questions31 type matches the advertisement and uses only propext,
+  Classical.choice and Quot.sound. This check ran first in `1220-2f0a`,
+  which later rejected an exploratory smaller Prism import list.
+* `6af26bb` shares the exact grid sum, stage transition, degree and
+  coefficient proofs across the 18- and 153-coordinate transcripts.
+  `1220-aa66` passed the codec, both sizes and the generalized sum-check.
+  `5d36b93` gives the projective gate a variable collision rate and
+  eliminates the duplicate raw proof. Isolated estimates passed (`1220-ea62`).
+* Working union 2,126 modules, 265,117 lines and 11,754,767 bytes.
+  Rerunning both targets as `1220-d377`. The baseline is over 10,900
+  of 11,383 jobs. Next, audit the remaining proof dependencies.
