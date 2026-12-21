@@ -1,5 +1,4 @@
 import Connes.GapFormal.ReferenceInput
-import Connes.GapFormal.FeedExists
 
 /-! costpacked.tex. Restrict storage to the fields used by the prompt. -/
 noncomputable section
