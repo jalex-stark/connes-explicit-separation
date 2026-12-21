@@ -1,151 +1,10 @@
-import Connes.GapFormal.RampPrice
+import Connes.GapFormal.RampDigest
 
-/-! Dinur/paper/costscaleprice.tex, eq:scalederivative. Consequences for
-the second moment and for the precise signed test used by the game. -/
+/-! Dinur/paper/costscaleprice.tex, sec:scaleprice. The static comparison
+bounds the signed trace test at each scale. Integrate this continuous test
+by the right derivative of the polynomial boundary term (eq:scalederivative),
+then use a common exact quadrature rule for every pinched spectrum. -/
 noncomputable section
-
-namespace MIPStar.GapFormal.ScalePrice.Grove.Ramp
-open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
-open HS Connes.Dinur.BridgeLift Bill Penalty Set MeasureTheory
-open scoped MatrixOrder ComplexOrder Matrix.Norms.L2Operator Topology
-set_option maxHeartbeats 1400000
-set_option synthInstance.maxSize 4096
-
-variable {ι : Type} [Fintype ι] [DecidableEq ι] {G Z : ℝ → Op ι}
-open intervalIntegral
-
-/-- The square instance of eq:scalederivative. The right side is the mixed
-moment with the hard projection, scaled by 1/(1-1/t). -/
-theorem scale_square (m : Path G Z) (z : Regular Z) :
-    (∫ u in (0:ℝ)..1, volumeWeight u * tr ((G u)^2)) =
-    (∫ u in (0:ℝ)..1, volumeWeight u * (74/69 * tr (Z u * G u))) := by
-  have k : Primitive (fun x => (37/69) * x^2) ((74/69:ℝ) • (id : ℝ → ℝ)) := by
-    have r := Primitive.cons 1 (37/69) Primitive.nil
-    have h : ((74/69:ℝ) • (id : ℝ → ℝ)) = fun x => (37/69)*(↑(1+1:ℕ):ℝ)*x^1 := by
-      funext x
-      change 74/69*x = _
-      norm_num
-    rw [h]
-    simp only [add_zero] at r
-    exact r
-  have h : eulerTerm (fun x => (37/69)*x^2) ((74/69:ℝ) • (id : ℝ → ℝ)) =
-      (id : ℝ → ℝ)^2 := by
-    funext x
-    change (74/69*x)*x - powerRatio*(37/69*x^2) = x^2
-    norm_num [powerRatio,Bill.t]
-    ring
-  have a := poly_identity m z k
-  simp only [h,softSide,hardSide,map_pow,fc_id,map_smul,Matrix.mul_smul,tr_smul] at a
-  exact a
-
-/-- Use the integrated equality of eq:scalederivative for the certified primitive
-and an arbitrary integrable weighted lower test. -/
-theorem integrate_regular (m : Path G Z) (z : Regular Z) (φ : ℝ → ℝ)
-    (c : IntervalIntegrable (fun u => volumeWeight u * φ u) MeasureTheory.volume 0 1)
-    (r : ∀ u ∈ Ioo (0:ℝ) 1, φ u ≤ score (G u) - reward (m.pos u)) :
-    (∫ u in (0:ℝ)..1, volumeWeight u * φ u) ≤ 0 := by
-  have k := scale_certificate
-  have cp := (primitive_calculus k.poly).2.1.continuousOn (s := Icc (0:ℝ) 1)
-  have e (x) (_ : x ∈ Icc (0:ℝ) 1) := primitive_integral k.poly x
-  have h (x) (_ : x ∈ Icc (0:ℝ) 1) :
-      eulerTerm prim slopeP x = x*slopeP x - powerRatio*prim x := by
-    change slopeP x*x - powerRatio*prim x = _
-    rw [mul_comm (slopeP x)]
-  obtain ⟨li,vi,_⟩ := scale_terms m z cp e h
-  have a : (∫ u in (0:ℝ)..1, softSide m (eulerTerm prim slopeP) u) =
-      (∫ u in (0:ℝ)..1, hardSide m slopeP u) := scale_identity m z cp e h
-  have b : (∫ u in (0:ℝ)..1, slope m.pos slopeP prim Z u) = 0 := by
-    rw [slope_sub m,integral_sub vi li,a,sub_self]
-  apply le_trans _ b.le
-  have s : IntervalIntegrable (slope m.pos slopeP prim Z) MeasureTheory.volume 0 1 := by
-    rw [slope_sub m]
-    exact vi.sub li
-  refine integral_mono_on_of_le_Ioo zero_le_one c s ?_
-  intro u hu
-  exact mul_le_mul_of_nonneg_left ((r u hu).trans
-    (compare (m.pos u) k (m.le u hu.1.le) (m.hard u)))
-    (weight_nn (Ioo_subset_Icc_self hu))
-
-/-! The affine comparison
-under the trace at the original four-piece penalty. -/
-
-/-- The sec:scaleprice score is the exact integrated trace of the target
-affine test against the hard matrix. -/
-lemma price_trace (m : Path G Z) (z : Regular Z) :
-    IntervalIntegrable (hardSide m priceSlope) MeasureTheory.volume 0 1 ∧
-    (∫ u in (0:ℝ)..1, volumeWeight u * score (G u)) =
-      ∫ u in (0:ℝ)..1, hardSide m priceSlope u := by
-  have p : Primitive pricePrimitive priceSlope := by
-    have r := price_add Primitive.nil
-    change Primitive (pricePrimitive + 0) (priceSlope + 0) at r
-    simpa only [add_zero] using r
-  have k : eulerTerm pricePrimitive priceSlope = Penalty.quadratic := by
-    funext x
-    change priceSlope x*x - powerRatio*pricePrimitive x = _
-    rw [mul_comm (priceSlope x),price_equation]
-  refine ⟨(poly_terms m z p).2,?_⟩
-  simpa only [k,softSide,quad_trace] using poly_identity m z p
-
-/-- Monotonicity under the trace requires only a positive hard matrix.
-In particular, the two averages in eq:scalederivative need not commute. -/
-lemma price_hard (m : Path G Z) (u : ℝ) (hu : u ∈ Icc (0:ℝ) 1) :
-    hardSide m priceSlope u ≤ hardSide m (potentialSlope (retained ∘ affine)) u := by
-  apply mul_le_mul_of_nonneg_left _ (weight_nn hu)
-  refine HS.bound_right (fc_le (m.pos u) ?_) (m.hard u)
-  intro i
-  exact slope_price ⟨eig_nonneg (m.pos u) i,spectrum_upper (m.pos u) (m.le u hu.1) i⟩
-
-/-- Apply the explicit identity and the three-piece secant comparison of
-sec:scaleprice to both weighted integrals of the actual penalty. -/
-theorem secant_trace (m : Path G Z) (z : Regular Z) :
-    IntervalIntegrable (fun u => volumeWeight u * reward (m.pos u)) MeasureTheory.volume 0 1 ∧
-    (∫ u in (0:ℝ)..1, volumeWeight u * score (G u)) ≤
-      ∫ u in (0:ℝ)..1, volumeWeight u * reward (m.pos u) := by
-  obtain ⟨i,k⟩ := price_trace m z
-  obtain ⟨a,b,_⟩ := cutoff_terms m z retained_cont.continuousOn
-    (by norm_num : (0:ℝ) < 1/4) retained_zero
-  refine ⟨a,?_⟩
-  rw [k,retained_identity m z]
-  exact integral_mono_on zero_le_one i b (price_hard m)
-
-/-! The exact retained
-integral lies between the quadratic score and every static estimate. -/
-
-/-- The integrated lower bound of eq:scalederivative, with both linear and
-quadratic terms and the actual four-piece penalty in the trace. -/
-theorem retained_average (m : Path G Z) (z : Regular Z) :
-    IntervalIntegrable (fun u => volumeWeight u * reward (m.pos u)) MeasureTheory.volume 0 1 ∧
-    (∫ u in (0:ℝ)..1, volumeWeight u * score (G u)) ≤
-      ∫ u in (0:ℝ)..1, volumeWeight u * reward (m.pos u) := by
-  have r : IntervalIntegrable (fun u => volumeWeight u * reward (m.pos u))
-      MeasureTheory.volume 0 1 :=
-    (cutoff_terms m z retained_cont.continuousOn (by norm_num : (0:ℝ) < 1/4) retained_zero).1
-  have s := (path_score m).intervalIntegrable (μ := MeasureTheory.volume) 0 1
-  have c : IntervalIntegrable
-      (fun u => volumeWeight u * (score (G u) - reward (m.pos u))) MeasureTheory.volume 0 1 := by
-    simp_rw [mul_sub]
-    exact s.sub r
-  have k := integrate_regular m z (fun u => score (G u) - reward (m.pos u)) c
-    (fun _ _ => le_rfl)
-  simp_rw [mul_sub] at k
-  rw [integral_sub s r] at k
-  exact ⟨r,sub_nonpos.mp k⟩
-
-/-- The retained estimate passes to any integrable cost above the same penalty.
-This is the application of eq:scalederivative to the actual line scan. -/
-theorem retained_cost (m : Path G Z) (z : Regular Z) (ψ : ℝ → ℝ)
-    (c : IntervalIntegrable (fun u => volumeWeight u * ψ u) MeasureTheory.volume 0 1)
-    (r : ∀ u ∈ Icc (0:ℝ) 1, reward (m.pos u) ≤ ψ u) :
-    (∫ u in (0:ℝ)..1, volumeWeight u * (score (G u) - ψ u)) ≤ 0 := by
-  obtain ⟨v,k⟩ := secant_trace m z
-  simp_rw [mul_sub]
-  rw [integral_sub ((path_score m).intervalIntegrable 0 1) c,sub_nonpos]
-  exact k.trans (integral_mono_on zero_le_one v c fun u hu =>
-    mul_le_mul_of_nonneg_left (r u hu) (weight_nn hu))
-
-end MIPStar.GapFormal.ScalePrice.Grove.Ramp
-
-/-! costscaleprice.tex, sec:scaleprice. Linear operations on the finite quadrature weights. -/
 namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
@@ -237,13 +96,6 @@ def total := bary (Pts) (atPoint S h)
 def spectra (i : Point F × Line F × ι) :=
   eig (pinch_pos (S.P i.1 i.2.1) h) i.2.2
 
-/-- The two conditional means at the actual scan also have integrable hard tests
-in eq:scalederivative. The same choices witness both claims. -/
-theorem path_total_regular : ∃ Z, Path (total S h) Z ∧ Regular Z := by
-  let p := fun x l => pinch_pos (S.P x l) h
-  refine ⟨_,bary_path (Pts) (fun x => bary_path (S.lines x) fun l => path_J (p x l)),?_⟩
-  exact regular_bary (Pts) fun x => regular_bary (S.lines x) fun l => regular_hard (p x l)
-
 /-- The full mean cutoff has a path with the required correction. -/
 theorem path_total : ∃ Z, Path (total S h) Z :=
   ⟨_,bary_path (Pts) fun x => bary_path (S.lines x) fun l =>
@@ -260,15 +112,13 @@ theorem from_static {K : Op ι} (s : Static S K) :
     ∃ Q : Grid, Fits Q (spectra S h) ∧
       Q.avg (fun u => score (total S h u)) ≤
       Q.avg (fun u => digest S (priceOp S K) (total S h u)) := by
-  obtain ⟨Z,k,hz⟩ := path_total_regular S h
+  obtain ⟨Z,k⟩ := path_total S h
   let φ := fun u => score (total S h u) - digest S (priceOp S K) (total S h u)
   have c : Continuous (fun u => volumeWeight u * φ u) := by
     simp_rw [φ,mul_sub]
     exact (path_score k).sub (path_digest S k _)
   have e : (∫ u in (0:ℝ)..1, volumeWeight u * φ u) ≤ 0 :=
-    retained_cost k hz (fun u => digest S (priceOp S K) (total S h u))
-      ((path_digest S k _).intervalIntegrable 0 1)
-      (fun u a => s _ (k.pos u) (k.le u a.1))
+    integrate k φ c fun u a => sub_le_sub_left (s _ (k.pos u) (k.le u a.1.le)) _
   obtain ⟨Q,m,j⟩ := exact_grid (spectra S h) φ (fun i => eig_nonneg _ _) c
   refine ⟨Q,m,sub_nonpos.mp ?_⟩
   rw [← Grid.sub]
