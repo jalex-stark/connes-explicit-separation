@@ -124,3 +124,32 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   inside Lean by clearing a positive denominator and normalizing. Then group
   related proofs by topic and prune unnecessary serial imports. Both are
   subject to a clean build and comparison of the public check output.
+
+### Checkpoint at 00:14 UTC
+
+* `2703d47` removes 40,351 bytes from the scale and Schur sign checks.
+  The Schur coefficients are evaluations of the given quadratic form on
+  the coordinate vectors and their sum. To prove positivity on [a,b],
+  put x = (au+bv)/(u+v) with u = b−x and v = x−a. Clear the positive
+  denominator and let ring normalization and positivity check the signs.
+  The two endpoints are included. Isolated tests passed the interval
+  helper (`1220-6d0b`), all five scale bounds and the general spectral
+  bounds (`1220-4426`), and the repaired zero case (`1220-cd5e`).
+  The first pass on the zero case lacked cap and an unfolding of shift.
+  Full integration pending.
+* `080f7793` groups 37 modules for affine codes and square measurements
+  into 12. Removes the unused 588-bit corollary. Its initial stage and
+  the intermediate 66-bit and 59-bit games remain. The early affine build
+  `1220-fbbe` passed Advance and Charges. Still to check the Ticket step.
+* `4745641` and `a2da64f` remove the homogeneous rejection telescope and
+  several obsolete endpoint, readout and survival arguments, then group
+  entropy, variance and conditional averaging by topic.
+* `f662d99` lets the tangent point differ from the actual passing mass in
+  the product proof. This covers every mask even if its mass is zero, and
+  eliminates the second entropy proof. Also derive rejection regrouping
+  from the linear payoff version. The coordinated rebuild `1220-203a`
+  passed OneMask, FactorsRates, Schedules, Correlated and both product codes.
+* Current import union 3,244 modules, 291,683 lines, 12,977,573 bytes.
+  GapFormal alone 1,246 modules, 87,764 lines, 3,729,131 bytes. Baseline
+  running. Profiling the format distribution and evaluating further
+  deduplication of the constant-factor and dependent product proofs.
