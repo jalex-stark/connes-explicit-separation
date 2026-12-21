@@ -5,7 +5,7 @@ Alphabets of a single trial. No role for the trial mixture, slot number
 or unrevealed parameters is included in a prompt (sec:packed). -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Wire
-open Signal Moving Connes.Dinur SecantRun Finset
+open Signal Connes.Dinur SecantRun Finset
 set_option maxHeartbeats 700000
 set_option synthInstance.maxSize 4096
 open scoped Classical
