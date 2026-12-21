@@ -371,7 +371,7 @@ existential `Stage m v` (`AffinePower.lean:15`: `∃ A B … V, Comparison (free
 where `layouts` is proved by `layout_exists`), then `finish` (`AffinePower.lean:25`) applies
 `uniform_description` (`Tables.lean:55`), which is itself an `∃` built from
 `Fintype.equivFin` (noncomputable, uses `Quot.out`/choice) under `open scoped Classical`. The
-answer types `A B` are existentially quantified types whose cardinality is never reported.
+answer types `A B` are existentially quantified types whose cardinality is never reported (in that version; `questions31Game_spec` now gives nA = nB = 2^questions31AnswerBits).
 **Named, not exhibited.** The game is the definition `questions31Game`; its table depends on
 choices made by `Classical.choice`, and no executable referee is provided.
 
