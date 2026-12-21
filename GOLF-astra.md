@@ -153,3 +153,26 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   GapFormal alone 1,246 modules, 87,764 lines, 3,729,131 bytes. Baseline
   running. Profiling the format distribution and evaluating further
   deduplication of the constant-factor and dependent product proofs.
+
+### Checkpoint at 00:26 UTC
+
+* `a6608de` states the internal format profile directly as the four
+  indicator averages. This removes a conversion in each direction. In
+  isolated profiling the original profile_law proof took 14.27 s, the
+  revised proof 0.23 s (`1220-b7f8`, shared machine). Profiler time for an
+  axiom command can include waiting for asynchronous proofs. The isolated
+  times are diagnostics only.
+* `0ff92a5` specializes the independent product to a constant family for
+  every use of homogeneous sampling, masking and erasure. Removed eight
+  files, 525 net lines. The combined test of the inspection argument
+  through Inspected.test passed without diagnostics (`1220-434e`).
+* `ee8c8e3` puts the remaining nineteen inspection files in six modules.
+  Product coins can start independently of the width calculation, and
+  the linear estimate no longer waits on covariance. Incremental check
+  `1220-aafc` in progress.
+* Current import union 3,223 modules, 291,088 lines, 12,950,698 bytes,
+  with 1,225 GapFormal modules, 87,169 lines and 3,702,256 bytes. A test
+  with the first 580 or so compiled modules shows extensive accidental
+  import chains. Next, use the kernel dependencies together with Lean's
+  source references to separate independent arguments, then group files
+  within those arguments. The original build continues under load.
