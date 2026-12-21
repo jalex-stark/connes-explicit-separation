@@ -75,15 +75,4 @@ theorem Discrete.mapped_game (h : Discrete G) : Discrete (mapped G x y test) := 
   simp only [mapped, push, hw, Nat.cast_sum, Nat.cast_ite, Nat.cast_zero, Finset.mul_sum,
     mul_ite, mul_zero]
 
-/-- Use the project's table format with unchanged finite and commuting values (sec:product). -/
-theorem Discrete.table [Fintype A] [Fintype B] (h : Discrete G) :
-    ∃ C : CGame, C.nX = Fintype.card X ∧ C.nY = Fintype.card Y ∧
-      C.nA = Fintype.card A ∧ C.nB = Fintype.card B ∧
-      C.coValue = G.coValue ∧ C.qValue = G.qValue := by
-  obtain ⟨c,w,hc,hw⟩ := h
-  let e := describe_labels G w (Fintype.equivFin X) (Fintype.equivFin Y)
-    (Fintype.equivFin A) (Fintype.equivFin B) hc hw
-  exact ⟨describe G w (Fintype.equivFin X) (Fintype.equivFin Y)
-    (Fintype.equivFin A) (Fintype.equivFin B),rfl,rfl,rfl,rfl,e.co_eq.symm,e.q_eq.symm⟩
-
 end MIPStar.GapFormal.Signal

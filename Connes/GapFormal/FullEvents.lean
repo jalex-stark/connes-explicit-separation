@@ -56,12 +56,4 @@ def fails {F : Type} [DecidableEq F] (ok : G → Bool) (w : L → F) (y : G → 
 def fixes {F : Type} [DecidableEq F] (ok : G → Bool) (w w' : L → F)
     (y y' : G → F) (l : L) (u : G) := fails ok w y l u && decide (y' u = w' l)
 
-/-- Identify the measured frame with the event of correcting an incorrect claim (eq:Efull). -/
-theorem fixes_event {F B : Type} [Fintype F] [Fintype B] [DecidableEq F] [DecidableEq B]
-    (ok : G → Bool) (a : L → (F × F) × B) (y y' : G → F) :
-    frame (coarse D a) Y (fun j => BridgeWalsh.select K
-      (fun u => (ok u && decide (y u ≠ j.1.1)) && decide (y' u = j.1.2))) =
-    mass D K Y (fixes ok (fun l => (a l).1.1) (fun l => (a l).1.2) y y') :=
-  frame_event D K Y a _
-
 end MIPStar.GapFormal.HS

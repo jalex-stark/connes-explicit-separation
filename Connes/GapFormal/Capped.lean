@@ -87,23 +87,4 @@ theorem capped_bound {s b : ℝ}
   intro l r
   split_ifs <;> exact le_rfl
 
-/-- Deliver the actual CGame with four bit budgets after packing (sec:product). -/
-theorem capped_table [Nonempty X] [Nonempty Y] {s b : ℝ} (ht : G.total ≠ 0)
-    (hp : Discrete G) (hm : Mirrors G.V) (hv : Visible G c e)
-    (hx : push (fun z : X × Y => G.μ z.1 z.2) (fun z => c.kind z.1) = d.p)
-    (hy : push (fun z : X × Y => G.μ z.1 z.2) (fun z => e.kind z.2) = d.p)
-    (h : d.Tail n q a b) (hs : (G.pow n).qValue ≤ s) :
-    ∃ H : CGame, H.coValue = 1 ∧ H.qValue ≤ s + 4 * Real.exp (-b) ∧
-      H.nX ≤ 2^(q+1) ∧ H.nY ≤ 2^(q+1) ∧ H.nA = 2^a ∧ H.nB = 2^a := by
-  have htp : (capped G c e n q a).total ≠ 0 := by
-    rw [capped, mapped_total, Game.total_pow]
-    exact pow_ne_zero _ ht
-  have hw : Discrete (capped G c e n q a) :=
-    Discrete.mapped_game _ _ _ _ (Discrete.power G hp n)
-  obtain ⟨H,x,y,u,v,hco,hq⟩ := Discrete.table _ hw
-  exact ⟨H,hco.trans (Mirrors.co_one _ (capped_mirrors G c e hm hv n q a) htp),
-    hq.trans_le (capped_bound G c e hx hy h hs),
-    x.trans_le (c.question_card n q), y.trans_le (e.question_card n q),
-    u.trans (Fintype.card_fin _),v.trans (Fintype.card_fin _)⟩
-
 end MIPStar.GapFormal.Signal
