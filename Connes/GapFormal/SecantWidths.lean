@@ -1,14 +1,16 @@
 import Connes.GapFormal.MessageBits
-import Connes.GapFormal.PackedTable
+import Connes.GapFormal.Capped
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. The two endpoint types
 share full and prefix widths. Distinguish both types of lines and batches. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+
+section
 open Signal Connes.Dinur SecantRun
 set_option maxHeartbeats 1000000
 
-/-- The actual integer lengths, in the format order of SecantPacking (sec:scaleprice). -/
+/-- The actual integer lengths, in the format order of SecantPacking. -/
 def widths : WidthLaw Format where
   p := marginal
   ask := ![426,789,633,293,311,329,347,365,383,401,419,437,455,473,491,509,527,545,563,581,
@@ -16,7 +18,7 @@ def widths : WidthLaw Format where
   reply := ![270,84,504,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,1026,
     1026,1026,1026,1026,1026,270,84]
 
-/-- The two centered exponential bounds hold for the lengths actually used (sec:scaleprice). -/
+/-- The two centered exponential bounds hold for the lengths actually used. -/
 theorem tails : widths.Tail 4048 2060302 1268503 (87/10) := by
   have q : (fun i => (widths.ask i : ℝ)) = questions := by
     funext i
@@ -28,7 +30,7 @@ theorem tails : widths.Tail 4048 2060302 1268503 (87/10) := by
   norm_num only [Nat.cast_ofNat]
   exact ⟨questions_cost,answers_cost⟩
 
-/-- Uniform allowance before either supremum (sec:scaleprice). -/
+/-- Uniform allowance before either supremum. -/
 theorem cutoff : (4992542905:ℝ)/9998852543 + 4*Real.exp (-(87/10)) < 499978/1000000 := by
   have e := Real.sum_le_exp_of_nonneg (x:=87/100) (by norm_num) 10
   norm_num [Finset.sum_range_succ,Nat.factorial] at e
@@ -44,7 +46,7 @@ variable {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
   {G : Game X Y A B} {c : Codec widths X A} {e : Codec widths Y B}
 
 /-- Structural checks for a terminal game. A single projection to the list of formats suffices
-even when the laws of the two parties are dependent (sec:scaleprice). -/
+even when the laws of the two parties are dependent. -/
 structure Slot (G : Game X Y A B) (c : Codec widths X A) (e : Codec widths Y B) : Prop where
   nz : G.total ≠ 0
   discrete : Discrete G
@@ -54,17 +56,15 @@ structure Slot (G : Game X Y A B) (c : Codec widths X A) (e : Codec widths Y B) 
   left : push (fun z : X × Y => G.μ z.1 z.2) (fun z => c.kind z.1) = marginal
   right : push (fun z : X × Y => G.μ z.1 z.2) (fun z => e.kind z.2) = marginal
 
-/-- The table of the actual capped 4,048-fold product (sec:scaleprice). -/
+/-- The table of the actual capped 4,048-fold product. -/
 def Slot.packet (s : Slot G c e) (n q a : ℕ) : CGame :=
   encodeGame (capped G c e n q a)
     (Discrete.mapped_game _ _ _ _ (Discrete.power G s.discrete _))
 
-/-- Actual integer table of 4,048 trials at the payload and answer caps of Scale Price
-(sec:scaleprice). -/
+/-- Actual integer table of 4,048 trials at the payload and answer caps of Scale Price. -/
 def Slot.game (s : Slot G c e) := s.packet 4048 2060302 1268503
 
-/-- Convert a generic capped power into a finite table with both values and all four bounds
-(sec:scaleprice). -/
+/-- Convert a generic capped power into a finite table with both values and all four bounds. -/
 private theorem Slot.generic [Nonempty X] [Nonempty Y] (s : Slot G c e)
     {n q a : ℕ} {v b z : ℝ} (t : widths.Tail n q a b)
     (h : (G.pow n).qValue ≤ v) (hv : v + 4*Real.exp (-b) < z) :
@@ -81,7 +81,7 @@ private theorem Slot.generic [Nonempty X] [Nonempty Y] (s : Slot G c e)
   exact ⟨u.trans co,w.trans_lt ((capped_bound G c e s.left s.right t h).trans_lt hv),
     c.question_card n q,e.question_card n q,(Fintype.card_fin _).le,(Fintype.card_fin _).le⟩
 
-/-- End of the argument after bounding the uncapped finite value (sec:scaleprice). -/
+/-- End of the argument after bounding the uncapped finite value. -/
 theorem Slot.packed [Nonempty X] [Nonempty Y] (s : Slot G c e)
     (h : (G.pow 4048).qValue ≤ 4992542905/9998852543) :
     let C := s.game
@@ -92,5 +92,29 @@ theorem Slot.packed [Nonempty X] [Nonempty Y] (s : Slot G c e)
   rw [show 2060302+1 = (2060303:ℕ) by rfl] at t
   obtain ⟨co,q,hx,hy,ha,hb⟩ := t
   exact ⟨co,q,q.trans (by norm_num),hx,hy,ha,hb,scale_caps s.game hx hy ha hb⟩
+
+end
+
+/-! Dinur/paper/costscaleprice.tex, sec:scaleprice. Retain the game before capping.
+Both roles use the same type of question, answer and codec in the constructed trial. -/
+open Signal
+set_option maxHeartbeats 1000000
+
+/-- The trial, visible codec and exact uncapped estimate in sec:scaleprice.
+The slot contains the marginal laws, perfect mirrors and finite integer realization. -/
+def HasTrial : Prop :=
+  ∃ (X D : Type) (_ : Fintype X) (_ : Fintype D)
+    (G : Game X X D D) (c : Codec widths X D),
+    Nonempty X ∧ Slot G c c ∧ (G.pow 4048).qValue ≤ 4992542905/9998852543
+
+/-- Pass the sec:scaleprice four-tail bound to the actual finite description, retaining
+the rational part and the exponential tail without any final decimal rounding. -/
+theorem Slot.precise {X D : Type} [Fintype X] [Fintype D]
+    {G : Game X X D D} {c : Codec widths X D} (s : Slot G c c)
+    (h : (G.pow 4048).qValue ≤ 4992542905/9998852543) :
+    s.game.qValue ≤ 4992542905/9998852543 + 4 * Real.exp (-(87/10)) := by
+  have hd : Discrete (capped G c c 4048 2060302 1268503) :=
+    Discrete.mapped_game _ _ _ _ (Discrete.power G s.discrete _)
+  exact (encode_values _ hd).2.trans_le (capped_bound G c c s.left s.right tails h)
 
 end MIPStar.GapFormal.ScalePrice

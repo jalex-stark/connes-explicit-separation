@@ -1,6 +1,4 @@
 import Connes.GapFormal.HashBlock
-import Connes.GapFormal.DiagonalPart
-import Connes.GapFormal.Simulate
 
 /-! Dinur/paper/costshort.tex eq:merged. Leakage is evaluated on arbitrary
 unnormalized vectors, including vectors conditioned on a remote outcome. -/

@@ -1,4 +1,4 @@
-import Connes.GapFormal.MenuMass
+import Connes.GapFormal.Menu
 
 /-! Dinur/paper/costscaleprice.tex. The 38-bit batch tag and fair
 orientation permit rational weights. Clear one common denominator only

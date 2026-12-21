@@ -1,5 +1,4 @@
 import Connes.GapFormal.MenuCost
-import Connes.GapFormal.TrialWitness
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. Conditional bridge
 from single-exposure estimates to the actual finite description. -/
