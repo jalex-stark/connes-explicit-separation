@@ -137,11 +137,20 @@ lake exe cache get
 lake build
 lake env lean -j1 -s 65536 Check.lean
 lake env lean -j1 -s 65536 CheckTradeoff.lean
+lake env lean -j1 -s 65536 CheckFrontier.lean
 lake env lean -j1 -s 65536 CheckLowerBd.lean
 lake env lean -j1 -s 65536 CheckQuestions.lean
 lake env lean -j1 -s 65536 CheckGapFormal.lean
 python3 -B data/double_check.py
 ```
+
+`lake build` builds the `Connes` library: 3,899 modules, and with the 137 modules of the other three libraries that they import, 4,036 in all. It no longer builds what no advertised theorem uses. Those files are in [Deprecated](Deprecated/README.md) (421 moved modules, among them the `Carry` bounds that `Phase3Gap.Fjord` supersedes, and 650 files of unused declarations). They build on request, and `Deprecated/CheckCarry.lean` then prints the `Carry` statements and axioms:
+
+```sh
+lake build Deprecated
+```
+
+The library files outside `Connes/GapFormal`, `Connes/AgyGap` and `Connes/LowerBd` no longer print axioms as they build. The check files above print the axioms of every advertised theorem, and `CheckFrontier.lean` (about eleven minutes) does so for the `Phase3Gap.Fjord` results. With nine to twelve Lean processes in parallel the build peaked at 28 to 38 GB of memory.
 
 The full default build now includes the `GapFormal` port: allow about two hours and 16 GB of memory (per [port-gapformal.log](logs/port-gapformal.log)). The lower bounds, `questions31` and the communication theorems are covered by [port-lower.log](logs/port-lower.log), [lowerbd-fresh-clone.log](logs/lowerbd-fresh-clone.log), [port-questions.log](logs/port-questions.log) and [port-gapformal.log](logs/port-gapformal.log); the port logs were made by the porting agent from fresh project builds (the GapFormal one on base 2643df8 plus the ported package). The [build log](logs/phase3-fresh-build.log) covers a fresh local clone of `5b837f003d4a59408f53b8051cb56a1abf7ef036` with no project build products. The run used a local copy of the nine dependencies and their caches, verified at the revisions in the manifest. The download command above was skipped. The [two-game check](logs/phase3-fresh-check.log) and [tradeoff check](logs/phase3-fresh-tradeoff.log) print 24 axiom reports. Their union is `propext`, `Classical.choice` and `Quot.sound`.
 
