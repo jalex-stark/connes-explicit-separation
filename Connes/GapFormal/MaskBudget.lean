@@ -117,6 +117,5 @@ theorem tangent_flags (ht : G.total ≠ 0) (hψ : BridgeJoin.sq ψ = 1) (l : Lis
   unfold budget
   linarith only [hl.1,hr.2]
 
-#print axioms tangent_flags
 end
 end MIPStar.GapFormal.ScalePrice

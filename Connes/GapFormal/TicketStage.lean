@@ -44,6 +44,5 @@ theorem ticket_stage :
   exact ⟨p,q,T,hfg,fun _ _ _ _ => rfl,
     first (X:=Fin 121) (Y:=Fin 101) (A:=Fin 4) (B:=Fin 4) spec.game.toGame ht q_bound p q T hfg⟩
 
-#print axioms ticket_stage
 end Start
 end MIPStar.GapFormal.Affine

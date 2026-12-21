@@ -68,7 +68,5 @@ lemma batch_nn : 0 ≤ e.rawJ M N v :=
   Draw.nn _ fun _ => Draw.nn _ fun _ =>
     div_nonneg (add_nonneg (event_nn ..) (event_nn ..)) (by norm_num)
 
-#print axioms paid_average
-#print axioms batch_nn
 end Grove
 end MIPStar.GapFormal.ScalePrice

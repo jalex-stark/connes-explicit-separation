@@ -50,6 +50,4 @@ lemma load_book (s : w.d = switches w.e) : Nonempty (Store w i k) := by
     refine ⟨⟨project (Input.free Empty) p j ?_,fun k => (h k).elim⟩⟩
     simp
 
-#print axioms fits
-#print axioms load_book
 end MIPStar.GapFormal.ScalePrice.Encoding

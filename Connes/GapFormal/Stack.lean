@@ -92,8 +92,4 @@ lemma right_S [Fintype B] : (K.onRight (ι:=ι)).S = (1 : Op ι) ⊗ₖ K.S := b
   simp only [S,onRight,Matrix.sum_apply,kroneckerMap_apply,Finset.mul_sum]
 
 end Stack
-#print axioms Stack.total
-#print axioms Stack.contraction
-#print axioms Stack.left_S
-#print axioms Stack.right_S
 end MIPStar.GapFormal.ScalePrice

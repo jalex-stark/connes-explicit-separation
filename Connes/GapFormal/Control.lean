@@ -67,5 +67,4 @@ def Synchronous.control (S : Synchronous X A) (T : Synchronous Y B)
     rw [he] at h₂
     exact Prod.ext he (T.agree _ _ _ h₂)
 
-#print axioms Synchronous.control
 end MIPStar.GapFormal

@@ -29,7 +29,6 @@ variable {P T Y : Op ι} (a : 0 ≤ T)
 local notation "First" => (fc a first)
 local notation "Second" => (fc a second)
 
-
 /-- The compact maximum argument forces the potential to be nonpositive (sec:reuse). -/
 theorem nonpositive (h : Covers S P) (j : Sufficient S P) (d : T ∈ domain ι) :
     potential S P T ≤ 0 := by
@@ -56,8 +55,6 @@ theorem base_bound (h : Covers S P) (j : Sufficient S P) (d : T ≤ β • (1:Op
     θ*spectral cash T ≤ cost P T/2 + θ*ce*energy S T := by
   linarith only [cash_paid S a P,nonpositive S h j (in_domain a d)]
 
-#print axioms nonpositive
-#print axioms base_bound
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

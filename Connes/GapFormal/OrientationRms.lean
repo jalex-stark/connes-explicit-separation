@@ -34,6 +34,5 @@ lemma combine_two {l r a b x y c : ℝ}
     (mul_le_mul_of_nonneg_left (root_two hl hx hr hy) hc))
   linarith only [p]
 
-#print axioms combine_two
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -57,6 +57,5 @@ theorem two :
     rw [slope,price,chi]
     linarith only [k₂]
 
-#print axioms two
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

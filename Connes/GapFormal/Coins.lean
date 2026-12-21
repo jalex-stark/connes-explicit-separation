@@ -76,8 +76,5 @@ theorem derivative (w : Fin n → Bool → ℝ) (q : ℝ) {d : Fin n → ℝ}
   simpa only [v,Bool.false_eq_true,if_false,if_true,mul_zero,mul_one,zero_add] using
     mark v e i (fun t => if t then 1 else 0)
 
-#print axioms sum_mass
-#print axioms mark
-#print axioms derivative
 end Coin
 end MIPStar.GapFormal.ScalePrice

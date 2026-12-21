@@ -36,5 +36,4 @@ lemma Seen.bitMul (h : Seen a f) (k : Seen a g)
   exact ((s.cube.add s.sq).sub ((k.mono hb).scale r.val)).congr
     (fun x => output r _ _ (e x) (l x))
 
-#print axioms Seen.bitMul
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -12,7 +12,6 @@ variable {F : Type} [Field F]
 
 variable [Fintype F] (s : Fin 12 ↪ F) (p : Draw BatchKey)
 
-
 variable (c : Chart F) {X Y : Type} (e : Protocol X Y F)
 
 /-- Sampling a slot and incident line gives the uniform line marginal (sec:prices). -/
@@ -57,7 +56,4 @@ theorem J [CharP F 2] (q : Fintype.card F = 2^18) (h : e.lines = through c)
     exact (add_le_add_left (mul_le_mul_of_nonneg_left (var_line s p c q f) hp.le) _).trans
       (le_of_eq (transfer ha W.sj_pos))
 
-#print axioms avg_line
-#print axioms var_line
-#print axioms J
 end MIPStar.GapFormal.ScalePrice.Curve

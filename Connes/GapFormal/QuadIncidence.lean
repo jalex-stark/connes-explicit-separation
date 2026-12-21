@@ -9,11 +9,9 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 variable {H T F : Type} [Fintype H] [Fintype T] [Fintype F] [Nonempty F]
   {p : Draw H} {z : T → H → F}
 local notation "UF" => Draw.uniform F
-
 
 namespace Letters
 variable {O : Type} [Fintype O] (h : Letters p z) (b : T × F → Bool)
@@ -53,7 +51,5 @@ def screen (h : Letters p z) (u : H → O → T × F) (e : ∀ i, Function.Injec
     rw [mul_comm,mul_assoc]
     exact mul_le_mul_of_nonneg_left k (by positivity)
 
-#print axioms total_miss
-#print axioms screen
 end Letters
 end MIPStar.GapFormal.Power

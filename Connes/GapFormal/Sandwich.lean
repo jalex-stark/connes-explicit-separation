@@ -65,7 +65,4 @@ lemma sand_block (h : 0 ≤ X) {C : Op ι} (hc : Orth C) (hb : Bᴴ = B) :
   rw [rotate _ C]
   simp only [← Matrix.mul_assoc,hc.sq]
 
-#print axioms sand_dot
-#print axioms sand_bound
-#print axioms sand_block
 end MIPStar.GapFormal.HS

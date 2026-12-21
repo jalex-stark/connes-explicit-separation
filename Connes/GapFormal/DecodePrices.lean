@@ -28,7 +28,6 @@ variable [DecidableEq ι] [DecidableEq F] (s : Fin 18 ↪ F)
   (b : Bundle F) (M : Instruments F ι) {X : Op ι} (p : 0 ≤ X) (g : tr X = 1)
 local notation "S₁" => (scan (b.geometry s) M)
 
-
 omit [DecidableEq F] in
 /-- Reindex a uniform point average by the chart (sec:directions). -/
 lemma chart_avg (f : Point F → ℝ) : (Pts).E f = (Pts).E (fun x => f (chart s x)) :=
@@ -66,8 +65,6 @@ theorem charged : tariff (measured M p g) ≤ Score.debit S₁ X := by
   rw [tariff,raw_eq s b M p g,change_eq s b M p g,Score.debit]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (Score.spread_le S₁ p g) (by norm_num))
 
-#print axioms charged
-#print axioms hit_eq
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

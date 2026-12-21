@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 /-- Subtract the complementary compression and squared compression difference from identity
 (eq:blockaux). -/
 def excess (E D : Op ι) : Op ι →ₗ[ℝ] Op ι :=
@@ -62,9 +61,6 @@ lemma excess_sym :
   rw [dot_sym,excess_dot e d,excess_dot e d,dot_sym V U,dot_sym V,
     clip_dot (keep_pos e d).posSemidef.isHermitian.eq,dot_sym (clip E V-clip D V)]
 
-#print axioms kills_left
-#print axioms kills_right
-#print axioms excess_sym
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -76,7 +76,5 @@ theorem supported (e : ∀ a, d.test a *ᵥ u a = u a) :
   exact mul_le_mul_of_nonneg_right z (d.p.nn fun _ => sq_nonnegative _)
 
 end Gate
-#print axioms sparse_mean
-#print axioms Gate.supported
 end Grove
 end MIPStar.GapFormal.ScalePrice

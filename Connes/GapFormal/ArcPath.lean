@@ -51,5 +51,4 @@ theorem three :
   simp only [err,← mismatch_event,mismatch]
   exact h
 
-#print axioms three
 end MIPStar.GapFormal.ScalePrice.First.Arc

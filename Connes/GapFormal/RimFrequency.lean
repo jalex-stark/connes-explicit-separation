@@ -45,5 +45,4 @@ theorem frequency (q : Fintype.card F = 2^18) {x : V} (hx : x ≠ 0) :
     linarith only [y]
 
 end Vectors
-#print axioms Vectors.frequency
 end MIPStar.GapFormal.ScalePrice.Incidence

@@ -46,6 +46,4 @@ theorem repeated :
     (fun _ _ b m _ a => RateCert.iterate b m a)
   exact ⟨v.1,v.2.trans_lt RateCert.cutoff⟩
 
-#print axioms joint_mirrors
-#print axioms repeated
 end MIPStar.GapFormal.ScalePrice.First.Slot

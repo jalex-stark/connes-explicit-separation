@@ -59,7 +59,5 @@ theorem paid_failure : m.N*L S m.W*m.N ≤ m.good := by
   exact m.N_square
 
 end Player
-#print axioms Player.paid_success
-#print axioms Player.paid_failure
 end Grove
 end MIPStar.GapFormal.ScalePrice

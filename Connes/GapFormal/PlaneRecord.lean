@@ -37,5 +37,4 @@ lemma same_record (k : Agrees (G*P) (G*J) r) (hr : Bounds d r) {U V A B : F[X][Y
     exact cut_inj ((row_degree _ _).trans_lt v) ((row_degree _ _).trans_lt b)
       (congrFun (congrArg Prod.snd e) ⟨y,mem_filter.mpr ⟨mem_univ _,s⟩⟩)
 
-#print axioms same_record
 end MIPStar.GapFormal.ScalePrice.Plane

@@ -55,6 +55,5 @@ theorem secret (q : Fintype.card F = 2^18) :
   · exact mul_le_mul_of_nonneg_left ((Par).mono fun t =>
       grouped_mono _ _ (fun _ h => h.1)) (by norm_num [chi])
 
-#print axioms secret
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

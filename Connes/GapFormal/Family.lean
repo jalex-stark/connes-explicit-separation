@@ -132,7 +132,5 @@ lemma contraction [DecidableEq ι] : 0 ≤ L.M ∧ L.M ≤ 1 := by
       sum_le_sum fun x _ => smul_le_smul_of_nonneg_left (hl x) (p.pos x)
     _ = _ := by rw [← sum_smul,p.total,one_smul]
 
-#print axioms spread_eq
-#print axioms contraction
 end Family
 end MIPStar.GapFormal.Moving

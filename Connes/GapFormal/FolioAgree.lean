@@ -58,6 +58,4 @@ lemma full (u : Blocks L) {a : V × V} {b : Q × V} (i : Fin 3) {M : Projectors 
   exact same_sign (P:=M) (Q:=refRead p L i) (a:=a) (b:=b)
     h (x_star p _) (w (L.piece i k)) r
 
-#print axioms picked
-#print axioms full
 end MIPStar.GapFormal.ScalePrice.Bell

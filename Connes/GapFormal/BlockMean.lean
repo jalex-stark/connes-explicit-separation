@@ -68,9 +68,6 @@ lemma off_mean (P : Projectors B ι) :
   rw [off,pinch_mix,← m_sub]
   exact sub_nonneg.mp (mpos p (fun i => off P (T i)))
 
-#print axioms two_draws
-#print axioms centered
-#print axioms off_mean
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

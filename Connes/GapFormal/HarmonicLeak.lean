@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 include h in
 /-- Pay for an off-diagonal product using the pinching defect (eq:blockloss). -/
 lemma off_pay {M : Op ι} (g : Mᴴ = M) :
@@ -53,7 +52,6 @@ lemma leak_mean (k : Rule Q h P) {M : Op ι} (g : Mᴴ = M) :
   rw [Grid.sub,Grid.sum] at e
   exact e.trans ((norm_moment _ Q k.total _).le.trans (off_pay h P g))
 
-#print axioms leak_mean
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

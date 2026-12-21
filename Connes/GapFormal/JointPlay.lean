@@ -86,6 +86,5 @@ theorem joint_play : Joint (mixedLoss S H b Q) (ordinary S H)
     rw [mix_value,sub_sub_cancel] at he
     exact he
 
-#print axioms joint_play
 end Channel
 end MIPStar.GapFormal.ScalePrice

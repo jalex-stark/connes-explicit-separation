@@ -74,6 +74,5 @@ lemma split_shift {X : Op ι} {Y : Op κ} (e : Xᴴ = X) (h : Yᴴ = Y) :
     sub_mulVec,sub_mulVec,mulVec_sub,mulVec_mulVec,mulVec_mulVec,← map_mul]
   abel
 
-#print axioms split_shift
 end Grove
 end MIPStar.GapFormal.ScalePrice

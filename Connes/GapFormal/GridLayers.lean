@@ -70,8 +70,4 @@ theorem weight (a : Exponent) :
   rw [← sum_filter,sum_const,smul_eq_mul,amount]
 
 end Adjacent
-#print axioms Adjacent.sparse
-#print axioms Adjacent.amount
-#print axioms Adjacent.product
-#print axioms Adjacent.weight
 end MIPStar.GapFormal.ScalePrice.Codes

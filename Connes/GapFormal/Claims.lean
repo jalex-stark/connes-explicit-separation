@@ -81,7 +81,4 @@ theorem Collision.claims (Y : Matrix κ ι ℂ)
     (fun _ _ => choose_orth _ _) (fun _ _ => choose_orth _ _)
     (fun _ _ => rfl) (fun _ => choose_orth _ _)
 
-#print axioms Collision.fields
-#print axioms Collision.on_return
-#print axioms Collision.claims
 end MIPStar.GapFormal.HS

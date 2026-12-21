@@ -68,6 +68,4 @@ theorem CF :
   simp only [staff,plain,event_group]
   rfl
 
-#print axioms LF
-#print axioms CF
 end MIPStar.GapFormal.ScalePrice.First.Slot

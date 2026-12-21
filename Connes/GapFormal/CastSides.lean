@@ -66,7 +66,4 @@ def list : AKey ⊕ BKey → Projectors (Fine Q V) (V × V) :=
 def overlapAt (i : AKey) (j : BKey) (a b : Fine Q V) :=
   (row G p L R i).E a * (column p L R j).E b ≠ 0
 
-#print axioms face
-#print axioms free
-#print axioms list
 end MIPStar.GapFormal.ScalePrice.StagePlay

@@ -56,6 +56,4 @@ theorem dual_node (hp : p ∈ Set.Ioc (0:ℝ) 1) (T : Op ι) :
   dsimp only
   exact (add_le_add_right h (c.b • gram (block hx p - block ha p))).trans_eq (by abel)
 
-#print axioms full_node
-#print axioms dual_node
 end MIPStar.GapFormal.Image

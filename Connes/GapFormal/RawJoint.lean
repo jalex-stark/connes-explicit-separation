@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Ramp BridgeLift Block
 variable [Field F] (S : Scan F ι) {X : Op ι} (h : 0 ≤ X)
 local notation "Pts" => (Draw.uniform (Point F))
@@ -78,8 +77,6 @@ theorem from_motion (m : Moves S) : JointPrice S := by
   rw [← Q.rescale (Ramp.spread S h),← Q.rescale (fun u => energy S (Ramp.total S h u))]
   ring
 
-#print axioms linear_price
-#print axioms from_motion
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

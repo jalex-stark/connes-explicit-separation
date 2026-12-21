@@ -51,6 +51,4 @@ lemma enabled [Fintype A] {n : ℕ} (w : Width F A n) (h : Knows a l)
   intro x z
   by_cases u : p (j x) <;> simp [enable,u]
 
-#print axioms Applied.prod
-#print axioms enabled
 end MIPStar.GapFormal.ScalePrice.Reference

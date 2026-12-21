@@ -17,7 +17,6 @@ local notation "N₂" => BridgeJoin.sq
 variable {A B L : Type} [Fintype A] [Fintype B] [Fintype L] [DecidableEq L]
   [DecidableEq ι] [DecidableEq κ] (P : Lens A ι) (Q : Lens B κ) (f : A → L) (g : B → L)
 
-
 /-- A grouped readout commutes with its local image cut (sec:coherent). -/
 lemma commute_cut (a) :
     (coarse P.toProjectors f).E a*P.cut=P.cut*(coarse P.toProjectors f).E a := by
@@ -68,8 +67,4 @@ theorem right_only (hu : (P.cut ⊗ₖ (1 : Op κ)) *ᵥ u = u) :
     rw [mulVec_mulVec,← mul_kronecker_mul,Matrix.one_mul,Matrix.mul_one]
   rw [← he,rect_mul,Matrix.one_mul,Matrix.transpose_mul,transpose_transpose]
 
-#print axioms matched_wrong
-#print axioms matched_wrong'
-#print axioms left_only
-#print axioms right_only
 end MIPStar.GapFormal.HS

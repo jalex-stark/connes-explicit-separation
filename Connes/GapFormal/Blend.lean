@@ -110,8 +110,4 @@ lemma priced (f : X × X → ℝ) :
 
 end LocalTests
 
-#print axioms blend_variance
-#print axioms W.ratio_exact
-#print axioms W.ratio_bound
-#print axioms LocalTests.priced
 end MIPStar.GapFormal.ScalePrice

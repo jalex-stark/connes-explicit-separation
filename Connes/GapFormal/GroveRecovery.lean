@@ -45,6 +45,5 @@ theorem recovery [CharP F 2] (q : Fintype.card F = 2^18) (cost : Priced s b) :
   · rw [ok_eq,actual_fail,actual_loss v (E₀) M N (reading s) m n]
     exact cutoff v (design b s q) M N m n q
 
-#print axioms recovery
 end Grove
 end MIPStar.GapFormal.ScalePrice

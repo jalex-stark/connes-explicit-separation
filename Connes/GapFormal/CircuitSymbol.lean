@@ -39,6 +39,4 @@ lemma output (x y : F) (a : x^2=x) (b : y^2=y) :
   unfold Root.low at h
   linear_combination (x+r.val*y)*h + r.val*b
 
-#print axioms two_bits
-#print axioms output
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -29,6 +29,4 @@ theorem diagX_0 (t : ℝ) (h : 0 ≤ t) (k : t ≤ (127649/127000)) :
   rw [e]
   positivity
 
-
-#print axioms diagX_0
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

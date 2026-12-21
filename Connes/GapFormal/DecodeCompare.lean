@@ -26,7 +26,6 @@ local notation "Par" => (Draw.uniform F)
 variable (ρ : Reports F)
 variable (g : Codes.Label F)
 
-
 /-- Compare squared mass to the probability of a named symbol and the mode (sec:directions). -/
 lemma compare_symbol [Nontrivial A] (p : Draw A) (j : A) (t a : ℝ) (h : 1-p.w j ≤ a) :
     mass p.w ≤ 1-t + (2*t-1)*miss (champion p.w) j + |a-t| + (a-(1-p.w j)) := by
@@ -54,7 +53,6 @@ lemma compared [CharP F 2] (q : Fintype.card F = 2^18) :
   linarith only [k,fail_deviation ρ g q,zeta_lower ρ g q,
     mul_le_of_le_one_right Grove.h_pos.le (tau_cap ρ g)]
 
-#print axioms compared
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

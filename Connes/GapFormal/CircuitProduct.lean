@@ -49,6 +49,4 @@ lemma Seen.root (h : Seen a f) : Can a 1 (fun b => Stored b (fun x => half (f x)
   exact ⟨fun he => (frobenius F 2).injective (he.trans (half_sq _).symm),
     fun he => he.symm ▸ half_sq _⟩
 
-#print axioms product
-#print axioms Seen.root
 end MIPStar.GapFormal.ScalePrice.Circuit

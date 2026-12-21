@@ -45,5 +45,4 @@ theorem transfer (ht : G.total ≠ 0) (hq : G.qValue ≤ 1 - δ) (hd : 0 ≤ δ)
   have h₂ := mul_le_mul_of_nonneg_left (variance ht mc hr z u v) ha.le
   linarith only [h₁, h₂]
 
-#print axioms transfer
 end MIPStar.GapFormal

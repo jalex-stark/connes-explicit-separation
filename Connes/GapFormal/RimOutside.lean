@@ -14,7 +14,6 @@ local notation "U" => Draw.uniform
 open Connes.Dinur.BridgeFourier (phase phase_zero phase_one phase_sum
   phase_sub bsign exists_coordinate)
 
-
 namespace Split
 variable {I J : Type} (b : Basis (I ⊕ J) F V) (d : I → F)
 
@@ -53,5 +52,4 @@ lemma outside (i : I) (x : V) {a : F} (ha : a ≠ 0) (hx : ¬Inside b x) :
     BridgeFourier.bit_false (nonzero b d x ha hx),mul_zero]
 
 end Split
-#print axioms Split.outside
 end MIPStar.GapFormal.ScalePrice.Incidence

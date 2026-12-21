@@ -64,7 +64,4 @@ theorem line_bound [CharP F 2] (h : Fintype.card F = 2^18) (v : Line F → ℝ) 
   rw [h,show ((↑(2^18:ℕ)):ℝ) = 262144 by norm_num] at e
   exact e
 
-#print axioms marginal
-#print axioms weighted
-#print axioms line_bound
 end MIPStar.GapFormal.ScalePrice.Curve

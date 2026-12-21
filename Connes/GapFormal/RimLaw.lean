@@ -54,5 +54,4 @@ theorem rich (P : Pairing F V) {p : Draw V} {z : ℝ} (h : 0 ≤ z)
     · rw [freq_not (unif_total _),freq_not p.total,freq_zero a,freq_zero a]
       linarith only [h]
 
-#print axioms rich
 end MIPStar.GapFormal.ScalePrice.Incidence

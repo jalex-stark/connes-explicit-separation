@@ -78,6 +78,4 @@ lemma local_at (i : Bool) (s : Shared F) (v : Private F) (a : Record F) :
     simp only [localReply,query,atLine,showTo,mode,tag,word,flag,dir,cover,hl,side,
       single,masked,extracted,jointReply,bearing,through]
 
-#print axioms query_at
-#print axioms local_at
 end MIPStar.GapFormal.ScalePrice.First.Slot

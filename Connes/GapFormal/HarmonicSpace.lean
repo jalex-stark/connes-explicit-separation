@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 omit [DecidableEq ι]
 /-- Linear map compressing a matrix on both sides (eq:blockaux). -/
 def clip (M : Op ι) : Op ι →ₗ[ℝ] Op ι where
@@ -75,7 +74,6 @@ theorem split_space (R : Op ι →ₗ[ℝ] Op ι)
   obtain ⟨_,⟨X,rfl⟩,Y,r,g⟩ := Submodule.mem_sup.mp j
   exact ⟨X,Y,LinearMap.mem_ker.mp r,g.symm⟩
 
-#print axioms split_space
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

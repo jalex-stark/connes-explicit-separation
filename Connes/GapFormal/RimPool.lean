@@ -60,6 +60,4 @@ lemma mass (S : Finset Places) (h : S ⊆ pool) (d : 199*pool.card ≤ 200*S.car
   unfold p
   linarith only [y]
 
-#print axioms size
-#print axioms mass
 end MIPStar.GapFormal.ScalePrice.Incidence

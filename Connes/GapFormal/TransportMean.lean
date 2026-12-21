@@ -59,7 +59,5 @@ lemma m_cond (h : Lawful p z k r) (T : B → A → Op ι) :
   · simp only [m_im]
     exact reconstruct p z k r h (fun b a => (T b a i j).im)
 
-#print axioms m_product
-#print axioms m_cond
 end Channel
 end MIPStar.GapFormal.ScalePrice

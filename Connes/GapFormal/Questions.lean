@@ -34,7 +34,4 @@ theorem questions31 :
   rw [show (495/1000 : ℝ) = 0.495 by norm_num]
   exact h
 
-#print axioms stage66
-#print axioms stage59
-#print axioms questions31
 end MIPStar.GapFormal

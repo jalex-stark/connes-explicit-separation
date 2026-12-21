@@ -61,5 +61,4 @@ lemma family_cont (s : I → ℝ) (φ : ℝ → ℝ) (h : ∀ i, 0 ≤ s i)
   · exact continuous_pair (root_pos (h i)) (root_pos (h j))
   · exact c
 
-#print axioms family_cont
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

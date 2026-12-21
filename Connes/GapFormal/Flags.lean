@@ -140,7 +140,4 @@ lemma miss_first [Nonempty X] (ht : G.total â‰  0) (l : List (Fin n)) (hi : i âˆ
       (h j (List.mem_cons_self ..))).trans
       (ih hi.2 fun k hk => h k (List.mem_cons_of_mem _ hk))
 
-#print axioms joint_first
-#print axioms joint_last
-#print axioms miss_first
 end MIPStar.GapFormal

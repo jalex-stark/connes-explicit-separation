@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 include h e d
 
 /-- The spare mass is nonnegative (eq:deduct). -/
@@ -51,7 +50,6 @@ lemma alternatives {r : ℝ} (v : 0 ≤ r) :
   · linarith only [f,g,k,split_delta e d H,match_bound e d h.posSemidef.isHermitian.eq]
   · linarith only [f,g,k,split_delta e d H,both_cross h e d]
 
-#print axioms alternatives
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

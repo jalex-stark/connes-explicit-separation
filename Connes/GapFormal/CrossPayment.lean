@@ -58,7 +58,4 @@ theorem measured (g : e.Transcript t R E) :
   linarith only [ha,hb,hp,hj,hi]
 
 end Reserve.Valid
-#print axioms Reserve.Valid.transcript
-#print axioms Reserve.Valid.success
-#print axioms Reserve.Valid.measured
 end MIPStar.GapFormal.ScalePrice

@@ -73,9 +73,6 @@ directional variance, pinching energy and trace charge (sec:scaleprice). -/
 def Paid (r v e k : ℝ) : Prop :=
   gain*(r-e) ≤ (coeff/θ)*k + linearD*(2*v) + linearE*e
 
-#print axioms gain_gt
-#print axioms cv_eq
-#print axioms joint
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

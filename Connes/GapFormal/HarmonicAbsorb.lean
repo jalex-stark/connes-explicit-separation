@@ -14,7 +14,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
@@ -23,7 +22,6 @@ open Real
 variable {x y c : ℝ}
 
 variable {I J K Z E M V C T Z₀ B : ℝ}
-
 
 /-- Convert the within-point bound to a root estimate (eq:blockprice). -/
 lemma root_cap (m : 0 ≤ M) (u : I ≤ 4*M) : √I ≤ 2*√M := by
@@ -52,7 +50,6 @@ lemma absorb_sq (m : 0 ≤ M) (i : 0 ≤ I) (v : 0 ≤ V) (e : 0 ≤ E) (u : I �
   unfold Grove.h at b s h
   linarith only [b,s,h,sq_sqrt m,m,e]
 
-#print axioms absorb_sq
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

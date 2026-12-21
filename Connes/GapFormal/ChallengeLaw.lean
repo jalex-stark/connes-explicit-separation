@@ -69,6 +69,4 @@ lemma present (j : Fin 18) (v : F → ℝ) :
     (Draw.uniform F).E fun x => (Draw.uniform (Point F)).E (fun _ => v x) at e
   simpa only [Draw.const] using e
 
-#print axioms merged
-#print axioms present
 end MIPStar.GapFormal.ScalePrice.Wire

@@ -75,5 +75,4 @@ theorem node_bound (hp : p ∈ Set.Ioc (0 : ℝ) 1) :
   simpa only [gram, star_eq_conjTranspose, conjTranspose_mul, Matrix.mul_assoc]
     using star_left_conjugate_le_conjugate (res_square_le hx hp) ((X - A) * res ha p)
 
-#print axioms node_bound
 end MIPStar.GapFormal

@@ -61,7 +61,4 @@ theorem from_static (n : Sizes X Y F) (h : LocalStatic s) :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_static_trial s g n h)
 
-#print axioms joint
-#print axioms from_static_trial
-#print axioms from_static
 end MIPStar.GapFormal.ScalePrice.Codes

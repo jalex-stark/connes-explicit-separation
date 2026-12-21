@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Select the first four coordinates for the rank test (sec:intermediate). -/
 def four : Fin 4 ↪ Step := Fin.castLEEmb (by decide)
 /-- Project a direction to the four tested coordinates (sec:intermediate). -/
@@ -51,6 +50,4 @@ lemma origin {x y z t : V F} {a b c d : F}
 lemma current {x z : V F} {a b : F} (h : regular x) (e : z-a • x = z-b • x) :
     a = b := regular_eq h (sub_right_injective e)
 
-#print axioms origin
-#print axioms current
 end MIPStar.GapFormal.ScalePrice.First.Slot

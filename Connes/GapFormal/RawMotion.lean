@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
@@ -75,8 +74,6 @@ lemma matrix (Z : Point F → Line F → Op ι) :
   simp only [lineVar,var_flat,flat_mix]
   exact s.variance (fun x w => HS.flat (Z x w))
 
-#print axioms variance
-#print axioms matrix
 end Slots
 end Raw
 end Grove

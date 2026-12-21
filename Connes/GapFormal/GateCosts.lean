@@ -63,8 +63,5 @@ lemma cutoff (U V : A → ι → ℂ) (e : ∀ a, d.test a *ᵥ V a = V a) :
   · simpa only [sqrt_mul (sq_nonneg _),sqrt_sq h_pos.le] using sqrt_le_sqrt (d.missed_mean u)
 
 end Gate
-#print axioms Gate.bad_move
-#print axioms Gate.active
-#print axioms Gate.cutoff
 end Grove
 end MIPStar.GapFormal.ScalePrice

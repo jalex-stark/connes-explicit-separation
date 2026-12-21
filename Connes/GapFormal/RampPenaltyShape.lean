@@ -64,7 +64,4 @@ lemma active_cubics (x : ℝ) :
     norm_num
     ring
 
-#print axioms middle_value
-#print axioms upper_value
-#print axioms active_cubics
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

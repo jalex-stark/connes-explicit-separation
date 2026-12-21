@@ -56,6 +56,4 @@ def onLine : V F →ₗ[F] Geo F :=
 lemma on (z : V F) : mask m t (onLine m z) = onLine m z := by
   cases m <;> cases t <;> simp [mask,pick,onLine]
 
-#print axioms twice
-#print axioms on
 end MIPStar.GapFormal.ScalePrice.Feed

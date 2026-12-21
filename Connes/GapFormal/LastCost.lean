@@ -68,6 +68,4 @@ theorem last_cost {Lp Dp La Da : ℝ}
     ((add_le_add_right (mul_le_mul_of_nonneg_right b.add (sqrt_nonneg _)) _).trans ha')
 
 end Tuning
-#print axioms Tuning.combine
-#print axioms Tuning.last_cost
 end MIPStar.GapFormal.ScalePrice

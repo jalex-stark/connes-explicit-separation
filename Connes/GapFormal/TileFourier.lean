@@ -52,6 +52,4 @@ lemma walsh_sub (f g : V → ι → ℂ) (u : V) :
     walsh P (fun i => f i - g i) u = walsh P f u - walsh P g u := by
   simp only [walsh,smul_sub,sum_sub_distrib]
 
-#print axioms parseval
-#print axioms walsh_sub
 end MIPStar.GapFormal.ScalePrice.Tile

@@ -68,6 +68,4 @@ theorem last : (e.last t)^2 ≤ r.a*lastCost (r:=r) (η:=η) (q:=q) e := by
 
 end Reserve.Valid
 
-#print axioms feedback_cost
-#print axioms Reserve.Valid.last
 end MIPStar.GapFormal.ScalePrice

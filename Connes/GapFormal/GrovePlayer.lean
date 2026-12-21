@@ -114,7 +114,5 @@ lemma success_action (a : A) :
   rw [success,k,Matrix.mul_assoc,h,Matrix.mul_assoc]
 
 end Player
-#print axioms exists_player
-#print axioms Player.success_action
 end Grove
 end MIPStar.GapFormal.ScalePrice

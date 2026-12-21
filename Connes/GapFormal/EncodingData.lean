@@ -45,6 +45,4 @@ lemma observe (d : w.d = switches w.e) (k : Wiring.Observations w.r w.e w.c i l.
     let f (x : X) := (arrange (z x)).1 j
     exact (k.2.pull f).mono (Input.vec_at l h j)
 
-#print axioms arranged
-#print axioms observe
 end MIPStar.GapFormal.ScalePrice.Encoding

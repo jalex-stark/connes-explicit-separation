@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Wide.V F))
 local notation "Par" => (Draw.uniform F)
 local notation "Keys" => (Draw.uniform (Report F))
 
-
 open Connes.Dinur.Bridge
 /-- Full transcript measurement indexed by challenge vector and hash key (sec:sums). -/
 abbrev Full (F κ : Type) [Fintype F] [Fintype κ] [DecidableEq κ] :=
@@ -73,7 +72,5 @@ theorem per_stage (q : Fintype.card F = 2^18) :
     (fun _ => s.hits_nn _ _ _ _ _ _) (fun _ => s.out _ _ _ _ _ _ _)
     (s.hideKey C K Y j q) (fun _ => s.two _ _ _ _ _ _ _)
 
-#print axioms hideKey
-#print axioms per_stage
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

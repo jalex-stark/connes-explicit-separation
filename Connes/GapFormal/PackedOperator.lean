@@ -56,5 +56,4 @@ theorem OneHit.packed (Y : Matrix κ ι ℂ) (hf : Collision μ f W.rootError)
     (by norm_num [W.collision])
   exact finish_cost h h₁ h₂
 
-#print axioms OneHit.packed
 end MIPStar.GapFormal.HS

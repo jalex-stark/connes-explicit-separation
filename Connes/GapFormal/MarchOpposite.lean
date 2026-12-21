@@ -75,7 +75,4 @@ lemma risk_symm (h : Apart M N) (f : A → B → Bool) :
   rw [risk,risk,sum_comm]
   exact sum_congr rfl fun a _ => sum_congr rfl fun b _ => by rw [commute_vec v (h a b)]
 
-#print axioms Apart.coarsen
-#print axioms Apart.mult
-#print axioms risk_symm
 end MIPStar.GapFormal.ScalePrice.Travel

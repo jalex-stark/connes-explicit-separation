@@ -75,6 +75,4 @@ theorem Tuning.corrections {x R : ℝ} (hr : 0 ≤ R) :
   rw [sqrt_mul ht,sqrt_mul hd,sqrt_mul hc]
   exact le_trans (le_of_eq (by ring)) h₃
 
-#print axioms W.packed_le
-#print axioms Tuning.corrections
 end MIPStar.GapFormal.ScalePrice

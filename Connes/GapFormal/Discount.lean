@@ -87,8 +87,5 @@ theorem step_inj : Function.Injective (step S) := by
 theorem step_onto : Function.Surjective (step S) :=
   LinearMap.surjective_of_injective (step_inj S)
 
-#print axioms step_order
-#print axioms step_inj
-#print axioms step_onto
 end Channel
 end MIPStar.GapFormal.ScalePrice

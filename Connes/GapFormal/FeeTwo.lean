@@ -38,5 +38,4 @@ def fees2 : Fees local2 := by
   · norm_num [local2]
   · norm_num [local2]
 
-#print axioms fees2
 end MIPStar.GapFormal.ScalePrice

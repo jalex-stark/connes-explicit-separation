@@ -45,5 +45,4 @@ lemma project_null (k : Agrees (G*P) (G*J) r) {U V : F[X][Y]} {y : F}
   unfold project at h
   linear_combination row P y * h
 
-#print axioms project_null
 end MIPStar.GapFormal.ScalePrice.Plane

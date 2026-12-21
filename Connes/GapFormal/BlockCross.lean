@@ -74,7 +74,6 @@ lemma match_bound :
   rw [match_difference e d r,diff,adj,cross e d r]
   linarith only [g]
 
-#print axioms match_bound
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
 
 open Real
 variable {x y c : ℝ}
-
 
 /-- k, g and j₀ at a=1.369 (eq:deduct). -/
 def rateK : ℝ := 2000 / 1369
@@ -57,8 +55,6 @@ lemma rate_trace {u v : ℝ} (t : 2 ≤ u+v) :
   unfold rateG slope rateK
   linarith only [w,t]
 
-#print axioms two_form
-#print axioms rate_trace
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

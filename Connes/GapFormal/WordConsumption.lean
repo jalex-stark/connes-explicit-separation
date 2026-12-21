@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -79,7 +78,5 @@ lemma expand_future :
 lemma err_nn : 0 ≤ err₂ v m n :=
   div_nonneg (add_nonneg (bad_pos ..) (bad_pos ..)) (by norm_num)
 
-#print axioms consume
-#print axioms expand_future
 end Grove
 end MIPStar.GapFormal.ScalePrice

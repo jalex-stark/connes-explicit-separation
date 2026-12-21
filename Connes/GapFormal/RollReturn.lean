@@ -53,6 +53,4 @@ theorem back {w : G → A → ℝ} {m : ℝ}
   gcongr
   exact h _ _
 
-#print axioms pairTriangle
-#print axioms back
 end MIPStar.GapFormal.ScalePrice.First.Stage

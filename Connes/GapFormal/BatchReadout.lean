@@ -63,8 +63,6 @@ theorem debt_bound (h : S.free Q) :
     (fun b x c => coarse_comm _ _ (h b (f x.1) x.2) c)
     (fun b j c => avg_comm _ _ _ (h b (f j)) c) (S.equal_wrong f k)
 
-#print axioms equal_wrong
-#print axioms debt_bound
 end Scan
 end Leakage
 end MIPStar.GapFormal.ScalePrice

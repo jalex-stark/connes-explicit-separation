@@ -94,5 +94,4 @@ theorem minimum (q : Fintype.card F = 2^18) (h : (Pts).E (err f) < 172/1000) :
   exact ⟨u,T,k.count,by linarith only [k.moved,error_nn u T],
     by linarith only [error_nn u T,y,t]⟩
 
-#print axioms minimum
 end MIPStar.GapFormal.ScalePrice.Wide

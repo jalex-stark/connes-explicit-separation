@@ -63,7 +63,4 @@ theorem realize (n : Values) (h : ∑ x, n x = 12) :
   obtain ⟨w,k⟩ := histogram n h
   exact ⟨w,fun x y => by rw [off_eq,k,k,charge]⟩
 
-#print axioms histogram
-#print axioms off_eq
-#print axioms realize
 end MIPStar.GapFormal.ScalePrice.Prism

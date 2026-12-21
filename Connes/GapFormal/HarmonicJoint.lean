@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Mean trace offset over independent directions and all letters (eq:deduct). -/
 def relief (H : Op ι) := p.E fun j => p.E fun l =>
   ∑ i, offset H ((T j).E i) ((T l).E i)
@@ -59,7 +58,6 @@ theorem local_joint :
   rw [Grid.add,Grid.add,Grid.mul] at c
   linarith only [c,local_deduction Q h p T k r,side_cap Q h p T k,side_second Q h p T k]
 
-#print axioms local_joint
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -73,7 +73,5 @@ lemma rep_le : repeatL S j 1 ≤ 1 := by
   | zero => exact le_rfl
   | succ j ih => rw [next]; exact (L_mono S ih).trans (L_upper _)
 
-#print axioms rep_trace
-#print axioms rep_le
 end Grove
 end MIPStar.GapFormal.ScalePrice

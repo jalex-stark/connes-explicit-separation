@@ -43,8 +43,5 @@ lemma spectrum_lower (c : ℝ) (k : c • (1:Op ι) ≤ X) (i : ι) : c ≤ eig 
   simpa only [Pi.smul_apply,Pi.one_apply,smul_eq_mul,mul_one] using
     reflect_le h (c • 1) (eig h) (by rw [map_smul,map_one,act_eig]; exact k) i
 
-#print axioms reflect_le
-#print axioms spectrum_upper
-#print axioms spectrum_lower
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -102,8 +102,5 @@ theorem four (x : X → I) (y : Y → I)
   have s := add_le_add (d.one_side G _ hx t) (d.one_side G _ hy t)
   exact s.trans_eq (by ring)
 
-#print axioms four
 end WidthLaw
-#print axioms push_pi
-#print axioms width_event
 end MIPStar.GapFormal.Signal

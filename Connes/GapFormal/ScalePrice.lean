@@ -49,8 +49,4 @@ theorem scale_price :
   obtain ⟨C,h,g,q,x,y,a,b,m,_⟩ := scale_price_bytes
   exact ⟨C,h,g,q,x,y,a,b,m⟩
 
-#print axioms scale_price_trial
-#print axioms scale_price_trials
-#print axioms scale_price_bytes
-#print axioms scale_price
 end MIPStar.GapFormal

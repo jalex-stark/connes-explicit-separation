@@ -10,13 +10,11 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 set_option maxRecDepth 4096
 set_option exponentiation.threshold 4096
 namespace Seed
 
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F] (d : Projection F F (Fin 128))
-
 
 /-- Evaluation sites of the first quadratic step (sec:intermediate). -/
 abbrev Domain (F : Type) := Site (Fin 16) F
@@ -45,8 +43,5 @@ theorem first (q : Fintype.card F = 2^18) :
   rw [q,Fintype.card_fin]
   norm_num
 
-#print axioms size
-#print axioms mirrors
-#print axioms first
 end Seed
 end MIPStar.GapFormal.Power

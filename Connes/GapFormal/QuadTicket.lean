@@ -11,13 +11,11 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 set_option maxRecDepth 4096
 set_option exponentiation.threshold 4096
 namespace Seed
 /-- Four comparison labels of the verified seven-bit input game (sec:qpower). -/
 abbrev Label := Fin 2 × Bool
-
 
 /-- Input game at the exact alphabet sizes used in the circuit (sec:qpower). -/
 def G : Game (Fin 128) (Fin 128) (Fin 4) (Fin 4) := Seven.board.played
@@ -58,9 +56,5 @@ theorem free : Free G := by
   rw [Game.μ,w,total]
   norm_num [Draw.uniform]
 
-#print axioms perfect
-#print axioms summary
-#print axioms gap
-#print axioms free
 end Seed
 end MIPStar.GapFormal.Power

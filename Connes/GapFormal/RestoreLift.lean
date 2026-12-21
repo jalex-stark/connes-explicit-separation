@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 4096
 variable {F I J : Type} [Field F] {n m : ℕ}
 open SumTest
 
-
 namespace SumTest.Degree
 variable [Fintype I] (E : I ↪ F)
 
@@ -37,7 +36,5 @@ lemma step (E : Fin (n+1) ↪ F) (f : F → F → F) (g : F → F)
   rw [Fintype.card_fin,Nat.add_sub_cancel] at k
   exact k.compose hg
 
-#print axioms propagate
-#print axioms step
 end SumTest.Degree
 end MIPStar.GapFormal.ScalePrice

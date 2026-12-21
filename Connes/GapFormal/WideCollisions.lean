@@ -21,7 +21,6 @@ variable {B : Type} [Fintype A] [Fintype B]
 
 variable (ρ : Reports F)
 
-
 /-- Bound the observed collision excess using the raw degree estimate (sec:directions). -/
 lemma d_bound (q : Fintype.card F = 2^18) :
     (1-Grove.Raw.err)*(Lns).E (D ρ) ≤ Grove.Raw.err*rawLoss ρ := by
@@ -69,7 +68,4 @@ theorem cov_paid :
   exact (cov_upper _ _ q).trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (internal_le ρ) (inv_nonneg.mpr slack_ok.le)))
 
-
-#print axioms d_bound
-#print axioms cov_paid
 end MIPStar.GapFormal.ScalePrice.Wide

@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- Every linear observation of the vector has a cubic expression (sec:packing). -/
 def View (a : Bank F X) {A : Type} [AddCommGroup A] [Module F A] (u : X → A) :=
   ∀ l : A →ₗ[F] F, Seen a (fun x => l (u x))
@@ -70,7 +69,4 @@ lemma pair (h : View a u) (k : View a w) : View a (fun x => (u x,w x)) := by
     Prod.mk_add_mk,add_zero,zero_add]
 
 end View
-#print axioms Seen.view
-#print axioms View.linear
-#print axioms View.pair
 end MIPStar.GapFormal.ScalePrice.Circuit

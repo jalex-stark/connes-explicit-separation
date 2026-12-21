@@ -80,7 +80,4 @@ theorem free (s : Fin 18 ↪ F) (q : Fintype.card F = 2^18) :
   have w := vanishes E (coordinates s (combine legal c)) z ((chart s).symm x)
   simpa only [LinearEquiv.apply_symm_apply,mul_comm] using w
 
-#print axioms vanishes
-#print axioms combine
-#print axioms free
 end MIPStar.GapFormal.ScalePrice.Codes

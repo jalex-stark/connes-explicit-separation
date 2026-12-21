@@ -29,7 +29,6 @@ variable {S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
 local notation "G₁" => (gradient S T B V)
 
-
 /-- Choose a positive step small enough for two simultaneous inequalities (sec:flow). -/
 lemma small_two {x y : ℝ} (a : 0 < x) (b : 0 < y) (r s : ℝ) :
     ∃ t : ℝ, 0 < t ∧ t*r < x ∧ t*s < y := by
@@ -71,8 +70,6 @@ lemma rate_nn {P : Op ι} (j : Sufficient S P) (a : 0 ≤ T) (g : 0 < u₀) :
   norm_num [θ,z,mult,lam] at h c ⊢
   linarith only [b,h,c]
 
-#print axioms rate_nn
-#print axioms mass_sq
 end Choice
 end Flow
 end Grove

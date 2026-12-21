@@ -115,8 +115,4 @@ theorem law_loss (c : Inspect.Row) : c.loss n (law G a S) = rejected G a S c.q :
   rw [group_law G a S (fun j => c.q^j * j)]
   simp only [rejected,← mul_assoc,Coin.loss_failure]
 
-#print axioms law_counts
-#print axioms win_le
-#print axioms law_pass
-#print axioms law_loss
 end MIPStar.GapFormal.ScalePrice

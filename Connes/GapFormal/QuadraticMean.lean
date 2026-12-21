@@ -70,7 +70,4 @@ lemma rms_bind (q : Z → Draw H) (u : H → ℝ) :
     (p.bind q).rms u = p.rms (fun z => (q z).rms u) := by
   simp only [rms,bind_E,sq_sqrt ((q _).nn fun _ => sq_nonneg _)]
 
-#print axioms rms_sum
-#print axioms lift_root
-#print axioms rms_bind
 end MIPStar.GapFormal.Signal.Draw

@@ -56,6 +56,4 @@ theorem all_comparisons (h : a.PrefixRules c V M U Z H B) (g : Tuning f)
   a.from_last S P Q c h g sep hs ha hc hp hi (a.last_claim S P Q c p g ha hc hp hu)
 
 end Sampler
-#print axioms Sampler.last_claim
-#print axioms Sampler.all_comparisons
 end MIPStar.GapFormal.ScalePrice

@@ -72,8 +72,6 @@ lemma eig_mul (i : ι) : X * (basis a).E i = eig a i • (basis a).E i := by
 lemma decompose (f : ι → ℝ) : (∑ i, f i • (basis a).E i) = act a f := by
   simp_rw [← mul_act a _ f,← Matrix.sum_mul,(basis a).sum,Matrix.one_mul]
 
-#print axioms decompose
-#print axioms eig_mul
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

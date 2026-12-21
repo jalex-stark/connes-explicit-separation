@@ -62,8 +62,5 @@ theorem row [Fintype D] (i : Fin 3) :
       (SecantRun.rates i).var :=
   (h.centered v _ V (rowSigns i).1).trans (W.row_variance i)
 
-#print axioms independent_second
-#print axioms exact_second
-#print axioms row
 end Menu.Typed
 end MIPStar.GapFormal.ScalePrice

@@ -66,5 +66,4 @@ theorem balanced (q : Fintype.card F = 2^18) :
   · exact x ⟨a,ha,e⟩
   · exact y ⟨a,ha,e⟩
 
-#print axioms balanced
 end MIPStar.GapFormal.ScalePrice.Incidence

@@ -55,8 +55,6 @@ lemma normalized (g : 0 < payoff S T B V) : tr B = 1 := by
     (by simpa only [mul_one] using k.test k.pos k.valid) g
   exact k.mass.antisymm (by nlinarith [positive k.pos])
 
-#print axioms test
-#print axioms normalized
 end Choice
 end Flow
 end Grove

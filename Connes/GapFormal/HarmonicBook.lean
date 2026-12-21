@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 /-- Embed the entire pinching (eq:blockloss). -/
 def sample (u : ℝ) := image (pinch_pos P h) Q u
 /-- Embed the block at one letter (eq:blockloss). -/
@@ -70,8 +69,6 @@ lemma sample_pos (u : ℝ) : 0 ≤ sample Q h P u := image_nn _ Q u
 /-- Each individual block image is positive (eq:blockloss). -/
 lemma slice_pos (i : F) (u : ℝ) : 0 ≤ slice Q h P i u := image_nn _ Q u
 
-#print axioms exists_book
-#print axioms sample_comm
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

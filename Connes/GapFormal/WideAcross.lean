@@ -48,5 +48,4 @@ lemma across_var (q : Fintype.card F = 2^18) :
     (by norm_num [W.s₀] : (1:ℝ)/262144 ≤ W.s₀) (variance_pos _ _))
   linarith only [a,b]
 
-#print axioms across_var
 end MIPStar.GapFormal.ScalePrice.Wide

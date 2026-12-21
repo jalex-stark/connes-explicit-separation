@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Conditional J_x in the finite realization of the embedding (sec:flow). -/
 def barycenter (u : ℝ) := mix p.w (fun j => sample Q h (T j) u)
 /-- Conditional variance of the embedded samples (sec:flow). -/
@@ -73,7 +72,6 @@ lemma budget_cap (u : ℝ) :
   exact (Pts).lift_add (fun x => local_move (S.lines x) (S.P x)
     (atX Q h S u x) (center Q h S u)) (fun _ => local_nn _ _ _) (fun _ => sqF_nn _)
 
-#print axioms budget_cap
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

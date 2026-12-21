@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Express twice the integrated label variance by two independent prompts (sec:flow). -/
 lemma pair_stack :
     2*Q.avg (stackVar Q h p T) =
@@ -65,8 +64,6 @@ lemma scatter_cap (k : ∀ j, Rule Q h (T j))
   unfold avgfull Block.full
   linarith only [e]
 
-#print axioms pair_stack
-#print axioms scatter_cap
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -9,11 +9,9 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 variable {H T F : Type} [Fintype H] [Fintype T] [Fintype F] [Nonempty F]
   {p : Draw H} {z : T → H → F}
 local notation "UF" => Draw.uniform F
-
 
 /-- Bound the probability of an event supported on zero counts by two moments (eq:quadratic). -/
 lemma zero_charge (V P : H → ℝ) {m : ℝ} (n : 0 ≤ m)
@@ -59,7 +57,5 @@ lemma no_fail (hs : ∀ i t, s i t = (t,z t i)) :
     exact if_pos ((hs i t) ▸ g t)
   · exact Or.inl rfl
 
-#print axioms zero_charge
-#print axioms no_fail
 end Letters
 end MIPStar.GapFormal.Power

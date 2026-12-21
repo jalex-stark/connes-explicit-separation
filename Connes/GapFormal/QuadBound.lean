@@ -21,7 +21,6 @@ variable [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y] [Fintype L] [Fintype 
   [Fintype T] [Fintype O] [Fintype H] [Nonempty A] [Nonempty B]
   {δ r c v : ℝ} (W : Screen H D T O c)
 
-
 /-- Direct linear certificate for an upper bound v, with no normalized postselected state and no
 assumption on the probability of passing (eq:quadratic). -/
 theorem bound (a : ∀ h, Refill (W.see h) (W.rest h) x L)
@@ -44,5 +43,4 @@ theorem bound (a : ∀ h, Refill (W.see h) (W.rest h) x L)
   dsimp only at e
   linarith only [cert,e]
 
-#print axioms bound
 end MIPStar.GapFormal.Power

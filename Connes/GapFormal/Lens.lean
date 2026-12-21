@@ -87,5 +87,4 @@ theorem realize [Nonempty A] (L : Dilation (Option A) τ τ)
     rw [cut_gram,R.gram_range,← k]
     simp only [conjTranspose_mul,Matrix.mul_assoc]
 
-#print axioms realize
 end MIPStar.GapFormal.Image

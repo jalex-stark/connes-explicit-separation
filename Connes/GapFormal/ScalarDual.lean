@@ -102,6 +102,4 @@ lemma diag_pos {t k c p q j : ℝ}
   linarith only [h₂,h₃,mul_nonneg hj z,
     mul_nonneg (mul_pos h₁ hk').le (sub_nonneg.mpr hq')]
 
-#print axioms interval
-#print axioms diag_pos
 end MIPStar.GapFormal.Moving

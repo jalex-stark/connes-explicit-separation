@@ -19,7 +19,6 @@ variable [Fintype O] [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
   (f : O → U → A) (l : O → V → B) {G : Game X Y A B}
   {z : O → I → X} {w : O → J → Y}
 
-
 /-- Count of failures, used only on the pass event (eq:quadratic). -/
 def failures (G : Game X Y A B) (z : O → I → X) (w : O → J → Y)
     (f : O → U → A) (l : O → V → B) (i : I) (j : J) (u : U) (b : V) :=
@@ -60,6 +59,4 @@ theorem flags (g : Free G) (ht : G.total ≠ 0) (hq : G.qValue ≤ 1-δ)
     hv,pass,sum_bad] at e
   exact e.trans_eq (by ring)
 
-#print axioms sum_bad
-#print axioms flags
 end MIPStar.GapFormal.Power

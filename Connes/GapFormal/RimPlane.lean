@@ -79,7 +79,4 @@ lemma offset_bit (s : V) :
   congrFun (P.twist.complete P.symmetric P.injective S.character).choose_spec s
 
 end Plane
-#print axioms Pairing.pulled
-#print axioms Plane.combined
-#print axioms Plane.offset_bit
 end MIPStar.GapFormal.ScalePrice.Incidence

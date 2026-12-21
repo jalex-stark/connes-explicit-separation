@@ -107,7 +107,5 @@ theorem uniform (hp : 0 < p) (hp' : p ≤ 1) (fit : Fits R c a b d)
   rw [eq] at he
   exact he.2
 
-#print axioms costs
-#print axioms uniform
 end Roles
 end MIPStar.GapFormal.Affine

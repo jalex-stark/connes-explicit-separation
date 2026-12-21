@@ -74,7 +74,4 @@ theorem failure_price (ha : a.Valid) (hc : a.Centers S C) (hp : a.DecoderLoss S 
   exact d.sample.mono fun z => (hp _).trans (hc.joint _)
 
 end Sampler
-#print axioms Sampler.centers
-#print axioms Sampler.from_pure
-#print axioms Sampler.failure_price
 end MIPStar.GapFormal.ScalePrice

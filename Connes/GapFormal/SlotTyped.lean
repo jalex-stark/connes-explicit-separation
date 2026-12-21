@@ -54,6 +54,4 @@ lemma match_script (q : Fintype.card F = 2^18) (z : Geo F) (o : Bool)
   · exact First.same r e c z.1 q (h.2.1 rfl rfl) z.2.1
   · exact (First.same r e c z.1 q (h.2.2 rfl rfl) z.2.1).symm
 
-#print axioms typed
-#print axioms match_script
 end MIPStar.GapFormal.ScalePrice.First.Slot

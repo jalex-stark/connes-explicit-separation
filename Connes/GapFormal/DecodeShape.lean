@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 /-- Normalized decreasing masses on a common alphabet (sec:directions). -/
 structure Shape (v : Rank A → ℝ) : Prop where
   pos : ∀ i, 0 ≤ v i
@@ -63,8 +62,6 @@ lemma Shape.lu (h : Shape z) : rest z ≤ 1-spread z := by
   unfold rest spread
   linarith only [h.pos (two A)]
 
-#print axioms shape_mean
-#print axioms Shape.lp
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

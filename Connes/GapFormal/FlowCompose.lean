@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open BridgeLift Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y)
 
-
 /-- Compose spectral functions on a positive intermediate operator (sec:reuse). -/
 lemma fc_comp (f : ℝ → ℝ) (g : 0 ≤ fc a f) (u : ℝ → ℝ) :
     fc g u = fc a (u ∘ f) := by
@@ -64,8 +63,6 @@ lemma first_support : (1-X)*fc a first = fc a first*fc a first := by
     rw [max_eq_left h]
   simpa only [map_mul,map_sub,map_one,fc_id] using congrArg (fc a) e
 
-#print axioms fc_comp
-#print axioms first_support
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

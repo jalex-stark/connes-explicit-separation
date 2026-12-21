@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 set_option maxRecDepth 2048
 variable {F K : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
     [Field K] [Fintype K] (w : Front F K)
@@ -37,6 +36,4 @@ theorem finite : w.packed.qValue ≤ 1-975/1000 :=
     (nonzero w.r w.e w.c w.d) (repeated w.r w.e w.c w.d w.G.q).2.le
 
 end Front
-#print axioms Front.honest
-#print axioms Front.finite
 end MIPStar.GapFormal.ScalePrice.Feed

@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 section
 variable {R : Type} [CommRing R]
 
@@ -62,6 +61,4 @@ lemma block_x (v : Table F n m) (h : 0 < n) : dx (block v) < n := by
   rw [← C_pow,natDegree_C,add_zero]
   exact natDegree_map_le.trans (Nat.le_sub_one_of_lt (pack_degree (v i) h))
 
-#print axioms block_inj
-#print axioms block_x
 end MIPStar.GapFormal.ScalePrice.Plane

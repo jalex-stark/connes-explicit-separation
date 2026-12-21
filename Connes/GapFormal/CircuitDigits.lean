@@ -52,6 +52,4 @@ lemma unpacked (h : (bits e).Has a f) : Unpacked e a f :=
   fun i => (Seen.read ((bits e).bank.pull f) i).mono h
 
 end Input
-#print axioms Input.bits
-#print axioms Input.unpacked
 end MIPStar.GapFormal.ScalePrice.Circuit

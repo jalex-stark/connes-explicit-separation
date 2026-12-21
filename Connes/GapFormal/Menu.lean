@@ -98,8 +98,5 @@ lemma ind_swap (f : X × X → ℝ) :
   rw [independent,Draw.product_E,Draw.product_E]
   exact m.ν.flip m.ν (fun x y => f (y,x))
 
-#print axioms nu_E
-#print axioms ind_swap
 end Menu
-#print axioms fair_E
 end MIPStar.GapFormal.ScalePrice

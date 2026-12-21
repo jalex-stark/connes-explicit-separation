@@ -60,7 +60,4 @@ theorem hashes [CharP F 2] : ∃ m : Index → Report F → Nine,
   rw [u,show (2:ℝ)/↑(512:ℕ) = W.collision by norm_num [W.collision]] at hm
   exact rename hm e.injective
 
-#print axioms row_dimension
-#print axioms weights
-#print axioms hashes
 end MIPStar.GapFormal.ScalePrice.Lists

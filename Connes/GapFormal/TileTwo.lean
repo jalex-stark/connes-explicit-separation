@@ -48,6 +48,4 @@ lemma restore :
   rw [← Real.sqrt_mul (by norm_num [retained] : 0 ≤ retained)]
   exact Real.sqrt_le_sqrt (two D P S v (grid P L R))
 
-#print axioms two
-#print axioms restore
 end MIPStar.GapFormal.ScalePrice.Tile

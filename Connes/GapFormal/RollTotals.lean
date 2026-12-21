@@ -71,8 +71,5 @@ theorem loop_le :
   change _ ≤ 10557/262144*s.base D K Y+_ at h
   linarith only [h,s.flags D K Y,s.base_nn D K Y]
 
-#print axioms base_eq
-#print axioms start_le
-#print axioms loop_le
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

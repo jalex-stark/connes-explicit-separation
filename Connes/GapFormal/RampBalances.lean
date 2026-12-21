@@ -85,6 +85,4 @@ theorem poly_identity (z : Regular Z) (r : Primitive p q) :
   rw [boundary_zero,slope_sub m,integral_sub v l] at a
   exact (sub_eq_zero.mp a).symm
 
-#print axioms poly_terms
-#print axioms poly_identity
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

@@ -67,5 +67,4 @@ theorem junction (k l : V) :
   exact le_of_mul_le_mul_left a (by positivity : (0:ℝ) < √2)
 
 end
-#print axioms junction
 end MIPStar.GapFormal.ScalePrice.Passage

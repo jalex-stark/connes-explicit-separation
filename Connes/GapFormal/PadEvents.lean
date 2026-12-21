@@ -59,6 +59,5 @@ lemma actual_P :
   simp only [geometry,Draw.map_E,prompt,c.asked,HS.coarse,event_group,coded]
   simp only [event,decide_eq_true_eq,ne_eq,c.send.injective.eq_iff]
 
-#print axioms actual_P
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

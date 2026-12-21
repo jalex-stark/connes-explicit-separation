@@ -64,6 +64,4 @@ theorem codec :
   exact ⟨⟨kind,h.kraft,put,get⟩,rfl,hsame⟩
 
 end Sizes
-#print axioms Sizes.answer_sizes
-#print axioms Sizes.codec
 end MIPStar.GapFormal.ScalePrice.Wire

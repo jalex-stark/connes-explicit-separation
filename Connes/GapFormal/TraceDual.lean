@@ -56,8 +56,5 @@ theorem slack_score (opt : Best D T) : tr (T.E i*(dual D T-D i)) = 0 := by
   exact (sum_eq_zero_iff_of_nonneg (fun a _ => positive_pair
     (T.posSemidef a).nonneg (sub_nonneg.mpr (dual_bound D T a ha opt)))).mp g i (mem_univ _)
 
-#print axioms exact_score
-#print axioms dual_bound
-#print axioms slack_score
 end Optimize
 end MIPStar.GapFormal.ScalePrice

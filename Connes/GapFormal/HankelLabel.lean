@@ -65,7 +65,4 @@ lemma order_lt : order a < 2^18 := by
   simp only [sum_const,card_univ,Fintype.card_fin,smul_eq_mul] at e
   omega
 
-#print axioms leading
-#print axioms legal
-#print axioms order_lt
 end MIPStar.GapFormal.ScalePrice.Codes

@@ -70,7 +70,5 @@ theorem factor (h : 0 ≤ X) (w : 0 ≤ W) (k : W ≤ (2:ℝ) • X) :
     ← Matrix.mul_assoc Y X,r]
   exact t
 
-#print axioms generalized
-#print axioms factor
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw B) (q : Draw ι) (φ : ι → B → A) {d : ℝ}
 
 /-- Bound the average weight in the observed fiber of an input atom (sec:directions). -/
@@ -50,8 +49,6 @@ theorem random_sorted :
   rw [dist_eq,down_mass,right_mass] at u
   linarith only [k,u]
 
-#print axioms random_excess
-#print axioms random_sorted
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

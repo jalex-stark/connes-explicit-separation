@@ -66,7 +66,6 @@ lemma delta_average :
   simp only [avgfull_var h,Channel.variance,Matrix.sub_mul,tr_sub,← m_right,
     mixed_trace,Draw.scale,Draw.sub,Draw.const,primary,Scan.M]
 
-#print axioms delta_average
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

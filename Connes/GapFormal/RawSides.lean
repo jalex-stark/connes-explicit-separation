@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -96,8 +95,6 @@ theorem estimates (a : Review s M f B) (b : Review s N f B)
   exact ⟨failure v M N m n (receipt m g a.travel a.moves)
     (receipt n h b.travel b.moves) (average v M N a.toProbe b.toProbe) z,z⟩
 
-#print axioms average
-#print axioms estimates
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

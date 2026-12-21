@@ -82,5 +82,4 @@ theorem variance [Fintype I] (ht : G.total ≠ 0) (mc : Correlation G ρ) (hr : 
     (scalar_variance ht mc hr (fun x y => (z x y i).im)
     (fun x => (u x i).im) (fun y => (v y i).im))
 
-#print axioms variance
 end MIPStar.GapFormal

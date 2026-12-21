@@ -73,6 +73,4 @@ lemma reaverage_right [Nonempty Y] (f : X → Y → ℝ) :
     avg G (fun x _ => ∑ i, rightLaw G x i * f x i) = avg G f :=
   sum_congr rfl fun x _ => reaverage (G.μ_nonneg x) (f x)
 
-#print axioms reaverage_left
-#print axioms reaverage_right
 end MIPStar.GapFormal

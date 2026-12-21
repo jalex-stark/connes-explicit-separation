@@ -101,5 +101,4 @@ theorem potential_bounds (ht : G.total ≠ 0) (hψ : BridgeJoin.sq ψ = 1)
   rw [sum_sub_distrib]
   constructor <;> linarith only [h₁,h₂,h₃,h₄]
 
-#print axioms potential_bounds
 end MIPStar.GapFormal

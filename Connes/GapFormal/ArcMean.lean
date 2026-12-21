@@ -42,6 +42,4 @@ theorem lift3 (hx : ∀ i, 0 ≤ x i) (hy : ∀ i, 0 ≤ y i) (hz : ∀ i, 0 ≤
     (fun i => by rw [sqrt_sq (by positivity)]; exact h i) (fun _ => sq_nonneg _) hz
   exact k.trans (add_le_add_left (μ.triangle hx hy fun _ => le_rfl) _)
 
-#print axioms post
-#print axioms lift3
 end MIPStar.GapFormal.ScalePrice.First.Arc

@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 variable [Nonempty F] (S : Scan F ι)
 
 /-- The higher deficit price preserves at least 99 percent of the corrected gain (sec:cairn). -/
@@ -81,8 +80,6 @@ theorem fixed {K : Op ι} (p : Covers S (Ramp.priceOp S K))
   norm_num [θ,billCE,β,ce,z,big,mult,lam] at e ⊢
   linarith only [e,d,c,h]
 
-#print axioms keep_reward
-#print axioms fixed
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Hash
 variable {p v l x r e k : ℝ}
 
@@ -60,8 +59,6 @@ theorem bound (hp : 0 ≤ p) (hv : 0 ≤ v) (hl : 0 ≤ l) (hx : 0 ≤ x)
     linarith only [hp,hv,hl,hw,cost,fail,h,g,a,b]
   linarith only [q,c,hp,hw]
 
-#print axioms active_cost
-#print axioms bound
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- A complete local equation system for the image of a bank (sec:packed). -/
 def Legal (a : Bank F X) :=
   ∃ r : Rules F a.I a.I, ∀ z, r.Holds z ↔ ∃ x, z = a.val x
@@ -55,6 +54,4 @@ lemma Legal.extend (h : Legal a) (k : Pins a b) : Legal (a.join b) := by
 lemma Legal.free (h : Function.Surjective a.val) : Legal a :=
   ⟨Rules.blank,fun z => ⟨fun _ => (h z).imp fun _ k => k.symm,fun _ _ _ => rfl⟩⟩
 
-#print axioms Legal.extend
-#print axioms Legal.free
 end MIPStar.GapFormal.ScalePrice.Circuit

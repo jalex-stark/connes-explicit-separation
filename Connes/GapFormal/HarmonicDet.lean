@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
 
 open Real
 variable {x y c : ℝ}
-
 
 /-- Verify the determinant condition for the weighted quadratic estimate (eq:deduct). -/
 lemma rate_det {u v : ℝ} (t : 2 ≤ u+v) (w : u*v = 1) :
@@ -60,8 +58,6 @@ lemma rate_gap (p : 0 < x) (q : 0 < y) :
   rw [mul_comm,gap_eq]
   ring
 
-#print axioms rate_det
-#print axioms rate_gap
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

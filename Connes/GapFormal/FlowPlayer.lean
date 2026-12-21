@@ -25,7 +25,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 local notation "P₁" => (Ramp.priceOp S (chargeOp m))
 
-
 /-- The normalizing price is positive (sec:reuse). -/
 lemma f_pos : 0 < f₀ := by norm_num [f₀,β,lam]
 /-- The variance price is positive (sec:reuse). -/
@@ -58,8 +57,6 @@ lemma covers : Covers S P₁ :=
 theorem player_static (h : Sufficient S P₁) : Ramp.Static S (chargeOp m) :=
   fixed_charge S (covers m) h
 
-#print axioms price_floor
-#print axioms player_static
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

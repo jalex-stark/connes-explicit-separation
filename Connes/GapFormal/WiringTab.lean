@@ -51,6 +51,4 @@ lemma compare (v : ∀ i, Stored a (fun x => z x i)) (k : (pair e).Has a p) :
     Can a ((6120+2300)*4) (fun b => Tables b r e c p z) :=
   (tables r e v k).seq (n:=2048*4) fun _ _ h => tab_all r e c h.1 h.2
 
-#print axioms tab_all
-#print axioms compare
 end MIPStar.GapFormal.ScalePrice.Wiring

@@ -48,6 +48,4 @@ lemma blocks : Bell.Blocks (triple a b c) := by
   intro i k
   fin_cases i <;> simp [triple,chunk]
 
-#print axioms triple
-#print axioms blocks
 end MIPStar.GapFormal.ScalePrice.Feed

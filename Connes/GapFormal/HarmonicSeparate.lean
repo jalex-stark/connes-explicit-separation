@@ -31,7 +31,6 @@ variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 /-- Squared norm minus the correlation preserved by the mean channel (eq:blockloss). -/
 def loss (Z : Op ι) := sqF Z - tr (Z*L S Z)
 /-- Integrated loss of the embedded pinching (eq:blockloss). -/
@@ -78,8 +77,6 @@ lemma whole_price (k : Rule Q h P) :
   rw [charge_eq Q h P S k]
   exact common_upper _ Q S k.total
 
-#print axioms piece_price
-#print axioms whole_price
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

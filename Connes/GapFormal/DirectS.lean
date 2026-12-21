@@ -132,7 +132,4 @@ structure Reserve.Valid (r : Reserve) (t : Tariff) (q η : ℝ) : Prop where
   positive : W.feedback^2 < r.l
   cross : 4*r.d+t.TB/(η*q*W.B) ≤ r.β
 
-#print axioms W.mixWeights
-#print axioms W.shares
-#print axioms Ledger.mixed_nn
 end MIPStar.GapFormal.ScalePrice

@@ -56,8 +56,6 @@ lemma energy_share :
     motion_avg S a.posSemidef.isHermitian.eq] at e
   linarith only [e]
 
-#print axioms energy_nn
-#print axioms energy_share
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

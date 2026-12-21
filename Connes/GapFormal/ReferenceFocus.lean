@@ -50,6 +50,4 @@ lemma third_seen {l : X → Dual F (Details F)} (h : Knows a l)
     (g:=fun x => geometry (Slot.mode d (q x)) (Slot.tag d (q x)) (Slot.dir (q x)))
     (h.mono k) j
 
-#print axioms focused
-#print axioms third_seen
 end MIPStar.GapFormal.ScalePrice.Reference

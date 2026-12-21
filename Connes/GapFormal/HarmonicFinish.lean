@@ -14,7 +14,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
@@ -23,7 +22,6 @@ open Real
 variable {x y c : ℝ}
 
 variable {I J K Z E M V C T Z₀ B : ℝ}
-
 
 /-- Combine the variance, mismatch and movement bounds into one charge (eq:blockprice). -/
 lemma aggregate (m : 0 ≤ M) (i : 0 ≤ I) (j : 0 ≤ J) (v : 0 ≤ V) (e : 0 ≤ E)
@@ -44,8 +42,6 @@ lemma settle (m : 0 ≤ M) (e : 0 ≤ E) (z : 0 ≤ Z)
   unfold lam mult keep θ c₀
   linarith only [u,w,c,m,e,z]
 
-#print axioms aggregate
-#print axioms settle
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

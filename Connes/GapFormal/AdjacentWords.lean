@@ -78,7 +78,4 @@ lemma initial (m : ℕ) : size 0 m = 1 := by
   exact Fintype.card_eq_one_iff.mpr ⟨Classical.arbitrary _,fun _ => Subsingleton.elim _ _⟩
 
 end Adjacent
-#print axioms Adjacent.uncons
-#print axioms Adjacent.step
-#print axioms Adjacent.initial
 end MIPStar.GapFormal.ScalePrice.Codes

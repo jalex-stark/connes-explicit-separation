@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 open Real
 
 /-- Lowest index considered in the order statistic argument (sec:directions). -/
@@ -53,5 +52,4 @@ lemma telescope (g : ℕ → ℝ) (p : ∀ i, 0 ≤ g i) {n : ℕ}
     rw [sum_range_succ,Nat.cast_succ]
     linarith only [ih (fun i hi t => k i hi (by omega)),root_inc n,k n h (by omega)]
 
-#print axioms telescope
 end MIPStar.GapFormal.ScalePrice.Correction

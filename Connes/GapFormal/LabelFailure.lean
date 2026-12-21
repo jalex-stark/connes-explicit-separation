@@ -15,7 +15,6 @@ variable {F A B X Y ι κ Z : Type} [Fintype A] [Fintype B] [Fintype ι] [Fintyp
   [DecidableEq ι] [DecidableEq κ] (P : Projectors A ι) (Q : Projectors B κ)
   (s : A → Bool) (t : B → Bool) (u : ι × κ → ℂ)
 
-
 /-- Select all unsuccessful outcomes of a local measurement (sec:reuse). -/
 def failure := BridgeWalsh.select P (fun a => !(s a))
 /-- Place the failure event on the left tensor factor (sec:reuse). -/
@@ -72,7 +71,4 @@ theorem reversed_event (r : A → B → Bool) :
   exact HS.mass_right P Q u (fun j i => r i j)
 
 end Decoder
-#print axioms Decoder.left_event
-#print axioms Decoder.right_event
-#print axioms Decoder.reversed_event
 end MIPStar.GapFormal.ScalePrice

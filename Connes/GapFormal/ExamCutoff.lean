@@ -90,7 +90,4 @@ theorem first_price {C : A → ι × κ → ℂ} (ha : a.Valid) (hc : a.Centers 
     (mul_le_mul_of_nonneg_left (a.pure_failure S P Q ha hc hp) W.cutoff_range.1.le))
 
 end Sampler
-#print axioms Sampler.extra_eq
-#print axioms Sampler.cutoff_lift
-#print axioms Sampler.first_price
 end MIPStar.GapFormal.ScalePrice

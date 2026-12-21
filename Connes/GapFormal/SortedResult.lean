@@ -43,7 +43,4 @@ theorem from_score (n : Sizes X Y F) (h : LocalScore s) :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_score_trial s g n h)
 
-#print axioms score_static
-#print axioms from_score_trial
-#print axioms from_score
 end MIPStar.GapFormal.ScalePrice.Codes

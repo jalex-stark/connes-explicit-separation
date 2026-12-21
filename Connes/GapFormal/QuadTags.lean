@@ -15,7 +15,6 @@ variable {O I J X Y A B U V K ι κ : Type}
   (p : Draw I) (q : Draw J) (v : ι × κ → ℂ) (P : I → POVM U ι) (Q : J → POVM V κ)
   (s : U → K) (t : V → K)
 
-
 /-- Effect for a common summary at an address (eq:quadratic). -/
 def coarse (k : K) (i : I) := group (P i).E s k
 
@@ -73,6 +72,4 @@ omit [Fintype I] [Fintype K] in
 lemma part_total (k : K) (a : O) (i : I) : (∑ b, part P s f k a i b) = coarse P s k i :=
   group_refine _ _ (f a) _
 
-#print axioms pass
-#print axioms part_total
 end MIPStar.GapFormal.Power

@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Translate a point along the specified slope (sec:directions). -/
 def shift (x : Point F) (s t : F) := x+t • direction s
 
@@ -64,6 +63,4 @@ lemma along_E (f : Point F → ℝ) (s : F) : (Pts).E (along f s) = (Pts).E f :=
   rw [Draw.flip]
   simp only [preserved,Draw.const]
 
-#print axioms run_shift
-#print axioms along_E
 end MIPStar.GapFormal.ScalePrice.Correction

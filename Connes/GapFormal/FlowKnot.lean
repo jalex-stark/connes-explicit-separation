@@ -15,14 +15,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- Affine branch of the second penalty before truncating at zero (sec:inspect). -/
 def turnAt (s : ℝ) := β-stretch*(β-s)
@@ -57,7 +55,6 @@ lemma turn_cash (a : 0 ≤ turnAt x) (h : x ≤ 165/100) :
     norm_num
     exact turn_high h
 
-#print axioms turn_cash
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

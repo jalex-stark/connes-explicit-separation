@@ -65,6 +65,4 @@ theorem cover (i : Fin (n+1)) :
     sqF (D.E l*Y*K.E u) else 0),← sum_add_distrib]
   exact sum_le_sum fun u _ => cover_weight ok w y l u i (sqF_nn _)
 
-#print axioms covers
-#print axioms cover
 end MIPStar.GapFormal.HS

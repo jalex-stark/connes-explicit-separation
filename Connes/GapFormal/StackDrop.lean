@@ -65,7 +65,5 @@ lemma mean_gap [Field F] :
   rw [Aat,Bat,conjTranspose_sub,((AL).positive (mean_pos S x i)).posSemidef.isHermitian.eq,
     ((BR).positive (mean_pos R x i)).posSemidef.isHermitian.eq]
 
-#print axioms drop
-#print axioms mean_gap
 end Grove
 end MIPStar.GapFormal.ScalePrice

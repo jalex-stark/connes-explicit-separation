@@ -57,6 +57,4 @@ theorem endpoint_gain : gain ≤ potentialSlope (retained ∘ affine) 1 := by
   rw [Function.comp_apply] at e
   linarith only [a,b,c,e,h]
 
-#print axioms endpoint_potential
-#print axioms endpoint_gain
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

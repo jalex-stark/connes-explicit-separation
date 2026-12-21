@@ -100,8 +100,5 @@ lemma Typed.joint_mid (h : m.Typed s) {p : Draw (X × X)} {i j : Style}
   unfold W.mid
   ring
 
-#print axioms Typed.transport
-#print axioms Typed.mean
-#print axioms Typed.joint_mid
 end Menu
 end MIPStar.GapFormal.ScalePrice

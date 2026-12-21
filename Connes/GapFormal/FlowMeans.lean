@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- Trace contribution of the difference between the two averaging channels (eq:deduct). -/
 def drift := tr (X * (D S X - L S X))
 
@@ -77,8 +76,6 @@ lemma incoming (b : 0 ≤ X) (v : Valid V) :
   exact sub_le_sub_left (Draw.mono _ fun x => sum_le_sum fun i _ =>
     refund_cap X b (mean_star S x i) (v.herm x i)) _
 
-#print axioms effort_mean
-#print axioms incoming
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -65,6 +65,4 @@ theorem FF :
   simp only [staff,plain,event_group]
   exact lone u _ _ (fun j => Arc.init (chain j)) (fun j => Arc.init (chain j))
 
-#print axioms LL
-#print axioms FF
 end MIPStar.GapFormal.ScalePrice.First.Slot

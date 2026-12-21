@@ -78,7 +78,5 @@ theorem energy_bound :
   rw [conjTranspose_conjTranspose,residual_gram,residual,weighted_trace] at a
   exact a.trans (add_le_add le_rfl (shift_triangle v M N n))
 
-#print axioms base_sq
-#print axioms energy_bound
 end Grove
 end MIPStar.GapFormal.ScalePrice

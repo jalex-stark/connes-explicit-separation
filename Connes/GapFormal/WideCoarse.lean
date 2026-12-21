@@ -54,5 +54,4 @@ theorem coarse (u : V F → B → ℝ) (g : Lines F → B → ℝ) :
   simp only [Grove.Decode.inner,fluct,meanV,mass,Draw.sum]
   exact k
 
-#print axioms coarse
 end MIPStar.GapFormal.ScalePrice.Wide

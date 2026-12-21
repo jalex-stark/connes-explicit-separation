@@ -39,6 +39,4 @@ lemma values (h : Seen a y) : Can a 12 (fun b => Values b r y) := by
   exact (u.pair (fourth r h)).map fun _ _ k =>
     ⟨fun j => (Seen.const _).add (k.1 j).cube,k.2⟩
 
-#print axioms fourth
-#print axioms values
 end MIPStar.GapFormal.ScalePrice.Wiring

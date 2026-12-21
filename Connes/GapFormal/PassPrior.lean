@@ -62,6 +62,4 @@ lemma coupling (r s k l : V) :
   refine a.symm.trans ?_
   simp only [event,shifted,result,shiftedVector,BridgeJoin.pair_factor]
 
-#print axioms Prior
-#print axioms coupling
 end MIPStar.GapFormal.ScalePrice.Passage

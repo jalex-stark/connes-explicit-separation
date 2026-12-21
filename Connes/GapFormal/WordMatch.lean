@@ -70,7 +70,5 @@ lemma at_zero {X : Op ι} (p : 0 ≤ X) (Y : Op κ) :
   rw [← (Actor.apart X Y).eq,← mulVec_mulVec]
   linarith only [a]
 
-#print axioms K_eq
-#print axioms at_zero
 end Grove
 end MIPStar.GapFormal.ScalePrice

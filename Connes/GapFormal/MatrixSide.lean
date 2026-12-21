@@ -74,8 +74,4 @@ theorem apply_right (u : ι × κ → ℂ) :
   simp only [apply_left,aligned,flipped,Matrix.transpose_sum,Matrix.transpose_mul,
     transpose_transpose,Matrix.mul_assoc]
 
-#print axioms flipped_coarse
-#print axioms transpose_sq
-#print axioms apply_left
-#print axioms apply_right
 end MIPStar.GapFormal.HS

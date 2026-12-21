@@ -11,7 +11,6 @@ set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 variable {F G L A B T U ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-
 /-- Probability of a line pilot (sec:intermediate). -/
 def lineRate : ℝ := 730/2048
 /-- Probability of a full transcript pilot (sec:intermediate). -/
@@ -84,5 +83,4 @@ theorem account (h : Covers u M N P Q) (d : Bool) :
   dsimp only at k
   linarith only [k]
 
-#print axioms account
 end MIPStar.GapFormal.ScalePrice.First.Arc

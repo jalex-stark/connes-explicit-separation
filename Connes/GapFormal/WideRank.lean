@@ -101,8 +101,4 @@ lemma rank_jensen :
   (moment_pair (Lns) (R ρ)).trans
     (mul_le_mul_of_nonneg_left (group_mass (P ρ)) (by norm_num))
 
-
-#print axioms joint_ge
-#print axioms rank_cap
-#print axioms rank_jensen
 end MIPStar.GapFormal.ScalePrice.Wide

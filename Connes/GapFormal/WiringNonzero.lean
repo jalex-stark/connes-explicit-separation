@@ -53,5 +53,4 @@ lemma nonzero (q : Fintype.card F = 2^18) (h : Seen a f) :
   simp only [decide_eq_true_eq,if_pos e,← q]
   exact FiniteField.pow_card_sub_one_eq_one _ e
 
-#print axioms nonzero
 end MIPStar.GapFormal.ScalePrice.Wiring

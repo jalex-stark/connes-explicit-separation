@@ -51,6 +51,4 @@ lemma masked {l : X → Dual F (Geo F)} (h : Knows a l)
   simp only [← diag_eq]
   exact Applied.prod (Applied.prod v w) (Applied.prod s (Applied.prod j k))
 
-#print axioms diag_eq
-#print axioms masked
 end MIPStar.GapFormal.ScalePrice.Reference

@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 4096
 variable {F I J : Type} [Field F] {n m : ℕ}
 open SumTest
 
-
 namespace Codes
 open Module
 
@@ -41,6 +40,5 @@ theorem slope_degree (h : ∀ x i, Degree 14 (fun t => f (x+t • direction (a i
   have d := Degree.substitute E e path k
   simpa only [path,LinearEquiv.apply_symm_apply,Fintype.card_fin] using d
 
-#print axioms slope_degree
 end Codes
 end MIPStar.GapFormal.ScalePrice

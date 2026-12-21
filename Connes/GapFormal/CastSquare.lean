@@ -89,7 +89,4 @@ lemma cell21 (h : overlapAt G p L R .two .one a b) :
   have w := Bell.pass21 p (a:=a.1) (b:=b.1) (omit_r (omit_l h))
   exact solid w
 
-#print axioms seed
-#print axioms cell12
-#print axioms cell33
 end MIPStar.GapFormal.ScalePrice.StagePlay

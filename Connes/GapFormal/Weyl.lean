@@ -60,7 +60,4 @@ def prompt (p q r s : Bits m →+ Pair m)
     Prompt m (Pair m) :=
   ⟨translations p q h₁,translations r s h₂,fun u v => weyl_comm _ _ _ _ (h₃ u v)⟩
 
-#print axioms weyl_mul
-#print axioms weyl_star
-#print axioms prompt
 end MIPStar.GapFormal.Square

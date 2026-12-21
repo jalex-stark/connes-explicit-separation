@@ -69,7 +69,4 @@ theorem expose_cost : avg G (expose L R ψ).D = leftCost G ψ M N + rightCost G 
   change avg G (fun x y => pair ψ (M x) (R.D y x) + pair ψ (L.D x y) (N y)) = _
   rw [avg_add,right_mean ψ G R,left_mean ψ G L,add_comm]
 
-#print axioms expose
-#print axioms expose_law
-#print axioms expose_cost
 end MIPStar.GapFormal.Image

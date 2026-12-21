@@ -72,9 +72,6 @@ lemma linear_vanish {a b : ℝ} (h : ∀ t : ℝ, 2*t*a + t^2*b ≤ 0) : a = 0 :
   have e : 0 < 2*(1+|b|)+b := by linarith [neg_le_abs b,abs_nonneg b]
   linarith only [mul_pos (sq_pos_of_ne_zero f) e,w]
 
-#print axioms payoff_shift
-#print axioms norm_shift
-#print axioms linear_vanish
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

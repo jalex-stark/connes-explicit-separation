@@ -70,7 +70,5 @@ lemma hashed_mismatch (k : FunctionSet F) (t : B → Seven) :
   · intro c _ ne; simp [Ne.symm ne,pair]
   · simp
 
-#print axioms mismatch
-#print axioms hashed_mismatch
 end Channel
 end MIPStar.GapFormal.ScalePrice

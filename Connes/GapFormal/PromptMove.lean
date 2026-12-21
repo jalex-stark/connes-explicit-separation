@@ -51,7 +51,6 @@ lemma motion :
   exact (smooth_bound c T q).trans (mul_le_mul_of_nonneg_left
     (le_add_of_nonneg_right (lines_nn c T)) (by norm_num [W.s₀]))
 
-#print axioms motion
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

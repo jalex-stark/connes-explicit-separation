@@ -55,7 +55,6 @@ variable [CharP F 2]
 theorem joint (q : Fintype.card F = 2^18) : Joint S₁ :=
   from_motion _ (from_line c S₁ l q (fun a Q k => line_energy c e M l r a Q k))
 
-#print axioms joint
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

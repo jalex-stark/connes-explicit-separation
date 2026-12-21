@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 /-- For fixed preceding outputs every block is linear with a right inverse (sec:freegame). -/
 structure Access (F A X : Type) [Field F] [AddCommGroup A] [Module F A]
     [AddCommGroup X] [Module F X] where
@@ -67,7 +66,4 @@ def pair (b : Access F B Y) : Access F (A × B) (X × Y) where
   back y := by simp only [LinearMap.prodMap_apply,back]
 
 end Access
-#print axioms Access.stable
-#print axioms Access.proj
-#print axioms Access.pair
 end MIPStar.GapFormal.ScalePrice.Feed

@@ -94,8 +94,4 @@ theorem from_last {C : A → ι × κ → ℂ} (g : Tuning f) (sep : Signal.Sepa
   a.detect S P Q hs ha hc hp (a.full_transcript S P Q c h g sep hl) (a.success_bar S P Q c hi)
 
 end Sampler
-#print axioms Sampler.inspections
-#print axioms Sampler.paid_stage
-#print axioms Sampler.full_transcript
-#print axioms Sampler.from_last
 end MIPStar.GapFormal.ScalePrice

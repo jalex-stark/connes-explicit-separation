@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial A]
 
-
 /-- Control the squared changes of the leading gap and remainder by twice the distance (eq:rank). -/
 lemma keep_two (u v : Rank A → ℝ) :
     (spread u-spread v)^2+(rest u-rest v)^2 ≤ 2*dist u v := by
@@ -48,7 +47,6 @@ theorem moment_pair : 2*p.E (fun i => mass (v i)) ≥
   rw [spread_mean,rest_mean]
   linarith only [k]
 
-#print axioms moment_pair
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -66,7 +66,5 @@ theorem drop_bound : mean D K Y s.lost ≤ 9/1000*mean D K Y s.flagged := by
   · simpa only [tag,if_pos k] using s.rare g
   simpa only [tag,if_neg k] using s.rare g
 
-#print axioms drop_bound
 end Rules
-#print axioms mean_sum
 end MIPStar.GapFormal.ScalePrice.First.Stage

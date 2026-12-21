@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Weighted contribution of the six ordered pairs of active modes (sec:intermediate). -/
 def six (f : Mode → Mode → ℝ) :=
   lineRate^2*f .line .line+lineRate*fullRate*(f .line .full+f .full .line)+
@@ -49,6 +48,4 @@ theorem six_E [Fintype Z] (μ : Draw Z) (f : Z → Mode → Mode → ℝ) :
   simp only [six,Draw.add,Draw.scale]
   rw [Draw.flip μ (U Step),Draw.flip μ (U Step)]
 
-#print axioms retain
-#print axioms six_E
 end MIPStar.GapFormal.ScalePrice.First.Slot

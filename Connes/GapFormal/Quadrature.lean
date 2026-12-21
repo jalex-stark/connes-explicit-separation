@@ -113,5 +113,4 @@ theorem entropy_rule [Fintype κ] (s : κ → ℝ) : Nonempty (EntropyRule s) :=
     · simp [hj, f, resolventKernel]
     · simp [p, hj, f, hd, resolventKernel, mul_assoc]
 
-#print axioms entropy_rule
 end MIPStar.GapFormal

@@ -80,7 +80,5 @@ theorem N_square : m.N^2 ≤ m.good := by
   exact pow_le_pow_left₀ ((sq_nonneg _).trans (retain_lower l u)) (retain_cap l u) 2
 
 end Player
-#print axioms Player.W_failure
-#print axioms Player.N_square
 end Grove
 end MIPStar.GapFormal.ScalePrice

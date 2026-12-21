@@ -221,6 +221,4 @@ theorem count : Fintype.card (Words 18 14) = 1007253303539428996 :=
   (row18 14).trans (by decide)
 
 end Adjacent
-#print axioms Adjacent.advance
-#print axioms Adjacent.count
 end MIPStar.GapFormal.ScalePrice.Codes

@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- The second penalty vanishes below its first breakpoint (eq:returnscalar). -/
 lemma second_zero (a : x ≤ 1) : second x = 0 := by
@@ -59,7 +57,6 @@ theorem return_scalar (x : ℝ) :
   · exact return_left h
   · exact (return_right h).trans (le_add_of_nonneg_left p)
 
-#print axioms return_scalar
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

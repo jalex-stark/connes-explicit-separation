@@ -60,6 +60,5 @@ theorem primary_score :
   rw [← (e.lines x).const (N₂ v),← Draw.sub]
   exact Draw.cong _ fun t => mismatch v (M.line w) (N.line t) (e.scalar x) (e.scalar x)
 
-#print axioms primary_score
 end Channel
 end MIPStar.GapFormal.ScalePrice

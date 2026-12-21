@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 omit [Fintype B] in
 /-- Extend a matching of two injective families to a permutation (sec:directions). -/
 lemma partial_perm (j k : B → A) (p : Function.Injective j) (q : Function.Injective k) :
@@ -61,7 +60,6 @@ theorem match_max : ∃ e : Equiv.Perm (A ⊕ B),
   rw [he]
   exact m a j rfl
 
-#print axioms match_max
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

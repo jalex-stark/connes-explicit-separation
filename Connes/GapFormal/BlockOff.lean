@@ -60,7 +60,6 @@ lemma off_bound (P R : Projectors F ι) (c : ∀ i, R.E i*X = X*R.E i) :
   rw [off_sq,HS.diag_sum,← resolve_r R X,← sum_sub_distrib,Finset.mul_sum]
   exact sum_le_sum fun i _ => off_one a (orth P i) (orth R i) (c i)
 
-#print axioms off_bound
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

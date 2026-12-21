@@ -27,7 +27,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 include h e d in
 /-- Bound a double compression onto the missed outcome by the trace cost (eq:blockaux). -/
 lemma corner :
@@ -58,7 +57,6 @@ lemma corner_cost (k : Rule Q h R) (i : F) :
   exact (corner h (orth R i) (orth P i)).trans
     ((square_flip H _ _).le.trans (aux h (orth P i) (orth R i)))
 
-#print axioms corner_cost
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

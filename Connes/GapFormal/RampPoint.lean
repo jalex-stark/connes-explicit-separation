@@ -55,7 +55,6 @@ lemma compare (c : Certificate p q) (b : X ≤ 1) (d : 0 ≤ Y) :
   rw [reward,Matrix.mul_sub,tr_sub]
   linarith only [l,HS.positive_pair o d]
 
-#print axioms compare
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

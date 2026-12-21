@@ -62,6 +62,4 @@ theorem three (d : Focus T ι c) (f : Focus T ι 0) (hb : 0 < b) (hg : 0 ≤ γ)
 
 end Focus
 
-#print axioms Focus.pay
-#print axioms Focus.three
 end MIPStar.GapFormal.ScalePrice

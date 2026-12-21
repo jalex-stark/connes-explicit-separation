@@ -18,7 +18,6 @@ variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq 
 local notation "UI" => Draw.uniform I
 local notation "UJ" => Draw.uniform J
 
-
 /-- Full question and answer expectation (eq:quadratic). -/
 def weigh (f : I → J → (D → A) → (D → B) → ℝ) :=
   (UI).E fun i => (UJ).E fun j => ∑ a, ∑ b, f i j a b * S.corr i j a b
@@ -68,7 +67,4 @@ theorem pass_le (G : Game X Y A B) (x : I → D → X) (y : J → D → Y) (s : 
     rw [if_pos (fun t => h (s t))]
   · split <;> norm_num
 
-#print axioms avg_sample
-#print axioms charge
-#print axioms pass_le
 end MIPStar.GapFormal.Power

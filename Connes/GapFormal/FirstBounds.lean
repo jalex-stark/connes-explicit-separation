@@ -53,7 +53,4 @@ theorem line (l : Wide.Outcome F) (x u : Wide.V F) :
   exact along r e c d p w (z:=Wide.shift x u) (l:=l) (n:=459)
     h ((label l).prop u x) (mark_path _ _ h)
 
-#print axioms small
-#print axioms axis
-#print axioms line
 end MIPStar.GapFormal.ScalePrice.First

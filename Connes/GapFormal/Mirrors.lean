@@ -117,7 +117,4 @@ theorem Synchronous.proj (S : Synchronous Z D) {n : ℕ}
     (i : Fin n) : S.corr (x i) (y i) (a i) (b i) ≠ 0 :=
   fun he => h (prod_eq_zero (mem_univ i) he)
 
-#print axioms Mirrors.co_one
-#print axioms Synchronous.pow
-#print axioms Synchronous.proj
 end MIPStar.GapFormal

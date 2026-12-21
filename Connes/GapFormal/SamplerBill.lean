@@ -20,7 +20,6 @@ variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq 
   [Nonempty X] {t : Tariff} {f : Fees t} {q : ℝ} {hq : 0 ≤ q}
   {V : X → X → D → D → Bool} (S : Exposure (a.menu.game V q hq) f.price ι κ)
 
-
 /-- No compatibility rule rejects two batch prompts (eq:directS). -/
 def Passive (a : Sampler d X R) (V : X → X → D → D → Bool) : Prop :=
   ∀ i x y, (a.atAddr i).batch.w x ≠ 0 → (a.atAddr i).batch.w y ≠ 0 →
@@ -70,8 +69,4 @@ lemma stage_fee :
   simp only [HS.stageBill,Menu.ledger,Menu.tested,E₂,Draw.add,Draw.scale]
 
 end Sampler
-#print axioms Sampler.pilot_loss
-#print axioms Sampler.integrated
-#print axioms Sampler.cross_fee
-#print axioms Sampler.stage_fee
 end MIPStar.GapFormal.ScalePrice

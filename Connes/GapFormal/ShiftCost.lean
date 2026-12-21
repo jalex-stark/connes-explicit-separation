@@ -60,7 +60,5 @@ lemma compressed_nn : 0 ≤ pair v 1 n.compressed := by
   rw [← extra_cost]
   exact Draw.nn _ fun z => sum_nonneg fun a _ => sq_nonnegative _
 
-#print axioms extra_cost
-#print axioms root_drop
 end Grove
 end MIPStar.GapFormal.ScalePrice

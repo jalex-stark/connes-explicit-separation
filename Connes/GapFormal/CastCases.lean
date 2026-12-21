@@ -85,5 +85,4 @@ theorem all_pairs (bl : Blocks L) (br : Blocks R) (good : Accurate L R f g S l r
   · rfl
   · rfl
 
-#print axioms all_pairs
 end MIPStar.GapFormal.ScalePrice.StagePlay

@@ -40,6 +40,4 @@ omit [CharP F 2] [Fintype F] [Algebra (ZMod 2) F] in
 lemma point {f : X → F} (h : Seen a f) : View a (fun x => Slot.singleton (f x)) :=
   (h.view.pair (View.const _)).pair (View.const _)
 
-#print axioms selected
-#print axioms output
 end MIPStar.GapFormal.ScalePrice.Wiring

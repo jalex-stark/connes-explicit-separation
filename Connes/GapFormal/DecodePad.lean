@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 /-- Pad the vector by zeros on the right summand (sec:directions). -/
 def left (B : Type) (u : A → ℝ) : A ⊕ B → ℝ := Sum.elim u (fun _ => 0)
 
@@ -58,7 +57,6 @@ theorem sorted_map :
   rw [p.map_E]
   exact sum_le_sum fun j _ => by rw [pow_two]; exact mul_le_mul_of_nonneg_left (he j) (p.pos j)
 
-#print axioms sorted_map
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

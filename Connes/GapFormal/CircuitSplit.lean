@@ -48,5 +48,4 @@ lemma expand (e : Rate p z) (h : Seen a (fun x => z x 0))
   simp only [pattern_cons u]
   exact ((k (Fin.tail u)).mono hb).children (w (Fin.tail u)) _
 
-#print axioms expand
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -29,7 +29,6 @@ variable {S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
 local notation "G₁" => (gradient S T B V)
 
-
 omit [DecidableEq ι] in
 /-- Interchange the two trace orders under the stated symmetry conditions (eq:cubicgain). -/
 lemma tr_flip {X Y Z : Op ι} (x : Xᴴ = X) (y : Yᴴ = Y) (z : Zᴴ = Z) :
@@ -66,8 +65,6 @@ lemma price_identity (S : Scan F ι) (K : Op ι) :
     show f₀*(1/f₀) = 1 by norm_num [f₀,lam,β],one_smul] at h
   exact h
 
-#print axioms Choice.pair
-#print axioms price_identity
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -55,7 +55,6 @@ theorem integrate {Z : ℝ → Op ι} (m : Path G Z) (φ : ℝ → ℝ)
     (compare (m.pos u) k (m.le u hu.1.le) (m.hard u)))
     (weight_nn (Ioo_subset_Icc_self hu))
 
-#print axioms integrate
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

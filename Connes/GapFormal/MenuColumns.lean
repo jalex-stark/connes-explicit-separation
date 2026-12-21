@@ -52,5 +52,4 @@ lemma pay_rows (u : AKey → BKey → ℝ) :
     Fintype.card_fin,← mul_sum,Nat.cast_one]
   ring
 
-#print axioms pay_rows
 end MIPStar.GapFormal.ScalePrice.Tableau

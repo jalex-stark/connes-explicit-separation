@@ -56,7 +56,4 @@ lemma reflect_group {S : Type} [Fintype S] [DecidableEq S]
   simp only [group,BridgeHybrid.part,reflect,Matrix.mul_sum,Matrix.sum_mul]
   exact sum_congr rfl fun a _ => by split <;> simp
 
-#print axioms reflect
-#print axioms Apart.reflectL
-#print axioms reflect_group
 end MIPStar.GapFormal.ScalePrice.Travel

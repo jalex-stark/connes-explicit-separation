@@ -51,7 +51,5 @@ theorem deduction_trace {X : Op ι} (h : 0 ≤ X) :
   refine (bound_left (deduction m) h).trans_eq ?_
   simp only [Matrix.add_mul,Matrix.smul_mul,tr_add,tr_smul]
 
-#print axioms charge_pos
-#print axioms deduction_trace
 end Grove
 end MIPStar.GapFormal.ScalePrice

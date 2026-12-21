@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 /-- An equality of cardinalities, used also to choose linear coordinate systems (sec:packed). -/
 def Width (F A : Type) [Fintype F] [Fintype A] (n : ℕ) :=
   Fintype.card A = Fintype.card F ^ n
@@ -54,5 +53,4 @@ lemma geo : Width F (Geo F) 721 :=
   (addr.pair addr).pair (weight.pair ((arr 153).pair (arr 69)))
 
 end Width
-#print axioms Width.geo
 end MIPStar.GapFormal.ScalePrice.Feed

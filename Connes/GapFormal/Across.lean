@@ -92,6 +92,4 @@ theorem mismatch : Orth (miss H K) where
 end Across
 end Stack
 
-#print axioms Stack.tensor_across
-#print axioms Stack.Across.mismatch
 end MIPStar.GapFormal.ScalePrice

@@ -63,6 +63,4 @@ lemma signed_total (k : V) : ∑ q, N₂ (signed K J q k *ᵥ v) = N₂ v := by
   simp only [signed_sq]
   exact total (group J Prod.fst) v
 
-#print axioms outside
-#print axioms signed_total
 end MIPStar.GapFormal.ScalePrice.Travel

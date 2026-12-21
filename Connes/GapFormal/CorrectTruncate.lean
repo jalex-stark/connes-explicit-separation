@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Retain exactly the elements with value below or at the threshold (sec:directions). -/
 def trim (S : Finset A) (f : A → ℝ) (z : ℝ) := S.filter fun i => f i ≤ z
 
@@ -53,6 +52,4 @@ lemma trim_size (s : S.Nonempty) (p : ∀ i, 0 ≤ f i) :
   rw [avg_sum s]
   exact k.trans (sum_le_sum_of_subset_of_nonneg sdiff_subset (fun i _ _ => p i))
 
-#print axioms trim_mean
-#print axioms trim_size
 end MIPStar.GapFormal.ScalePrice.Correction

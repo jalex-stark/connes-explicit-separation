@@ -55,7 +55,6 @@ lemma joint_scalar {A B D U V W : ℝ} (p : 0 ≤ A) (q : 0 ≤ B) (a : A ≤ 2*
   have n := mul_le_mul_of_nonneg_left s cv_pos.le
   linarith only [linear_combined a r,m,n]
 
-#print axioms joint_scalar
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

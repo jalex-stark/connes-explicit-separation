@@ -44,5 +44,4 @@ lemma coincide (t o : Bool) (z : Geo F) (v w : Bearing F)
   · simp only [jointReply,read_store,read_short,correct,Bool.not_false]
     rw [(h (by simp) (by simp)).1 rfl]
 
-#print axioms coincide
 end MIPStar.GapFormal.ScalePrice.First.Slot

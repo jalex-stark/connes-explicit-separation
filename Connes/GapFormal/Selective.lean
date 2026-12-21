@@ -127,8 +127,4 @@ theorem pass_mask :
     (∑ b, mass (kept a V q) b) = pass a V q :=
   sum_mass _ (kept_add a V q)
 
-#print axioms pass_failure
-#print axioms loss_failure
-#print axioms kept_mass
-#print axioms pass_mask
 end MIPStar.GapFormal.ScalePrice.Coin

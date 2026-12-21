@@ -9,14 +9,12 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
 
 variable {C X : Type} [AddCommGroup C] [Fintype C] [Fintype X] [Nonempty X]
   (d : Projection F C X)
 variable [Fintype F] [DecidableEq F] [DecidableEq M]
-
 
 /-- Add an affine perturbation with no quadratic coefficients (sec:packed). -/
 def addLinear (l : Aff (Option M) F) : Address M F C :=
@@ -62,6 +60,4 @@ theorem allLetters :
     rw [rand]
     exact (Draw.cong _ (fun i => (linearLaw d i).two t u ne f)).trans (Draw.const ..)
 
-#print axioms plus
-#print axioms allLetters
 end MIPStar.GapFormal.Power

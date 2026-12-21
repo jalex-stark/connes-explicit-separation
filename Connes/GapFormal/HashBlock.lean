@@ -87,7 +87,5 @@ theorem first :
   rw [first_exact]
   exact sub_le_self _ (mul_nonneg (by norm_num [chi]) (sq_nonnegative _))
 
-#print axioms cross
-#print axioms first
 end Leakage
 end MIPStar.GapFormal.ScalePrice

@@ -11,7 +11,6 @@ set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 variable {F G L A B T U ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-
 /-- Charge a one-sided initial discrepancy to the four observed costs (sec:intermediate). -/
 lemma one_tariff {i u c z p a : ℝ} (hz : 0 ≤ z) (hp : 0 ≤ p) (ha : 0 ≤ a)
     (h : √u ≤ √z+√p+√a) (k : i ≤ 5/3*(u+192*c)) :
@@ -47,7 +46,4 @@ lemma pilot_tariff {z x p : ℝ} (hp : 0 ≤ p)
   rw [mul_pow,sq_sqrt hp] at l
   linarith only [hx,l,hp]
 
-#print axioms one_tariff
-#print axioms pair_tariff
-#print axioms pilot_tariff
 end MIPStar.GapFormal.ScalePrice.First.Arc

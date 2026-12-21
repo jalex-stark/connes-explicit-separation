@@ -77,6 +77,4 @@ theorem separation (hc : separationPrice ∈ Set.range price) :
   rw [independent,Draw.product_E,spread,center]
   linarith only [e]
 
-#print axioms independent_mass
-#print axioms separation
 end MIPStar.GapFormal.ScalePrice.Menu

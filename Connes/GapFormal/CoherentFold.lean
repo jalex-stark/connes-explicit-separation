@@ -54,5 +54,4 @@ theorem second_mean (h : 0 ≤ X) (hf : Collision μ f δ) (hg : Collision ν g 
   linarith only [he,hg.diagonal C X hc hd e,
     (hf.product hg hc).omitted C X (mul_nonneg hc hd)]
 
-#print axioms second_mean
 end MIPStar.GapFormal.HS

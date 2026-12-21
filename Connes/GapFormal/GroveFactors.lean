@@ -65,7 +65,5 @@ lemma gram_move :
     (by rw [Matrix.mul_one,← pow_two]; exact m.H_failure)
 
 end Player
-#print axioms Player.gram_E
-#print axioms Player.gram_move
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -74,7 +74,6 @@ def east (p : Pairing F V) : Prompt p (V × V) :=
     (fun _ _ => (pairing p).zero_left _)
     (fun u v => ((pairing p).zero_left _).trans (Bool.xor_self (p.twist.bit u v)).symm)
 
-
 /-- The two commuting representations on the parameterized subspace (sec:freegame). -/
 def bottom (S : Plane p) : Prompt p (V × V) :=
   let α := S.u.toAddMonoidHom
@@ -88,8 +87,4 @@ def bottom (S : Plane p) : Prompt p (V × V) :=
       rw [p.twist.zero_left, Bool.false_xor, Bool.xor_false]
       exact S.compatible v u)
 
-#print axioms top
-#print axioms west
-#print axioms east
-#print axioms bottom
 end MIPStar.GapFormal.ScalePrice.Bell

@@ -66,7 +66,5 @@ lemma one_bump : ∑ j, s.bump j z g a ≤ s.flagged z g a := by
   simp only [bump,if_neg (l _),sum_const_zero]
   exact tag_nn _
 
-#print axioms insured
-#print axioms one_bump
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

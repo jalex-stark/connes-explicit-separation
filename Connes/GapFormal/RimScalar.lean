@@ -48,6 +48,4 @@ lemma unit_price (q : Fintype.card F = 2^18) (x : F) :
   · norm_num [h,phase_zero,Draw.const]
   · rw [units_mean q h]; norm_num
 
-#print axioms units_mean
-#print axioms unit_price
 end MIPStar.GapFormal.ScalePrice.Incidence

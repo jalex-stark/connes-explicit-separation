@@ -63,6 +63,5 @@ theorem along_bound (f : Point F → ℝ) :
   rw [← mul_assoc,inv_mul_cancel₀ s.ne',one_mul] at k
   linarith only [e,k,le_abs_self (Moving.variance (Lns) (along c f))]
 
-#print axioms along_bound
 end Grove
 end MIPStar.GapFormal.ScalePrice

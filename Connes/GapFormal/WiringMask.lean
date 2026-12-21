@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 /-- Pilot classes with the particular prefix stage suppressed (sec:packing). -/
 inductive Kind where
   | line
@@ -57,6 +56,4 @@ def merge (m : Mode) (t : Bool) (s v : Geo F) : Geo F :=
 def shifted (m : Mode) (s : Geo F) (x : F) (u : V F) : Geo F :=
   (s.1,s.2.1,if kind m = .line then s.2.2.1 - x • u else s.2.2.1,s.2.2.2)
 
-#print axioms merge
-#print axioms kinds
 end MIPStar.GapFormal.ScalePrice.Wiring

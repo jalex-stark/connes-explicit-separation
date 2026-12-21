@@ -47,6 +47,4 @@ lemma build (q : Fintype.card F = 2^18) :
   exact (sampler r (switches e) i t k).pair
     (offer r e c i (h.mono l) ((Input.full_free (Fin 460)).get ((data e).has.snd.mono l)) k)
 
-#print axioms offer
-#print axioms build
 end MIPStar.GapFormal.ScalePrice.Wiring

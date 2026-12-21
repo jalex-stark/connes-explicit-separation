@@ -51,6 +51,4 @@ theorem tested (t i j : ℝ) (h : t ∈ Set.Icc (0:ℝ) (1+ε)) :
   field_simp
   ring
 
-#print axioms all_poly
-#print axioms tested
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

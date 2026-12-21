@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 /-- Complement of the squared difference of two projectors (eq:blockaux). -/
 def keepOp (E D : Op ι) := 1-(E-D)^2
 
@@ -73,8 +72,6 @@ lemma keep_right : E * keepOp E D = E*D*E := by
   simpa only [conjTranspose_mul,e.star,d.star,(keep_pos e d).posSemidef.isHermitian.eq,
     Matrix.mul_assoc] using g
 
-#print axioms keep_pos
-#print axioms keep_right
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

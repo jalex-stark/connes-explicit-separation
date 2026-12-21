@@ -69,7 +69,4 @@ lemma extra_sum {S : Finset Survivor} (h : #S = 11) (i : S) :
     ∑ x, extra S i x = 12 := by
   simp only [extra,sum_add_distrib,basic_sum,h,sum_ite_eq,mem_univ,if_true]
 
-#print axioms make
-#print axioms intact
-#print axioms extra_sum
 end MIPStar.GapFormal.ScalePrice.Prism

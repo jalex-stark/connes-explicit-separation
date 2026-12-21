@@ -81,6 +81,4 @@ theorem margins : Origins.Margins a.two a.menu (fun z => a.loc z.1)
     exact (d.sample.bind_E (fun z => (a.loc z).batch) f).symm
 
 end Sampler
-#print axioms Sampler.same_cross
-#print axioms Sampler.margins
 end MIPStar.GapFormal.ScalePrice

@@ -62,7 +62,5 @@ lemma cubic {X : Op ι} {Y : Op κ} (h : 0 ≤ X) (k : 0 ≤ Y) :
     apart_pair,apart_pair,apart_pair] at d
   linarith only [d]
 
-#print axioms flip_pair
-#print axioms cubic
 end Grove
 end MIPStar.GapFormal.ScalePrice

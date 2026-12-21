@@ -63,7 +63,4 @@ lemma step33 :
   simp only [fuse,P.addL] at h
   exact h
 
-#print axioms step32
-#print axioms step31
-#print axioms step33
 end MIPStar.GapFormal.ScalePrice.Tile

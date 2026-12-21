@@ -78,9 +78,6 @@ theorem from_static {K : Op ι} (s : Static S K) :
   rw [← Grid.sub]
   exact j.le.trans e
 
-#print axioms path_total
-#print axioms path_total_regular
-#print axioms from_static
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

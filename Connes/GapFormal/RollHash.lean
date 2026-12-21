@@ -47,5 +47,4 @@ theorem hash (q : Fintype.card F = 2^18) :
   have l : i ≠ j := fun e => k (congrArg f e)
   simp [k,l,Draw.const]
 
-#print axioms hash
 end MIPStar.GapFormal.ScalePrice.First.Stage

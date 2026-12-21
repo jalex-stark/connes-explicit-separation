@@ -53,6 +53,4 @@ lemma spread_eq [CharP F 2] :
     (eval_base f (m i) id).trans (along_E f _)
   simp only [eval_base f _ (fun t => t^2),k,Draw.const,spread,lineVar_eq,Draw.sub]
 
-#print axioms mixed_inner
-#print axioms spread_eq
 end MIPStar.GapFormal.ScalePrice.Correction

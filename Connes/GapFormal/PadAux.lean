@@ -23,7 +23,6 @@ local notation "Dirs" => (Draw.uniform (V F × F))
 local notation "Par" => (Draw.uniform F)
 local notation "All" => (Draw.uniform (Point E))
 
-
 set_option exponentiation.threshold 512
 /-- Unused coordinates completing the padded point space (sec:intermediate). -/
 abbrev Extra (F : Type) := Fin 171 → F
@@ -55,6 +54,4 @@ theorem auxiliary : ∃ (K : Type) (_ : Field K) (h : Fintype K), @Fintype.card 
   exact ⟨GaloisField 2 324,inferInstance,inferInstance,by
     rw [← Nat.card_eq_fintype_card,GaloisField.card _ _ (by decide)]⟩
 
-#print axioms chart
-#print axioms auxiliary
 end MIPStar.GapFormal.ScalePrice.Wide

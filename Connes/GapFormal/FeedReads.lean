@@ -35,5 +35,4 @@ lemma reads : StagePlay.Reads (plan d false) (plan d true)
   simp only [intermediate,Game.pow,First.Slot.game,First.Slot.cell,question,First.Slot.visible_at,
     decide_eq_true_eq,report,funext_iff,Bool.false_eq_true,if_false,if_true]
 
-#print axioms reads
 end MIPStar.GapFormal.ScalePrice.Feed

@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- Linear selector for one binary value (sec:intermediate). -/
 def gate (b : Bit) (x : F) := if b = 0 then 1+x else x
 
@@ -67,6 +66,4 @@ lemma flags_degree (z : F → Wide.V F) (h : ∀ i, Degree 1 (fun t => z t i))
     (a : Addr F) (u : Fin 128) : Degree 28 (fun t => flags r e a (z t) u) :=
   pattern_degree _ (fun t => pointBit r e a (z t)) (bit_degree r e z h a)
 
-#print axioms flags_exact
-#print axioms flags_degree
 end MIPStar.GapFormal.ScalePrice.First

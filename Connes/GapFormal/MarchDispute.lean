@@ -43,6 +43,4 @@ lemma opposite {P : Projectors A ι} (h : Apart M P) :
   simp only [sq_sub,sum_sub_distrib,sum_add_distrib,total,← mul_sum]
   linarith only [d]
 
-#print axioms orthopair
-#print axioms opposite
 end MIPStar.GapFormal.ScalePrice.Travel

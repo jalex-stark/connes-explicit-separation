@@ -90,6 +90,4 @@ theorem motion (w : Coupled p q μ s)
     exact S.fix_z ..
   exact ⟨C,(opposite S p q).motion w f hs hu ht hk hkt hc h₁ h₂ h₃⟩
 
-#print axioms product_eq
-#print axioms motion
 end MIPStar.GapFormal.Moving

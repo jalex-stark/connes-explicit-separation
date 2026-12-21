@@ -81,6 +81,4 @@ lemma postR :
 
 end Geometry
 end Wire
-#print axioms Wire.Geometry.postL
-#print axioms Wire.Geometry.postR
 end MIPStar.GapFormal.ScalePrice

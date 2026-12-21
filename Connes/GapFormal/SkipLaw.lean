@@ -73,6 +73,5 @@ theorem resample (f : Sample n X Y → ℝ) :
   simp only [expect,Finset.mul_sum]
   simpa only [mul_assoc,Finset.mul_sum] using e
 
-#print axioms resample
 end SkipLaw
 end MIPStar.GapFormal.ScalePrice

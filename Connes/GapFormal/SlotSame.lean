@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 variable (d : Control F) {s t : Shared F} {v x : Private F}
 
 /-- Information common to two seeds producing the same visible prompt (sec:intermediate). -/
@@ -63,7 +62,4 @@ lemma aligned (a : play d v.1 = .line) (b : play d w.1 = .full)
   exact ⟨g,m,n,current i l⟩
 
 end Shown
-#print axioms on_screen
-#print axioms Shown.lines
-#print axioms Shown.aligned
 end MIPStar.GapFormal.ScalePrice.First.Slot

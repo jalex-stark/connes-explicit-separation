@@ -98,7 +98,4 @@ lemma smooth_right (Q : Op κ) (s : ℝ) :
     smooth s ((1 : Op ι) ⊗ₖ Q) = (1 : Op ι) ⊗ₖ smooth s Q := by
   simp only [smooth,kronecker_smul,kronecker_add,one_kronecker_one]
 
-#print axioms frame
-#print axioms Frame.tensor
-#print axioms Frame.maps
 end MIPStar.GapFormal.Moving

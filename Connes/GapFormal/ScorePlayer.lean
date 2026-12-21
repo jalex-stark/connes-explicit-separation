@@ -23,7 +23,6 @@ variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 variable (k : A)
 
 /-- The successful effect covers twice the dual minus the identity (eq:score). -/
@@ -60,8 +59,6 @@ lemma resolvent_lower {v : ℝ} (p : 1/2 ≤ v) (q : v ≤ 1) :
       alpha_pos.le)).trans_eq ?_
   exact (sub_eq_iff_eq_add.mp (step_resol S m.good)).symm
 
-#print axioms fallback_bound
-#print axioms resolvent_lower
 end Score
 end Grove
 end MIPStar.GapFormal.ScalePrice

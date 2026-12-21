@@ -49,6 +49,5 @@ theorem four (h : 0 ≤ X) (w : 0 ≤ W) (k : W ≤ (2:ℝ) • X) :
     Matrix.smul_mul,Matrix.smul_mul]
   exact (le_add_of_nonneg_right (sub_nonneg.mpr hv)).trans a
 
-#print axioms four
 end Grove
 end MIPStar.GapFormal.ScalePrice

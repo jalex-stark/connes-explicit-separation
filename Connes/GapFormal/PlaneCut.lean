@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 /-- Record the first coefficients of a univariate polynomial (eq:asym). -/
 def cut (n : ℕ) (p : F[X]) (i : Fin n) := p.coeff i.val
 
@@ -40,6 +39,4 @@ lemma project_diff {r : F → F[X]} {U V A B : F[X][Y]} {y : F}
   simp only [project,row,eval_sub,sub_mul] at h ⊢
   linear_combination h
 
-#print axioms cut_inj
-#print axioms project_deg
 end MIPStar.GapFormal.ScalePrice.Plane

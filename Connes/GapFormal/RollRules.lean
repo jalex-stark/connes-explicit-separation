@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Wide.V F))
 local notation "Par" => (Draw.uniform F)
 local notation "Keys" => (Draw.uniform (Report F))
 
-
 /-- The 153 sum-check stages (prop:correction). -/
 abbrev Step := Fin 153
 /-- The 154 nodes including the initial and terminal claims (prop:correction). -/
@@ -70,5 +69,4 @@ def rules (q : Fintype.card F = 2^18) : Rules F (Wide.Outcome F) where
   degree j z l := degree j r e c d p w l z
   hide j l := hidden j r e c d p w l q
 
-#print axioms rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

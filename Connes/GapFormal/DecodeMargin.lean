@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- Rational upper bound on the incidence correlation (sec:directions). -/
 def radius : ℝ := 8053/1000000
 /-- Chosen slack in the covariance estimate (sec:directions). -/
@@ -50,8 +49,6 @@ lemma root_price (p : Draw A) (f : A → ℝ) (pos : ∀ i, 0 ≤ f i)
   simp only [θ,Grove.h] at hw hδ ⊢
   linarith only [u,hw,hδ]
 
-#print axioms cov_price
-#print axioms root_price
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

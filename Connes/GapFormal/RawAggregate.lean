@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Harmonic Block Real BridgeLift
 /-- Upper bound on collision of distinct raw line reports (eq:blockprice). -/
 def err : ℝ := 18/10000
@@ -82,8 +81,6 @@ theorem funded (r : Travel S) : Funded S := by
     (r B p V k) (cost_bound V p S)
   simpa only [pow_two] using settle_budget m en (drift_nn S B p) t u w
 
-#print axioms budget_bound
-#print axioms funded
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -124,6 +124,4 @@ lemma miss_eraseR [Nonempty Y] (ht : G.total ≠ 0) (hne : j ≠ i)
     split <;> simp [pair]
   rw [← he, ← he, joint_eraseR G ψ ht hm]
 
-#print axioms joint_eraseL
-#print axioms miss_eraseR
 end MIPStar.GapFormal

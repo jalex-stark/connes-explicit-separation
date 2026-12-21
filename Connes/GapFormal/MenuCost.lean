@@ -80,6 +80,4 @@ def inspected [Nonempty D] [Fintype J] (v : m.Valid) (h : m.Typed s) (i : Fin 3)
   variance := h.row v V i
   cost := e.unit v h (rowSigns i).1
 
-#print axioms Estimate.unit
-#print axioms inspected
 end MIPStar.GapFormal.ScalePrice.Menu

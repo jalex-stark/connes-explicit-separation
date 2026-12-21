@@ -96,8 +96,4 @@ lemma plus (X Y : Matrix ι κ ℂ) : sqF (X+Y) = sqF X+sqF Y+2*dot X Y := by
   rw [← flat_sq,← flat_sq,← flat_sq,← flat_dot]
   exact sq_plus (flat X) (flat Y)
 
-#print axioms flat_mul
-#print axioms rect_sq
-#print axioms cs
-#print axioms diff
 end MIPStar.GapFormal.HS

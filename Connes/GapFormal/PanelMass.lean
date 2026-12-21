@@ -84,6 +84,4 @@ theorem raw (h : Prior T.ask S.ask T.report S.report δ) :
     (le_trans arithmetic.le (by norm_num : (4773:ℝ)/65536 ≤ 4900/65536))
   linarith only [a]
 
-#print axioms arithmetic
-#print axioms raw
 end MIPStar.GapFormal.ScalePrice.Panel

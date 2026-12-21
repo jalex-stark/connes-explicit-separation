@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -69,7 +68,6 @@ theorem ordinary_eq (g : H.lines = e.lines)
   rw [Review.across s (G:=fun x l => slotScore S x (H.P x l))]
   simp only [slotScore,m_sum,m_left,ordinary,valueOp,primary,Scan.M,Leakage.avg,g]
 
-#print axioms ordinary_eq
 end Fault
 end Raw
 end Grove

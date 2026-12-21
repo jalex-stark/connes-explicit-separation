@@ -81,8 +81,5 @@ theorem oriented (k : Masks F) (h : k.Fits b) :
   rw [← primary_score]
   exact a
 
-#print axioms turnP
-#print axioms turnJ
-#print axioms oriented
 end Channel
 end MIPStar.GapFormal.ScalePrice

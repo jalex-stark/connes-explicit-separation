@@ -73,6 +73,4 @@ structure Tuning {t : Tariff} (f : Fees t) where
   prefixPrice :
     18*(√f.TK+W.prefixFee*√f.TK+√(1256/1000*W.rootError))^2 ≤ t.TC
 
-#print axioms Tune.bound
-#print axioms W.extra_nn
 end MIPStar.GapFormal.ScalePrice

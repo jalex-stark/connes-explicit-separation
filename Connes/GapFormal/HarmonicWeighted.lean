@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 variable (k : Link a b Q)
 include k
 
@@ -69,7 +68,6 @@ theorem same_bound :
   simp only [diff] at g ⊢
   linarith only [g]
 
-#print axioms same_bound
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

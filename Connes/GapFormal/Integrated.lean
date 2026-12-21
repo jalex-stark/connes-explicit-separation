@@ -78,7 +78,4 @@ theorem integrated_dual (k : J) (T : Op ι) :
     Matrix.mul_sum,Matrix.sum_mul,Matrix.mul_smul,Matrix.smul_mul]
   exact h
 
-#print axioms full_cost
-#print axioms bill_nn
-#print axioms integrated_dual
 end MIPStar.GapFormal.Image

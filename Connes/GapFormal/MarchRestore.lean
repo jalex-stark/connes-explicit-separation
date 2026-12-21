@@ -76,6 +76,4 @@ lemma restore_total (k : V) :
       zero_mulVec,mulVec_zero,zero,ite_self,sum_const_zero]
   simp
 
-#print axioms restore_charge
-#print axioms restore_total
 end MIPStar.GapFormal.ScalePrice.Travel

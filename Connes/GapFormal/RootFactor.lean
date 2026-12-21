@@ -17,7 +17,6 @@ variable {Z H P A B : Type} [Fintype Z] [Fintype H] [Fintype P] [DecidableEq P]
   {μ : Draw Z} {ν : Draw H} {f : Z → P → A} {g : H → P → B} {δ χ : ℝ}
   (C : Projectors P ι) (X : Op ι)
 
-
 omit [Fintype P] [DecidableEq P] [Fintype A] [DecidableEq A] [DecidableEq ι] in
 /-- Root test against an incoming disagreement projector (sec:packed). -/
 def OneHit (μ : Draw Z) (f : Z → P → A) (R : Z → A → Op ι) (T : P → Op ι)
@@ -90,7 +89,4 @@ theorem OneHit.diag_cost {Y : Matrix κ ι ℂ} (p : Polar Y) (ν : Draw H) (g :
   simp only [Draw.const,μ.sum,Finset.mul_sum]
   exact sum_le_sum fun i _ => e i _
 
-#print axioms OneHit.rare
-#print axioms OneHit.off_cost
-#print axioms OneHit.diag_cost
 end MIPStar.GapFormal.HS

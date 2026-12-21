@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -91,9 +90,5 @@ lemma joint : weightAll D Q (difference v) ≤ 2*total v D Q := by
   rw [weightAll,weightAll,weightAll,← sum_add_distrib]
   exact sum_congr rfl fun i _ => separated v _ _ (HS.orth Q i)
 
-#print axioms half_total
-#print axioms first
-#print axioms second
-#print axioms joint
 end Grove
 end MIPStar.GapFormal.ScalePrice

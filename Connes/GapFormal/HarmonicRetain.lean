@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 include a in
 /-- Preserved correlation increases with the positive input (sec:flow). -/
 lemma retained (w : X ≤ Y) {M : Op ι} (m : Mᴴ = M) :
@@ -65,7 +64,6 @@ lemma mismatch_lb (Z : F → Op ι) (hz : ∀ i, 0 ≤ Z i) (gz : ∀ i, Z i ≤
   rw [sum_sub_distrib,← Finset.mul_sum] at r
   linarith only [r]
 
-#print axioms mismatch_lb
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

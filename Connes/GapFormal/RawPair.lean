@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
@@ -78,8 +77,6 @@ theorem along_bound (f : Point F → ι → ℂ) :
   rw [var,s.along_second,s.along_mean,rep]
   linarith only [var_nn (Pts) f]
 
-#print axioms along_second
-#print axioms along_bound
 end Slots
 end Raw
 end Grove

@@ -59,5 +59,4 @@ theorem decode (q : Fintype.card F = 2^18) : Decodes M N := by
   obtain ⟨c⟩ := chart k
   exact c.decode M N q
 
-#print axioms decode
 end MIPStar.GapFormal.ScalePrice.Wide

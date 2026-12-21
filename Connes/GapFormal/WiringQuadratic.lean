@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 open Power (Tail mon tail)
 
 /-- Choose an ordering for an unordered pair of coordinate indices (sec:packing). -/
@@ -46,6 +45,4 @@ lemma regroup (d : Tail Axis F) (x : Axis → F) :
   rw [mon_eq,← mul_assoc]
   simp only [ite_mul,zero_mul,sum_ite_eq,mem_univ,if_true]
 
-#print axioms mon_eq
-#print axioms regroup
 end MIPStar.GapFormal.ScalePrice.Wiring

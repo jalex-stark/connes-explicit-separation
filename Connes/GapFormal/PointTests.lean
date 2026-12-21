@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- A feasible common action minimizes effort at each fixed input (eq:split). -/
 theorem minimizer : ∃ W, Valid W ∧ ∀ V, Valid V → effort S X W ≤ effort S X V := by
   have c : Continuous (fun W : Action F ι => effort S X W) := by
@@ -88,9 +87,6 @@ omit [Nonempty F] in
 lemma part_mass (i : F) : tr (part P X i) = tr (P.E i*X) := by
   rw [part,cycle,P.proj]
 
-#print axioms minimizer
-#print axioms part_sum
-#print axioms part_mass
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

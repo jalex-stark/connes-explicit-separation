@@ -67,7 +67,4 @@ theorem pure_failure {C : A → ι × κ → ℂ} (ha : a.Valid) (hc : a.Centers
     (a.from_pure S ha hc))
 
 end Sampler
-#print axioms Sampler.orth_drift
-#print axioms Sampler.fail_move
-#print axioms Sampler.pure_failure
 end MIPStar.GapFormal.ScalePrice

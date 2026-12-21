@@ -71,7 +71,4 @@ lemma terminal (f : Point F → F) (z : Point F) :
   funext i
   exact dif_neg (Nat.not_le.mpr i.isLt)
 
-#print axioms peel
-#print axioms initial
-#print axioms terminal
 end MIPStar.GapFormal.ScalePrice.SumTest

@@ -66,7 +66,5 @@ theorem second (a : Nine) :
   simp only [compressed,Draw.sum,Draw.scale',e,sum_add_distrib,sum_ite_eq',mem_univ,if_true,
     sum_sq,Finset.mul_sum]
 
-#print axioms compressed
-#print axioms second
 end Leakage
 end MIPStar.GapFormal.ScalePrice

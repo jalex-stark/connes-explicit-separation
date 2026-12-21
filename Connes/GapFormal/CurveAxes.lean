@@ -71,6 +71,4 @@ theorem coordinates {f : Point F → F} (h : Legal f) :
   funext t
   exact congrArg f (patch s z j t)
 
-#print axioms bijective
-#print axioms coordinates
 end MIPStar.GapFormal.ScalePrice.Codes

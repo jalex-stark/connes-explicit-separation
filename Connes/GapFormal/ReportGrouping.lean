@@ -36,6 +36,4 @@ theorem report_eq :
     coarse (flipped (coarse C s)) v = flipped (coarse C (fun x => v (s x))) := by
   rw [← flipped_coarse,grouped]
 
-#print axioms grouped
-#print axioms report_eq
 end MIPStar.GapFormal.HS

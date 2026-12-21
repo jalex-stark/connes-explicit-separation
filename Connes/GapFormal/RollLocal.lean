@@ -63,6 +63,5 @@ theorem out :
   rw [bill_coarse] at h
   exact h
 
-#print axioms out
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

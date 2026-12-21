@@ -86,8 +86,4 @@ theorem Discrete.table [Fintype A] [Fintype B] (h : Discrete G) :
   exact ⟨describe G w (Fintype.equivFin X) (Fintype.equivFin Y)
     (Fintype.equivFin A) (Fintype.equivFin B),rfl,rfl,rfl,rfl,e.co_eq.symm,e.q_eq.symm⟩
 
-#print axioms mapped_avg
-#print axioms Discrete.power
-#print axioms Discrete.mapped_game
-#print axioms Discrete.table
 end MIPStar.GapFormal.Signal

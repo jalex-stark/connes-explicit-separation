@@ -47,8 +47,6 @@ theorem absorb {d e : ℝ} (p : 0 ≤ d) (q : 0 ≤ e) :
   rw [← sub_le_iff_le_add',le_div_iff₀ (sub_pos.mpr hg)]
   linarith only [h]
 
-#print axioms comparison
-#print axioms absorb
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

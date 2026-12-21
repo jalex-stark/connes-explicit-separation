@@ -49,5 +49,4 @@ theorem Collision.prefix_estimate (Y : Matrix κ ι ℂ) {T : ℝ} (ht : 0 ≤ T
   unfold D' at hr hu
   simpa only [hr,hu] using hc
 
-#print axioms Collision.prefix_estimate
 end MIPStar.GapFormal.HS

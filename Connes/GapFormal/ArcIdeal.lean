@@ -36,5 +36,4 @@ theorem ideal_gap (q : Fintype.card F = 2^18) :
   have a := covered _ _ _ _ _ r e c h q
   rwa [Enlarge.len,ideal_grow] at a
 
-#print axioms ideal_gap
 end MIPStar.GapFormal.ScalePrice.First.Arc

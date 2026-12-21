@@ -48,6 +48,4 @@ lemma rank_seen (h : View a u) (k : View a v) :
   refine (determinants r h k).seq (n:=6*(34*4)+5) fun b _ t => ?_
   exact (test r (n:=5) q t).map fun _ _ l => l.congr fun x => by simp [rank]
 
-#print axioms regular
-#print axioms rank_seen
 end MIPStar.GapFormal.ScalePrice.Wiring

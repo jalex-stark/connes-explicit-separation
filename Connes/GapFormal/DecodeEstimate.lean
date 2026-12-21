@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- Translate the moment and rank hypotheses into the scalar comparison (eq:rank). -/
 lemma rank_main (hw : 1-x+gamma*(x-y) ≤ θ) (hy : y ≤ u+c)
     (hu : u ≤ z-b*(b-w)/2) (hz : 2*z ≤ 1+b^2-(1+b)*l)
@@ -36,8 +35,6 @@ lemma incompatible (p : 1-2*θ ≤ x+2*gamma*c) (q : 2*gamma*c ≤ 1003/100000)
   unfold θ at p
   linarith only [p,q,k]
 
-#print axioms rank_main
-#print axioms incompatible
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

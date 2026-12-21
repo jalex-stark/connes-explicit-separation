@@ -65,9 +65,6 @@ lemma trace_pair (b : Fits Q (eig a)) (P : Op ι) :
   rw [Q.trace]
   simp_rw [← Matrix.mul_smul,← Matrix.mul_sum,second_op a b,Matrix.mul_smul,tr_smul]
 
-#print axioms first_op
-#print axioms second_op
-#print axioms trace_pair
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

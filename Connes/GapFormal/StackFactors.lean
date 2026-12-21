@@ -23,7 +23,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -79,8 +78,5 @@ theorem transfer :
     (fun a => sq_nonnegative _) (total_move v M m))).cover (miss_nn v d N m.U)
     (fun a => Cloud.triangle _ _ _)
 
-#print axioms total_move
-#print axioms actual_bad
-#print axioms transfer
 end Grove
 end MIPStar.GapFormal.ScalePrice

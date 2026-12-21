@@ -28,7 +28,6 @@ variable {P T Y : Op ι} (a : 0 ≤ T)
 local notation "First" => (fc a first)
 local notation "Second" => (fc a second)
 
-
 /-- Require the price operator to cover the weighted primary variance (sec:reuse). -/
 def Covers (P : Op ι) := (θ*spend*lam) • C₁ ≤ P
 
@@ -70,8 +69,6 @@ theorem transfer (h : Covers S P) (k : Stopped S T) :
   rw [potential]
   linarith only [e,c,g,m,d]
 
-#print axioms stop_price
-#print axioms transfer
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

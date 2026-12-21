@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw B) (φ : B → A)
 
 /-- The expected indicator of an observed atom is its image probability (sec:directions). -/
@@ -52,7 +51,6 @@ lemma excess_pos : 0 ≤ mass (p.map φ).w - mass p.w := by
   rw [map_mass,← atom_mass p]
   exact sub_nonneg.mpr (p.mono (atom_le p φ))
 
-#print axioms excess_pos
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

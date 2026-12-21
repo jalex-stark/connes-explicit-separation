@@ -22,7 +22,6 @@ variable [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y] [Fintype L] [Fintype 
   {s : T → D} {u : O → D}
   (a : Refill s u x L) (b : Refill s u y R)
 
-
 variable [Fintype O] [Fintype T] [Nonempty A] [Nonempty B] {δ r : ℝ}
 
 include a b in
@@ -64,7 +63,4 @@ theorem averaged (a : ∀ h, Refill (W.see h) (W.rest h) x L)
   dsimp only
   linarith only [l,e]
 
-#print axioms conditional
-#print axioms incident
-#print axioms averaged
 end MIPStar.GapFormal.Power

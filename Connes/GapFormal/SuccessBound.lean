@@ -83,8 +83,5 @@ theorem square : m.Z^2 = m.good + (1/4:ℝ) • m.T₀ := by
   module
 
 end Player
-#print axioms Player.good_cap
-#print axioms Player.measurement
-#print axioms Player.square
 end Grove
 end MIPStar.GapFormal.ScalePrice

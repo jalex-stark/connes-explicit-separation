@@ -70,7 +70,4 @@ lemma diag_sq : N₂ (diag M f *ᵥ v) = ∑ a, (f a)^2 * N₂ (M.E a *ᵥ v) :=
   rw [← ip_self,ip_adj,herm,mulVec_mulVec,diag_mul,diag,sum_mulVec,ip_sum_r]
   simp only [Matrix.smul_mulVec,ip_smul_r,sq_proj,pow_two]
 
-#print axioms diag_mul
-#print axioms total
-#print axioms diag_sq
 end MIPStar.GapFormal.ScalePrice.Travel

@@ -41,6 +41,4 @@ lemma packed_values (v : ∀ i, Stored a (fun x => z x i)) (h : (pair e).Has a p
   refine ((compare r e c v h).pair (grid r k.fst u)).seq (n:=29*4) ?_
   exact fun _ l f => interpolation r e c f.1 (k.mono l) f.2 (t.mono l)
 
-#print axioms interpolation
-#print axioms packed_values
 end MIPStar.GapFormal.ScalePrice.Wiring

@@ -68,8 +68,6 @@ lemma compact_mass (r : ℝ) :
     exact CStarAlgebra.norm_le_norm_of_nonneg_of_le h.1
       ((le_mass h.1).trans (smul_le_smul_of_nonneg_right h.2 zero_le_one))
 
-#print axioms compact_mass
-#print axioms zero_mass
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

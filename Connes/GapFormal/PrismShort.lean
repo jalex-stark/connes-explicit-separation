@@ -60,6 +60,4 @@ theorem shortened_exact (h : #S = 11) : Listings S 1 11 := by
 theorem shortened (h : #S = 11) : Makes S 1 :=
   ⟨11,by decide,shortened_exact h⟩
 
-#print axioms shortened_pair
-#print axioms shortened
 end MIPStar.GapFormal.ScalePrice.Prism

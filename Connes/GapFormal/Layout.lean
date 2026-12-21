@@ -81,8 +81,4 @@ theorem layouts :
     Nonempty (Layout Empty 96 31 16 14 9 3 1) := by
   refine ⟨?_,?_,?_⟩ <;> apply layout_exists <;> norm_num
 
-#print axioms layout_exists
-#print axioms fit
-#print axioms fit_closed
-#print axioms layouts
 end MIPStar.GapFormal.Affine

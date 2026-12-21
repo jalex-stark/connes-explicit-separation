@@ -45,6 +45,4 @@ lemma ask (k : BKey) (h : Joint a u) (g : Ready w false k b v) :
     rw [p]
     exact tag w false j (v:=v) h g
 
-#print axioms bottom
-#print axioms ask
 end MIPStar.GapFormal.ScalePrice.Encoding

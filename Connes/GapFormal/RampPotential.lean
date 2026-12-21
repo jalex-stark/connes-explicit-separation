@@ -77,7 +77,4 @@ lemma slope_cont (c : ContinuousOn f (Icc (0:ℝ) 1)) (pos : 0 < η)
   · have m : u ∈ Icc (0:ℝ) η := ⟨hu.1,le_of_not_ge h⟩
     simp only [potentialSlope,zero u m,potential_zero zero m,mul_zero,add_zero,zero_div]
 
-#print axioms potential_zero
-#print axioms potential_cont
-#print axioms slope_cont
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

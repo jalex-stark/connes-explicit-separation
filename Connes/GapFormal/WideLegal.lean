@@ -41,5 +41,4 @@ theorem correct (q : Fintype.card F = 2^18) (f : FunctionOn F)
   rw [← unchanged (e s hs)] at z
   exact z
 
-#print axioms correct
 end MIPStar.GapFormal.ScalePrice.Wide

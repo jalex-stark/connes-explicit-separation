@@ -53,6 +53,4 @@ lemma enforce (h : Summary l.bank m.bank p) : Nonempty (Agreement l m p) := by
   obtain ⟨d,f,j⟩ := same.mp e
   exact (t _ _).mpr ((s.correct x f).symm.trans (d.trans (r.correct y j.symm)))
 
-#print axioms blank
-#print axioms enforce
 end MIPStar.GapFormal.ScalePrice.Encoding

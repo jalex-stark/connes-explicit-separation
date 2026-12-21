@@ -46,6 +46,5 @@ theorem upper (h : Apart P Q)
   rw [sum_sub_distrib,← Finset.mul_sum,← Finset.mul_sum,paid_sum p P u r Q h,
     debit_sum p P u r Q h]
 
-#print axioms upper
 end Leakage
 end MIPStar.GapFormal.ScalePrice

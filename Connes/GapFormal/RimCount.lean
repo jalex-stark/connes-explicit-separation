@@ -81,6 +81,4 @@ lemma heavy_le {s : Places} (hs : s ∈ pool) :
       mem_filter.mpr ⟨ht,by omega⟩⟩
   exact (card_le_card h).trans (card_biUnion_le.trans (sum_le_sum fun _ _ => part_count hs _))
 
-#print axioms avoid
-#print axioms heavy_le
 end MIPStar.GapFormal.ScalePrice.Incidence

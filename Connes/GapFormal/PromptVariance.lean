@@ -70,7 +70,5 @@ theorem line_motion :
   rw [Stack.flip_sub,meanLine,← mean_diff]
   exact Draw.jensen _ _
 
-#print axioms point_motion
-#print axioms line_motion
 end Grove
 end MIPStar.GapFormal.ScalePrice

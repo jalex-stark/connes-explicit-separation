@@ -57,5 +57,4 @@ lemma three :
   simp only [sum_add_distrib,← mul_sum,← Draw.sum,total,branch,midway] at h
   linarith only [h,charge K J v z,selected K J X v z]
 
-#print axioms three
 end MIPStar.GapFormal.ScalePrice.Travel

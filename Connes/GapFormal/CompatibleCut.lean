@@ -88,5 +88,4 @@ theorem separate_blocks (h : Orth P) (g : Orth Q) (hc : P*Q = Q*P)
   linarith only [matched h g hc he hf ha hb,projected (h.joint g hc) e j hz hr u,
     projected (h.joint g hc) e j hz hr v,split_charge e j (z-u) r,split_charge e j (z-v) r]
 
-#print axioms separate_blocks
 end MIPStar.GapFormal.ScalePrice

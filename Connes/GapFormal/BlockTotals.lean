@@ -71,8 +71,6 @@ theorem rampends : sep h P R Q ≤ 2*full H P R - (1-1/t)*lost H P R := by
     (pinch_left R H i) (pinch_right R H i) k).trans
     (match_lip _ _ h (orth P i) (orth R i) (pinch_right P H i) (pinch_left R H i) k)
 
-#print axioms rampdist
-#print axioms rampends
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

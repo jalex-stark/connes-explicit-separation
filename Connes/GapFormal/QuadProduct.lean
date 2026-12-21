@@ -10,10 +10,8 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
-
 
 variable [DecidableEq M]
 
@@ -72,6 +70,4 @@ theorem product (l k : Aff M F) (x : M → F) :
   rw [expand,ev,ev]
   ring
 
-#print axioms expand
-#print axioms product
 end MIPStar.GapFormal.Power

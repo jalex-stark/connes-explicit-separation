@@ -90,8 +90,4 @@ theorem cross_cost : Funds f.price 1 (1/(t.k*t.TB-1)) (2*t.TB) := by
   exact f.cross.funds.funds ⟨6,rfl⟩
 
 end Fees
-#print axioms Fees.mixture
-#print axioms Fees.lines
-#print axioms Fees.prefix_cost
-#print axioms Fees.cross_cost
 end MIPStar.GapFormal.ScalePrice

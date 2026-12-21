@@ -46,6 +46,4 @@ lemma Seen.store (h : Seen a f) : Can a 1 (fun b => Stored b f) :=
   gate h h (p:=id) (q:=id) (fun i => Formula.entry i) (fun i => Formula.entry i) f
     (fun _ _ => and_self_iff)
 
-#print axioms gate
-#print axioms Seen.store
 end MIPStar.GapFormal.ScalePrice.Circuit

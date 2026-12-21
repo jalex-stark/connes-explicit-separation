@@ -47,5 +47,4 @@ lemma compute (k : Lookup a m) (l : Lookup a n) (h : (shared e).Has a z)
   | triple => exact f.mono l'
   | reply => exact j.mono l'
 
-#print axioms compute
 end MIPStar.GapFormal.ScalePrice.Wiring

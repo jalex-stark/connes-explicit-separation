@@ -80,8 +80,6 @@ theorem save : j.saved ≤ j.P - N := by
     rw [Matrix.mul_sub (1-T) j.saved (j.P-N),Matrix.sub_mul _ _ (1-T),smul_sub]
     abel
 
-#print axioms saved_step
-#print axioms save
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

@@ -130,5 +130,4 @@ theorem comparison : Comparison (game T S G P) := by
   intro x y a b
   simp only [game,Bool.not_eq_true',w]
 
-#print axioms comparison
 end MIPStar.GapFormal.ScalePrice.Tableau

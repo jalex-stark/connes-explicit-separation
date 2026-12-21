@@ -83,7 +83,4 @@ theorem losses (b : Block) : lost b = 0 ∨ lost b = 1 ∨ lost b = 9 := by
   have m := other_loss e
   omega
 
-#print axioms survivor_card
-#print axioms sizes
-#print axioms losses
 end MIPStar.GapFormal.ScalePrice.Prism

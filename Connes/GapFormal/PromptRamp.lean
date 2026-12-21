@@ -70,7 +70,6 @@ theorem from_line : Motion S := by
       (mul_le_mul_of_nonneg_left (add_le_add le_rfl (within_cap S a k))
         (by norm_num [W.s₀]))))
 
-#print axioms from_line
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

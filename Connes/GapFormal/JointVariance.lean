@@ -57,6 +57,5 @@ theorem bothC (h : Valid S R) (g : Valid S J) :
   · have v := blend_valid S R J h g
     exact sub_le_sub le_rfl (view_square S _ v.herm v.remote)
 
-#print axioms bothC
 end Channel
 end MIPStar.GapFormal.ScalePrice

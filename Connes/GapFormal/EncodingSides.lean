@@ -51,7 +51,4 @@ theorem paired (j : AKey) (k : BKey) (h : Ready w true j a u) (g : Ready w false
   | mirror => exact echo w k (u:=u) h g
   | ref i => exact ref w i k (u:=u) h g
 
-#print axioms echo
-#print axioms ref
-#print axioms paired
 end MIPStar.GapFormal.ScalePrice.Encoding

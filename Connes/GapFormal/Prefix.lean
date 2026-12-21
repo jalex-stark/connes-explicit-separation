@@ -59,5 +59,4 @@ theorem prefix_exists [Fintype O] [Fintype F] [Nonempty O] [Nonempty F]
     have hn : head (z v) ∉ Set.range s := by rw [hhead]; exact (e v).1.2
     simp only [dec,if_neg hn,Function.leftInverse_invFun hz v]
 
-#print axioms prefix_exists
 end MIPStar.GapFormal.Affine

@@ -55,9 +55,6 @@ lemma compress_valid {V : Action F ι} (h : Valid V) : Valid (compressAll p V) w
     simpa only [compressAll,Polar.compress,Matrix.mul_sum,Matrix.sum_mul]
       using p.compress_le (h.cap x)
 
-#print axioms co_contract
-#print axioms recover
-#print axioms compress_valid
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

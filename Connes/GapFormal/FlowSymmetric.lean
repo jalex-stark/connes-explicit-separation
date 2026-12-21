@@ -26,7 +26,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 omit [Nonempty F] in
 /-- Expand the Hermitian part of one letter contribution (eq:Euler). -/
 lemma residue_one (v : Valid V) (b : Xᴴ = X) (x : Point F) (l : Line F) (i : F) :
@@ -58,7 +57,6 @@ lemma residue_two (v : Valid V) (b : Xᴴ = X) :
   rw [two_smul]
   abel
 
-#print axioms residue_two
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

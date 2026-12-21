@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
@@ -82,8 +81,6 @@ lemma var_split :
   simp only [var,Draw.sub]
   ring
 
-#print axioms cov_bound
-#print axioms cov_avg
 end Slots
 end Raw
 end Grove

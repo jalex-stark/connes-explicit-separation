@@ -17,7 +17,6 @@ variable {O I J X Y A B ι κ : Type}
 local notation "UX" => Draw.uniform X
 local notation "UY" => Draw.uniform Y
 
-
 /-- The input letter pair is uniform and independent (eq:quadratic). -/
 def Free (G : Game X Y A B) : Prop := ∀ x y, G.μ x y = (UX).w x * (UY).w y
 
@@ -61,7 +60,4 @@ lemma bad_mix (p : Draw I) (q : Draw J) (E : I → A → Op ι) (F : J → B →
   · rw [pair_mix_l]
     simp only [Draw.E,pair_mix_r]
 
-#print axioms Free.pairMean
-#print axioms restore
-#print axioms bad_mix
 end MIPStar.GapFormal.Power

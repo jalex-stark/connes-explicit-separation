@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- The two equations and one legality row. The input cell index may also include earlier cells
 for which no new residuals are charged (sec:packed). -/
 structure Rules (F I T : Type) [Field F] where
@@ -62,7 +61,4 @@ def blank : Rules F I R where
   safe _ _ := Formula.const 0
 
 end Rules
-#print axioms Rules.move
-#print axioms Rules.both_iff
-#print axioms Rules.all_iff
 end MIPStar.GapFormal.ScalePrice.Circuit

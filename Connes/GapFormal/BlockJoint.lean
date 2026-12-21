@@ -68,8 +68,6 @@ theorem from_motion (m : Motion S) : Joint S := by
   rw [← Q.rescale (Ramp.spread S h),← Q.rescale (fun u => energy S (Ramp.total S h u))]
   ring
 
-#print axioms split_spread
-#print axioms from_motion
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

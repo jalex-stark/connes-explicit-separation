@@ -63,9 +63,6 @@ lemma point_energy : Q.normInt (atEnergy S h) ≤ A₀ S H/t := by
     (test_fits S h fit x)).trans_eq ?_
   simp only [A₀,div_eq_mul_inv,Draw.scale']
 
-#print axioms within_cap
-#print axioms within_end
-#print axioms point_energy
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -64,7 +64,5 @@ theorem full_compression :
   conv_lhs => rhs; rw [← pow_succ,pow_succ']
   simp only [Matrix.mul_assoc,le_refl]
 
-#print axioms power_loss
-#print axioms full_compression
 end Grove
 end MIPStar.GapFormal.ScalePrice

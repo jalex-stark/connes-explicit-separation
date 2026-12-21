@@ -51,8 +51,6 @@ theorem joint (g : ∀ t, S.free (Q t)) (m : Masks F) (h : m.Fits b) :
     denominator*S.amount u ≤ numerator*ip u (S.miss b Q *ᵥ u) - 4*N₂ (S.miss b Q *ᵥ u) :=
   (S.floor u b m h).trans (S.ceiling u b Q g)
 
-#print axioms ceiling
-#print axioms joint
 end Scan
 end Leakage
 end MIPStar.GapFormal.ScalePrice

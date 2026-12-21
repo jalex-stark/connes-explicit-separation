@@ -68,5 +68,4 @@ theorem expand_group :
     simp [Ne.symm ha,dot,tr]
   · simp
 
-#print axioms expand_group
 end MIPStar.GapFormal.ScalePrice.First.Stage

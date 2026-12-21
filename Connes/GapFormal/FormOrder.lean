@@ -75,8 +75,5 @@ lemma sq_contr (h : 0 ≤ R) (hu : R ≤ 1) : R^2 ≤ R := by
   rw [Matrix.mul_sub,Matrix.mul_one,← pow_two] at he
   exact sub_nonneg.mp he
 
-#print axioms from_forms
-#print axioms form_le
-#print axioms sq_contr
 end Channel
 end MIPStar.GapFormal.ScalePrice

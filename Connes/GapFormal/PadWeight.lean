@@ -74,8 +74,5 @@ lemma point_zero (x : Point E) (j : E) (h : ∀ i, c.send i ≠ j) :
   rw [point_mean]
   simp only [c.report_zero Q x _ j h,Draw.const]
 
-#print axioms report_weight
-#print axioms point_weight
-#print axioms point_zero
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

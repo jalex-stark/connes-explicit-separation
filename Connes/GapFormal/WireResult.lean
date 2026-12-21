@@ -59,6 +59,4 @@ theorem result (n : Sizes X Y F)
   HasTrial.pack (result_trial e d b n hd hl hb hp hj hr ht S q read h u)
 
 end Protocol
-#print axioms Protocol.result_trial
-#print axioms Protocol.result
 end MIPStar.GapFormal.ScalePrice.Wire

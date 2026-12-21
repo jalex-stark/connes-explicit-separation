@@ -39,7 +39,6 @@ local notation "Par" => (Draw.uniform F)
 variable [DecidableEq F] (e₀ : Geometry F) (N : Instruments F ι)
 local notation "S₁" => (scan e₀ N)
 
-
 omit [Field F] [DecidableEq F] in
 /-- Bound integrated line variance using the harmonic embedding and rare collisions (eq:embed). -/
 lemma line_bound' [DecidableEq B] (C : Projectors A ι)
@@ -81,7 +80,6 @@ theorem motion [CharP F 2] (q : Fintype.card F = 2^18) :
   (overall Q h S₁ c l q).trans (add_le_add
     (sqrt_le_sqrt (line_energy Q h c e₀ N l r k)) le_rfl)
 
-#print axioms motion
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

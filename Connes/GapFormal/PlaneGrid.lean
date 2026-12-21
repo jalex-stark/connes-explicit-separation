@@ -34,7 +34,6 @@ def cuts (r s : F → F[X]) (y : F) := Grove.Decode.miss (r y) (s y)
 /-- Fraction of rows with different polynomial answers (eq:contract). -/
 def rate (r s : F → F[X]) := (μ).E (cuts r s)
 
-
 variable (f g k : Grid F)
 /-- Row discrepancy is nonnegative (eq:contract). -/
 lemma cost_nn (y : F) : 0 ≤ cost f g y := (μ).nn fun _ => miss_nn _ _
@@ -69,5 +68,4 @@ lemma gap_tri : gap f k ≤ gap f g + gap g k := by
   rw [← Draw.add]
   exact (μ).mono (cost_tri f g k)
 
-#print axioms gap_tri
 end MIPStar.GapFormal.ScalePrice.Plane

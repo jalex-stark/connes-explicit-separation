@@ -38,6 +38,4 @@ theorem exists_bundle :
   obtain ⟨f,h⟩ := projection q
   exact ⟨_,_,fits q f h d s⟩
 
-#print axioms fits
-#print axioms exists_bundle
 end MIPStar.GapFormal.ScalePrice.Hash

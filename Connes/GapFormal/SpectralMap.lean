@@ -64,8 +64,5 @@ lemma fc_point (f : ℝ → ℝ) {Y : Op ι} {a : ℝ} (g : Y * X = a • Y) :
     Matrix.mul_add,← Matrix.mul_assoc,Matrix.mul_sub,Matrix.mul_smul,Matrix.mul_one,
     Matrix.mul_smul,Matrix.mul_one,g,sub_self,Matrix.zero_mul,add_zero]
 
-#print axioms fc_id
-#print axioms fc_le
-#print axioms fc_point
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 /-- Numerical margins needed for the two dimension comparisons (eq:asym). -/
 structure Margin (q a b d : ℕ) : Prop where
   short : 2*a+d < q
@@ -36,5 +35,4 @@ lemma vanish {q : ℕ} (h : Margin q a b d) (i : n ≤ a)
   rw [e,mul_zero,nonpos_iff_eq_zero,mul_eq_zero] at g
   exact ⟨e,g.resolve_right t.ne'⟩
 
-#print axioms vanish
 end MIPStar.GapFormal.ScalePrice.Plane

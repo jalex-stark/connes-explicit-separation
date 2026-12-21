@@ -79,7 +79,5 @@ theorem failure_price : fail₂ v m n ≤ res₂ v m n + 106/100*err₂ v m n :=
   unfold fail₂ res₂ err₂
   linarith only [a,b,c,d,orientation v m n]
 
-#print axioms orientation
-#print axioms failure_price
 end Grove
 end MIPStar.GapFormal.ScalePrice

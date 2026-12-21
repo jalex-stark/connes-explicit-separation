@@ -83,8 +83,5 @@ theorem Profile.both :
     simp only [h.indicator,physical_width] at e
     simpa only [push,physical,m.pair,W.total,div_one,integrate,mul_ite,mul_one,mul_zero] using e
 
-#print axioms Profile.typed
-#print axioms Profile.both
 end Menu
-#print axioms physical_width
 end MIPStar.GapFormal.ScalePrice

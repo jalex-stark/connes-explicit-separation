@@ -77,6 +77,4 @@ theorem primitive_order {p q f : ℝ → ℝ} (k : Primitive p q)
   have r := m (left_mem_Icc.mpr zero_le_one) (right_mem_Icc.mpr zero_le_one) zero_le_one
   simpa [W,V,(primitive_calculus k).1,sub_nonneg,potential] using r
 
-#print axioms normalized_cont
-#print axioms primitive_order
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

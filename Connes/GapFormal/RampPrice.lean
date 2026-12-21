@@ -57,8 +57,4 @@ theorem slope_price {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) :
     middle_active upper_active hx
   rwa [show CutoffSlope.price = 123/100 by norm_num [CutoffSlope.price]] at k
 
-#print axioms active_slope
-#print axioms middle_active
-#print axioms upper_active
-#print axioms slope_price
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

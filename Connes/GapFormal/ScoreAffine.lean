@@ -21,7 +21,6 @@ open Fee Bill BridgeLift
 
 variable {X Y : Op ι} (a : 0 ≤ X) (u : X ≤ 1)
 
-
 /-- Supporting affine function at the given prediction quality (eq:score). -/
 def bar (v : ℝ) : ℝ → ℝ :=
   gain v • (1:ℝ → ℝ) + slope v • (id - v • (1:ℝ → ℝ))
@@ -63,7 +62,6 @@ lemma compare {Z : Op ι} (k : Zᴴ = Z)
     rw [Matrix.mul_smul,Matrix.mul_one,Matrix.smul_mul,← pow_two] at g
     exact g.trans (smul_le_smul_of_nonneg_left ((sq_contr a u).trans u) hr)
 
-#print axioms compare
 end Score
 end Grove
 end MIPStar.GapFormal.ScalePrice

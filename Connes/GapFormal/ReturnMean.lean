@@ -68,6 +68,4 @@ theorem Collision.return_mean {T : P → Op ι} {U : Z → A → Op ι}
   intro z
   simpa only [he] using p.return_cost C (f z) (U z) (hu z) (D z)
 
-#print axioms constant_root
-#print axioms Collision.return_mean
 end MIPStar.GapFormal.HS

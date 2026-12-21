@@ -76,5 +76,4 @@ lemma private_gap (h : Prior T.ask S.ask f g δ) (r : V) :
   simp only [← Equiv.coe_addLeft,Wire.uniform_equiv]
   exact (Wire.uniform_equiv (Equiv.addLeft s) (fun k => (U V).E (b s k))).symm
 
-#print axioms private_gap
 end MIPStar.GapFormal.ScalePrice.Passage

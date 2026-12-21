@@ -58,7 +58,4 @@ lemma obs_group (f : A → S) (e : S → Bool) :
     obs (group M f) e = obs M (fun a => e (f a)) :=
   diag_group M f (fun x => sgn (e x))
 
-#print axioms regroup
-#print axioms mul_part
-#print axioms obs_group
 end MIPStar.GapFormal.ScalePrice.Travel

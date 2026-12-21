@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (u : Point F → B → ℝ) (p : Line F → F → B → ℝ)
 
-
 /-- Mean squared distance of incident point and report vectors (sec:directions). -/
 def jointDist := (Lns).E fun w => (Par).E fun t => dist (u (run w t)) (p w t)
 /-- Mean squared mass of the report vectors (sec:directions). -/
@@ -52,7 +51,6 @@ lemma cov_lower : totalVar u p - 2*cov u p ≤ jointDist u p := by
   change _ + (_ - mass (overall p)) - _ ≤ _
   linarith only [group_mass p,i]
 
-#print axioms cov_lower
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

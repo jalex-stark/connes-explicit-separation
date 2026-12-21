@@ -61,7 +61,4 @@ lemma prefix_bound {t : Tariff} {f : Fees t} {x y : ℝ}
     (by norm_num : (0:ℝ) ≤ 18)).trans h
 
 end W
-#print axioms W.scale_bound
-#print axioms W.drift_bound
-#print axioms W.prefix_bound
 end MIPStar.GapFormal.ScalePrice

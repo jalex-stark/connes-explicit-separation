@@ -65,8 +65,5 @@ theorem actual_fail :
     Enlarge.fail m.measurement n.measurement Option.isSome v = fail₂ v m n := by
   rw [Enlarge.fail,stopped,stopped]; rfl
 
-#print axioms charge_opposite
-#print axioms mass_price
-#print axioms actual_fail
 end Grove
 end MIPStar.GapFormal.ScalePrice

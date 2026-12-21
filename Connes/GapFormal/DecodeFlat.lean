@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial A]
 
-
 variable (z : Rank A → ℝ)
 
 /-- Reduce the first entry to the value of the second (eq:rank). -/
@@ -69,8 +68,6 @@ lemma shape_mass (h : Shape z) :
   unfold spread rest
   linarith only [k]
 
-#print axioms flat_desc
-#print axioms shape_mass
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

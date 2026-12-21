@@ -83,5 +83,4 @@ lemma shifted (s k r : V) (c : C) :
   conv_lhs => rhs; rw [show b = _ from backward T X p d s k r]
   simp only [Matrix.mul_assoc]
 
-#print axioms shifted
 end MIPStar.GapFormal.ScalePrice.Passage

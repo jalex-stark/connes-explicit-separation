@@ -51,7 +51,6 @@ lemma trace_pow (h : HasDerivWithinAt G V (Ioi u) u) (n : ℕ) :
       ((n+1:ℕ)*tr (G u ^ n * V)) (Ioi u) u :=
   (trace_d (h.fun_pow' (n+1))).congr_deriv (trace_cycle_sum ..)
 
-#print axioms trace_pow
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

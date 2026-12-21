@@ -11,7 +11,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 /-- Degree in the first variable computed by exchanging variables (lem:planes). -/
 def dx (p : F[X][Y]) := (swap p).natDegree
 /-- Degree in the second variable (lem:planes). -/
@@ -54,7 +53,4 @@ lemma row_degree (p : F[X][Y]) (y : F) : (row p y).natDegree ≤ dx p := by
   rw [row_eq]
   exact natDegree_map_le
 
-#print axioms swap_twice
-#print axioms swap_eval
-#print axioms row_degree
 end MIPStar.GapFormal.ScalePrice.Plane

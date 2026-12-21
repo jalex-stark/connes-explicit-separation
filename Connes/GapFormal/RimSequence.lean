@@ -49,5 +49,4 @@ lemma construct (n : ℕ) (hn : n ≤ 476237004) :
       simp only [a,Nat.cast_succ]
       linarith only [h,b]
 
-#print axioms construct
 end MIPStar.GapFormal.ScalePrice.Incidence

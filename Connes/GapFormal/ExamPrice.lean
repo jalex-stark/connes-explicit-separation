@@ -72,7 +72,4 @@ theorem fifth_price :
   exact Draw.mono _ fun z => S.separation f.sep z.1 z.2
 
 end Sampler
-#print axioms Sampler.shift_price
-#print axioms Sampler.fourth_price
-#print axioms Sampler.fifth_price
 end MIPStar.GapFormal.ScalePrice

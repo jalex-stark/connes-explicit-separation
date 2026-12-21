@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- A correction of zero cost leaves the point function unchanged (sec:directions). -/
 lemma unchanged {f : FunctionOn F} {s : F} (h : err f s = 0) : f = improve f s := by
   have i := avg_zero univ_nonempty (lossAt f s) (fun x => miss_nn _ _)
@@ -45,6 +44,4 @@ theorem collision [CharP F 2] (q : Fintype.card F = 2^18) : Grove.Decode.Collisi
   obtain ⟨g,i⟩ := correct q (mode ρ) k
   exact recover_near ρ g q h i
 
-#print axioms correct
-#print axioms collision
 end MIPStar.GapFormal.ScalePrice.Correction

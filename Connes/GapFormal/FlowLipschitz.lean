@@ -15,14 +15,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- Taking positive parts is monotone and contracts ordered differences (eq:returncost). -/
 lemma max_gap (a : y ≤ x) :
@@ -75,7 +73,6 @@ theorem paired_lip (x y : ℝ) :
   · exact ordered_gap h
   · linarith only [ordered_gap h]
 
-#print axioms paired_lip
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

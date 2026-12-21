@@ -60,7 +60,5 @@ theorem narrow (v : E → ℝ) (h : ∀ j, (∀ i, c.send i ≠ j) → v j = 0) 
   refine sum_subset (subset_univ _) fun j _ k => h j fun i e => ?_
   exact k (mem_image.mpr ⟨i,mem_univ _,e⟩)
 
-#print axioms review
-#print axioms narrow
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

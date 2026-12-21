@@ -61,6 +61,4 @@ lemma fixed (j : Index) (i : Diag) (T : V →ₗ[F] V) (f : A → V) (g : B → 
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (average_sign v M N (cap D P j i T f g)) (by norm_num)
 
-#print axioms cap
-#print axioms fixed
 end MIPStar.GapFormal.ScalePrice.Tile

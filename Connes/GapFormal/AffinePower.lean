@@ -49,7 +49,4 @@ theorem side_finish (hv : 0 ≤ v) (hm : Mirrors (cell T))
   finish (T.win P.code.decode Q.code.decode)
     (inspection_mirrors T hm _ _) (side_qValue P Q T hv price)
 
-#print axioms side_qValue
-#print axioms side_stage
-#print axioms side_finish
 end MIPStar.GapFormal.Affine

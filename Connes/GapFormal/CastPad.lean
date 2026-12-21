@@ -50,8 +50,4 @@ lemma omit_r {h : Prop} [Decidable h] {U₀ V₀ : Op ι}
   by_cases a : h <;> simp [a] at e ⊢
   exact e
 
-#print axioms sqr_eq
-#print axioms extn_eq
-#print axioms omit_l
-#print axioms omit_r
 end MIPStar.GapFormal.ScalePrice.StagePlay

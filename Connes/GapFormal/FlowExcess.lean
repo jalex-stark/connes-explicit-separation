@@ -89,7 +89,6 @@ theorem Choice.excess_bound (a : 0 ≤ T) (g : 0 < u₀) :
     tr (fc a excess * fc a excess * (B*B)) ≤ lam^2*tr (T*gamma S B V) :=
   k.pass a g (excess_pos a) (excess_eq a) (above_orth a) (excess_support a) (above_le a)
 
-#print axioms Choice.excess_bound
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

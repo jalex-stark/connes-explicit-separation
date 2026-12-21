@@ -44,6 +44,5 @@ theorem correction (q : Fintype.card F = 2^18) :
     (fun j => s.per_stage D C K Y j q)
   exact h.trans (add_le_add_right (sqrt_le_sqrt b) _)
 
-#print axioms correction
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

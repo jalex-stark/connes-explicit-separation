@@ -54,5 +54,4 @@ theorem conditional (hd : Balanced d) (j : Index) {a : F} (ha : a ≠ 0)
     norm_num
 
 end Vectors
-#print axioms Vectors.conditional
 end MIPStar.GapFormal.ScalePrice.Incidence

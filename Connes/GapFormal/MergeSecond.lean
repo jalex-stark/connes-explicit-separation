@@ -47,7 +47,5 @@ theorem second_leak (m : Masks B) (a : Nine) :
   simp only [leak,gather_pinched,Draw.sub,Draw.const,second,total]
   ring
 
-#print axioms leak_cap
-#print axioms second_leak
 end Leakage
 end MIPStar.GapFormal.ScalePrice

@@ -28,5 +28,4 @@ lemma reference (s : w.d = switches w.e) (j : Fin 3) : Fits w i (.ref j : Role L
   rw [s]
   exact (f.pull (fun x => p (z x))).mono t
 
-#print axioms reference
 end MIPStar.GapFormal.ScalePrice.Encoding

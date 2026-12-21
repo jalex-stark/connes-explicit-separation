@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable (f : FunctionOn F) (s r : F)
 
 /-- Averaging plane discrepancy over translations recovers directional error (sec:directions). -/
@@ -39,6 +38,4 @@ lemma plane (q : Fintype.card F = 2^18) (x : Point F) {t : ℝ} (p : 0 ≤ t)
   simp only [swapped] at k
   exact k
 
-#print axioms view_dev
-#print axioms plane
 end MIPStar.GapFormal.ScalePrice.Correction

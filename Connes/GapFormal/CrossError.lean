@@ -74,6 +74,4 @@ theorem Coupled.cross_error (h : Coupled p q μ s) (hs : 0 < s) (C : ι → ℂ)
   rw [sub_sub_sub_cancel_right,sub_sub_sub_cancel_right] at h₄
   linarith only [h₁,h₂,h₄]
 
-#print axioms Coupled.ip_upper
-#print axioms Coupled.cross_error
 end MIPStar.GapFormal.Moving

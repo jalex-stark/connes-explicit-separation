@@ -81,5 +81,4 @@ lemma pair_bound (q : Fintype.card F = 2^18) (f : FunctionOn F) (s r : V F)
   rw [Draw.scale',Draw.add,Draw.add,view_gap,view_gap,view_dev,view_dev] at k
   exact k
 
-#print axioms pair_bound
 end MIPStar.GapFormal.ScalePrice.Wide

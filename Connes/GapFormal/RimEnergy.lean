@@ -56,5 +56,4 @@ lemma select (S : Finset Places) (h : S ⊆ pool) (d : 199*pool.card ≤ 200*S.c
   simp only [sum_add_distrib,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,
     mul_one,Nat.cast_ofNat]
 
-#print axioms select
 end MIPStar.GapFormal.ScalePrice.Incidence

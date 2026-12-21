@@ -104,5 +104,4 @@ theorem transition {ρ δ a : ℝ} (ht : G.total ≠ 0)
     potential_step ψ ht hL hR, joint_rows ψ ht hL hR, miss_rows ψ ht e f he hf] at step
   exact step
 
-#print axioms transition
 end MIPStar.GapFormal

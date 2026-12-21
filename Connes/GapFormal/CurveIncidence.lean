@@ -78,7 +78,4 @@ theorem incidence {Ω : Type} [Fintype Ω] {v : Ω → F} (h : Function.Injectiv
   rw [card_image_of_injective _ h] at e
   simpa only [Nat.cast_ofNat] using fraction (fun o => (probe (v o)).hits j) e
 
-#print axioms roots
-#print axioms hit
-#print axioms incidence
 end MIPStar.GapFormal.ScalePrice.Curve

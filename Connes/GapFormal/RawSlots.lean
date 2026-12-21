@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -74,8 +73,6 @@ lemma mass (g : Point F → ℝ) :
 
 end Slots
 
-#print axioms Slots.mass
-#print axioms Slots.diagonal
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

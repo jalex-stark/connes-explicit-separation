@@ -45,6 +45,4 @@ theorem finish (n : Sizes X Y F) (cp : Capacity s E p) (h : b.Recovers s) :
   HasTrial.pack (finish_trial g s E p b n cp h)
 
 end Source
-#print axioms Source.finish_trial
-#print axioms Source.finish
 end MIPStar.GapFormal.ScalePrice.Codes

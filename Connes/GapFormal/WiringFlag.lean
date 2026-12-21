@@ -40,6 +40,4 @@ lemma visit (l : Lookup a (fun x => Slot.play d (p x).1))
   have z := k.mono t
   exact z.fst.pair ((z.snd.fst.fst.pair f.1.view).pair (f.2.pair z.snd.snd.snd.snd))
 
-#print axioms flag_seen
-#print axioms visit
 end MIPStar.GapFormal.ScalePrice.Wiring

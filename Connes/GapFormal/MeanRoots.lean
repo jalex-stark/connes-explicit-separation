@@ -59,7 +59,4 @@ theorem stack_cs {A : Type} [Fintype A] {f g h : T → A → ℝ}
     (fun z => sum_cs (hf z) (hg z) (hu z))
 
 end Draw
-#print axioms sum_triangle
-#print axioms Draw.triangle
-#print axioms Draw.stack_cs
 end MIPStar.GapFormal.Signal

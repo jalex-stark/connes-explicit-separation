@@ -68,8 +68,5 @@ lemma ctr_cost : ∑ d, N₂ (centered V d *ᵥ u) = (1-chi)*N₂ u := by
   rw [← sum_mulVec,V.sum,one_mulVec,Leakage.resolve] at h
   simp only [ctr_apply,h,sub_mul,one_mul]
 
-#print axioms center_cost
-#print axioms cross_gather
-#print axioms ctr_cost
 end Channel
 end MIPStar.GapFormal.ScalePrice

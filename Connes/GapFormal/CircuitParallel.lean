@@ -48,7 +48,4 @@ lemma run (h : Can a n P) (ha : Legal a) :
     Bank.left ..,t _ (Bank.left ..) (Bank.right ..)⟩
 
 end Can
-#print axioms Can.pair
-#print axioms Can.each
-#print axioms Can.run
 end MIPStar.GapFormal.ScalePrice.Circuit

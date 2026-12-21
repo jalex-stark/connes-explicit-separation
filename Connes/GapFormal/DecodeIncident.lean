@@ -23,7 +23,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform (Line F))
 local notation "Par" => (Draw.uniform F)
 
-
 /-- Identity chart for the scalar decoding argument (sec:directions). -/
 def chartId (F : Type) [Field F] : Chart F := LinearEquiv.refl F (Point F)
 
@@ -64,8 +63,6 @@ theorem across_var [CharP F 2] (q : Fintype.card F = 2^18) (g : Line F → ℝ) 
   rw [e]
   exact line_bound _ q _
 
-#print axioms rotate
-#print axioms across_var
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

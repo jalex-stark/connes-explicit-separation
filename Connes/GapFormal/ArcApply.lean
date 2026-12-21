@@ -58,5 +58,4 @@ lemma found (q : Fintype.card F = 2^18) :
   obtain ⟨Q,hq⟩ := Enlarge.realize r' n
   exact ⟨P,Q,suffice l r' u M N hp hq (k u).1 (k u).2⟩
 
-#print axioms found
 end MIPStar.GapFormal.ScalePrice.First.Arc

@@ -67,5 +67,4 @@ theorem first_move (q : Fintype.card F = 2^18)
   refine ⟨T,s,l,(w s hs).trans (sub_le_self _ (by norm_num)),?_⟩
   linarith only [sq_nonneg (error f T),e,h,j,d]
 
-#print axioms first_move
 end MIPStar.GapFormal.ScalePrice.Wide

@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -89,7 +88,4 @@ lemma branch_sum (a : A) (w : Line F) (t : F) :
   rfl
 
 end Grove
-#print axioms Grove.budget_branch
-#print axioms Grove.branch_fixed
-#print axioms Grove.branch_sum
 end MIPStar.GapFormal.ScalePrice

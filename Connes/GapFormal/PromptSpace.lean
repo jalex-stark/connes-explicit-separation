@@ -108,6 +108,4 @@ omit [Fintype F] in
 lemma now (j : Fin 18) (u : Point F) (z : Packet F) : (join j u z).1 j = z.1 j :=
   if_neg (lt_irrefl _)
 
-#print axioms kind
-#print axioms past_join
 end MIPStar.GapFormal.ScalePrice.Wire

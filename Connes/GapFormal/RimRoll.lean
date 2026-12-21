@@ -60,6 +60,4 @@ lemma vanish (j : Index) (i : Diag) {a : F} (ha : a ≠ 0) {x : V}
   exact Split.outside _ _ _ _ ha (fun h => hx (W.expand _ h))
 
 end Vectors
-#print axioms Vectors.special
-#print axioms Vectors.vanish
 end MIPStar.GapFormal.ScalePrice.Incidence

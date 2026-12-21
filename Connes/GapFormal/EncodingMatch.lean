@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F K X Y L : Type} [Field F] {a : Bank F X} {b : Bank F Y}
 
-
 /-- Coordinates available for a single comparison (sec:packed). -/
 abbrev Lane := Fin (3600*65536)
 
@@ -46,7 +45,4 @@ lemma compare (s : Width F A n) (k : n ≤ 3600*65536) (h : View a u) (g : View 
   intro x y
   rw [decide_eq_false_iff_not,not_not,equal,e.injective.eq_iff]
 
-#print axioms Match.flip
-#print axioms trivial_match
-#print axioms compare
 end MIPStar.GapFormal.ScalePrice.Encoding

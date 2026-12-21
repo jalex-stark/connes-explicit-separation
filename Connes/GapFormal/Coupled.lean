@@ -94,7 +94,5 @@ theorem corr (f : X → ι → ℂ) (g : Y → ι → ℂ) {a : ℝ} (ha : 0 < a
   linarith only [h.cov (fun x => (f x i).re) (fun y => (g y i).re) a ha,
     h.cov (fun x => (f x i).im) (fun y => (g y i).im) a ha]
 
-#print axioms swap
-#print axioms corr
 end Coupled
 end MIPStar.GapFormal.Moving

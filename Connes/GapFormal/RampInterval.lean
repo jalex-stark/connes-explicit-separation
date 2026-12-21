@@ -69,6 +69,4 @@ lemma value_knot (h : 0 ≤ y) : radius (knot y) * wave y (knot y) = y^10 := by
   · simp [← a]
   rw [sat a le_rfl,mul_one]
 
-#print axioms section_cost
-#print axioms value_knot
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

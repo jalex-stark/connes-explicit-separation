@@ -49,5 +49,4 @@ def actual (s : Slot.Seed F) (y : Answer F) :=
   let z := Slot.actual r e c d s
   if i then z.2 y else z.1 y
 
-#print axioms routes
 end MIPStar.GapFormal.ScalePrice.Wiring

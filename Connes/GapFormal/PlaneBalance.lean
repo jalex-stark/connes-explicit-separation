@@ -35,6 +35,4 @@ lemma large (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t)
   linarith only [i,j,sq_nonneg (x-u-(y-v)),pow_le_pow_left₀
     (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) p) e 2]
 
-#print axioms balance
-#print axioms large
 end MIPStar.GapFormal.ScalePrice.Plane

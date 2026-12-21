@@ -80,7 +80,4 @@ theorem closed_prices (hn : 0 < n)
     (closed_match P f g old K cmp) hq hu (view_agrees W _ _ (hybridTrial P f g))
     (closed_checks P f g W) hs
 
-#print axioms closed_checks
-#print axioms closed_match
-#print axioms closed_prices
 end MIPStar.GapFormal.Affine

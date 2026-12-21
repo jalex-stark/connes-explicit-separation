@@ -66,6 +66,4 @@ theorem Margins.detection (h : Margins p m l r b) {R Y : ℝ}
   · simpa only [Focus.localMass,focus,full_mid] using h₂
 
 end Origins
-#print axioms Origins.full_mid
-#print axioms Origins.Margins.detection
 end MIPStar.GapFormal.ScalePrice

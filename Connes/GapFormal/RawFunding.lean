@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
@@ -67,8 +66,6 @@ lemma block_price (w : Funded S) (X : Op ι) (h : 0 ≤ X)
   simp only [chargeOp,Matrix.add_mul,Matrix.smul_mul,tr_add,tr_smul]
   linarith only [w X h,f,g]
 
-#print axioms score_price
-#print axioms block_price
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -19,7 +19,6 @@ variable {A ι κ : Type} [Nonempty X] [Fintype A] [Fintype ι] [Fintype κ]
   [DecidableEq ι] [DecidableEq κ] {G : Game X X A A} {t : Tariff} {f : Fees t}
   (S : Exposure G f.price ι κ)
 
-
 /-- Combine scaled rejection and entropy costs for a pair draw (eq:mixroot). -/
 def billed (p : Draw (X × X)) := t.k*E₂ p (Signal.loss S)+E₂ p S.D
 
@@ -81,7 +80,4 @@ theorem Valid.pure {d : LocalTests X} (h : d.Valid) :
     d.pointCost S (d.lineMid S) ≤ d.lineBill S := f.lines.fixed S h.lines
 
 end LocalTests
-#print axioms LocalTests.bills
-#print axioms LocalTests.actual_cost
-#print axioms LocalTests.Valid.pure
 end MIPStar.GapFormal.ScalePrice

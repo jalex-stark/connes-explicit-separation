@@ -46,5 +46,4 @@ lemma enlarge :
   simp only [piece,delta,picked K z u h,sub_self,zero_smul,zero,Draw.const,if_neg h,mul_zero]
   exact le_rfl
 
-#print axioms enlarge
 end MIPStar.GapFormal.ScalePrice.Travel

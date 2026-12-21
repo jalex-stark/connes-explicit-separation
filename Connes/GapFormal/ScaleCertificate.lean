@@ -36,5 +36,4 @@ theorem scale_certificate : Certificate prim slopeP := by
         norm_num [affine,keep,β] at b
         linarith
 
-#print axioms scale_certificate
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

@@ -82,7 +82,4 @@ theorem view_agrees :
   · intro z a b h v
     exact congrFun (view_test W l r T (x:=r3 z) (y:=c3) h).1 (W.charts.geometry.embed z v)
 
-#print axioms refineSquare
-#print axioms view_test
-#print axioms view_agrees
 end MIPStar.GapFormal.Affine

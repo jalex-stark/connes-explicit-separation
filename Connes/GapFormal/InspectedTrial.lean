@@ -79,5 +79,4 @@ theorem Inspected.test [Nonempty X] [Nonempty Y]
   rw [sub_sub_cancel,← mul_div_assoc p.t]
   exact divide h₁ e
 
-#print axioms Inspected.test
 end MIPStar.GapFormal.ScalePrice

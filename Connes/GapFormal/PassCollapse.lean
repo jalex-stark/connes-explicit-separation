@@ -64,6 +64,4 @@ theorem price_le (h : Prior T.ask S.ask f g δ) :
   exact (sqrt_le_sqrt (branch_lower T S f g J L X Y p d e v D h)).trans
     (change T S f g J L X Y _ _)
 
-#print axioms collapse
-#print axioms price_le
 end MIPStar.GapFormal.ScalePrice.Passage

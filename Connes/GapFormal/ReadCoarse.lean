@@ -73,7 +73,4 @@ theorem Polar.return_cost (p : Polar Y) (hr : ∀ a, Orth (R a))
   simp only [← Matrix.mul_assoc]
   exact incoming_change D (coarse C f) Y R hr
 
-#print axioms diagonal_array
-#print axioms change_fine
-#print axioms Polar.return_cost
 end MIPStar.GapFormal.HS

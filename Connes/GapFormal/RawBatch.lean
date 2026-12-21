@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 namespace Fault
 variable (p : Draw A) (P : A → Projectors F ι) (u : ι → ℂ)
 
@@ -67,11 +66,6 @@ lemma debit_sum (h : Apart P Q) :
   rw [Leakage.direct Q _ (debit_block p P u r Q f h)]
   simp only [debit,Draw.mean,penalty,mix,sum_mulVec,smul_mulVec,mulVec_mulVec,term]
 
-#print axioms err_orth
-#print axioms paid_sum
-#print axioms debit_sum
-
-
 /-- Sum out the commuting report to restore the original leakage (eq:jointM). -/
 lemma erase_cost (h : Apart P Q) (g : ∀ b j c, Commute (Q.E b) ((M j).E c)) :
     ∑ b, cost p P (Q.E b *ᵥ u) M = cost p P u M := by
@@ -93,7 +87,6 @@ theorem upper (h : Apart P Q)
   rw [sum_sub_distrib,← Finset.mul_sum,← Finset.mul_sum,paid_sum p P u r Q f h,
     debit_sum p P u r Q f h]
 
-#print axioms upper
 end Fault
 end Raw
 end Grove

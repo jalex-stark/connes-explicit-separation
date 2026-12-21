@@ -69,7 +69,4 @@ lemma valid_inverse (u : κ × ι → ℂ) : (inverse T J X D M R u).Valid := by
   exact ⟨event_nn _ _ _ _,event_nn _ _ _ _,sum_nonneg fun _ _ => event_nn _ _ _ _,
     sum_nonneg fun _ _ => event_nn _ _ _ _⟩
 
-#print axioms Charges.paid
-#print axioms valid_normal
-#print axioms valid_inverse
 end MIPStar.GapFormal.ScalePrice.Panel

@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable (E : Fin (m+1) ↪ F) (u : F → F[X])
 
 /-- Interpolate polynomial rows in the second coordinate (sec:planes). -/
@@ -42,6 +41,4 @@ lemma glue_row (i : Fin (m+1)) : row (glue E u) (E i) = u (E i) := by
     rw [Lagrange.eval_basis_of_ne h (mem_univ _),map_zero,mul_zero]
   · simp
 
-#print axioms glue_deg_x
-#print axioms glue_row
 end MIPStar.GapFormal.ScalePrice.Plane

@@ -25,7 +25,6 @@ variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 variable {X : Op ι} (p : 0 ≤ X) (g : tr X = 1)
 
 include p g in
@@ -51,7 +50,6 @@ theorem spread_le : spread S X ≤ tr (C₁*X) := by
   have c := density_cs p g (fluct_star S x l i)
   simpa only [fluct,Matrix.sub_mul,tr_sub] using c
 
-#print axioms spread_le
 end Score
 end Grove
 end MIPStar.GapFormal.ScalePrice

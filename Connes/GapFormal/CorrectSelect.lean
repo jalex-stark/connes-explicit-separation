@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable [Fintype A] [Nonempty A] (e : A → ℝ)
 
 /-- Choose at least 13108 directions with a uniform margin and controlled mean error
@@ -39,5 +38,4 @@ theorem select (q : Fintype.card A = 2^18) (p : ∀ i, 0 ≤ e i)
   · rw [← step_square i]
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast z) (sq_nonneg _)
 
-#print axioms select
 end MIPStar.GapFormal.ScalePrice.Correction

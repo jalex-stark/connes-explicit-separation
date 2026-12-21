@@ -42,6 +42,4 @@ lemma grid {z u : X → V F} (h : View a u) (k : View a z) :
   exact v.seq fun _ _ l => product r (n:=152) (z:=fun i x => 1+(t i x)^3)
     (fun i => (Seen.const _).add (l i).cube)
 
-#print axioms product
-#print axioms grid
 end MIPStar.GapFormal.ScalePrice.Wiring

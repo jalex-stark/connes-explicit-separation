@@ -15,7 +15,6 @@ variable {F X I : Type} [Field F] {a b : Bank F X}
 open Module (Dual)
 open Wiring (Kind kind)
 
-
 /-- Geometry and padding in the local reference block (sec:packing). -/
 abbrev Local (F : Type) := Geo F × Fill F
 
@@ -48,6 +47,4 @@ lemma split (m : Mode) (t : Bool) (u : V F) (l : Dual F (Local F)) (z : Local F)
     zero_add,add_zero,smul_zero]
   rw [map_smul]
 
-#print axioms pivots
-#print axioms split
 end MIPStar.GapFormal.ScalePrice.Reference

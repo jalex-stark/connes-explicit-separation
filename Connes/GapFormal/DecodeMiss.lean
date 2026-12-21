@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 /-- Indicator of a mismatch between two values (sec:directions). -/
 def miss {X : Type} (x y : X) : ℝ := if x = y then 0 else 1
 
@@ -61,8 +60,6 @@ lemma two_classes (p : Draw A) (j : A) :
   rw [atom_mass,p.add,p.const,p.scale',atom_self] at u
   linarith only [u]
 
-#print axioms miss_tri
-#print axioms two_classes
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

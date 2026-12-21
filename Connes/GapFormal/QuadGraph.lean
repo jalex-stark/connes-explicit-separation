@@ -9,10 +9,8 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
-
 
 /-- Position of the grid, separating its last coordinate (eq:quadratic). -/
 abbrev Site (M F : Type) := (M → F) × F
@@ -67,7 +65,4 @@ theorem outside_count : Fintype.card (Other M F) =
     Fintype.card F ^ Fintype.card M * (Fintype.card F - 1) := by
   rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_units]
 
-#print axioms inspect
-#print axioms plane_eq
-#print axioms outside_count
 end MIPStar.GapFormal.Power

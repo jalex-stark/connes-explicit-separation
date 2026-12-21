@@ -23,7 +23,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 variable {x y : ℝ} (L R U : Op ι)
 omit [DecidableEq ι] in
 /-- Bound one spectral contribution including both zero eigenvalue cases (eq:deduct). -/
@@ -52,7 +51,6 @@ lemma entry (p : 0 ≤ x) (q : 0 ≤ y) (m : x = 0 → L = 0) (n : y = 0 → R =
   rw [rate_gap a b,mul_assoc,← f,diff]
   linarith only [c]
 
-#print axioms entry
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

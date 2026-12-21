@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable (f : Point F → ℝ) (s : F)
 
 /-- Average along the line with a given slope and intercept (sec:directions). -/
@@ -45,6 +44,4 @@ lemma project : (Pts).E (fun x => f x*along f s x) =
   rw [pow_two]
   rfl
 
-#print axioms base_E
-#print axioms project
 end MIPStar.GapFormal.ScalePrice.Correction

@@ -64,6 +64,4 @@ lemma axis {d : Diag → F} (h : Balanced d) {a : F} (ha : a ≠ 0) :
   · simp only [fun x => (m x).2,Draw.sub,Draw.scale,Draw.const]
     linarith only [min_count h ha 1]
 
-#print axioms axis
-#print axioms average_abs
 end MIPStar.GapFormal.ScalePrice.Incidence

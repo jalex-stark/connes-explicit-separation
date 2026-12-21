@@ -22,7 +22,6 @@ variable [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y] [Fintype L] [Fintype 
   {s : T → D} {u : O → D}
   (a : Refill s u x L) (b : Refill s u y R)
 
-
 /-- One pair of centers and a random shift for each player (eq:quadratic). -/
 def fiber (G : Game X Y A B) (i : I) (j : J) (f : (D → Bool) → ℝ) :=
   prob a.p b.p S.ψ (fun l => S.alice (a.go i l)) (fun r => S.bob (b.go j r))
@@ -65,6 +64,4 @@ theorem fiber_charge (g : Free G) (cmp : Comparison G)
   simp only [fiber,ok,ite_mul,one_mul,zero_mul]
   exact z
 
-#print axioms restore_play
-#print axioms fiber_charge
 end MIPStar.GapFormal.Power

@@ -80,7 +80,4 @@ theorem visible {c : Codec widths (Prompt X Y F) (Reply F)}
   exact decide_eq_true ⟨e.respects g.1 (h _ _) (h _ _),e.respects g.2 (h _ _) (h _ _)⟩
 
 end Protocol
-#print axioms Protocol.compares
-#print axioms Protocol.visible
-#print axioms Protocol.pilot
 end MIPStar.GapFormal.ScalePrice.Wire

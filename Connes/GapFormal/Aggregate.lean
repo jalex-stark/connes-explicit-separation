@@ -98,6 +98,4 @@ theorem Opposite.motion (h : Opposite L R) (w : Coupled p q μ s)
     (h.aggregate w hz hs (by linarith) (by linarith) hk ha hb he)
     u (covered L R w hs.le Z) (total_nn L R),v⟩
 
-#print axioms Opposite.leak_sum
-#print axioms Opposite.motion
 end MIPStar.GapFormal.Moving

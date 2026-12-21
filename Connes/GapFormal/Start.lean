@@ -118,10 +118,5 @@ theorem first (G : Game X Y A B) (ht : G.total ≠ 0) (hval : G.qValue ≤ 1 - (
   have h := subspace_power p.code q.code T G ht (by positivity) hval hc
   exact h.trans_lt (arithmetic (price_nn _ _ _ _) (price_bound G p q))
 
-#print axioms count
-#print axioms answer_count
-#print axioms exists_encoding
-#print axioms arithmetic
-#print axioms first
 end Start
 end MIPStar.GapFormal.Affine

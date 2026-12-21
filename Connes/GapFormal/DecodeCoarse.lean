@@ -23,7 +23,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform (Line F))
 local notation "Par" => (Draw.uniform F)
 
-
 variable [CharP F 2] (q : Fintype.card F = 2^18)
 include q
 
@@ -59,7 +58,6 @@ theorem coarse (u : Point F → B → ℝ) (g : Line F → B → ℝ) :
   simp only [inner,fluct,meanV,mass,Draw.sum]
   exact k
 
-#print axioms coarse
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

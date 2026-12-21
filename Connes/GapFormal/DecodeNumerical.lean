@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 variable (q : Fintype.card F = 2^18) (h : tariff ρ ≤ θ)
 include q h
 
@@ -52,8 +51,6 @@ theorem signed_small (k : (Lns).E (ss ρ) ≤ limit) :
   · exact fun i => alt2 (Par) readAt (mode ρ ∘ run i) (ρ i) Grove.h_pos.le (small_collision q)
   · exact fun i => alt1 (Par) readAt (mode ρ ∘ run i) (ρ i)
 
-#print axioms cov_paid
-#print axioms signed_small
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

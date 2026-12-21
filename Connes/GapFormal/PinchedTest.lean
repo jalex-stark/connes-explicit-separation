@@ -70,8 +70,5 @@ theorem leak_nn : 0 ≤ leak P M u := sub_nonneg.mpr (povm_cap (pinched P M) u)
 lemma total : ∑ d, (HS.pinch P (M.E d) *ᵥ u) = u := by
   rw [← sum_mulVec,pinch_sum,M.sum_eq_one,HS.pinch_one,one_mulVec]
 
-#print axioms resolve
-#print axioms povm_cap
-#print axioms leak_nn
 end Leakage
 end MIPStar.GapFormal.ScalePrice

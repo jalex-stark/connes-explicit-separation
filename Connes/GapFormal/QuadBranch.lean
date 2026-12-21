@@ -22,7 +22,6 @@ variable [Fintype O] [DecidableEq X] [DecidableEq Y] [DecidableEq ι] [Decidable
   (L : Letters.Lifted h S e) (R : Letters.Lifted k T f) (v : ι × κ → ℂ)
   {δ r : ℝ}
 
-
 /-- Exact bad mass at one outside position, prior to summing over the summaries (eq:quadratic). -/
 def bad (G : Game X Y A B) (p : Draw I) (q : Draw J) (z : O → I → X)
     (w : O → J → Y) (v : ι × κ → ℂ) (e : O → I → A → Op ι) (f : O → J → B → Op κ)
@@ -58,5 +57,4 @@ theorem branch (g : Free G) (ht : G.total ≠ 0) (hq : G.qValue ≤ 1-δ)
     sq_factor,g.pairMean,L.mean,R.mean] at H
   exact H
 
-#print axioms branch
 end MIPStar.GapFormal.Power

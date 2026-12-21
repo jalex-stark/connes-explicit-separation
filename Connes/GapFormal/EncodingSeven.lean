@@ -65,6 +65,4 @@ lemma safe {s : Record F → Record F} {l r : Record F → Trio F}
   · exact a i c
   · exact b j c
 
-#print axioms same
-#print axioms safe
 end MIPStar.GapFormal.ScalePrice.Encoding

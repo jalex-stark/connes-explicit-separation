@@ -91,7 +91,4 @@ theorem Rate.fixed (h : Rate price t k 0 s T) (w : Coupled p q μ s) :
   rw [μ.add,μ.scale] at e
   exact e.trans (add_le_add_right h' _)
 
-#print axioms Funds.use
-#print axioms Rate.apply
-#print axioms Rate.fixed
 end MIPStar.GapFormal.Moving

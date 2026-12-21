@@ -74,8 +74,4 @@ theorem inspection_comparison [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] 
   intro i j a b
   simp only [freeGame, Trial.win, decide_eq_true_eq, hex, and_true, funext_iff]
 
-#print axioms agree_of_projective
-#print axioms ticket_mirrors
-#print axioms inspection_mirrors
-#print axioms inspection_comparison
 end MIPStar.GapFormal

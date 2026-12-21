@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw A) (b l w s e : A → ℝ)
 
 /-- Evaluate the expression on the means and second moments of the line variables
@@ -47,7 +46,6 @@ theorem average_signed (bp : ∀ i, 0 ≤ b i) (lp : ∀ i, 0 ≤ l i) (ep : ∀
     rw [p.add] at f
     exact direct r lm (f.trans (add_le_add_left hs _)) (sub_nonneg.mp (variance_pos p b)) j
 
-#print axioms average_signed
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

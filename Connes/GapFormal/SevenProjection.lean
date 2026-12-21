@@ -60,7 +60,4 @@ lemma uniform (f : K F →+ Bits) (hf : Function.Surjective f)
     (Draw.uniform (K F)).E (fun x => v (f x)) = (Draw.uniform Bits).E v :=
   Lists.push f (map_add f) hf v
 
-#print axioms projection
-#print axioms coin
-#print axioms uniform
 end MIPStar.GapFormal.ScalePrice.Hash

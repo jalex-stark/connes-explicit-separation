@@ -70,7 +70,6 @@ lemma score_total :
   unfold gain cv powerRatio t β
   ring
 
-#print axioms score_total
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

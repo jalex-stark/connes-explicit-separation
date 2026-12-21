@@ -79,8 +79,6 @@ lemma discrepancy :
   unfold lineLoss
   exact (Lns).cong fun w => Block.centered (Par) (onLine c T w)
 
-#print axioms sums
-#print axioms discrepancy
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

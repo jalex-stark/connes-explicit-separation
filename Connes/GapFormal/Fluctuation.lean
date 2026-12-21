@@ -80,7 +80,5 @@ theorem fluctuate (h : 0 ≤ X) :
   rw [← geo_trace,L_trace]
   linarith only [g]
 
-#print axioms fluct_cap
-#print axioms fluctuate
 end Grove
 end MIPStar.GapFormal.ScalePrice

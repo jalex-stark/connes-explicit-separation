@@ -51,7 +51,6 @@ theorem Choice.price (a : 0 ≤ T) (g : 0 < u₀) (h : 0 ≤ K) :
     Matrix.mul_smul,tr_sub,tr_smul,f₀]
   linarith only [e,mul_le_mul_of_nonneg_left l lam_pos.le]
 
-#print axioms Choice.price
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

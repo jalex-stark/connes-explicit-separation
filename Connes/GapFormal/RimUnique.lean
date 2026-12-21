@@ -14,8 +14,6 @@ local notation "U" => Draw.uniform
 open Connes.Dinur.BridgeFourier (phase phase_zero phase_one phase_sum
   phase_sub bsign exists_coordinate)
 
-
-
 variable {I : Type} [DecidableEq I] {w : I → V} {s t : Finset I} {x : V}
 
 /-- Representation by a linear combination supported on a finite index set (sec:incidence). -/
@@ -57,6 +55,4 @@ lemma other_index {j : I} (h : j ∈ s) (g : expansion F w s x)
   exact ⟨a j,(sum_eq_single_of_mem j h (f:=fun i => a i • w i)
     (fun i hi hn => by simp only [e i hi hn,zero_smul])).symm.trans ha⟩
 
-#print axioms forced
-#print axioms other_index
 end MIPStar.GapFormal.ScalePrice.Incidence

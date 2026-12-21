@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 /-- Spectral functions preserve an intertwining relation (sec:flow). -/
 lemma intertwine (T : Op ι) (g : T*Y = X*T) (f : ℝ → ℝ) :
     T * fc b f = fc a f * T := by
@@ -68,8 +67,6 @@ lemma slice_support (i : F) (u : ℝ) :
     P.E i*slice Q h P i u = slice Q h P i u := by
   rw [slice_eq,← Matrix.mul_assoc,sample_comm,Matrix.mul_assoc,P.proj]
 
-#print axioms slice_eq
-#print axioms sum_slice
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

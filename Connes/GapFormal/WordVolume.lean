@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -83,8 +82,5 @@ theorem transfer_price (hj : 0 < j) :
   exact (word_transfer v m n j hj).trans (pow_le_pow_left₀ (by positivity)
     (add_le_add (sqrt_le_sqrt (distance_cap v M N j)) le_rfl) _)
 
-#print axioms loss_one
-#print axioms slack_nn
-#print axioms transfer_price
 end Grove
 end MIPStar.GapFormal.ScalePrice

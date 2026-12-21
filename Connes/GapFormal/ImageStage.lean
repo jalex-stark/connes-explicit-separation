@@ -60,6 +60,4 @@ theorem full_right :
     exact (S.separation b.sep x y).trans (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_left (mul_nonneg t.pos.1.le (event_nn _ _ _ _))) (by norm_num))
 
-#print axioms full_left
-#print axioms full_right
 end MIPStar.GapFormal.HS

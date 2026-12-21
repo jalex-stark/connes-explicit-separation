@@ -75,7 +75,4 @@ lemma weight_nn (h : u ∈ Icc (0:ℝ) 1) : 0 ≤ volumeWeight u :=
   div_nonneg (mul_nonneg (by norm_num) (pow_nonneg (sub_nonneg.mpr h.2) _))
     (pow_nonneg h.1 _)
 
-#print axioms unsat
-#print axioms sat
-#print axioms wave_le
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

@@ -39,5 +39,4 @@ theorem front (b : G → A → Prop) :
   simpa only [← Matrix.mul_assoc,R,resolve_selected,tag,ite_mul,one_mul,zero_mul,
     decide_eq_true_eq] using m
 
-#print axioms front
 end MIPStar.GapFormal.ScalePrice.First.Stage

@@ -71,6 +71,4 @@ theorem common :
 
 end Addresses
 end Decoder
-#print axioms Decoder.Addresses.loss_bound
-#print axioms Decoder.Addresses.common
 end MIPStar.GapFormal.ScalePrice

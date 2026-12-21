@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 4096
 variable {F I J : Type} [Field F] {n m : ℕ}
 open SumTest
 
-
 namespace SumTest.Degree
 variable [DecidableEq I]
 
@@ -55,6 +54,5 @@ theorem substitute [Fintype I] (h : axes n f) (x : F → I → F)
   simpa only [card_univ] using substitute_aux E h univ x g
     (fun i hi => False.elim (hi (mem_univ _)))
 
-#print axioms substitute
 end SumTest.Degree
 end MIPStar.GapFormal.ScalePrice

@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Keep K fixed at the starting size while trimming and correcting (sec:directions). -/
 structure Stable (f : FunctionOn F) (K : ℝ) (g : FunctionOn F) (S : Finset F) : Prop where
   initial : 13108 ≤ K
@@ -46,6 +45,4 @@ lemma Stable.start [CharP F 2] (q : Fintype.card F = 2^18) (h : (Par).E (err f) 
   unfold Plane.cutoff at i
   linarith only [i,k]
 
-#print axioms Stable.start
-#print axioms Stable.trimmed
 end MIPStar.GapFormal.ScalePrice.Correction

@@ -83,7 +83,4 @@ lemma offset_price (hp : p ∈ Set.Ioc (0:ℝ) 1) :
   simp only [Pi.mul_apply,entry,value,div_eq_mul_inv]
   ring
 
-#print axioms weight_pos
-#print axioms offset_cross
-#print axioms offset_price
 end MIPStar.GapFormal.Image

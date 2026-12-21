@@ -34,6 +34,4 @@ theorem ticket_product_start :
   rw [(table_values _ _).1,(table_values _ _).2]
   exact ⟨k.1,k.2.trans ticket_start_rate⟩
 
-#print axioms ticket_start_rate
-#print axioms ticket_product_start
 end MIPStar.GapFormal

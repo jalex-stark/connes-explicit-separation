@@ -136,5 +136,4 @@ lemma layer_antitone {f : Finset (Fin n) → ℝ} (hf : Antitone f) (hn : ∀ T,
     simp only [layer, he, sum_empty, zero_div]
     exact div_nonneg (sum_nonneg fun T _ => hn T) (Nat.cast_nonneg _)
 
-#print axioms layer_drop
 end MIPStar.GapFormal

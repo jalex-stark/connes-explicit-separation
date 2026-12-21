@@ -36,7 +36,6 @@ lemma cut_bound (c : HS.Collision p f Grove.h)
   simp_rw [← two_draws p (fun i => test a (HS.coarse P (f i)) _),Grid.norm_draw]
   exact p.mono fun i => p.mono fun j => lipschitz _ _ (k i j)
 
-#print axioms cut_bound
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

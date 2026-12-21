@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 variable {F A X J : Type} [Field F] [AddCommGroup A] [Module F A] (p : Plan F X A)
 
 /-- Apply a family of linear maps coordinatewise (sec:freegame). -/
@@ -44,6 +43,4 @@ def copies (J : Type) : Plan F (J → X) (J → A) where
 lemma many (h : Bell.Blocks p) (J : Type) : Bell.Blocks (copies p J) :=
   fun i k => funext fun j => h i (k j)
 
-#print axioms copies
-#print axioms many
 end MIPStar.GapFormal.ScalePrice.Feed

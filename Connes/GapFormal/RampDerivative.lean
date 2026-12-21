@@ -67,7 +67,4 @@ lemma dw (h : 0 ≤ y) (p : 0 < u) (r : u < 1) :
   rw [sub_zero]
   exact (du h p r (lt_of_not_ge a)).hasDerivWithinAt
 
-#print axioms dr
-#print axioms rs
-#print axioms dw
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

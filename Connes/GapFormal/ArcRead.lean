@@ -56,5 +56,4 @@ theorem single (p : Packet F) (d e : Bearing F) :
   · exact post u P _ _ _ (fun l => read l p.1) (readAt e.2) (h p.1)
   · exact post u _ _ _ _ (readAt d.2) (readAt e.2) (h p.1)
 
-#print axioms single
 end MIPStar.GapFormal.ScalePrice.First.Arc

@@ -56,6 +56,4 @@ lemma shifted_apart (e : Apart J L) (h : Apart J Y) (p : Apart X L)
   have b := (d.symm.reflectL (fun u => S.scheme.mark (S.ask s) u l) r.symm).symm
   exact (b.coarsen T.old S.old).coarsen (f s) (g s)
 
-#print axioms endpoint
-#print axioms shifted_apart
 end MIPStar.GapFormal.ScalePrice.Passage

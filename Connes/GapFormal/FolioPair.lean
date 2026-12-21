@@ -86,9 +86,5 @@ theorem both (u w : V) (a : (V × V)) :
   P.joint.eigen (pairing p) (u,w) a
 
 end Prompt
-#print axioms pairing_inj
-#print axioms Prompt.fst
-#print axioms Prompt.snd
-#print axioms Prompt.both
 
 end MIPStar.GapFormal.ScalePrice.Bell

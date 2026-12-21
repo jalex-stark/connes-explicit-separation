@@ -44,7 +44,4 @@ lemma shifted_erase [Nonempty Y] (ht : G.total ≠ 0) (ne : j ≠ i)
     simp only [L,update_of_ne ne,h z x y y']
   simpa only [shifted,joint,L,pair_smul_l] using joint_eraseR G ψ ht hl N
 
-#print axioms shifted_rows
-#print axioms shifted_first
-#print axioms shifted_erase
 end MIPStar.GapFormal.Signal

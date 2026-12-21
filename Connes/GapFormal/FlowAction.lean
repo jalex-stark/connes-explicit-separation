@@ -74,8 +74,6 @@ theorem compact_actions :
     rw [show C = _ from rfl,Metric.mem_closedBall,dist_zero_right]
     exact CStarAlgebra.norm_le_norm_of_nonneg_of_le (h.pos x a) (h.le x a)
 
-#print axioms compact_actions
-#print axioms Valid.square
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

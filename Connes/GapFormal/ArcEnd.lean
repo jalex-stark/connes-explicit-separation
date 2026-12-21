@@ -61,6 +61,4 @@ theorem clash_rev :
   refine Draw.cong _ fun d => Draw.cong _ fun e => ?_
   exact rev u (M (through x d)) (N (through x e)) ok ok (readAt d.2) (readAt e.2)
 
-#print axioms finish
-#print axioms clash_rev
 end MIPStar.GapFormal.ScalePrice.First.Arc

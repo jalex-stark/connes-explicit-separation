@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw B) (φ : B → A) (a : A) {r : ℝ}
 
 /-- Charge the excess mass within one fiber to the full collision excess (sec:directions). -/
@@ -50,8 +49,6 @@ lemma avg_root (f : B → ℝ) (h : ∀ i, 0 ≤ f i) :
   apply Real.le_sqrt_of_sq_le
   simpa only [Real.sq_sqrt (h _)] using k
 
-#print axioms class_bound
-#print axioms avg_root
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

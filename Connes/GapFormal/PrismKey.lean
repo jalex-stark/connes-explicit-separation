@@ -55,7 +55,4 @@ theorem dominate {f : F → F → ℝ} (h : ∀ x y, 0 ≤ f x y) :
   exact le_add_of_nonneg_right (mul_nonneg (by norm_num [factor]) (Draw.nn _ fun x => h x x))
 
 end Design
-#print axioms design
-#print axioms Design.single
-#print axioms Design.dominate
 end MIPStar.GapFormal.ScalePrice.Prism

@@ -88,8 +88,4 @@ lemma same_reject (u) : rejectAt (bigger l r b S) (vec l r u) = rejectAt S u :=
   funext fun x => funext fun y => masses l r b S x y _ _
 
 end Enlarge
-#print axioms Enlarge.bigger
-#print axioms Enlarge.prices
-#print axioms Enlarge.same_loss
-#print axioms Enlarge.same_reject
 end MIPStar.GapFormal.ScalePrice

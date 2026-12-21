@@ -58,5 +58,4 @@ theorem UnitCost.telescope (hw : UnitCost G k t) (ht : G.total ≠ 0)
       potential G ψ (eraseL G i (firstFlag G l M)) N)
     linarith only [h₁,h₂]
 
-#print axioms UnitCost.telescope
 end MIPStar.GapFormal.ScalePrice

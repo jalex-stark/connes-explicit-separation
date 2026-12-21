@@ -59,8 +59,5 @@ lemma debit_sum (h : Apart P Q) :
   rw [direct Q _ (debit_block p P u r Q h)]
   simp only [debit,Draw.mean,penalty,mix,sum_mulVec,smul_mulVec,mulVec_mulVec,err]
 
-#print axioms err_orth
-#print axioms paid_sum
-#print axioms debit_sum
 end Leakage
 end MIPStar.GapFormal.ScalePrice

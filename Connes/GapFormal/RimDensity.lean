@@ -55,6 +55,4 @@ lemma dispute (j : Index) (i : Diag) (f : V → Bool) (hf : Parity f) :
   exact unit_price D.q _
 
 end Design
-#print axioms Design.density
-#print axioms Design.dispute
 end MIPStar.GapFormal.ScalePrice.Incidence

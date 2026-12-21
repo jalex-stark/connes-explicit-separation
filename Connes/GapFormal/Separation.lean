@@ -74,7 +74,4 @@ theorem Exposure.separation (hc : separationPrice ∈ Set.range price) (x : X) (
     (BridgeJoin.sq (R *ᵥ a) + BridgeJoin.sq (R *ᵥ b))
   linarith only [h]
 
-#print axioms separation_fee
-#print axioms Cost.half
-#print axioms Exposure.separation
 end MIPStar.GapFormal.Image

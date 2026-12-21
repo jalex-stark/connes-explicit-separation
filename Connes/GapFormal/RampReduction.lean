@@ -66,7 +66,6 @@ theorem from_joint {f : A → Point F → F} (m : Player S f)
   intro Y l
   simpa only [pow_two] using paid S (charge_pos m) s j l
 
-#print axioms from_joint
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Pair of old addresses, weights and transcript packet (sec:intermediate). -/
 abbrev Geo (F : Type) := First.Pair F × First.Weight F × Packet F
 /-- Unused field coordinates padding the local prompt (sec:intermediate). -/
@@ -99,6 +98,4 @@ lemma extracted (j : Step) (x : Past F j) (z : V F) : past j (extendPast j x z) 
   funext i
   exact dif_pos i.isLt
 
-#print axioms ask
-#print axioms extracted
 end MIPStar.GapFormal.ScalePrice.First.Slot

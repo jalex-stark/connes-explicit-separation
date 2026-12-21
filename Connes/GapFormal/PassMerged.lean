@@ -69,6 +69,4 @@ lemma first (h : Apart P D) (H : V → Projectors C ι) :
   simp only [dataVector,group] at e ⊢
   exact e.le
 
-#print axioms both
-#print axioms first
 end MIPStar.GapFormal.ScalePrice.Passage

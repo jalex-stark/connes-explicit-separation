@@ -9,11 +9,9 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 variable {H T F : Type} [Fintype H] [Fintype T] [Fintype F] [Nonempty F]
   {p : Draw H} {z : T → H → F}
 local notation "UF" => Draw.uniform F
-
 
 namespace Letters
 variable (h : Letters p z) (f : T → F → ℝ)
@@ -49,7 +47,5 @@ theorem rawMoment (hf : ∀ t a, f t a ∈ Set.Icc (0:ℝ) 1) :
     ← Finset.sum_mul,← p.sum] at k
   simpa only [pow_two] using k
 
-#print axioms first
-#print axioms rawMoment
 end Letters
 end MIPStar.GapFormal.Power

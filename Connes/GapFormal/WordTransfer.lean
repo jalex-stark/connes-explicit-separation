@@ -71,6 +71,5 @@ theorem word_transfer (hj : 0 < j) :
     rw [err₂]
     linarith only [c,d]
 
-#print axioms word_transfer
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -71,5 +71,4 @@ theorem inspect (q : Fintype.card F = 2^18) :
   have h := s.correction D (fun j x => flipped (C j x)) (flipped P) (rect u)ᵀ q
   rwa [Rules.firstError,Rules.finalError,claim_eq,claim_eq,opened_eq] at h
 
-#print axioms inspect
 end MIPStar.GapFormal.ScalePrice.First.Arc

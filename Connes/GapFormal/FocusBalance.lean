@@ -73,6 +73,4 @@ lemma zero_mean (p : Draw X) (u v : X → I → ℂ) :
   linarith only [h]
 
 end Origins
-#print axioms Origins.Margins.balance
-#print axioms Origins.zero_mean
 end MIPStar.GapFormal.ScalePrice

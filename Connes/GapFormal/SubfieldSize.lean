@@ -53,8 +53,4 @@ theorem subcard : Fintype.card (K F) = 512 := by
 def nine (q : Fintype.card F = 2^18) : Nine ≃ K F :=
   Fintype.equivOfCardEq (by rw [subcard q,Fintype.card_fin])
 
-#print axioms onto
-#print axioms split
-#print axioms subcard
-#print axioms nine
 end MIPStar.GapFormal.ScalePrice.Hash

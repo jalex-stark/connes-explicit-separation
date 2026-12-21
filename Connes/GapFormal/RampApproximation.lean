@@ -73,6 +73,4 @@ lemma primitive_error {p r b q : ℝ → ℝ} {ε : ℝ} (d : Primitive p r)
   simpa only [Real.norm_eq_abs,sub_zero,abs_of_nonneg hx.1] using
     intervalIntegral.norm_integral_le_of_norm_le_const (f := fun y => r y - q y) l
 
-#print axioms approximate_derivative
-#print axioms primitive_error
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

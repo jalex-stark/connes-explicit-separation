@@ -64,6 +64,4 @@ theorem contract {s : ℝ} (h : Probe.Incidence p s) (hs : 0 ≤ s) :
   rw [e]
   exact sub_le_sub_left (sub_nonneg.mp hv) _
 
-#print axioms varies
-#print axioms contract
 end MIPStar.GapFormal.ScalePrice.Mixing

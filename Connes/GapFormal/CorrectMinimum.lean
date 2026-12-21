@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable (f : FunctionOn F)
 
 /-- A stable pair of minimal error must have zero error (sec:directions). -/
@@ -36,6 +35,4 @@ lemma avg_zero {S : Finset A} (s : S.Nonempty) (v : A → ℝ) (h : ∀ i, 0 ≤
   apply (sum_eq_zero_iff_of_nonneg (fun i _ => h i)).mp
   rw [← avg_sum s,k,mul_zero]
 
-#print axioms minimum
-#print axioms avg_zero
 end MIPStar.GapFormal.ScalePrice.Correction

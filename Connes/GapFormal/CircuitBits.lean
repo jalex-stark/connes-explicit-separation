@@ -41,6 +41,4 @@ lemma raised (h : Unpacked e a f) (m : F →+* F) :
 lemma seen (h : Unpacked e a f) : Seen a f := h.raised (RingHom.id _)
 
 end Unpacked
-#print axioms Unpacked.raised
-#print axioms Unpacked.seen
 end MIPStar.GapFormal.ScalePrice.Circuit

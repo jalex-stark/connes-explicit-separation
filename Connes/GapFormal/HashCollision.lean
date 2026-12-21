@@ -76,7 +76,4 @@ theorem two {x y z : F} (h : y ≠ x) (k : z ≠ x) (e : z ≠ y) :
   simp only [collision]
   exact m
 
-#print axioms collision
-#print axioms one
-#print axioms two
 end MIPStar.GapFormal.ScalePrice.Hash

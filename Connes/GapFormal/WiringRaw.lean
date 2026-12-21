@@ -62,7 +62,4 @@ lemma vault_full : (vault e).Full :=
 /-- The combined seed and reply layout has full access (sec:packed). -/
 lemma data_full : (data e).Full := (vault_full e).prod (Input.full_free _)
 
-#print axioms data
-#print axioms vault_full
-#print axioms data_full
 end MIPStar.GapFormal.ScalePrice.Wiring

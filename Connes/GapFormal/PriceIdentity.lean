@@ -51,6 +51,4 @@ theorem price_eq (hq : 0 ≤ q) (hp : 0 < q) (f : X → X → D → D → ℝ) :
   rw [← mul_assoc,m.price_at V s r p hp]
   split <;> ring
 
-#print axioms activeLoss_eq
-#print axioms price_eq
 end MIPStar.GapFormal.ScalePrice.Menu

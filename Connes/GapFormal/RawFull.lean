@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -70,7 +69,6 @@ theorem full (p : Oppose S H) (g : H.lines = e.lines)
     norm_num [Fee.c,Fee.d,Fee.s,Fee.m,Fee.scale,Fee.r,lam,β,qP,qJ,chi,
       numerator,Scan.denominator,Prism.factor]) (ordinary_pos S H p)) le_rfl
 
-#print axioms full
 end Fault
 end Raw
 end Grove

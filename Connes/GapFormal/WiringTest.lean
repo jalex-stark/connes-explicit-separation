@@ -43,6 +43,4 @@ def minors (u v : V F) (i : Fin 6) :=
   let p := (order i).val
   Slot.head u p.1 * Slot.head v p.2 - Slot.head u p.2 * Slot.head v p.1
 
-#print axioms test
-#print axioms minors
 end MIPStar.GapFormal.ScalePrice.Wiring

@@ -60,9 +60,5 @@ theorem geo_trace : tr (geo S X * Y) = tr (X * geo S Y) := by
   rw [geo,LinearMap.smul_apply,LinearMap.smul_apply,Matrix.smul_mul,Matrix.mul_smul,
     tr_smul,tr_smul,resol_trace]
 
-#print axioms L_trace
-#print axioms D_trace
-#print axioms resol_trace
-#print axioms geo_trace
 end Channel
 end MIPStar.GapFormal.ScalePrice

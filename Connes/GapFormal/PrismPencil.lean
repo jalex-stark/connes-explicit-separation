@@ -64,9 +64,4 @@ theorem budget_eq : ∑ b, lost b = 214488 := by
 /-- The total number of incidences with deleted points is at most 214,488 (sec:reuse). -/
 theorem budget : ∑ b, lost b ≤ 214488 := budget_eq.le
 
-#print axioms pencil_eq
-#print axioms budget_eq
-#print axioms via
-#print axioms pencil
-#print axioms budget
 end MIPStar.GapFormal.ScalePrice.Prism

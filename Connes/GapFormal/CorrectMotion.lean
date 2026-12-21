@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable (f g h : FunctionOn F)
 
 /-- Uniform Hamming distance between two point functions (sec:directions). -/
@@ -53,6 +52,4 @@ lemma reserve_next {K e s t : ℝ} (h : reserve K e ≤ s) (i : s ≤ K)
   unfold reserve at h ⊢
   linarith only [h,mul_le_mul_of_nonneg_right i p,j]
 
-#print axioms reserve_next
-#print axioms moving
 end MIPStar.GapFormal.ScalePrice.Correction

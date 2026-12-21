@@ -11,7 +11,6 @@ set_option synthInstance.maxSize 4096
 
 variable {D T O H X Y A B I J L R : Type}
 
-
 /-- Indicator that all positions of the screen pass (eq:quadratic). -/
 def hit (s : T → D) (b : D → Bool) : ℝ := if ∀ t, b (s t) = true then 1 else 0
 
@@ -81,7 +80,4 @@ theorem mirrored (G : Game X Y A B) (m : Mirrors G.V)
   apply e
   simpa only [Equiv.symm_apply_apply] using S.proj h (l d)
 
-#print axioms uniform
-#print axioms comparison
-#print axioms mirrored
 end MIPStar.GapFormal.Power

@@ -30,6 +30,5 @@ theorem lift (l : ∀ u, √(h u) ≤ √(f u)+√(g u))
   rw [sqrt_mul (w j),sqrt_mul (w j),← mul_add,mul_pow,sq_sqrt (w j)]
   exact mul_le_mul_of_nonneg_left (sqrt_le_iff.mp (l _)).2 (w j)
 
-#print axioms lift
 end Grid
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

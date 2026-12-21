@@ -46,6 +46,4 @@ lemma compatible (J : F[X][Y]) (k x y : F) :
     (quotient J k y).eval x = (quotient (swap J) k x).eval y := by
   simp only [quotient,eval_mul,eval_C,swap_eval]
 
-#print axioms constant
-#print axioms good_row
 end MIPStar.GapFormal.ScalePrice.Plane

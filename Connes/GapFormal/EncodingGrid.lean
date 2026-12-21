@@ -53,7 +53,4 @@ lemma capacity : Fintype.card (Point K × Lane) ≤ cells := by
   rw [Fintype.card_prod,Second.sizeP w.h,e]
   decide
 
-#print axioms full_iff
-#print axioms packed_eq
-#print axioms capacity
 end MIPStar.GapFormal.ScalePrice.Encoding

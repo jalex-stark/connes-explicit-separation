@@ -71,6 +71,4 @@ theorem lower0 (x : ℝ) (hl : 0 ≤ x) (hr : x ≤ (127/500)) :
   · exact lower0_l x hl h
   · exact lower0_r x h hr
 
-#print axioms lower0
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

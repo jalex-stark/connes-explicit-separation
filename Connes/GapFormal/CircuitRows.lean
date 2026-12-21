@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- A legal expression must remain cubic under any assignment of the local cells to the final
 record. Repeated indices are also allowed (sec:packed). -/
 def Formula (f : (I → F) → F) := ∀ p : I → Cell, Cubic (fun v => f (v ∘ p))
@@ -51,7 +50,4 @@ lemma reindex (a : Formula f) (e : I → J) : Formula (fun v => f (v ∘ e)) :=
   fun p => a (p ∘ e)
 
 end Formula
-#print axioms Formula.power
-#print axioms Formula.sum
-#print axioms Formula.reindex
 end MIPStar.GapFormal.ScalePrice.Circuit

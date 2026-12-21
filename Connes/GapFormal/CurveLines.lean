@@ -94,6 +94,4 @@ theorem through_E (c : Chart F) (g : Point F → Line F → ℝ) :
   simpa only [uniform_prod,coordinates,Equiv.coe_fn_mk,line_point,c.symm_apply_apply,
     through,Draw.map_E] using h
 
-#print axioms coordinates
-#print axioms through_E
 end MIPStar.GapFormal.ScalePrice.Curve

@@ -42,7 +42,4 @@ lemma rejoin (u : Board F) (x : X) :
   simp only [slice,LinearMap.comp_apply,← map_sum]
   exact congrArg (P.form (v x)) (LinearMap.sum_single_apply (fun _ : J => Vault F) u)
 
-#print axioms slice_known
-#print axioms evaluate
-#print axioms rejoin
 end MIPStar.GapFormal.ScalePrice.Reference

@@ -27,7 +27,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 open Real
 variable (U V : Op ι)
 
@@ -59,9 +58,6 @@ lemma wrong_trace (s : Uᴴ = U) :
   simp only [dot,conjTranspose_mul,s,BridgePath.proj_star,
     Matrix.mul_assoc]
 
-#print axioms wrong_move
-#print axioms wrong_mix
-#print axioms wrong_trace
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

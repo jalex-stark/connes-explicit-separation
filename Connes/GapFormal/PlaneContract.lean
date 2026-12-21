@@ -49,5 +49,4 @@ theorem contract (q : Fintype.card F = 2^18) (g₁ : Nearest 14 f g)
   exact (mul_le_mul_of_nonneg_right (add_le_add (cost_of_correct g₂ ha l)
     (cost_of_correct k₂ hb w)) (sq_nonneg _)).trans m
 
-#print axioms contract
 end MIPStar.GapFormal.ScalePrice.Plane

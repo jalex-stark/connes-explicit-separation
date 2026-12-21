@@ -86,6 +86,4 @@ theorem lower (q : Fintype.card F = 2^18) :
   exact h.trans (mul_le_mul_of_nonneg_left
     (Draw.mono _ (fun z => paid_modes r e c d u M N b z)) (by norm_num))
 
-#print axioms joint
-#print axioms lower
 end MIPStar.GapFormal.ScalePrice.First.Slot

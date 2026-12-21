@@ -68,6 +68,4 @@ lemma gated (s : Seed F) : idealLoss r e c d u M N s ≤ realLoss r e c d u M N 
   rw [Stage.tag,if_pos k,one_mul]
   exact le_add_of_nonneg_of_le (err_nn ..) (event_le ..)
 
-#print axioms loss_eq
-#print axioms gated
 end MIPStar.GapFormal.ScalePrice.First.Slot

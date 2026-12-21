@@ -61,7 +61,6 @@ lemma block_schur (k : E*X = E*H*E) (l : E*X = X*E) (T : Op ι) :
   simpa only [conjTranspose_mul,h.posSemidef.isHermitian.eq,e.star,Matrix.mul_assoc]
     using HS.push_le p T
 
-#print axioms block_schur
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

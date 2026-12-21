@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 /-- Binary vectors of specified length (sec:packing). -/
 abbrev Bits (n : ℕ) := Fin n → Bit
 
@@ -52,7 +51,4 @@ lemma play_at (x : F) : play (switches e) x =
 lemma bit_at (x : F) : bit (switches e) x =
     code1 (fun i => e.equivFun x (partitionBits 1 17 rfl (.inl i))) := rfl
 
-#print axioms switches
-#print axioms play_at
-#print axioms bit_at
 end MIPStar.GapFormal.ScalePrice.Feed

@@ -21,7 +21,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 /-- Rank indices of a finite alphabet (eq:rank). -/
 abbrev Rank (A : Type) [Fintype A] := Fin (Fintype.card A)
 
@@ -74,8 +73,6 @@ theorem down_contract : dist (down u) (down v) ≤ dist u v := by
   rw [dist_eq,down_mass,down_mass,dist_eq]
   linarith only [down_inner u v]
 
-#print axioms down_inner
-#print axioms down_contract
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

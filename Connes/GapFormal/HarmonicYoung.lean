@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 /-- Signed cross term of the two leakage blocks (eq:deduct). -/
 def interaction (H E D : Op ι) := -2*dot (leak H D E)ᴴ (leak H E D)
 /-- Trace pairing with the projector difference on both sides (eq:deduct). -/
@@ -63,8 +62,6 @@ lemma both_cross :
     Block.cross e d h.posSemidef.isHermitian.eq]
   linarith only [g]
 
-#print axioms local_young
-#print axioms both_cross
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

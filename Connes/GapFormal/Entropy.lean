@@ -119,7 +119,4 @@ theorem entropy_shift (t : T) (u : Ω → T) (w : Ω → ℝ) (hw : ∀ i, 0 ≤
   rw [sum_comm]
   simp_rw [smul_comm (Q.w _), ← Finset.smul_sum, charge_total Q]
 
-#print axioms entropy_nonpos
-#print axioms entropy_tangent
-#print axioms entropy_shift
 end MIPStar.GapFormal

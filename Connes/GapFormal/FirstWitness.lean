@@ -59,6 +59,4 @@ theorem witness {a b : Wide.Outcome F}
     summary_exact r e c q,recover_position] at w
   exact (algebraMap Bit F).injective w
 
-#print axioms perfect_row
-#print axioms witness
 end MIPStar.GapFormal.ScalePrice.First

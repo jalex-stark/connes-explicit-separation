@@ -66,8 +66,6 @@ lemma single (i j : A) : p.E (fun w => sqF (P.E i*fixed P f H w*P.E j)) =
   rw [fixed,retain]
   split <;> simp [sqF,dot,tr]
 
-#print axioms mean
-#print axioms single
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

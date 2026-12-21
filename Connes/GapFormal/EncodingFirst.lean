@@ -42,6 +42,4 @@ theorem per_role (d : w.d = switches w.e) (k : Role L) : Fits w i k := by
   | mirror => exact mirror w i
   | ref j => exact reference w i d j
 
-#print axioms first
-#print axioms per_role
 end MIPStar.GapFormal.ScalePrice.Encoding

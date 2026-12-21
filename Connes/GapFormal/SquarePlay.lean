@@ -53,7 +53,4 @@ theorem support {x : Row H (Labels K)} {y : Col H}
   bell_support (x:=Sum.inl x) (y:=Sum.inr y) (a:=a) (b:=b)
     (fun z => (Sum.elim (row W P) (column P) z).measure) h
 
-#print axioms views
-#print axioms resource
-#print axioms support
 end MIPStar.GapFormal.Square

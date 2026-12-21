@@ -50,6 +50,4 @@ lemma dev_mean (f g : Grid F) (e : ℝ) : (gap f g-e)^2 ≤ dev f g e := by
   rw [Draw.sub,Draw.const] at i
   exact i
 
-#print axioms represent
-#print axioms dev_mean
 end MIPStar.GapFormal.ScalePrice.Plane

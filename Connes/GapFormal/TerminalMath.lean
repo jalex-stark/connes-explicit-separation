@@ -52,6 +52,4 @@ theorem terminal_price (c : Rates) {p v β s a b : ℝ} (hp : 0 < p)
   unfold Rates.endPrice
   linarith only [he,h]
 
-#print axioms four_average
-#print axioms terminal_price
 end MIPStar.GapFormal.Affine

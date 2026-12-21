@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -67,7 +66,5 @@ theorem energy_price : energy₂ v M N m n ≤ vW v M N m n +
   unfold vW at j
   linarith only [a,b,j]
 
-#print axioms nonneg_work
-#print axioms energy_price
 end Grove
 end MIPStar.GapFormal.ScalePrice

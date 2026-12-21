@@ -64,7 +64,4 @@ theorem local_drift (hc : separationPrice ∈ Set.range price)
   rw [div_mul_eq_mul_div,E₂,le_div_iff₀ (sub_pos.mpr hs')]
   linarith only [e]
 
-#print axioms midpoint_var
-#print axioms keep_center
-#print axioms local_drift
 end MIPStar.GapFormal.ScalePrice

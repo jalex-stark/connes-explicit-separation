@@ -39,7 +39,6 @@ local notation "Par" => (Draw.uniform F)
 variable [DecidableEq F] (e₀ : Geometry F) (N : Instruments F ι)
 local notation "S₁" => (scan e₀ N)
 
-
 /-- Whole and separate blocks funded together for every positive insertion (eq:blockprice). -/
 theorem price [CharP F 2] (l : e₀.lines = through c) (r : Prompt.Rare c e₀)
     (q : Fintype.card F = 2^18) : BlockPrice S₁ := by
@@ -54,7 +53,6 @@ theorem price [CharP F 2] (l : e₀.lines = through c) (r : Prompt.Rare c e₀)
     (motion V p c e₀ N l r k q) (cost_bound V p S₁)
   simpa only [pow_two] using settle m en (drift_nn S₁ B p) t u w
 
-#print axioms price
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

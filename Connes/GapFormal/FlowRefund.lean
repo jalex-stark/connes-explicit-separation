@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- Reduction in squared discrepancy due to a common right action (eq:common). -/
 def refund (X M U : Op ι) := 2*tr (X*M*X*U) - sqF (X*U)
 
@@ -66,8 +65,6 @@ omit [Nonempty F] in
 lemma primary_valid : Valid (primary S) :=
   ⟨mean_pos S,fun x => (S.M x).sum_eq_one.le⟩
 
-#print axioms effort_eq
-#print axioms primary_valid
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -84,7 +84,4 @@ lemma second_cost (h : 0 ≤ X) (hr : Orth R) (hd : Orth D)
   rw [Matrix.mul_assoc]
   exact (proj_left hd _).trans (left (off_contraction C (proj_pos hr) (proj_le hr)) _)
 
-#print axioms Polar.full_cost
-#print axioms Polar.pairing
-#print axioms second_cost
 end MIPStar.GapFormal.HS

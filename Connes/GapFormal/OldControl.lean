@@ -54,7 +54,4 @@ theorem same_read {A : Type} (q : Bits m → Z) (u : Bits m → O → A) {x y : 
   subst y
   rw [S.agree _ _ _ h]
 
-#print axioms askL
-#print axioms askR
-#print axioms same_read
 end MIPStar.GapFormal.Square

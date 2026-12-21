@@ -61,5 +61,4 @@ theorem weighted_limit {F : ℕ → ℝ → ℝ} {f w : ℝ → ℝ}
   simp_rw [intervalIntegral.integral_of_le zero_le_one]
   exact tendsto_integral_of_dominated_convergence g a g₀ bn l
 
-#print axioms weighted_limit
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

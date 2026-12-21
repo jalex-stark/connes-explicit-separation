@@ -44,6 +44,4 @@ lemma middle (k : BKey) (h : View a (fun x => (u x).1.1)) (g : Ready w false k b
   | mirror => exact trivial_match
   | ref j => exact block w false j (u:=u) (v:=v) h g
 
-#print axioms top
-#print axioms middle
 end MIPStar.GapFormal.ScalePrice.Encoding

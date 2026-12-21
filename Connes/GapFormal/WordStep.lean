@@ -69,7 +69,5 @@ theorem step_right :
   rw [rep_conj]
   simp only [pair_mix_r,pair_sum_r,Draw.E]
 
-#print axioms step_left
-#print axioms step_right
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -60,7 +60,6 @@ theorem tail {C Z V : ℕ → ℝ} (M : ℝ) (hp : 0 ≤ p) (hl : 0 ≤ l)
     (mul_le_mul_of_nonneg_left (a j) u_pos.le) r) w_pos.le
   linarith only [g j,e,recurse (p:=p) (l:=l) h j]
 
-#print axioms tail
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

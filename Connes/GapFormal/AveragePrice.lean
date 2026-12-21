@@ -59,7 +59,5 @@ theorem averaged_price (k : Masks F) (h : k.Fits b) :
   unfold mBar cBar vBar
   linarith only [a,c]
 
-#print axioms variance_cap
-#print axioms averaged_price
 end Channel
 end MIPStar.GapFormal.ScalePrice

@@ -59,6 +59,4 @@ lemma split_degree (r : Root F) (i : Fin 2) (h : Degree 1 f) :
   simp only [splitBit,if_neg e]
   exact k
 
-#print axioms prod_all
-#print axioms split_degree
 end MIPStar.GapFormal.ScalePrice.First

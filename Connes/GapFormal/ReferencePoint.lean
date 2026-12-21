@@ -53,6 +53,4 @@ lemma restrict {l : X → Dual F (V F)} (h : Knows a l) (v : Lookup a m) :
   simp only [f,LinearMap.comp_apply,LinearEquiv.refl_symm,LinearEquiv.refl_apply,single]
   split <;> simp
 
-#print axioms single
-#print axioms restrict
 end MIPStar.GapFormal.ScalePrice.Reference

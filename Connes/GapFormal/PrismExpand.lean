@@ -40,6 +40,4 @@ theorem expected (f : Survivor → Survivor → ℝ) :
   simp only [← mul_assoc,← Finset.sum_mul,t.counts]
 
 end Tickets
-#print axioms expand
-#print axioms Tickets.expected
 end MIPStar.GapFormal.ScalePrice.Prism

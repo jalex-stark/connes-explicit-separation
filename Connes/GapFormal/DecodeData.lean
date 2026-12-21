@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- Shared padded alphabet for field letters and polynomial reports (sec:directions). -/
 abbrev Alphabet (F : Type) := F ⊕ Word F
 
@@ -70,8 +69,6 @@ lemma z_shape : Shape (Z ρ) := shape_mean (Lns) (r_shape ρ)
 lemma d_pos (w : Line F) : 0 ≤ D ρ w :=
   (Par).nn fun t => excess_pos (ρ w) (readAt t)
 
-#print axioms small_collision
-#print axioms z_shape
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

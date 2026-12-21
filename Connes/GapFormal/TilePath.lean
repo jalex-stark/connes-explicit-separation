@@ -51,5 +51,4 @@ theorem seven :
   rw [rms_const law.total _ (chord_nn v v)]
   simp [chord,BridgeJoin.sq]
 
-#print axioms seven
 end MIPStar.GapFormal.ScalePrice.Tile

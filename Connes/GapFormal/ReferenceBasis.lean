@@ -48,6 +48,4 @@ lemma switch [Fintype A] {n : ℕ} (w : Width F A n)
   refine g.map fun b _ t => basis d fun i => (t i).congr fun x => ?_
   by_cases k : p (j x) <;> simp [k,f,e]
 
-#print axioms basis
-#print axioms switch
 end MIPStar.GapFormal.ScalePrice.Reference

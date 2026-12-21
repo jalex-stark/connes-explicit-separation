@@ -26,7 +26,6 @@ local notation "Par" => (Draw.uniform F)
 variable (ρ : Reports F)
 variable (g : Codes.Label F)
 
-
 /-- Probability of a line report different from the label's restriction (sec:directions). -/
 def failure (w : Line F) := 1-(ρ w).w (Codes.answer (some g) w)
 /-- Mean line failure probability (sec:directions). -/
@@ -70,8 +69,6 @@ lemma hit_tau : 1-tau ρ g ≤ hit ρ g.val := by
   unfold tau hit
   linarith only [k]
 
-#print axioms zeta_le
-#print axioms hit_tau
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

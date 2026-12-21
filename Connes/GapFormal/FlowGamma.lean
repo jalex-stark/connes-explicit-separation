@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- Average the discrepancy times its adjoint over all letters (eq:Euler). -/
 def gamma := agg S fun x l i => errorAt S X V x l i * (errorAt S X V x l i)ᴴ
 
@@ -64,8 +63,6 @@ theorem gamma_lower : D S (X*Xᴴ) - L S (X*Xᴴ) ≤ gamma S X V := by
   exact sum_le_sum fun i _ => centered X (S.lines x) (fun l => letter S x l i)
     (X * V x i) fun l => (letter_orth S x l i).star
 
-#print axioms gamma_trace
-#print axioms gamma_lower
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

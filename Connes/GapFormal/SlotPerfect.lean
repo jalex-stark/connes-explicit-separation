@@ -51,7 +51,4 @@ theorem mirrors : Mirrors (game r e c d).V := by
 theorem co : (game r e c d).coValue = 1 :=
   Mirrors.co_one _ (mirrors r e c d q) (by rw [total]; norm_num)
 
-#print axioms compatible_win
-#print axioms mirrors
-#print axioms co
 end MIPStar.GapFormal.ScalePrice.First.Slot

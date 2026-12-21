@@ -50,7 +50,4 @@ lemma choose (w : Width F A n) (h : Lookup a j) (p : I → Prop) (s : View a u) 
   intro x
   by_cases e : p (j x) <;> simp [e]
 
-#print axioms scalar
-#print axioms scaled
-#print axioms choose
 end MIPStar.GapFormal.ScalePrice.Wiring

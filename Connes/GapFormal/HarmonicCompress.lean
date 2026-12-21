@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- Bound the mixed trace of embedded images by the original sandwich trace (eq:blockaux). -/
 theorem sandwich_bound (k : Link a b Q) (T : Op ι) :
     Q.avg (fun u => tr (Tᴴ*image a Q u*T*image b Q u)) ≤ tr (Tᴴ*X*T*Y) := by
@@ -64,8 +63,6 @@ lemma image_comm {T : Op ι} (p : T*X = X*T) (u : ℝ) :
   rw [image_eq]
   exact fc_reduce a p (fun x => level Q x u)
 
-#print axioms compress_bound
-#print axioms norm_moment
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

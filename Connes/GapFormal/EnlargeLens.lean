@@ -96,7 +96,4 @@ lemma compressed (a : D) : l.Wᴴ*(extend l b P).E a*l.W = P.E a := by
   rw [Matrix.mul_assoc,extend_W,← Matrix.mul_assoc,l.iso,Matrix.one_mul]
 
 end Enlarge
-#print axioms Enlarge.push_mul
-#print axioms Enlarge.extend
-#print axioms Enlarge.compressed
 end MIPStar.GapFormal.ScalePrice

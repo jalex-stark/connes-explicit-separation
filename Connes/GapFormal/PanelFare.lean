@@ -80,5 +80,4 @@ theorem complete_price (h : Prior T.ask S.ask T.report S.report δ) :
   (price T S Zed v J L G P d e h).trans
     (add_le_add le_rfl (cross T S Zed v J L M N R H))
 
-#print axioms complete_price
 end MIPStar.GapFormal.ScalePrice.Panel

@@ -65,8 +65,6 @@ lemma balanced {x y : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) :
 lemma separate {x y : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) : distance x y ≤ (x^2+y^2)/t := by
   simpa only [tenth p,tenth q] using Ramp.simple (root_pos p) (root_pos q)
 
-#print axioms scalar
-#print axioms balanced
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

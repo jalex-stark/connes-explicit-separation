@@ -80,8 +80,6 @@ lemma shift_pos (h : 0 ≤ t) : 0 < shift t := by
   unfold shift
   exact add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg d_pos.le h)
 
-#print axioms ab_ok
-#print axioms hh_ok
 end Fee
 end Channel
 end MIPStar.GapFormal.ScalePrice

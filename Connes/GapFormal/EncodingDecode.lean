@@ -55,7 +55,4 @@ lemma decoded (v : Record F) (h : (laws l).Holds (crop l v)) :
   rw [decode,dif_pos h]
   exact ((legal l v).mp h).choose_spec
 
-#print axioms cropped
-#print axioms honest
-#print axioms decoded
 end MIPStar.GapFormal.ScalePrice.Encoding

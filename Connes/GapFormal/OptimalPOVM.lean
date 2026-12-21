@@ -58,7 +58,5 @@ lemma full (a : A) : m.T.E a * m.Z = m.T.E a * D a := by
   simpa only [← Matrix.mul_assoc,root_sq] using h
 
 end Solution
-#print axioms trace_zero
-#print axioms solve
 end Optimize
 end MIPStar.GapFormal.ScalePrice

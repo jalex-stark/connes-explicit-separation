@@ -120,6 +120,4 @@ lemma miss_survive [DecidableEq A] [DecidableEq B]
   by_cases hv : AllAt G T z u v <;> cases hg : G.V (z i).1 (z i).2 (u i) (v i) <;>
     simp [hv, alice, bob, QStrategy.corr, pair]
 
-#print axioms joint_survive
-#print axioms miss_survive
 end MIPStar.GapFormal

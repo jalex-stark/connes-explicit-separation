@@ -65,7 +65,4 @@ lemma change_w (x : V) :
     (fun r b => D.second_change P _
       ((G.d r).add.xor ((P.twist.right x).xor (G.d' b).add)))
 
-#print axioms cancel
-#print axioms change_u
-#print axioms change_w
 end MIPStar.GapFormal.ScalePrice.Tile

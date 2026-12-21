@@ -58,6 +58,5 @@ theorem claim
   unfold numerator
   linarith only [hc]
 
-#print axioms claim
 end Leakage
 end MIPStar.GapFormal.ScalePrice

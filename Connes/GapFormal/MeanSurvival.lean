@@ -78,7 +78,5 @@ theorem survive_cost (pos : 0 < j) :
   rw [← pair_smul_r]
   exact pair_le_r v (m.success_pos g) (survival n j g pos)
 
-#print axioms survival
-#print axioms survive_cost
 end Grove
 end MIPStar.GapFormal.ScalePrice

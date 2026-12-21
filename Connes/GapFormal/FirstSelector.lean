@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 section
 omit [Fintype F] [Algebra (ZMod 2) F] [CharP F 2]
 
@@ -56,7 +55,4 @@ lemma select (x y : Cells) : mark (grid r x) (grid r y) = if x = y then 1 else 0
     obtain ⟨i,k⟩ := Function.ne_iff.mp h
     exact prod_eq_zero (mem_univ i) (if_neg k)
 
-#print axioms mark_path
-#print axioms mark_small
-#print axioms select
 end MIPStar.GapFormal.ScalePrice.First

@@ -40,6 +40,4 @@ lemma parallel (h : Pins a b) (k : Pins a c) : Pins a (b.join c) :=
   h.seq (k.larger (Bank.left ..))
 
 end Pins
-#print axioms Pins.seq
-#print axioms Pins.parallel
 end MIPStar.GapFormal.ScalePrice.Circuit

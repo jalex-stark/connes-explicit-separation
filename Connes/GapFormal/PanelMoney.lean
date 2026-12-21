@@ -57,7 +57,4 @@ lemma close (a : Paid x w c) {p t : ℝ} (h : √p ≤ x) (k : c ≤ t) : p ≤ 
   exact mul_le_mul_of_nonneg_left k a.hw
 
 end Paid
-#print axioms Paid.plus
-#print axioms Paid.single
-#print axioms Paid.close
 end MIPStar.GapFormal.ScalePrice.Panel

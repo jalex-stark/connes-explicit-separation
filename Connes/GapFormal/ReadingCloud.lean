@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -93,8 +92,5 @@ lemma screen_cost :
   rw [map_sub,map_one]
 
 end Design
-#print axioms Design.single
-#print axioms Design.response_mean
-#print axioms Design.screen_cost
 end Grove
 end MIPStar.GapFormal.ScalePrice

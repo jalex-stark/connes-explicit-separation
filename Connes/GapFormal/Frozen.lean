@@ -76,6 +76,4 @@ lemma fixed_payment [DecidableEq A] [DecidableEq B] (H : Game X Y A B)
   simp only [← h,scoreAt,e]
   rfl
 
-#print axioms fixed_mass
-#print axioms fixed_payment
 end MIPStar.GapFormal.ScalePrice

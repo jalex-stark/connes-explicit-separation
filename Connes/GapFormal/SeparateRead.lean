@@ -66,6 +66,4 @@ theorem separate (h : ∀ u v, G.V x y u v = true → f u = g v)
   linarith only [e,h₂,mul_le_mul_of_nonneg_left h₁ (zero_lt_one.trans ha.pos).le]
 
 end Stack
-#print axioms Stack.dual_blocks
-#print axioms Stack.separate
 end MIPStar.GapFormal.ScalePrice

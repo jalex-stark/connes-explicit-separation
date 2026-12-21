@@ -79,6 +79,4 @@ theorem success_bar (h : a.Initial c V) :
   exact (a.paths S P Q c).covered 0
 
 end Sampler
-#print axioms Sampler.compare_first
-#print axioms Sampler.success_bar
 end MIPStar.GapFormal.ScalePrice

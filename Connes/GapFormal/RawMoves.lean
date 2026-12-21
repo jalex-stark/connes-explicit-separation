@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -90,7 +89,6 @@ theorem moves : Moves S₁ := by
       (mul_le_mul_of_nonneg_left (add_le_add le_rfl (within_cap S₁ a k))
         (by norm_num [rep]))))
 
-#print axioms moves
 end Probe
 end Raw
 end Grove

@@ -23,7 +23,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform (Line F))
 local notation "Par" => (Draw.uniform F)
 
-
 /-- Report laws on ordinary line questions (eq:momentgoal). -/
 abbrev Reports (F : Type) [Fintype F] := Line F → Draw (Word F)
 
@@ -90,8 +89,6 @@ lemma loss_le : loss ρ ≤ tariff ρ := by
   rw [loss_eq,tariff]
   linarith only [v]
 
-#print axioms loss_eq
-#print axioms loss_le
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

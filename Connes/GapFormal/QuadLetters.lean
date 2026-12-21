@@ -14,7 +14,6 @@ variable {O I X ι : Type} [Fintype I] [Fintype X] [Nonempty X] [DecidableEq X]
   [Fintype ι] [DecidableEq ι] {p : Draw I} {z : O → I → X}
 local notation "UX" => Draw.uniform X
 
-
 /-- The one- and two-coordinate marginal laws on a fiber (eq:quadratic). -/
 structure Letters (p : Draw I) (z : O → I → X) : Prop where
   one : ∀ a f, p.E (fun i => f (z a i)) = (UX).E f
@@ -68,7 +67,4 @@ lemma pairMix {a b : O} (ne : a ≠ b) (U V : X → Op ι) :
   · simp only [m_im]; exact h.two _ _ ne (fun x y => ((U x * V y) i j).im)
 
 end Letters
-#print axioms Letters.recover
-#print axioms Letters.cond
-#print axioms Letters.pairMix
 end MIPStar.GapFormal.Power

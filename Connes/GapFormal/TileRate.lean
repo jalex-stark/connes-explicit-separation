@@ -68,6 +68,4 @@ lemma bottom (f : A → V) (g : Label → B → V) (M : Label → Projectors A �
   exact mul_le_mul_of_nonneg_left (density _ (fun i => event_nn v (M i) N
     (disagree f (g i))) D.chart) (by norm_num [price])
 
-#print axioms ordinary
-#print axioms bottom
 end MIPStar.GapFormal.ScalePrice.Tile

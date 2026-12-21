@@ -64,8 +64,6 @@ theorem lift :
     apply_diag,Function.comp_apply,on_X,z]
   ring
 
-#print axioms on_X
-#print axioms lift
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

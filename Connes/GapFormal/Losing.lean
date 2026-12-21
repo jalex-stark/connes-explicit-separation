@@ -76,6 +76,4 @@ theorem loss_change (x : X) (y : Y) {t : ℝ} (ht : 1 < t) (C : ι × κ → ℂ
     (losing_orth (S.P x) (S.Q y) (reject G x y)) (losing_comm ..) (S.fix_z x y) ht C
   simpa only [losing_eq] using h
 
-#print axioms projected_event
-#print axioms loss_change
 end MIPStar.GapFormal.Moving

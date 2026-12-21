@@ -51,7 +51,6 @@ lemma boundary_diff (Z : ℝ → Op ι) (d : HasDerivWithinAt G
   rw [show powerRatio = 5/37 by norm_num [powerRatio,t]]
   linear_combination (-5/37) * tr (fc (h u) q * (G u - Z u)) * rs a b
 
-#print axioms boundary_diff
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -105,7 +105,4 @@ lemma sizeB : Fintype.card Bob = 256 := by
   rw [Fintype.card_sigma,sum_role]
   simp [countB]
 
-#print axioms sum_role
-#print axioms sizeA
-#print axioms sizeB
 end MIPStar.GapFormal.ScalePrice.Tableau

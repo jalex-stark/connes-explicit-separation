@@ -75,7 +75,4 @@ theorem terminal_prices (hn : 0 < n) (hq : (freeGame old).qValue ≤ v)
     (hu.trans_lt (by norm_num)) (view_agrees W _ _ (dataTrial old)) (terminalData old W) hs he
   exact (terminal_cap he hsp hp hv hc hu hb).le
 
-#print axioms uniform_law
-#print axioms terminalData
-#print axioms terminal_prices
 end MIPStar.GapFormal.Affine

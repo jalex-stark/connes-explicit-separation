@@ -33,5 +33,4 @@ lemma Lookup.pair (h : Lookup a u) (k : Lookup a v) :
   rw [Fintype.card_prod,mul_one] at s
   exact s.map fun _ _ t => Lookup.indicators t
 
-#print axioms Lookup.pair
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 /-- Convert a natural degree bound to a polynomial degree bound (lem:planes). -/
 lemma degree_small {R : Type} [CommRing R] {p : R[X]} (h : p.natDegree < n) :
     p.degree < ↑n := degree_le_natDegree.trans_lt (by exact_mod_cast h)
@@ -47,6 +46,4 @@ lemma same {p q : F[X]} (hp : p.natDegree < Fintype.card F)
   eq_of_degrees_lt_of_eval_finset_eq univ (degree_small (by rwa [card_univ]))
     (degree_small (by rwa [card_univ])) (fun x _ => h x)
 
-#print axioms killed_le
-#print axioms rows_equal
 end MIPStar.GapFormal.ScalePrice.Plane

@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 /-- Combine the two signed estimates at the selected rational coefficients (eq:deduct). -/
 lemma deduction {A M D F W B L U : ℝ} (p : 0 ≤ A) (q : 0 ≤ L) (v : 0 ≤ D)
     (c : L = 2*D-A-M) (t : W+B ≤ U)
@@ -48,8 +47,6 @@ theorem deducted (k : Link a b Q) :
   exact deduction (add_nonneg (sqF_nn _) (sqF_nn _)) (spare_nn h e d) (sqF_nn _) rfl
     (offset_lb a b h e d l m z w) g.1 g.2 (same_bound a b Q h e d l m z k)
 
-#print axioms deduction
-#print axioms deducted
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

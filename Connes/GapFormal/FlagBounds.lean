@@ -58,6 +58,4 @@ theorem matching_exposure (ht : G.total ≠ 0) (hq : G.qValue ≤ 1 - δ) (hd : 
   exact h.trans (mul_le_mul_of_nonneg_left
     (flag_budget ψ M N ht hψ l hL hR mp np hM hN hp hmass) ha.le)
 
-#print axioms flag_budget
-#print axioms matching_exposure
 end MIPStar.GapFormal

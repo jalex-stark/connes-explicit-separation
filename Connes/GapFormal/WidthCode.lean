@@ -96,7 +96,4 @@ theorem charge : p.code.charge q.code = WidthsCharge D E := by
 
 end Encoding
 
-#print axioms Encoding.code
-#print axioms Encoding.coeff
-#print axioms Encoding.charge
 end MIPStar.GapFormal.Affine

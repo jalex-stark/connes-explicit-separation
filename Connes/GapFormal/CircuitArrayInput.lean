@@ -52,6 +52,4 @@ lemma vec_at {w : X → I → A} (h : (vec I l).Has a w) (i : I) :
     l.Has a (fun x => w x i) := array_at (fun _ : I => l) h i
 
 end Input
-#print axioms Input.array
-#print axioms Input.vec_at
 end MIPStar.GapFormal.ScalePrice.Circuit

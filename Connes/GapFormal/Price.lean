@@ -70,8 +70,4 @@ theorem closed_cap (c : Rates) (hv : v < 1) (hp : c.closedPrice β ≤ y)
   apply (div_le_iff₀ (add_pos_of_pos_of_nonneg (sub_pos.mpr hv) (sq_nonneg _))).mpr
   linarith only [ht,hz]
 
-#print axioms Caps.chord
-#print axioms Caps.closed
-#print axioms Caps.terminal
-#print axioms closed_cap
 end MIPStar.GapFormal.Affine

@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 omit [Fintype F] [CharP F 2] [Algebra (ZMod 2) F] in
 /-- Quadratic monomials of the lifted coordinates have degree at most four (sec:intermediate). -/
 lemma monomial (g : F → Axis → F) (h : ∀ i, Degree 2 (fun t => g t i)) (s : Sym2 Axis) :
@@ -52,5 +51,4 @@ theorem bit_degree (a : Addr F) (j : Fin 7) :
     fun u => scale _ ?_
   exact quadratic_path (liftAddr a u) (fun t => liftCoord r e (z t) u) (coord_degree r e z h u)
 
-#print axioms bit_degree
 end MIPStar.GapFormal.ScalePrice.First

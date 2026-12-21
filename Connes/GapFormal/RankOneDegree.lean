@@ -47,5 +47,4 @@ theorem rank_one (A : Matrix I I F) (u v : I → F) :
   exact affine ..
 
 end Block
-#print axioms Block.rank_one
 end MIPStar.GapFormal.ScalePrice.Codes

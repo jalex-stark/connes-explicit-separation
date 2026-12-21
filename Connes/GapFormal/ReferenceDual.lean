@@ -62,6 +62,4 @@ lemma pair (h : Knows a (fun x => (d x).comp (LinearMap.inl F A B)))
     Prod.mk_add_mk,add_zero,zero_add]
 
 end Knows
-#print axioms Knows.pair
-#print axioms Knows.comp
 end MIPStar.GapFormal.ScalePrice.Reference

@@ -58,7 +58,5 @@ lemma slice_cap :
   rw [sum_comm]
   exact (sum_le_sum fun y _ => povm_cap M (P.E y *ᵥ u)).trans_eq (resolve P u)
 
-#print axioms at_merge
-#print axioms slice_cap
 end Leakage
 end MIPStar.GapFormal.ScalePrice

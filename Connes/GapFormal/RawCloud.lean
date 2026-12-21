@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -114,8 +113,6 @@ theorem active :
   linarith only [e,k,b]
 
 end Cloud
-#print axioms Cloud.active
-#print axioms Cloud.line_cost
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -52,6 +52,4 @@ lemma short_side {r s : F → F[X]} (h : #(exceptional r s) ≤ 116654) : rate r
   norm_num [ell]
   linarith only [i]
 
-#print axioms margins
-#print axioms enough
 end MIPStar.GapFormal.ScalePrice.Plane

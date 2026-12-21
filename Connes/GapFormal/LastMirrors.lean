@@ -84,5 +84,4 @@ theorem last_mirrors (hm : Mirrors old) : Mirrors (cell (terminalTrial old W)) :
   simp only [cell, decide_eq_true_eq]
   exact ⟨Prod.ext he rfl,hd⟩
 
-#print axioms last_mirrors
 end MIPStar.GapFormal.Square

@@ -42,6 +42,4 @@ lemma assemble {D : Type} [Fintype D] {q : D → X → Y → Bool}
   exact ⟨fun e => funext fun i => congrFun ((t i.1 x y).mp (e i.1)) i.2,
     fun e i => (t i x y).mpr (funext fun j => congrFun e (i,j))⟩
 
-#print axioms place
-#print axioms assemble
 end MIPStar.GapFormal.ScalePrice.Encoding

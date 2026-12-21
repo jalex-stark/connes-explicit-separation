@@ -51,8 +51,5 @@ lemma small_change (r v w : ℝ) (hr : 0 ≤ r) (hv : 0 ≤ v)
   have l : t*r*v < 2*v-w := by unfold e at f; linarith
   nlinarith only [i,mul_lt_mul_of_pos_left l ht]
 
-#print axioms ray_square
-#print axioms ray_trace
-#print axioms small_change
 end Optimize
 end MIPStar.GapFormal.ScalePrice

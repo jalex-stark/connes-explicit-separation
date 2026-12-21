@@ -56,6 +56,4 @@ lemma cheb (l : Letters p z) (d : Fintype.card D = 2^30)
 lemma joint_tail : tail (14457564/1024) + tail (3574024/256) < 145/1000000 := by
   norm_num [tail]
 
-#print axioms cheb
-#print axioms joint_tail
 end MIPStar.GapFormal.ScalePrice.Second

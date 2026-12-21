@@ -66,6 +66,4 @@ theorem regular_bary {A : Type} [Fintype A] (d : Draw A) {f : A → ℝ → Op �
   simp_rw [mul_left_comm (volumeWeight _) (d.w i)]
   exact (z i C c).const_mul _
 
-#print axioms regular_hard
-#print axioms regular_bary
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

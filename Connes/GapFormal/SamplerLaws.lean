@@ -16,7 +16,6 @@ variable {A T L F X D R : Type} [Fintype T] [Fintype X] [Fintype D] [Fintype R]
 namespace Sampler
 variable (a : Sampler d X R)
 
-
 /-- Two independent draws from the same law are exchangeable (sec:prices). -/
 lemma self_swap (p : Draw X) (f : X × X → ℝ) :
     (p.product p).E (fun z => f z.swap)=(p.product p).E f := by
@@ -65,7 +64,4 @@ theorem Valid.menu_valid : a.menu.Valid := by
     exact a.full_left _
 
 end Sampler
-#print axioms Sampler.pilot
-#print axioms Sampler.Valid.line
-#print axioms Sampler.Valid.menu_valid
 end MIPStar.GapFormal.ScalePrice

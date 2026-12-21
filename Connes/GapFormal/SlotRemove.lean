@@ -55,5 +55,4 @@ theorem remove (q : Fintype.card F = 2^18)
   unfold tiny thin at b
   linarith only [a,b,h,sq_nonnegative u]
 
-#print axioms remove
 end MIPStar.GapFormal.ScalePrice.First.Slot

@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- Correct values at all cells, before imposing any equations (sec:packing). -/
 structure Bank (F X : Type) where
   I : Type
@@ -66,6 +65,4 @@ lemma count_join : (a.join b).count = a.count + b.count :=
   Fintype.card_sum
 
 end Bank
-#print axioms Bank.joined
-#print axioms Bank.count_join
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -50,7 +50,5 @@ lemma feasible (ht : 0 < t) (hr : t*N₂ u ≤ 2) : variant T u i t ∈ domain A
   · simp only [variant,sum_add_distrib,← Matrix.sum_mul,← Matrix.mul_sum,T.sum_eq_one,
       Matrix.mul_one,sum_ite_eq',mem_univ,if_true,norm_change]
 
-#print axioms norm_change
-#print axioms feasible
 end Optimize
 end MIPStar.GapFormal.ScalePrice

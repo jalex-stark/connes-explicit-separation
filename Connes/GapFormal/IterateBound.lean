@@ -75,7 +75,5 @@ theorem remove_tail {X Y : Op ι} (h : Xᴴ = X) (ha : 0 ≤ α) (hb : α < 1)
     rw [pow_succ',mul_assoc,← smul_smul]
     exact g.trans (smul_le_smul_of_nonneg_left he ha)
 
-#print axioms ceiling_exists
-#print axioms remove_tail
 end Channel
 end MIPStar.GapFormal.ScalePrice

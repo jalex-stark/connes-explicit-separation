@@ -100,6 +100,4 @@ theorem covariance (ht : G.total ≠ 0) (hj : j ≤ n) (w : X → Y → ℝ)
       (prod_nonneg fun _ _ => G.μ_nonneg ..) (by positivity)) (sq_nonneg _)
   exact h.trans (mul_le_mul hvf hv' hg (hn.trans hvf))
 
-#print axioms mixed_cs
-#print axioms covariance
 end MIPStar.GapFormal.Signal

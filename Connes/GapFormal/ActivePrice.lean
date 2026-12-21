@@ -56,8 +56,6 @@ theorem feedback {j : ℝ} (hp : 0 ≤ p) (hj : 0 ≤ j)
   norm_num [W.wp,W.wj,W.P₀,W.B₀]
   linarith only [a,b,hp,hj,hw]
 
-#print axioms active_price
-#print axioms feedback
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

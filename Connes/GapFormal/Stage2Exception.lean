@@ -52,6 +52,4 @@ theorem cost_le (g : Power.Free G) {v : ℝ} (hv : 0 ≤ v)
   refine le_trans ((U D).mono fun x => (U E).mono fun y => fee G l r S.corr S.corr_isProb x y) ?_
   simp only [Draw.add,Draw.const,le_refl]
 
-#print axioms fee
-#print axioms cost_le
 end MIPStar.GapFormal.ScalePrice.Second

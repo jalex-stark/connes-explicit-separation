@@ -86,7 +86,4 @@ theorem exists_tickets : Nonempty Tickets := by
   obtain ⟨t,_⟩ := exact_tickets
   exact ⟨t⟩
 
-#print axioms tag_count
-#print axioms exact_tickets
-#print axioms exists_tickets
 end MIPStar.GapFormal.ScalePrice.Prism

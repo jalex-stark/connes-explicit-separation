@@ -46,7 +46,6 @@ theorem upper_bound (hp : 0 ≤ p) (hj : 0 ≤ j) (hv : 0 ≤ v) (hl : 0 ≤ l)
   unfold upper
   linarith only [hp,hj,hv,hl,hw,cost,fail,h,g,a,b]
 
-#print axioms upper_bound
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

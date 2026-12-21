@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 variable [Nonempty F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
@@ -68,9 +67,6 @@ theorem billStop (p : 0 ≤ P) (j : billSufficient S P) (d : T ∈ domain ι) (h
   intro Y y W w
   have f := (r.test y w).trans (mul_nonpos_of_nonpos_of_nonneg e (sq_nonneg _))
   rwa [payoff,y.posSemidef.isHermitian.eq,sub_nonpos] at f
-
-#print axioms billStrict
-#print axioms billStop
 
 end Raw
 end Grove

@@ -72,6 +72,4 @@ lemma energy_sum (h : Apart J M) (g : Apart X M) :
     commute_vec (branch J q *ᵥ v) (hw _),← mulVec_sub,total]
 
 end
-#print axioms aux_drop
-#print axioms energy_sum
 end MIPStar.GapFormal.ScalePrice.Travel

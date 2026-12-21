@@ -8,7 +8,6 @@ namespace MIPStar.GapFormal.ScalePrice.Channel.Fee
 open Leakage Hash
 set_option maxHeartbeats 3500000
 
-
 /-- Expand the cleared Schur complement in the two remaining coordinates (eq:bothprice). -/
 theorem calcF (t i j : ℝ) :
     cleared t i j = diagX t*i^2+2*offX t*i*j+rawZ t*j^2 := by
@@ -17,5 +16,4 @@ theorem calcF (t i j : ℝ) :
     diagX,offX,rawZ]
   ring
 
-#print axioms calcF
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

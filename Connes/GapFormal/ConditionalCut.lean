@@ -77,7 +77,5 @@ theorem cutoff [CharP F 2] (q : Fintype.card F = 2^18) :
     (d.projection c u D U V e k) (d.point_cost c u D q)).trans_eq (by ring))
 
 end Cloud
-#print axioms Cloud.projection
-#print axioms Cloud.cutoff
 end Grove
 end MIPStar.GapFormal.ScalePrice

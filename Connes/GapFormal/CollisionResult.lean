@@ -43,7 +43,4 @@ theorem from_collision (n : Sizes X Y F) (h : Decode.Collision F) :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_collision_trial g n h)
 
-#print axioms collision_score
-#print axioms from_collision_trial
-#print axioms from_collision
 end MIPStar.GapFormal.ScalePrice.Codes

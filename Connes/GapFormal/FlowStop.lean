@@ -71,8 +71,6 @@ theorem stop (p : 0 ≤ P) (j : Sufficient S P) (d : T ∈ domain ι) (h : 0 < �
   have f := (r.test y w).trans (mul_nonpos_of_nonpos_of_nonneg e (sq_nonneg _))
   rwa [payoff,y.posSemidef.isHermitian.eq,sub_nonpos] at f
 
-#print axioms Choice.strict
-#print axioms stop
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

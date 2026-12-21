@@ -46,6 +46,4 @@ lemma shift {l : X → Dual F (Geo F)} (h : Knows a l) (k : Lookup a m) (g : Vie
   intro _ _ f
   exact f.congr fun x => by by_cases t : m x = .line <;> simp [t,on_line]
 
-#print axioms dot
-#print axioms shift
 end MIPStar.GapFormal.ScalePrice.Reference

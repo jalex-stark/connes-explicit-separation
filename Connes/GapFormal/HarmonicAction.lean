@@ -23,7 +23,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- The diagonal overlap is at most one including the zero coordinate (sec:flow). -/
 lemma coeff_diag (x : ℝ) : coeff x x ≤ 1 := by
   by_cases h : x = 0
@@ -67,8 +66,6 @@ lemma reduce_tile (k : Exact Q (eig a)) (M : Op ι) (i j : ι) :
     Matrix.smul_mul,Matrix.smul_mul,Matrix.mul_assoc _ (act a _),act_mul,
     Matrix.mul_smul,← smul_smul,← smul_smul]
 
-#print axioms valid
-#print axioms reduce_tile
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

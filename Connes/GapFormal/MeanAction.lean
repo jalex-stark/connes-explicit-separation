@@ -69,8 +69,5 @@ lemma mul_L (h : side S Y) : L S (Y*X) = Y*L S X := by
     simp only [← Matrix.mul_assoc,(mean_comm S h z a).eq]
   simp only [L,e,← Matrix.mul_sum,m_left]
 
-#print axioms L_bound
-#print axioms L_mul
-#print axioms mul_L
 end Channel
 end MIPStar.GapFormal.ScalePrice

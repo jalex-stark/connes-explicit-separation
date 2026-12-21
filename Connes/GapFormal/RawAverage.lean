@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 section
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
@@ -102,8 +101,6 @@ theorem failure (a : Receipt m) (b : Receipt n)
   exact bound hp (vW_nn v M N m n) hl hx hw (receipts v M N m n a b)
     (failure_price v m n) (charge_bound v M N m n u) (energy_price v M N m n) z
 
-#print axioms receipt
-#print axioms failure
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

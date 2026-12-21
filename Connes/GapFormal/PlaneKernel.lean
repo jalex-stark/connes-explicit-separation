@@ -46,6 +46,4 @@ lemma height_product {U V : F[X][Y]} (u : dy U + height P J d < n)
     (natDegree_mul_le.trans_lt ?_) (natDegree_mul_le.trans_lt ?_))
   all_goals unfold height dy at u v; omega
 
-#print axioms kernel
-#print axioms height_product
 end MIPStar.GapFormal.ScalePrice.Plane

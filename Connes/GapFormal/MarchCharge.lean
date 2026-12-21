@@ -52,5 +52,4 @@ lemma charge :
   rw [Draw.scale']
   simpa only [add_mul,mul_assoc,ite_mul,zero_mul,one_mul] using h
 
-#print axioms charge
 end MIPStar.GapFormal.ScalePrice.Travel

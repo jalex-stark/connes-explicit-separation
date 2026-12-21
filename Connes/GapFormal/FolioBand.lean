@@ -64,9 +64,4 @@ lemma band_zero {q q' : Q} (h : q ≠ q') :
   rw [band,band,diagonal_mul,diagonal_apply]
   by_cases e : f i.1 = q <;> simp [e,h]
 
-#print axioms band_star
-#print axioms band_sum
-#print axioms band_sq
-#print axioms band_restrict
-#print axioms band_zero
 end MIPStar.GapFormal.ScalePrice.Bell

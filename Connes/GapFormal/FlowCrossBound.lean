@@ -26,7 +26,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 variable {N Q : Op ι}
 omit [DecidableEq ι] in
 /-- Bound one mixed trace by a sum of two squared norms (sec:reuse). -/
@@ -61,7 +60,6 @@ lemma cross_bound (v : Valid V) (b : Xᴴ = X) (n : Nᴴ = N) (q : Orth Q) (f : 
   simp only [crossOp,gamma,capOp,agg_r,agg_l,tr_agg,sumE]
   exact h
 
-#print axioms cross_bound
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

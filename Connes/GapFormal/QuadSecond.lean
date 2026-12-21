@@ -10,7 +10,6 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {F : Type} [Field F]
 
@@ -21,7 +20,6 @@ variable {A B E Y : Type} [AddCommGroup E] [Fintype E]
   [Fintype Y] [Nonempty Y] [Fintype A] [Fintype B] [Nonempty A] [Nonempty B]
   (e : Projection F E Y)
   {δ r v : ℝ} {G : Game X Y A B}
-
 
 omit [Field F] [DecidableEq F] [AddCommGroup C] in
 /-- Count the short addresses for an output projection of the specified width (sec:packed). -/
@@ -55,8 +53,4 @@ theorem second_packed (q : Fintype.card F = 1024) (g : Free G) (cmp : Comparison
   rw [q,Fintype.card_fin]
   norm_num
 
-#print axioms short_size
-#print axioms sites_size
-#print axioms second
-#print axioms second_packed
 end MIPStar.GapFormal.Power

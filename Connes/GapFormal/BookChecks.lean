@@ -83,6 +83,4 @@ def prefixTests (h : HS.Collision (Draw.uniform F) e.eval W.rootError)
   opposite i j u z _ _ h := (e.matching i j u z (e.swap h)).symm
 
 end Protocol
-#print axioms Protocol.pointTest
-#print axioms Protocol.prefixTests
 end MIPStar.GapFormal.ScalePrice.Wire

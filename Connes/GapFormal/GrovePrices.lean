@@ -70,7 +70,5 @@ lemma stacked {x y a b n D : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
   linarith only [a',b',mul_le_mul_of_nonneg_right k (mul_nonneg e hd), hu,
     mul_le_mul_of_nonneg_right ratio_cap (show 0 ≤ a+b/2 by positivity)]
 
-#print axioms cutoff_cap
-#print axioms stacked
 end Grove
 end MIPStar.GapFormal.ScalePrice

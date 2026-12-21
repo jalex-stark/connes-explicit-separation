@@ -89,8 +89,6 @@ theorem pay_cap : rateZ • (Z C*j.capOp*Z C) ≤ (η-g) • C := by
   rw [show rateZ * (η/2*(η/2)) = η-g by norm_num [rateZ,η,g]]
   exact smul_le_smul_of_nonneg_left j.cap_C Fee.gap_nn
 
-#print axioms cap_edge
-#print axioms pay_cap
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

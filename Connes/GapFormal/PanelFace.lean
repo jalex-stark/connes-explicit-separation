@@ -75,5 +75,4 @@ lemma statement (hm : Apart J M) (hr : ∀ i, Apart J (R i)) (gr : ∀ i, Apart 
     readout v (gr _)]
   rfl
 
-#print axioms statement
 end MIPStar.GapFormal.ScalePrice.Panel

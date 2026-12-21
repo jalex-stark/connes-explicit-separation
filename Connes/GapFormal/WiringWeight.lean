@@ -44,5 +44,4 @@ lemma both_outputs (h : Terms a r e c p z y) (k : View a w)
   rw [Fintype.card_bool] at u
   exact u
 
-#print axioms both_outputs
 end MIPStar.GapFormal.ScalePrice.Wiring

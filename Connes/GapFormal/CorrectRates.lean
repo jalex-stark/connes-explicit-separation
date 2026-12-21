@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable {e a b : ℝ}
 
 /-- Verify the upper bound on error after the first correction (sec:directions). -/
@@ -48,6 +47,4 @@ theorem first_move [CharP F 2] (q : Fintype.card F = 2^18)
   exact ⟨T,s,l,(w s hs).trans (sub_le_self _ p.le),e.trans
     (initial_rate i k (contract f T q n p.le w))⟩
 
-#print axioms next_rate
-#print axioms first_move
 end MIPStar.GapFormal.ScalePrice.Correction

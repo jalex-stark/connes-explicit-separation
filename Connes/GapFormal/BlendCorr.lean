@@ -89,6 +89,4 @@ theorem Valid.mixed : Coupled d.side d.side d.pairs W.s₁ := by
       mul_le_mul_of_nonneg_left (blend_variance d.line d.batch g) (inv_nonneg.mpr ha.le)]
 
 end LocalTests
-#print axioms LocalTests.split_gap
-#print axioms LocalTests.Valid.mixed
 end MIPStar.GapFormal.ScalePrice

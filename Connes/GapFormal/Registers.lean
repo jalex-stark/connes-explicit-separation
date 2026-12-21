@@ -76,8 +76,4 @@ theorem both (u w : Bits m) (a : Pair m) :
   P.joint.eigen (pairing m) (u,w) a
 
 end Prompt
-#print axioms pairing_inj
-#print axioms Prompt.fst
-#print axioms Prompt.snd
-#print axioms Prompt.both
 end MIPStar.GapFormal.Square

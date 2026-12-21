@@ -61,7 +61,5 @@ lemma root_two {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     sq_sqrt (by positivity),sq_sqrt (by positivity)]
   exact ⟨by positivity,by linarith⟩
 
-#print axioms square_active
-#print axioms root_two
 end Grove
 end MIPStar.GapFormal.ScalePrice

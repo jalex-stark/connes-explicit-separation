@@ -62,5 +62,4 @@ theorem EventPrice.point (h : EventPrice b γ π c α) (hb : 0 < b)
   linarith only [h₂,h₃,mul_le_mul_of_nonneg_left h₁ (mul_pos hb h.share).le,
     mul_le_mul_of_nonneg_right h.rate (sq_nonnegative v)]
 
-#print axioms EventPrice.point
 end MIPStar.GapFormal.ScalePrice

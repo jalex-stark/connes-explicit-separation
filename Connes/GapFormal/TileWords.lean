@@ -62,7 +62,4 @@ lemma on_right (M : Projectors B κ) (f : B → V) (x : V) :
       walsh P (fun i => ((1 : Op ι) ⊗ₖ (group M f).E i) *ᵥ v) x := by
   simp only [walsh,grouped,kron_right,kronecker_smul,sum_mulVec,Matrix.smul_mulVec]
 
-#print axioms grouped
-#print axioms on_left
-#print axioms on_right
 end MIPStar.GapFormal.ScalePrice.Tile

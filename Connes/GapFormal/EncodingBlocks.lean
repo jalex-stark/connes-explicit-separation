@@ -50,7 +50,4 @@ lemma block (h : View a (fun x => (u x).1.1)) (g : RefRow w i j b v) :
   simp only [Panel.testX,Travel.checkX,mismatch,decide_eq_false_iff_not,not_not]
   rfl
 
-#print axioms heads
-#print axioms tag
-#print axioms block
 end MIPStar.GapFormal.ScalePrice.Encoding

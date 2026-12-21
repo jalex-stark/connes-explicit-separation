@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 namespace Fault
 variable (p : Draw A) (P : A → Projectors F ι) (a : A → F) (u : ι → ℂ)
 
@@ -60,8 +59,6 @@ theorem correct_cost :
   simp only [p.scale,p.sub,p.add,p.const,← Draw.mean_ip,← Draw.ip_mean,ip_self]
   exact le_of_eq (by ring)
 
-#print axioms correct_cost
-
 /-- Mean squared mismatch of the fixed report (eq:jointM). -/
 def paid := p.E (fun x => N₂ (wrong P a x *ᵥ u))
 /-- Mean mismatched component for the fixed report (eq:jointM). -/
@@ -92,7 +89,6 @@ theorem claim
   simp only [p.scale] at hc
   linarith only [hc]
 
-#print axioms claim
 end Fault
 end Raw
 end Grove

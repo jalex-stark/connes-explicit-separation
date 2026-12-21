@@ -61,7 +61,6 @@ theorem bary_path (p : Draw A) {f g : A → ℝ → Op ι} (h : ∀ i, Path (f i
   hard u := mix_nn p.pos _ fun i => (h i).hard u
   deriv u k := bary_d p fun i => (h i).deriv u k
 
-#print axioms bary_path
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

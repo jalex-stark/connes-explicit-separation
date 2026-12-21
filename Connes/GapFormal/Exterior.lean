@@ -117,6 +117,4 @@ lemma exterior (x : X) (y : Y) :
   · rw [mulVec_sub,qb,show Q *ᵥ S.v y = S.v y from S.fix_v y]
 
 end Exposure
-#print axioms Orth.cross
-#print axioms Exposure.exterior
 end MIPStar.GapFormal.Image

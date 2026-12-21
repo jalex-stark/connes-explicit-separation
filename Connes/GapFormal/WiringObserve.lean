@@ -37,6 +37,4 @@ lemma sampler (h : View a s) (k : Active a d s) :
     Can a (1029*4) (fun b => View b (fun x => Slot.ask d i (s x))) :=
   visit r d (k.1 i) (k.line d i) h.fst (private_view i h)
 
-#print axioms seed_view
-#print axioms sampler
 end MIPStar.GapFormal.ScalePrice.Wiring

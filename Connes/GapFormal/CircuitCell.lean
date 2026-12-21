@@ -48,6 +48,4 @@ def single (f : X → F) : Bank F X where
 /-- A function of one symbol, admissible at every cell index (sec:packed). -/
 def Unary (p : F → F) := ∀ {I : Type} (i : I), Formula (fun v => p (v i))
 
-#print axioms Stored.mono
-#print axioms Stored.cube
 end MIPStar.GapFormal.ScalePrice.Circuit

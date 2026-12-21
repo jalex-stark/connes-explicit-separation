@@ -47,6 +47,4 @@ lemma renew (j : Step) (v : Packet F → ℝ) :
       (Pts).E (fun z => (Par).E fun t => (Keys).E fun k => v (Function.update z j t,k)) := by
   rw [uniform_prod,refresh j (fun z => (Keys).E fun k => v (z,k))]
 
-#print axioms Rules.transfer
-#print axioms renew
 end MIPStar.GapFormal.ScalePrice.First.Stage

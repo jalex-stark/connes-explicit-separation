@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 local notation "Pts" => (Draw.uniform (V F))
 /-- Probability of one fixed four-coordinate projection (sec:intermediate). -/
 def tiny : ℝ := 1/262144^4
@@ -68,6 +67,4 @@ theorem parallel_bound (q : Fintype.card F = 2^18) :
   rw [Draw.add,Draw.const] at h
   exact h.trans (add_le_add_right (in_span q x) _)
 
-#print axioms exceptional
-#print axioms parallel_bound
 end MIPStar.GapFormal.ScalePrice.First.Slot

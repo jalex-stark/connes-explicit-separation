@@ -58,7 +58,5 @@ theorem comparison (ha : ∀ a, 0 ≤ D a) :
   · intro j _ e; simp [e,tr]
   · simp
 
-#print axioms marginal
-#print axioms comparison
 end Optimize
 end MIPStar.GapFormal.ScalePrice

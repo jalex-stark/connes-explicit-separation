@@ -61,8 +61,6 @@ theorem normalized :
     module
   exact g _
 
-#print axioms actual
-#print axioms normalized
 end BatchView
 end Channel
 end MIPStar.GapFormal.ScalePrice

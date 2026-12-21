@@ -81,8 +81,5 @@ lemma sum_small (hr : Bounds 459 r) (hc : Bounds 459 c)
   have i := mul_le_mul_of_nonneg_right (relative q) (add_nonneg (rate_nn r s) (rate_nn c t))
   linarith only [i,separated _ _ hr hs,separated _ _ hc ht,rectangle (r:=r) (c:=c) e,h]
 
-#print axioms rate_bound
-#print axioms sum_small
-
 end Two
 end MIPStar.GapFormal.ScalePrice.Wide

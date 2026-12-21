@@ -79,6 +79,4 @@ theorem finite (h : Prior T.ask S.ask T.report S.report δ) (b : δ ≤ 1) :
   First.Slot.pvm_bound _ (by rw [total]; norm_num) (by linarith only [b])
     (fun w X Y => general T S G P w d e X Y h)
 
-#print axioms bookkeeping
-#print axioms finite
 end MIPStar.GapFormal.ScalePrice.Tableau

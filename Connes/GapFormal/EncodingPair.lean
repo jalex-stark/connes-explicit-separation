@@ -40,6 +40,4 @@ theorem compare_books :
   · refine ⟨blank _ _ _ (fun u v => ?_)⟩
     rw [packed_eq,if_neg h]
 
-#print axioms allow
-#print axioms compare_books
 end MIPStar.GapFormal.ScalePrice.Encoding

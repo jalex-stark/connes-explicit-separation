@@ -27,7 +27,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 include a b e d in
 /-- Split a difference of compressed images into matching and discarded blocks (eq:blockaux). -/
 lemma rect_eq (p : E*X = X*E) (q : D*Y = Y*D) :
@@ -57,8 +56,6 @@ lemma pair_eq (p : Rule Q h P) (r : Rule Q h R) (i : F) :
   simp only [← slice_eq,slice,norm_moment _ Q (p.piece i),norm_moment _ Q (r.piece i)]
   rfl
 
-#print axioms rect_eq
-#print axioms pair_eq
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

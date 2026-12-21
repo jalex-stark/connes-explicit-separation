@@ -71,5 +71,4 @@ theorem local_bound :
     (Draw.nn _ (fun _ => sum_nonneg fun _ _ => sq_nonnegative _))
     (three K J X v z) (enlarge K J X v z)
 
-#print axioms local_bound
 end MIPStar.GapFormal.ScalePrice.Travel

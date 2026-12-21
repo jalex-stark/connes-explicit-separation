@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 variable {S X Y A B : Type} [Fintype S] [Nonempty S] [Fintype X] [Fintype Y]
 
 /-- Factor a product of coordinate observables under the uniform function law (sec:intermediate). -/
@@ -43,6 +42,4 @@ lemma all_hit {J : Type} [Fintype J] (x u : J → X) (y v : J → Y) :
   obtain ⟨i,hi⟩ := Function.ne_iff.mp e
   exact prod_eq_zero (mem_univ i) (by simp [hit,hi])
 
-#print axioms multipoint
-#print axioms all_hit
 end MIPStar.GapFormal.ScalePrice.Feed

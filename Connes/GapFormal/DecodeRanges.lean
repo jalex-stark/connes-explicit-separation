@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- The signed main term, with raw second moments of b and l in the last two slots (eq:direct). -/
 def main (b l w r t : ℝ) := gamma*b*w - diff*r - (1+b)*l - diff*(t-l^2)
 
@@ -46,8 +45,6 @@ lemma signed (m : l ≤ 1-b) (n : 0 ≤ l) (j : l^2 ≤ t)
   linarith only [k,mul_le_mul_of_nonneg_right m n,j,
     sq_nonneg (b-446/1300),sq_nonneg b]
 
-#print axioms direct
-#print axioms signed
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -77,8 +77,5 @@ theorem insertion :
   rw [← Matrix.mul_assoc _ X] at hp
   exact sub_nonneg.mp (by convert add_nonneg e hp using 1; abel)
 
-#print axioms insertion
-#print axioms sum_square
-#print axioms retained
 end Channel
 end MIPStar.GapFormal.ScalePrice

@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable [Fintype F] {G : F[X][Y]} {r : F → F[X]}
 
 /-- Count the projected records including the exceptional rows (eq:asym). -/
@@ -45,6 +44,4 @@ lemma simplify_count {q k : ℕ} (h : m+d < q) (e : k+m ≤ b)
   linarith only [z,congrArg (fun t => (n+d)*t) u,congrArg (fun t => n*t) v,
     Nat.mul_le_mul_left n e]
 
-#print axioms count
-#print axioms simplify_count
 end MIPStar.GapFormal.ScalePrice.Plane

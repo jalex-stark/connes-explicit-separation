@@ -60,7 +60,5 @@ lemma actual_active : active v M N m.measurement n.measurement = err₂ v m n :=
   unfold active err₂
   rw [actual_predict,actual_predict]
 
-#print axioms actual_predict
-#print axioms actual_active
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

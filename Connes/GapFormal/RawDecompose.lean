@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
@@ -92,8 +91,6 @@ lemma row_sum :
   simp only [var,Draw.sub,← s.incidence (fun x w => N₂ (Y x w)),row,localAvg]
   ring
 
-#print axioms cov_identity
-#print axioms row_sum
 end Slots
 end Raw
 end Grove

@@ -69,8 +69,4 @@ lemma group_r (X : Matrix κ ι ℂ) :
   · exact (square_right (orth C i) _).symm
   · simp [tr]
 
-#print axioms resolve_l
-#print axioms resolve_r
-#print axioms group_l
-#print axioms group_r
 end MIPStar.GapFormal.HS

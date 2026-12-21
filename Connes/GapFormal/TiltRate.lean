@@ -62,6 +62,4 @@ theorem Sharp.fixed (h : Sharp price t k 0 s σ T) (w : Coupled p q μ s) :
     ((dot_sq _).trans (by rw [le_antisymm he (sq_nonnegative _)]; simp)))
   rwa [hc] at hC
 
-#print axioms Sharp.apply
-#print axioms Sharp.fixed
 end MIPStar.GapFormal.Moving

@@ -55,6 +55,4 @@ lemma marginal (i : Label) :
     exact (by decide +kernel : 296*c 295 54 = 242*c 296 54)
   exact balance k h
 
-#print axioms excluded
-#print axioms marginal
 end MIPStar.GapFormal.ScalePrice.Incidence

@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- The padded point law is the mean of padded directional laws (eq:rank). -/
 lemma padded_mean (x : Point F) : left (Word F) (pointLaw ρ x).w =
     meanV (Par) (fun s => left (Word F) (nearby ρ x s).w) := by
@@ -60,8 +59,6 @@ lemma joint_ge : (Pts).E (fun x => mass (U ρ x)) ≤ jointMean (U ρ) (P ρ) :=
   simp only [param] at k
   exact ((Pts).mono (point_joint ρ)).trans k.le
 
-#print axioms point_major
-#print axioms joint_ge
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

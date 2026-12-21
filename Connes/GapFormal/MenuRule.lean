@@ -81,6 +81,4 @@ lemma free : Power.Free (game T S G P) := by
   simp only [game,Draw.uniform,sizeA,sizeB]
   norm_num
 
-#print axioms reject_eq
-#print axioms free
 end MIPStar.GapFormal.ScalePrice.Tableau

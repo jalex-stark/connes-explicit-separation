@@ -44,6 +44,4 @@ lemma digit_mul {a : F} (h : a ≠ 0) (b : ZMod 2) :
   rw [Lists.push _ ht hs (fun t => flag (t = b))]
   simp [Draw.E,Draw.uniform,ZMod.card,flag]
 
-#print axioms tiny_card
-#print axioms digit_mul
 end MIPStar.GapFormal.ScalePrice.Incidence

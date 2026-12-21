@@ -81,8 +81,6 @@ lemma apply_diag (f : ι → ℝ) :
 lemma apply_T : read h (T *ᵥ x) k = eig h k.1*read h x k := by
   simpa only [act_eig] using apply_diag h x k (eig h)
 
-#print axioms inner
-#print axioms apply_diag
 end Components
 end Channel
 end MIPStar.GapFormal.ScalePrice

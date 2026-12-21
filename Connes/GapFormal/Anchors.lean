@@ -14,7 +14,6 @@ set_option maxHeartbeats 1400000
 variable {A T L F X D R : Type} [Fintype A] [Fintype T] [Fintype L]
   [Fintype F] [DecidableEq F] [Fintype X] [Fintype D] [Fintype R]
 
-
 /-- T contains both old addresses, their order, and the weight seed. A is one address with its
 type. The label L includes a failure outcome (sec:prices). -/
 structure Anchors (A T L F : Type) [Fintype T] where
@@ -93,6 +92,4 @@ theorem rational (a : FiniteOdds d.α) (b : FiniteOdds d.β) (c : FiniteOdds d.p
   (FiniteOdds.uniform Bool).product (a.product (b.product c))
 
 end Decoder.Addresses
-#print axioms Decoder.Addresses.anchors
-#print axioms Decoder.Addresses.rational
 end MIPStar.GapFormal.ScalePrice

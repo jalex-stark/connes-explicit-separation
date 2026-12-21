@@ -58,6 +58,4 @@ lemma live_iff (s : Slot.Seed F) : live (stamp d s) = true ↔ Slot.keep d s := 
   cases Slot.play d s.2.1.1 <;> cases Slot.play d s.2.2.1 <;>
     simp [kind,Slot.includePair,ranks]
 
-#print axioms owns
-#print axioms live_iff
 end MIPStar.GapFormal.ScalePrice.Wiring

@@ -55,7 +55,4 @@ theorem cap31 :
   · rw [Real.sqrt_le_iff]; norm_num [bias, max_def]
   · norm_num [rationalChord]
 
-#print axioms cap66
-#print axioms cap59
-#print axioms cap31
 end MIPStar.GapFormal.Affine

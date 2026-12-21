@@ -69,7 +69,4 @@ theorem recovers (h : ∀ i, e.geometry.Decodes (d.anchors.ok i) b.reading) :
 
 end Protocol
 end Wire
-#print axioms Wire.Protocol.predict_le
-#print axioms Wire.Protocol.use_bounds
-#print axioms Wire.Protocol.recovers
 end MIPStar.GapFormal.ScalePrice

@@ -86,8 +86,4 @@ theorem meet {x y : P} (h : x ≠ y) : ∃! b : Block, contains b x ∧ contains
   have ay : contains a y := ⟨i.val.2,congrArg (fun t => t.val.2) e⟩
   exact ⟨a,⟨ax,ay⟩,fun b hb => same h hb.1 hb.2 ax ay⟩
 
-#print axioms inj
-#print axioms same
-#print axioms onto
-#print axioms meet
 end MIPStar.GapFormal.ScalePrice.Prism

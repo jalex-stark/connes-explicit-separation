@@ -103,7 +103,4 @@ theorem remove (Z : Matrix ι τ ℂ) : sqF (p.X*Z) = sqF (Y*Z) := by
 
 end Polar
 
-#print axioms root_sq
-#print axioms polar
-#print axioms Polar.remove
 end MIPStar.GapFormal.HS

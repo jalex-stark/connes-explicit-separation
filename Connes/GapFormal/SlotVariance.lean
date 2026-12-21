@@ -12,7 +12,6 @@ variable {F : Type} [Field F]
 
 variable [Fintype F] (s : Fin 12 ↪ F) (p : Draw BatchKey)
 
-
 /-- Average a point statistic over the twelve batch slots (sec:prices). -/
 def sampled (f : Point F → ℝ) (b : Batch F) :=
   (Draw.uniform (Fin 12)).E (fun i => f (member s b i))
@@ -67,7 +66,4 @@ theorem sampled_var :
   simp only [hi,Draw.const]
   ring
 
-#print axioms member_E
-#print axioms member_pair
-#print axioms sampled_var
 end MIPStar.GapFormal.ScalePrice.Curve

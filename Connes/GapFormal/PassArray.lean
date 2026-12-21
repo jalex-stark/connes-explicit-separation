@@ -59,6 +59,4 @@ lemma across [DecidableEq C] {M N : V → Projectors C ι} (w : V → ι → ℂ
   unfold length see
   simp only [opposite _ (h _),← mul_sum,sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
 
-#print axioms triangle
-#print axioms across
 end MIPStar.GapFormal.ScalePrice.Passage

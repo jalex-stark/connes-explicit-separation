@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real
 /-- The raw collision rate is positive (eq:largeractive). -/
 lemma err_pos : 0 < err := by norm_num [err]
@@ -173,8 +172,6 @@ lemma active :
 
 end Gate
 
-#print axioms Gate.sampled_var
-#print axioms Gate.active
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -67,7 +67,6 @@ lemma opposite_price :
   rw [j.initial_form,leading]
   linarith only [j.primary_credit v,j.edge_credit v]
 
-#print axioms opposite_price
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

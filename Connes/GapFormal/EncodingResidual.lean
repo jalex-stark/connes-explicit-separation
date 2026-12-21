@@ -47,6 +47,4 @@ lemma residual_cubic (k : Fin 3) (j : Cell) : Cubic (fun u => residual l u k j) 
     rw [g]
     exact Cubic.const 0
 
-#print axioms residual_iff
-#print axioms residual_cubic
 end MIPStar.GapFormal.ScalePrice.Encoding

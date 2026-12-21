@@ -38,6 +38,4 @@ theorem two_axes (g : G ≠ 0) (p : P ≠ 0) (k : IsRelPrime P J)
   rw [flip_width,flip_height] at l
   exact vanish h (by omega) (dimension g p k hr u j h.tall) l
 
-#print axioms dimension
-#print axioms two_axes
 end MIPStar.GapFormal.ScalePrice.Plane

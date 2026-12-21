@@ -37,7 +37,4 @@ lemma nonzero : (intermediate r e c d).total ≠ 0 := by
   rw [intermediate,Game.total_pow,First.Slot.total,one_pow]
   exact one_ne_zero
 
-#print axioms draw
-#print axioms prior
-#print axioms nonzero
 end MIPStar.GapFormal.ScalePrice.Feed

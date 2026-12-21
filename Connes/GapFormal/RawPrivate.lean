@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 namespace Fault
 variable {T : Type} [Fintype T] [Nonempty T] (S : Scan F ι) (u : ι → ℂ)
   (x : T → Point F) (Q : Projectors B ι) (f : T → B → F)
@@ -69,8 +68,6 @@ lemma expand :
   simp only [debt,cost,hidden,Draw.bind_E,Draw.map_E]
   exact (Par).cong fun i => Draw.flip _ _ _
 
-#print axioms debt_bound
-#print axioms expand
 end Fault
 end Raw
 end Grove

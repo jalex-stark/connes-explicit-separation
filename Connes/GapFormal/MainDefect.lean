@@ -70,8 +70,6 @@ lemma take_main :
   unfold A₀ at *
   linarith only [h]
 
-#print axioms paired
-#print axioms take_main
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

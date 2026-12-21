@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- The binary coordinate pair represented by x has second entry x²+x (sec:intermediate). -/
 structure Root (F : Type) [Field F] where
   val : F
@@ -89,7 +88,5 @@ lemma injective : Function.Injective r.pack := by
 /-- Embed the four legal symbols into the field (sec:intermediate). -/
 def sym : Fin 4 ↪ F := code.toEmbedding.trans ⟨r.pack,r.injective⟩
 
-#print axioms root
-#print axioms sym
 end Root
 end MIPStar.GapFormal.ScalePrice.First

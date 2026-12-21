@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 4096
 variable {F I J : Type} [Field F] {n m : ℕ}
 open SumTest
 
-
 namespace Codes
 variable [Fintype F]
 
@@ -26,6 +25,5 @@ theorem restore (S : Finset F) (k : 4284 < #S) (f : Point F → F)
   exact Degree.propagate E (fun d u => f (x+u • direction d)) p
     (by rw [Fintype.card_coe]; exact k) (fun i => h _ i.prop x) s
 
-#print axioms restore
 end Codes
 end MIPStar.GapFormal.ScalePrice

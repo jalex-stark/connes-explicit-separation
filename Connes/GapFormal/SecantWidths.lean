@@ -93,7 +93,4 @@ theorem Slot.packed [Nonempty X] [Nonempty Y] (s : Slot G c e)
   obtain ⟨co,q,hx,hy,ha,hb⟩ := t
   exact ⟨co,q,q.trans (by norm_num),hx,hy,ha,hb,scale_caps s.game hx hy ha hb⟩
 
-#print axioms tails
-#print axioms cutoff
-#print axioms Slot.packed
 end MIPStar.GapFormal.ScalePrice

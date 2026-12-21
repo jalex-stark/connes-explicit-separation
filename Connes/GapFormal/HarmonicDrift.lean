@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 include h in
 /-- Compute the average offset using the difference between sampled and mean actions
 (sec:weighted). -/
@@ -58,7 +57,6 @@ theorem relief_sum : (Pts).E (fun x => relief (S.lines x) (S.P x) H) = 2*drift S
   simp only [relief_eq h,Channel.D,pinch,Matrix.mul_sum,tr_sum,← m_left,mixed_trace,
     Draw.scale,Draw.sub,Scan.M,Matrix.mul_assoc]
 
-#print axioms relief_sum
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

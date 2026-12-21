@@ -44,5 +44,4 @@ lemma cover_seen (l : Lookup a (fun x => Slot.play d (p x).1))
   have v := merge_seen r (l.mono hb) (q.mono hb) g (k.snd.snd.snd.fst.mono hb)
   exact v.map fun _ _ f => f.congr (fun x => covers d (w x) (p x))
 
-#print axioms cover_seen
 end MIPStar.GapFormal.ScalePrice.Wiring

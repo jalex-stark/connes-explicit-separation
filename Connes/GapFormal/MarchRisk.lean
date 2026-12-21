@@ -71,7 +71,4 @@ lemma mis_symm {M N : Projectors S ι} (h : Apart M N) :
   funext b a
   simp [mismatch,eq_comm]
 
-#print axioms readout
-#print axioms dispute
-#print axioms mis_symm
 end MIPStar.GapFormal.ScalePrice.Travel

@@ -71,6 +71,4 @@ theorem lower2 (x : ℝ) (hl : (247/500) ≤ x) (hr : x ≤ (939/1000)) :
   · exact lower2_l x hl h
   · exact lower2_r x h hr
 
-#print axioms lower2
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

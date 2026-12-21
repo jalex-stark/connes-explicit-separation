@@ -49,6 +49,4 @@ theorem reflected_variance (hs : 0 ≤ σ)
 
 end Family
 
-#print axioms Family.mean_reflected
-#print axioms Family.reflected_variance
 end MIPStar.GapFormal.Moving

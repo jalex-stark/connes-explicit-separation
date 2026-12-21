@@ -43,7 +43,6 @@ lemma absorb {X E D : ℝ} (p : 0 ≤ X) (r : 0 ≤ D)
   unfold wedge varScale energyScale
   linarith only [l,m,f,g,k,sqrt_nonneg E,sqrt_nonneg D]
 
-#print axioms absorb
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

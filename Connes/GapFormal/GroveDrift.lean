@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -79,7 +78,5 @@ lemma drift_bound : driftSum v d M N m ≤ gapCost v (S₁) (S₂) := by
   · rw [← Draw.sum]
     exact Draw.mono _ fun x => drop m (offset v (S₁) (S₂) x) (fun a => f a x)
 
-#print axioms local_mean
-#print axioms drift_bound
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 open Real
 
 /-- Check the initial numerical inequality for a field of size 262144 (sec:directions). -/
@@ -42,6 +41,4 @@ lemma step_square (i : ℕ) :
     ((i:ℝ)+1)*(step i)^2 = unit^2 := by
   rw [step,div_pow,sq_sqrt (by positivity : (0:ℝ) ≤ (i:ℝ)+1),mul_div_cancel₀ _ (by positivity)]
 
-#print axioms exists_stat
-#print axioms step_square
 end MIPStar.GapFormal.ScalePrice.Correction

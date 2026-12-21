@@ -72,7 +72,4 @@ lemma linear {I : Type} [Fintype I] {u : Record F → I → F}
   exact sum (u:=fun i x => m (Pi.single i 1)*u x i) fun i => scale _ (h i)
 
 end Cubic
-#print axioms Cubic.term
-#print axioms Cubic.const
-#print axioms Cubic.linear
 end MIPStar.GapFormal.ScalePrice.SumTest

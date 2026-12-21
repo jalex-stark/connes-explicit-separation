@@ -26,7 +26,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 local notation "P₁" => (Ramp.priceOp S (chargeOp m))
 
-
 /-- Target for the common-action block price. The whole test has weight U−1 (eq:deduct). -/
 def BlockPrice (S : Scan F ι) : Prop :=
   ∀ (X : Op ι), 0 ≤ X →
@@ -60,8 +59,6 @@ lemma incoming_price (w : BlockPrice S) (X : Op ι) (h : 0 ≤ X)
   simp only [chargeOp,Matrix.add_mul,Matrix.smul_mul,tr_add,tr_smul]
   linarith only [w X h,f,g]
 
-#print axioms point_score
-#print axioms incoming_price
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

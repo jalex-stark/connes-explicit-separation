@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 variable {I : Type} [Fintype I] [DecidableEq I]
 omit [CharP F 2] [Algebra (ZMod 2) F]
 
@@ -57,6 +56,4 @@ lemma zero_bound {n : ℕ} (q : Fintype.card F = 2^18) {f : F → F}
   simp only [r] at z
   exact mul_le_mul_of_nonneg_left (by exact_mod_cast z) (by positivity)
 
-#print axioms linear_collision
-#print axioms zero_bound
 end MIPStar.GapFormal.ScalePrice.First

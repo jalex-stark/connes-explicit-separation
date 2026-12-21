@@ -68,6 +68,5 @@ theorem paired_distance :
   rw [Player.failure,distance_sub_l] at c
   linarith only [b,c]
 
-#print axioms paired_distance
 end Grove
 end MIPStar.GapFormal.ScalePrice

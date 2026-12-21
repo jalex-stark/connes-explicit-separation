@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Score
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
 
 open Real
 variable {x y c t v : ℝ}
-
 
 /-- The exact degree and incidence losses (eq:score). -/
 def edge := 1 - Grove.h - W.s₀
@@ -63,7 +61,6 @@ theorem rate (p : 0 ≤ t) (q : t ≤ 1/2) :
   unfold edge θ κ₀ Grove.h W.s₀ den α ν Fee.d β lam
   linarith only [p,g,h,j]
 
-#print axioms rate
 end Score
 end Grove
 end MIPStar.GapFormal.ScalePrice

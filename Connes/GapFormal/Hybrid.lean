@@ -94,7 +94,4 @@ def hybridTrial : Trial (Row Unit (Labels K)) (Col Unit) (ClosedOut m D) (Closed
 abbrev closedTrial [NeZero K] (W : Family (m+m) K n) :=
   refineSquare W Prod.fst Prod.fst (hybridTrial P f g)
 
-#print axioms halves
-#print axioms reader_exists
-#print axioms closedTrial
 end MIPStar.GapFormal.Affine

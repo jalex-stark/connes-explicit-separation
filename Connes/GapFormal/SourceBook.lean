@@ -78,8 +78,4 @@ theorem recover (h : b.Recovers s) :
   rintro (x|y) <;> exact h
 
 end Source
-#print axioms Source.cubic
-#print axioms Source.gamePlan
-#print axioms Source.book
-#print axioms Source.recover
 end MIPStar.GapFormal.ScalePrice.Codes

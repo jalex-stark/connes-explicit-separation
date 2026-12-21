@@ -60,7 +60,5 @@ theorem single_change (f : Point F → F) :
   exact Draw.mono _ fun x => Draw.mono _ fun w =>
     single_le_sum (f:=changeAt S v x w) (fun _ _ => sq_nonnegative _) (mem_univ _)
 
-#print axioms total_change
-#print axioms single_change
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -98,8 +98,5 @@ theorem product (h : FiniteOdds p) {q : Draw Y} (e : FiniteOdds q) :
 theorem oriented {r : Draw (X × X)} (h : FiniteOdds r) : FiniteOdds (fair r) :=
   fun z => ((h z).add (h z.swap)).half
 
-#print axioms map
-#print axioms bind
 end FiniteOdds
-#print axioms Odds.clear
 end MIPStar.GapFormal.ScalePrice

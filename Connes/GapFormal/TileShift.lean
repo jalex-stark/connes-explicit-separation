@@ -63,6 +63,4 @@ lemma array (k x : V) :
     X,Y,phaseOp,← Matrix.smul_mulVec,← kronecker_smul,mulVec_mulVec,
     ← mul_kronecker_mul,obs_square,Matrix.one_mul,Matrix.mul_one]
 
-#print axioms transformed
-#print axioms array
 end MIPStar.GapFormal.ScalePrice.Tile

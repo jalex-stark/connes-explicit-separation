@@ -58,7 +58,6 @@ theorem image_rule [Fintype κ] [Fintype J] (s : κ → ℝ) (price : J → Pena
     · simp [hj, f, resolventKernel]
     · simp [p, hj, f, hd, resolventKernel, mul_assoc]
 
-
   · intro k i hsi
     rcases hsi.eq_or_lt with hz | hs
     · simp [← hz, Penalty.entry]
@@ -70,5 +69,4 @@ theorem image_rule [Fintype κ] [Fintype J] (s : κ → ℝ) (price : J → Pena
     · simp [hj,f]
     · simp [p,hj,f,hd,mul_assoc]
 
-#print axioms image_rule
 end MIPStar.GapFormal.Image

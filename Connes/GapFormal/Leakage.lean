@@ -75,6 +75,4 @@ theorem Opposite.leakage [DecidableEq ι] (h : Opposite L R)
   rw [resolve] at ha
   exact h.dual w hs _ ha
 
-#print axioms Opposite.lower
-#print axioms Opposite.leakage
 end MIPStar.GapFormal.Moving

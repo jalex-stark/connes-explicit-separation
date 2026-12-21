@@ -62,9 +62,5 @@ lemma miss_le (h : ∀ t, S.free (Q t)) : S.miss b Q ≤ 1 := by
   exact penalty_le (S.hidden (member b.slots t))
     (S.firstP (member b.slots t) (b.hash t.2.2)) Prod.fst (Q t) (part_free S b Q (h t))
 
-#print axioms penalty_nn
-#print axioms penalty_le
-#print axioms miss_nn
-#print axioms miss_le
 end Channel
 end MIPStar.GapFormal.ScalePrice

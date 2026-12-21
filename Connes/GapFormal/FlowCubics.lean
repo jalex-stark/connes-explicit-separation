@@ -15,14 +15,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- Cubic formula in the excess above one (eq:returnscalar). -/
 def negSide (v : ℝ) := baseFee+z*v^2/2-(1-z)*(v^3/3+v^3/(6*lam))
@@ -58,9 +56,6 @@ lemma return_far (h : 165/100 ≤ x) : cubic x ≤ 0 := by
   have e : 0 ≤ x-165/100 := by linarith
   linarith only [e,sq_nonneg (x-165/100),pow_nonneg e 3]
 
-#print axioms return_pos
-#print axioms return_neg
-#print axioms return_far
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

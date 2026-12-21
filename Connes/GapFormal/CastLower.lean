@@ -60,6 +60,4 @@ theorem honest (a : Blocks L) (b : Blocks R) (test : Reads L R f g old)
     (h : Mirrors old.V) : Mirrors (free G p L R f g).V :=
   mirrored G p L R f g a b old.V h (fun s i j => (test s i j).mp)
 
-#print axioms finite
-#print axioms honest
 end MIPStar.GapFormal.ScalePrice.StagePlay

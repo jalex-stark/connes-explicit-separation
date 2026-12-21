@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -60,6 +59,5 @@ theorem cutoff :
   rw [show (p^2+p^2)/2 = p^2 by ring,sqrt_sq hp,flip_pair] at g
   exact g
 
-#print axioms cutoff
 end Grove
 end MIPStar.GapFormal.ScalePrice

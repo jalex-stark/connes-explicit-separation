@@ -82,6 +82,4 @@ theorem bill_average {Ω : Type} [Fintype Ω] (t : K) (u : Ω → K) (w : Ω →
   rw [sum_comm]
   simp_rw [smul_comm (w _),← Finset.smul_sum,hz,smul_zero,sum_const_zero]
 
-#print axioms image_cost
-#print axioms bill_average
 end MIPStar.GapFormal.Image

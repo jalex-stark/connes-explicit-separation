@@ -93,7 +93,4 @@ theorem passive : (e.sampler d).Passive e.verify := by
   exact e.pilot i u v b c
 
 end Protocol
-#print axioms Protocol.stage_mass
-#print axioms Protocol.profile_law
-#print axioms Protocol.passive
 end MIPStar.GapFormal.ScalePrice.Wire

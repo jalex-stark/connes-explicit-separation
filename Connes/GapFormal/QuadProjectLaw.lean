@@ -9,10 +9,8 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
-
 
 variable {O I C X : Type} [Fintype I] [Fintype C] [Fintype X] [Nonempty X]
   {p : Draw I} {z : O → I → C}
@@ -53,6 +51,4 @@ lemma Projection.affine (d : Projection F C X) (c : C) {v : F} (hv : v ≠ 0) (f
   rw [Lists.push d.π (map_add d.π) d.onto (fun a => f (d.name (c+a)))]
   exact (uniform_equiv (Equiv.addLeft c) (fun a => f (d.name a))).trans (d.law f)
 
-#print axioms Letters.project
-#print axioms Projection.affine
 end MIPStar.GapFormal.Power

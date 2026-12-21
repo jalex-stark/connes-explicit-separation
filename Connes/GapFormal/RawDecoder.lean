@@ -93,7 +93,4 @@ theorem recovery_pull {C : A → ι × κ → ℂ} (h : a.Recovery S c p M N) :
     exact h.cutoff _ _
 
 end Sampler
-#print axioms Sampler.Recovery
-#print axioms Sampler.moved_centers
-#print axioms Sampler.recovery_pull
 end MIPStar.GapFormal.ScalePrice

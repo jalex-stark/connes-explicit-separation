@@ -64,5 +64,4 @@ lemma full : (Pts).E (lineVar f) = 1/262144 * Moving.variance (Pts) f := by
   simp only [sub_sq,Draw.add,Draw.sub,Draw.scale',Draw.scale,along_E,Draw.const,k]
   ring
 
-#print axioms full
 end MIPStar.GapFormal.ScalePrice.Wide

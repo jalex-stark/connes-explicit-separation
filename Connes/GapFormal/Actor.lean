@@ -82,10 +82,6 @@ lemma mix_op (p : Draw A) (X : A → Op ι) :
     mix p.w (fun a => l.op (X a)) = l.op (mix p.w X) := by
   simp only [mix,map_sum,map_smul]
 
-#print axioms left
-#print axioms right
-#print axioms apart
-#print axioms pvm
 end Actor
 end Channel
 end MIPStar.GapFormal.ScalePrice

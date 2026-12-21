@@ -85,8 +85,6 @@ lemma reward_initial : Ramp.reward a ≤ spectral cash (initial X) := by
   rw [Function.comp_apply,q,Function.comp_apply]
   exact retained_le _
 
-#print axioms energy_initial
-#print axioms reward_initial
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

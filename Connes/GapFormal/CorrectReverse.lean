@@ -38,5 +38,4 @@ theorem reverse_bound (h : Function.Injective m) :
   have t := (inv_mul_le_iff₀ p).mpr (mix_bound f m h)
   linarith only [k,t,le_abs_self (spread f m)]
 
-#print axioms reverse_bound
 end MIPStar.GapFormal.ScalePrice.Correction

@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- Array of 153 four-valued cells (sec:intermediate). -/
 abbrev Cells := Fin 153 → Fin 4
 /-- The seventeen position coordinates including the final scalar (sec:intermediate). -/
@@ -70,6 +69,4 @@ lemma raised_coord (x : Cells) (i : Axis) (t : Fin 18) :
   rw [coord,fieldAt,Module.Basis.equivFun_symm_apply,map_sum]
   exact sum_congr rfl fun j _ => by rw [Algebra.smul_def,map_mul,raised,mul_comm]
 
-#print axioms recover_position
-#print axioms raised_coord
 end MIPStar.GapFormal.ScalePrice.First

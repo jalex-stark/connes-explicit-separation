@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Mismatch against two conditionally independent measurements (sec:flow). -/
 def localCost (U : Op ι) := p.E fun i => p.E fun j => HS.wrong (T i) (T j) U
 
@@ -64,9 +63,6 @@ lemma local_trace {U : Op ι} (s : Uᴴ = U) :
   refine sum_congr rfl fun i _ => ?_
   exact p.flip p (fun l r => tr (U*(T l).E i*U*(T r).E i))
 
-#print axioms local_move
-#print axioms local_mix
-#print axioms local_trace
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

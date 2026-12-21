@@ -68,7 +68,5 @@ lemma H_pos : 0 ≤ m.H := sub_nonneg.mpr m.Z_le
 lemma H_le (a : A) : m.H ≤ missLabel S f a := sub_le_sub_left (m.lower (some a)) _
 
 end Player
-#print axioms Player.Z_le
-#print axioms Player.H_le
 end Grove
 end MIPStar.GapFormal.ScalePrice

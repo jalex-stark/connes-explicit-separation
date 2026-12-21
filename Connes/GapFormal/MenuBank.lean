@@ -151,5 +151,4 @@ lemma collect :
     Tile.e12,Tile.e13,Tile.e21,Tile.e23,Tile.e31,Tile.e32,Tile.e33,board,word]
   ring
 
-#print axioms collect
 end MIPStar.GapFormal.ScalePrice.Tableau

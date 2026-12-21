@@ -53,6 +53,4 @@ lemma slope_nonneg (x : ℝ) (h : x ∈ Icc (0:ℝ) 1) :
   exact div_nonneg (add_nonneg (penalty_nonneg h.2)
     (mul_nonneg (by norm_num [powerRatio,t]) (potential_nonneg h))) h.1
 
-#print axioms penalty_nonneg
-#print axioms slope_nonneg
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

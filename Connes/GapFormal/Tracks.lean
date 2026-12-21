@@ -20,8 +20,6 @@ structure Claims (d : Anchors A T L F) (D R : Type) where
   truth : T → R → Fin 19 → L → F
   first : ∀ i r, truth i r 0 = d.start i
 
-
-
 namespace Sampler
 variable (a : Sampler d X R)
 
@@ -69,6 +67,4 @@ lemma path_edge (j : Fin 18) :
     div_eq_mul_inv,Draw.scale',Draw.add]
 
 end Sampler
-#print axioms Sampler.path_bad
-#print axioms Sampler.path_edge
 end MIPStar.GapFormal.ScalePrice

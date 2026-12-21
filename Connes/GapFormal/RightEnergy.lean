@@ -12,7 +12,6 @@ set_option maxHeartbeats 1200000
 
 variable {ι κ τ θ : Type} [Fintype ι] [Fintype κ] [Fintype τ] [Fintype θ]
 
-
 variable [DecidableEq ι] {Y : Matrix κ ι ℂ} (p : Polar Y) {U : Op ι} {V : Op κ}
 
 namespace Polar
@@ -61,5 +60,4 @@ theorem right_energy (hu : Uᴴ = U) (hv : Vᴴ = V) :
 
 end Polar
 
-#print axioms Polar.right_energy
 end MIPStar.GapFormal.HS

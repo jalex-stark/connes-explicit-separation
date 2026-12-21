@@ -61,6 +61,4 @@ lemma middle_seen {m : X → Mode} {l : X → Dual F (Flags F)}
   simp only [flag_eq] at t
   exact t
 
-#print axioms byClass
-#print axioms middle_seen
 end MIPStar.GapFormal.ScalePrice.Reference

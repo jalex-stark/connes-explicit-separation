@@ -58,7 +58,4 @@ theorem same : H.dist K u u = 2*N₂ (miss H K *ᵥ u) := by
 
 end Stack.Across
 
-#print axioms Stack.Across.blocks
-#print axioms Stack.Across.dualtest
-#print axioms Stack.Across.same
 end MIPStar.GapFormal.ScalePrice

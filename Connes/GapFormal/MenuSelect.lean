@@ -64,5 +64,4 @@ lemma select_pair (hm : ∀ x, 0 < m x) (hn : ∀ y, 0 < n y)
   refine le_trans (le_of_eq ?_) hj
   exact sum_congr rfl fun x _ => sum_congr rfl fun y _ => by ring
 
-#print axioms select_pair
 end MIPStar.GapFormal.ScalePrice.Tableau

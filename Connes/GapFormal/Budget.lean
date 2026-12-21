@@ -36,7 +36,6 @@ def special := Real.sqrt c.l + Real.sqrt c.rl
 /-- Combined chord bound for the four kinds of cell (eq:chordprice). -/
 def chord := chordPrice (Real.sqrt c.r) c.ordinary c.corner c.mid c.special
 
-
 /-- Closed-trial price after the hybrid and the biased-mask correction (eq:chordprice). -/
 def closedPrice (β : ℝ) := (1+4*Real.sqrt 2)*c.ordinary + c.chord/Real.sqrt (1-β)
 /-- Terminal price with the final value and mask bias corrections (eq:chordprice). -/
@@ -54,7 +53,5 @@ def bits (b c h j r l t u : ℕ) : Rates :=
   let f := fun x y => max (ratio x h) (ratio y j) / g
   ⟨ratio t (b-h),ratio r (b-h),ratio 2 (c-j),ratio u (c-j),f t 2,f t u,f r 2,f r u⟩
 
-#print axioms bits
-#print axioms chord
 end Rates
 end MIPStar.GapFormal.Affine

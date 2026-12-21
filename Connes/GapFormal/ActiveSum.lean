@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -83,7 +82,5 @@ theorem moved [CharP F 2] (q : Fintype.card F = 2^18) :
   · exact b.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (transfer v d M N m) edge_nn))
 
-#print axioms all_active
-#print axioms moved
 end Grove
 end MIPStar.GapFormal.ScalePrice

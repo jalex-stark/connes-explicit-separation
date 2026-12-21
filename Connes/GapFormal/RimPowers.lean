@@ -36,6 +36,4 @@ lemma frequency_fee :
     show (16:ℝ)=2^4 by norm_num,← pow_add]
   exact pow_le_pow_right₀ (by norm_num) (by decide)
 
-#print axioms independence_fee
-#print axioms frequency_fee
 end MIPStar.GapFormal.ScalePrice.Incidence

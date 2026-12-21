@@ -63,6 +63,4 @@ lemma earlier (s k : S₁) (i : Fin 3) :
   fin_cases i <;>
     simp [firsts,visit,chunk]
 
-#print axioms stable
-#print axioms earlier
 end MIPStar.GapFormal.ScalePrice.Feed

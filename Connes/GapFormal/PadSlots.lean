@@ -63,7 +63,6 @@ theorem asked (w : Lines F) (t : F) :
   have h : c.query (c.ask (w,t)) = (w,t) := Function.leftInverse_invFun c.ask.injective _
   simp only [instruments,h]
 
-
 omit [Fintype Z] [AddCommGroup Z] [Module F Z] in
 /-- Identify the observed scalar projectors with encoded evaluations (sec:intermediate). -/
 theorem observed (x : Point E) (w : Lines F) (t : F) :
@@ -72,7 +71,5 @@ theorem observed (x : Point E) (w : Lines F) (t : F) :
   simp only [scan,asked,HS.grouped]
   rfl
 
-#print axioms slots
-#print axioms observed
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

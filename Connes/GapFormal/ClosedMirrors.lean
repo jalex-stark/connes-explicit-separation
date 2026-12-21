@@ -65,5 +65,4 @@ theorem closed_mirrors [DecidableEq ((Bits (m+m) → Bool) × HybridTag m U V C)
   simp only [cell,decide_eq_true_eq]
   exact ⟨Prod.ext (views W (extra m) hov) he,rfl⟩
 
-#print axioms closed_mirrors
 end MIPStar.GapFormal.Square

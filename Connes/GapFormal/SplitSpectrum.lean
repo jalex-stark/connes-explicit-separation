@@ -62,7 +62,5 @@ lemma part_H : m.part (id^2 * (1-id)) = m.good * m.H := by
   rfl
 
 end Player
-#print axioms Player.part_le
-#print axioms Player.part_good
 end Grove
 end MIPStar.GapFormal.ScalePrice

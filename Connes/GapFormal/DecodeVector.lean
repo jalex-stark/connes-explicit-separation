@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (u : Point F → B → ℝ) (p : Line F → F → B → ℝ)
 
-
 /-- Mean rank vector along each line (sec:directions). -/
 def groupMean (w : Line F) := meanV (Par) (p w)
 /-- Mean pairing of the point vector and the report vector on incidences (sec:directions). -/
@@ -58,7 +57,6 @@ theorem cov_upper [CharP F 2] (q : Fintype.card F = 2^18) :
   unfold cov totalVar overall
   linarith only [k,h,i]
 
-#print axioms cov_upper
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

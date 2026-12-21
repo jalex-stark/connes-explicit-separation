@@ -33,5 +33,4 @@ lemma geometry_seen {l : X → Dual F (Local F)} (h : Knows a l)
   have y := w.add ((h (0,0,0,z.2.2.2)).mono p)
   exact (((h z).mono p).sub y).congr fun x => (split ..).symm
 
-#print axioms geometry_seen
 end MIPStar.GapFormal.ScalePrice.Reference

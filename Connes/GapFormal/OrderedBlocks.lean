@@ -71,7 +71,4 @@ theorem off_right_ordered (Y : Op ι) (R : A → Op ι) :
     rw [if_neg h,← Matrix.mul_assoc,← Matrix.mul_assoc] at he
     simp only [← Matrix.mul_assoc,he,h,ne_eq,not_false_eq_true,true_and]
 
-#print axioms ordered
-#print axioms off_ordered
-#print axioms off_right_ordered
 end MIPStar.GapFormal.HS

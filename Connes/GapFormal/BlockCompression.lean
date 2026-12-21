@@ -70,7 +70,6 @@ lemma row_bound (p : E*X = X*E) (q : D*Y = Y*D) :
   rw [row,diff,c,cross_dot a e d p q,← Matrix.mul_assoc]
   linarith only [f,split_r d (X*E),split_r e (Y*D)]
 
-#print axioms row_bound
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

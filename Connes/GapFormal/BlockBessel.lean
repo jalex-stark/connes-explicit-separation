@@ -57,7 +57,6 @@ theorem bessel (k : E*X = E*H*E) (l : X*E = E*H*E) (z : Y*D = D*H*D) :
   exact (mul_le_mul_of_nonneg_left g (show 0 ≤ 2*(1-blend) by norm_num [blend])).trans
     (young _ _)
 
-#print axioms bessel
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

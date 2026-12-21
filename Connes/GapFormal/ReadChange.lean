@@ -68,7 +68,4 @@ theorem incoming_change (R : A → Op ι) (hr : ∀ a, Orth (R a)) :
   gcongr
   exact proj_right (hr a) _
 
-#print axioms stack_triangle
-#print axioms read_difference
-#print axioms incoming_change
 end MIPStar.GapFormal.HS

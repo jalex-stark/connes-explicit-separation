@@ -64,8 +64,4 @@ def entangled [Fintype Z] (P : Z → Projectors A ι) : Synchronous Z A where
     by_contra hn
     exact bell_support P h (proj_orthogonal (P z) a b hn)
 
-#print axioms bell_norm
-#print axioms bell_apply
-#print axioms bell_support
-#print axioms entangled
 end MIPStar.GapFormal.Square

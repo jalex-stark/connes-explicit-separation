@@ -80,8 +80,6 @@ lemma path_digest (P : Op ι) :
   exact (continuous_const.mul (continuous_tr (continuous_const.mul (path_square k)))).add
     (continuous_const.mul (path_energy S k))
 
-#print axioms price_eq
-#print axioms path_digest
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

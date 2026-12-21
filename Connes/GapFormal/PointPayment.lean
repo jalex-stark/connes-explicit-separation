@@ -26,7 +26,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 local notation "P₁" => (Ramp.priceOp S (chargeOp m))
 
-
 /-- Local point estimate from a sorted density score and a block price (eq:rupper). -/
 theorem sufficient (s : Scored m) (w : BlockPrice S) : Sufficient S P₁ := by
   intro T B V a k g
@@ -46,8 +45,6 @@ theorem sufficient (s : Scored m) (w : BlockPrice S) : Sufficient S P₁ := by
 theorem static_from_tests (s : Scored m) (w : BlockPrice S) : Ramp.Static S (chargeOp m) :=
   player_static m (sufficient m s w)
 
-#print axioms sufficient
-#print axioms static_from_tests
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

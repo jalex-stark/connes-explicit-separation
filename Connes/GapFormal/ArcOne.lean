@@ -67,5 +67,4 @@ theorem orientation (q : Fintype.card F = 2^18) :
     ring
   simp only [eq,Draw.add,Draw.const]
 
-#print axioms orientation
 end MIPStar.GapFormal.ScalePrice.First.Arc

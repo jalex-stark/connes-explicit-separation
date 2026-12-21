@@ -38,6 +38,4 @@ theorem Stage.bound {m : ℕ} {v : ℝ} (h : Stage m v) : Bound m v := by
   obtain ⟨A,B,_,_,_,_,V,_,hm,hq⟩ := h
   exact finish V hm hq
 
-#print axioms finish
-#print axioms Stage.bound
 end MIPStar.GapFormal

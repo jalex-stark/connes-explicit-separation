@@ -75,7 +75,4 @@ theorem Collision.controls (C : Projectors P ι) (D : Z → Projectors A κ)
   unfold X at *
   linarith only [h,h₁,h₂]
 
-#print axioms wrong_nn
-#print axioms Polar.coarse_control
-#print axioms Collision.controls
 end MIPStar.GapFormal.HS

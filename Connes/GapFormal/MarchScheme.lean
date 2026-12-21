@@ -77,7 +77,4 @@ lemma picked (z : Z) (u : V) (h : K.bad (pick K z u) u (K.test (pick K z u) z) â
   rw [pick,dif_pos hx] at h
   exact h hx.choose_spec
 
-#print axioms sign_diff
-#print axioms sign_mid
-#print axioms picked
 end MIPStar.GapFormal.ScalePrice.Travel

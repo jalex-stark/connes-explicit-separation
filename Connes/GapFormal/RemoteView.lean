@@ -89,8 +89,5 @@ lemma var_remote : side S (variance R) := by
 
 end Valid
 
-#print axioms Valid.value_star
-#print axioms Valid.var_pos
-#print axioms Valid.var_remote
 end Channel
 end MIPStar.GapFormal.ScalePrice

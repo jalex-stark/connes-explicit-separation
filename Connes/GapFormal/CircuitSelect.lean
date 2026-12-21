@@ -50,6 +50,4 @@ lemma Unpacked.flag (h : Unpacked e a f) :
   refine (h.table r (n:=0) (fun i => Feed.partitionBits 1 17 rfl (.inl i))).map ?_
   exact fun _ _ u => u.map Feed.code1
 
-#print axioms Unpacked.pilot
-#print axioms Unpacked.flag
 end MIPStar.GapFormal.ScalePrice.Circuit

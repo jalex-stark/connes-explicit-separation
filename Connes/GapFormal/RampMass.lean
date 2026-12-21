@@ -54,6 +54,4 @@ lemma continuous_pair (p : 0 ≤ x) (q : 0 ≤ y) :
   simp_rw [← mul_assoc]
   exact (continuous_w p).mul (continuous_wave q)
 
-#print axioms first
-#print axioms knots
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

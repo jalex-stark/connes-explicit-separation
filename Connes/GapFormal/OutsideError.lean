@@ -73,6 +73,4 @@ theorem Opposite.outside_error (h : Opposite L R) (w : Coupled p q μ s)
   rw [μ.sub,μ.const]
   linarith only [h₁,h₂,h.shift_product hs hu C]
 
-#print axioms Opposite.means_out
-#print axioms Opposite.outside_error
 end MIPStar.GapFormal.Moving

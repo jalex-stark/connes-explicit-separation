@@ -78,6 +78,4 @@ theorem prefix_change (sep : Signal.Separate S)
         (le_add_of_nonneg_left hu)) ht)
 
 end Stack
-#print axioms Forward.one_change
-#print axioms Stack.prefix_change
 end MIPStar.GapFormal.ScalePrice

@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Distribution of modes induced by a uniform pilot code (sec:intermediate). -/
 def lot := (U Codes).map kind
 
@@ -66,7 +65,4 @@ theorem flags (f : F → ℝ) :
   rw [← Wire.uniform_equiv d.flag.symm f,Wire.uniform_prod,Draw.flip]
   rfl
 
-#print axioms lot_E
-#print axioms pilots
-#print axioms flags
 end MIPStar.GapFormal.ScalePrice.First.Slot

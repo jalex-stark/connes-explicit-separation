@@ -82,6 +82,4 @@ lemma incident (g : X → (X × X) → F → ℝ) :
   rw [← uniform_equiv (Equiv.addRight (i • s))]
   simp only [through,run,Equiv.coe_addRight,add_sub_cancel_right]
 
-#print axioms pair
-#print axioms incident
 end MIPStar.GapFormal.ScalePrice.Wide

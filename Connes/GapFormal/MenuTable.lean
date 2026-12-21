@@ -72,7 +72,5 @@ theorem slot [Fintype D] (v : m.Valid) (o : m.Rational) (c : Codec widths X D)
   ⟨by rw [physical,total,W.total]; norm_num,o.discrete V,cmp,mirror,seen,
     (f.both v V).1,(f.both v V).2⟩
 
-#print axioms Rational.discrete
-#print axioms slot
 end Menu
 end MIPStar.GapFormal.ScalePrice

@@ -96,8 +96,4 @@ theorem rational (hd : FiniteOdds d.anchors.sample)
   · exact fun i r => (hl r.1).map _
 
 end Protocol
-#print axioms transported
-#print axioms Protocol.sampler
-#print axioms Protocol.valid
-#print axioms Protocol.rational
 end MIPStar.GapFormal.ScalePrice.Wire

@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 namespace Rare
 open Block Prompt
 variable {W : Type} [Fintype W] [DecidableEq B] (P : Projectors A ι)
@@ -57,8 +56,6 @@ theorem fixed_bound :
     Draw.sum,← sum_sub_distrib,Finset.mul_sum]
   exact sum_le_sum fun i _ => sum_le_sum fun j _ => each P p f H c i j
 
-#print axioms fixed_bound
-
 end Rare
 
 namespace Cut
@@ -79,8 +76,6 @@ lemma cut_bound (c : HS.Collision p f err)
   rw [← Grid.norm_mul,← two_draws p (Prompt.fixed P f H)]
   simp_rw [← two_draws p (fun i => test a (HS.coarse P (f i)) _),Grid.norm_draw]
   exact p.mono fun i => p.mono fun j => lipschitz _ _ (k i j)
-
-#print axioms cut_bound
 
 end Cut
 
@@ -104,7 +99,6 @@ lemma line_bound' [DecidableEq B] (C : Projectors A ι)
   refine p.mono fun j => ?_
   simpa only [Matrix.mul_one,Matrix.one_mul] using Harmonic.lipschitz _ _ Q (k i j) 1
 
-#print axioms line_bound'
 end Sample
 end Raw
 end Grove

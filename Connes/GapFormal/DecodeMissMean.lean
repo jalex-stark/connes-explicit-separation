@@ -26,7 +26,6 @@ local notation "Par" => (Draw.uniform F)
 variable (ρ : Reports F)
 variable (g : Codes.Label F)
 
-
 /-- The degree bound limits how often wrong reports can agree after evaluation (sec:directions). -/
 lemma zeta_lower (q : Fintype.card F = 2^18) :
     (1-Grove.h)*tau ρ g ≤ (Pts).E (zeta ρ g) := by
@@ -70,8 +69,6 @@ lemma fail_deviation [CharP F 2] (q : Fintype.card F = 2^18) :
   rw [across_mean] at e
   exact e.trans ((mul_le_of_le_one_right (by norm_num [W.s₀]) (tau_cap ρ g)).trans rad_ok.2)
 
-#print axioms zeta_lower
-#print axioms fail_deviation
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

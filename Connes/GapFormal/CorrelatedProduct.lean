@@ -18,5 +18,4 @@ theorem correlated_product {h : ℕ} {X Y A B : Fin (2*h) → Type}
   ⟨Independent.perfect G hc,Independent.sound G cmp mc hr hr' hd hq
     (fun i => Connes.Amplify.nonzero_of_perfect (G i) (hc i)) hh⟩
 
-#print axioms correlated_product
 end MIPStar.GapFormal

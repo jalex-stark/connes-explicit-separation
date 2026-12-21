@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 /-- Seven possible nontrivial comparison outputs (sec:packing). -/
 inductive Branch where
   | point
@@ -62,5 +61,4 @@ lemma dispatch {t : X → Option Branch} {f : X → Branch → Triple F}
   rw [branches] at u
   exact u.map fun _ _ l => (View.sum (z:=v) l).congr fun x => look _ _
 
-#print axioms dispatch
 end MIPStar.GapFormal.ScalePrice.Wiring

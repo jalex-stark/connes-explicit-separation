@@ -56,7 +56,5 @@ theorem final_batch (k : Masks F) (h : k.Fits b) (p : Oppose S H) (q : ∀ t, S.
   unfold mixedLoss batchPart qP qJ
   module
 
-#print axioms Joint.bothprice
-#print axioms final_batch
 end Channel
 end MIPStar.GapFormal.ScalePrice

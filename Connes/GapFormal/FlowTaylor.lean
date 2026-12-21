@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open BridgeLift Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y)
 
-
 include b
 /-- Lift the lower quadratic bound on the clipped cubic to a trace inequality (sec:reuse). -/
 lemma clipped_trace {r : ℝ} (h : 0 ≤ r) (c : X ≤ r • (1:Op ι)) (d : Y ≤ r • (1:Op ι)) :
@@ -54,9 +53,6 @@ lemma deficit_tangent :
     (fun i j => by dsimp only; rw [← mul_assoc]; exact deficit_lower _ _)
   rwa [couple_sub,couple_l,couple_scale,couple_step,couple_r] at e
 
-#print axioms clipped_trace
-#print axioms deficit_trace
-#print axioms deficit_tangent
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

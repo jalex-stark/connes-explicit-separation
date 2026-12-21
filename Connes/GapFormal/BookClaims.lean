@@ -76,10 +76,4 @@ theorem compare_prefix {i : Pair X Y} {r : Packet F} {j : Fin 18}
     triple j a = e.fields r j c := e.test (f:=triple j) (g:=e.fields r j) h (Edge.C i r j)
 
 end Protocol
-#print axioms Protocol.claims
-#print axioms Protocol.initial
-#print axioms Protocol.compare_line
-#print axioms Protocol.compare_batch
-#print axioms Protocol.compare_full
-#print axioms Protocol.compare_prefix
 end MIPStar.GapFormal.ScalePrice.Wire

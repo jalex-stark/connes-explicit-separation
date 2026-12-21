@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -110,9 +109,6 @@ lemma screen_cost :
   rw [map_sub,map_one]
 
 end Review
-#print axioms Review.single
-#print axioms Review.response_mean
-#print axioms Review.screen_cost
 
 end Raw
 end Grove

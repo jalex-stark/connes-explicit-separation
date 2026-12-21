@@ -61,6 +61,4 @@ lemma sign33 (z : Tape F V) (b : B) :
   rw [last,P.addL,(D.plane P _).offset_bit,← sign31 D P L R z b]
   rfl
 
-#print axioms grid
-#print axioms sign33
 end MIPStar.GapFormal.ScalePrice.Tile

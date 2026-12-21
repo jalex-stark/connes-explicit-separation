@@ -43,6 +43,4 @@ theorem UnitCost.all (h : UnitCost H k t) (l : SkipLaw G H a q U)
     ← Finset.mul_sum,masks_one _ _ q ht,masks_pass] at he
   exact he.trans_eq (by ring)
 
-#print axioms UnitCost.integrate
-#print axioms UnitCost.all
 end MIPStar.GapFormal.ScalePrice

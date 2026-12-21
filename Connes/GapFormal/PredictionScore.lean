@@ -76,7 +76,5 @@ theorem actual_loss :
   simp only [Geometry.rawL,predict_flip,div_eq_mul_inv,Draw.scale',Draw.add,
     predict_mean,err₂,add_comm]
 
-#print axioms predict_mean
-#print axioms actual_loss
 end Grove
 end MIPStar.GapFormal.ScalePrice

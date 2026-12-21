@@ -85,8 +85,5 @@ lemma complement_pos : 0 ≤ (1:Op τ) - R.P := by
   simpa only [conjTranspose_sub,conjTranspose_one,R.starP,Matrix.mul_sub,
     Matrix.sub_mul,Matrix.one_mul,Matrix.mul_one,R.idempotent,sub_self,sub_zero] using h
 
-#print axioms gram_range
-#print axioms complement_pos
 end RangeFactor
-#print axioms range_factor
 end MIPStar.GapFormal.Image

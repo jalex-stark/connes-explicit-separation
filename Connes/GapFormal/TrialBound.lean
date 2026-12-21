@@ -37,5 +37,4 @@ theorem estimate_of_detection (i : Fin 3) (hc : separationPrice ∈ Set.range pr
   rw [h₁,h₂]
   exact (d.bound r).trans (with_independent S r hc)
 
-#print axioms estimate_of_detection
 end MIPStar.GapFormal.ScalePrice.Menu

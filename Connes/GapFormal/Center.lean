@@ -86,8 +86,5 @@ theorem independent :
   unfold center
   linarith only [h,b]
 
-#print axioms jensen
-#print axioms center_eq
-#print axioms independent
 end Draw
 end MIPStar.GapFormal.Signal

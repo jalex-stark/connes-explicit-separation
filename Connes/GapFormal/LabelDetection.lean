@@ -66,6 +66,4 @@ theorem at_pair (b : A → B → Bool)
     (pair_nn u (P.pos _) (Q.pos _)) _ _ _ (fun z => f z i) (fun z => g z j) (h i j)
 
 end Decoder
-#print axioms Decoder.coefficient
-#print axioms Decoder.at_pair
 end MIPStar.GapFormal.ScalePrice

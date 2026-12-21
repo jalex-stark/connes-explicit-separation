@@ -60,7 +60,4 @@ lemma prior_display (z : Situ F) (j : Step) (b : Bearing F) :
     priorAt d i h a (facing (!i) z.2.1) z.2.2.1 z.2.2.2.1 j (past j z.2.2.2.2.1) := by
   simp [display,showTo,chosen,common,arrange,flag,cover,play_cast,raw,fill,tail,priorAt,twice]
 
-#print axioms line_display
-#print axioms full_display
-#print axioms prior_display
 end MIPStar.GapFormal.ScalePrice.First.Slot

@@ -69,7 +69,4 @@ theorem scale_average (d : Draw A) {X : A → Op ι} (a : ∀ i, 0 ≤ X i)
   scale_identity (bary_path d fun i => path_J (a i))
     (regular_bary d fun i => regular_hard (a i)) c e h
 
-#print axioms scale_terms
-#print axioms scale_identity
-#print axioms scale_average
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

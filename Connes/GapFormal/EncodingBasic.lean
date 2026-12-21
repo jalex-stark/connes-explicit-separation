@@ -45,8 +45,4 @@ lemma mirror : Fits w i (.mirror : Role L) := by
   intro T c z hz
   exact (Input.full_fields label).get (u:=fun x => p (z x)) hz
 
-#print axioms second
-#print axioms third
-#print axioms joint
-#print axioms mirror
 end MIPStar.GapFormal.ScalePrice.Encoding

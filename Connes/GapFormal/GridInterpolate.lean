@@ -55,7 +55,4 @@ lemma degree (f : Grid → F) : Individual 14 (extend E f) := by
 lemma agrees (f : Grid → F) (b : Grid) : extend E f (grid E b) = f b := by
   simp [extend,at_node]
 
-#print axioms cardinal_degree
-#print axioms degree
-#print axioms agrees
 end MIPStar.GapFormal.ScalePrice.SumTest

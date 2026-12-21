@@ -111,9 +111,5 @@ theorem read_write (x : Fin n → X) (h : c.len x ≤ a) (u : Fin n → A) :
   have he := Function.leftInverse_invFun (c.pack x h).injective (fun i => c.put (x i) (u i))
   simp only [read, write, dif_pos h, he]
 
-#print axioms fits_card
-#print axioms question_card
-#print axioms answer_card
-#print axioms read_write
 end Codec
 end MIPStar.GapFormal.Signal

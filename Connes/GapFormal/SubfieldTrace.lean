@@ -77,9 +77,4 @@ lemma vanishes (a : K F) : tr q a = 0 := (kernel q _).mpr (fixed_bar a)
 lemma norm_ne {x : F} (h : x ≠ 0) : norm q x ≠ 0 := fun e =>
   mul_ne_zero h ((map_ne_zero_iff _ (bar F).injective).mpr h) (Subtype.ext_iff.mp e)
 
-#print axioms involution
-#print axioms linear
-#print axioms scale
-#print axioms kernel
-#print axioms norm_ne
 end MIPStar.GapFormal.ScalePrice.Hash

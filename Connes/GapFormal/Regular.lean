@@ -94,8 +94,5 @@ lemma movement (hs : 0 ≤ s) (v : ι → ℂ) :
   exact mul_le_mul (pow_le_pow_left₀ (coeff_bounds hs).1 (coeff_bounds hs).2 2)
     ((L.jensen_outside v).trans (L.external_le v)) (sq_nonnegative _) (sq_nonneg _)
 
-#print axioms support
-#print axioms variance_resolved
-#print axioms movement
 end Family
 end MIPStar.GapFormal.Moving

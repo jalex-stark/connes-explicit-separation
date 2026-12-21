@@ -56,6 +56,5 @@ theorem correct_cost :
   simp only [p.scale,p.sub,p.add,p.const,← Draw.mean_ip,← Draw.ip_mean,ip_self]
   exact le_of_eq (by ring)
 
-#print axioms correct_cost
 end Leakage
 end MIPStar.GapFormal.ScalePrice

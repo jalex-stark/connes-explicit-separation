@@ -105,9 +105,6 @@ lemma W_star : j.Wᴴ = j.W := act_hermitian j.tp _
 /-- The price operator is Hermitian (eq:bothprice). -/
 lemma P_star : j.Pᴴ = j.P := act_hermitian j.tp _
 
-#print axioms recurrence_p
-#print axioms recurrence_w
-#print axioms interval
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

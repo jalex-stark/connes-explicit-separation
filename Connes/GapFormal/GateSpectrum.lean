@@ -63,7 +63,5 @@ lemma sampled_var : var d.p (d.sampled u) ≤ h*d.bad u := by
   · simp [k]
 
 end Gate
-#print axioms Gate.missed_mean
-#print axioms Gate.sampled_var
 end Grove
 end MIPStar.GapFormal.ScalePrice

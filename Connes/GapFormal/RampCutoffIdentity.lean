@@ -69,6 +69,4 @@ theorem retained_identity (m : Path G Z) (z : Regular Z) :
     (∫ u in (0:ℝ)..1, hardSide m (potentialSlope (retained ∘ affine)) u) :=
   cutoff_identity m z retained_cont.continuousOn (by norm_num : (0:ℝ) < 1/4) retained_zero
 
-#print axioms cutoff_identity
-#print axioms retained_identity
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

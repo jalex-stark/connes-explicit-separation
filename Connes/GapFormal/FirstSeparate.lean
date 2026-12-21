@@ -68,6 +68,4 @@ theorem same {a b : Record F} (h : (original e).V p.1 p.2 a b = true) (w : Weigh
     mark w.1 (grid r x) * Power.linear w.2 (row r e c true p (some (encode r e b)) x)
   rw [perfect_row r e c p q h x]
 
-#print axioms separate
-#print axioms same
 end MIPStar.GapFormal.ScalePrice.First

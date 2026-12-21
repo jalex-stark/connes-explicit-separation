@@ -44,6 +44,4 @@ lemma tables (v : ∀ i, Stored a (fun x => z x i)) (k : (pair e).Has a p') :
       FlagsAt b r e (fun x => (p' x).1) z ∧ FlagsAt b r e (fun x => (p' x).2) z) :=
   (letters r e v k.fst).pair (letters r e v k.snd)
 
-#print axioms letters
-#print axioms tables
 end MIPStar.GapFormal.ScalePrice.Wiring

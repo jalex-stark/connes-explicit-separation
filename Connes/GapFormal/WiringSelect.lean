@@ -56,6 +56,4 @@ lemma full (l : View a y) (h : Lookup a n) :
   have w := select r (h.map stage) (chain l).snd
   exact ((u.pair v).pair w).map fun _ _ k => (k.1.1.view.pair k.1.2.view).pair k.2.view
 
-#print axioms select
-#print axioms full
 end MIPStar.GapFormal.ScalePrice.Wiring

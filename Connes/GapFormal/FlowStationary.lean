@@ -53,7 +53,6 @@ theorem stationary (a : 0 ≤ T) (g : 0 < u₀) : G₁*B = u₀ • B := by
   rw [sqF,dot,Matrix.mul_sub,tr_sub]
   exact sub_eq_zero.mpr z
 
-#print axioms stationary
 end Choice
 end Flow
 end Grove

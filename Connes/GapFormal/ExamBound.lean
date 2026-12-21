@@ -60,5 +60,4 @@ theorem terminal_bound (z) :
     exact e
 
 end Sampler
-#print axioms Sampler.terminal_bound
 end MIPStar.GapFormal.ScalePrice

@@ -14,7 +14,6 @@ variable {F : Type} [Field F]
 open Polynomial
 open scoped Polynomial
 
-
 /-- A polynomial representative of degree at most n with prescribed coefficient at n
 (sec:directions). -/
 def Highest (n : ℕ) (a : F) (f : F → F) : Prop :=
@@ -83,8 +82,4 @@ lemma vanish [Fintype F] (h : Highest n a f) (k : n < Fintype.card F)
   exact (k.not_ge l).elim
 
 end Highest
-#print axioms Highest.mul
-#print axioms Highest.prod
-#print axioms Highest.sum
-#print axioms Highest.vanish
 end MIPStar.GapFormal.ScalePrice.Codes

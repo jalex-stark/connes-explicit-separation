@@ -11,10 +11,8 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
-
 
 /-- Coefficients of an affine function (eq:quadratic). -/
 abbrev Aff (M F : Type) := F × (M → F)
@@ -61,6 +59,4 @@ theorem graph_law : Letters (Draw.uniform (Aff M F)) (fun t i => ev i t) := by
       obtain ⟨l,e,g⟩ := two_values ne a b
       exact ⟨l,Prod.ext e g⟩
 
-#print axioms two_values
-#print axioms graph_law
 end MIPStar.GapFormal.Power

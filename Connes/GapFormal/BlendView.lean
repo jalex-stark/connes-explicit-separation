@@ -84,8 +84,5 @@ lemma blend_valid (h : Valid S R) (g : Valid S J) : Valid S (blend R J) where
       (smul_le_smul_of_nonneg_left (g.bound z) h₂)).trans_eq ?_
     rw [← add_smul,add_sub_cancel,one_smul]
 
-#print axioms var_mix
-#print axioms value_mix
-#print axioms blend_valid
 end Channel
 end MIPStar.GapFormal.ScalePrice

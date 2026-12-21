@@ -82,6 +82,4 @@ lemma kraft_short :
   exact (volume (a:=8) (h.prefix_sz j)).trans (by norm_num)
 
 end Sizes
-#print axioms Sizes.prefix_sz
-#print axioms Sizes.kraft_short
 end MIPStar.GapFormal.ScalePrice.Wire

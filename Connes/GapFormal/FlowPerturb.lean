@@ -70,8 +70,6 @@ theorem Choice.perturb (k : Choice S T B W) (Z : Op ι) :
   exact d.trans ((k.test p.pos (compress_valid p k.valid)).trans
     (mul_le_mul_of_nonneg_left (polar_mass k.pos k.mass Z p) k.nonneg))
 
-#print axioms compress_effort
-#print axioms Choice.perturb
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

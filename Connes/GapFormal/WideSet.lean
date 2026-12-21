@@ -84,5 +84,4 @@ theorem contract (q : Fintype.card F = 2^18) {b t : ℝ} (pos : 0 < b) (k : b*R 
   rw [u]
   linarith only [a,y]
 
-#print axioms contract
 end MIPStar.GapFormal.ScalePrice.Wide

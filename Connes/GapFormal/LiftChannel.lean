@@ -81,10 +81,6 @@ lemma geo_op :
 lemma spent_op : spent (l.reader S) = l.op (spent S) := by
   rw [spent,loss_op,← map_one l.op,← map_sub,geo_op,spent,map_sub l.op]
 
-#print axioms var_op
-#print axioms D_op
-#print axioms loss_op
-#print axioms spent_op
 end Actor
 end Channel
 end MIPStar.GapFormal.ScalePrice

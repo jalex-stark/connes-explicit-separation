@@ -51,6 +51,4 @@ lemma detect {u : X → Fin (n+1) → F}
   obtain ⟨i,k⟩ := Function.ne_iff.mp e
   rw [prod_eq_zero (mem_univ i) (if_neg k),sub_zero,decide_eq_true e,if_pos rfl]
 
-#print axioms binary_product
-#print axioms detect
 end MIPStar.GapFormal.ScalePrice.Wiring

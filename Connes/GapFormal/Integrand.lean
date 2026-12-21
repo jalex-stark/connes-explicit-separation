@@ -72,10 +72,4 @@ lemma post (z : Point F) (j : Fin 18) :
     sumAt E p a f z j.succ = evalAt (n:=56) (z j) (report E p a h j (past j z)) :=
   (current ..).trans ((reportable E j _ _ (small E p a f h)).choose_spec (z j)).symm
 
-#print axioms total
-#print axioms small
-#print axioms first
-#print axioms last
-#print axioms pre
-#print axioms post
 end MIPStar.GapFormal.ScalePrice.SumTest

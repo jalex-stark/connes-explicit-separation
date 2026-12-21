@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
@@ -56,8 +55,6 @@ theorem static_from_tests (s : ScoreBound m) (w : Funded S) : Static S K₁ := b
     simpa only [one_smul] using smul_le_smul_of_nonneg_right
       (by norm_num : (1:ℝ) ≤ 3/2) (Ramp.price_pos S (charge_pos m)))
 
-#print axioms sufficient
-#print axioms static_from_tests
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

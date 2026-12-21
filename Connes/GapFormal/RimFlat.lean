@@ -56,6 +56,4 @@ lemma too_many (n : ℕ) {x : Dual F V} (h : x ≠ 0) :
     · simp only [e,false_and,no not_false,Draw.const]
       positivity
 
-#print axioms vanishes
-#print axioms too_many
 end MIPStar.GapFormal.ScalePrice.Incidence

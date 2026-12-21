@@ -73,5 +73,4 @@ theorem stable (s t : Seed F)
     exact same_test r e c d h k i
   simp [← p,i]
 
-#print axioms stable
 end MIPStar.GapFormal.ScalePrice.First.Slot

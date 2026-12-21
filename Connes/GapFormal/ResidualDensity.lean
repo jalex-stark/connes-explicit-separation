@@ -80,10 +80,5 @@ theorem residual_average :
     (tr (residual v n) + tr (residual (reverse v) m))/2 = res₂ v m n := by
   rw [residual_mass,residual_mass,flip_pair,res₂,add_comm]
 
-#print axioms weighted_trace
-#print axioms residual_pos
-#print axioms residual_le
-#print axioms residual_gram
-#print axioms residual_average
 end Grove
 end MIPStar.GapFormal.ScalePrice

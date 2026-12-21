@@ -71,10 +71,4 @@ lemma pass23 (h : ((middle p).measure.E a) * ((east p).measure.E b) ≠ 0) :
   exact same_sign (P:=(middle p).measure) (Q:=(east p).measure) (a:=a) (b:=b)
     h ((east p).b.star k) hl ((east p).snd k b)
 
-#print axioms pass11
-#print axioms pass12
-#print axioms pass13
-#print axioms pass21
-#print axioms pass22
-#print axioms pass23
 end MIPStar.GapFormal.ScalePrice.Bell

@@ -46,6 +46,4 @@ def middle : Access F (Flags F) (Info F) where
 /-- Choose the second block readout from the pilot (sec:intermediate). -/
 def second (x : F) := middle (F:=F) i (play d x)
 
-#print axioms middle
-#print axioms second
 end MIPStar.GapFormal.ScalePrice.Feed

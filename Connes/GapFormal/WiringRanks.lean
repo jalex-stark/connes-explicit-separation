@@ -38,5 +38,4 @@ theorem ranks_seen (q : Fintype.card F = 2^18) (h : View a u) (k : View a v) :
   rw [Fintype.card_prod,Fintype.card_bool] at t
   exact t
 
-#print axioms ranks_seen
 end MIPStar.GapFormal.ScalePrice.Wiring

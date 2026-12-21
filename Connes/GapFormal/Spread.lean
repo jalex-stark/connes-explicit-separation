@@ -105,6 +105,4 @@ theorem displacement [DecidableEq ι] {a b C : ι → ℂ} (hc : 0 ≤ c) (hs : 
   convert v using 1
   ring
 
-#print axioms covered
-#print axioms displacement
 end MIPStar.GapFormal.Moving

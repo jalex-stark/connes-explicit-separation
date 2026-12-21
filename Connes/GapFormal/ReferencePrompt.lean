@@ -46,7 +46,4 @@ lemma selectors (h : (prompt e).Has a q) :
   rw [modes,Fintype.card_bool] at k
   exact k
 
-#print axioms full
-#print axioms modes
-#print axioms selectors
 end MIPStar.GapFormal.ScalePrice.Reference

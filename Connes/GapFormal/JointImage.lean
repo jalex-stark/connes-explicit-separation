@@ -99,7 +99,5 @@ theorem pointwise (hz : joint L R x y *ᵥ z = z) (C : ι → ℂ) {t : ℝ} (ht
   unfold inside
   linarith only [he,h₀,mul_le_mul_of_nonneg_left u ht]
 
-#print axioms exterior_eq
-#print axioms pointwise
 end Opposite
 end MIPStar.GapFormal.Moving

@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Field-valued function on points (sec:directions). -/
 abbrev FunctionOn (F : Type) := Point F → F
 
@@ -62,6 +61,4 @@ lemma nearest_line (w : Line F) (g : F → F) (h : Degree 14 g) :
   rw [i,word_err]
   exact sub_le_sub_left (agrees_le (Par) readAt (f ∘ run w) r) _
 
-#print axioms err_var
-#print axioms nearest_line
 end MIPStar.GapFormal.ScalePrice.Correction

@@ -17,7 +17,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
@@ -67,7 +66,6 @@ lemma model (p : 0 < c) (a : 1 ≤ c*x^2) (b : 1 ≤ c*y^2) :
   have d : 0 < x^2+y^2 := pos_of_mul_pos_right e p.le
   field_simp
 
-#print axioms model
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -71,7 +71,5 @@ lemma rate : m + scale = 1+ε := by norm_num [scale,m,ε,chi]
 lemma prices : credit/2 ≤ qP ∧ 0 < qJ ∧ 0 < credit := by
   norm_num [qP,qJ,credit,c,g,r,d,lam,β,s,numerator,Scan.denominator,scale,m,chi,Prism.factor]
 
-#print axioms rate
-#print axioms prices
 end Fee
 end MIPStar.GapFormal.ScalePrice.Channel

@@ -43,5 +43,4 @@ theorem charge (q : Fintype.card F = 2^18) (hr : Bounds 14 r) (h : Nearest 14 f 
   linarith only [mul_le_mul_of_nonneg_left (slice_error (c:=c) q hr h hs e z) p,
     sq_nonneg (cost f (rev (cells c)) y-u-v)]
 
-#print axioms charge
 end MIPStar.GapFormal.ScalePrice.Plane

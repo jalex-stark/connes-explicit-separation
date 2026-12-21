@@ -60,6 +60,4 @@ theorem forget [DecidableEq B] (f : L → A) (e : P → A) (u : A → B) :
   rw [wrong_bill,wrong_bill]
   exact bill_mono D C Y fun _ _ => tag_le fun n h => n (congrArg u h)
 
-#print axioms wrong_bill
-#print axioms forget
 end MIPStar.GapFormal.ScalePrice.First.Stage

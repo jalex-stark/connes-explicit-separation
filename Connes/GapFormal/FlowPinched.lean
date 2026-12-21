@@ -72,8 +72,6 @@ theorem defect_pay (h : Yᴴ = Y) :
   exact r.trans (bound_right (by rw [← pow_two]; exact defect_le P Y h)
     (shortfall_pos _))
 
-#print axioms deficit_pinch
-#print axioms defect_pay
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

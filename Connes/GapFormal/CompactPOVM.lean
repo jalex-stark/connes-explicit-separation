@@ -64,7 +64,5 @@ theorem attained [Nonempty A] (D : A → Op ι) : ∃ T, Best D T := by
   obtain ⟨E,h,e⟩ := compact.exists_isMaxOn g (continuous_objective D).continuousOn
   exact ⟨⟨E,fun a => (h.1 a).posSemidef,h.2⟩,fun _ he => e he⟩
 
-#print axioms compact
-#print axioms attained
 end Optimize
 end MIPStar.GapFormal.ScalePrice

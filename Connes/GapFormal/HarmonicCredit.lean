@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 /-- Weight a one-sided missed block by the input square root on both sides (eq:deduct). -/
 def wing (E D : Op ι) := sandwich h ((1-E)*D)
 
@@ -68,7 +67,6 @@ lemma wing_fee : Block.fee a Y (leak H E D) ≤ sqF (wing h E D) := by
   rw [Matrix.mul_assoc _ D D,d.sq,rotate _ D,← Matrix.mul_assoc D _ H,rotate _ H]
   simp only [Matrix.mul_assoc]
 
-#print axioms wing_fee
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

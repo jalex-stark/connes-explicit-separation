@@ -58,6 +58,4 @@ lemma visit (j : Index) (f : Label → ℝ) :
   exact (C.order j).sum_comp (fun t => f t.val)
 
 end Chart
-#print axioms available
-#print axioms Chart.visit
 end MIPStar.GapFormal.ScalePrice.Incidence

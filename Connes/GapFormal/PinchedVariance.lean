@@ -57,8 +57,5 @@ lemma defect_pinched : pinch P (defectOp P X) = defectOp P X := by
     (c (X^2)).sub_right ((c X).pow_right 2)
   rw [pinch_right,e.eq,Matrix.mul_assoc,(orth P i).sq]
 
-#print axioms defect_eq
-#print axioms defect_pos
-#print axioms defect_pinched
 end Grove
 end MIPStar.GapFormal.ScalePrice

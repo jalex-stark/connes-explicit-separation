@@ -71,6 +71,4 @@ theorem lower3 (x : ℝ) (hl : (469/500) ≤ x) (hr : x ≤ 1) :
   · exact lower3_l x hl h
   · exact lower3_r x h hr
 
-#print axioms lower3
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

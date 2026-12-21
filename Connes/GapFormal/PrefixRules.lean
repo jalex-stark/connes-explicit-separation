@@ -76,7 +76,4 @@ theorem half {T x y b v w u : ℝ} (h : StageBound T x y b) (g : StageBound T v 
 
 end StageBound
 end Sampler
-#print axioms Sampler.PrefixRules
-#print axioms Sampler.StageBound.mean
-#print axioms Sampler.StageBound.half
 end MIPStar.GapFormal.ScalePrice

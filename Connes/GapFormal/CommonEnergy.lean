@@ -53,6 +53,5 @@ lemma common_energy (V : Point F → F → Op κ) (h : ∀ z a, (V z a)ᴴ = V z
   rw [energy,p.gram]
   linarith only [g,d]
 
-#print axioms common_energy
 end Grove
 end MIPStar.GapFormal.ScalePrice

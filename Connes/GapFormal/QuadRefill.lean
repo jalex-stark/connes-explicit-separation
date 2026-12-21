@@ -9,14 +9,12 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
 
 variable {C X : Type} [AddCommGroup C] [Fintype C] [Fintype X] [Nonempty X]
   (d : Projection F C X)
 variable [Fintype F] [DecidableEq F] [DecidableEq M]
-
 
 /-- Randomly translate the coefficients by a product of two affine forms (eq:quadratic). -/
 def refill (h : Aff M F) :
@@ -45,6 +43,4 @@ theorem address_card :
         Fintype.card F ^ Nat.choose (Fintype.card M+2) 2) := by
   simp only [Address,Tail,Fintype.card_prod,Fintype.card_fun,Sym2.card,Fintype.card_option]
 
-#print axioms refill
-#print axioms address_card
 end MIPStar.GapFormal.Power

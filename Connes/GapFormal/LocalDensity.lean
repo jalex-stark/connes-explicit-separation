@@ -52,8 +52,5 @@ lemma mass : tr (density v) = N₂ v := by
   rw [density,rotate]
   exact rect_sq v
 
-#print axioms density_pos
-#print axioms left_form
-#print axioms right_form
 end Channel
 end MIPStar.GapFormal.ScalePrice

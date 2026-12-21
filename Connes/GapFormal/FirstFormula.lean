@@ -71,5 +71,4 @@ theorem bit_exact (q : Fintype.card F = 2^18) (a : Addr F) (x : Cells) (i : Fin 
       Hash.rename (keep e (raw (address e) a (position e x))) := rfl
   simp only [pointBit,value_exact,k,Equiv.symm_apply_apply,keep,projection_formula e q]
 
-#print axioms bit_exact
 end MIPStar.GapFormal.ScalePrice.First

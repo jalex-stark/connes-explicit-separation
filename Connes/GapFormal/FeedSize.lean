@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 namespace Width
 variable {F : Type} [Fintype F]
 
@@ -47,9 +46,4 @@ lemma answer : Width F (Answer F) 460 := arr 460
 lemma receipt : Width F (Triple F) 3 := (unit.pair unit).pair unit
 
 end Width
-#print axioms Width.vault
-#print axioms Width.board
-#print axioms Width.prompt
-#print axioms Width.answer
-#print axioms Width.receipt
 end MIPStar.GapFormal.ScalePrice.Feed

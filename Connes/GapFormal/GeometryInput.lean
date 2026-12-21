@@ -80,6 +80,4 @@ def Decodes : Prop :=
 
 end Geometry
 end Wire
-#print axioms Wire.Geometry.Bound
-#print axioms Wire.Geometry.Decodes
 end MIPStar.GapFormal.ScalePrice

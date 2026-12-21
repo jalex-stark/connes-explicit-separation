@@ -62,5 +62,4 @@ theorem on_side (q : Fintype.card F = 2^18) (d : Bool) :
   exact one_tariff (predict_nn u P N) (clash_nn u M N)
     (align_nn u M D (payload r e c d p w)) (finish u P M N D (payload r e c d p w)) k
 
-#print axioms on_side
 end MIPStar.GapFormal.ScalePrice.First.Arc

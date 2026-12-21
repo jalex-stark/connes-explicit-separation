@@ -54,7 +54,6 @@ lemma main_price :
       ip v ((j.Xᴴ * reserve T U * j.X) *ᵥ v) + ℓ*N₂ ((T-U) *ᵥ v) := by
   linarith only [j.lift v (U *ᵥ j.X *ᵥ v) (U *ᵥ (v-j.X *ᵥ v)),j.reserve_plus v]
 
-#print axioms main_price
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

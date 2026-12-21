@@ -87,8 +87,5 @@ theorem average_sq (s : X → Style) (q : ℝ) :
   rw [tilt,mul_pow,← mul_assoc]
   exact mul_le_mul_of_nonneg_right (m.skip_square q z) (sq_nonneg _)
 
-#print axioms skipLaw
-#print axioms average_tilt
-#print axioms average_sq
 end Menu
 end MIPStar.GapFormal.ScalePrice

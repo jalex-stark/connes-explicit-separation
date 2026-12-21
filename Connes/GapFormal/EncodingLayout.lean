@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F K X Y L : Type} [Field F] {a : Bank F X} {b : Bank F Y}
 
-
 variable {m n : ℕ} {A B : Type} (l : Input F A m)
 
 /-- Unused fields can have arbitrary values. They contribute no cells (sec:packed). -/
@@ -43,9 +42,4 @@ lemma label : Width F (Query F × Board F) (3600*65536) := query.pair Width.boar
 /-- Combine the widths of two boards for a word (sec:packed). -/
 lemma word : Width F (Board F × Board F) (5400*65536) := Width.board.pair Width.board
 
-#print axioms project
-#print axioms from_project
-#print axioms query
-#print axioms label
-#print axioms word
 end MIPStar.GapFormal.ScalePrice.Encoding

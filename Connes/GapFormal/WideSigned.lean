@@ -56,7 +56,4 @@ theorem signed_small (k : (Lns).E (ss ρ) ≤ Grove.Decode.limit) :
       (by norm_num [Grove.Raw.err]) (small_collision q)
   · exact fun i => alt1 (Par) readAt (mode ρ ∘ run i) (ρ i)
 
-
-#print axioms adjusted
-#print axioms signed_small
 end MIPStar.GapFormal.ScalePrice.Wide

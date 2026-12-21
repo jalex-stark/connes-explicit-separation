@@ -55,6 +55,4 @@ theorem covered (h : Covers u M N P Q) (q : Fintype.card F = 2^18) :
   conv_rhs => rhs; simp only [div_eq_mul_inv,Draw.scale']
   linarith only [a,b,k]
 
-#print axioms balanced
-#print axioms covered
 end MIPStar.GapFormal.ScalePrice.First.Arc

@@ -70,6 +70,4 @@ theorem labels (h : Apart J D) (g : Apart X D) (hm : Apart J M) (gm : Apart X M)
   rw [Draw.scale,sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
   exact mul_le_mul_of_nonneg_left (recover T v h g hm gm hr gr) (sqrt_nonneg _)
 
-#print axioms ticket_eq
-#print axioms labels
 end MIPStar.GapFormal.ScalePrice.Travel

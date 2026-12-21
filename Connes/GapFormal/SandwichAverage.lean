@@ -70,8 +70,5 @@ lemma L_pos (h : 0 ≤ X) : 0 ≤ L S X := by
 lemma D_pos (h : 0 ≤ X) : 0 ≤ D S X :=
   (L_pos S X h).trans (compare_channels S X h)
 
-#print axioms compare_channels
-#print axioms L_one
-#print axioms D_pos
 end Channel
 end MIPStar.GapFormal.ScalePrice

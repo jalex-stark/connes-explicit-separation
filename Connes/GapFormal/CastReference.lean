@@ -78,10 +78,4 @@ lemma blockB (u : Blocks R) (i : Fin 3) (h : overlapAt G p L R (.ref i) .two a b
   exact match_eq (Bell.full p R u (a:=b.1) (b:=a.2) i (M:=(Bell.center p).measure)
     q (fun k => (Bell.center p).snd k b.1))
 
-#print axioms mirrorA
-#print axioms mirrorB
-#print axioms refA
-#print axioms refB
-#print axioms blockA
-#print axioms blockB
 end MIPStar.GapFormal.ScalePrice.StagePlay

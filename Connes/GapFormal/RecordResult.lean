@@ -35,6 +35,4 @@ theorem from_source (n : Sizes X Y F) (s : Fin 18 ↪ F) (b : Bundle F)
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_source_trial g n s b h)
 
-#print axioms from_source_trial
-#print axioms from_source
 end MIPStar.GapFormal.ScalePrice.Codes

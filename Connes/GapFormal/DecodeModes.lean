@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- Low charged loss forces a lower bound on the signed mean plus covariance (eq:rank). -/
 theorem rank_ineq (h : tariff ρ ≤ θ) :
     1-2*θ ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov (U ρ) (P ρ) := by
@@ -55,8 +54,6 @@ theorem modes [CharP F 2] (q : Fintype.card F = 2^18) (h : tariff ρ ≤ θ) :
   rw [Draw.sub,Draw.scale,Draw.const]
   linarith only [he]
 
-#print axioms rank_ineq
-#print axioms modes
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

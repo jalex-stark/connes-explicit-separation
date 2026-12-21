@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- Two comparison coordinates and a separate legality coordinate for each player
 (sec:intermediate). -/
 abbrev Index := Fin 2 ⊕ Bool
@@ -66,5 +65,4 @@ theorem terms_degree (i : Index) :
   simp only [terms,if_neg k]
   exact Degree.const _ _
 
-#print axioms terms_degree
 end MIPStar.GapFormal.ScalePrice.First

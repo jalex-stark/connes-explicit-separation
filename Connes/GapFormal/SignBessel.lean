@@ -73,7 +73,5 @@ theorem bessel :
   norm_num only [chi] at e
   linarith only [e]
 
-#print axioms local_cost
-#print axioms bessel
 end Channel
 end MIPStar.GapFormal.ScalePrice

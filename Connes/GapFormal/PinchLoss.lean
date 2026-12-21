@@ -66,6 +66,4 @@ theorem nested_loss (X : Op ι) :
   unfold tile
   ring
 
-#print axioms off_sq
-#print axioms nested_loss
 end MIPStar.GapFormal.HS

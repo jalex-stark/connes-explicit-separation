@@ -74,7 +74,4 @@ lemma expand (t : Label) {x : V} (h : Split.Inside (W.basis t) x) :
   simp only [a,dif_pos i.property,basis_site]
 
 end Vectors
-#print axioms Chart.idx_point
-#print axioms Vectors.basis_site
-#print axioms Vectors.expand
 end MIPStar.GapFormal.ScalePrice.Incidence

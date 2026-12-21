@@ -60,8 +60,6 @@ lemma row_norm (l : E*X = E*H*E) (m : X*E = E*H*E)
   rw [Grid.norm_add,Grid.norm_add,front_moment a m k.lhs,front_moment b w k.rhs,
     ends,add_div]
 
-#print axioms cut_moment
-#print axioms row_norm
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

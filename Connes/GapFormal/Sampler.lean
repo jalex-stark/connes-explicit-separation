@@ -13,7 +13,6 @@ set_option maxHeartbeats 1400000
 variable {A T L F X D R : Type} [Fintype T]
   [Fintype X] [Fintype D] [Fintype R] {d : Anchors A T L F}
 
-
 /-- R contains the fresh challenge vector and the independent hash. The prefix map forgets this
 hash and all current and later challenges. The other address and all shared weights are included
 in T (sec:prices). -/
@@ -102,6 +101,4 @@ theorem Rational.odds {a : Sampler d X R} (h : a.Rational) : a.menu.Rational := 
   · exact (h.sample.product (h.data.product h.data)).map _
 
 end Sampler
-#print axioms Sampler.menu
-#print axioms Sampler.Rational.odds
 end MIPStar.GapFormal.ScalePrice

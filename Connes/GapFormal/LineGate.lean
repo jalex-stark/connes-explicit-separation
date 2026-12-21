@@ -96,7 +96,5 @@ lemma bad_eq (u : ι → ℂ) :
   simp only [bad,e,sum_mulVec,ip_sum_r,smul_mulVec,ip_smul_r,energy u (HS.orth _ _)]
 
 end Gate
-#print axioms Gate.apply_Q
-#print axioms Gate.bad_eq
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -82,8 +82,4 @@ theorem on_support {K : Type} [Fintype K] (p : Draw K) {f g : K → ℝ}
   · exact mul_le_mul_of_nonneg_left (h x e) (p.pos x)
 end DrawCost
 
-#print axioms Sampler.exam_E
-#print axioms Sampler.by_both
-#print axioms Sampler.PointTest
-#print axioms DrawCost.on_support
 end MIPStar.GapFormal.ScalePrice

@@ -49,7 +49,4 @@ theorem product_code_sharp {X Y A B : Fin 15000 → Type}
   have y := t.2.trans product_terminal_rate.1
   exact ⟨t.1,y,y.trans_lt product_terminal_rate.2⟩
 
-#print axioms Law.threeFifths_bounds
-#print axioms product_terminal_rate
-#print axioms product_code_sharp
 end MIPStar.GapFormal

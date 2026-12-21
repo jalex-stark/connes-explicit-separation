@@ -63,9 +63,4 @@ theorem twist : (bottom p S).a.M v * (bottom p S).b.M v =
   rw [hs, show sgn false = 1 from rfl,one_smul]
   simp
 
-#print axioms joinZ
-#print axioms joinX
-#print axioms joinG
-#print axioms joinH
-#print axioms twist
 end MIPStar.GapFormal.ScalePrice.Bell

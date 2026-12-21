@@ -57,5 +57,4 @@ lemma terms (h : Tables a r e c p z) (k : Values a r y) :
   simp only [First.terms,if_neg t]
   exact Seen.const _
 
-#print axioms terms
 end MIPStar.GapFormal.ScalePrice.Wiring

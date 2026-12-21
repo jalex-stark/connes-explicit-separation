@@ -66,8 +66,5 @@ theorem loss_lower : leaked S + L S C₁ ≤ lossOp S := by
   rw [loss_split]
   exact add_le_add le_rfl (compare_channels S _ (Player.primary_pos _))
 
-#print axioms leaked_pos
-#print axioms loss_split
-#print axioms loss_lower
 end Grove
 end MIPStar.GapFormal.ScalePrice

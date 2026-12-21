@@ -73,8 +73,6 @@ theorem floor (m : Masks F) (h : m.Fits b) :
   simp only [amount,← Draw.scale]
   exact Draw.mono _ fun z => Draw.mono _ fun t => S.lower u z t m
 
-#print axioms expand
-#print axioms floor
 end Scan
 end Leakage
 end MIPStar.GapFormal.ScalePrice

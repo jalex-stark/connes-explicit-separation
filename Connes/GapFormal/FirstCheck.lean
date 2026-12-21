@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- The same two comparison maps are used at all positions (sec:intermediate). -/
 structure Check where
   bit : Bool → Fin 2 → Fin 128 → Fin 128 → Fin 4 → Bit
@@ -60,6 +59,4 @@ theorem summary_exact (q : Fintype.card F = 2^18) (d : Bool) (i : Fin 2) (p : Pa
       ↑₂ (c.bit d i (letter e p.1 (position e x)) (letter e p.2 (position e x)) a) := by
   simp [summary,r.select,tab_exact r e c q]
 
-#print axioms checks
-#print axioms summary_exact
 end MIPStar.GapFormal.ScalePrice.First

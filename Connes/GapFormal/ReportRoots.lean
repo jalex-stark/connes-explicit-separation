@@ -84,8 +84,4 @@ theorem report_collision (q : Fintype.card F = 2^18) :
   simpa only [q,Nat.cast_pow,Nat.cast_ofNat,W.rootError,show (2:ℝ)^18 = 262144 by norm_num]
     using (collision (F:=F) 56)
 
-#print axioms rebuild
-#print axioms root_set
-#print axioms collision
-#print axioms report_collision
 end MIPStar.GapFormal.ScalePrice.Wire

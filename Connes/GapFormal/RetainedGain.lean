@@ -67,7 +67,6 @@ lemma at_zero {p q : ℝ → ℝ} (h : Primitive p q) : p 0 = 0 := by
   | nil => rfl
   | cons n c _ ih => simp only [zero_pow (Nat.succ_ne_zero _),mul_zero,zero_add,ih]
 
-#print axioms at_zero
 end Penalty
 end Grove
 end MIPStar.GapFormal.ScalePrice

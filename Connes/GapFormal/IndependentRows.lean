@@ -51,6 +51,4 @@ theorem capacity [Fintype F] (s : Fin 18 ↪ F) (E : Fin 15 ↪ F)
   obtain ⟨c,rfl⟩ := hp v
   exact ⟨⟨_,combine legal c⟩,rfl⟩
 
-#print axioms select
-#print axioms capacity
 end MIPStar.GapFormal.ScalePrice.Codes

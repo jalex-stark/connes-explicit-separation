@@ -67,7 +67,5 @@ theorem batch_score :
     ← (draw b).const (N₂ v),← Draw.sub]
   exact Draw.cong _ fun a => one_batch v (b.geometry s) M N a.1 a.2
 
-#print axioms one_batch
-#print axioms batch_score
 end Channel
 end MIPStar.GapFormal.ScalePrice

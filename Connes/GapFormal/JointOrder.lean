@@ -51,6 +51,5 @@ theorem joint_order (g : ∀ t, S.free (Q t)) (m : Masks F) (h : m.Fits b) :
   rw [lossOp_form,value S v b Q g,le_div_iff₀ Fee.den_pos,mul_comm]
   exact S.joint v b Q g m h
 
-#print axioms joint_order
 end Channel
 end MIPStar.GapFormal.ScalePrice

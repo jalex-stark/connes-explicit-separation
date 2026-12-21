@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -97,8 +96,6 @@ theorem active_both (a : Review s M f B) :
       (mul_nonneg (by norm_num) (vW_nn v M N m n))))
         (mul_le_mul_of_nonneg_right tip_cap (sqrt_nonneg _))))
 
-#print axioms one_active
-#print axioms active_both
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

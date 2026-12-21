@@ -64,7 +64,6 @@ theorem matching (k : Paired a b Q) (e : X*T-T*Y = R-L) :
   unfold blend
   linarith only [joint_bound a b T L R k e,contraction a b T k]
 
-#print axioms matching
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

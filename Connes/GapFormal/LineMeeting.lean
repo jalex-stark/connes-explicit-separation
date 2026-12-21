@@ -65,6 +65,4 @@ theorem second_price (ha : a.Valid) :
   exact d.sample.mono (a.opposite_price S c p ha)
 
 end Sampler
-#print axioms Sampler.meeting_cost
-#print axioms Sampler.second_price
 end MIPStar.GapFormal.ScalePrice

@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- The linear error price is nonnegative on the lower interval (eq:signed). -/
 lemma cost_pos (p : 0 ≤ x) : 0 ≤ priceC x := by
   unfold priceC diff
@@ -46,7 +45,6 @@ lemma supported (p : 0 ≤ x) (q : x ≤ 914/1000) :
   · intro y
     linarith only [sq_nonneg (y-395/1000*x-433*x/666)]
 
-#print axioms supported
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

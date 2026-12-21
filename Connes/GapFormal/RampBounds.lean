@@ -54,6 +54,4 @@ theorem bounds (p : 0 ≤ x) (q : 0 ≤ y) :
   rw [commute,sub_sq_comm (x^5),sub_sq_comm (x^10),add_comm]
   exact ordered p a
 
-#print axioms simple
-#print axioms bounds
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

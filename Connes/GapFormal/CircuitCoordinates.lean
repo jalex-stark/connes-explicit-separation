@@ -43,6 +43,4 @@ lemma stored [Fintype I] {v : X → I → F} (k : (free I).Has a v) (i : I) :
     Stored a (fun x => v x i) :=
   Stored.mono (a:=((free I).bank.pull v)) ⟨i,fun _ => rfl⟩ k
 end Input
-#print axioms coords
-#print axioms Input.view
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -77,8 +76,5 @@ theorem decrease :
   linarith only [post_le v M N n,post_le (reverse v) N M m,
     mul_le_mul_of_nonneg_left (vW_le v M N m n) prices.2.2.le]
 
-#print axioms vW_le
-#print axioms input_average
-#print axioms decrease
 end Grove
 end MIPStar.GapFormal.ScalePrice

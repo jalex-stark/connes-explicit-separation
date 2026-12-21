@@ -69,7 +69,5 @@ def measure (hinj : Function.Injective H.bit) : Projectors U ι where
   sum := T.total H hinj
   proj := T.idempotent H
 
-#print axioms eigen
-#print axioms measure
 end Action
 end MIPStar.GapFormal.Square

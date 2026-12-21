@@ -73,7 +73,4 @@ theorem two_col (x : F) {u v : F} (hu : u ≠ 0) (hv : v ≠ 0) (e : v ≠ u) :
   obtain ⟨r,f,g⟩ := trace_pair q hu h a b
   exact ⟨(r,0),by simp [column,f,g]⟩
 
-#print axioms cross
-#print axioms proportional
-#print axioms two_col
 end MIPStar.GapFormal.ScalePrice.Hash

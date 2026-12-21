@@ -80,7 +80,6 @@ def discZ (t : ℝ) :=
   (-42519974797344025829771091216867887544019010060614586463993996693 /
     5844653502273105531973123105332132928602939579493777408000000000)*t^12
 
-
 /-- Decompose the corrected second diagonal polynomial (eq:bothprice). -/
 lemma calcZ (t : ℝ) : diagZ t = edge t * rawZ t + extra t := by
   simp only [diagZ,rawZ,extra,determinant,h₁,h₂,h₃,A₀,K₀,s,m,r,g,η,ℓ,d₀,b₀,d,
@@ -92,6 +91,4 @@ lemma calcD (t : ℝ) : discZ t = diagX t*diagZ t - edge t*(offX t)^2 := by
   unfold discZ diagX diagZ offX edge
   ring
 
-#print axioms calcZ
-#print axioms calcD
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

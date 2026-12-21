@@ -45,7 +45,5 @@ lemma discard (E : A → Op ι) (h : ∀ a, 0 ≤ E a) (k : ∑ a, E a ≤ 1)
   rw [← Matrix.sum_mul,← Matrix.mul_sum]
   exact (sandwich_le k (e b)).trans_eq (by rw [Matrix.mul_one,pow_two])
 
-#print axioms weighted_jensen
-#print axioms discard
 end Grove
 end MIPStar.GapFormal.ScalePrice

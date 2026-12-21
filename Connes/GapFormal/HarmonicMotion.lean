@@ -36,7 +36,6 @@ variable (c : Chart F)
 local notation "Lns" => (Draw.uniform (Line F))
 local notation "Par" => (Draw.uniform F)
 
-
 /-- Embedded image array on incident point and line pairs (sec:flow). -/
 def observed (u : ℝ) (x : Point F) (w : Line F) := sample Q h (S.P x w) u
 
@@ -67,7 +66,6 @@ lemma overall :
       (add_nonneg (Prompt.change_nn _ _) (Prompt.points_nn _ _)))
   simpa only [change_eq Q h S c l,points_eq Q h S c l,Grid.mul,Grid.add] using g
 
-#print axioms overall
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

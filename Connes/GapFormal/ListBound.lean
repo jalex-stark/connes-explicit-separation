@@ -13,7 +13,6 @@ variable {I : Type} [Fintype I] {K V U : Type} [Field K]
     [AddCommGroup V] [Module K V] [Fintype V]
     [AddCommGroup U] [Module K U] [Fintype U] [DecidableEq U]
 
-
 /-- Convert the hit count into a uniform fraction at most twice the baseline probability
 (sec:packed). -/
 lemma rate {T r : ℕ} (ht : 0 < T) (m : Fintype.card I = 2*T*r)
@@ -44,7 +43,4 @@ lemma rename {V J A B : Type} [Fintype J] [DecidableEq A] [DecidableEq B]
   intro x y hxy
   simpa only [k.eq_iff] using h x y hxy
 
-#print axioms rate
-#print axioms short
-#print axioms rename
 end MIPStar.GapFormal.ScalePrice.Lists

@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- Deviation of a line outcome from its point mean (eq:returnscalar). -/
 def fluct (x : Point F) (l : Line F) (i : F) :=
   letter S x l i - (S.M x).E i
@@ -78,8 +77,6 @@ theorem Stopped.test (k : Stopped S T) (b : 0 ≤ X) :
   linarith only [h,congrArg (fun t : ℝ => lam*t) e,
     mul_le_mul_of_nonneg_left f lam_pos.le]
 
-#print axioms drift_le
-#print axioms Stopped.test
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

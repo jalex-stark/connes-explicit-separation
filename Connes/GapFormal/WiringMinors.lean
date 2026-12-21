@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 open First.Slot (head independent regular)
 variable {u v : V F}
 
@@ -51,5 +50,4 @@ lemma rank : independent u v ↔ minors u v ≠ 0 := by
       simp only [minors,k,Pi.smul_apply,smul_eq_mul,Pi.zero_apply]
       ring
 
-#print axioms rank
 end MIPStar.GapFormal.ScalePrice.Wiring

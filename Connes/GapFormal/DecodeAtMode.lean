@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial B] (q : Draw ι) (φ : ι → B → A) (f : ι → A) (p : Draw B)
 
-
 /-- Collision gain from a particular observation (sec:directions). -/
 def extra (i : ι) := mass (p.map (φ i)).w - mass p.w
 /-- Average collision gain over observations (sec:directions). -/
@@ -60,7 +59,6 @@ theorem home_cost :
     linarith only [h]
   exact k.trans (add_le_add i (avg_root q (extra φ p) (fun j => excess_pos p (φ j))))
 
-#print axioms home_cost
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

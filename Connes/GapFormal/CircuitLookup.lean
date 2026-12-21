@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- Free access to any field-valued table indexed by this signal (sec:packing). -/
 def Lookup (a : Bank F X) (u : X → I) := ∀ p : I → F, Seen a (fun x => p (u x))
 
@@ -51,5 +50,4 @@ lemma bool {w : X → Bool} (h : Seen a (fun x => if w x then 1 else 0)) : Looku
   cases w x <;> simp
 
 end Lookup
-#print axioms Lookup.indicators
 end MIPStar.GapFormal.ScalePrice.Circuit

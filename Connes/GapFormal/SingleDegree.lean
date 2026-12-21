@@ -61,7 +61,4 @@ theorem letters (h : Degree n f) : ∃ a : Fin (n+1) → F, ∀ x, evalAt x a = 
   exact ⟨array p,fun x => by rw [evalAt,rebuild p hp,r]⟩
 
 end Degree
-#print axioms Degree.pow
-#print axioms Degree.sum
-#print axioms Degree.letters
 end MIPStar.GapFormal.ScalePrice.SumTest

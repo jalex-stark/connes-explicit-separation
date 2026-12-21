@@ -56,6 +56,4 @@ theorem Scalar.product (h : Scalar t k c) {A : Op ι} {B : Op κ}
   rw [smooth_left,smooth_right]
   exact h.lift (P.tensor Q.flat) (P.flat.tensor Q) rfl u v
 
-#print axioms Scalar.lift
-#print axioms Scalar.product
 end MIPStar.GapFormal.Moving

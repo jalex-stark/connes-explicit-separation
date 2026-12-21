@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- Combine the two modal bounds with the supporting line (eq:signed). -/
 lemma Support.line (h : Support G d a c t) (p : 0 ≤ l) (q : 0 ≤ e)
     (cp : 0 ≤ c) (f : s ≤ 1) (k : w ≤ b*s+e) (g : w ≤ s+l) :
@@ -53,7 +52,6 @@ def priceC (x : ℝ) := 1+x-diff*(1-x)/4
 /-- Coefficient multiplying the modal bound (eq:signed). -/
 def priceT (x : ℝ) := (gamma*x)*pivot x+(gamma*x)^2/(4*diff)
 
-#print axioms Support.line
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

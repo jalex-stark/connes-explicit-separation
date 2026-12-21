@@ -45,7 +45,6 @@ theorem Choice.euler (a : 0 ≤ T) (g : 0 < u₀) :
   rw [sub_eq_iff_eq_add] at e
   rw [e,← add_smul,← two_mul]
 
-#print axioms Choice.euler
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

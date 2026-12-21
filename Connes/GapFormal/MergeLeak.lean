@@ -48,7 +48,5 @@ theorem merged (P : Projectors F ι) (M : POVM F ι) (m : Masks F) :
   refine h.trans_eq ?_
   simp only [Masks.coupled,Masks.random,Draw.bind_E,Draw.product_E,second_leak,Draw.scale]
 
-#print axioms first_leak
-#print axioms merged
 end Leakage
 end MIPStar.GapFormal.ScalePrice

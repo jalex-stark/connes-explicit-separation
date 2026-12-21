@@ -50,6 +50,4 @@ lemma err_avg : (Par).E (err f) = (Draw.uniform (Line F)).E (errLine f) := by
   rw [← k,Draw.flip (Pts) (Par)]
   exact (Par).cong fun t => err_line f t
 
-#print axioms improve_degree
-#print axioms err_avg
 end MIPStar.GapFormal.ScalePrice.Correction

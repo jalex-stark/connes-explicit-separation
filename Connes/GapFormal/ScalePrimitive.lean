@@ -56,6 +56,4 @@ theorem prim_pair : Primitive prim slopeP := by
     (Primitive.cons 11 (-94754421/62500)
     (Primitive.cons 12 (396672787/1625000) Primitive.nil)))))))))))))
 
-#print axioms prim_pair
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

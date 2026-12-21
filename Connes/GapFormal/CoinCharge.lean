@@ -58,6 +58,4 @@ theorem fund (h : ∀ i, a i ∈ Set.Icc (0:ℝ) 1) (hq : q ∈ Set.Icc (0:ℝ) 
   rw [hk,sub_mul,mul_assoc t,mul_comm (pass _ _ _)]
   exact sub_le_sub (mul_le_mul_of_nonneg_left (drop_one a V h hq i) (hw i)) le_rfl
 
-#print axioms marked_sum
-#print axioms fund
 end MIPStar.GapFormal.ScalePrice.Coin

@@ -72,9 +72,4 @@ theorem tag44 (win : ∀ x y i j, S.corr (l x) (r y) i j ≠ 0 → F x y (f x i)
   rw [he] at hr
   simp only [Closed.left44,Closed.right44,hybridBoard,sendL,sendR,P.readL,P.readR,he,hr]
 
-#print axioms tag11
-#print axioms tag22
-#print axioms tag41
-#print axioms tag24
-#print axioms tag44
 end MIPStar.GapFormal.Square

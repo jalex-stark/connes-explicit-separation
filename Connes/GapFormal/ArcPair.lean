@@ -60,5 +60,4 @@ theorem at_pair (q : Fintype.card F = 2^18) (v : First.Weight F → ℝ)
   unfold miss at k
   linarith only [k,l]
 
-#print axioms at_pair
 end MIPStar.GapFormal.ScalePrice.First.Arc

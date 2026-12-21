@@ -98,7 +98,4 @@ def column (P : H → Prompt m (Pair m)) : Col H → Prompt m (Pair m)
   | .inl (.inl _) => east m
   | .inl (.inr i) => P i
 
-#print axioms bottom
-#print axioms row
-#print axioms column
 end MIPStar.GapFormal.Square

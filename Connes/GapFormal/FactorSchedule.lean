@@ -35,5 +35,4 @@ theorem certified_product {n a b : ℕ} {X Y A B : Fin n → Type}
     linarith only [k]
   · exact (le_of_not_gt hs).trans (Real.exp_pos _).le
 
-#print axioms certified_product
 end MIPStar.GapFormal.Independent

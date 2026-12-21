@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 include e d
 
 /-- The weighted missed blocks have the same cross term as the leakage blocks (eq:deduct). -/
@@ -58,8 +57,6 @@ lemma offset_nn : 0 ≤ offset H E D := by
   rw [offset,← sand_sq h (by rw [conjTranspose_sub,e.star,d.star])]
   exact sqF_nn _
 
-#print axioms wing_dot
-#print axioms offset_lb
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open BridgeLift Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y)
 
-
 /-- Uniform trace bound for the optimization domain (sec:flow). -/
 def radius (ι : Type) [Fintype ι] [DecidableEq ι] := 2*tr (1:Op ι)
 
@@ -69,8 +68,6 @@ lemma in_domain (a : 0 ≤ X) (h : X ≤ β • (1:Op ι)) : X ∈ domain ι := 
   rw [sqF,dot,a.posSemidef.isHermitian.eq]
   exact c.trans (mul_le_mul_of_nonneg_right (by norm_num [β]) (positive a))
 
-#print axioms domain_compact
-#print axioms in_domain
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

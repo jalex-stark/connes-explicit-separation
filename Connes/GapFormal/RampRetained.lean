@@ -47,6 +47,4 @@ theorem retained_cost (m : Path G Z) (z : Regular Z) (ψ : ℝ → ℝ)
   exact k.trans (integral_mono_on zero_le_one v c fun u hu =>
     mul_le_mul_of_nonneg_left (r u hu) (weight_nn hu))
 
-#print axioms retained_average
-#print axioms retained_cost
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

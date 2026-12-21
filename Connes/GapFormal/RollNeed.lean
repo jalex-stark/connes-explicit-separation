@@ -80,8 +80,5 @@ theorem cover_first (z : Wide.V F) (a : Chain F) (h : s.bad g z a 0) :
   · exact s.cover_high g z a (by simp [high,h.1,k])
   exact Or.inl (s.persist g z a 0 (Nat.le_of_not_gt k) h)
 
-#print axioms cover
-#print axioms cover_high
-#print axioms cover_first
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

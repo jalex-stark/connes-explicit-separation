@@ -25,7 +25,6 @@ open BridgeJoin (event event_nn event_le)
 
 variable (P : Pairing F V) [DecidableEq V]
 
-
 /-- Branch vector indexed by both seed outcomes (eq:fourier). -/
 def branch (j r : V) :=
   (X L S P (j+r) ⊗ₖ Y R S P (j+r)) *ᵥ basisR R S v r
@@ -62,6 +61,4 @@ theorem fourier :
   rw [← relabel]
   exact uniform D P L R S v
 
-#print axioms restore_array
-#print axioms fourier
 end MIPStar.GapFormal.ScalePrice.Tile

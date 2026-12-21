@@ -43,6 +43,4 @@ def Fits (i : Side) (k : Role L) :=
   ∃ l : Input F (Raw F) (Second.cost k * 65536),
     ∀ {T : Type} {c : Bank F T} {z : T → Raw F}, l.Has c z → Ready w i k c z
 
-#print axioms Ready
-#print axioms Fits
 end MIPStar.GapFormal.ScalePrice.Encoding

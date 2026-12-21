@@ -63,7 +63,4 @@ theorem Tuning.stage_mean {t : Tariff} {f : Fees t} (g : Tuning f)
   unfold W.stageFee at e
   linarith only [e,mul_le_mul_of_nonneg_left eh (sqrt_nonneg W.rootError)]
 
-#print axioms W.stage_cost
-#print axioms two_prices
-#print axioms Tuning.stage_mean
 end MIPStar.GapFormal.ScalePrice

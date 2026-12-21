@@ -94,7 +94,4 @@ theorem transcript (p : Draw Z) (x y b : Z → ℝ)
     rwa [he,hb,d.turns] at h₁
 
 end PathMass
-#print axioms PathMass.measured
-#print axioms PathMass.covered
-#print axioms PathMass.transcript
 end MIPStar.GapFormal.ScalePrice

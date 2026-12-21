@@ -13,7 +13,6 @@ variable {I : Type} [Fintype I] {K V U : Type} [Field K]
     [AddCommGroup V] [Module K V] [Fintype V]
     [AddCommGroup U] [Module K U] [Fintype U] [DecidableEq U]
 
-
 /-- Select a sample satisfying the simultaneous exponential bounds over all inputs (sec:packed). -/
 lemma select {Y A : Type} [Fintype Y] [Fintype A] [Nonempty A]
     (p : Draw Y) (f : Y → A → ℝ) {r : ℕ}
@@ -55,6 +54,4 @@ theorem exists_list {r : ℕ} (hr : 0 < r)
   rw [show f v x = _ from if_neg hx] at e
   exact (pow_lt_pow_iff_right₀ (by norm_num : (1:ℝ) < 2)).mp e
 
-#print axioms select
-#print axioms exists_list
 end MIPStar.GapFormal.ScalePrice.Lists

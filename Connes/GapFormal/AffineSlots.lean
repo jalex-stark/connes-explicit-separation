@@ -64,7 +64,4 @@ lemma bunch_E (p : Draw BatchKey) (f : Batch F → ℝ) :
     (bunch F p).E f = (Draw.uniform (Coord F)).E (fun b => p.E fun k => f (b.1,b.2,k)) := by
   simp only [bunch,Draw.map_E,Draw.product_E]
 
-#print axioms one
-#print axioms two
-#print axioms bunch
 end MIPStar.GapFormal.ScalePrice.Curve

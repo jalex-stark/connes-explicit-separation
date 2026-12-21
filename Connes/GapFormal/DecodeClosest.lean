@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial B] (q : Draw ι) (φ : ι → B → A) (f : ι → A) (p : Draw B)
 
-
 /-- Agreement of a fixed report with the desired values (sec:directions). -/
 def agrees (b : B) := q.E fun i => if φ i b = f i then 1 else 0
 
@@ -70,8 +69,6 @@ lemma second_cap : second p ≤ 1/2 := by
   have k : top p + second p ≤ 1 := (pair_le p.w p.pos (ranked p.w)).trans p.total.le
   linarith only [top_ge p,k]
 
-#print axioms home_le
-#print axioms second_cap
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

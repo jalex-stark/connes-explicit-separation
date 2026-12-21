@@ -44,6 +44,4 @@ theorem two_success (hu : H.Across F) :
     (size_cut H.total _))
 
 end Stack
-#print axioms Stack.link
-#print axioms Stack.two_success
 end MIPStar.GapFormal.ScalePrice

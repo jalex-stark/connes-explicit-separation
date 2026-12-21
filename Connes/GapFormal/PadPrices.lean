@@ -70,7 +70,5 @@ theorem charged : tariff μ ≤ Score.debit S₁ X := by
   rw [tariff,raw_eq c Q p g,change_eq c Q p g,Score.debit]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left (Score.spread_le S₁ p g) (by norm_num))
 
-#print axioms charged
-#print axioms hit_eq
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

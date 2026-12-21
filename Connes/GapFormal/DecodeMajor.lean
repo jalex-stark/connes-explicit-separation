@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw B) (v : B → A → ℝ)
 
 omit [Fintype B] in
@@ -42,8 +41,6 @@ lemma flat_bound (k : inner u (flat z) ≤ inner z (flat z)) :
   simp only [flat_inner,inner_self] at k
   linarith only [k]
 
-#print axioms major
-#print axioms flat_bound
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

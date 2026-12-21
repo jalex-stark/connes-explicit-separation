@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 /-- Mass left after paying for the matching difference and both ends (eq:blockaux). -/
 def spare (H E D : Op ι) := 2*delta H E D - ends H E D - sqF (matchOp H E D)
 /-- Trace cost of the squared projector difference on both sides (eq:blockaux). -/
@@ -72,7 +71,6 @@ theorem aux : squareCharge H E D ≤ spare H E D := by
   unfold spare
   linarith only [g]
 
-#print axioms aux
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

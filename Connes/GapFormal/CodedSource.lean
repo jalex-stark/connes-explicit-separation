@@ -37,7 +37,6 @@ structure Source (X Y I J F : Type) [Fintype X] [Fintype Y] [Fintype I] [Fintype
   loss : ∀ x y u v, reject G x y (readX x u) (readY y v) → A x y u ≠ B x y v
   perfect : Mirrors (fun x y u v => decide (A x y u = B x y v))
 
-
 namespace Source
 variable (g : Source X Y I J F) (s : Fin 18 ↪ F) (E : Fin 15 ↪ F) (p : Cell ↪ Grid)
     (m : Weight → Rows F →ₗ[F] F)
@@ -80,7 +79,4 @@ theorem complete (cp : Capacity s E p) : ∃ (Z D : Type) (_ : Fintype D) (S : S
   simp only [addresses,Sum.elim_inl,Sum.elim_inr,encode,e]
 
 end Source
-#print axioms Source.addresses
-#print axioms Source.rational
-#print axioms Source.complete
 end MIPStar.GapFormal.ScalePrice.Codes

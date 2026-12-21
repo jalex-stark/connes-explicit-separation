@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable [Fintype A] (e : A → ℝ)
 
 /-- List the errors in increasing order (sec:directions). -/
@@ -49,6 +48,4 @@ lemma large_trim (i : ℕ) (h : i < Fintype.card A) {z : ℝ} (k : stat e i ≤ 
   rw [card_image_of_injective _ (increasing e).injective,Fin.card_Iic] at t
   exact t
 
-#print axioms sum_stat
-#print axioms large_trim
 end MIPStar.GapFormal.ScalePrice.Correction

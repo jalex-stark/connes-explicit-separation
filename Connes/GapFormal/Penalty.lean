@@ -141,8 +141,5 @@ lemma half : projected.fee = 1/2 := by norm_num [fee,projected]
 lemma joint_fee (d : ℝ) (hd : 1 < d) :
     (joint d hd).fee = d*Real.log (d/(d-1))-1 := by simp [fee,joint]
 
-#print axioms integral
-#print axioms half
-#print axioms joint_fee
 end Penalty
 end MIPStar.GapFormal.Image

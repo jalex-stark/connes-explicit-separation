@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (l : E*X = E*H*E) (m : X*E = E*H*E)
   (z : D*Y = D*H*D) (w : Y*D = D*H*D)
 
-
 include h in
 /-- A zero positive sandwich forces the corresponding matrix product to vanish (eq:deduct). -/
 lemma null_pull {T : Op ι} (s : Tᴴ*H*T = 0) : Tᴴ*H = 0 := by
@@ -67,8 +66,6 @@ lemma null_right (i j : ι) (v : eig b j = 0) :
     Matrix.mul_assoc] at g ⊢
   exact g
 
-#print axioms null_left
-#print axioms null_right
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

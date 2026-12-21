@@ -64,6 +64,4 @@ theorem balance :
     Bool.not_true,Bool.not_false,Bool.false_eq_true,Bool.true_eq_false,ite_true,ite_false]
   ring
 
-#print axioms both_types
-#print axioms balance
 end MIPStar.GapFormal.ScalePrice.First.Slot

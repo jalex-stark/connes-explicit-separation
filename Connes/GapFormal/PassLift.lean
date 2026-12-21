@@ -72,7 +72,4 @@ lemma played_rev (v : ι × κ → ℂ) (loss : B → A → Bool) :
     event v M N (fun a b => loss b a) := by
   rw [risk_symm _ (split_sides _ _ M N Actor.apart).symm,played]
 
-#print axioms lift_group
-#print axioms lift_reflect
-#print axioms played_rev
 end MIPStar.GapFormal.ScalePrice.Passage

@@ -58,6 +58,4 @@ theorem Collision.diagonal (h : Collision ν g χ) (hc : 0 ≤ χ) (hd : 0 ≤ �
   rw [pinch_right]
   exact e p _
 
-#print axioms Collision.omitted
-#print axioms Collision.diagonal
 end MIPStar.GapFormal.HS

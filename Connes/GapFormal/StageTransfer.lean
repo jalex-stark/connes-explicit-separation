@@ -66,7 +66,4 @@ theorem HandOff.cost {R U : Z → A → Op ι} (hr : ∀ z a, Orth (R z a))
   rw [← μ.scale]
   exact μ.mono fun z => (h z).loss
 
-#print axioms HandOff.front
-#print axioms HandOff.back
-#print axioms HandOff.cost
 end MIPStar.GapFormal.HS

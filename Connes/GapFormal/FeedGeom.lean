@@ -46,5 +46,4 @@ def geometry : Access F (Geo F × Fill F) (Geo F × Pad F) where
     simp only [expose,locate,LinearMap.coe_mk,AddHom.coe_mk,map_sub,twice,zero_smul,
       sub_self,sub_zero,add_sub_cancel]
 
-#print axioms geometry
 end MIPStar.GapFormal.ScalePrice.Feed

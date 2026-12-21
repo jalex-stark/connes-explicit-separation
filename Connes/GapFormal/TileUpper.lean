@@ -74,8 +74,4 @@ lemma step21 :
     (fun b => (R b).2) S.row2 S.col1
   exact h
 
-#print axioms step12
-#print axioms step13
-#print axioms step23
-#print axioms step21
 end MIPStar.GapFormal.ScalePrice.Tile

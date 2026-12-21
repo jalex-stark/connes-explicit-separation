@@ -57,8 +57,5 @@ lemma residual_cap : 1-retention z ≤ 1/z-1 := by
   linarith only [le_max_right (51/100*(1/2+z^2)) (2-1/z),
     show retention z = max (51/100*(1/2+z^2)) (2-1/z) from rfl]
 
-#print axioms retain_lower
-#print axioms retain_cap
-#print axioms retain_gap
 end Grove
 end MIPStar.GapFormal.ScalePrice

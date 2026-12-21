@@ -57,5 +57,4 @@ lemma ideal_grow :
     ideal u M N r e c := by
   simp only [ideal,reverse_vec,ordered_grow]
 
-#print axioms ideal_grow
 end MIPStar.GapFormal.ScalePrice.First.Arc

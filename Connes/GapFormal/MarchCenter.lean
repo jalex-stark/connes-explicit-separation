@@ -74,7 +74,4 @@ lemma missed [Fintype B] (b : B) :
     simp only [if_neg (Ne.symm h),ite_self]
   simp
 
-#print axioms part_sq
-#print axioms midway
-#print axioms missed
 end MIPStar.GapFormal.ScalePrice.Travel

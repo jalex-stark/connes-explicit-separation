@@ -85,8 +85,4 @@ theorem from_recovery (o : a.Rational) (code : Codec widths X D)
   HasTrial.pack (from_recovery_trial a c p h hs ha hi hx o code w cmp mir seen u)
 
 end Sampler
-#print axioms Sampler.detect_povm
-#print axioms Sampler.estimates
-#print axioms Sampler.from_recovery_trial
-#print axioms Sampler.from_recovery
 end MIPStar.GapFormal.ScalePrice

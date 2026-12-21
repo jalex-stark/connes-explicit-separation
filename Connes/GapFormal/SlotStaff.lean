@@ -50,7 +50,4 @@ lemma void :
       (fun _ => (0 : Triple F)) (fun _ => 0) = 0 := by
   simp [plain,event]
 
-#print axioms staff
-#print axioms lone
-#print axioms void
 end MIPStar.GapFormal.ScalePrice.First.Slot

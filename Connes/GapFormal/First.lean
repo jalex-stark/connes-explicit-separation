@@ -31,6 +31,4 @@ theorem questions588 :
       (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 4342/1000000 :=
   initial_stage.bound
 
-#print axioms initial_stage
-#print axioms questions588
 end MIPStar.GapFormal

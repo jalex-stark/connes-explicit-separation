@@ -38,6 +38,4 @@ lemma Seen.products {u v : I → X → F} [Fintype I]
   Can.each (R:=fun i b => Seen b (fun x => u i x * v i x))
     (fun i => (h i).mul r (k i))
 
-#print axioms Seen.mul
-#print axioms Seen.products
 end MIPStar.GapFormal.ScalePrice.Circuit

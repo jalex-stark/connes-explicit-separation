@@ -58,5 +58,4 @@ theorem branch_bound {G : Game X Y A B} {ρ δ a : ℝ} (ht : G.total ≠ 0)
   exact h.trans (mul_le_mul_of_nonneg_left
     (add_le_add (left_change G ψ M N L hn) (right_change G ψ M N R hm)) ha.le)
 
-#print axioms branch_bound
 end MIPStar.GapFormal

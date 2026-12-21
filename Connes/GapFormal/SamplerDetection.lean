@@ -71,7 +71,4 @@ theorem detect (hs : d.Sound) (ha : a.Valid) (hc : a.Centers S C)
     ht (a.cover_three P Q hs (Menu.center S)) (a.both_failures S P Q ha hc hp) hu
 
 end Sampler
-#print axioms Sampler.both_failures
-#print axioms Sampler.cover_three
-#print axioms Sampler.detect
 end MIPStar.GapFormal.ScalePrice

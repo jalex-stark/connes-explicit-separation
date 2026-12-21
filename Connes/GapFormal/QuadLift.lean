@@ -16,7 +16,6 @@ local notation "UX" => Draw.uniform X
 namespace Letters
 variable (h : Letters p z) (S : I → Op ι)
 
-
 variable {A : Type} [Fintype A] (e : O → I → A → Op ι)
 
 /-- Conditional projective measurements, with all their changes charged once (eq:quadratic). -/
@@ -58,6 +57,5 @@ theorem lift [Nonempty A] (s : ∀ i, 0 ≤ S i) (u : ∀ i, S i ≤ 1)
     rw [Fintype.sum_prod_type,one_smul] at H
     exact H
 
-#print axioms lift
 end Letters
 end MIPStar.GapFormal.Power

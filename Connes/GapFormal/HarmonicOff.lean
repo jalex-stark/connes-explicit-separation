@@ -28,7 +28,6 @@ variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
 variable (P R : Projectors F ι)
 
-
 /-- The pinching commutes with each outcome projector (eq:blockloss). -/
 lemma plain_comm (Z : Op ι) (i : F) : P.E i * pinch P Z = pinch P Z * P.E i :=
   (pinch_left P Z i).trans (pinch_right P Z i).symm
@@ -80,8 +79,6 @@ lemma off_leak (M : Op ι) (u : ℝ) :
   conv_rhs => arg 1; rhs; rw [off]
   rw [Matrix.mul_sub,tr_sub,z,sub_zero]
 
-#print axioms off_square
-#print axioms off_leak
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

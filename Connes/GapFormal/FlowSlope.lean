@@ -67,7 +67,6 @@ lemma effort_shift (v : Valid V) (Z : Op ι) (t : ℝ) :
   simp only [dot,sum_add_distrib,← Finset.mul_sum,Draw.add,Draw.scale]
   ring
 
-#print axioms effort_shift
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

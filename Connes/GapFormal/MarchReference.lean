@@ -57,5 +57,4 @@ lemma references (h : ∀ i, Apart J (R i)) (g : ∀ i, Apart X (R i)) :
     (fun i => risk_nn v X (R i) (checkX K i))
     (fun i => (sqrt_le_iff.mp (reference K v R i (h i) (g i))).2)
 
-#print axioms references
 end MIPStar.GapFormal.ScalePrice.Travel

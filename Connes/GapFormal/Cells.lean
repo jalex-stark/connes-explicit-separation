@@ -63,9 +63,4 @@ theorem pass33 (z : Labels K) (h : Overlap W P (r3 z) c3 a b) (v : Bits m) :
   rw [twist,Matrix.smul_mul,(east m).both,smul_smul]
   simp only [u,w,sgn_xor]
 
-#print axioms pass13
-#print axioms pass23
-#print axioms pass31
-#print axioms pass32
-#print axioms pass33
 end MIPStar.GapFormal.Square

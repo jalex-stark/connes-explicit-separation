@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- The immediate square and discounted second slack share the initial square (eq:returncost). -/
 theorem paired_square (x : ℝ) : first x^2+decay*(β-second x)^2 ≤ (β-x)^2 := by
@@ -48,9 +46,6 @@ lemma spend_energy : spend*lam ≤ ce := by norm_num [spend,lam,ce,mult,z,θ]
 lemma spend_price : θ*spend*lam ≤ c₀/f₀ := by
   norm_num [spend,lam,θ,c₀,f₀,β]
 
-#print axioms paired_square
-#print axioms spend_energy
-#print axioms spend_price
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

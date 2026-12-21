@@ -64,7 +64,4 @@ def fees (i : Fin 3) : Fees (tariff i) :=
 def tuned (i : Fin 3) : Tuning (fees i) :=
   Fin.cases tuned0 (Fin.cases tuned0 (Fin.cases tuned2 (fun j => Fin.elim0 j))) i
 
-#print axioms tuned0
-#print axioms tuned2
-#print axioms tuned
 end MIPStar.GapFormal.ScalePrice

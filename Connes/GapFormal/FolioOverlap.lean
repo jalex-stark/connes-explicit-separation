@@ -67,7 +67,4 @@ lemma read_seed (E : Op (V × V)) (a : V)
       first | rfl | norm_num [e,d,sgn] at hn
   rw [hi,if_pos rfl,one_mul]
 
-#print axioms overlap
-#print axioms reflected
-#print axioms read_seed
 end MIPStar.GapFormal.ScalePrice.Bell

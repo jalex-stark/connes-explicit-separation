@@ -73,8 +73,5 @@ theorem main_le : valueOp S (primary D) ≤ 1 := by
   rw [Matrix.mul_sub,Matrix.mul_one] at e
   exact sub_nonneg.mp e
 
-#print axioms main_valid
-#print axioms main_pos
-#print axioms main_le
 end Channel
 end MIPStar.GapFormal.ScalePrice

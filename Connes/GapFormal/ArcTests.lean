@@ -63,5 +63,4 @@ def firstCharge :=
   partialCost u M N P r e c p w false+
     partialCost (reverse u) N M Q r e c p w true+100*startCost u M N p w
 
-#print axioms firstCharge
 end MIPStar.GapFormal.ScalePrice.First.Arc

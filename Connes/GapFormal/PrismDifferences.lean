@@ -59,8 +59,4 @@ theorem recover {a b : Cycle} {i j k l : Slot} (u : i ≠ j) (v : k ≠ l)
   subst b
   exact ⟨rfl,unique i j k l u (mul_left_cancel₀ (pow_ne_zero _ (by decide : unit ≠ 0)) h)⟩
 
-#print axioms unique
-#print axioms covers
-#print axioms separate
-#print axioms recover
 end MIPStar.GapFormal.ScalePrice.Prism

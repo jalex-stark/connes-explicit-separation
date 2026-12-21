@@ -67,8 +67,4 @@ def prompt (b q r s : V →+ (V × V))
     Prompt p (V × V) :=
   ⟨translations p b q h₁,translations p r s h₂,fun u v => weyl_comm p _ _ _ _ (h₃ u v)⟩
 
-#print axioms weyl_mul
-#print axioms weyl_star
-#print axioms prompt
-
 end MIPStar.GapFormal.ScalePrice.Bell

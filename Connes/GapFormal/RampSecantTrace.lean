@@ -52,7 +52,4 @@ theorem secant_trace (m : Path G Z) (z : Regular Z) :
   rw [k,retained_identity m z]
   exact integral_mono_on zero_le_one i b (price_hard m)
 
-#print axioms price_trace
-#print axioms price_hard
-#print axioms secant_trace
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

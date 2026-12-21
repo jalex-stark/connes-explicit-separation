@@ -57,7 +57,4 @@ lemma reflect (i : Side) (h : Joint a u) (g : View b (fun y => (v y).1.2)) :
   simp only [Panel.testM,mismatch,decide_eq_false_iff_not,not_not]
   rfl
 
-#print axioms eleven
-#print axioms data
-#print axioms reflect
 end MIPStar.GapFormal.ScalePrice.Encoding

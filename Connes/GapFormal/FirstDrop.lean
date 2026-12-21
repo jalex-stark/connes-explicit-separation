@@ -75,5 +75,4 @@ theorem rare_drop (h : ∀ x u t, Degree 2295 (fun y : F => f (Wide.shift x u y)
   rw [if_neg l]
   split <;> norm_num
 
-#print axioms rare_drop
 end MIPStar.GapFormal.ScalePrice.First

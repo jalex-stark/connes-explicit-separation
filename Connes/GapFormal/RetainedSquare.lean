@@ -82,8 +82,6 @@ theorem advance :
     rw [conjTranspose_sub,j.tp.posSemidef.isHermitian.eq,j.Z_star])
   exact (add_le_add le_rfl (j.hold.trans (le_add_of_nonneg_left e))).trans j.first_bound
 
-#print axioms first_bound
-#print axioms advance
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

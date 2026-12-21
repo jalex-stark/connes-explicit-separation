@@ -76,6 +76,4 @@ theorem restrict_event {good : A → B → Bool}
   · split <;> first | assumption | exact le_rfl
   · simp [h₁]
 
-#print axioms Support.covers
-#print axioms restrict_event
 end MIPStar.GapFormal.ScalePrice

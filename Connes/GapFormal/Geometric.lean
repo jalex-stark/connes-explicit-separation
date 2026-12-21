@@ -86,9 +86,5 @@ lemma geo_one : geo S 1 ≤ 1 := by
 /-- The geometric average preserves an identity upper bound (eq:capoperators). -/
 lemma geo_bound (h : X ≤ 1) : geo S X ≤ 1 := (geo_mono S h).trans (geo_one S)
 
-#print axioms step_resol
-#print axioms resol_pos
-#print axioms geo_local
-#print axioms geo_bound
 end Channel
 end MIPStar.GapFormal.ScalePrice

@@ -80,5 +80,4 @@ theorem four_events (G : Game (Bits m) (Bits m) U V) (hq : G.qValue ≤ v)
   simp only [D.h12,D.h21,D.h11,D.h22]
   exact h₂
 
-#print axioms four_events
 end MIPStar.GapFormal.Affine

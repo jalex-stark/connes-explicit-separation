@@ -23,7 +23,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -90,7 +89,5 @@ theorem moving_cost [CharP F 2] (q : Fintype.card F = 2^18) (T : A → Op ι) :
     (b.scale (by positivity : 0 ≤ ratio*√h))).cover (fun a => var_nn _ _) ?_
   exact fun a => Cloud.line_cost c _ _ _ q
 
-#print axioms remote_total
-#print axioms moving_cost
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -96,6 +96,4 @@ theorem off_contraction {A : Op ι} (h : 0 ≤ A) (hu : A ≤ 1) :
   rw [off_star C h.posSemidef.isHermitian.eq]
   exact sub_nonneg.mp e
 
-#print axioms pinch_sq
-#print axioms off_contraction
 end MIPStar.GapFormal.HS

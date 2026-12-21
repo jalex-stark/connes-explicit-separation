@@ -95,6 +95,4 @@ theorem perfect : Mirrors e.verify := by
   rwa [S.symmetric]
 
 end Protocol
-#print axioms Protocol.honest_check
-#print axioms Protocol.perfect
 end MIPStar.GapFormal.ScalePrice.Wire

@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- Spend at most n additional cells to expose the observations P. Both old and new cells remain
 available in larger circuits (sec:packing). -/
 def Can (a : Bank F X) (n : ℕ) (P : Bank F X → Prop) :=
@@ -54,6 +53,4 @@ lemma seq (h : Can a m P) (k : ∀ b, a ≤ b → P b → Can b n Q) : Can a (m+
   · exact f z (Bank.joined u ((Bank.left ..).trans v)) ((Bank.right ..).trans v)
 
 end Can
-#print axioms Can.larger
-#print axioms Can.seq
 end MIPStar.GapFormal.ScalePrice.Circuit

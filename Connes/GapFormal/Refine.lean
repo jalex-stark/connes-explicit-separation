@@ -96,7 +96,4 @@ lemma right_change (R : Refined N f (rightLaw G)) (hm : ∀ x, 0 ≤ M x) :
   intro x y
   simpa only [pair_sub_r, pair_mix_r] using pair_le_r ψ (hm x) (R.change x)
 
-#print axioms refine_branch
-#print axioms left_change
-#print axioms right_change
 end MIPStar.GapFormal

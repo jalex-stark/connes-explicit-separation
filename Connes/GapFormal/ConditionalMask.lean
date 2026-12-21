@@ -69,7 +69,5 @@ lemma reconstruct (f : B → A → ℝ) :
   · intro b _ e; simp [Ne.symm e]
   · simp
 
-#print axioms key_law
-#print axioms reconstruct
 end Channel
 end MIPStar.GapFormal.ScalePrice

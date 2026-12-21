@@ -23,7 +23,6 @@ local notation "Dirs" => (Draw.uniform (V F × F))
 local notation "Par" => (Draw.uniform F)
 local notation "All" => (Draw.uniform (Point E))
 
-
 /-- Coordinates to apply the Scan comparison. Only the projection onto V is measured
 (sec:intermediate). -/
 structure Chart (F E Z : Type) where
@@ -74,7 +73,5 @@ lemma incidence (g : Point E → Line E → ℝ) :
   simp only [geometry,Draw.map_E,proj,Equiv.apply_symm_apply]
   exact (dir_avg (Z:=Z) (fun d => g (c.linear.symm x) (c.prompt x.1 d))).symm
 
-#print axioms proj_avg
-#print axioms incidence
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

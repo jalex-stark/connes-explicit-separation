@@ -98,8 +98,6 @@ theorem choose : ∃ B V, Choice S T B V := by
     (cont_payoff S T).continuousOn
   exact ⟨B,W,g.1.1,g.1.2,g.2,fun Y p q U v => m (a := (Y,U)) ⟨⟨p,q⟩,v⟩⟩
 
-#print axioms choose
-#print axioms payoff_scale
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

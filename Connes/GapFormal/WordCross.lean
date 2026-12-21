@@ -67,6 +67,5 @@ theorem word_cross (p : 0 ≤ X) :
     rw [Finset.mul_sum,← sum_add_distrib]
     exact sum_le_sum fun a _ => ih _ _
 
-#print axioms word_cross
 end Grove
 end MIPStar.GapFormal.ScalePrice

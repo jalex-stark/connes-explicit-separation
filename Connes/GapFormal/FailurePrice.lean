@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -58,6 +57,5 @@ theorem price [CharP F 2] (q : Fintype.card F = 2^18)
     (paid_average v M N m n a b) (failure_price v m n) (charge_price v M N m n u)
     (energy_price v M N m n))
 
-#print axioms price
 end Grove
 end MIPStar.GapFormal.ScalePrice

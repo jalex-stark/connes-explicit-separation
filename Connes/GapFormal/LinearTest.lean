@@ -62,6 +62,4 @@ theorem UnitCost.transition (h : UnitCost G k t) (ht : G.total ≠ 0)
       (fun x u => row i (e u) z x) (fun y v => col i (f v) z y)
       (fun _ _ => ep _ _) (fun _ _ => fp _ _) (fun _ => et _) (fun _ => ft _)
 
-#print axioms valueAt_eq
-#print axioms UnitCost.transition
 end MIPStar.GapFormal.ScalePrice

@@ -77,8 +77,6 @@ lemma correction_shift (s : ℝ) (b : 0 ≤ T+s • Y) :
   simpa only [readings,correction,saved,Draw.add,Draw.sub,Draw.scale,Draw.const] using
     readings_mono S h
 
-#print axioms correction_le
-#print axioms correction_shift
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

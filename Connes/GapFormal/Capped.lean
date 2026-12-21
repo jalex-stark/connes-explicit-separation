@@ -106,7 +106,4 @@ theorem capped_table [Nonempty X] [Nonempty Y] {s b : ℝ} (ht : G.total ≠ 0)
     x.trans_le (c.question_card n q), y.trans_le (e.question_card n q),
     u.trans (Fintype.card_fin _),v.trans (Fintype.card_fin _)⟩
 
-#print axioms capped_mirrors
-#print axioms capped_bound
-#print axioms capped_table
 end MIPStar.GapFormal.Signal

@@ -60,6 +60,4 @@ theorem with_independent (h : r.Valid t q η) (hc : separationPrice ∈ Set.rang
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right h.ind (m.independent.nn fun _ => d_nn S _ _))) _
 
-#print axioms ledger_eq
-#print axioms with_independent
 end MIPStar.GapFormal.ScalePrice.Menu

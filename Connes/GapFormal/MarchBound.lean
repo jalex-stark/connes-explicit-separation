@@ -48,5 +48,4 @@ theorem joint (h : Apart J M) (g : Apart X M)
   unfold price
   exact le_of_eq (by ring)
 
-#print axioms joint
 end MIPStar.GapFormal.ScalePrice.Travel

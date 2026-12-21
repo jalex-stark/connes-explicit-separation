@@ -73,8 +73,4 @@ def bundle (d : Prism.Design F) (s : Fin 12 ↪ F) : Codes.Bundle F where
   rational := d.rational.product (FiniteOdds.uniform Nine)
   hash t i := compress q π (d.R t.1 i) (nine q t.2)
 
-#print axioms Masks.mean
-#print axioms Masks.both
-#print axioms masks
-#print axioms bundle
 end MIPStar.GapFormal.ScalePrice.Hash

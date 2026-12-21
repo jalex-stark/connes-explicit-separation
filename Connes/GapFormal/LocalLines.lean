@@ -41,8 +41,4 @@ theorem rationalBatch : FiniteOdds (b.geometry s).batches :=
 def Recovers [DecidableEq F] : Prop := (b.geometry s).Decodes ok (reading s)
 
 end Bundle
-#print axioms Bundle.geometry
-#print axioms Bundle.rationalLines
-#print axioms Bundle.rationalBatch
-#print axioms Bundle.Recovers
 end MIPStar.GapFormal.ScalePrice.Codes

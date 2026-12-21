@@ -46,7 +46,4 @@ lemma full_bits [Algebra (ZMod 2) F] (e : First.Frame F) : (bits e).Full :=
   (unpacked (bits e).has).seen.view
 
 end Input
-#print axioms Input.Full.prod
-#print axioms Input.Full.vec
-#print axioms Input.full_bits
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -68,7 +68,5 @@ theorem compression (a : A) :
   exact sub_le_sub h le_rfl
 
 end Player
-#print axioms compress_order
-#print axioms Player.compression
 end Grove
 end MIPStar.GapFormal.ScalePrice

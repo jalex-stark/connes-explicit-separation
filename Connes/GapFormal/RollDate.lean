@@ -63,7 +63,5 @@ theorem rare :
     split <;> norm_num
   simp [lostHigh,k,Draw.const]
 
-#print axioms short
-#print axioms rare
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

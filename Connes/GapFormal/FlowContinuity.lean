@@ -59,8 +59,6 @@ lemma spectral_cont {D : Set (Op ι)} {f : ℝ → ℝ} (h : Continuous f)
       (fun X e => (p X e).posSemidef.isHermitian) h.continuousOn
   exact cont_trace.comp_continuousOn k
 
-#print axioms spectral_eq
-#print axioms spectral_cont
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

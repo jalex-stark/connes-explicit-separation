@@ -71,7 +71,5 @@ theorem centered_along (f : Point F → ι → ℂ) :
   rw [le_div_iff₀ (by norm_num [W.s₀])]
   linarith only [a]
 
-#print axioms vector_along
-#print axioms centered_along
 end Grove
 end MIPStar.GapFormal.ScalePrice

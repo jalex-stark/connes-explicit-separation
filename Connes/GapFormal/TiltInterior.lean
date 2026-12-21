@@ -52,6 +52,4 @@ theorem interior (w : Coupled p q μ s) (C : ι → ℂ) :
 
 end Shift
 
-#print axioms Shift.product
-#print axioms Shift.interior
 end MIPStar.GapFormal.Moving

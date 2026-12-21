@@ -25,7 +25,6 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 
-
 variable (U : Op ι)
 
 /-- The pairing of a matrix with its contractive compression is at most its squared norm
@@ -61,7 +60,6 @@ theorem clip_bound :
   rw [excess_dot e d] at k
   exact sub_nonneg.mp k
 
-#print axioms clip_bound
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

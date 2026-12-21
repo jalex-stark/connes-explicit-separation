@@ -71,7 +71,4 @@ theorem forward_frame (V : Matrix κ ι ℂ) {Q : Op κ} (hq : Orth Q)
   simp only [Matrix.mul_assoc]
   exact proj_left hq _
 
-#print axioms aligned_loss
-#print axioms frame_lip
-#print axioms forward_frame
 end MIPStar.GapFormal.HS

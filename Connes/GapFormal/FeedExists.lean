@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 set_option maxRecDepth 2048
 variable {F K : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
     [Field K] [Fintype K]
@@ -39,6 +38,4 @@ theorem exists_front : ∃ (F K : Type) (_ : Field F) (_ : Fintype F)
     inferInstance,inferInstance,equip ?_ (Classical.choice h)⟩
   rw [← Nat.card_eq_fintype_card,GaloisField.card _ _ (by decide)]
 
-#print axioms equip
-#print axioms exists_front
 end MIPStar.GapFormal.ScalePrice.Feed

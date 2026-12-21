@@ -54,5 +54,4 @@ theorem recover (h : Apart J D) (g : Apart X D) (hm : Apart J M) (gm : Apart X M
   unfold bill copy
   exact le_of_eq (by ring)
 
-#print axioms recover
 end MIPStar.GapFormal.ScalePrice.Travel

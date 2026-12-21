@@ -66,8 +66,4 @@ def record (l : Outcome F) : Record F := SumTest.restrict E p (reading s l)
 function (sec:directions). -/
 def Capacity : Prop := ∀ v : Record F, ∃ l : Label F, record s E p (some l) = v
 
-#print axioms predicts
-#print axioms accurate
-#print axioms bound
-#print axioms Capacity
 end MIPStar.GapFormal.ScalePrice.Codes

@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 /-- Higher insertion multiplier used with raw line reports (sec:cairn). -/
 def big : ℝ := 165/100
 /-- Adjusted energy coefficient for the raw comparison (sec:cairn). -/
@@ -55,8 +54,6 @@ theorem billExists_max (η : ℝ) :
     ∃ T ∈ domain ι, IsMaxOn (billObjective S P η) (domain ι) T :=
   domain_compact.exists_isMaxOn ⟨0,domain_zero⟩ (billCont_objective S P η)
 
-#print axioms billExists_max
-
 /-- Quadratic error coefficient for a raw insertion (sec:cairn). -/
 def billRemainderCost := θ*radius ι*sqF Y + tr (P*(Y*Y))/2 + θ*billCE*energy S Y + big/2*sqF Y
 
@@ -81,8 +78,6 @@ def billSufficient (P : Op ι) : Prop :=
   ∀ {T B : Op ι} {V : Action F ι} (a : 0 ≤ T), Choice S T B V → 0 < payoff S T B V →
     θ*tr ((1-T)*(B*B)) ≤ tr (P*(Flow.slack T*(B*B))) -
       big*energyPair S T (B*B) + big*saved S a (B*B)
-
-#print axioms billPotential_shift
 
 end Raw
 end Grove

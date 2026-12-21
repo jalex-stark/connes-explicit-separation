@@ -23,7 +23,6 @@ variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 variable {X : Op ι} (p : 0 ≤ X) (g : tr X = 1)
 
 include p g in
@@ -58,8 +57,6 @@ theorem scored (s : Moment S f) : Flow.Scored m := by
   have z := lower m p g k (by linarith only [b] : 1/2 ≤ 1-t) (by linarith only [a]) c
   exact (rate a b.le).trans (add_le_add d (mul_le_mul_of_nonneg_left z v.le))
 
-#print axioms lower
-#print axioms scored
 end Score
 end Grove
 end MIPStar.GapFormal.ScalePrice

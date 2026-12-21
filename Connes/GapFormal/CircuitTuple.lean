@@ -50,6 +50,4 @@ lemma Has.snd {w : X → A × B} (h : (l.prod r).Has a w) :
 lemma Has.mono (h : l.Has a u) (k : a ≤ b) : l.Has b u := le_trans h k
 
 end Input
-#print axioms Input.prod
-#print axioms Input.Has.fst
 end MIPStar.GapFormal.ScalePrice.Circuit

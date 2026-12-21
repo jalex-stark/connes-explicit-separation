@@ -61,5 +61,4 @@ theorem correlation : Correlation G₁ (1-passRate) := by
   rw [sqrt_mul w,sqrt_mul w,mul_mul_mul_comm,mul_self_sqrt w,← mul_assoc] at k
   exact k
 
-#print axioms correlation
 end MIPStar.GapFormal.ScalePrice.First.Slot

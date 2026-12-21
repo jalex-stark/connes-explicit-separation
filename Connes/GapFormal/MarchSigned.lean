@@ -73,6 +73,4 @@ lemma penalty_le (b : B) (k : V) :
   · exact sq_nonnegative _
   exact le_rfl
 
-#print axioms signed_contract
-#print axioms penalty_le
 end MIPStar.GapFormal.ScalePrice.Travel

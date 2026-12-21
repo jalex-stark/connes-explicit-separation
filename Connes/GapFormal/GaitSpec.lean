@@ -44,6 +44,4 @@ lemma block_sum (q : Q) (s : V) :
     L.kern q s = L.cut 0 (L.head 0 q) s + L.cut 1 (L.head 1 q) s + L.cut 2 (L.head 2 q) s := by
   rw [← L.localize,← L.localize,← L.localize,← map_add,← map_add,L.split]
 
-#print axioms coupling
-#print axioms block_sum
 end MIPStar.GapFormal.ScalePrice.Sampler

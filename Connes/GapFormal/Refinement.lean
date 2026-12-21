@@ -70,5 +70,4 @@ theorem refinement [Nonempty A] [Fintype Y] [Fintype J] (price : J → Penalty)
     rw [← Matrix.mul_sub,gram_comp L.iso,gramP]
     exact image_cost Q (.inl x) (.inr y) (R x) k hl hf
 
-#print axioms refinement
 end MIPStar.GapFormal.Image

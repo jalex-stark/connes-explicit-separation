@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -65,6 +64,5 @@ theorem charge_price (bound : mBar v e M N + Fee.d*cBar v e M N + credit*vBar v 
   rw [charged,Bill.total]
   linarith only [a,b,u,remainder_price v M N m n]
 
-#print axioms charge_price
 end Grove
 end MIPStar.GapFormal.ScalePrice

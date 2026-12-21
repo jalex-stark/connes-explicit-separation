@@ -50,6 +50,4 @@ lemma reverse_vec : reverse (Enlarge.vec l r' u) = Enlarge.vec r' l (reverse u) 
   rcases j with ⟨j,k⟩
   simp [kroneckerMap_apply,mul_comm]
 
-#print axioms same_event
-#print axioms reverse_vec
 end MIPStar.GapFormal.ScalePrice.First.Arc

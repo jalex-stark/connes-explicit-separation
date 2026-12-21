@@ -75,7 +75,4 @@ lemma individual (l : Wide.Outcome F) : Individual 459 (read l) := by
   simp_rw [← h]
   exact (label l).prop d x
 
-#print axioms legal
-#print axioms correct
-#print axioms individual
 end MIPStar.GapFormal.ScalePrice.First

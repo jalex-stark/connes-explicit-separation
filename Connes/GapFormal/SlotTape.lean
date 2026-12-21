@@ -60,6 +60,4 @@ theorem tape (f : Private F → ℝ) :
   refine Draw.cong _ fun m => ?_
   exact (dummy m (fun b => f (arrange (castMode d a m,t,b)))).symm
 
-#print axioms dummy
-#print axioms tape
 end MIPStar.GapFormal.ScalePrice.First.Slot

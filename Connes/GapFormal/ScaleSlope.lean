@@ -69,6 +69,4 @@ theorem slope_nn (x : ℝ) (hl : 0 ≤ x) (hr : x ≤ 1) :
   · exact slope_nn_l x hl h
   · exact slope_nn_r x h hr
 
-#print axioms slope_nn
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

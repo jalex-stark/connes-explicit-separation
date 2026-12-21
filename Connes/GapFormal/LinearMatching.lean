@@ -76,6 +76,4 @@ theorem UnitCost.matching (hw : UnitCost G k t) (ht : G.total ≠ 0) (hn : 0 ≤
   exact h.trans (mul_le_mul_of_nonneg_left
     (tangent_flags ψ M N ht hψ l hL hR mp np hM hN hp hm) hn)
 
-#print axioms regroup
-#print axioms UnitCost.matching
 end MIPStar.GapFormal.ScalePrice

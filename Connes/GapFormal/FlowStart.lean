@@ -14,14 +14,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- Width of the lower quadratic branch is positive (sec:inspect). -/
 lemma side_pos : 0 < sideFee := by norm_num [sideFee,z,lam]
@@ -66,7 +64,6 @@ lemma retained_le (x : ℝ) : Penalty.retained (1-x) ≤ cash x := by
   · next g => rw [max_eq_right (by linarith : keep-x ≤ 0)]; norm_num
   · next g => rw [max_eq_left (by linarith : 0 ≤ keep-x),Penalty.high]; exact le_of_eq (by ring)
 
-#print axioms retained_le
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

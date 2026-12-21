@@ -34,6 +34,5 @@ theorem two_squares {X : Op ι} (h : 0 ≤ X) (U V : Op ι) :
     h.posSemidef.isHermitian.eq]
   noncomm_ring
 
-#print axioms two_squares
 end Grove
 end MIPStar.GapFormal.ScalePrice

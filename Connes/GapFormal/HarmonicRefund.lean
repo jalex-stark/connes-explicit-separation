@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- Compute the reduction in effort using the Sylvester equation (eq:embedded). -/
 lemma refund_eq (k : Exact Q (eig a)) {M : Op ι} (p : 0 ≤ M) :
     refund X M (reduce a Q M) = tr (X*M*X*reduce a Q M) := by
@@ -59,8 +58,6 @@ lemma common_upper [Nonempty F] (S : Scan F ι) (k : Exact Q (eig a)) :
   simp only [effort_eq _ _ _ a.posSemidef.isHermitian.eq,embedded a Q k (mean_pos _ _ _),
     L_pair,Grid.draw,Grid.sum]
 
-#print axioms embedded
-#print axioms common_upper
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

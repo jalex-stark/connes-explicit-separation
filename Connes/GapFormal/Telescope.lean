@@ -61,5 +61,4 @@ theorem telescope {G : Game X Y A B} {ρ δ a : ℝ} (ht : G.total ≠ 0)
       potential G ψ (eraseL G i (firstFlag G l M)) N)
     linarith only [h₁, h₂]
 
-#print axioms telescope
 end MIPStar.GapFormal

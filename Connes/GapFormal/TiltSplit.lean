@@ -83,7 +83,4 @@ theorem shift_cross (op : Opposite L R) (C : ι → ℂ) :
 
 end Shift
 
-#print axioms Family.four_parts
-#print axioms Shift.charge
-#print axioms Shift.shift_cross
 end MIPStar.GapFormal.Moving

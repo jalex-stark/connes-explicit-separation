@@ -81,7 +81,5 @@ theorem active :
   linarith only [e,k,b]
 
 end Cloud
-#print axioms Cloud.weighted_inner
-#print axioms Cloud.active
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -40,6 +40,4 @@ lemma actual_ask (v : Vault F) : (one d i).ask v = ask d i (seed v) := by
 lemma question (s : Board F) (j : J) : (plan d i).ask s j = ask d i (seed (s j)) :=
   actual_ask d i _
 
-#print axioms actual_ask
-#print axioms question
 end MIPStar.GapFormal.ScalePrice.Feed

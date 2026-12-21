@@ -63,7 +63,5 @@ theorem hidden (q : Fintype.card F = 2^18)
     (Pts).E (fun z => if Degree 68 (slice r e c d p w l j z) then 1 else 0) ≤ 9/1000 :=
   rare_drop q _ (prev_degree j r e c d p w l) h
 
-#print axioms degree
-#print axioms hidden
 end Stage
 end MIPStar.GapFormal.ScalePrice.First

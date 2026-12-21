@@ -47,6 +47,4 @@ lemma separation {r s : F → F[X]} (hr : Bounds d r) (hs : Bounds d s) (y : F) 
     rw [mul_one]
     exact far (hr y) (hs y) h
 
-#print axioms far
-#print axioms separation
 end MIPStar.GapFormal.ScalePrice.Plane

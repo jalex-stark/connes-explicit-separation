@@ -43,6 +43,4 @@ lemma fields [Fintype I] {z : X → I → F} (h : ∀ i, Seen a (fun x => z x i)
 lemma bank (a : Bank F X) : View a a.val := fields (Seen.read a)
 
 end View
-#print axioms View.array
-#print axioms View.bank
 end MIPStar.GapFormal.ScalePrice.Circuit

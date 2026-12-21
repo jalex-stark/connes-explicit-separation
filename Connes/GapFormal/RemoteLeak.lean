@@ -54,7 +54,5 @@ lemma direct (v : F → ι → ℂ) (h : ∀ d, Q.E d *ᵥ v d = v d) :
     · simp
   exact (sum_congr rfl fun d _ => congrArg BridgeJoin.sq (e d).symm).trans (resolve Q _)
 
-#print axioms erase
-#print axioms direct
 end Leakage
 end MIPStar.GapFormal.ScalePrice

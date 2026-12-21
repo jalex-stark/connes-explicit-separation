@@ -49,6 +49,4 @@ lemma poly (p : 0 ≤ y) (h : y ≤ x) (q : 0 < x) :
   rw [← e]
   linear_combination x^20 / 592 * a
 
-#print axioms factor
-#print axioms poly
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

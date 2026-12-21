@@ -61,6 +61,4 @@ theorem second_fluctuation (ht : G.total ≠ 0) (d : X → Y → ℝ)
   · simpa only [← sq, f] using single G ht i (fun x y => d x y ^ 2)
   · exact fun j _ h => off_diag G ht i j h d hd
 
-#print axioms zero_fluctuation
-#print axioms second_fluctuation
 end MIPStar.GapFormal.Signal

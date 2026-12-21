@@ -22,7 +22,6 @@ variable [Fintype O] [DecidableEq X] [DecidableEq Y] [DecidableEq ι] [Decidable
   (L : Letters.Lifted h S e) (R : Letters.Lifted k T f) (v : ι × κ → ℂ)
   {δ r : ℝ}
 
-
 /-- Counting rather than probability measure on positions leaves the two charges independent of
 the number of sites (eq:quadratic). -/
 theorem positions [Nonempty A] [Nonempty B] (g : Free G) (ht : G.total ≠ 0)
@@ -47,5 +46,4 @@ theorem positions [Nonempty A] [Nonempty B] (g : Free G) (ht : G.total ≠ 0)
   · rw [← pair_sub_r]
     exact pair_le_r v (mix_nn p.pos S s) m.change
 
-#print axioms positions
 end MIPStar.GapFormal.Power

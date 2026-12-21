@@ -92,8 +92,6 @@ omit [Nonempty F] in
 lemma letter_orth (x : Point F) (l : Line F) (i : F) : Orth (letter S x l i) :=
   orth (S.P x l) i
 
-#print axioms tr_agg
-#print axioms agg_letter
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

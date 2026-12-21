@@ -70,7 +70,4 @@ lemma paid_modes :
   refine (retain _ (fun _ _ => Draw.nn _ fun _ => Draw.nn _ fun _ => err_nn ..)).trans_eq ?_
   exact Draw.cong _ fun _ => Draw.flip ..
 
-#print axioms fee_at
-#print axioms test_back
-#print axioms paid_modes
 end MIPStar.GapFormal.ScalePrice.First.Slot

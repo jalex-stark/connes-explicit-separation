@@ -76,7 +76,5 @@ theorem future_cap (h : X ≤ 1) (g : Y ≤ 1) :
     (pair_le_l v ((rep_mono S j (geo_bound S h)).trans (rep_le ..)) n.W_pos)
     (pair_le_r v m.W_pos ((rep_mono R j (geo_bound R g)).trans (rep_le ..)))) (by norm_num)
 
-#print axioms future_step
-#print axioms future_cap
 end Grove
 end MIPStar.GapFormal.ScalePrice

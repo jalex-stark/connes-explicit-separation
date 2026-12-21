@@ -12,7 +12,6 @@ variable {F A I : Type} [Field F] [Fintype F]
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- The raw point space with 153 field coordinates (sec:directions). -/
 abbrev V (F : Type) := Fin 153 → F
 /-- Coefficient vectors for degree at most 459 (sec:directions). -/
@@ -115,8 +114,5 @@ lemma nearest_line (w : V F × V F) (g : F → F) (h : Degree 459 g) :
   have i : g = fun t => readAt t r := funext fun t => (e t).symm
   rw [i,word_err]
   exact sub_le_sub_left (agrees_le (Par) readAt (f ∘ run w) r) _
-
-#print axioms err_var
-#print axioms nearest_line
 
 end MIPStar.GapFormal.ScalePrice.Wide

@@ -67,6 +67,4 @@ lemma preserve_e (h : Stable f L) (q : Q) (u : V) :
   rw [Matrix.smul_mul,Matrix.mul_smul]
   exact congrArg (_ • ·) (preserve p f L h q k).eq
 
-#print axioms preserve
-#print axioms preserve_e
 end MIPStar.GapFormal.ScalePrice.Bell

@@ -53,6 +53,4 @@ theorem terminal_cap {p v C s : ℝ} (hs : 0 < s) (hsv : s ≤ p) (hp : p ≤ 1)
   · exact (Real.sqrt_nonneg _).trans h₁
   · exact (Real.sq_sqrt hs.le).symm.le.trans (pow_le_pow_left₀ (Real.sqrt_nonneg _) h₁ 2)
 
-#print axioms terminal_score
-#print axioms terminal_cap
 end MIPStar.GapFormal.Affine

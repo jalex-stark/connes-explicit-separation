@@ -56,5 +56,4 @@ theorem UnitCost.mask (h : UnitCost H k t) (ht : H.total ≠ 0)
   rw [expect_finite H Tᶜ (fun i z => scoreAt G S k T i (fixAt T b z))]
   exact sum_congr rfl fun i e => (fixed_payment G S k T b α β H he i (mem_compl.mp e)).symm
 
-#print axioms UnitCost.mask
 end MIPStar.GapFormal.ScalePrice

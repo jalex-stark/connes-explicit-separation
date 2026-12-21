@@ -51,6 +51,4 @@ theorem contract (h : (SharedLaw).E (conditional d f) = 0) :
   exact Draw.mono _ fun s => private_pass _ (fun v => f (showTo d s v))
     (mask d) (cost d f) _ (mask_E d) (variable_part d f s)
 
-#print axioms mask_E
-#print axioms contract
 end MIPStar.GapFormal.ScalePrice.First.Slot

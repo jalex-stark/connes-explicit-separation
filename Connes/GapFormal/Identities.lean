@@ -73,6 +73,4 @@ theorem same_sign {ι A B : Type} [Fintype ι] [DecidableEq ι] [Fintype A] [Fin
     exact smul_ne_zero (sub_ne_zero.mpr hn) h ((sub_smul _ _ _).trans (sub_eq_zero.mpr he))
   cases p <;> cases q <;> first | rfl | norm_num [sgn] at hv
 
-#print axioms twist
-#print axioms same_sign
 end MIPStar.GapFormal.Square

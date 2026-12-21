@@ -24,7 +24,6 @@ scoped instance sum_size (X Y : Type) [Nontrivial Y] : Nontrivial (X ⊕ Y) := b
   obtain ⟨x,y,h⟩ := exists_pair_ne Y
   exact ⟨Sum.inr x,Sum.inr y,fun k => h (Sum.inr.inj k)⟩
 
-
 /-- Sorted padded law for a single observation (sec:directions). -/
 def profile (i : ι) := down (left B (p.map (φ i)).w)
 /-- Mean sorted observation law (sec:directions). -/
@@ -59,8 +58,6 @@ lemma deputy {d : ℝ} (h : HS.Collision q φ d) :
   exact (mul_le_mul_of_nonneg_right (sub_le_sub_left (h a b (ranked p.w)) _)
     (show 0 ≤ second p from p.pos _)).trans u
 
-#print axioms leader
-#print axioms deputy
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

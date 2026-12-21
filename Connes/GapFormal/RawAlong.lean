@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
@@ -80,9 +79,6 @@ theorem line_motion :
   refine (Lns).mono fun w => ?_
   rw [Stack.flip_sub,along,← mean_diff]
   exact Draw.jensen _ _
-
-#print axioms point_motion
-#print axioms line_motion
 
 end Slots
 end Raw

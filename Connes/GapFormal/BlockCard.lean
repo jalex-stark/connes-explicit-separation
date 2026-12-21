@@ -58,7 +58,6 @@ lemma A_cap : A₀ S H ≤ 2*D₀ S H := by
   rw [Draw.scale,delta_average h S] at e
   exact e
 
-#print axioms A_cap
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

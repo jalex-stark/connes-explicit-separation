@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable [Fintype F] (u v : F → F[X])
     (hu : ∀ y, (u y).natDegree ≤ n) (hv : ∀ x, (v x).natDegree ≤ m)
     (e : ∀ x y, (u y).eval x = (v x).eval y)
@@ -42,5 +41,4 @@ theorem common (hn : n < Fintype.card F) (hm : m < Fintype.card F) :
   intro x
   rw [← swap_eval,glue_col u v hv e E,e]
 
-#print axioms common
 end MIPStar.GapFormal.ScalePrice.Plane

@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 variable {x y r : ℝ}
 
 /-- Clipped gain after the higher raw deficit price (sec:reuse). -/
@@ -53,7 +52,6 @@ lemma billCash_pos (h : 0 ≤ x) : 0 ≤ billCash x := by
     norm_num [billFee,big,θ,keep,Penalty.mid,Penalty.baseFee,z]).trans m)
   exact mul_le_mul_of_nonneg_left (by gcongr; linarith) billFee_pos.le
 
-#print axioms billCash_pos
 /-- Evaluate a lower bound for the raw gain at zero (sec:reuse). -/
 lemma billCash_zero : billHigh 1 ≤ billCash 0 := by
   have e := billCash_low (x := 0) (by norm_num)
@@ -93,7 +91,6 @@ lemma billTurn_cash (a : 0 ≤ turnAt x) (h : x ≤ 165/100) :
     norm_num
     exact turn_high h
 
-#print axioms billTurn_cash
 /-- Verify the adjusted return inequality on the left (sec:reuse). -/
 lemma billReturn_left (a : x ≤ 1) :
     Flow.cubic x ≤ spend*Flow.first x^3+decay*billCash (Flow.second x) := by
@@ -122,8 +119,6 @@ theorem billReturn_scalar (x : ℝ) :
   rcases le_total x 1 with h|h
   · exact billReturn_left h
   · exact (billReturn_right h).trans (le_add_of_nonneg_left p)
-
-#print axioms billReturn_scalar
 
 end Raw
 end Grove

@@ -37,6 +37,4 @@ theorem Stage.terminal (input : Stage m v) (hv : 0 ≤ v) (hu : v ≤ 0.000317)
   exact side_finish L.rows L.cols (terminalTrial old W) (by norm_num)
     (Square.last_mirrors W old hm) (terminal_prices old W hn hq hv hu cap)
 
-#print axioms Stage.closed
-#print axioms Stage.terminal
 end MIPStar.GapFormal

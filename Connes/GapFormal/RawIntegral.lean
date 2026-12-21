@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Ramp BridgeLift Block
 variable [Field F] (S : Scan F ι) {X : Op ι} (h : 0 ≤ X)
 local notation "Pts" => (Draw.uniform (Point F))
@@ -71,8 +70,6 @@ theorem integrated {K : Op ι} (p : 0 ≤ K) (s : Raw.Static S ((3/2:ℝ) • K)
   unfold Paid
   linarith only [d,j a Q b,c,v,r]
 
-#print axioms averaged
-#print axioms integrated
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

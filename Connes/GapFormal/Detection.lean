@@ -36,8 +36,6 @@ structure Detection (t : Tariff) (e : Ledger) (N δ : ℝ) where
   transcript : e.Transcript t R E
   success : f.localMass p ≤ (2*R+√(t.TB*e.B))^2
 
-
-
 /-- Combine the actual events before using the independent-law variance (sec:reuse). -/
 theorem Detection.bound {t : Tariff} {e : Ledger} {N δ q η : ℝ} {r : Reserve}
     (d : Detection t e N δ) (h : r.Valid t q η) :
@@ -52,5 +50,4 @@ theorem Detection.bound {t : Tariff} {e : Ledger} {N δ q η : ℝ} {r : Reserve
     (div_le_div_of_nonneg_right d.success h.full.price.le)).trans
     (h.measured e d.transcript)) _)
 
-#print axioms Detection.bound
 end MIPStar.GapFormal.ScalePrice

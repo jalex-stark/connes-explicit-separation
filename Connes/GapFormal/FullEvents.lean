@@ -64,7 +64,4 @@ theorem fixes_event {F B : Type} [Fintype F] [Fintype B] [DecidableEq F] [Decida
     mass D K Y (fixes ok (fun l => (a l).1.1) (fun l => (a l).1.2) y y') :=
   frame_event D K Y a _
 
-#print axioms mass_nn
-#print axioms frame_event
-#print axioms fixes_event
 end MIPStar.GapFormal.HS

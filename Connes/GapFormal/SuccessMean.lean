@@ -18,7 +18,6 @@ namespace Stack
 variable {A ι : Type} [Fintype A] [Fintype ι]
   (H K : Stack A ι) (u v : ι → ℂ)
 
-
 /-- Interchanging players preserves the mismatch projection (eq:twosquare). -/
 lemma miss_symm (h : H.Across K) : H.miss K = K.miss H := by
   rw [miss,miss,live,live,h.both,paired,paired]
@@ -68,7 +67,4 @@ theorem mean_success (ha : ∀ i, 0 ≤ a i) (hb : ∀ i, 0 ≤ b i)
   exact (sqrt_le_iff.mp (by linarith only [e,h₁,sqrt_le_sqrt he] :
     √(p.E w) ≤ 2*R+√z)).2
 
-#print axioms Stack.cross
-#print axioms Stack.miss_symm
-#print axioms mean_success
 end MIPStar.GapFormal.ScalePrice

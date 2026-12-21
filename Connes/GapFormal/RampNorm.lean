@@ -68,8 +68,6 @@ lemma norm_nn {f : ℝ → ℝ} (h : ∀ u, 0 ≤ f u) : 0 ≤ Q.normInt f :=
 lemma norm_cong {f g : ℝ → ℝ} (h : ∀ u, f u = g u) : Q.normInt f = Q.normInt g := by
   rw [funext h]
 
-#print axioms norm_draw
-#print axioms norm_mono
 end Grid
 end Ramp
 end Grove

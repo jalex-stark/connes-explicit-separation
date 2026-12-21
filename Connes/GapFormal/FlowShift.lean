@@ -72,9 +72,6 @@ lemma reward_shift (a : T ∈ domain ι) (b : T+s • Y ∈ domain ι) :
   rw [add_sub_cancel_left,Matrix.mul_smul,tr_smul,Block.sq_scale] at h
   linarith only [h]
 
-#print axioms energy_shift
-#print axioms cost_shift
-#print axioms reward_shift
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

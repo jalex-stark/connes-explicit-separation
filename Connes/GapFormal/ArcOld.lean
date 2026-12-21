@@ -56,5 +56,4 @@ theorem old_gap (q : Fintype.card F = 2^18) :
     (fun x => group (P x) (recover r e)) (fun y => group (Q y) (recover r e)) u
   simpa only [GapFormal.loss,pair_avg,event_group,outdated,old] using h
 
-#print axioms old_gap
 end MIPStar.GapFormal.ScalePrice.First.Arc

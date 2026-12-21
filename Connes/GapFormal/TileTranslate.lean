@@ -54,6 +54,4 @@ lemma applied (f : V → ι → ℂ) (x : V) (T : Op ι) :
     walsh P (fun j => T *ᵥ f j) x = T *ᵥ walsh P f x := by
   simp only [walsh,mulVec_sum,mulVec_smul]
 
-#print axioms translation
-#print axioms applied
 end MIPStar.GapFormal.ScalePrice.Tile

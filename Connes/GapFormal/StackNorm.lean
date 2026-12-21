@@ -83,7 +83,4 @@ theorem midpoint (h : H.Across K) :
   exact sqrt_le_sqrt ((le_div_iff₀' (by norm_num : (0:ℝ)<2)).mpr (h.dualtest u v))
 
 end Stack
-#print axioms Stack.size_add
-#print axioms Stack.delta_self
-#print axioms Stack.midpoint
 end MIPStar.GapFormal.ScalePrice

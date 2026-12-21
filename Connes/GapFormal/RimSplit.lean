@@ -14,7 +14,6 @@ local notation "U" => Draw.uniform
 open Connes.Dinur.BridgeFourier (phase phase_zero phase_one phase_sum
   phase_sub bsign exists_coordinate)
 
-
 namespace Split
 variable {I J : Type} (b : Basis (I ⊕ J) F V) (d : I → F)
 
@@ -77,6 +76,4 @@ lemma symmetry (x y : V) : top b d x (low b y) = top b d y (low b x) := by
   exact DFunLike.congr_fun (DFunLike.congr_fun h x) y
 
 end Split
-#print axioms Split.kills
-#print axioms Split.symmetry
 end MIPStar.GapFormal.ScalePrice.Incidence

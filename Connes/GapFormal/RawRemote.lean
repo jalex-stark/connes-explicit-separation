@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -93,9 +92,6 @@ theorem moving_cost (T : A → Op ι) :
   refine ((a.scale (by positivity : 0 ≤ 1+ratio)).plus
     (b.scale (by positivity : 0 ≤ ratio*√err))).cover (fun a => var_nn _ _) ?_
   exact fun a => Cloud.line_cost _ _ s _
-
-#print axioms remote_total
-#print axioms moving_cost
 
 end Raw
 end Grove

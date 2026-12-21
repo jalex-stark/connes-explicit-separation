@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Matrix
 open scoped Kronecker
@@ -59,6 +58,4 @@ theorem finite (q : Fintype.card F = 2^18) : (game r e c d).qValue ≤ 1-1/14500
   pvm_bound _ (by rw [total]; norm_num) (by norm_num)
     (fun u M N => lower r e c d u M N q)
 
-#print axioms pvm_bound
-#print axioms finite
 end MIPStar.GapFormal.ScalePrice.First.Slot

@@ -81,7 +81,6 @@ theorem split_delta (H : Op ι) : delta H E D =
   simp only [Matrix.mul_assoc]
   abel
 
-#print axioms split_delta
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -69,7 +69,5 @@ theorem cross_bound (p : 0 ≤ X) (q : 0 ≤ Y) :
   unfold discrim at a
   linarith only [a]
 
-#print axioms distance_nn
-#print axioms cross_bound
 end Grove
 end MIPStar.GapFormal.ScalePrice

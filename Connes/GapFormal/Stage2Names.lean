@@ -63,6 +63,4 @@ theorem available : ∃ (K : Type) (_ : Field K) (_ : Fintype K), Nonempty (Name
   rw [← Nat.card_eq_fintype_card,GaloisField.card _ _ (by decide)]
   norm_num
 
-#print axioms names
-#print axioms available
 end MIPStar.GapFormal.ScalePrice.Second

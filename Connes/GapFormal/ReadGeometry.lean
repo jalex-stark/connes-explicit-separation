@@ -85,7 +85,4 @@ theorem batch_le :
 
 end Protocol
 end Wire
-#print axioms Wire.Protocol.point_le
-#print axioms Wire.Protocol.batch_pair
-#print axioms Wire.Protocol.batch_le
 end MIPStar.GapFormal.ScalePrice

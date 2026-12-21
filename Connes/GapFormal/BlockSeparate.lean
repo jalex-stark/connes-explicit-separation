@@ -44,7 +44,6 @@ theorem different (k : Paired a b Q) :
   rw [← add_mul,← div_mul_eq_mul_div]
   exact mul_le_mul_of_nonneg_right (separate (eig_nonneg a i) (eig_nonneg b j)) (sqF_nn _)
 
-#print axioms different
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

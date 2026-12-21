@@ -29,7 +29,6 @@ variable {S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
 local notation "G₁" => (gradient S T B V)
 
-
 /-- Mean trace reward after pinching (eq:split). -/
 def after (S : Scan F ι) (T X : Op ι) := readings S fun P =>
   tr ((1-T)*(pinch P X*pinch P X))
@@ -65,7 +64,6 @@ theorem tests (g : 0 < u₀) :
   simpa only [after,pieces,collision,whole,readings,Draw.sub,Draw.scale,Draw.const]
     using And.intro f e
 
-#print axioms tests
 end Choice
 end Flow
 end Grove

@@ -31,7 +31,6 @@ variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 /-- Average the integrated loss over the sampled prompts (eq:blockloss). -/
 def average := Flow.readings S (fun P => charge Q h P S)
 
@@ -53,7 +52,6 @@ theorem mean_prices (k : Book Q h S) :
   rw [← spill_eq]
   exact ⟨e,f⟩
 
-#print axioms mean_prices
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

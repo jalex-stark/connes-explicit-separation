@@ -34,6 +34,4 @@ theorem Menu.from_estimates (v : m.Valid) (o : m.Rational) (c : Codec widths X D
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (Menu.from_estimates_trial v o c f cmp mirror seen price est)
 
-#print axioms Menu.from_estimates_trial
-#print axioms Menu.from_estimates
 end MIPStar.GapFormal.ScalePrice

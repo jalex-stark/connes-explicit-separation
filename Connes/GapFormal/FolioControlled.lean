@@ -57,7 +57,4 @@ lemma sign_x (a : Q × V) (k : V) :
   simp only [controlled]
   rw [← Matrix.mul_assoc,← (preserve p f L h a.1 k).eq,Matrix.mul_assoc,e,Matrix.mul_smul]
 
-#print axioms controlled
-#print axioms selected
-#print axioms sign_x
 end MIPStar.GapFormal.ScalePrice.Bell

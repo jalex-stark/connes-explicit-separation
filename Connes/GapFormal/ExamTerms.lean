@@ -97,6 +97,4 @@ theorem terminal_eq :
     div_eq_mul_inv,Draw.scale',Draw.add]
 
 end Sampler
-#print axioms Sampler.terms_nn
-#print axioms Sampler.terminal_eq
 end MIPStar.GapFormal.ScalePrice

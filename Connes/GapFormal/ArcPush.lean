@@ -51,6 +51,4 @@ lemma miss_grow :
   rw [← miss_reverse _ P Q]
   exact Enlarge.fail_eq Option.isSome u hp hq
 
-#print axioms predict_grow
-#print axioms miss_grow
 end MIPStar.GapFormal.ScalePrice.First.Arc

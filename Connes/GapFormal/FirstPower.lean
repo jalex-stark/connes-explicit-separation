@@ -65,7 +65,4 @@ lemma accepts [DecidableEq F] (a b : Addr F) (u v : Record F) :
   unfold original powered game
   exact @decide_eq_true_iff _ (Classical.propDecidable _)
 
-#print axioms loss
-#print axioms perfect
-#print axioms accepts
 end MIPStar.GapFormal.ScalePrice.First

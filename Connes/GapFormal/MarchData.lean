@@ -69,5 +69,4 @@ lemma moved_sq {J : Projectors A ι} {D : Projectors B ι} (h : Apart J D) (k : 
   rw [mis_symm v (h.coarsen _ _),← opposite v (h.coarsen _ _).symm]
   exact le_rfl
 
-#print axioms moved_sq
 end MIPStar.GapFormal.ScalePrice.Travel

@@ -60,8 +60,6 @@ lemma tile_comm : tile a b (X*T-T*Y) i j =
   rw [← Matrix.mul_assoc,mul_eig,Matrix.smul_mul,Matrix.smul_mul,← Matrix.mul_assoc _ T Y,
     Matrix.mul_assoc _ Y,eig_mul,Matrix.mul_smul,sub_smul]
 
-#print axioms weighted
-#print axioms tile_comm
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

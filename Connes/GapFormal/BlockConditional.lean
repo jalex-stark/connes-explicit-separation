@@ -58,8 +58,6 @@ lemma cond_lost :
   simp only [sep_mean,Draw.sub,Draw.scale] at g
   exact g
 
-#print axioms cond_bound
-#print axioms cond_lost
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

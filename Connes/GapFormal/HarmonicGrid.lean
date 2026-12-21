@@ -14,7 +14,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Harmonic
 open Fee Bill Flow BridgeLift Ramp
 open scoped Matrix.Norms.L2Operator
@@ -70,7 +69,6 @@ theorem exact_scheme [Fintype I] (s : I → ℝ) : ∃ Q : Scheme, Exact Q s := 
   refine ⟨⟨⟨n,z,w,l,r⟩,c⟩,fun i j => ?_⟩
   exact (m (i,j)).trans (pair_integral p (a i) (a j))
 
-#print axioms exact_scheme
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -58,7 +58,6 @@ theorem fixed_bound :
     Draw.sum,← sum_sub_distrib,Finset.mul_sum]
   exact sum_le_sum fun i _ => sum_le_sum fun j _ => each P p f H c i j
 
-#print axioms fixed_bound
 end Prompt
 end Grove
 end MIPStar.GapFormal.ScalePrice

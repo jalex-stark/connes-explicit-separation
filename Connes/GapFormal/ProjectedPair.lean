@@ -80,8 +80,4 @@ lemma right_mean (S : Refinement N f (rightLaw G) price) :
   funext x y
   simpa only [pair_mix_r,pair_sub_r] using congrArg (fun D => pair ψ (M x) D) (S.mean x)
 
-#print axioms Refinement.left
-#print axioms Refinement.right
-#print axioms left_mean
-#print axioms right_mean
 end MIPStar.GapFormal.Image

@@ -39,8 +39,4 @@ lemma last (i : Incidence.Label) (g : View b (fun y => (v y).1.1)) :
     View b (fun y => (w.G.plane w.p i).offset + (w.G.plane w.p i).joint (v y).1.1) :=
   (View.const _).add (column w i g)
 
-#print axioms tile
-#print axioms fused
-#print axioms column
-#print axioms last
 end MIPStar.GapFormal.ScalePrice.Encoding

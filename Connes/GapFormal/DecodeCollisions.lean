@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- Bound average collision excess using degree and raw collision loss (sec:directions). -/
 lemma d_bound (q : Fintype.card F = 2^18) :
     (1-Grove.h)*(Lns).E (D ρ) ≤ Grove.h*rawLoss ρ := by
@@ -64,9 +63,6 @@ lemma dist_le : jointDist (U ρ) (P ρ) ≤ change ρ := by
     (left (Word F) (localLaw ρ w t).w)) ?_
   rw [left_dist,reverse_dist]
 
-#print axioms d_bound
-#print axioms internal_le
-#print axioms dist_le
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

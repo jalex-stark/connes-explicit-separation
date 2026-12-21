@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -89,9 +88,6 @@ lemma drift_bound : driftSum v M N d m ≤ gapCost v (S₁) (S₂) := by
   · rw [← Draw.sum]
     exact Draw.mono _ fun x => drop m (offset v (S₁) (S₂) x) (fun a => f a x)
 
-#print axioms actual_bad
-#print axioms active_transfer
-#print axioms drift_bound
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -20,7 +20,6 @@ variable {B : Type} [Fintype A] [Fintype B]
 
 variable (ρ : Reports F)
 
-
 /-- Derive the signed rank inequality from the raw tariff threshold (sec:directions). -/
 theorem rank_ineq (h : tariff ρ ≤ fee) :
     1-2*fee ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov (U ρ) (P ρ) := by
@@ -47,7 +46,4 @@ theorem modes (q : Fintype.card F = 2^18) (h : tariff ρ ≤ fee) :
   rw [Draw.sub,Draw.scale,Draw.const]
   linarith only [he]
 
-
-#print axioms rank_ineq
-#print axioms modes
 end MIPStar.GapFormal.ScalePrice.Wide

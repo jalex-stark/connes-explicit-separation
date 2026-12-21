@@ -48,6 +48,4 @@ def plan := copies (one d i) J
 /-- The repeated sampler satisfies the block comparison requirements (sec:packed). -/
 lemma pieces : Bell.Blocks (plan d i) := many _ (blocks _ _ _) _
 
-#print axioms one
-#print axioms pieces
 end MIPStar.GapFormal.ScalePrice.Feed

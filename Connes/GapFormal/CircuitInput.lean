@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 namespace Bank
 variable (a : Bank F X) (f : Y → X)
 
@@ -71,7 +70,4 @@ def free (I : Type) [Fintype I] : Input F (I → F) (Fintype.card I) where
   count := le_rfl
 
 end Input
-#print axioms Legal.pull
-#print axioms View.pull
-#print axioms Input.free
 end MIPStar.GapFormal.ScalePrice.Circuit

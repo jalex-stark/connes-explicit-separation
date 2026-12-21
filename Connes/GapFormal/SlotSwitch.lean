@@ -67,7 +67,4 @@ lemma BB :
   · rw [FF]
     rfl
 
-#print axioms FL
-#print axioms FC
-#print axioms BB
 end MIPStar.GapFormal.ScalePrice.First.Slot

@@ -66,6 +66,4 @@ lemma residue_bound (k u : V) :
   refine (triple _ _ _).trans ?_
   rw [sq_scale,sq_scale,sign_sq,one_mul]
 
-#print axioms rearranged
-#print axioms residue_bound
 end MIPStar.GapFormal.ScalePrice.Travel

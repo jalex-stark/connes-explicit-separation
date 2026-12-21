@@ -32,5 +32,4 @@ lemma accepted (h : active w x y) :
   obtain ⟨m,n,g,j,k⟩ := r
   exact ⟨m,n,g,j,fun u v => (full_iff w x y u v).trans (k u v)⟩
 
-#print axioms accepted
 end MIPStar.GapFormal.ScalePrice.Encoding

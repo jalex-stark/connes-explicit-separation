@@ -41,6 +41,4 @@ lemma separated (hr : Bounds d r) (hs : Bounds d s) :
   rw [rate,← Draw.scale]
   exact (μ).mono (separation hr hs)
 
-#print axioms gap_rate
-#print axioms cross_cost
 end MIPStar.GapFormal.ScalePrice.Plane

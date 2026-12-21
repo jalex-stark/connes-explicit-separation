@@ -52,5 +52,4 @@ theorem uniform :
     mul_le_mul_of_nonneg_right first_price (sqrt_nonneg (e23 L R S v)),
     mul_le_mul_of_nonneg_right first_price (sqrt_nonneg (e21 L R S v))]
 
-#print axioms uniform
 end MIPStar.GapFormal.ScalePrice.Tile

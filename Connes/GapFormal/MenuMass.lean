@@ -104,9 +104,5 @@ theorem avg_game (f : X → X → ℝ) :
     avg (m.game V q hq) f = m.integrate q (fun z => f z.1 z.2) / W.U q := by
   simp only [avg,m.pair,integrate,Fintype.sum_prod_type,div_mul_eq_mul_div,sum_div]
 
-#print axioms expand
-#print axioms left
-#print axioms total
-#print axioms avg_game
 end Menu
 end MIPStar.GapFormal.ScalePrice

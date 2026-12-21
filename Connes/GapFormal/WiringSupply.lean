@@ -45,5 +45,4 @@ lemma supply_seen (l : View a y) (h : View a k) (t : Lookup a m) (u : View a z) 
   exact (g.pair (hash r l h)).map fun _ p q =>
     (((checksum_seen r l).mono p).view.pair q.1.view).pair q.2.view
 
-#print axioms supply_seen
 end MIPStar.GapFormal.ScalePrice.Wiring

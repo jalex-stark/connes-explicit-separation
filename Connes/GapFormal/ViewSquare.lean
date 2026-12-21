@@ -65,7 +65,5 @@ theorem view_square (h : ∀ z a, (R z a)ᴴ = R z a)
   rw [← m_const (S.lines z) (∑ a, (R z a)^2)]
   exact m_mono _ fun w => aligned_cap _ _ (h z) (fun a => k z a z w a)
 
-#print axioms aligned_cap
-#print axioms view_square
 end Channel
 end MIPStar.GapFormal.ScalePrice

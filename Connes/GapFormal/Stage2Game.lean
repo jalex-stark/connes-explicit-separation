@@ -64,7 +64,4 @@ theorem gap [Nonempty Q] [Nonempty I] [DecidableEq K]
     (excessA h)) (excessB h)).trans ?_
   linarith only [joint_tail]
 
-#print axioms free
-#print axioms total
-#print axioms gap
 end MIPStar.GapFormal.ScalePrice.Second

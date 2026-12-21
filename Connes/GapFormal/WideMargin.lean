@@ -22,7 +22,6 @@ variable {B : Type} [Fintype A] [Fintype B]
 def fee : ℝ := 2*θ/3
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- Derive the rank comparison at the lower raw threshold (sec:directions). -/
 lemma rank_main (hw : 1-x+gamma*(x-y) ≤ fee) (hy : y ≤ u+c)
     (hu : u ≤ z-b*(b-w)/2) (hz : 2*z ≤ 1+b^2-(1+b)*l)
@@ -57,8 +56,4 @@ lemma root_price (p : Draw A) (f : A → ℝ) (pos : ∀ i, 0 ≤ f i)
   simp only [fee,θ,Grove.Raw.err] at hw hδ ⊢
   linarith only [u,hw,hδ]
 
-
-#print axioms incompatible
-#print axioms cov_price
-#print axioms root_price
 end MIPStar.GapFormal.ScalePrice.Wide

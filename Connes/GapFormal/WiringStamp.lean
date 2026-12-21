@@ -54,6 +54,4 @@ lemma controls (u : Lookup a (fun x => mode d false (s x)))
   · exact u.mono (hb.trans (hc.trans hd))
   · exact v.mono (hb.trans (hc.trans hd))
 
-#print axioms Active.line
-#print axioms controls
 end MIPStar.GapFormal.ScalePrice.Wiring

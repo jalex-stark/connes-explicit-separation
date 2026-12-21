@@ -76,5 +76,4 @@ lemma Scalar.arrays (h : Scalar t k c)
     intro i _
     linarith only [r₂ i,i₂ i]
 
-#print axioms Scalar.arrays
 end MIPStar.GapFormal.Moving

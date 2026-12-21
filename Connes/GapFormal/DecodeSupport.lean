@@ -20,7 +20,6 @@ open Curve Bill
 
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-
 /-- Sufficient coefficients for one rank comparison (eq:signed). -/
 structure Support (G d a c t : ℝ) : Prop where
   gp : 0 ≤ G
@@ -65,8 +64,6 @@ lemma finish (p : 0 ≤ l) :
       (mul_nonneg (sub_nonneg.mpr g) p)]
   · linarith only [z,y,mul_nonneg (mul_nonneg h.tilt_range.1 (sub_nonneg.mpr g)) p]
 
-#print axioms minor
-#print axioms finish
 end Support
 end Decode
 end Grove

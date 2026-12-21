@@ -42,8 +42,5 @@ theorem lossOp_le : lossOp S ≤ 1 := by
     mix_le (Pts).pos (Pts).total _ fun y => ?_
   exact mix_le (S.lines x).pos (S.lines x).total _ fun w => err_le (S.P x w) (S.M y)
 
-#print axioms lossOp_form
-#print axioms lossOp_pos
-#print axioms lossOp_le
 end Channel
 end MIPStar.GapFormal.ScalePrice

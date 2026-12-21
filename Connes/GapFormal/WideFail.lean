@@ -113,8 +113,4 @@ lemma fail_deviation (q : Fintype.card F = 2^18) :
   rw [across_mean] at e
   exact e.trans ((mul_le_of_le_one_right (by norm_num [W.s₀]) (tau_cap ρ g)).trans rad_ok.2)
 
-
-#print axioms hit_tau
-#print axioms zeta_lower
-#print axioms fail_deviation
 end MIPStar.GapFormal.ScalePrice.Wide

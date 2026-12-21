@@ -56,6 +56,4 @@ theorem P (q : Fintype.card F = 2^18) (h : e.lines = through c) :
       (mul_le_mul_of_nonneg_left (line_bound c q g) (inv_pos.mpr ha).le)).trans ?_)
     exact le_of_eq (by ring)
 
-#print axioms young
-#print axioms P
 end MIPStar.GapFormal.ScalePrice.Curve

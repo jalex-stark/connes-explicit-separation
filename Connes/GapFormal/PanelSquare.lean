@@ -88,5 +88,4 @@ lemma squarePaid :
   simp only [blade,Tile.budget,Tile.payment,BridgePath.bill,zero_add]
   exact b12.plus (b32.plus (b31.plus (b33.plus (b13.plus (b23.plus (b21))))))
 
-#print axioms squarePaid
 end MIPStar.GapFormal.ScalePrice.Panel

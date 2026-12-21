@@ -10,7 +10,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable {P J G : F[X][Y]}
 
 /-- Cancel the common polynomial factor of the locator and interpolant (eq:asym). -/
@@ -48,6 +47,4 @@ lemma dx_product (p : G ≠ 0) (q : P ≠ 0) : dx (G*P) = dx G + dx P := by
     (map_ne_zero_iff _ swap.injective |>.mpr q)]
   rfl
 
-#print axioms split
-#print axioms flip_prime
 end MIPStar.GapFormal.ScalePrice.Plane

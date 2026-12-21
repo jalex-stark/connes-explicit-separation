@@ -62,6 +62,4 @@ lemma singular (F : Type) [Field F] [Fintype F] [Module F V] (s : Finset I) :
     · simp only [and_iff_right h]
       exact (uniform_sum s a h).le
 
-#print axioms uniform_sum
-#print axioms singular
 end MIPStar.GapFormal.ScalePrice.Incidence

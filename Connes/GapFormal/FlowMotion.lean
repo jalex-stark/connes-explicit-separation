@@ -62,8 +62,6 @@ lemma comm_budget :
   exact sum_le_sum fun i _ => sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_right (paired_lip (eig a i) (eig b j)) (sqF_nn _)
 
-#print axioms motion_eq
-#print axioms comm_budget
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

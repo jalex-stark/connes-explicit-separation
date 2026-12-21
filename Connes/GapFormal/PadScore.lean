@@ -46,6 +46,5 @@ theorem scored (q : Fintype.card F = 2^18) : ScoreBound m := by
   exact j.trans (add_le_add ((loss_le _).trans k)
     (mul_le_mul_of_nonneg_left (Score.lower m p g a u i h) v.le))
 
-#print axioms scored
 end Chart
 end MIPStar.GapFormal.ScalePrice.Wide

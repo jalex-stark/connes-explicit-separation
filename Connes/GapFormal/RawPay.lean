@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 section
 open BridgeLift Block
 variable {X : Op ι} (a : 0 ≤ X)
@@ -45,8 +44,6 @@ lemma billReward_return :
   rw [spectral_eq a,spectral_eq (fc_second a),fc_comp,← Matrix.mul_assoc,first_support]
   apply le_trans (mono e)
   rw [map_add,map_smul,map_smul,map_mul,map_mul,tr_add,tr_smul,tr_smul]
-
-#print axioms billReward_return
 
 end
 
@@ -88,8 +85,6 @@ theorem billTransfer (h : Covers S P) (k : Stopped S T) :
   rw [billPotential]
   linarith only [e,c,g,m,d]
 
-#print axioms billStop_price
-#print axioms billTransfer
 /-- The adjusted raw potential is nonpositive on its domain (sec:reuse). -/
 theorem billNonpositive (h : Covers S P) (j : billSufficient S P) (d : T ∈ domain ι) :
     billPotential S P T ≤ 0 := by
@@ -115,9 +110,6 @@ include a in
 theorem billBase_bound (h : Covers S P) (j : billSufficient S P) (d : T ≤ β • (1:Op ι)) :
     θ*spectral billCash T ≤ cost P T/2 + θ*billCE*energy S T := by
   linarith only [billCash_paid S a P,billNonpositive S h j (in_domain a d)]
-
-#print axioms billNonpositive
-#print axioms billBase_bound
 
 end Raw
 end Grove

@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Bound both orders of correction by the directional variances (sec:directions). -/
 lemma pair (q : Fintype.card F = 2^18) (f : FunctionOn F) (s r : F)
     {t : ℝ} (p : 0 ≤ t)
@@ -33,6 +32,4 @@ lemma ordered [Fintype I] (p : Draw I) (x y : I → I → ℝ) (k : ℝ)
   linarith only [i,p.flip p y,
     congrArg (fun z => z*k) (p.flip p x)]
 
-#print axioms pair
-#print axioms ordered
 end MIPStar.GapFormal.ScalePrice.Correction

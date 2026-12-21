@@ -54,6 +54,5 @@ theorem hit (q : Fintype.card F = 2^18) :
   simp only [hits_eq,asks_eq,Function.update_self,Draw.sum]
   exact sum_le_sum fun g _ => s.secret g j z (fun i => Y*C.E i*K.E g) q
 
-#print axioms hit
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

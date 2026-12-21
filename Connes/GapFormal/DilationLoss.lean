@@ -86,8 +86,4 @@ theorem wrong_right (l : Dilation L ι ι) :
     ∀ i, r.Wᴴ*Q.E i*r.W = N.E i from hq,wrongR]
 
 end Enlarge
-#print axioms Enlarge.realize
-#print axioms Enlarge.fail_eq
-#print axioms Enlarge.wrong_left
-#print axioms Enlarge.wrong_right
 end MIPStar.GapFormal.ScalePrice

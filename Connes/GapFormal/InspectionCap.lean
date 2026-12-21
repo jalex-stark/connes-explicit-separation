@@ -42,7 +42,4 @@ theorem Slot.from_inspections (s : Slot G c e)
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   s.packed (scaled_power s.nz s.comparison d)
 
-#print axioms rowSigns
-#print axioms scaled_power
-#print axioms Slot.from_inspections
 end MIPStar.GapFormal.ScalePrice

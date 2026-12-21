@@ -84,8 +84,4 @@ theorem charge_eq : P.code.charge Q.code = joint b c h j r q a d := by
     joint, Rates.ratio, Rates.survival]
 
 end Side
-#print axioms makeSide
-#print axioms Side.code
-#print axioms Side.coeff_eq
-#print axioms Side.charge_eq
 end MIPStar.GapFormal.Affine

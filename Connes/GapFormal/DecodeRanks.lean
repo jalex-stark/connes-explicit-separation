@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial A]
 
-
 /-- First position in a nonempty ranked alphabet (sec:directions). -/
 def one (A : Type) [Fintype A] [Nontrivial A] : Rank A :=
   ⟨0,Fintype.card_pos⟩
@@ -76,8 +75,6 @@ lemma pair_le (f : A → ℝ) (p : ∀ i, 0 ≤ f i) {i j : A} (h : i ≠ j) :
     (f:=f) (fun x _ _ => p x)
   simpa only [sum_pair h] using e
 
-#print axioms two_peak
-#print axioms pair_le
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

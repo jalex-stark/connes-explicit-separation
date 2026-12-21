@@ -80,8 +80,6 @@ lemma reward_return :
   apply le_trans (mono e)
   rw [map_add,map_smul,map_smul,map_mul,map_mul,tr_add,tr_smul,tr_smul]
 
-#print axioms reserve_price
-#print axioms reward_return
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -68,6 +68,4 @@ def sectionFlag (m : Mode) (b : F) : Sides F × F :=
   | .full | .prior _ => ((0,b),0)
   | .skip => ((0,0),b)
 
-#print axioms reorder
-#print axioms side
 end MIPStar.GapFormal.ScalePrice.Feed

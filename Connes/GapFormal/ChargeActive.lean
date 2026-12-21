@@ -53,9 +53,6 @@ lemma widen {x y l : ℝ} (hl : 0 ≤ l)
   unfold slope at s
   linarith only [s,sq_nonneg ((227/100000)*y-(1432/10000000)*x),sq_nonneg x,sq_nonneg y]
 
-#print axioms slope_B
-#print axioms line_bound
-#print axioms widen
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

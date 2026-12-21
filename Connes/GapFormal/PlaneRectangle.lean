@@ -50,5 +50,4 @@ lemma rectangle :
   rw [← gap_rev (cells c) (cells t)]
   exact h
 
-#print axioms rectangle
 end MIPStar.GapFormal.ScalePrice.Plane

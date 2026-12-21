@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 variable [Fintype I] (d : I → Bank F X)
 
 /-- Allocate the dependent union of a finite family of banks (sec:packing). -/
@@ -41,6 +40,4 @@ lemma Pins.all {a : Bank F X} (h : ∀ i, Pins a (d i)) : Pins a (family d) := b
   intro k i
   exact (hr i x (z ∘ p i) hz).mpr (funext fun t => congrFun k ⟨i,t⟩)
 
-#print axioms count_family
-#print axioms Pins.all
 end MIPStar.GapFormal.ScalePrice.Circuit

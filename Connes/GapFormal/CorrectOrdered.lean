@@ -39,5 +39,4 @@ theorem ordered_contract [CharP F 2] (q : Fintype.card F = 2^18) (h : Function.I
   rw [Draw.scale] at g
   exact k.trans (g.trans (mul_le_mul_of_nonneg_left (indicator f m) (by positivity)))
 
-#print axioms ordered_contract
 end MIPStar.GapFormal.ScalePrice.Correction

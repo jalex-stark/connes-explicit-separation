@@ -64,8 +64,6 @@ theorem lipschitz (k : Paired a b Q) :
     Q.normInt (fun u => sqF (J a u - J b u)) ≤ sqF (X-Y) := by
   simpa only [Matrix.mul_one,Matrix.one_mul] using contraction a b 1 k
 
-#print axioms integrated
-#print axioms lipschitz
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

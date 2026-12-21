@@ -26,7 +26,6 @@ local notation "Par" => (Draw.uniform F)
 variable (ρ : Reports F)
 variable (g : Codes.Label F)
 
-
 variable [CharP F 2] (q : Fintype.card F = 2^18)
 include q
 
@@ -65,8 +64,6 @@ theorem recover_near (h : tariff ρ ≤ θ) (k : apart (Pts) (mode ρ) g.val ≤
     Recovered ρ :=
   ⟨g,tau ρ g,tau_nn ρ g,tau_lt ρ g q h k,hit_tau ρ g,quadratic ρ g q⟩
 
-#print axioms quadratic
-#print axioms recover_near
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

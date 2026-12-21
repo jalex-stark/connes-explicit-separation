@@ -51,7 +51,5 @@ lemma loss_as_score :
   simp only [m_map,on_slot,m_sub,m_const]
   simp only [score,Scan.M,Leakage.avg,m_sum,m_right]
 
-#print axioms agree
-#print axioms loss_as_score
 end Channel
 end MIPStar.GapFormal.ScalePrice

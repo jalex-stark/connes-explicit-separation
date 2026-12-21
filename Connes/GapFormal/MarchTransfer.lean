@@ -50,5 +50,4 @@ lemma transfer [DecidableEq B] (M : Projectors A ι) {R : Projectors B ι}
     (fun _ => sum_nonneg fun _ _ => by split; exact sq_nonnegative _; exact le_rfl)
     (fun b => mask M (N.E b *ᵥ v) (R.E b *ᵥ v) (fun a => f a b))
 
-#print axioms transfer
 end MIPStar.GapFormal.ScalePrice.Travel

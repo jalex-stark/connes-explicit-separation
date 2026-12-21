@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- Compare the overall rank means against any decreasing reference (eq:rank). -/
 lemma global_major (z : Rank (Alphabet F) → ℝ) (h : Antitone z) :
     inner (meanV (Pts) (U ρ)) z ≤ inner (Z ρ) z := by
@@ -50,8 +49,6 @@ lemma rank_jensen :
   (moment_pair (Lns) (R ρ)).trans
     (mul_le_mul_of_nonneg_left (group_mass (P ρ)) (by norm_num))
 
-#print axioms rank_cap
-#print axioms rank_jensen
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

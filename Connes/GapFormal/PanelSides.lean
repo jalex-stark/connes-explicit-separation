@@ -76,7 +76,4 @@ lemma inverse_eq :
     side (right κ) (left ι) T J X D M R w = inverse T J X D M R w := by
   simp only [side,fees,played_rev,inverse]
 
-#print axioms bound
-#print axioms normal_eq
-#print axioms inverse_eq
 end MIPStar.GapFormal.ScalePrice.Panel

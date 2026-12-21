@@ -68,8 +68,4 @@ lemma finish (t : Bool) (z : Geo F) (a : Record F) :
     payload r e c t z.1 z.2.1 z.2.2.1 (read (some (encode r e a)) z.2.2.1) :=
   terminal r.sym (honestH r e c t z.1 z.2.1 a) z.2.2.1
 
-#print axioms at_through
-#print axioms correct
-#print axioms start
-#print axioms finish
 end MIPStar.GapFormal.ScalePrice.First.Slot

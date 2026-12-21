@@ -39,6 +39,4 @@ lemma rate_eq (r s : F → F[X]) :
 /-- The exceptional row rate is nonnegative (sec:planes). -/
 lemma rate_nn (r s : F → F[X]) : 0 ≤ rate r s := (μ).nn fun _ => miss_nn _ _
 
-#print axioms bad_rate
-#print axioms rate_eq
 end MIPStar.GapFormal.ScalePrice.Plane

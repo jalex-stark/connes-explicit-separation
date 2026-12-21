@@ -55,7 +55,4 @@ lemma pass33 (h : (bottom p S).measure.E a * (east p).measure.E b ≠ 0) :
   rw [twist,Matrix.smul_mul,(east p).both,smul_smul]
   simp only [sgn_xor]
 
-#print axioms pass31
-#print axioms pass32
-#print axioms pass33
 end MIPStar.GapFormal.ScalePrice.Bell

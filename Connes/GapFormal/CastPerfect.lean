@@ -49,6 +49,4 @@ theorem mirrored (bl : Blocks L) (br : Blocks R) (old : Q → Q → I → I → 
   obtain ⟨Z,D,hD,S,l,r,u,w,h⟩ := hm
   exact perfect G p L R f g S l r u w bl br (fun s i j t => a s _ _ (h _ _ i j t))
 
-#print axioms perfect
-#print axioms mirrored
 end MIPStar.GapFormal.ScalePrice.StagePlay

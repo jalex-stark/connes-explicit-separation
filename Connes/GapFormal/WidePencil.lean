@@ -61,5 +61,4 @@ theorem pencil (q : Fintype.card F = 2^18) (h : 13/1000*R ≤ #S) :
   norm_num at k j
   linarith only [k,j]
 
-#print axioms pencil
 end MIPStar.GapFormal.ScalePrice.Wide

@@ -65,7 +65,4 @@ theorem Collision.drop_cost (Y : Matrix κ ι ℂ)
   rw [← sqrt_mul (by positivity : 0 ≤ 2/(1-χ)),div_mul_eq_mul_div]
   exact sqrt_le_sqrt ((le_div_iff₀' ht).mpr h)
 
-#print axioms corrected_sum
-#print axioms OneHit.split_cost
-#print axioms Collision.drop_cost
 end MIPStar.GapFormal.HS

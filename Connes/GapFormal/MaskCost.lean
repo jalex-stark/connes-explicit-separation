@@ -38,5 +38,4 @@ theorem payment_ge (hq : 0 < q) (hu : q ≤ 1) (hw : ∀ x y, 0 ≤ w x y) :
   unfold charge
   exact mul_div_cancel₀ _ (Coin.skip_pos hq (a.word_bounds z i)).ne'
 
-#print axioms payment_ge
 end MIPStar.GapFormal.ScalePrice

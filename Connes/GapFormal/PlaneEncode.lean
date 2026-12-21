@@ -42,5 +42,4 @@ theorem encode_inj (p : P ≠ 0) (c : IsRelPrime P J) (k : Agrees (G*P) (G*J) r)
     ((dx_sub _ _).trans_lt (max_lt vy wy)) z
   exact Prod.ext (block_inj (sub_eq_zero.mp u.1)) (block_inj (sub_eq_zero.mp u.2))
 
-#print axioms encode_inj
 end MIPStar.GapFormal.ScalePrice.Plane

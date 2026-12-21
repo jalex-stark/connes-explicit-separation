@@ -72,9 +72,5 @@ lemma stays (r : Orth Y) : (BR).op Y *ᵥ onlyR v X Y = onlyR v X Y := by
   change ((1:Op ι) ⊗ₖ Y) *ᵥ (((X-1) ⊗ₖ Y) *ᵥ v) = _
   rw [mulVec_mulVec,← mul_kronecker_mul,Matrix.one_mul,r.sq]; rfl
 
-#print axioms bound_L
-#print axioms bound_R
-#print axioms separated
-#print axioms stays
 end Grove
 end MIPStar.GapFormal.ScalePrice

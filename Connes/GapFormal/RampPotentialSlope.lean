@@ -54,6 +54,4 @@ lemma potential_equation (pos : 0 < η) (zero : ∀ x ∈ Icc (0:ℝ) η, f x = 
     rw [zero 0 e,potential_zero zero e,zero_mul,mul_zero,sub_zero]
   · rw [potentialSlope,mul_div_cancel₀ _ h,add_sub_cancel_right]
 
-#print axioms potential_integral
-#print axioms potential_equation
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

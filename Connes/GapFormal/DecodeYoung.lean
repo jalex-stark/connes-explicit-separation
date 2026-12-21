@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 /-- The fluctuation of a vector array is nonnegative (sec:directions). -/
 lemma fluct_pos (p : Draw A) (f : A → B → ℝ) : 0 ≤ fluct p f :=
   sub_nonneg.mpr (avg_mass p f)
@@ -47,7 +46,6 @@ theorem fine_line (p : Draw B) (x y : B → A → ℝ) (u : A → ℝ) :
     zero_add,p.scale,p.scale,avg_dist] at k
   exact k
 
-#print axioms fine_line
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

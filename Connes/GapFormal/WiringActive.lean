@@ -32,5 +32,4 @@ lemma active (q : Fintype.card F = 2^18) (h : (vault e).Has a v) :
   rintro b _ ⟨⟨⟨f,g⟩,m,n⟩,o⟩
   exact controls r (switches e) (s:=s) f g m n o
 
-#print axioms active
 end MIPStar.GapFormal.ScalePrice.Wiring

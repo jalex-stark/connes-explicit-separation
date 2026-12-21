@@ -82,8 +82,4 @@ lemma proj_left [DecidableEq ι] (h : Orth A) (Y : Matrix ι κ ℂ) :
 lemma proj_right [DecidableEq ι] (h : Orth A) (Y : Matrix κ ι ℂ) :
     sqF (Y*A) ≤ sqF Y := right (by rw [h.star,h.sq]; exact proj_le h) Y
 
-#print axioms positive_pair
-#print axioms left
-#print axioms right
-#print axioms proj_left
 end MIPStar.GapFormal.HS

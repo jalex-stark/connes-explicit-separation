@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 /-- Uniform average on a finite subset (sec:directions). -/
 def avg (S : Finset A) (f : A → ℝ) := (∑ i ∈ S, f i)/(#S:ℝ)
 
@@ -48,6 +47,4 @@ lemma avg_univ [Fintype A] [Nonempty A] (f : A → ℝ) :
     avg univ f = (Draw.uniform A).E f := by
   simp only [avg,Draw.E,Draw.uniform,card_univ,← Finset.mul_sum,div_eq_inv_mul]
 
-#print axioms avg_eq
-#print axioms exists_le_avg
 end MIPStar.GapFormal.ScalePrice.Correction

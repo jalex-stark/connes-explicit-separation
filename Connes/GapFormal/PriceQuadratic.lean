@@ -52,7 +52,4 @@ lemma lifted :
   simp only [test,hform,h₁,h₂,h₃]
   ring
 
-#print axioms positive_form
-#print axioms schur
-#print axioms lifted
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

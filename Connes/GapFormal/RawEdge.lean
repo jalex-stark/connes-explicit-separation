@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real
 /-- Incidence correction at the raw collision rate (eq:largeractive). -/
 def tipEdge := ratio*√err
@@ -88,8 +87,6 @@ lemma tip_cap : tip ≤ slope := by
     sq_sqrt err_pos.le,ratio,sq_sqrt (by norm_num [W.s₀])]
   norm_num [err,W.s₀,slope]
 
-#print axioms act_root
-#print axioms tip_cap
 end Raw
 end Grove
 end MIPStar.GapFormal.ScalePrice

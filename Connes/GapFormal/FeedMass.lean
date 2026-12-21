@@ -45,6 +45,4 @@ theorem generated (f : (Fin n → X) → (Fin n → Y) → ℝ) :
   intro s
   simp [hit,Function.comp_def]
 
-#print axioms atoms
-#print axioms generated
 end MIPStar.GapFormal.ScalePrice.Feed

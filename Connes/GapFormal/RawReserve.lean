@@ -21,7 +21,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -66,7 +65,6 @@ theorem order (p : Oppose S H) (g : H.lines = e.lines)
   exact scalar (sq_nonnegative _) (Leakage.effect v a (ordinary_le S H p))
     (ceiling S H s Q f v g k h)
 
-#print axioms order
 end Fault
 end Raw
 end Grove

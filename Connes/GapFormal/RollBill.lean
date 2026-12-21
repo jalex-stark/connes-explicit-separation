@@ -66,7 +66,4 @@ lemma bill_mass (b : G → L → Prop) :
   rw [bill,sum_comm]
   simp only [tag,ite_mul,one_mul,zero_mul,mass,decide_eq_true_eq]
 
-#print axioms bill_coarse
-#print axioms seq_coarse
-#print axioms bill_mass
 end MIPStar.GapFormal.ScalePrice.First.Stage

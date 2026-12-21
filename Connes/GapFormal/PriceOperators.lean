@@ -75,9 +75,6 @@ lemma P_comm : Commute (1-T) j.P := by
   simp only [map_mul,map_sub,map_one,t,act_eig] at he
   exact he
 
-#print axioms P_eq
-#print axioms W_eq
-#print axioms G_eq
 end Joint
 end Channel
 end MIPStar.GapFormal.ScalePrice

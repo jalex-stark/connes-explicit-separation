@@ -75,7 +75,6 @@ lemma charge {K : Op ι} (p : 0 ≤ K) :
   unfold coeff t β θ
   ring
 
-#print axioms charge
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -50,6 +50,4 @@ lemma horner (h : Seen a t) {v : X → Fin (n+1) → F} (k : View a v) :
     refine (e.mul r (h.mono d)).map fun c f g => ?_
     exact ((((k.atIndex 0).seen).mono (d.trans f)).add g).congr fun x => (recur ..).symm
 
-#print axioms fixed
-#print axioms horner
 end MIPStar.GapFormal.ScalePrice.Wiring

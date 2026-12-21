@@ -26,7 +26,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
-
 /-- Average sum of squares of the common auxiliary action (sec:reuse). -/
 def capOp := agg S fun x _ i => V x i * V x i
 /-- Mixed term of the discrepancy and the common action (sec:reuse). -/
@@ -56,8 +55,6 @@ lemma cross_id :
   simp only [agg] at h
   simp only [agg,cross_one,sum_add_distrib,sum_sub_distrib,m_sub,m_add,h,crossOp]
 
-#print axioms cap_le
-#print axioms cross_id
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

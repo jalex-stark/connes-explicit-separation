@@ -65,6 +65,4 @@ theorem averaged_le :
   pair (U V) (U V) (by positivity) (charge_nn T D v J X)
     (charge_nn S P v L Y) (junction T S f g v hd hj hx hl hy e h p q)
 
-#print axioms pair
-#print axioms averaged_le
 end MIPStar.GapFormal.ScalePrice.Passage

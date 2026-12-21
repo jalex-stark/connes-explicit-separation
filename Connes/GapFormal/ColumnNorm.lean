@@ -51,7 +51,5 @@ lemma cover (e : Costs v r) (g : ∀ a, 0 ≤ w a) (k : ∀ a, √(w a) ≤ v a)
   exact (sq_sqrt (g a)).ge.trans (pow_le_pow_left₀ (sqrt_nonneg _) (k a) 2)
 
 end Costs
-#print axioms Costs.cover
-#print axioms Costs.plus
 end Grove
 end MIPStar.GapFormal.ScalePrice

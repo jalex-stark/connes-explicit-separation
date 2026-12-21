@@ -64,7 +64,4 @@ theorem highest :
   exact m
 
 end Block
-#print axioms Block.degree
-#print axioms Block.price
-#print axioms Block.highest
 end MIPStar.GapFormal.ScalePrice.Codes

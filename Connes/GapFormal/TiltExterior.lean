@@ -61,6 +61,4 @@ theorem Opposite.tilt_leakage [DecidableEq ι] (h : Opposite L R)
   rw [resolve] at ha
   exact h.reflect w hs hr _ ha
 
-#print axioms Opposite.reflect
-#print axioms Opposite.tilt_leakage
 end MIPStar.GapFormal.Moving

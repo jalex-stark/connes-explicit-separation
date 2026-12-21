@@ -87,6 +87,4 @@ lemma swap {x y : Prompt X Y F} {b d : Reply F} (h : e.verify x y b d) :
     e.verify y x d b := decide_eq_true (of_decide_eq_true h).symm
 
 end Protocol
-#print axioms Protocol.test
-#print axioms Protocol.swap
 end MIPStar.GapFormal.ScalePrice.Wire

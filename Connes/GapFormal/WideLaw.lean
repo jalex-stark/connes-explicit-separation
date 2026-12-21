@@ -64,6 +64,4 @@ lemma loss_le : loss ρ ≤ tariff ρ := by
   rw [loss_eq,tariff]
   linarith only [v]
 
-#print axioms loss_eq
-#print axioms loss_le
 end MIPStar.GapFormal.ScalePrice.Wide

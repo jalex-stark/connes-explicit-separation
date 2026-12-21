@@ -71,7 +71,4 @@ lemma quadratic : 2*tau ρ g*(edge-tau ρ g) ≤ loss ρ := by
   unfold edge loss
   linarith only [zeta_lower ρ g q,zeta_square ρ g q,k]
 
-
-#print axioms tau_lt
-#print axioms quadratic
 end MIPStar.GapFormal.ScalePrice.Wide

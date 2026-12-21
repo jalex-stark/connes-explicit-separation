@@ -79,6 +79,4 @@ theorem simulate_bound (G : Game X Y A B) (x : X → U) (y : Y → V)
       (event_bounds (simulate S x y f g).corr_isProb i j _).1)
   · rw [if_neg hb, add_zero, simulate_mass, funext (fun c => funext (same i j hb c))]
 
-#print axioms simulate_mass
-#print axioms simulate_bound
 end MIPStar.GapFormal.Signal

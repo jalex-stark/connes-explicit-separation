@@ -81,9 +81,6 @@ lemma unroll : α*u = α*a₁ + b₁ := by
 /-- The geometric weight times the mean length gives the discount (sec:ramp). -/
 lemma wait : (1-α)*Fee.d = α := by norm_num [α,ν,Fee.d,lam,β]
 
-#print axioms head_le
-#print axioms tail_le
-#print axioms g_le
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -16,7 +16,6 @@ variable {A G H ι κ : Type} [Fintype A] [Fintype G] [Fintype H] [Fintype ι] [
   (P : Projectors G ι) (Q : Projectors H κ) (s : G → Bool) (t : H → Bool)
   (f : G → A) (g : H → A)
 
-
 /-- Joint projection onto unequal successful predictions (sec:direct). -/
 def mismatch :=
   miss (predict P s f).onLeft (predict Q t g).onRight
@@ -71,6 +70,4 @@ theorem mismatch_event (u : ι × κ → ℂ) :
   · simp [ip]
 
 end Stack
-#print axioms Stack.mismatch_projection
-#print axioms Stack.mismatch_event
 end MIPStar.GapFormal.ScalePrice

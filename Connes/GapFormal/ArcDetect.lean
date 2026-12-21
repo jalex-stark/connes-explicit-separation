@@ -63,5 +63,4 @@ theorem detect (b : A → B → Bool)
   exact sum_le_sum fun i _ => sum_le_sum fun j _ => unitDetect p
     (pair_nn u (P.pos _) (Q.pos _)) _ _ _ (fun z => f z i) (fun z => g z j) (h i j)
 
-#print axioms detect
 end MIPStar.GapFormal.ScalePrice.First.Arc

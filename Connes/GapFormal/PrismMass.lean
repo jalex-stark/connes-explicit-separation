@@ -56,7 +56,4 @@ theorem odds : FiniteOdds t.law :=
   fun i => ⟨t.w i,108285394944,by decide,by simp only [law,Nat.cast_ofNat]⟩
 
 end Tickets
-#print axioms Tickets.expanded
-#print axioms Tickets.total
-#print axioms Tickets.odds
 end MIPStar.GapFormal.ScalePrice.Prism

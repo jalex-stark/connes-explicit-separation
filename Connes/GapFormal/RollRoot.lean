@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Wide.V F))
 local notation "Par" => (Draw.uniform F)
 local notation "Keys" => (Draw.uniform (Report F))
 
-
 /-- Exchange the current coordinate with a fresh field element (prop:correction). -/
 def changeAt (j : Step) (a : Wide.V F × F) : Wide.V F × F :=
   (Function.update a.1 j a.2,a.1 j)
@@ -76,7 +75,5 @@ theorem individual (q : Fintype.card F = 2^18) (j : Step) (z : Wide.V F) (v : Re
       simpa only [Nat.cast_ofNat] using roots q (s.degree j z g) (d.mono (by decide)) ne
   simp [k,Draw.const]
 
-#print axioms individual
 end Rules
-#print axioms refresh
 end MIPStar.GapFormal.ScalePrice.First.Stage

@@ -32,6 +32,4 @@ theorem HasTrial.pack (h : HasTrial) :
   obtain ⟨X,D,_,_,G,c,_,s,u⟩ := h
   exact ⟨s.game,s.packed u⟩
 
-#print axioms Slot.precise
-#print axioms HasTrial.pack
 end MIPStar.GapFormal.ScalePrice

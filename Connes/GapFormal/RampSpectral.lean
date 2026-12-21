@@ -82,7 +82,6 @@ theorem path_J : Path (J a) (hard a) :=
   ⟨cut_cont a,cut_w a _ continuous_w,cut_w a _ continuous_r,cut_nn a,
     fun _ => cut_le a,hard_nn a,fun _ z => cut_d a z.1 z.2⟩
 
-#print axioms path_J
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

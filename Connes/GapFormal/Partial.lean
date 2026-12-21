@@ -60,9 +60,4 @@ theorem share11 (h : Overlap W (extra m) r1 c1 a b) : a.1 = b.1 :=
 theorem share22 (h : Overlap W (extra m) r2 c2 a b) : a.2 = b.2 :=
   read_equal (views W (extra m) h)
 
-#print axioms share11
-#print axioms share22
-#print axioms share41
-#print axioms share24
-#print axioms share44
 end MIPStar.GapFormal.Square

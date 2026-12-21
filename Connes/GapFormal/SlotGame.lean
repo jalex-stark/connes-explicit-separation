@@ -61,8 +61,4 @@ theorem draw (v : Prompt F → Prompt F → ℝ) :
   rw [Draw.E,Fintype.sum_prod_type] at h
   exact h
 
-#print axioms visible_at
-#print axioms comparison
-#print axioms total
-#print axioms draw
 end MIPStar.GapFormal.ScalePrice.First.Slot

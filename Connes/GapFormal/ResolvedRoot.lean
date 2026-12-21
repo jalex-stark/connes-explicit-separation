@@ -51,6 +51,4 @@ theorem selected_root (f : Z → P → A) (b : Z → A → G → Bool)
   simp only [resolve_selected,μ.sum,Finset.mul_sum]
   exact sum_le_sum fun w _ => conditional_hit (sub i w) (h i w) (sqF_nn _)
 
-#print axioms resolve_selected
-#print axioms selected_root
 end MIPStar.GapFormal.HS

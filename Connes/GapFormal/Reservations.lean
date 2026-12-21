@@ -105,5 +105,4 @@ theorem reserved (i : Fin 3) :
   · exact ⟨valid1,by norm_num [prices,a1,tariff,local0],rfl⟩
   · exact ⟨valid2,by norm_num [prices,a2,tariff,local2],rfl⟩
 
-#print axioms reserved
 end MIPStar.GapFormal.ScalePrice

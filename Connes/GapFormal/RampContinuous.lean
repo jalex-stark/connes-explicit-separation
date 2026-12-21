@@ -41,6 +41,4 @@ lemma continuous_r (h : 0 ≤ y) : Continuous (fun u => radius u * wave y u) := 
   simp_rw [cancel_wave (y := y) (m := 10) (n := 64) _ _ _ (by decide) rfl]
   exact Continuous.div (by fun_prop) (by fun_prop) fun u => pow_ne_zero _ (denom a u).ne'
 
-#print axioms continuous_w
-#print axioms continuous_r
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

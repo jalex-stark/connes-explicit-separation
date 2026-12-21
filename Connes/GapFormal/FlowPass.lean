@@ -68,8 +68,6 @@ theorem pass (a : 0 ≤ T) (g : 0 < u₀) {N Q : Op ι} (n : 0 ≤ N)
   linarith only [h,k.pass_cross a g n r,bound_right c w,
     mul_le_mul_of_nonneg_left (bound_left p (gamma_pos S B V)) (sq_nonneg lam)]
 
-#print axioms unsym
-#print axioms pass
 end Choice
 end Flow
 end Grove

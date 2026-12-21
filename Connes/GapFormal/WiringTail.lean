@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 open Power (Tail tail)
 variable [Fintype F] [CharP F 2] (r : Root F)
 
@@ -49,5 +48,4 @@ lemma eval_tail (l : ∀ i, Seen a (fun x => (d x).1 i))
   simp only [regroup]
   exact Seen.sum (u:=fun i x => inside (d x) (z x) i * z x i) j
 
-#print axioms eval_tail
 end MIPStar.GapFormal.ScalePrice.Wiring

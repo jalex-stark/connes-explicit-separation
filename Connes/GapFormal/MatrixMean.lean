@@ -93,7 +93,5 @@ lemma m_jensen [DecidableEq ι] (h : ∀ a, (R a)ᴴ = R a) :
   simp only [Bridge.gram,m_herm p R h,h,← pow_two] at e
   exact e
 
-#print axioms m_herm
-#print axioms m_jensen
 end Channel
 end MIPStar.GapFormal.ScalePrice

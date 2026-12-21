@@ -31,7 +31,6 @@ variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 /-- The preserved correlation is convex under averaging Hermitian inputs (eq:blockloss). -/
 lemma preserved_mix (p : Draw A) (T : A → Op ι) (g : ∀ i, (T i)ᴴ = T i) :
     tr (mix p.w T * L S (mix p.w T)) ≤ p.E (fun i => tr (T i * L S (T i))) := by
@@ -64,8 +63,6 @@ lemma loss_eq {U : Op ι} (s : Uᴴ = U) :
     loss S U = (Pts).E (fun x => localCost (S.lines x) (S.P x) U) := by
   simp only [loss,L_pair,local_trace _ _ s,Draw.sub,Draw.const,Scan.M]
 
-#print axioms loss_mix
-#print axioms loss_eq
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

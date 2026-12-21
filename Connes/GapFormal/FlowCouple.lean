@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open BridgeLift Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y)
 
-
 /-- Sum a bivariate spectral function against squared eigenbasis overlaps (sec:reuse). -/
 def couple (f : ℝ → ℝ → ℝ) :=
   ∑ i, ∑ j, f (eig a i) (eig b j) * sqF (tile a b 1 i j)
@@ -87,8 +86,6 @@ lemma couple_dist : couple a b (fun x y => (y-x)^2) = sqF (Y-X) := by
     rw [sqF,dot,conjTranspose_neg,neg_mul_neg]; rfl,← e]
   exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by dsimp only; ring
 
-#print axioms couple_step
-#print axioms couple_dist
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

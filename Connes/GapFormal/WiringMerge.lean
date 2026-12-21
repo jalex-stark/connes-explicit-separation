@@ -43,5 +43,4 @@ lemma merge_seen (l : Lookup a m) (q : Lookup a (fun x => (kind (m x),t x)))
     by_cases e : m x = .full <;> simp [e]
   exact (g.1.1.pair g.1.2).pair (g.2.1.pair (g.2.2.1.pair last))
 
-#print axioms merge_seen
 end MIPStar.GapFormal.ScalePrice.Wiring

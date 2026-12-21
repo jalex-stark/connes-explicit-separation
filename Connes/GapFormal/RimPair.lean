@@ -71,6 +71,4 @@ lemma value (u v : V) : (if P.twist.bit u v then (-1:ℝ) else 1) = phase (P.for
   rw [ite_not]
 
 end Pairing
-#print axioms Pairing.injective
-#print axioms Pairing.value
 end MIPStar.GapFormal.ScalePrice.Incidence

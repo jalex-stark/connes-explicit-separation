@@ -73,7 +73,4 @@ theorem predict_select (u : G) :
   rw [predict_sum,select_apply]
 
 end Stack
-#print axioms Stack.predict
-#print axioms Stack.predict_sum
-#print axioms Stack.all_labels
 end MIPStar.GapFormal.ScalePrice

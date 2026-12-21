@@ -71,7 +71,4 @@ theorem payment_eq (b : Mask n) :
   · rw [if_neg h,if_neg h]
     ring
 
-#print axioms masks_one
-#print axioms masks_pass
-#print axioms payment_eq
 end MIPStar.GapFormal.ScalePrice

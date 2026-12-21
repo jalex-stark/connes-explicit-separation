@@ -58,7 +58,4 @@ theorem unique_mono {c : Exponent → F} (h : ∀ x, ∑ a, c a*mono a x = 0) (b
   simp only [← Finset.mul_sum,extract_mono] at m
   simpa using m
 
-#print axioms extract
-#print axioms extract_mono
-#print axioms unique_mono
 end MIPStar.GapFormal.ScalePrice.Codes

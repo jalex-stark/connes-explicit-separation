@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable {f g : FunctionOn F} {K : ℝ} {S : Finset F}
 
 /-- Improve a stable pair while shrinking the remaining error by a factor of two fifths
@@ -42,5 +41,4 @@ theorem Stable.update [CharP F 2] (q : Fintype.card F = 2^18) (h : Stable f K g 
     linarith only [r]
   · linarith only [moving f g s,h.moved,w,b,i,error_nn (improve g s) T]
 
-#print axioms Stable.update
 end MIPStar.GapFormal.ScalePrice.Correction

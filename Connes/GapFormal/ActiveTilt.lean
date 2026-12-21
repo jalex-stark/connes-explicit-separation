@@ -72,7 +72,4 @@ theorem paid_covariance (ht : G.total ≠ 0) (hn : 0 < n)
   rw [← mul_assoc,← sq,← mul_pow,mul_sub,mul_div_cancel₀ _ hm.ne']
   exact h.trans_eq (by rw [mul_assoc]; rfl)
 
-#print axioms conditional_bounds
-#print axioms weighted_eq
-#print axioms paid_covariance
 end MIPStar.GapFormal.ScalePrice

@@ -51,6 +51,4 @@ theorem finite [Nonempty Q] [Nonempty I] [DecidableEq K]
   rw [StagePlay.free,Tableau.total]
   norm_num
 
-#print axioms perfect
-#print axioms finite
 end MIPStar.GapFormal.ScalePrice.Second

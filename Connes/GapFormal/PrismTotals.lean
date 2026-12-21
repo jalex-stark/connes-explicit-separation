@@ -50,5 +50,4 @@ theorem aggregate (x y : Survivor) :
   simp only [target,if_neg e,kept_iff]
   exact twice (Subtype.val_injective.ne e) _
 
-#print axioms aggregate
 end MIPStar.GapFormal.ScalePrice.Prism

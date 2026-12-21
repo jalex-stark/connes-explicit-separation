@@ -99,5 +99,4 @@ theorem resample (ht : G.total ≠ 0) (i : Fin n) (f : Sample n X Y → ℝ) :
   simp only [expect,avg,Finset.mul_sum]
   simpa only [mul_assoc] using e
 
-#print axioms resample
 end MIPStar.GapFormal

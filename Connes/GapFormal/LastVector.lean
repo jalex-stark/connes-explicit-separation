@@ -65,6 +65,4 @@ theorem last_vector (h₁ : H.Across K) (h₂ : H.Across B) (h₃ : B.Across F) 
   linarith only [h,triangle m u v]
 
 end Stack
-#print axioms Stack.to_second
-#print axioms Stack.last_vector
 end MIPStar.GapFormal.ScalePrice

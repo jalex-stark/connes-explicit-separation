@@ -63,7 +63,5 @@ theorem open_first :
   rw [two_smul]
   noncomm_ring
 
-#print axioms next_step
-#print axioms open_first
 end Channel
 end MIPStar.GapFormal.ScalePrice

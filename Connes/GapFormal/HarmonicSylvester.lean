@@ -24,7 +24,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- A left input factor acts by its block eigenvalue (eq:rightenergy). -/
 lemma tile_left (U : Op ι) (i j : ι) :
     tile a b (X*U) i j = eig a i • tile a b U i j := by
@@ -56,7 +55,6 @@ lemma sylvester (k : Exact Q (eig a)) (M : Op ι) :
   exact congrArg (fun t : ℝ => t • tile a a M i j) (by
     linarith only [coeff_eq (eig a i) (eig a j)])
 
-#print axioms sylvester
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

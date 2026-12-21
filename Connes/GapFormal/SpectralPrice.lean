@@ -37,6 +37,4 @@ theorem test_nn : 0 ≤ test t i j a b := by
   unfold cleared extra at e
   linarith only [e,f]
 
-#print axioms denominator_identity
-#print axioms test_nn
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

@@ -80,7 +80,4 @@ theorem local_lists (b : Block) : Makes (kept b) (lost b) := by
   · exact shortened (by omega)
   · exact triple _ (by omega)
 
-#print axioms lists_exact
-#print axioms triple
-#print axioms local_lists
 end MIPStar.GapFormal.ScalePrice.Prism

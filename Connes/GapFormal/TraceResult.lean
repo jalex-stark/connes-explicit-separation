@@ -48,7 +48,4 @@ theorem from_trace (n : Sizes X Y F) (h : LocalTrace s) :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_trace_trial s g n h)
 
-#print axioms trace_price
-#print axioms from_trace_trial
-#print axioms from_trace
 end MIPStar.GapFormal.ScalePrice.Codes

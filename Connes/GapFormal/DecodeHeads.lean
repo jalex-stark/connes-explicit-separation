@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- The first padded rank is the maximum probability (sec:directions). -/
 lemma padded_top [Nontrivial A] (B : Type) [Fintype B] [Nontrivial B] (p : Draw A) :
     down (left B p.w) (one (A ⊕ B)) = top p := by
@@ -62,7 +61,6 @@ lemma head_diff : 2*(Z ρ (one (Alphabet F))-meanV (Pts) (U ρ) (one (Alphabet F
   unfold rest spread
   ring
 
-#print axioms head_diff
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

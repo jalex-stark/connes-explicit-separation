@@ -53,7 +53,4 @@ theorem moment {T r : ℕ} (ht : 0 < T) (hr : 0 < r) (m : Fintype.card I = 2*T*r
   rw [independent I (fun x => if p x then 2 else 1),hf,m]
   exact exponential ht hr
 
-#print axioms independent
-#print axioms exponential
-#print axioms moment
 end MIPStar.GapFormal.ScalePrice.Lists

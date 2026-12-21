@@ -67,7 +67,5 @@ lemma avg_wrong (c : Seven) (u : ι → ℂ) :
     p.const]
   rfl
 
-#print axioms mean_coarse
-#print axioms avg_wrong
 end Leakage
 end MIPStar.GapFormal.ScalePrice

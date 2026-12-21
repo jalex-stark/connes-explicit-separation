@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 variable (k : ∀ j, Rule Q h (T j))
 include k
 
@@ -51,8 +50,6 @@ theorem gap_cap' : Q.avg (gapCost Q h p T) ≤ avglost p T H := by
   rw [← border_eq Q h p T k,← Grid.mul]
   exact Grid.mono _ (gap_le Q h p T)
 
-#print axioms side_cap
-#print axioms gap_cap'
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -72,7 +72,4 @@ theorem second_change : Rich D.right (57/100) := by
   exact D.rows.frequency P D.q hx
 
 end Design
-#print axioms Design.available
-#print axioms Design.first_change
-#print axioms Design.second_change
 end MIPStar.GapFormal.ScalePrice.Incidence

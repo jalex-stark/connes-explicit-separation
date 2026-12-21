@@ -44,7 +44,4 @@ lemma Lift.correct [Nonempty X] (r : Record F) (h : residual l r = 0) :
     s.read r = u (decode l r) :=
   s.agree _ _ (decoded l r ((residual_iff l r).mp h))
 
-#print axioms realize
-#print axioms Lift.honest
-#print axioms Lift.correct
 end MIPStar.GapFormal.ScalePrice.Encoding

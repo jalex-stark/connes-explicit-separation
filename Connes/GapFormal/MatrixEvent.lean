@@ -60,8 +60,4 @@ theorem fail_right (s : A → Bool) :
   funext i j
   simp only [Stack.disagree,fails,Bool.and_true]
 
-#print axioms mass_left
-#print axioms mass_right
-#print axioms fail_left
-#print axioms fail_right
 end MIPStar.GapFormal.HS

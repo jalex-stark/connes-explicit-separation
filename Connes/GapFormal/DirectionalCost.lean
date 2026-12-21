@@ -76,8 +76,5 @@ theorem discrepancy :
   rw [← primary_score]
   exact g
 
-#print axioms meanGap_pos
-#print axioms variance_identity
-#print axioms discrepancy
 end Channel
 end MIPStar.GapFormal.ScalePrice

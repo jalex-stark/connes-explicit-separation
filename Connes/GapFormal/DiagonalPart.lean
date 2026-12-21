@@ -77,7 +77,4 @@ theorem diagonal_bound [DecidableEq κ] (B : Projectors A κ) :
     rw [if_neg (Ne.symm ha)]
   · simp
 
-#print axioms coarse_pinch
-#print axioms project_norm
-#print axioms diagonal_bound
 end MIPStar.GapFormal.HS

@@ -71,8 +71,6 @@ lemma match_lip (m : X*E = E*H*E) (z : D*Y = D*H*D) (k : Paired a b Q) :
   unfold t
   linarith only [l,match_total h e d]
 
-#print axioms match_charge
-#print axioms match_lip
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

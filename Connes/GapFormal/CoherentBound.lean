@@ -75,7 +75,4 @@ theorem coherent (Y : Matrix κ ι ℂ) (hf : Collision μ f δ) (hg : Collision
   rw [Draw.product_E]
   simp only [jointLabel,Draw.const,le_refl]
 
-#print axioms split_coarse
-#print axioms coherent_remainder
-#print axioms coherent
 end MIPStar.GapFormal.HS

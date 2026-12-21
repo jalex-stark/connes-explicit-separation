@@ -18,7 +18,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Decode
 open Curve Bill
 
-
 variable (p : Draw A) (u : A → B → ℝ)
 
 /-- Pointwise mean of a finite array of vectors (sec:directions). -/
@@ -60,7 +59,6 @@ lemma avg_mass : mass (meanV p u) ≤ p.E fun i => mass (u i) := by
   rw [← sub_nonneg,← avg_dist]
   exact p.nn fun i => dist_pos _ _
 
-#print axioms avg_mass
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

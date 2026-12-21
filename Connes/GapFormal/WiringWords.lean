@@ -49,7 +49,4 @@ omit [Fintype F] in
 lemma word_full : (word e).Full :=
   (Input.full_bits e).prod ((group_full e axes).prod (group_full e pairs))
 
-#print axioms word
-#print axioms word_full
-#print axioms group_at
 end MIPStar.GapFormal.ScalePrice.Wiring

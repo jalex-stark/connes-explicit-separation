@@ -50,7 +50,4 @@ lemma scaled (p : Draw Z) (hc : 0 ≤ c)
   exact (root p hf).cost e
 
 end Pays
-#print axioms Pays.add
-#print axioms Pays.covers
-#print axioms Pays.scaled
 end MIPStar.GapFormal.Signal.Draw

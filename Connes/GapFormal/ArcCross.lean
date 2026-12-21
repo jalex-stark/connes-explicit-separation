@@ -44,5 +44,4 @@ theorem both :
   rw [Draw.const] at k
   exact k
 
-#print axioms both
 end MIPStar.GapFormal.ScalePrice.First.Arc

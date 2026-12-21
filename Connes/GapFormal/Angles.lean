@@ -90,6 +90,4 @@ theorem common_loss (ht : G.total ≠ 0) {δ : ℝ} (hq : G.qValue ≤ 1 - δ)
   rw [← e']
   exact mul_le_mul_of_nonneg_right h hv.le
 
-#print axioms angle_cell
-#print axioms common_loss
 end MIPStar.GapFormal

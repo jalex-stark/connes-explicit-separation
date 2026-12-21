@@ -70,6 +70,4 @@ theorem seed_E (f : Seed F → ℝ) :
   simp only [both_E d]
   exact Draw.cong _ fun _ => Draw.flip ..
 
-#print axioms shared_E
-#print axioms seed_E
 end MIPStar.GapFormal.ScalePrice.First.Slot

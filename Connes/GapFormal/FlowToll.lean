@@ -75,7 +75,6 @@ theorem Choice.cubic (a : 0 ≤ T) (g : 0 < u₀) :
   norm_num [lam,z] at e ⊢
   linarith only [e]
 
-#print axioms Choice.cubic
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

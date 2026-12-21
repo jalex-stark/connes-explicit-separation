@@ -18,7 +18,6 @@ variable {A ι κ : Type} [Nonempty X] [Fintype A] [Fintype ι] [Fintype κ]
   [DecidableEq ι] [DecidableEq κ] {G : Game X X A A} {t : Tariff} {f : Fees t}
   (S : Exposure G f.price ι κ)
 
-
 /-- Split variation around a fixed center into the two style contributions (sec:direct). -/
 lemma blend_center (C : ι × κ → ℂ) :
     d.side.variation d.side S.u S.v C =
@@ -87,7 +86,4 @@ theorem Valid.centers {d : LocalTests X} (h : d.Valid)
   exact ⟨C,d.actual_cost S hi he,(Stack.flip_sub ..).trans_le hm,h.movement S hi hm⟩
 
 end LocalTests
-#print axioms LocalTests.Valid.line_spread
-#print axioms LocalTests.Valid.movement
-#print axioms LocalTests.Valid.centers
 end MIPStar.GapFormal.ScalePrice

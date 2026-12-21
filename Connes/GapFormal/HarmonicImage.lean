@@ -23,7 +23,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- Evaluate the feature function on a spectrum (eq:embedded). -/
 def filterOp (u : ℝ) := act a (fun i => feature Q.scale (eig a i) u)
 /-- Multiply the spectral feature by the input (eq:embedded). -/
@@ -69,9 +68,6 @@ lemma reduce_sum (M : A → Op ι) :
   simp only [reduce,Matrix.mul_sum,Matrix.sum_mul,Finset.smul_sum]
   rw [sum_comm]
 
-#print axioms image_nn
-#print axioms reduce_pos
-#print axioms reduce_sum
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

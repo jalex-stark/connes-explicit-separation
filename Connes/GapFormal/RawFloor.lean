@@ -20,7 +20,6 @@ namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
 
-
 open Real Decoder
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
@@ -67,8 +66,6 @@ theorem ceiling (g : H.lines = e.lines)
   rw [← ordinary_eq S H s Q f g k,apply_mix,Draw.mean_ip]
   exact sub_le_sub le_rfl (mul_le_mul_of_nonneg_left ((Lns).jensen _) (by norm_num))
 
-#print axioms floor
-#print axioms ceiling
 end Fault
 end Raw
 end Grove

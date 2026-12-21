@@ -97,6 +97,4 @@ theorem hiddenR (sep : Signal.Separate S) (i : T) (j : Fin 18) (u : U) :
     PrefixRules.triple,x] using e
 
 end Sampler
-#print axioms Sampler.hiddenL
-#print axioms Sampler.hiddenR
 end MIPStar.GapFormal.ScalePrice

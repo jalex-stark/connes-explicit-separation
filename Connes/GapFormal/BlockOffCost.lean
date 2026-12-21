@@ -74,7 +74,6 @@ lemma off_cost (k : ∀ i, Fits Q (eig (pinch_pos (T i) h))) :
   simp only [Draw.scale]
   ring
 
-#print axioms off_cost
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

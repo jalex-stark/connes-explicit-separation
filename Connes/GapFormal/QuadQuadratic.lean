@@ -9,7 +9,6 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
 
@@ -20,7 +19,6 @@ variable {A B E Y : Type} [AddCommGroup E] [Fintype E]
   [Fintype Y] [Nonempty Y] [Fintype A] [Fintype B] [Nonempty A] [Nonempty B]
   (e : Projection F E Y)
   {δ r v : ℝ} {G : Game X Y A B}
-
 
 /-- Actual uniform game on the two coefficient arrays (eq:quadratic). -/
 def powered (M : Type) [Fintype M] [DecidableEq M] (G : Game X Y A B) :=
@@ -39,6 +37,4 @@ theorem quadratic (g : Free G) (cmp : Comparison G)
   rw [outside_count,Nat.cast_mul,Nat.cast_pow,Nat.cast_sub Fintype.card_pos,Nat.cast_one]
   exact cert
 
-#print axioms powered
-#print axioms quadratic
 end MIPStar.GapFormal.Power

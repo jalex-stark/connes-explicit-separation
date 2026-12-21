@@ -16,7 +16,6 @@ local notation "UX" => Draw.uniform X
 namespace Letters
 variable (h : Letters p z) (S : I → Op ι)
 
-
 /-- Project onto the functions of the letter at a (eq:quadratic). -/
 def seen (a : O) (x : X) := mix (h.given a x).w S
 
@@ -59,8 +58,5 @@ theorem diag (e : mix p.w S = 0) :
     rw [h.pairMix ne (h.seen S b) (h.seen S a),h.seen_mean,e,Matrix.zero_mul]
   · simp
 
-#print axioms left
-#print axioms right
-#print axioms diag
 end Letters
 end MIPStar.GapFormal.Power

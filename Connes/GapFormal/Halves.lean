@@ -68,7 +68,4 @@ lemma hybrid_last (i : Fin m) :
   simp only [z,cut_point,decide_eq_false hi,if_true,Bool.false_eq_true,if_false]
   rfl
 
-#print axioms hybrid
-#print axioms hybrid_first
-#print axioms hybrid_last
 end MIPStar.GapFormal.Square

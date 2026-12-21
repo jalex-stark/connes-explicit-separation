@@ -22,7 +22,6 @@ variable (v : ι × κ → ℂ)
 local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
-
 open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
@@ -73,7 +72,5 @@ theorem shift_triangle :
   exact (Stack.vector_add _ _).trans (pow_le_pow_left₀ (by positivity)
     (add_le_add (sqrt_le_sqrt (root_drop _ _)) le_rfl) _)
 
-#print axioms defect_cost
-#print axioms shift_triangle
 end Grove
 end MIPStar.GapFormal.ScalePrice

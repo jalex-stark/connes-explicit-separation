@@ -46,7 +46,4 @@ lemma left {A : Type} (v : Slot → A) (f : A → ℝ) :
   simp only [Draw.E,Draw.uniform,Fintype.card_fin,← Finset.mul_sum,Nat.cast_ofNat]
   ring
 
-#print axioms Tickets.pairLaw
-#print axioms uniform_pair
-#print axioms left
 end MIPStar.GapFormal.ScalePrice.Prism

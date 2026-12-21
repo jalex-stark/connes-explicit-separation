@@ -224,8 +224,4 @@ theorem discZ_2 (t : ℝ) (h : (127649/254000) ≤ t) (k : t ≤ (127649/127000)
   rw [e]
   positivity
 
-
-#print axioms discZ_0
-#print axioms discZ_1
-#print axioms discZ_2
 end MIPStar.GapFormal.ScalePrice.Channel.Fee

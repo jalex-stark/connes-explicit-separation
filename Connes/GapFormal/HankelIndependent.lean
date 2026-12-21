@@ -52,6 +52,4 @@ theorem no_relation (h : ∀ x, ∑ a, c a*label a x = 0) (b : Exponent) : c b =
   simp only [d,if_true] at z
   exact (mem_filter.mp hj).2 z
 
-#print axioms weighted
-#print axioms no_relation
 end MIPStar.GapFormal.ScalePrice.Codes

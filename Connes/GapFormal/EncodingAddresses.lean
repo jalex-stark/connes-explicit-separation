@@ -45,6 +45,4 @@ lemma mirrors [DecidableEq F] :
   apply decide_eq_true
   exact (rules w s x y).yes _ _ (allow w x y _ _ (h x y a b k))
 
-#print axioms rules
-#print axioms mirrors
 end MIPStar.GapFormal.ScalePrice.Encoding

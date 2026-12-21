@@ -74,7 +74,4 @@ lemma dataBoth (good : Accurate L R f g S l r u w) (h : overlapAt G p L R .one .
   rw [t,good _ _ _ q]
   exact match_eq rfl
 
-#print axioms dataLeft
-#print axioms dataRight
-#print axioms dataBoth
 end MIPStar.GapFormal.ScalePrice.StagePlay

@@ -83,7 +83,5 @@ lemma line_cost (f : Point F → ι → ℂ) [CharP F 2] (q : Fintype.card F = 2
     (by rw [← sqrt_mul h_pos.le]; exact sqrt_le_sqrt (d.inside u)) ratio_nn))
 
 end Cloud
-#print axioms Cloud.point_cost
-#print axioms Cloud.line_cost
 end Grove
 end MIPStar.GapFormal.ScalePrice

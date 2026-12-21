@@ -68,6 +68,4 @@ def fiber : Fiber P.twist L.ask (scheme L P) where
   sample := draw L
   factor s k u := by rw [coupling,P.twist.right]; rfl
 
-#print axioms scheme
-#print axioms fiber
 end MIPStar.GapFormal.ScalePrice.Sampler

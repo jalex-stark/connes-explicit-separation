@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (P T Y : Op ι)
 
-
 /-- Coefficient controlling the quadratic remainder of the potential (sec:reuse). -/
 def remainderCost := θ*radius ι*sqF Y + tr (P*(Y*Y))/2 + θ*ce*energy S Y + mult/2*sqF Y
 
@@ -53,7 +52,6 @@ def Sufficient (P : Op ι) : Prop :=
     θ*tr ((1-T)*(B*B)) ≤ tr (P*(slack T*(B*B))) -
       mult*energyPair S T (B*B) + mult*saved S a (B*B)
 
-#print axioms potential_shift
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

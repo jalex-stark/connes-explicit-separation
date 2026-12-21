@@ -50,6 +50,4 @@ lemma attach (h : (Input.vec J (prompt e)).Has a u) (g : View a v) :
   rw [nk] at s
   exact s.map fun _ _ t => pulled P i j (switches e) t
 
-#print axioms pulled
-#print axioms attach
 end MIPStar.GapFormal.ScalePrice.Reference

@@ -61,7 +61,4 @@ lemma Collision.fixed (h : Collision ν g χ) (hc : 0 ≤ χ) (f : Z → P → A
     rw [if_pos ⟨he.1,he.2.2⟩]
   · split <;> first | exact le_rfl | exact hv
 
-#print axioms Collision.pay
-#print axioms Collision.product
-#print axioms Collision.fixed
 end MIPStar.GapFormal.HS

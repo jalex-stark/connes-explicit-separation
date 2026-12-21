@@ -50,6 +50,4 @@ lemma sample (g : V → V → ℝ) :
     point,Vectors.last]
   rfl
 
-#print axioms sample
-#print axioms integrate
 end MIPStar.GapFormal.ScalePrice.Tile

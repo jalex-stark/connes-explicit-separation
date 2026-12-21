@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 set_option maxRecDepth 2048
 /-- Parameters shared by both endpoints and the verifier (sec:packed). -/
 structure Front (F K : Type) [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
@@ -59,6 +58,4 @@ lemma free : Power.Free w.packed := Second.free _ _ _ _ _ _ _
 lemma total : w.packed.total ≠ 0 := (Second.total _ _ _ _ _ _ _).trans_ne one_ne_zero
 
 end Front
-#print axioms Front.free
-#print axioms Front.total
 end MIPStar.GapFormal.ScalePrice.Feed

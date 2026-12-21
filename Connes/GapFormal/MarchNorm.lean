@@ -55,6 +55,4 @@ lemma average (p : Draw X) (f g : X → A → ι → ℂ) :
   exact (sqrt_le_iff.mp (Signal.sum_triangle (fun a => sq_nonnegative (f x a - g x a))
     (fun a => sq_nonnegative (g x a)) (fun a => split (f x a) (g x a)))).2
 
-#print axioms triple
-#print axioms average
 end MIPStar.GapFormal.ScalePrice.Travel

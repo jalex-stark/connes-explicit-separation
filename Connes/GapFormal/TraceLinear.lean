@@ -50,8 +50,6 @@ theorem pay {r v e k : ℝ} (d : 0 ≤ v) (p : 0 ≤ e)
   rw [sq_sqrt (by positivity),sq_sqrt p] at a
   exact bound.trans (by linarith only [a])
 
-#print axioms linear_cost
-#print axioms pay
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

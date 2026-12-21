@@ -47,6 +47,4 @@ lemma expose_eq (s : Shared F) (v : Private F) :
     apply geo_ext <;> simp [expose,mask,onLine,masked,Slot.fill,pref]
   | skip => simp [expose,mask,onLine,Slot.fill]
 
-#print axioms pref
-#print axioms expose_eq
 end MIPStar.GapFormal.ScalePrice.Feed

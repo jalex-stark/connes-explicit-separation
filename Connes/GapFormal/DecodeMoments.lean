@@ -25,7 +25,6 @@ local notation "Par" => (Draw.uniform F)
 
 variable (ρ : Reports F)
 
-
 /-- Sorted report vectors preserve the scalar law's squared mass (sec:directions). -/
 lemma P_mass (w : Line F) (t : F) : mass (P ρ w t) = mass (localLaw ρ w t).w := by
   unfold P profile
@@ -69,8 +68,6 @@ lemma D_eq (w : Line F) :
   simp only [P_mass]
   rfl
 
-#print axioms tariff_moment
-#print axioms D_eq
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

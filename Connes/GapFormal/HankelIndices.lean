@@ -76,7 +76,4 @@ lemma diagonal (i : Fin n) : index l h i i = l i := Fin.ext (diag l i)
 def minor (x : Point F) : Matrix (Fin n) (Fin n) F := Matrix.of fun i j => x (index l h i j)
 
 end Block
-#print axioms Block.increasing
-#print axioms Block.index_lt
-#print axioms Block.diagonal
 end MIPStar.GapFormal.ScalePrice.Codes

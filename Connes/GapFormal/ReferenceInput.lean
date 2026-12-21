@@ -45,6 +45,4 @@ theorem reference_input :
     decide
   exact ⟨⟨b,h,p⟩,f.mono t,w⟩
 
-#print axioms label_full
-#print axioms reference_input
 end MIPStar.GapFormal.ScalePrice.Reference

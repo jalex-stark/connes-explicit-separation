@@ -71,7 +71,6 @@ lemma balanced_weights (k : R-L = (x-y) • U) :
   have h := mul_le_mul_of_nonneg_right (balanced p q) (sqF_nn U)
   linarith only [h,w]
 
-#print axioms balanced_weights
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

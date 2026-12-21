@@ -20,10 +20,8 @@ variable {B : Type} [Fintype A] [Fintype B]
 
 variable (ρ : Reports F)
 
-
 /-- Common padded alphabet for raw scalars and polynomial reports (sec:directions). -/
 abbrev Alphabet (F : Type) := F ⊕ Answer F
-
 
 /-- Distinct raw polynomials have the required small collision probability (sec:directions). -/
 lemma small_collision (q : Fintype.card F = 2^18) :
@@ -111,8 +109,4 @@ lemma D_eq (w : Lines F) :
   simp only [P_mass]
   rfl
 
-
-#print axioms small_collision
-#print axioms tariff_moment
-#print axioms D_eq
 end MIPStar.GapFormal.ScalePrice.Wide

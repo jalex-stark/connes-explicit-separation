@@ -68,6 +68,4 @@ lemma err_avg : (Pts).E (err f) ≤ (Lns).E (errLine f) := by
     ⟨poly (n:=459) (report f (x,s)),poly_degree _,fun _ => rfl⟩
   exact k.trans_eq (word_err f (x,s) _)
 
-#print axioms improve_degree
-#print axioms err_avg
 end MIPStar.GapFormal.ScalePrice.Wide

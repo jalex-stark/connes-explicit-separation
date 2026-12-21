@@ -50,7 +50,6 @@ theorem fine_line (p : Draw B) (x y : B → A → ℝ) (u : A → ℝ) :
 
 variable (u : V F → B → ℝ) (p : Lines F → F → B → ℝ)
 
-
 /-- Mean profile along a raw line (sec:directions). -/
 def groupMean (w : Lines F) := meanV (Par) (p w)
 /-- Mean pairing of point and observed profiles (sec:directions). -/
@@ -109,7 +108,4 @@ lemma cov_lower : totalVar u p - 2*cov u p ≤ jointDist u p := by
   change _ + (_ - mass (overall p)) - _ ≤ _
   linarith only [group_mass p,i]
 
-
-#print axioms cov_upper
-#print axioms cov_lower
 end MIPStar.GapFormal.ScalePrice.Wide

@@ -47,6 +47,4 @@ lemma column :
   rw [swapped]
   exact nearest f x r s
 
-#print axioms along_opt
-#print axioms nearest
 end MIPStar.GapFormal.ScalePrice.Correction

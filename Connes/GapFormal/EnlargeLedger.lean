@@ -56,7 +56,4 @@ theorem smaller
   rwa [loss_book,Menu.spread,Menu.center,middle,len,variation] at h
 
 end Enlarge
-#print axioms Enlarge.loss_book
-#print axioms Enlarge.joint
-#print axioms Enlarge.smaller
 end MIPStar.GapFormal.ScalePrice

@@ -75,7 +75,4 @@ theorem pair_floor (f : Point F → Point F → FunctionSet F → FunctionSet F 
   refine Draw.mono _ fun x => Draw.mono _ fun y => ?_
   exact mul_le_mul_of_nonneg_left (h.joint (f x y) (hf x y)) (by norm_num)
 
-#print axioms distinct
-#print axioms marginal
-#print axioms pair_floor
 end MIPStar.GapFormal.ScalePrice.Hash

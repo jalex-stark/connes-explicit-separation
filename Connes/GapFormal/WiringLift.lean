@@ -44,6 +44,4 @@ lemma lifted (v : ∀ i, Stored a (fun x => z x i)) (k : (word e).Has a p) (t : 
     (fun i => (group_at e k.snd.snd i).raised (frob F t)) (coord r e v t)
   exact h.map fun _ l w => (((Input.unpacked k.fst).raised (frob F t)).mono l).add w
 
-#print axioms coord
-#print axioms lifted
 end MIPStar.GapFormal.ScalePrice.Wiring

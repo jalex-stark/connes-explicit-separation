@@ -52,5 +52,4 @@ lemma variance (l : Letters p z) (w : T → ℕ) (e : (U T).E (fun a => (w a : �
   simp only [sum_ite_eq,mem_univ,if_true,← mul_sum,← sum_mul,← p.sum] at k
   simpa only [v,pow_two,Nat.cast_sum,sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul] using k
 
-#print axioms variance
 end MIPStar.GapFormal.ScalePrice.Second

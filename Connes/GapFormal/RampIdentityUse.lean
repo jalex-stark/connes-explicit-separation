@@ -65,6 +65,4 @@ theorem integrate_regular (m : Path G Z) (z : Regular Z) (φ : ℝ → ℝ)
     (compare (m.pos u) k (m.le u hu.1.le) (m.hard u)))
     (weight_nn (Ioo_subset_Icc_self hu))
 
-#print axioms scale_square
-#print axioms integrate_regular
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

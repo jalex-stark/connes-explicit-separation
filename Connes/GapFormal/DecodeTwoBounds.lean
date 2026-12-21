@@ -20,7 +20,6 @@ open Curve Bill
 
 variable [Nontrivial B] (q : Draw ι) (φ : ι → B → A) (f : ι → A) (p : Draw B)
 
-
 /-- Center agreement and add the mass outside the first two ranks (sec:directions). -/
 def signedHit := 2*home q φ f p-1+rest (row q φ p)
 /-- Centered agreement of the closest report (sec:directions). -/
@@ -48,8 +47,6 @@ theorem alt2 {d : ℝ} (hd : 0 ≤ d) (h : HS.Collision q φ d) :
   unfold signedHit rest spread affinity
   linarith only [home_cost q φ f p,k,g,s,mul_le_mul_of_nonneg_left (second_cap p) hd]
 
-#print axioms alt1
-#print axioms alt2
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

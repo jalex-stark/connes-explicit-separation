@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Express the missed cost as mean squared mass outside the corresponding outcome (sec:flow). -/
 lemma miss_eq (Z : F → Op ι) (g : ∀ i, (Z i)ᴴ = Z i) :
     missed p T Z = p.E (fun j => ∑ i, sqF (Z i*(1-(T j).E i))) := by
@@ -68,8 +67,6 @@ lemma gap_le (u : ℝ) : gapCost Q h p T u ≤ 2*border Q h p T u := by
   rw [miss_eq p T _ (fun i => (slice_pos Q h (T l) i u).posSemidef.isHermitian.eq)] at g
   simpa only [slice_eq,resolve_r,sub_self,zero_add] using g
 
-#print axioms side_le
-#print axioms gap_le
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

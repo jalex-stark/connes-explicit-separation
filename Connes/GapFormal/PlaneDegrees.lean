@@ -48,6 +48,4 @@ lemma height_zero (h : height P J d = 0) : dy P = 0 ∧ dy J ≤ d := by
   unfold height at h
   omega
 
-#print axioms width_le
-#print axioms height_le
 end MIPStar.GapFormal.ScalePrice.Plane

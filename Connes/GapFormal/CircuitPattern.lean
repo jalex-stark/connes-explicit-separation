@@ -53,6 +53,4 @@ lemma Seen.children (h : Seen a g) (k : Seen a (fun x => f x * g x)) (t : Bit) :
     exact h.add k
   simpa only [First.gate,if_neg e] using k
 
-#print axioms bit_pattern
-#print axioms Seen.children
 end MIPStar.GapFormal.ScalePrice.Circuit

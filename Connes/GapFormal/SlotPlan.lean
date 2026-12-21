@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Pilot choices for a line, a full transcript, a prefix stage or a skipped test
 (sec:intermediate). -/
 inductive Mode
@@ -78,7 +77,4 @@ lemma bit_cast (a : High) (b : Bool) : bit d (castBit d a b) = b := by
 lemma count : Fintype.card Codes = 2048 := by
   simp only [Codes,Step,Fintype.card_sum,Fintype.card_fin,Fintype.card_prod]
 
-#print axioms play_cast
-#print axioms bit_cast
-#print axioms count
 end MIPStar.GapFormal.ScalePrice.First.Slot

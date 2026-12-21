@@ -49,8 +49,6 @@ lemma initial (c s x y : ℝ) :
   dsimp only at g
   linarith only [g]
 
-#print axioms head
-#print axioms initial
 end Bill
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -39,5 +39,4 @@ theorem recover (q : Fintype.card F = 2^18) (ρ : Reports F) (h : tariff ρ ≤ 
   refine ⟨g,1-tau ρ g,by linarith only [b],by linarith only [a],hit_tau ρ g,?_⟩
   exact (rate a b.le).trans (add_le_add (quadratic ρ g q) le_rfl)
 
-#print axioms recover
 end MIPStar.GapFormal.ScalePrice.Wide

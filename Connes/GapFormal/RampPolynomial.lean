@@ -62,8 +62,6 @@ lemma poly_cont (c : Continuous G) (m : Continuous (fun z => radius z • G z))
     simp_rw [mul_left_comm (radius _) a,← tr_smul (radius _),pow_succ',← smul_mul_assoc]
     exact continuous_const.mul l
 
-#print axioms poly_diff
-#print axioms poly_cont
 end Ramp
 end Grove
 end MIPStar.GapFormal.ScalePrice

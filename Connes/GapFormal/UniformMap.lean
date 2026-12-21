@@ -55,7 +55,4 @@ lemma factor {x : V} (hx : x ≠ 0) :
   rw [← hit K U hx,← (Draw.uniform (V →ₗ[K] U)).const 1,← Draw.add]
   exact Draw.cong _ fun g => by split <;> norm_num [Draw.const]
 
-#print axioms push
-#print axioms uniform
-#print axioms factor
 end MIPStar.GapFormal.ScalePrice.Lists

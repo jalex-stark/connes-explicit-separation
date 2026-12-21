@@ -57,7 +57,4 @@ lemma sum_root_bound {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
   rw [add_sq,sq_sqrt hx,sq_sqrt hy]
   linarith only [he]
 
-#print axioms Charge.check
-#print axioms Charge.funds
-#print axioms sum_root_bound
 end MIPStar.GapFormal.Moving

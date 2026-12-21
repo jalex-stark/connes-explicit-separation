@@ -59,7 +59,4 @@ theorem kraft : (∑ x : Prompt X Y F, ((2:ℝ)⁻¹)^widths.ask (kind x)) ≤ 1
     (add_le_add h.kraft_full h.kraft_short))).trans (by norm_num)
 
 end Sizes
-#print axioms Sizes.kraft_line
-#print axioms Sizes.kraft_batch
-#print axioms Sizes.kraft
 end MIPStar.GapFormal.ScalePrice.Wire

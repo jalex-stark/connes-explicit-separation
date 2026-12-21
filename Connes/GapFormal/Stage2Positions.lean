@@ -51,9 +51,4 @@ lemma lawA : Letters (U (X K)) (fun t x => a h x t) :=
 lemma lawB : Letters (U (Y K)) (fun t y => b h y t) :=
   Power.allLetters h.b
 
-#print axioms sizeX
-#print axioms sizeY
-#print axioms sizeP
-#print axioms lawA
-#print axioms lawB
 end MIPStar.GapFormal.ScalePrice.Second

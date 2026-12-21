@@ -14,7 +14,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- Binary scalar field of the first encoding (sec:intermediate). -/
 abbrev Bit := ZMod 2
 /-- Binary basis indexed by the eighteen coordinates (sec:intermediate). -/
@@ -63,6 +62,4 @@ theorem projection_formula (q : Fintype.card F = 2^18) (x : F) (j : Fin 18) :
     dimension q,Finset.sum_range]
   simp only [frob,iterateFrobenius_def,mul_pow,mul_comm]
 
-#print axioms frame
-#print axioms projection_formula
 end MIPStar.GapFormal.ScalePrice.First

@@ -36,6 +36,4 @@ theorem data_input (q : Fintype.card F = 2^18) :
   obtain ⟨l,h,k⟩ := available r e c i q
   exact ⟨⟨l.bank,l.legal,l.count.trans (by decide)⟩,h,k⟩
 
-#print axioms available
-#print axioms data_input
 end MIPStar.GapFormal.ScalePrice.Wiring

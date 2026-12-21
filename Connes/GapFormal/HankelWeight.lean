@@ -53,6 +53,4 @@ theorem unique (σ : Equiv.Perm (Fin n)) (e : σ ≠ 1) :
     (crossing l h σ e) (by decide)) _) _
 
 end Block
-#print axioms Block.crossing
-#print axioms Block.unique
 end MIPStar.GapFormal.ScalePrice.Codes

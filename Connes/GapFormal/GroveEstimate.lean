@@ -73,9 +73,5 @@ lemma inverse_cap : m.W ≤ m.invZ - 1 := by
   rfl
 
 end Player
-#print axioms Player.excess
-#print axioms Player.retained
-#print axioms Player.stop
-#print axioms Player.inverse_cap
 end Grove
 end MIPStar.GapFormal.ScalePrice

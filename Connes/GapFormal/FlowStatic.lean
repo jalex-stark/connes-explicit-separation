@@ -25,7 +25,6 @@ variable [Nonempty F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 /-- Deduce the static inequality from coverage and the local insertion bound (eq:returnflow). -/
 theorem fixed_charge {K : Op ι} (p : Covers S (Ramp.priceOp S K))
     (j : Sufficient S (Ramp.priceOp S K)) : Ramp.Static S K := by
@@ -44,8 +43,6 @@ lemma reserve_lower {X : Op ι} (h : 0 ≤ X) : X ≤ resol S X := by
   rw [step_eq] at e
   exact e.ge.trans (sub_le_self _ (smul_nonneg alpha_pos.le (L_pos S _ (resol_pos S h))))
 
-#print axioms fixed_charge
-#print axioms reserve_lower
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -28,7 +28,6 @@ variable [DecidableEq ι] [DecidableEq F] (s : Fin 18 ↪ F)
   (b : Bundle F) (M : Instruments F ι) {X : Op ι} (p : 0 ≤ X) (g : tr X = 1)
 local notation "S₁" => (scan (b.geometry s) M)
 
-
 /-- Distribution of a line measurement evaluated against a density (sec:directions). -/
 def measured (w : Line F) : Draw (Word F) where
   w i := tr ((M.line w).E i*X)
@@ -54,9 +53,6 @@ lemma point_weight (x : Point F) (i : F) :
   rw [through,Draw.map_E]
   exact (Par).cong fun u => report_weight s b M p g x u i
 
-#print axioms measured
-#print axioms report_weight
-#print axioms point_weight
 end Decode
 end Grove
 end MIPStar.GapFormal.ScalePrice

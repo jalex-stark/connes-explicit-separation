@@ -44,6 +44,4 @@ lemma Fits.square (m : Fits Q s) (i : I) :
 lemma Fits.sub {J : Type} (m : Fits Q s) (f : J → I) : Fits Q (fun j => s (f j)) :=
   ⟨fun j => m.pos (f j),fun j => m.mass (f j),fun i j => m.joint (f i) (f j)⟩
 
-#print axioms exact_grid
-#print axioms Fits.square
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

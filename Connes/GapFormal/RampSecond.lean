@@ -49,6 +49,4 @@ lemma same (p : 0 ≤ y) : mixed y y = 74/69*y^10 := by
   rw [div_self a.ne']
   ring
 
-#print axioms second
-#print axioms same
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

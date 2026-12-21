@@ -69,6 +69,4 @@ theorem sound : d.anchors.Sound := by
     (by rw [mul_two]; exact add_le_add h₁ h₂)
 
 end Decoder.Addresses
-#print axioms Anchors.score_swap
-#print axioms Decoder.Addresses.sound
 end MIPStar.GapFormal.ScalePrice

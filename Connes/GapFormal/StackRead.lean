@@ -64,6 +64,4 @@ theorem read_miss :
   by_cases e : f a = g b <;> simp [e]
 
 end Stack
-#print axioms Stack.reads
-#print axioms Stack.read_miss
 end MIPStar.GapFormal.ScalePrice

@@ -74,5 +74,4 @@ theorem choose_vectors : Nonempty (Vectors F V C) := by
   exact ⟨w,fun s t => Classical.byContradiction fun e => h ⟨s,t,e⟩,
     fun x hx => le_of_not_gt fun e => k ⟨x,hx,e⟩⟩
 
-#print axioms choose_vectors
 end MIPStar.GapFormal.ScalePrice.Incidence

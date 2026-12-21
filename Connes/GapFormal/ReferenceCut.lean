@@ -46,6 +46,4 @@ theorem cut (j : Fin 3) (h : Knows a l)
   refine (kernel_seen r d i h v g).map fun b _ k => ?_
   exact fun z => k ((one d i).piece j z)
 
-#print axioms kernel_seen
-#print axioms cut
 end MIPStar.GapFormal.ScalePrice.Reference

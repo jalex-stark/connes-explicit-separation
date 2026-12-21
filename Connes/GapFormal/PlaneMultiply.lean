@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable (r c : F → F[X])
 
 /-- Grid cells where the proposed row and column disagree (lem:planes). -/
@@ -47,5 +46,4 @@ theorem multiplied (hr : Bounds d r) (hc : Bounds d c) (ha : a+d < Fintype.card 
     (times_degree c ((dx_swap U).le.trans j) hc) e ha hb
   exact ⟨U,H,u,i,j,w,t,l,m⟩
 
-#print axioms multiplied
 end MIPStar.GapFormal.ScalePrice.Plane

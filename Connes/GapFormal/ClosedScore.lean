@@ -59,6 +59,4 @@ theorem closed_score (W : Family w K n) (hn : 0 < n) (R : Roles X Y (Labels K))
   simp only [Source.beta, Fintype.card_fin] at cube
   exact charge_of_cross hp' hp hb c.chord_nn cross hl cube
 
-#print axioms Rates.chord_nn
-#print axioms closed_score
 end MIPStar.GapFormal.Affine

@@ -93,6 +93,4 @@ lemma reject_group (ψ : ι × κ → ℂ) (E : O → Op ι) (F : P → Op κ)
 
 end
 
-#print axioms survive_all
-#print axioms reject_group
 end MIPStar.GapFormal

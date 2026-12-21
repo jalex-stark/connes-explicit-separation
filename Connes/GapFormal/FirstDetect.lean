@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 local notation "Pts" => (Draw.uniform (Wide.V F))
 
 omit [CharP F 2] [Algebra (ZMod 2) F]
@@ -57,6 +56,4 @@ lemma double_test (x : Wide.V F) (h : ∀ a d, Degree 459 (fun t => G a (Wide.sh
   rw [Draw.add,Draw.const,Draw.scale,k] at l
   exact l.trans (by norm_num)
 
-#print axioms find_zero
-#print axioms double_test
 end MIPStar.GapFormal.ScalePrice.First

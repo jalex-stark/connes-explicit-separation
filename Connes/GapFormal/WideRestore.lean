@@ -75,5 +75,4 @@ theorem restore (S : Finset (V F)) (k : 13/1000*R ≤ #S)
     (m:=459) (fun i => m i.val i.prop y) 0
   simpa only [w,shift,zero_smul,add_zero] using z
 
-#print axioms restore
 end MIPStar.GapFormal.ScalePrice.Wide

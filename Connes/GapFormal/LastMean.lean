@@ -70,6 +70,4 @@ theorem Tuning.last_mean (hl : 0 ≤ Lp) (hd : 0 ≤ Dp) (ha : 0 ≤ La) (hv : 0
   exact (sqrt_le_iff.mp (hu.trans (by
     simpa only [add_assoc] using g.last_cost e hl hd ha hv hp he))).2
 
-#print axioms W.cutoff_le
-#print axioms Tuning.last_mean
 end MIPStar.GapFormal.ScalePrice

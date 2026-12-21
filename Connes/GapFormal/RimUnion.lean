@@ -74,7 +74,4 @@ lemma all (b : I → A → Prop) :
     obtain ⟨i,h⟩ := not_forall.mp h
     exact (prod_eq_zero (mem_univ i) (no h)).symm
 
-#print axioms union
-#print axioms avoid_both
-#print axioms all
 end MIPStar.GapFormal.ScalePrice.Incidence

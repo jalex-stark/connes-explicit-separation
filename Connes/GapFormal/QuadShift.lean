@@ -9,13 +9,11 @@ open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
-
 open ScalePrice ScalePrice.Wire
 variable {M F : Type} [Fintype M] [Field F]
 
 variable {C X : Type} [AddCommGroup C] [Fintype C] [Fintype X] [Nonempty X]
   (d : Projection F C X)
-
 
 /-- Coefficients, with optional compression of the constant term (eq:quadratic). -/
 abbrev Address (M F C : Type) := C × Tail (Option M) F
@@ -52,7 +50,4 @@ lemma vary (h : Aff M F) (i : Address M F C) (l : Aff (Option M) F) (t : Other M
       d.name (raw d i (outside h t) + d.π (t.2.val * ev l (coords (outside h t)))) := by
   simp only [word,move,outside,add_sub_cancel_left]
 
-#print axioms move
-#print axioms fixed
-#print axioms vary
 end MIPStar.GapFormal.Power

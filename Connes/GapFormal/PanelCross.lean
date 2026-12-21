@@ -72,5 +72,4 @@ lemma cross :
   rw [Passage.merged,played] at w
   exact w.trans (add_le_add (add_le_add le_rfl p) q)
 
-#print axioms cross
 end MIPStar.GapFormal.ScalePrice.Panel

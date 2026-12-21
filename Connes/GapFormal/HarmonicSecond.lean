@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- Average the spare mass over two independent prompts and all labels (sec:flow). -/
 def reserve (H : Op ι) := p.E fun j => p.E fun l =>
   ∑ i, spare H ((T j).E i) ((T l).E i)
@@ -58,7 +57,6 @@ theorem side_second (k : ∀ j, Rule Q h (T j)) :
   exact p.mono fun j => p.mono fun l => sum_le_sum fun i _ =>
     corner_cost Q h (T j) (T l) (k l) i
 
-#print axioms side_second
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

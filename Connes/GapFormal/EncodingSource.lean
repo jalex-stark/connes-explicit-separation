@@ -52,6 +52,4 @@ include w in
 lemma widths : Wire.Sizes (Second.X K) (Second.Y K) F :=
   ⟨(Second.sizeX w.h).le,(Second.sizeY w.h).le,w.G.q⟩
 
-#print axioms source
-#print axioms widths
 end MIPStar.GapFormal.ScalePrice.Encoding

@@ -46,5 +46,4 @@ theorem patterns {p : ℕ} {z : X → Fin (n+1) → F} (e : Rate p z)
     exact (ih e.tail (fun i => h i.succ)).seq fun b k w =>
       expand r e ((h 0).mono k) w
 
-#print axioms patterns
 end MIPStar.GapFormal.ScalePrice.Circuit

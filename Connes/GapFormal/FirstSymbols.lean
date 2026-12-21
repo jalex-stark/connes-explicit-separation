@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
-
 /-- Polynomial vanishing on the four legal symbols (sec:intermediate). -/
 def phi (x : F) := x^4+x
 
@@ -82,7 +81,5 @@ lemma select (a b : Fin 4) : 1+(r.sym a+r.sym b)^3 = if a = b then 1 else 0 := b
   rw [show ∀ x : F, x*(1+x^3) = phi x by intro x; unfold phi; ring]
   rw [sym_pack,sym_pack,← pack_add,vanishes]
 
-#print axioms legal
-#print axioms select
 end Root
 end MIPStar.GapFormal.ScalePrice.First

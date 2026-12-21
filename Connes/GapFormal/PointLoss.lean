@@ -63,7 +63,6 @@ lemma loss_after (b : 0 ≤ X) :
     Matrix.sub_mul,Matrix.one_mul,Matrix.mul_sub,tr_sub]
   linarith only [k,d,f]
 
-#print axioms loss_after
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

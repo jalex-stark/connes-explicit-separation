@@ -70,7 +70,4 @@ theorem reportable (u : Past F j) (h : Individual 56 f) :
   exact Degree.letters (Degree.sum
     (v:=fun v t => f (replace E j u v t)) (fun v => h j (fill E j.succ (previous j u) v)))
 
-#print axioms current
-#print axioms prior
-#print axioms reportable
 end MIPStar.GapFormal.ScalePrice.SumTest

@@ -59,7 +59,4 @@ lemma earlier {a b : Q × V} (i : Fin 3)
   conv_lhs => rhs; rw [← w]
   rw [← Matrix.mul_assoc,band_restrict,w]
 
-#print axioms dataA
-#print axioms dataB
-#print axioms earlier
 end MIPStar.GapFormal.ScalePrice.Bell

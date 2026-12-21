@@ -23,7 +23,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- A shared rule reproducing both spectra and their cross terms (eq:embed). -/
 structure Link : Prop where
   l : Exact Q (eig a)
@@ -78,8 +77,6 @@ theorem lipschitz :
   exact sum_le_sum fun i _ => sum_le_sum fun j _ =>
     mul_le_mul_of_nonneg_right (gap_cap _ _) (sqF_nn _)
 
-#print axioms distance_sum
-#print axioms lipschitz
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

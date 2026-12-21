@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 variable {F X I : Type} [Field F] {a b : Bank F X}
 
-
 variable (d : Control F) (w : Shared F) (p : Private F)
 
 omit [Field F] in
@@ -44,5 +43,4 @@ lemma covers :
   | prior j =>
     simp [merge,shifted,address,kind,sharedWeight,shown,Slot.masked,mixed]
 
-#print axioms covers
 end MIPStar.GapFormal.ScalePrice.Wiring

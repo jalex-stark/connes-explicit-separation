@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 variable [Fintype F]
 
 /-- Rows where the two polynomial families differ (eq:asym). -/
@@ -44,5 +43,4 @@ theorem asymmetric {r c : F → F[X]} (hr : Bounds d r) (hc : Bounds d c)
   · exact (except_le t x g).trans (by omega)
   · exact (except_le t y (swapped g)).trans (show dx G ≤ a by omega)
 
-#print axioms asymmetric
 end MIPStar.GapFormal.ScalePrice.Plane

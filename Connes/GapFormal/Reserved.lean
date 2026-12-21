@@ -79,6 +79,4 @@ theorem reserve_pvm (L : Dilation (Option A) τ τ) (he : ∀ a, 0 ≤ E a)
     ((reserve_sum R E ht).trans (by simp [gram]))
   exact ⟨P,by simpa only [Matrix.mul_one] using h⟩
 
-#print axioms reserve_hit
-#print axioms reserve_pvm
 end MIPStar.GapFormal.Image

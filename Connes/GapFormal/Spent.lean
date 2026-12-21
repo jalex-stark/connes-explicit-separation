@@ -85,9 +85,5 @@ theorem spent_trace (X : Op ι) :
       Fee.d * tr (variance (primary S) * tau S X) := by
   rw [D_trace,price_spent,geo_trace,Matrix.add_mul,Matrix.smul_mul,tr_add,tr_smul,tau]
 
-#print axioms spent_local
-#print axioms spent_pos
-#print axioms spent_le
-#print axioms spent_trace
 end Channel
 end MIPStar.GapFormal.ScalePrice

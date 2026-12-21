@@ -70,6 +70,4 @@ theorem motion (hk : 0 ≤ k) (hc : 0 ≤ c)
     linarith only [h₃]
 
 end Shift
-#print axioms Shift.exterior
-#print axioms Shift.motion
 end MIPStar.GapFormal.Moving

@@ -63,7 +63,4 @@ lemma unroll (w : V → ι × κ → ℂ) :
       ∑ s, result T S f g J L X Y (w s) s k l)) := by
   simp only [run,evaluate,Wire.uniform_prod,count]
 
-#print axioms basis_total
-#print axioms branch_lower
-#print axioms unroll
 end MIPStar.GapFormal.ScalePrice.Passage

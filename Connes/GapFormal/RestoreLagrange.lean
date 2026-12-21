@@ -10,7 +10,6 @@ set_option synthInstance.maxSize 4096
 variable {F I J : Type} [Field F] {n m : ℕ}
 open SumTest
 
-
 namespace SumTest.Degree
 variable {f g : F → F}
 
@@ -45,7 +44,5 @@ lemma coeff_degree (i : I) : Degree (Fintype.card I-1) (fun x => coeffAt E x i) 
   ⟨Lagrange.basis univ E i,by
     rw [Lagrange.natDegree_basis E.injective.injOn (mem_univ _),card_univ],fun _ => rfl⟩
 
-#print axioms compose
-#print axioms interp
 end SumTest.Degree
 end MIPStar.GapFormal.ScalePrice

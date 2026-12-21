@@ -15,7 +15,6 @@ set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 local notation "U" => Draw.uniform
 
-
 /-- Per-position storage per old slot in each of the six prompt families (sec:packed). -/
 def cost {L : Type} : Role L → ℕ
   | .one => 63047
@@ -46,7 +45,4 @@ lemma west_mean : (U Bob).E (fun j => (west j : ℝ)) = 3574024/256 := by
     card_univ,Fintype.card_fin,nsmul_eq_mul,Tableau.sum_role]
   norm_num [cost,countB]
 
-#print axioms capped
-#print axioms east_mean
-#print axioms west_mean
 end MIPStar.GapFormal.ScalePrice.Second

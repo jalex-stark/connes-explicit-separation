@@ -15,14 +15,12 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 open Penalty
 variable {x y r : ℝ}
-
 
 /-- Expansion factor for the second penalty (eq:returnscalar). -/
 def stretch : ℝ := 404/100
@@ -89,7 +87,6 @@ lemma cash_pos (h : 0 ≤ x) : 0 ≤ cash x := by
     norm_num [Penalty.fee,mult,θ,keep,Penalty.mid,baseFee,z]).trans m)
   exact mul_le_mul_of_nonneg_left (by gcongr; linarith) fee_pos.le
 
-#print axioms cash_pos
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

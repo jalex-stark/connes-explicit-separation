@@ -9,7 +9,6 @@ set_option maxHeartbeats 650000
 set_option synthInstance.maxSize 4096
 variable {F : Type} [Field F] {a b d m n : ℕ}
 
-
 /-- Bound the first degree of a difference (lem:planes). -/
 lemma dx_sub (p q : F[X][Y]) : dx (p-q) ≤ max (dx p) (dx q) := by
   rw [dx,map_sub]
@@ -44,5 +43,4 @@ theorem locator (S : Finset (F × F)) (h : #S < (a+1)*(b+1)) :
     rw [row,eval_sub,eval_sub,sub_eq_zero]
     exact congrFun e ⟨z,hz⟩
 
-#print axioms locator
 end MIPStar.GapFormal.ScalePrice.Plane

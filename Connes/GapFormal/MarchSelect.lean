@@ -70,5 +70,4 @@ lemma selected_data (h : Apart J D) (g : Apart X D) :
   exact add_le_add (sqrt_le_sqrt (cap _ (moved_sq T X v h))) le_rfl
 
 end
-#print axioms selected_data
 end MIPStar.GapFormal.ScalePrice.Travel

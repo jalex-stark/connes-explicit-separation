@@ -23,7 +23,6 @@ open scoped Matrix.Norms.L2Operator
 open Block
 variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 
-
 /-- Kernel of the weighted feature functions (eq:embed). -/
 def kernel (x y : ℝ) := x*y*coeff x y
 /-- Squared distance induced by the kernel (eq:embed). -/
@@ -72,8 +71,6 @@ lemma trace_moment (k : Exact Q (eig a)) (P : Op ι) :
   rw [Grid.trace]
   simp_rw [← Matrix.mul_smul,← Matrix.mul_sum,image_square a Q k]
 
-#print axioms trace_moment
-#print axioms kernel_moment
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

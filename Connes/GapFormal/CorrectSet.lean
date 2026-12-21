@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-
 variable (f : FunctionOn F) (S : Finset F)
 
 /-- Mean directional error on a chosen set (sec:directions). -/
@@ -51,6 +50,4 @@ theorem contract [CharP F 2] (q : Fintype.card F = 2^18) (s : S.Nonempty)
   rw [mul_comm (#S:ℝ),← mul_assoc]
   exact k
 
-#print axioms choose_next
-#print axioms contract
 end MIPStar.GapFormal.ScalePrice.Correction

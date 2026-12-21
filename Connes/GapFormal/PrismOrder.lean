@@ -56,7 +56,4 @@ theorem different {i j : Cycle} (e : turn^i.val = turn^j.val) : i = j := by
   rw [order,Nat.mod_eq_of_lt i.isLt,Nat.mod_eq_of_lt j.isLt] at k
   exact Fin.ext k
 
-#print axioms prime
-#print axioms order
-#print axioms different
 end MIPStar.GapFormal.ScalePrice.Prism

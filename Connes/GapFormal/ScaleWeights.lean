@@ -124,8 +124,5 @@ theorem row_variance (i : Fin 3) :
     fin_cases i <;> norm_num [second,mid,moment,d,h,ν,P,J,A,C,B,I,ind,L,R,F,both,u,
       cuts,rates,r0,r1,r2,c0,c1,c2,Inspect.Row.q,Inspect.den]
 
-#print axioms total
-#print axioms apply_density
-#print axioms row_variance
 end W
 end MIPStar.GapFormal.ScalePrice

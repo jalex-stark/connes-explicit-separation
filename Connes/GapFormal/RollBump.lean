@@ -50,6 +50,5 @@ theorem paid :
   norm_num
   ring
 
-#print axioms paid
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

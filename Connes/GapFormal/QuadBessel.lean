@@ -16,7 +16,6 @@ local notation "UX" => Draw.uniform X
 namespace Letters
 variable (h : Letters p z) (S : I → Op ι)
 
-
 /-- Bound the sum of conditional squares by the original second moment (eq:quadratic). -/
 theorem bessel (e : mix p.w S = 0) (s : ∀ i, (S i)ᴴ = S i) :
     h.bill S ≤ mix p.w (fun i => S i*S i) := by
@@ -50,7 +49,5 @@ theorem centered (s : ∀ i, 0 ≤ S i) (u : ∀ i, S i ≤ 1) :
   simp only [T,sub_mul,mul_sub,m_sub,m_right,m_left,m_const,M,sub_self,sub_zero]
   exact sub_le_sub (m_mono p fun i => BridgeFiber.effect_sq_le (s i) (u i)) le_rfl
 
-#print axioms bessel
-#print axioms centered
 end Letters
 end MIPStar.GapFormal.Power

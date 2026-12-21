@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 /-- Allocate disjoint coordinates to transcript claims and hashes (sec:intermediate). -/
 def slot : Node ⊕ Step ↪ Fin 460 where
   toFun
@@ -74,7 +73,4 @@ def includePair (x y : V F) : Mode → Mode → Prop
   | .full,.line => regular y
   | _,_ => True
 
-#print axioms read_store
-#print axioms read_short
-#print axioms summary
 end MIPStar.GapFormal.ScalePrice.First.Slot

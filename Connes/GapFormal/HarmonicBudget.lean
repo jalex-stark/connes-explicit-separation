@@ -31,7 +31,6 @@ variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
-
 open Real
 
 /-- Apply the root mean square triangle inequality to weighted quadrature (eq:blockloss). -/
@@ -67,8 +66,6 @@ theorem cost_bound :
   simp only [Flow.readings,Grid.add,Grid.draw] at e
   exact e
 
-#print axioms move_cap
-#print axioms cost_bound
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

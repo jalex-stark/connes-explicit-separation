@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 /-- T_a, D₁ and R₁ at one point and one quadrature node (sec:flow). -/
 def kept (u : ℝ) (i : F) := mix p.w (fun j => slice Q h (T j) i u)
 /-- Sum of the variances of the individual label blocks (sec:flow). -/
@@ -77,8 +76,6 @@ theorem combined_cap (u : ℝ) :
   exact add_le_add le_rfl (mismatch_lb (bary_nn Q h p T u) p T _
     (kept_nn Q h p T u) (kept_le Q h p T u))
 
-#print axioms scatter_le
-#print axioms combined_cap
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

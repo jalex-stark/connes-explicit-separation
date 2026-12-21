@@ -66,7 +66,5 @@ theorem charge (N : POVM Seven ι) (x : A) (c : Seven) (eq : Prop) [Decidable eq
   rw [if_neg h,if_neg h,split P N u x,add_comm]
   exact add_le_add (leak_cap P _ N) (correct P N u x c)
 
-#print axioms split_all
-#print axioms charge
 end Leakage
 end MIPStar.GapFormal.ScalePrice

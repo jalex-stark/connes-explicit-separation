@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 
-
 open Real
 variable [Fintype A] (μ : Draw A) (f g : A → ℝ)
 
@@ -40,6 +39,4 @@ lemma private_pass (k : A → ℝ) (p : ℝ) (h : μ.E (fun i => (g i)^2) = p)
   rw [← h]
   simpa only [sq_abs,w,Draw.sub,mul_pow,sq_sqrt (μ.nn (fun _ => sq_nonneg _))] using a
 
-#print axioms scalar_cs
-#print axioms private_pass
 end MIPStar.GapFormal.ScalePrice.First.Slot

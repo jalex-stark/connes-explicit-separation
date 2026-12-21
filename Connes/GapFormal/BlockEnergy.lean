@@ -85,7 +85,6 @@ lemma move_energy (Q : Grid) :
       √(Q.normInt (atEnergy S h)) + √(Q.normInt (betweenPt S h)) :=
   Q.lift (shift_total S h) (at_nn S h) (between_nn S h)
 
-#print axioms move_energy
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

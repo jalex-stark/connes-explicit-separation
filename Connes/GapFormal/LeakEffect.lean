@@ -47,8 +47,5 @@ lemma err_le : errorOp P N ≤ 1 := by
   apply Channel.sq_pos (R:=HS.pinch P (N.E c))
   rw [HS.pinch_star,(N.posSemidef c).isHermitian.eq]
 
-#print axioms err_form
-#print axioms err_pos
-#print axioms err_le
 end Channel
 end MIPStar.GapFormal.ScalePrice

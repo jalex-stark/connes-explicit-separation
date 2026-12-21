@@ -62,5 +62,4 @@ lemma change (w : V → V → ι × κ → ℂ) (a : V → ι × κ → ℂ) :
     (fun r => sq_nonnegative (a t.2.2 - w r t.2.2))
     (fun r => difference T S f g J L X Y (w r t.2.2) (a t.2.2) _ _ _))).2
 
-#print axioms change
 end MIPStar.GapFormal.ScalePrice.Passage

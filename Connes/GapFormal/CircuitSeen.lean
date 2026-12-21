@@ -11,7 +11,6 @@ set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 variable {F X Y I J : Type} [Field F]
 
-
 /-- A scalar readable by a cubic formula on the correct record (sec:packing). -/
 def Seen (a : Bank F X) (f : X → F) := ∃ r : (a.I → F) → F, Formula r ∧ ∀ x, r (a.val x) = f x
 
@@ -63,7 +62,4 @@ lemma sum [Fintype I] {u : I → X → F} (h : ∀ i, Seen a (u i)) :
   exact ⟨_,Formula.sum hr,fun x => by simp only [e]⟩
 
 end Seen
-#print axioms Seen.mono
-#print axioms Seen.add
-#print axioms Seen.sum
 end MIPStar.GapFormal.ScalePrice.Circuit

@@ -59,6 +59,5 @@ theorem design (q : Fintype.card F = 2^18) :
   rw [q] at z
   simpa only [Nat.cast_pow,Nat.cast_ofNat,show (2:ℝ)^18 = 262144 by norm_num] using z
 
-#print axioms design
 end Grove
 end MIPStar.GapFormal.ScalePrice

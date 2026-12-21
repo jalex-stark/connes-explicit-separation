@@ -71,6 +71,4 @@ theorem lower1 (x : ℝ) (hl : (253/1000) ≤ x) (hr : x ≤ (99/200)) :
   · exact lower1_l x hl h
   · exact lower1_r x h hr
 
-#print axioms lower1
-
 end MIPStar.GapFormal.ScalePrice.Grove.Penalty

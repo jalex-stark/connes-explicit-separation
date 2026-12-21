@@ -60,8 +60,6 @@ lemma pinv_gen : pinv a * X * pinv a = pinv a := by
   rw [map_mul,map_mul,act_eig] at e
   exact e
 
-#print axioms fc_reduce
-#print axioms pinv_gen
 end Block
 end Grove
 end MIPStar.GapFormal.ScalePrice

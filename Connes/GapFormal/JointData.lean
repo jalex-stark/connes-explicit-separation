@@ -69,8 +69,5 @@ lemma nc : Commute N C := by
 
 end Joint
 
-#print axioms Joint.ysquare
-#print axioms Joint.reserve_pos
-#print axioms Joint.nc
 end Channel
 end MIPStar.GapFormal.ScalePrice

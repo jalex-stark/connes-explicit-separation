@@ -14,7 +14,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
@@ -71,9 +70,6 @@ lemma deficit_lower (x y : ℝ) :
   linarith only [sq_nonneg (max (keep-y) 0 - (keep-x)),
     mul_le_mul_of_nonneg_right (le_max_left (keep-y) 0) hx]
 
-#print axioms demand_le
-#print axioms deficit_lower
-#print axioms deficit_upper
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

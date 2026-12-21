@@ -67,8 +67,4 @@ lemma hard_error (m : Path G Z) {f g : ℝ → ℝ} {ε : ℝ}
   rw [hardSide,hardSide,← mul_sub,abs_mul,abs_of_nonneg (weight_nn hu)]
   exact (mul_le_mul_of_nonneg_left k (weight_nn hu)).trans_eq (by ring)
 
-#print axioms trace_error
-#print axioms euler_error
-#print axioms soft_error
-#print axioms hard_error
 end MIPStar.GapFormal.ScalePrice.Grove.Ramp

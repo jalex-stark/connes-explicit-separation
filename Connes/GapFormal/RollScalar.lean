@@ -13,7 +13,6 @@ local notation "Pts" => (Draw.uniform (Wide.V F))
 local notation "Par" => (Draw.uniform F)
 local notation "Keys" => (Draw.uniform (Report F))
 
-
 open Real
 namespace Rules
 
@@ -51,7 +50,5 @@ theorem sum_stages (e d c : Step → ℝ)
     ← mul_assoc]
   exact mul_le_mul_of_nonneg_right (by linarith only [fee_bound]) (sum_nonneg fun _ _ => hc _)
 
-#print axioms roll_up
-#print axioms sum_stages
 end Rules
 end MIPStar.GapFormal.ScalePrice.First.Stage

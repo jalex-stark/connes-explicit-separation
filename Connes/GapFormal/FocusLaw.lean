@@ -13,7 +13,6 @@ set_option maxHeartbeats 1400000
 
 variable {X T I : Type} [Fintype X] [Fintype T] [Fintype I]
 
-
 /-- Conditional law of the two vectors used to compute a midpoint. At the full comparison the two
 laws will be point masses (sec:reuse). -/
 structure Origins (T X : Type) [Fintype X] where
@@ -66,6 +65,4 @@ theorem offset (ξ : I → ℂ) :
   ring
 
 end Origins
-#print axioms Origins.deviation
-#print axioms Origins.offset
 end MIPStar.GapFormal.ScalePrice

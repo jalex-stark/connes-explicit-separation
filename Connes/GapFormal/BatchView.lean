@@ -96,8 +96,6 @@ theorem valid (S : Scan F ι) (g : ∀ t, S.free (Q t)) :
   exact view_valid (key b) (report Q) m S (posterior m b h) (slot_side Q S g)
     (key_law (draw b) (point b) (key b) m.random (conditionalLaw m b h))
 
-#print axioms Rj_bound
-#print axioms valid
 end BatchView
 end Channel
 end MIPStar.GapFormal.ScalePrice

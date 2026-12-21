@@ -15,7 +15,6 @@ open scoped Classical
 namespace Grove
 open HS Channel Wire Leakage
 
-
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
@@ -58,7 +57,6 @@ lemma clipped_lower (p : 0 ≤ r) (a : x ≤ r) (b : y ≤ r) :
       rw [max_eq_right (le_of_not_ge h),zero_mul,sub_zero]
       exact (sub_le_self _ (mul_nonneg p (sq_nonneg _))).trans (le_max_right _ _)
 
-#print axioms clipped_lower
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

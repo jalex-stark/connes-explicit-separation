@@ -29,6 +29,4 @@ theorem from_cubic (n : Sizes X Y F) :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   HasTrial.pack (from_cubic_trial g n)
 
-#print axioms from_cubic_trial
-#print axioms from_cubic
 end MIPStar.GapFormal.ScalePrice.Codes

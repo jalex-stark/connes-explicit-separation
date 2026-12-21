@@ -27,7 +27,6 @@ local notation "C₁" => (Channel.variance (primary S))
 
 variable (P T Y : Op ι)
 
-
 /-- Difference from the scalar upper price (sec:flow). -/
 def slack (T : Op ι) := β • (1 : Op ι)-T
 
@@ -87,7 +86,6 @@ theorem exists_max (η : ℝ) :
     ∃ T ∈ domain ι, IsMaxOn (objective S P η) (domain ι) T :=
   domain_compact.exists_isMaxOn ⟨0,domain_zero⟩ (cont_objective S P η)
 
-#print axioms exists_max
 end Flow
 end Grove
 end MIPStar.GapFormal.ScalePrice

@@ -29,7 +29,6 @@ open Real
 variable (p : Draw A) (T : A → Projectors F ι)
 local notation "M₀" => (Leakage.avg p T)
 
-
 include e in
 /-- Control both off-support sides of a Hermitian matrix retaining the corner (sec:flow). -/
 lemma double_side (s : Xᴴ = X) :
@@ -62,7 +61,6 @@ lemma shifted_at (j : A) (i : F) (u : ℝ) :
   rw [kept,← m_left,← m_right]
   exact sub_nonneg.mp (mpos p _)
 
-#print axioms shifted_at
 end Harmonic
 end Grove
 end MIPStar.GapFormal.ScalePrice

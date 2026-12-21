@@ -67,8 +67,6 @@ omit [DecidableEq ι] in
 lemma trace (T : ℝ → Op ι) : Q.avg (fun u => tr (T u)) =
     tr (∑ j, Q.w j • T (Q.node j)) := by simp only [avg,tr_sum,tr_smul]
 
-#print axioms draw
-#print axioms trace
 end Grid
 end Ramp
 end Grove
