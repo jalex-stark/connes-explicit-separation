@@ -173,11 +173,6 @@ def lost (μ : Draw Z) (f : Z → P → A) :=
 def prior (μ : Draw Z) (U : Z → A → Op ι) :=
   μ.E fun z => ∑ a, sqF ((D z).E a*Y*U z a)
 
-omit [DecidableEq P] in
-/-- The expected mismatch loss is nonnegative. -/
-theorem lost_nn : 0 ≤ lost C Y D μ f :=
-  μ.nn fun _ => wrong_nn _ _ _
-
 /-- Control the fixed incoming readout by prior error, mismatch and the surviving off-diagonal
 cost. -/
 theorem Collision.return_mean {T : P → Op ι} {U : Z → A → Op ι}

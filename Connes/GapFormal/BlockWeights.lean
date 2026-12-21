@@ -134,16 +134,6 @@ structure Paired (Q : Grid) : Prop where
   cross : ∀ i j, Q.avg (fun u => cut (eig a i) u * cut (eig b j) u) =
     mixed (root (eig a i)) (root (eig b j))
 
-/-- A shared spectral rule gives the required paired moments. -/
-lemma paired {I : Type} {s : I → ℝ} (m : Fits Q s)
-    (f g : ι → I) (l : ∀ i, s (f i) = eig a i) (r : ∀ j, s (g j) = eig b j) :
-    Paired a b Q := by
-  refine ⟨?_,?_,?_⟩
-  · simpa only [l] using m.sub f
-  · simpa only [r] using m.sub g
-  · intro i j
-    simpa only [l,r] using m.joint (f i) (g j)
-
 /-- Normalized squared ramp distance between two eigenvalues. -/
 def distance (x y : ℝ) := metric (root x) (root y)
 
@@ -163,10 +153,6 @@ lemma lip {x y : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) : distance x y ≤ (x-y)^2 := 
 lemma balanced {x y : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) :
     2*(x^2+y^2)*distance x y ≤ (x^2-y^2)^2 := by
   simpa only [tenth p,tenth q] using (bounds (root_pos p) (root_pos q)).2
-
-/-- Bound distance using the two separate squared eigenvalues. -/
-lemma separate {x y : ℝ} (p : 0 ≤ x) (q : 0 ≤ y) : distance x y ≤ (x^2+y^2)/t := by
-  simpa only [tenth p,tenth q] using Ramp.simple (root_pos p) (root_pos q)
 
 end Block
 end Grove

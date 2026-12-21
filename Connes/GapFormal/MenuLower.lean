@@ -37,9 +37,6 @@ inductive Role (L : Type) where
   | ref (i : Fin 3)
   deriving Fintype, DecidableEq
 
-/-- The first square role witnesses nonemptiness. -/
-instance {L : Type} : Nonempty (Role L) := ⟨.one⟩
-
 variable {L : Type} [Fintype L]
 
 /-- Enumerate the roles by four singletons, third labels and reference indices. -/

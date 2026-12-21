@@ -218,11 +218,6 @@ lemma L_mono {X Y : Op ι} (h : X ≤ Y) : L S X ≤ L S Y := by
   refine m_mono _ fun z => sum_le_sum fun a _ => ?_
   simpa only [mean_star] using HS.push_le h ((S.M z).E a)
 
-/-- The line pinching channel preserves order. -/
-lemma D_mono {X Y : Op ι} (h : X ≤ Y) : D S X ≤ D S Y := by
-  unfold D
-  exact m_mono _ fun z => m_mono _ fun w => HS.pinch_mono _ h
-
 /-- The line pinching channel fixes the identity. -/
 lemma D_one : D S 1 = 1 := by simp only [D,HS.pinch_one,m_const]
 

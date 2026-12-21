@@ -231,10 +231,6 @@ lemma base_sq : base v n * base v n = residual v n := by
   rw [base,(polar YT).gram,conjTranspose_conjTranspose]
   exact residual_gram v n
 
-/-- Squared trace mass of the factor equals the residual pairing. -/
-lemma base_mass : tr (base v n * base v n) = pair v 1 n.W := by
-  rw [base_sq,residual_mass]
-
 end
 
 section

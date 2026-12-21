@@ -39,14 +39,6 @@ lemma congr (h : Knows a l) (p : ∀ x v, l x v = k x v) : Knows a k :=
 lemma comp (h : Knows a l) (t : B →ₗ[F] A) : Knows a (fun x => (l x).comp t) :=
   fun v => h (t v)
 
-/-- Add the evaluations of two functionals. -/
-lemma add (h : Knows a l) (g : Knows a k) : Knows a (fun x => l x + k x) :=
-  fun v => (h v).add (g v)
-
-/-- Subtract the evaluations of two functionals. -/
-lemma sub (h : Knows a l) (g : Knows a k) : Knows a (fun x => l x - k x) :=
-  fun v => (h v).sub (g v)
-
 variable {d : X → Dual F (A × B)}
 
 /-- Read the restriction to the left summand. -/
@@ -56,14 +48,6 @@ lemma fst (h : Knows a d) : Knows a (fun x => (d x).comp (LinearMap.inl F A B)) 
 /-- Read the restriction to the right summand. -/
 lemma snd (h : Knows a d) : Knows a (fun x => (d x).comp (LinearMap.inr F A B)) :=
   h.comp _
-
-/-- Combine the two restrictions to evaluate on every pair. -/
-lemma pair (h : Knows a (fun x => (d x).comp (LinearMap.inl F A B)))
-    (g : Knows a (fun x => (d x).comp (LinearMap.inr F A B))) : Knows a d := by
-  rintro ⟨u,v⟩
-  refine ((h u).add (g v)).congr fun x => ?_
-  simp only [LinearMap.comp_apply,LinearMap.inl_apply,LinearMap.inr_apply,← map_add,
-    Prod.mk_add_mk,add_zero,zero_add]
 
 end Knows
 

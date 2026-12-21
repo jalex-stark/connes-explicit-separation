@@ -51,10 +51,6 @@ lemma both_outputs (h : Terms a r e c p z y) (k : View a w)
 
 /-! Both weighted H values from raw data for the 11 comparison (sec:packing). -/
 
-/-- Preserve both payload outputs after adding cells. -/
-lemma Outputs.mono (h : Outputs a r e c p w z y) (l : a ≤ b) :
-    Outputs b r e c p w z y := fun d => (h d).mono l
-
 /-- One four-cell interpolation table and two multiplication gates give all answer functions, so
 this part fits in 29 of the allowed 64 products. -/
 lemma interpolation (h : Tables a r e c p z) (k : View a w)

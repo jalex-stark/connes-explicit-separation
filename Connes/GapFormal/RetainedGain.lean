@@ -18,8 +18,6 @@ open Fee Real
 open Bill
 namespace Penalty
 
-/-- Excess of the affine slope above one (eq:returnscalar). -/
-def gap := β-1
 /-- Width of the quadratic branch below zero (eq:returnscalar). -/
 def sideFee := 3*z/(2*(1-z)*(1+1/(2*lam)))
 /-- Penalty value at the zero breakpoint (eq:returnscalar). -/
@@ -60,12 +58,6 @@ structure Certificate (p q : ℝ → ℝ) : Prop where
   pos : ∀ x : ℝ, 0 ≤ x → x ≤ 1 → 0 ≤ q x
   compare : ∀ x : ℝ, 0 ≤ x → x ≤ 1 →
     x*q x - powerRatio*p x + quadratic x ≤ retained (affine x)
-
-/-- The primitive has no constant term (eq:returnscalar). -/
-lemma at_zero {p q : ℝ → ℝ} (h : Primitive p q) : p 0 = 0 := by
-  induction h with
-  | nil => rfl
-  | cons n c _ ih => simp only [zero_pow (Nat.succ_ne_zero _),mul_zero,zero_add,ih]
 
 end Penalty
 end Grove

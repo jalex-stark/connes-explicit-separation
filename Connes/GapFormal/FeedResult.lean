@@ -334,10 +334,6 @@ namespace Front
 /-- Read the old summaries using the chosen first-game data. -/
 def read := report w.r w.e w.c w.d
 
-/-- Finite independent-question game built from the two samplers. -/
-def base := StagePlay.free w.G w.p (plan w.d false) (plan w.d true)
-  (w.read false) (w.read true)
-
 /-- All-site game before storage exceptions. -/
 def complete := Second.full w.h w.G w.p (plan w.d false) (plan w.d true)
   (w.read false) (w.read true)

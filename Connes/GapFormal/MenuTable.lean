@@ -21,8 +21,6 @@ variable {x y : ℝ}
 
 /-- Zero is an admissible rational weight. -/
 lemma zero : Odds 0 := ⟨0,1,by decide,by norm_num⟩
-/-- One is an admissible rational weight. -/
-lemma one : Odds 1 := ⟨1,1,by decide,by norm_num⟩
 
 /-- Rational weights are closed under addition. -/
 lemma add (h : Odds x) (e : Odds y) : Odds (x+y) := by

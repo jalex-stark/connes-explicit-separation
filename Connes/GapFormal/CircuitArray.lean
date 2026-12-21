@@ -46,14 +46,6 @@ def switches : Control F where
   flag := (parts e 1 17 rfl).trans (Equiv.prodCongr code1
     (Fintype.equivOfCardEq (by simp [Bits,Bit,High,ZMod.card])))
 
-/-- Recover the selected mode using the first eleven bits. -/
-lemma play_at (x : F) : play (switches e) x =
-    kind (code11 (fun i => e.equivFun x (partitionBits 11 7 rfl (.inl i)))) := rfl
-
-/-- Recover the selected flag from its one designated bit. -/
-lemma bit_at (x : F) : bit (switches e) x =
-    code1 (fun i => e.equivFun x (partitionBits 1 17 rfl (.inl i))) := rfl
-
 end
 
 /-! costpacked.tex. Supply the game with coordinate-based controls. -/

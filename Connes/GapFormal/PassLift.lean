@@ -208,11 +208,6 @@ variable (J : Projectors A ι) (L : Projectors B ι) (X Y : Projectors V ι)
 def joined (k l : V) := ∑ s, risk (shift T f J X k s) (shift S g L Y l s)
   (dataVector S P v s) mismatch
 
-omit [Fintype Q] [Fintype W] [DecidableEq Q] [DecidableEq W] in
-/-- The recovered disagreement is nonnegative. -/
-lemma joined_nn (k l : V) : 0 ≤ joined T S f g P v J L X Y k l :=
-  sum_nonneg fun _ _ => risk_nn _ _ _ _
-
 variable {P D J L X Y}
     (hd : Apart P D) (hj : Apart J D) (hx : Apart X D)
     (hl : Apart L P) (hy : Apart Y P) (e : Apart J L) (h : Apart J Y)

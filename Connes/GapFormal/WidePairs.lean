@@ -127,9 +127,6 @@ variable (f g h : FunctionOn F)
 /-- Uniform Hamming distance between two point functions. -/
 def distance := apart (Pts) f g
 
-/-- The uniform distance is nonnegative. -/
-lemma distance_nn : 0 ≤ distance f g := (Pts).nn fun _ => miss_nn _ _
-
 /-- Uniform distance satisfies the triangle inequality. -/
 lemma distance_tri : distance f h ≤ distance f g + distance g h := by
   unfold distance apart
@@ -378,9 +375,6 @@ def err (s : V F) := (Pts).E (lossAt f s)
 
 /-- The directional error is nonnegative. -/
 lemma err_nn (s : V F) : 0 ≤ err f s := (Pts).nn fun _ => miss_nn _ _
-/-- The directional error is at most one. -/
-lemma err_cap (s : V F) : err f s ≤ 1 :=
-  ((Pts).mono (fun x => miss_cap (f x) (improve f s x))).trans ((Pts).const 1).le
 
 /-- Compute the variance of the indicator of a change. -/
 lemma err_var (s : V F) : Moving.variance (Pts) (lossAt f s) = err f s*(1-err f s) := by

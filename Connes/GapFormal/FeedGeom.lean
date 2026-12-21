@@ -63,12 +63,6 @@ def down (b : Access F X Y) : Access F A Y where
   put := a.put.comp b.put
   back y := by simp only [LinearMap.comp_apply,back]
 
-/-- Combine two readouts and sections on a product. -/
-def pair (b : Access F B Y) : Access F (A × B) (X × Y) where
-  get := a.get.prodMap b.get
-  put := a.put.prodMap b.put
-  back y := by simp only [LinearMap.prodMap_apply,back]
-
 end Access
 
 end

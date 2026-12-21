@@ -158,20 +158,6 @@ lemma G_eq : j.G = Fee.c • T - (1-T)*j.P*(1-T) := by
   simp only [map_smul,map_sub,map_one,map_mul,t,act_eig] at e
   exact e
 
-/-- The survival operator commutes with the weight. -/
-lemma W_comm : Commute (1-T) j.W := by
-  let t := eig j.tp
-  have he := congrArg (act j.tp) (mul_comm (1-t) (weight ∘ t))
-  simp only [map_mul,map_sub,map_one,t,act_eig] at he
-  exact he
-
-/-- The survival operator commutes with the price. -/
-lemma P_comm : Commute (1-T) j.P := by
-  let t := eig j.tp
-  have he := congrArg (act j.tp) (mul_comm (1-t) (frac ∘ t))
-  simp only [map_mul,map_sub,map_one,t,act_eig] at he
-  exact he
-
 /-! Dinur/paper/costweighted.tex. Jensen for the geometric
 conjugations and their comparison with S = p(T)−N (sec:weighted). -/
 section
@@ -317,8 +303,6 @@ lemma cap_ok {t : ℝ} (h : t ∈ Set.Icc (0:ℝ) (1+ε)) :
   · subst t; norm_num [cap,edge]
   rw [cap,if_neg e,inv_mul_cancel₀ (edge_pos h e).ne',one_mul]
 
-/-- The inverse edge coefficient is nonnegative. -/
-lemma rateZ_nn : 0 ≤ rateZ := by norm_num [rateZ,η,g]
 /-- The reserved credit is at most the allowed fraction. -/
 lemma gap_nn : 0 ≤ η-g := by norm_num [η,g]
 end Fee

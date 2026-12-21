@@ -360,11 +360,6 @@ variable {y : X → F} {w : X → First.Weight F}
 lemma Tables.mono (h : Tables a r e c p z) (l : a ≤ b) : Tables b r e c p z :=
   fun d i j => (h d i j).mono l
 
-omit [Fintype F] in
-/-- Retain the available answer tests after enlarging the bank. -/
-lemma Values.mono (h : Values a r y) (l : a ≤ b) : Values b r y :=
-  ⟨fun i => (h.1 i).mono l,h.2.mono l⟩
-
 /-- Require access to all comparison and legality terms for the two roles. -/
 def Terms (a : Bank F X) (r : Root F) (e : Frame F) (c : Check)
     (p : X → Pair F) (z : X → V F) (y : X → F) :=

@@ -122,54 +122,6 @@ variable {X Y A B ι κ : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
 /-- A convenient curried expectation under a joint draw. -/
 def E₂ (μ : Draw (X × Y)) (f : X → Y → ℝ) := μ.E fun z => f z.1 z.2
 
-/-- Pay for the average weighted change using the mean entropy charge. -/
-lemma pay (h : Rate price t k c s T) (p : Draw X) (q : Draw Y) (μ : Draw (X × Y)) :
-    let L := left S p
-    let R := right S q
-    H t k c s*d L R μ S.z+(t-k)*dIn L R μ S.z ≤ T*E₂ μ S.D := by
-  simp only [d,dIn,E₂,← μ.scale,← μ.add]
-  apply μ.mono
-  intro z
-  rw [inside,product_eq]
-  exact h.cost.use (S.cost z.1 z.2) (add_nonneg (sq_nonnegative _) (sq_nonnegative _))
-
-/-- Both conditional laws use the same measurements. Only the center is allowed to depend on the
-law and on the chosen slope. -/
-theorem Rate.apply (h : Rate price t k c s T) (w : Coupled p q μ s) :
-    ∃ C, E₂ μ (rejectAt S C) ≤ (1+1/(t-1))*E₂ μ (Signal.loss S)+T*E₂ μ S.D ∧
-      ∀ ξ, N₂ (C-ξ) ≤ (1+c)*p.variation q S.u S.v ξ := by
-  obtain ⟨C,hC,hξ⟩ := motion S w h.sPos h.sSmall h.tPos.le h.kPos h.kLe h.cPos h.scalar
-  refine ⟨C,?_,hξ⟩
-  have e := μ.mono fun z => loss_change S z.1 z.2 h.tPos C
-  rw [μ.add,μ.scale] at e
-  have h' := hC.trans (pay S h p q μ)
-  simp only [bill,product_eq] at h'
-  exact e.trans (add_le_add_right h' _)
-
-/-- With zero displacement the P-only bound holds at the ordinary midpoint. -/
-theorem Rate.fixed (h : Rate price t k 0 s T) (w : Coupled p q μ s) :
-    E₂ μ (rejectAt S (p.center q S.u S.v)) ≤
-      (1+1/(t-1))*E₂ μ (Signal.loss S)+T*E₂ μ S.D := by
-  let L := left S p
-  let R := right S q
-  obtain ⟨a,b,V,ha,hb,hV⟩ := local_feasible (p := p) (q := q) S h.sPos h.scalar
-  have hc : V = center L R := by
-    have e := hV.2
-    rw [zero_mul] at e
-    change N₂ (V-center L R) ≤ 0 at e
-    exact sub_eq_zero.mp (dotProduct_star_self_eq_zero.mp
-      ((dot_sq _).trans (by rw [le_antisymm e (sq_nonnegative _)]; simp)))
-  have f (x y) : joint L R x y *ᵥ S.z x y = S.z x y := by
-    rw [product_eq]
-    exact S.fix_z ..
-  have he := (opposite S p q).motion w f h.sPos h.sSmall h.tPos.le h.kPos h.kLe h.cPos ha hb hV
-  have h' := he.1.trans (pay S h p q μ)
-  rw [hc] at h'
-  simp only [bill,product_eq] at h'
-  have e := μ.mono fun z => loss_change S z.1 z.2 h.tPos (center L R)
-  rw [μ.add,μ.scale] at e
-  exact e.trans (add_le_add_right h' _)
-
 end
 
 /-! Dinur/paper/costmoving.tex and costprices.tex. Certify the logarithmic
@@ -216,16 +168,6 @@ theorem funds {J : Type} {price : J → Penalty} (h : Charge x y T)
   exact (div_le_iff₀ (pow_pos h.pos _)).mpr ((by rw [one_mul]; exact h.fee))
 
 end Charge
-
-/-- Bound the square of a two-root sum by a certified scalar ceiling. -/
-lemma sum_root_bound {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
-    (h : 0 ≤ z-x-y) (e : 4*x*y ≤ (z-x-y)^2) : (√x+√y)^2 ≤ z := by
-  have he : 2*√x*√y ≤ z-x-y := by
-    apply le_of_sq_le_sq _ h
-    rw [mul_pow,mul_pow,sq_sqrt hx,sq_sqrt hy]
-    linarith only [e]
-  rw [add_sq,sq_sqrt hx,sq_sqrt hy]
-  linarith only [he]
 
 end MIPStar.GapFormal.Moving
 

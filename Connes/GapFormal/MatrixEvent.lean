@@ -71,14 +71,6 @@ lemma delta_self (h : H.Across K) :
     size (H.delta K u u) = √(N₂ (H.miss K *ᵥ u)) := by
   rw [size_delta,h.same,mul_div_cancel_left₀ _ (by norm_num)]
 
-/-- Exchanging the families and vectors leaves the size unchanged. -/
-lemma delta_symm (h : H.Across K) :
-    size (H.delta K u v) = size (K.delta H v u) := by
-  unfold size
-  congr 2
-  refine sum_congr rfl fun a _ => ?_
-  rw [delta,delta,h.lump,h.symm.lump,flip_sub]
-
 /-- The two-vector size controls mismatch at their midpoint. -/
 theorem midpoint (h : H.Across K) :
     √(N₂ (H.miss K *ᵥ ((1/2:ℝ) • (u+v)))) ≤ size (H.delta K u v) := by

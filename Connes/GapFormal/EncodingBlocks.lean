@@ -106,10 +106,6 @@ def project (p : B → A) (k : Function.Surjective p) (h : m ≤ n) : Input F B 
   legal := l.legal.pull _ k
   count := l.count.trans h
 
-/-- Read the projected input from a larger layout. -/
-lemma from_project {p : B → A} {k : Function.Surjective p} {h : m ≤ n} {z : X → B}
-    (r : (project l p k h).Has a z) : l.Has a (fun x => p (z x)) := r
-
 /-- There are 65,536 old slots. -/
 lemma slots : Fintype.card Feed.J = 65536 := Fintype.card_fin _
 

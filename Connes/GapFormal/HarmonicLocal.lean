@@ -298,11 +298,6 @@ lemma slice_eq (i : F) (u : ℝ) : slice Q h P i u = sample Q h P u * P.E i := b
 lemma sum_slice (u : ℝ) : ∑ i, slice Q h P i u = sample Q h P u := by
   simp only [slice_eq,← Matrix.mul_sum,P.sum,Matrix.mul_one]
 
-/-- An outcome projector fixes its own block image. -/
-lemma slice_support (i : F) (u : ℝ) :
-    P.E i*slice Q h P i u = slice Q h P i u := by
-  rw [slice_eq,← Matrix.mul_assoc,sample_comm,Matrix.mul_assoc,P.proj]
-
 /-! The correlation lost on separate blocks
 is exactly the contribution from off-diagonal entries of the mean effect. -/
 

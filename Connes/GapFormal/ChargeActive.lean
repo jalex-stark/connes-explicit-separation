@@ -138,27 +138,14 @@ def varScale : ℝ := 5841/1000000
 /-- Energy coefficient in the incidence correction. -/
 def energyScale : ℝ := 7368/1000000
 
-/-- The gain used by the integrated estimate exceeds the final threshold in sec:scaleprice. -/
-theorem gain_gt : (38452360 : ℝ)/100000000 < gain := by norm_num [gain]
-
-/-- The chosen gain is positive. -/
-lemma gain_pos : 0 < gain := by norm_num [gain]
-/-- The charge multiplier is positive. -/
-lemma coeff_pos : 0 < coeff := by norm_num [coeff,β,t]
 /-- The integrated energy coefficient is positive. -/
 lemma ce_pos : 0 < ce := by norm_num [ce,mult,z,lam,θ]
 /-- The integrated variance coefficient is positive. -/
 lemma cv_pos : 0 < cv := by norm_num [cv,t,β]
 /-- The joint scale is positive. -/
 lemma span_pos : 0 < span := by norm_num [span,β,t]
-/-- The linear energy price is positive. -/
-lemma linearE_pos : 0 < linearE := by norm_num [linearE]
-/-- Evaluate the variance coefficient exactly. -/
-lemma cv_eq : cv = 4715000/16068397 := by norm_num [cv,t,β]
 /-- The joint coefficient covers the variance coefficient. -/
 lemma joint : cv ≤ combined := by norm_num [combined,ce,mult,z,lam,θ,cv,t,β]
-/-- The normalized charge multiplier is nonnegative. -/
-lemma bp : 0 ≤ coeff/θ := (div_pos coeff_pos θ_pos).le
 
 /-- Linear trace estimate including the two scalar errors. Arguments are squared mass,
 directional variance, pinching energy and trace charge. -/

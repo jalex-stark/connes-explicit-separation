@@ -62,13 +62,6 @@ lemma linear (a : K F) (x : F) : tr q (a*x) = a*tr q x := by
   change (a:F)*x+bar F (a*x) = (a:F)*(x+bar F x)
   rw [map_mul,fixed_bar,mul_add]
 
-/-- Scaling by a subfield element multiplies the norm by its square. -/
-lemma scale (a : K F) (x : F) : norm q (a*x) = a^2*norm q x := by
-  apply Subtype.ext
-  change (a:F)*x*bar F (a*x) = (a:F)^2*(x*bar F x)
-  rw [map_mul,fixed_bar]
-  ring
-
 /-- The trace vanishes exactly on the fixed elements. -/
 lemma kernel (x : F) : tr q x = 0 ↔ bar F x = x := by
   rw [Subtype.ext_iff]

@@ -153,9 +153,6 @@ variable (f g h : FunctionOn F)
 /-- Uniform discrepancy of two raw point functions. -/
 def distance := apart (Pts) f g
 
-/-- The discrepancy is nonnegative. -/
-lemma distance_nn : 0 ≤ distance f g := (Pts).nn fun _ => miss_nn _ _
-
 /-- The discrepancy satisfies the triangle inequality. -/
 lemma distance_tri : distance f h ≤ distance f g + distance g h := by
   unfold distance apart

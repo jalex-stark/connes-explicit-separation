@@ -38,10 +38,6 @@ lemma rescale : scale * Q.normInt f = Q.avg f := mul_div_cancel₀ _ spos.ne'
 lemma norm_add : Q.normInt (fun u => f u + g u) = Q.normInt f + Q.normInt g := by
   rw [normInt,Grid.add,add_div,normInt,normInt]
 
-/-- The normalized integral preserves differences. -/
-lemma norm_sub : Q.normInt (fun u => f u - g u) = Q.normInt f - Q.normInt g := by
-  rw [normInt,Grid.sub,sub_div,normInt,normInt]
-
 /-- Pull a left scalar through the normalized integral. -/
 lemma norm_mul (r : ℝ) : Q.normInt (fun u => r*f u) = r*Q.normInt f := by
   rw [normInt,Grid.mul,mul_div_assoc,normInt]
@@ -67,10 +63,6 @@ lemma norm_mono {f g : ℝ → ℝ} (h : ∀ u, f u ≤ g u) : Q.normInt f ≤ Q
 /-- The normalized integral of a nonnegative function is nonnegative. -/
 lemma norm_nn {f : ℝ → ℝ} (h : ∀ u, 0 ≤ f u) : 0 ≤ Q.normInt f :=
   div_nonneg (Q.nonneg h) spos.le
-
-/-- Pointwise equality gives equality of normalized integrals. -/
-lemma norm_cong {f g : ℝ → ℝ} (h : ∀ u, f u = g u) : Q.normInt f = Q.normInt g := by
-  rw [funext h]
 
 end Grid
 end Ramp

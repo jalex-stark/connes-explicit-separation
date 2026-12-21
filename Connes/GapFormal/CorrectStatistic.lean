@@ -189,9 +189,6 @@ def err (s : F) := (Pts).E (lossAt f s)
 
 /-- Correction cost is nonnegative. -/
 lemma err_nn (s : F) : 0 ≤ err f s := (Pts).nn fun _ => miss_nn _ _
-/-- Correction cost is at most one. -/
-lemma err_cap (s : F) : err f s ≤ 1 :=
-  ((Pts).mono (fun x => miss_cap (f x) (improve f s x))).trans ((Pts).const 1).le
 
 /-- Compute the variance of the Boolean correction error. -/
 lemma err_var (s : F) : Moving.variance (Pts) (lossAt f s) = err f s*(1-err f s) := by

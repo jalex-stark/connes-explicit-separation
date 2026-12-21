@@ -344,12 +344,6 @@ lemma value_star : (valueOp S R)ᴴ = valueOp S R := by
 lemma var_pos : 0 ≤ variance R :=
   sub_nonneg.mpr (mix_le (Pts).pos (Pts).total _ h.bound)
 
-/-- The variance of a valid view is bounded by the identity. -/
-lemma var_le : variance R ≤ 1 := by
-  unfold variance
-  refine sub_le_self _ (mix_nn (Pts).pos _ fun z => sum_nonneg fun a _ => ?_)
-  exact Channel.sq_pos (h.herm z a)
-
 /-- The variance commutes with all primary line outcomes. -/
 lemma var_remote : side S (variance R) := by
   intro z w a

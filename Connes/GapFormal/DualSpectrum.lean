@@ -190,8 +190,6 @@ lemma good_le : m.good ≤ 1 := m.good_cap.trans (sub_le_self _ (primary_pos S))
 
 /-- Physical failure is positive. -/
 lemma failure_pos : 0 ≤ m.failure := sub_nonneg.mpr m.good_le
-/-- Physical failure is bounded by the identity. -/
-lemma failure_le : m.failure ≤ 1 := sub_le_self _ m.good_pos
 
 /-- The promised state-independent decoder with a single failure symbol. -/
 def measurement : POVM (Option A) ι where

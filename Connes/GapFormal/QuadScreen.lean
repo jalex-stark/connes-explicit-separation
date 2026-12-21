@@ -497,17 +497,6 @@ lemma uniform (V : I → J → A → B → Bool) : Free (freeGame V) := by
   rfl
 
 omit [Nonempty I] [Nonempty J] in
-/-- Lift the base comparison to the all-coordinates acceptance predicate. -/
-lemma comparison (G : Game X Y A B) (cmp : Comparison G)
-    [Fintype D] (x : I → D → X) (y : J → D → Y) :
-    Comparison (game G x y) := by
-  obtain ⟨K,_,s,t,e⟩ := cmp
-  refine ⟨D → K,inferInstance,fun i j a d => s (x i d) (y j d) (a d),
-    fun i j b d => t (x i d) (y j d) (b d),?_⟩
-  intro i j a b
-  simp only [game,freeGame,profile,decide_eq_true_eq,e,funext_iff]
-
-omit [Nonempty I] [Nonempty J] in
 /-- Preserve the commuting witness data when lifting to all sites. -/
 theorem mirrored (G : Game X Y A B) (m : Mirrors G.V)
     [Fintype D] (x : I → D → X) (y : J → D → Y) :

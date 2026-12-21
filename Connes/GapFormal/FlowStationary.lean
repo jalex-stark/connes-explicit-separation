@@ -160,14 +160,6 @@ variable (Z Y : Table F (Op ι)) (f g : Table F ℝ)
 lemma agg_add : agg S (Z+Y) = agg S Z + agg S Y := by
   simp only [agg,Pi.add_apply,sum_add_distrib,m_add]
 
-/-- Operator averaging preserves differences of tables. -/
-lemma agg_sub : agg S (Z-Y) = agg S Z - agg S Y := by
-  simp only [agg,Pi.sub_apply,sum_sub_distrib,m_sub]
-
-/-- Operator averaging commutes with real scaling. -/
-lemma agg_scale (r : ℝ) : agg S (r • Z) = r • agg S Z := by
-  simp only [agg,Pi.smul_apply,← Finset.smul_sum,m_scale]
-
 /-- Take the adjoint inside the average of operator sums. -/
 lemma agg_star : (agg S Z)ᴴ = agg S (fun x l i => (Z x l i)ᴴ) := by
   simp only [agg,mix,conjTranspose_sum,conjTranspose_smul,star_trivial]

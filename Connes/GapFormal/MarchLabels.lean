@@ -404,14 +404,4 @@ lemma measured (h : Apart J D) (g : Apart X D) (k : V) :
   simp only [actual,certified,opposite (dataVector T D v s) (restore_apart T report h g s k)]
   exact mul_le_mul_of_nonneg_left (restore_charge T v report h g s k) (by norm_num)
 
-/-- Average the summary comparison over the private tape. -/
-theorem labels (h : Apart J D) (g : Apart X D) (hm : Apart J M) (gm : Apart X M)
-    (hr : ∀ i, Apart J (R i)) (gr : ∀ i, Apart X (R i)) :
-    √((U V).E fun k => ∑ s, ∑ c, N₂
-      (actual T J X D v report s k c - certified T D v report s c)) ≤
-      √2 * bill T J X D v M R := by
-  refine (sqrt_le_sqrt ((U V).mono (measured T v report h g))).trans ?_
-  rw [Draw.scale,sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
-  exact mul_le_mul_of_nonneg_left (recover T v h g hm gm hr gr) (sqrt_nonneg _)
-
 end MIPStar.GapFormal.ScalePrice.Travel

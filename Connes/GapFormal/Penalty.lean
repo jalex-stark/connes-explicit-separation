@@ -266,10 +266,6 @@ lemma weight_act (p : ℝ) : weight hx c p =
   simp only [Pi.sub_apply,Pi.smul_apply,Pi.mul_apply,smul_eq_mul]
   ring
 
-/-- The weight in the completed square is self-adjoint. -/
-lemma weight_star (p : ℝ) : (weight hx c p)ᴴ = weight hx c p := by
-  rw [weight_act,act_hermitian]
-
 /-- The weight in the completed square is positive semidefinite. -/
 lemma weight_pos (hp : p ∈ Set.Ioc (0:ℝ) 1) : 0 ≤ weight hx c p := by
   rw [weight_act,← map_zero (act hx)]
@@ -401,10 +397,6 @@ lemma full_cost :
   rw [matrixAt,matrixAt,stack_sub,gram_stack _ Q.weight]
   exact sum_le_sum fun j _ => smul_le_smul_of_nonneg_left
     (full_node (pos u) (pos v) (Q.node j)) (Q.weight j)
-
-/-- The integrated charge is positive semidefinite. -/
-lemma bill_nn : 0 ≤ bill Q u v :=
-  (Matrix.posSemidef_conjTranspose_mul_self _).nonneg.trans (full_cost Q u v)
 
 /-- The dual variable tests the off-diagonal Gram block of the same two factors. -/
 theorem integrated_dual (k : J) (T : Op ι) :

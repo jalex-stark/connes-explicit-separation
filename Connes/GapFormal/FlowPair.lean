@@ -36,13 +36,6 @@ def gamma := agg S fun x l i => errorAt S X V x l i * (errorAt S X V x l i)ᴴ
 /-- The discrepancy operator is positive. -/
 lemma gamma_pos : 0 ≤ gamma S X V := agg_pos S fun _ _ _ => gram_star_nn _
 
-/-- Its trace is twice the mean effort. -/
-lemma gamma_trace : tr (gamma S X V) = 2*effort S X V := by
-  rw [gamma,tr_agg,effort,mul_div_cancel₀ _ (by norm_num : (2:ℝ) ≠ 0)]
-  apply congrArg (sumE S)
-  funext x l i
-  exact rotate _ _
-
 omit [DecidableEq ι] in
 /-- Subtracting any common action costs at least the centered variance. -/
 lemma centered (p : Draw A) (U : A → Op ι) (Y : Op ι) (h : ∀ i, (U i)ᴴ = U i) :

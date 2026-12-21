@@ -59,11 +59,6 @@ lemma price_nn : 0 ≤ s.price j z k D C Y := wrong_nn _ _ _
 omit [DecidableEq κ] in
 /-- The sequential edge cost is nonnegative. -/
 lemma hits_nn : 0 ≤ s.hits j z k C K Y := seq_nn _ _ _ fun _ _ => tag_nn _
-omit [DecidableEq κ] in
-/-- The two sequential charges are nonnegative. -/
-lemma asks_nn : 0 ≤ s.asks j z k C K Y :=
-  add_nonneg (seq_nn _ _ _ fun _ _ => mul_nonneg (s.rate_pos _ _) (tag_nn _))
-    (seq_nn _ _ _ fun _ _ => mul_nonneg chi_nn (tag_nn _))
 
 /-- Transfer edge cost from the transcript to the sequential comparison. -/
 theorem out :
@@ -420,8 +415,6 @@ def finalError := mean D K Y (s.broken (Fin.last 153))
 
 /-- The total expected cost is nonnegative. -/
 lemma base_nn : 0 ≤ s.base D K Y := mean_nn _ _ _ fun z g a => s.track_nn g z a
-/-- Initial claim error is nonnegative. -/
-lemma first_nn : 0 ≤ s.firstError D K Y := mean_nn _ _ _ fun _ _ _ => tag_nn _
 /-- Terminal claim error is nonnegative. -/
 lemma final_nn : 0 ≤ s.finalError D K Y := mean_nn _ _ _ fun _ _ _ => tag_nn _
 

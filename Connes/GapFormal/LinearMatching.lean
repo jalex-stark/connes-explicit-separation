@@ -18,13 +18,6 @@ variable {n : ℕ} {X Y A B ι κ : Type} {i j : Fin n}
 def shifted (i : Fin n) (M : Sample n X Y → Op ι) (N : Sample n X Y → Op κ) : ℝ :=
   expect (copies n G) fun z => w (z i).1 (z i).2 * pair ψ (M z) (N z)
 
-/-- Evaluate the shifted mass by resampling the tilted coordinate. -/
-lemma shifted_rows (ht : G.total ≠ 0) (hL : LeftAt i M) (hR : RightAt i N) :
-    expect (copies n G) (fun z => avg G (fun x y => w x y * pair ψ (row i M z x) (col i N z y))) =
-      shifted G ψ w i M N := by
-  simpa only [hL.row_eq, hR.col_eq, update_self, shifted] using
-    resample (copies n G) (fun _ => ht) i (fun z => w (z i).1 (z i).2 * pair ψ (M z) (N z))
-
 /-- Applying the first flag away from the tilted position preserves its mass. -/
 lemma shifted_first [Nonempty X] (ht : G.total ≠ 0) (l : List (Fin n)) (hi : i ∉ l)
     (M : Sample n X Y → Op ι) (h : ∀ j ∈ l, RightAt j N) :

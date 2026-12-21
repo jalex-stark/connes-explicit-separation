@@ -400,15 +400,6 @@ lemma sites_size (q : Fintype.card F = 1024) :
   rw [Fintype.card_prod,Fintype.card_fun,Fintype.card_fin,q]
   norm_num
 
-/-- The power used before the overfull exceptions. -/
-theorem second (q : Fintype.card F = 1024) (g : Free G) (cmp : Comparison G)
-    (ht : G.total ≠ 0) (hq : G.qValue ≤ 1-1/24000) :
-    (powered d e (Fin 2) G).qValue ≤ 49/2000 := by
-  refine quadratic (M:=Fin 2) d e g cmp ht hq (by norm_num)
-    (r:=24/25) (by norm_num) (by norm_num) (by norm_num) ?_
-  rw [q,Fintype.card_fin]
-  norm_num
-
 /-- Sharper value at the published input gap. -/
 theorem second_packed (q : Fintype.card F = 1024) (g : Free G) (cmp : Comparison G)
     (ht : G.total ≠ 0) (hq : G.qValue ≤ 1-20986/100000/4900) :

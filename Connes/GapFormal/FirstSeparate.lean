@@ -55,13 +55,6 @@ lemma agrees (a : Record F) (x : Cells) :
     honest r e a (grid r x) = r.sym (a (position e x)) := by
   simp [honest,select]
 
-/-- Extracting an honestly encoded label recovers the record. -/
-lemma correct (a : Record F) : recover r e (some (encode r e a)) = a := by
-  funext s
-  simp only [recover,read,label,Option.getD_some,encode]
-  rw [agrees,recover_position]
-  exact Function.leftInverse_invFun r.sym.injective _
-
 omit [Algebra (ZMod 2) F] [CharP F 2] in
 /-- All decoder outcomes have individual degree at most 459. -/
 lemma individual (l : Wide.Outcome F) : Individual 459 (read l) := by

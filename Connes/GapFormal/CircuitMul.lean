@@ -194,20 +194,10 @@ variable {m n : ℕ} {P Q : Bank F X → Prop}
 
 namespace Can
 
-/-- Increase a storage allowance without losing the construction. -/
-lemma cost (h : Can a m P) (k : m ≤ n) : Can a n P := by
-  obtain ⟨b,r,l,t⟩ := h
-  exact ⟨b,r,l.trans k,t⟩
-
 /-- Weaken the required output property by implication. -/
 lemma map (h : Can a n P) (k : ∀ b, a ≤ b → P b → Q b) : Can a n Q := by
   obtain ⟨b,r,l,t⟩ := h
   exact ⟨b,r,l,fun c u v => k c u (t c u v)⟩
-
-/-- Reuse the construction from a bank containing the original cells. -/
-lemma larger (h : Can a n P) (k : a ≤ b) : Can b n P := by
-  obtain ⟨c,r,l,t⟩ := h
-  exact ⟨c,r.larger k,l,fun d u v => t d (k.trans u) v⟩
 
 /-- Obtain an already available property with zero extra storage. -/
 lemma pure (h : ∀ b, a ≤ b → P b) : Can a 0 P := by

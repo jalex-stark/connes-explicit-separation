@@ -52,12 +52,6 @@ lemma rep_sub : repeatL S j (X-Y) = repeatL S j X-repeatL S j Y := by
   | zero => rfl
   | succ j ih => rw [next,next,next,ih,L_sub]
 
-/-- Transfer the entire iterate across the trace pairing. -/
-lemma rep_trace : tr (repeatL S j X * Y) = tr (X * repeatL S j Y) := by
-  induction j generalizing Y with
-  | zero => rfl
-  | succ j ih => rw [next,L_trace,ih,prev]
-
 /-- Repeated measurement preserves positivity. -/
 lemma rep_pos (h : 0 ≤ X) : 0 ≤ repeatL S j X := by
   induction j with
@@ -152,8 +146,6 @@ def K := valueOp ((AL).reader T) (primary ((BR).reader H))
 
 /-- The joint agreement operator is positive. -/
 lemma K_pos : 0 ≤ K T H := main_pos _ _ (Actor.opposed _ _ _ _ Actor.apart)
-/-- The joint agreement operator is at most the identity. -/
-lemma K_le : K T H ≤ 1 := main_le _ _ (Actor.opposed _ _ _ _ Actor.apart)
 
 /-- Expand joint agreement by point and letter. -/
 lemma K_eq :

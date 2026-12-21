@@ -23,8 +23,6 @@ inductive Mode
   | skip
   deriving DecidableEq, Fintype
 
-/-- The line choice witnesses nonemptiness of the pilot type. -/
-instance : Nonempty Mode := ⟨.line⟩
 /-- Pilot codes with three copies of each prefix stage. -/
 abbrev Codes := Fin 730 ⊕ Fin 425 ⊕ (Fin 3 × Step) ⊕ Fin 434
 /-- Additional bits of the field entry after selecting a pilot code. -/

@@ -270,13 +270,6 @@ lemma raw_moment : rawLoss ρ = 1-secondMoment (P ρ) := by
   simp only [rawLoss,secondMoment,P_mass]
   exact congrArg (fun z => 1-z) k
 
-/-- Raw loss is nonnegative. -/
-lemma raw_nn : 0 ≤ rawLoss ρ := by
-  apply sub_nonneg.mpr
-  refine le_trans ((Pts).mono ?_) ((Pts).const 1).le
-  intro x
-  exact ((Dirs).mono (fun s => mass_cap (nearby ρ x s))).trans ((Dirs).const 1).le
-
 /-- The directional change is nonnegative. -/
 lemma change_nn : 0 ≤ change ρ := (Pts).nn fun _ => (Dirs).nn fun _ => Grove.Decode.dist_pos _ _
 

@@ -45,19 +45,6 @@ lemma cardinal_degree (a : Grid) : Individual 14 (cardinal E a) := by
     rw [eval_mul,eval_C,cardinal,← mul_prod_erase _ _ (mem_univ j),Function.update_self]
     exact congrArg _ (prod_congr rfl fun i hi => by rw [Function.update_of_ne (mem_erase.mp hi).1])
 
-/-- Extend arbitrary grid values by multivariate product interpolation. -/
-def extend (f : Grid → F) (z : Point F) := ∑ a, cardinal E a z*f a
-
-/-- The interpolated function has individual degree at most fourteen. -/
-lemma degree (f : Grid → F) : Individual 14 (extend E f) := by
-  intro j z
-  exact Degree.sum (v:=fun a t => cardinal E a (Function.update z j t)*f a)
-    (fun a => (cardinal_degree E a j z).mul (Degree.const 0 (f a)))
-
-/-- Interpolation returns the given values at every grid point. -/
-lemma agrees (f : Grid → F) (b : Grid) : extend E f (grid E b) = f b := by
-  simp [extend,at_node]
-
 end
 
 /-! Dinur/paper/costpacked.tex. A cubic row may mix all cells,

@@ -129,8 +129,6 @@ lemma w_pos : 0 < w := sub_pos.mpr alpha_lt
 lemma a_pos : 0 < a₁ := by norm_num [a₁,c₀,Fee.d,lam,β]
 /-- The following variance term has negative coefficient. -/
 lemma b_neg : b₁ < 0 := by norm_num [b₁,lam]
-/-- The initial variance price is positive. -/
-lemma q_pos : 0 < q₁ := mul_pos w_pos a_pos
 /-- The weighted success price is positive. -/
 lemma g_pos : 0 < G₀ := by norm_num [G₀,θ,F₀,f₀,κ₀,β,lam]
 /-- The sorted weight is positive. -/

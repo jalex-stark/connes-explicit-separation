@@ -97,12 +97,6 @@ lemma lone (f g : Answer F → F) :
   funext a b
   exact decide_eq_decide.mpr (not_congr singleton_inj.eq_iff)
 
-/-- Two constant zero summaries have no disagreement. -/
-lemma void :
-    err u P Q (fun _ => true) (fun _ => true)
-      (fun _ => (0 : Triple F)) (fun _ => 0) = 0 := by
-  simp [plain,event]
-
 end
 
 /-! The shared point and two independent line parameters in P (sec:intermediate). -/

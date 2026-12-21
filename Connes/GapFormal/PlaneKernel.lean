@@ -77,17 +77,6 @@ lemma killed_le {p : F[X][Y]} (h : p ≠ 0) : #(killed p) ≤ dy p := by
   by_contra! k
   exact h (rows_zero (killed p) p k (fun _ u => (mem_filter.mp u).2))
 
-/-- Sufficiently many equal rows identify two bounded polynomials. -/
-lemma rows_equal {p q : F[X][Y]} (hp : dy p < Fintype.card F)
-    (hq : dy q < Fintype.card F) (h : ∀ y, row p y = row q y) : p = q := by
-  rw [← sub_eq_zero]
-  refine rows_zero univ _ ?_ ?_
-  · rw [card_univ]
-    exact natDegree_sub_le _ _ |>.trans_lt (max_lt hp hq)
-  · intro y _
-    rw [row,eval_sub,sub_eq_zero]
-    exact h y
-
 /-- Evaluation on the whole field identifies short univariate polynomials. -/
 lemma same {p q : F[X]} (hp : p.natDegree < Fintype.card F)
     (hq : q.natDegree < Fintype.card F) (h : ∀ x, p.eval x = q.eval x) : p = q :=
@@ -335,12 +324,6 @@ lemma flip_width : width (swap P) (swap J) d = height P J d := by
 
 /-- The height after swapping equals the original width. -/
 lemma flip_height : height (swap P) (swap J) d = width P J d := rfl
-
-/-- The first degrees add under nonzero multiplication. -/
-lemma dx_product (p : G ≠ 0) (q : P ≠ 0) : dx (G*P) = dx G + dx P := by
-  rw [dx,map_mul,natDegree_mul (map_ne_zero_iff _ swap.injective |>.mpr p)
-    (map_ne_zero_iff _ swap.injective |>.mpr q)]
-  rfl
 
 /-! costprofile.tex. Allow the numerator to determine the effective width or height. -/
 

@@ -326,12 +326,6 @@ lemma split (x : A) :
   simp only [leak,mulVec_sub,pass,h.complement,sum_sub_distrib]
   ring
 
-/-- Resolve total leakage as the sum over the original fine blocks. -/
-lemma split_all : ∑ x, leak P M (P.E x *ᵥ u) = leak P M u := by
-  simp only [leak,pass,sum_sub_distrib,resolve]
-  rw [sum_comm]
-  simp only [resolve]
-
 /-- Pay for leakage in the selected block using its designated outcome. -/
 lemma correct (x : A) (c : B) :
     leak P M (P.E x *ᵥ u) ≤

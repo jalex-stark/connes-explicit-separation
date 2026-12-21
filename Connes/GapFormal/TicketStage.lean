@@ -28,26 +28,15 @@ namespace Start
 abbrev Bits (n : ℕ) := Fin n → ZMod 2
 /-- An affine seed for the first inspection from 588 bits to seven bits (sec:schedules). -/
 abbrev Position := Seed (ZMod 2) (Bits 588) (Bits 7)
-/-- A full answer table indexed by both seeds (sec:schedules). -/
+/-- Each answer assigns a letter to each of the 2^8246 pairs of initial seeds (sec:schedules). -/
 abbrev Answers (A : Type) := Position → Position → A
 
-set_option exponentiation.threshold 8400
+set_option exponentiation.threshold 600
 
 /-- Widths for the first row with 294 exposed bits and seven-bit prefixes (sec:schedules). -/
 abbrev dims (X : Type) : Widths X :=
   ⟨1,588,294,7,fun _ => 7,one_dvd _,one_dvd _,one_dvd _,fun _ => one_dvd _,
     by decide, by decide,fun _ => le_rfl⟩
-
-/-- The pair of initial seeds has exactly 2^8246 choices (sec:schedules). -/
-theorem count : Fintype.card (Position × Position) = 2^8246 := by
-  exact (dims Unit).positions (ZMod 2) (dims Unit) (ZMod 2)
-    (by simp [ZMod.card]) (by simp [ZMod.card])
-
-/-- Count answer tables by assigning one old answer to each seed pair (sec:schedules). -/
-theorem answer_count (A : Type) [Fintype A] [DecidableEq Position] :
-    Fintype.card (Answers A) = (Fintype.card A)^(2^8246 : ℕ) := by
-  change Fintype.card (Position → Position → A) = _
-  rw [Fintype.card_fun, Fintype.card_fun, ← pow_mul, ← Fintype.card_prod, count]
 
 variable {X Y A B C : Type} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y]
 
@@ -72,9 +61,6 @@ def a : ℝ := (2^7-1)/(2^294-1)
 def g : ℝ := (1-a*(2^294-1)/2^294)^2
 /-- Common upper bound for the squared comparison cost (sec:schedules). -/
 def major : ℝ := 9 * (a / g)
-
-/-- The common squared cost bound is nonnegative (sec:schedules). -/
-theorem nn : 0 ≤ major := by norm_num [major,a,g]
 
 /-- Bound the square of the three-term cost by nine times the largest squared term
 (sec:schedules). -/

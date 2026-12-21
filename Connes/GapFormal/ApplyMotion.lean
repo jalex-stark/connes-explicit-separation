@@ -55,28 +55,6 @@ lemma Coupled.ip_lower (h : Coupled p q μ s) (f : X → ι → ℂ) (g : Y → 
 
 variable [DecidableEq ι] (L : Family p ι) (R : Family q ι)
 
-omit [DecidableEq ι] in
-/-- Control the squared norm of the mean residual by the full spread. -/
-lemma Family.mean_bound (C : ι → ℂ) :
-    N₂ (p.mean L.U-L.M *ᵥ C) ≤ p.spread L.U C := by
-  simpa only [L.mean_residual] using (p.jensen (L.residual C)).trans (L.residual_le C)
-
-/-- The contribution of the two shifted projections and the correlation, with the precise (3+s)s
-multiplier. -/
-theorem Coupled.cross_error (h : Coupled p q μ s) (hs : 0 < s) (C : ι → ℂ) :
-    2*μ.E (fun z => ip (L.residual C z.1) (R.residual C z.2)) ≤
-    2*ip (p.mean L.U-smooth s L.M *ᵥ C) (q.mean R.U-smooth s R.M *ᵥ C) +
-      (3+s)*s*(p.spread L.U C + q.spread R.U C) := by
-  have h₁ := h.ip_upper (L.residual C) (R.residual C)
-  rw [L.mean_residual,R.mean_residual] at h₁
-  have h₂ := mul_le_mul_of_nonneg_left (add_le_add
-    ((var_le p _).trans (L.residual_le C)) ((var_le q _).trans (R.residual_le C))) hs.le
-  have h₃ := add_le_add (L.movement hs.le C) (R.movement hs.le C)
-  rw [← mul_add] at h₃
-  have h₄ := shifted_cross hs (add_le_add (L.mean_bound C) (R.mean_bound C)) h₃
-  rw [sub_sub_sub_cancel_right,sub_sub_sub_cancel_right] at h₄
-  linarith only [h₁,h₂,h₄]
-
 end
 
 /-! The exterior error on the common
@@ -113,37 +91,6 @@ lemma Opposite.means_out (h : Opposite L R) (C : ι → ℂ) :
   intro x
   rw [q.mean_ip]
   exact q.nn fun y => h.both_out x y C
-
-/-- Bound the change in the paired projected means under simultaneous smoothing. -/
-lemma Opposite.shift_product (h : Opposite L R) (hs : 0 ≤ s) (hu : s ≤ 1)
-    (C : ι → ℂ) :
-    ip (smooth s L.M *ᵥ C) (smooth s R.M *ᵥ C) ≤
-      ip (L.M *ᵥ C) (R.M *ᵥ C) + s*(p.spread L.U C+q.spread R.U C) := by
-  obtain ⟨hr,hr'⟩ := coeff_bounds hs
-  have he : 0 ≤ 2*coefficient s - coefficient s^2 := by
-    linarith only [hr,pow_two (coefficient s),
-      mul_le_of_le_one_right hr (hr'.trans hu)]
-  have h₁ := mul_nonneg he (h.means_out C)
-  have h₂ := mul_le_mul hr' (add_le_add (L.external_le C) (R.external_le C))
-    (add_nonneg (L.outside_nn C) (R.outside_nn C)) hs
-  simp only [smooth_action _ hs,ip_add_l,ip_add_r,ip_smul_l,ip_smul_r,
-    ip_sub_l,ip_sub_r,ip_sym (L.M *ᵥ C) C] at h₁ h₂ ⊢
-  linarith only [h₁,h₂]
-
-/-- The mean of the squared exterior norm is expressed as the full norm minus the joint inner
-product. -/
-theorem Opposite.outside_error (h : Opposite L R) (w : Coupled p q μ s)
-    (hs : 0 ≤ s) (hu : s ≤ 1) (C : ι → ℂ) :
-    μ.E (fun z => N₂ C - ip (L.applied C z.1) (R.applied C z.2)) ≤
-      N₂ C - ip (smooth s L.M *ᵥ C) (smooth s R.M *ᵥ C) +
-        3/2*s*(p.spread L.U C+q.spread R.U C) := by
-  have h₁ := w.ip_lower (L.applied C) (R.applied C)
-  rw [L.mean_applied,R.mean_applied] at h₁
-  have h₂ := mul_le_mul_of_nonneg_left (add_le_add
-    ((L.var_applied_le C).trans (L.external_le C))
-    ((R.var_applied_le C).trans (R.external_le C))) hs
-  rw [μ.sub,μ.const]
-  linarith only [h₁,h₂,h.shift_product hs hu C]
 
 end
 
@@ -374,41 +321,7 @@ variable (h : Opposite L R) (w : Coupled p q μ s)
     (hz : ∀ x y, joint L R x y *ᵥ Z x y = Z x y)
 include h w hz
 
-/-- Sum both exterior estimates and charge the correlation correction to the midpoint spread. -/
-lemma leak_sum (hs : 0 ≤ s) (ha : smooth s L.M *ᵥ a = p.mean L.U)
-    (hb : smooth s R.M *ᵥ b = q.mean R.U) :
-    ip (p.mean L.U) (a-smooth s R.M *ᵥ a)+ip (q.mean R.U) (b-smooth s L.M *ᵥ b) ≤
-      d L R μ Z - dIn L R μ Z + 9/4*s*total L R := by
-  have hl := h.leakage w hs a ha
-  have hr := h.symm.leakage w.swap hs b hb
-  rw [Draw.map_E] at hr
-  have e := μ.cong fun z => h.exterior_eq (hz z.1 z.2)
-  rw [μ.sub,μ.add] at e
-  unfold d dIn
-  simp only [Prod.fst_swap,Prod.snd_swap] at hr
-  linarith only [hl,hr,e,mul_le_mul_of_nonneg_left (var_bound L R)
-    (show 0 ≤ 9/4*s by positivity)]
-
-/-- Before rounding the coefficient of the correlation loss. -/
-lemma aggregate (hs : 0 < s) (hu : s ≤ 1) (ht : 0 ≤ t) (hk : 0 ≤ k)
-    (ha : smooth s L.M *ᵥ a = p.mean L.U) (hb : smooth s R.M *ᵥ b = q.mean R.U)
-    (he : Feasible (smooth s L.M) (smooth s R.M) t k c (p.mean L.U) (q.mean R.U) a b C) :
-    bill L R μ Z t C ≤
-      k*d L R μ Z+(t-k)*dIn L R μ Z +
-      (t*(3+s)+3/2)*s*spread L R C + (9*k/4)*s*total L R := by
-  have u := μ.mono fun z => h.pointwise (hz z.1 z.2) C ht
-  rw [μ.add,μ.add,μ.scale,μ.scale] at u
-  have le₁ := mul_le_mul_of_nonneg_left (h.leak_sum w hz hs.le ha hb) hk
-  have le₂ := mul_le_mul_of_nonneg_left (w.cross_error L R hs C) ht
-  have le₃ := h.outside_error w hs.le hu C
-  unfold bill dIn spread
-  unfold dIn at le₁
-  linarith only [u,le₁,le₂,le₃,he.1]
-
 end Opposite
-
-/-- The coefficient multiplying the unprojected displacement. -/
-def H (t k c s : ℝ) := k+14*(1+c)*t*s/(1-s)
 
 /-- Collect displacement and information terms at the stated scalar coefficients. -/
 private lemma collect {u v D I B : ℝ}
@@ -426,19 +339,6 @@ private lemma collect {u v D I B : ℝ}
     linarith only [mul_le_mul_of_nonneg_left hd (show 0 ≤ 7*t*s*(1+c) by positivity)]
   unfold H
   linarith only [ha,h₁,h₂,h₃,show 0 ≤ k*c*s*u by positivity]
-
-/-- Both vector estimates at once. No regularity of Z is needed beyond support on the joint image. -/
-theorem Opposite.motion (h : Opposite L R) (w : Coupled p q μ s)
-    (hz : ∀ x y, joint L R x y *ᵥ Z x y = Z x y)
-    (hs : 0 < s) (hu : s ≤ 1/32) (ht : 1 ≤ t) (hk : 0 ≤ k) (hkt : k ≤ t) (hc : 0 ≤ c)
-    (ha : smooth s L.M *ᵥ a = p.mean L.U) (hb : smooth s R.M *ᵥ b = q.mean R.U)
-    (he : Feasible (smooth s L.M) (smooth s R.M) t k c (p.mean L.U) (q.mean R.U) a b C) :
-    bill L R μ Z t C ≤ H t k c s*d L R μ Z+(t-k)*dIn L R μ Z ∧
-      ∀ ξ, N₂ (C-ξ) ≤ (1+c)*(spread L R ξ/2) := by
-  obtain ⟨u,v⟩ := displacement L R hc hs.le ha hb he
-  exact ⟨collect hs hu ht hk hkt hc
-    (h.aggregate w hz hs (by linarith) (by linarith) hk ha hb he)
-    u (covered L R w hs.le Z) (total_nn L R),v⟩
 
 end
 
@@ -512,19 +412,5 @@ lemma local_feasible (hs : 0 < s) (sc : Scalar t k c) :
   dsimp only
   rw [mean_left,mean_right]
   exact sc.product h₁ h₂ h₃ h₄ hs _ _
-
-/-- Local measurements remain fixed while choosing the center C. -/
-theorem motion (w : Coupled p q μ s)
-    (hs : 0 < s) (hu : s ≤ 1/32) (ht : 1 ≤ t) (hk : 0 ≤ k) (hkt : k ≤ t)
-    (hc : 0 ≤ c) (sc : Scalar t k c) :
-    let L := left S p
-    let R := right S q
-    ∃ C, bill L R μ S.z t C ≤ H t k c s*d L R μ S.z+(t-k)*dIn L R μ S.z ∧
-      ∀ ξ, N₂ (C-ξ) ≤ (1+c)*p.variation q S.u S.v ξ := by
-  obtain ⟨a,b,C,h₁,h₂,h₃⟩ := local_feasible (p := p) (q := q) S hs sc
-  have f (x y) : joint (left S p) (right S q) x y *ᵥ S.z x y = S.z x y := by
-    rw [product_eq]
-    exact S.fix_z ..
-  exact ⟨C,(opposite S p q).motion w f hs hu ht hk hkt hc h₁ h₂ h₃⟩
 
 end MIPStar.GapFormal.Moving

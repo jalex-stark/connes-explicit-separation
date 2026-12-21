@@ -45,18 +45,11 @@ lemma pencil_eq (z : P) : (∑ b, if z ∈ full b then 1 else 0 : ℕ) = 23832 :
   rw [← sum_filter,sum_const,smul_eq_mul,mul_one,cover,card_image_of_injective _ h,
     card_univ,Fintype.card_prod,Fintype.card_fin,Fintype.card_fin]
 
-/-- At most 23,832 blocks contain a fixed residue. -/
-lemma pencil (z : P) : (∑ b, if z ∈ full b then 1 else 0 : ℕ) ≤ 23832 :=
-  (pencil_eq z).le
-
 /-- Count every incidence with a deleted point once, including the nine
 incidences in the original block. -/
 theorem budget_eq : ∑ b, lost b = 214488 := by
   simp_rw [lost_sum]
   rw [sum_comm,sum_congr rfl (fun z _ => pencil_eq z),sum_const,dead_card,smul_eq_mul]
-
-/-- The total number of incidences with deleted points is at most 214,488. -/
-theorem budget : ∑ b, lost b ≤ 214488 := budget_eq.le
 
 end
 

@@ -123,9 +123,6 @@ def claim (i : Node) := (Pk).E fun p =>
 lemma opened_nn (E : Fin 4 ↪ F) : 0 ≤ opened u C D E :=
   Draw.nn _ fun _ => Draw.nn _ fun _ => err_nn ..
 
-/-- Every node comparison error is nonnegative. -/
-lemma claim_nn (i) : 0 ≤ claim u P D s i := Draw.nn _ fun _ => err_nn ..
-
 /-- Identify the transcript matrix cost with the node comparison event. -/
 lemma claim_eq (i) :
     mean D (flipped P) (rect u)ᵀ (s.broken i) = claim u P D s i := by

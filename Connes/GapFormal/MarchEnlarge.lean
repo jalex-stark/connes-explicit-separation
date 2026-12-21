@@ -53,9 +53,6 @@ lemma diag_sub : diag M (fun a => f a - g a) = diag M f - diag M g := by
 lemma diag_scale (x : ℝ) : diag M (fun a => x*f a) = x • diag M f := by
   simp only [diag,Finset.smul_sum,smul_smul]
 
-/-- Constant unit coefficients give the identity. -/
-lemma diag_one : diag M (fun _ => 1) = 1 := by simp only [diag,one_smul,M.sum]
-
 /-- Projected squared norm equals the projector's quadratic form. -/
 lemma sq_proj (a : A) : N₂ (M.E a *ᵥ v) = ip v (M.E a *ᵥ v) := by
   rw [← ip_self,ip_adj,proj_star,mulVec_mulVec,M.proj]
@@ -288,12 +285,6 @@ lemma outside (k : V) :
   rw [walk,sq_unit (obs_unit _ _),signed_sq]
   change 2*_ + 2*_ ≤ 4*N₂ (branch J q *ᵥ v)
   linarith
-
-omit [DecidableEq V] in
-/-- The signed question components preserve total squared norm. -/
-lemma signed_total (k : V) : ∑ q, N₂ (signed K J q k *ᵥ v) = N₂ v := by
-  simp only [signed_sq]
-  exact total (group J Prod.fst) v
 
 end
 

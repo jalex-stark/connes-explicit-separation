@@ -360,17 +360,6 @@ lemma poly (p : 0 ≤ y) (h : y ≤ x) (q : 0 < x) :
 
 /-! Three scalar bounds underlying costramp.tex eq:rampdist. -/
 
-/-- The mixed moment of nonnegative coordinates is nonnegative. -/
-lemma mixed_nn (x y : ℝ) : 0 ≤ mixed x y :=
-  intervalIntegral.integral_nonneg zero_le_one fun _ hu =>
-    mul_nonneg (weight_nn hu) (mul_nonneg (wave_nn ..) (wave_nn ..))
-
-/-- Bound the ramp distance by the sum of the two unmixed costs. -/
-lemma simple (p : 0 ≤ x) (q : 0 ≤ y) : metric x y ≤ (x^10+y^10)/t := by
-  rw [metric,div_le_iff₀ spos,same p,same q]
-  unfold scale t
-  linarith only [mixed_nn x y]
-
 /-- Prove both distance inequalities for ordered coordinates. -/
 lemma ordered (p : 0 ≤ y) (h : y ≤ x) :
     metric x y ≤ (x^5-y^5)^2 ∧ 2*(x^10+y^10)*metric x y ≤ (x^10-y^10)^2 := by

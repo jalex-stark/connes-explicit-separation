@@ -206,9 +206,6 @@ lemma map (h : Lookup a u) (p : I → J) : Lookup a (fun x => p (u x)) :=
 lemma congr (h : Lookup a u) {w : X → I} (k : ∀ x, u x = w x) : Lookup a w :=
   funext k ▸ h
 
-/-- Constant lookup values need no additional cells. -/
-lemma const (i : I) : Lookup a (fun _ => i) := fun _ => Seen.const _
-
 /-- Construct a lookup from the individual equality indicators. -/
 lemma indicators [Fintype I] [DecidableEq I]
     (h : ∀ i, Seen a (fun x => if i = u x then 1 else 0)) : Lookup a u := by
@@ -268,9 +265,6 @@ def Unpacked (e : Frame F) (a : Bank F X) (f : X → F) :=
   ∀ i, Seen a (fun x => ↑₂ (e.equivFun (f x) i))
 
 namespace Unpacked
-/-- Binary coordinates remain accessible after enlargement. -/
-lemma mono (h : Unpacked e a f) (l : a ≤ b) : Unpacked e b f :=
-  fun i => (h i).mono l
 
 /-- Evaluate a field endomorphism from the binary coordinates. -/
 lemma raised (h : Unpacked e a f) (m : F →+* F) :
@@ -333,10 +327,6 @@ variable (a : Bank F X) (f : Y → X)
 def pull : Bank F Y where
   I := a.I
   val y := a.val (f y)
-
-omit [Field F] in
-/-- Changing input variables preserves cell count. -/
-lemma count_pull : (a.pull f).count = a.count := rfl
 
 end Bank
 variable {a b c : Bank F X} {f g : X → F}

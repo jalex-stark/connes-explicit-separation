@@ -73,25 +73,6 @@ end
 
 /-! costramp.tex eq:rampdist, the contribution from different labels. -/
 
-/-- Evaluate the squared block norm after multiplying on the left. -/
-lemma tile_l : sqF (tile a b (X*T) i j) = (eig a i)^2*sqF (tile a b T i j) := by
-  unfold tile
-  rw [← Matrix.mul_assoc,mul_eig,Matrix.smul_mul,Matrix.smul_mul,sq_scale]
-
-/-- Evaluate the squared block norm after multiplying on the right. -/
-lemma tile_r : sqF (tile a b (T*Y) i j) = (eig b j)^2*sqF (tile a b T i j) := by
-  unfold tile
-  rw [← Matrix.mul_assoc,Matrix.mul_assoc _ Y,eig_mul,Matrix.mul_smul,sq_scale]
-
-/-- Bound the integrated error of different labels by the two separate costs. -/
-theorem different (k : Paired a b Q) :
-    Q.normInt (fun u => sqF (J a u*T-T*J b u)) ≤ (sqF (X*T) + sqF (T*Y))/t := by
-  rw [integrated a b T k,← resolve a b (X*T),← resolve a b (T*Y)]
-  simp only [← sum_add_distrib,Finset.sum_div,tile_l,tile_r]
-  refine sum_le_sum fun i _ => sum_le_sum fun j _ => ?_
-  rw [← add_mul,← div_mul_eq_mul_div]
-  exact mul_le_mul_of_nonneg_right (separate (eig_nonneg a i) (eig_nonneg b j)) (sqF_nn _)
-
 end
 
 /-! costramp.tex, weighted Cauchy before eq:rampdist. Keeping zero
@@ -310,11 +291,6 @@ lemma match_difference : matchOp H E D = (leak H D E)ᴴ - leak H E D := by
   simp only [matchOp,leak,Matrix.mul_sub,Matrix.sub_mul,Matrix.mul_one,Matrix.one_mul,
     Matrix.mul_assoc]
   abel
-
-/-- Exchanging the projectors negates the adjoint of the matching difference. -/
-lemma transpose_match : (matchOp H E D)ᴴ = -matchOp H D E := by
-  rw [match_difference e d r,match_difference d e r,conjTranspose_sub,
-    conjTranspose_conjTranspose,neg_sub]
 
 omit e d r [DecidableEq ι] in
 /-- Remove one copy of a projector under the trace. -/

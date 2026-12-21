@@ -167,12 +167,6 @@ theorem offset_lb : burden a b H E D + interaction H E D ≤ offset H E D := by
     ← wing_sum h e d,diff,adj,wing_dot h e d,burden,interaction]
   linarith only [u,v]
 
-include h in
-/-- The trace offset is nonnegative. -/
-lemma offset_nn : 0 ≤ offset H E D := by
-  rw [offset,← sand_sq h (by rw [conjTranspose_sub,e.star,d.star])]
-  exact sqF_nn _
-
 end
 
 /-! Vanishing contributions at zero denominators. -/

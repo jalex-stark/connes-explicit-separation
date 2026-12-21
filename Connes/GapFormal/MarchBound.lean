@@ -39,11 +39,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [Fintype Q] [DecidableEq Q]
 /-- Mean sum of signed comparison costs over the questions. -/
 def energy := (U V).E fun k => ∑ q, N₂ (cost K J X v q k)
 
-omit [DecidableEq V] in
-/-- Signed comparison energy is nonnegative. -/
-lemma energy_nn : 0 ≤ energy K J X v :=
-  Draw.nn _ (fun _ => sum_nonneg fun _ _ => sq_nonnegative _)
-
 /-- Split one specified entry off a finite sum. -/
 lemma separate (f : Q → ℝ) (x : Q) :
     ∑ q, f q = (∑ q, if q = x then 0 else f q) + f x := by

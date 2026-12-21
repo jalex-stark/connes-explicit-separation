@@ -157,14 +157,6 @@ lemma divide (h : p.Pays f x) (hc : 0 ≤ c) :
 lemma covers (h : p.Pays f x) (hu : ∀ z, 0 ≤ u z) (he : ∀ z, √(u z) ≤ f z) :
     √(p.E u) ≤ x := (p.lift_root hu he).trans h
 
-/-- Obtain a scaled root payment from a pointwise squared inequality. -/
-lemma scaled (p : Draw Z) (hc : 0 ≤ c)
-    (hf : ∀ z, 0 ≤ f z) (h : ∀ z, f z ≤ c*g z) :
-    p.Pays (fun z => √(f z)) (√c*√(p.E g)) := by
-  have e := sqrt_le_sqrt (p.mono h)
-  rw [p.scale,sqrt_mul hc] at e
-  exact (root p hf).cost e
-
 end Pays
 
 end MIPStar.GapFormal.Signal.Draw

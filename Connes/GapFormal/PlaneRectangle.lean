@@ -24,10 +24,6 @@ def rev {X : Type} (f : F → F → X) := fun x y => f y x
 /-- Evaluate each polynomial along its row. -/
 def cells (r : F → F[X]) : Grid F := fun x y => (r y).eval x
 
-omit [Fintype F] [Field F] in
-/-- Reversing the coordinates twice recovers the grid. -/
-lemma twice {X : Type} (f : F → F → X) : rev (rev f) = f := rfl
-
 /-- Mean discrepancy on one row. -/
 def cost (f g : Grid F) (y : F) := (μ).E fun x => Grove.Decode.miss (f x y) (g x y)
 /-- Overall discrepancy between two grids. -/
@@ -40,8 +36,6 @@ def rate (r s : F → F[X]) := (μ).E (cuts r s)
 variable (f g k : Grid F)
 /-- Row discrepancy is nonnegative. -/
 lemma cost_nn (y : F) : 0 ≤ cost f g y := (μ).nn fun _ => miss_nn _ _
-/-- Grid discrepancy is nonnegative. -/
-lemma gap_nn : 0 ≤ gap f g := (μ).nn (cost_nn f g)
 /-- Grid discrepancy is at most one. -/
 lemma gap_cap : gap f g ≤ 1 := by
   refine ((μ).mono ?_).trans ((μ).const 1).le
@@ -104,10 +98,6 @@ lemma rate_nn (r s : F → F[X]) : 0 ≤ rate r s := (μ).nn fun _ => miss_nn _ 
 
 /-- Minimum relative distance from the polynomial degree bound. -/
 def sep (F : Type) [Fintype F] (d : ℕ) : ℝ := 1 - (d:ℝ)/Fintype.card F
-
-/-- The relative distance parameter is at most one. -/
-lemma sep_le (F : Type) [Fintype F] (d : ℕ) : sep F d ≤ 1 :=
-  sub_le_self _ (by positivity)
 
 /-- Distinct bounded polynomials differ on at least the required fraction. -/
 lemma far {p q : F[X]} (hp : p.natDegree ≤ d) (hq : q.natDegree ≤ d) (h : p ≠ q) :

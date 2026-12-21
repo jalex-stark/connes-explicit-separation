@@ -176,10 +176,6 @@ open HS Decoder
 /-- Unnormalized reduced density on the first tensor factor. -/
 def density := rect v*(rect v)ᴴ
 
-omit [DecidableEq ι] [DecidableEq κ] in
-/-- The reduced density is positive. -/
-lemma density_pos : 0 ≤ density v := gram_star_nn _
-
 /-- Evaluate a left local operator using the reduced density. -/
 lemma left_form (X : Op ι) :
     ip v ((AL).op X *ᵥ v) = tr (X*density v) := by
@@ -194,12 +190,6 @@ lemma right_form (Y : Op κ) :
   rw [flat_dot,dot,rect_mul,Matrix.one_mul,← Matrix.mul_assoc,
     ← Matrix.transpose_mul,← Matrix.transpose_transpose Y,
     ← Matrix.transpose_mul,Matrix.transpose_transpose,HS.tr,HS.tr,trace_transpose]
-
-omit [DecidableEq ι] [DecidableEq κ] in
-/-- Trace of the reduced density is the squared norm. -/
-lemma mass : tr (density v) = N₂ v := by
-  rw [density,rotate]
-  exact rect_sq v
 
 end
 

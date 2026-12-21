@@ -312,13 +312,6 @@ lemma pass21 (h : ((middle p).measure.E a) * ((west p).measure.E b) ≠ 0) :
   exact same_sign (P:=(middle p).measure) (Q:=(west p).measure) (a:=a) (b:=b)
     h ((west p).b.star k) ((middle p).fst k a) ((west p).snd k b)
 
-/-- Overlapping outcomes agree in the second row and second column. -/
-lemma pass22 (h : ((middle p).measure.E a) * ((center p).measure.E b) ≠ 0) :
-    a.2 = b.2 := by
-  refine distinguish p fun k => ?_
-  exact same_sign (P:=(middle p).measure) (Q:=(center p).measure) (a:=a) (b:=b)
-    h ((center p).b.star k) ((middle p).snd k a) ((center p).snd k b)
-
 /-- The first row sum matches the first component of the last column. -/
 lemma pass13 (h : ((top p).measure.E a) * ((east p).measure.E b) ≠ 0) :
     Tile.fuse a = b.1 := by

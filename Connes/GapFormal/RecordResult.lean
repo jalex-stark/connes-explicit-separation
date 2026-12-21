@@ -26,11 +26,6 @@ def Highest (n : ℕ) (a : F) (f : F → F) : Prop :=
 namespace Highest
 variable {n m : ℕ} {a b : F} {f g : F → F}
 
-/-- Forget the top coefficient and retain the degree bound. -/
-lemma degree (h : Highest n a f) : Degree n f := by
-  obtain ⟨p,hp,_,he⟩ := h
-  exact ⟨p,hp,he⟩
-
 /-- A single degree-n monomial has its stated coefficient at n. -/
 lemma term (n : ℕ) (b : F) : Highest n b (fun t => b*t^n) :=
   ⟨C b*X^n,natDegree_C_mul_X_pow_le _ _,by simp,fun t => by simp⟩
