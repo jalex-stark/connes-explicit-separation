@@ -443,3 +443,22 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   Pending proofs include one common incidence-to-recovery argument for
   both decoders and an average of the plane bound over translations.
   The unedited baseline has reached 11,305 of 11,383 targets.
+
+### Checkpoint at 02:36 UTC
+
+* The lighter timing run (`1220-a0b8`) showed that the terminal proof
+  bodies are cheap. Imports cost 32.1 of 34.11 seconds in PacketLayout
+  and 33.9 of 35.62 seconds in ScalePrice. FeedResult spent 18.8 seconds
+  in simp, and EncodingBlocks spent 16.7 seconds inferring instances.
+  These are individual cold process timings under concurrent load.
+* The expensive Ticket loss proof is needed to certify the particular
+  two-bit verifier. The draft proof packages the gap with the bit tests
+  and only selects that verifier in ScalePrice. Ticket itself involves
+  142 local modules, TicketGame 1,757. Testing in `1220-dd93`.
+* The first common decoder proof needed a targeted rewrite. The revised
+  proof, shared grid argument and early decoder imports are in
+  `1220-cc8b`. These are isolated tests. Nothing from them has been
+  included in the counts above.
+* Baseline is past 11,330 of 11,383 targets. The incremental run is
+  through the first rim estimates, with no errors so far. The revised
+  import graph and the fresh clone still require verification.
