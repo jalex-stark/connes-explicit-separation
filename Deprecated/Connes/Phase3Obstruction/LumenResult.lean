@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenFinish
+import Deprecated.Connes.Phase3Obstruction.LumenFinish
 import Deprecated.Connes.Phase3Obstruction.LumenTerminal
 
 /-! Keep a terminal allowance for the rotated matrix, then use

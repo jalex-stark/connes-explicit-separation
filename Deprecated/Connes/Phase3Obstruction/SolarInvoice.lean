@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SolarInvoice
+import Deprecated.Connes.Phase3Obstruction.SolarInvoiceBase
 import Deprecated.Connes.Phase3Obstruction.SolarTerminal
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.SolarInvoice` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.ArcTest
+import Deprecated.Connes.Phase3Obstruction.ArcTestBase
 import Deprecated.Connes.Phase3Obstruction.ArcResult
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ArcTest` that no main theorem uses. -/

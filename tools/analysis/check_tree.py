@@ -63,6 +63,20 @@ def imports():
     return graph
 
 
+def deprecated(graph):
+    """Modules of the Deprecated library. Nothing outside it may import them."""
+    for name, mods in graph.items():
+        require(not any(m.startswith("Deprecated.") for m in mods), f"{name} imports Deprecated")
+    old = {}
+    for p in sorted((ROOT / "Deprecated").rglob("*.lean")):
+        name = ".".join(p.relative_to(ROOT).with_suffix("").parts)
+        text = p.read_text(encoding="utf-8")
+        old[name] = IMPORT.findall(text)
+        require(len(old[name]) == len(re.findall(r"^(?:public )?import ", text, re.M)),
+                f"Unrecognized import syntax in {p}")
+    return old, tuple(old)
+
+
 def reach(graph, roots):
     remaining = list(roots)
     seen = set()
@@ -82,7 +96,13 @@ def inventory(extra):
         used = reach(graph, (root,))
         print(f"{root} imports {len(used)} local modules including itself")
     used = reach(graph, (*ROOTS, *extra))
-    require(not (set(graph) - used), f"Unreached local modules {sorted(set(graph)-used)}")
+    old, old_roots = deprecated(graph)
+    kept = reach({**graph, **old}, old_roots) - set(old)
+    require(not (set(graph) - used - kept), f"Unreached local modules {sorted(set(graph)-used-kept)}")
+    require(not any(m.startswith("Connes.") for m in set(graph) - used),
+            f"Connes modules that no root imports {sorted(m for m in set(graph)-used if m.startswith('Connes.'))}")
+    print(f"Deprecated holds {len(old)} modules; {len(set(graph) - used)} modules outside it "
+          "are imported only from there")
     counts = Counter(m.split(".")[0] for m in used)
     print("Included modules", len(used), ", ".join(f"{p} {counts[p]}" for p in PREFIXES))
     print("The only direct import from the port into the game library is GaoYuZhi.Interface.")

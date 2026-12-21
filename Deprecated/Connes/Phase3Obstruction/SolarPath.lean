@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SolarPath
+import Deprecated.Connes.Phase3Obstruction.SolarPathBase
 import Deprecated.Connes.Phase3Obstruction.SolarAdvance
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.SolarPath` that no main theorem uses. -/

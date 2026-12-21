@@ -1,4 +1,4 @@
-import Connes.Amplify.Lower
+import Deprecated.Connes.Amplify.LowerBase
 
 /-! Declarations formerly in `Connes.Amplify.Lower` that no main theorem uses. -/
 

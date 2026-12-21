@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SundialSix
+import Deprecated.Connes.Phase3Obstruction.SundialSix
 import Deprecated.Connes.Phase3Obstruction.SolarResult
 
 /-! Apply Lens.Match.join to the two halves of each nested

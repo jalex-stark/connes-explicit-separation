@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenArea
+import Deprecated.Connes.Phase3Obstruction.LumenArea
 import Deprecated.Connes.Phase3Obstruction.LumenBill
 
 /-! The main part of the terminal movement still permits the

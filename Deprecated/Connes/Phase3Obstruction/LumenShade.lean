@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenShade
+import Deprecated.Connes.Phase3Obstruction.LumenShadeBase
 import Deprecated.Connes.Phase3Obstruction.LumenPath
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.LumenShade` that no main theorem uses. -/

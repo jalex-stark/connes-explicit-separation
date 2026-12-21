@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenReserve
+import Deprecated.Connes.Phase3Obstruction.LumenReserve
 import Deprecated.Connes.Phase3Obstruction.SundialTest
 
 /-! Carry the extra terminal charge through the SolarPath induction. -/

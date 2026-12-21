@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.ArcStart
+import Deprecated.Connes.Phase3Obstruction.ArcStart
 import Deprecated.Connes.Phase3Obstruction.LumenTest
 
 /-! Apply the improved charge to the existing Lumen cuts. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenTerminal
+import Deprecated.Connes.Phase3Obstruction.LumenTerminalBase
 import Deprecated.Connes.Phase3Obstruction.LumenScalar
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.LumenTerminal` that no main theorem uses. -/

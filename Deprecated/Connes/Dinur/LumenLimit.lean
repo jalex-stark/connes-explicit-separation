@@ -1,4 +1,4 @@
-import Connes.Dinur.LumenLimit
+import Deprecated.Connes.Dinur.LumenLimitBase
 
 /-! Declarations formerly in `Connes.Dinur.LumenLimit` that no main theorem uses. -/
 

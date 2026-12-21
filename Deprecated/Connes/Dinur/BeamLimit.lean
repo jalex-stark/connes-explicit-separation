@@ -1,4 +1,4 @@
-import Connes.Dinur.BeamLimit
+import Deprecated.Connes.Dinur.BeamLimitBase
 
 /-! Declarations formerly in `Connes.Dinur.BeamLimit` that no main theorem uses. -/
 

@@ -1,4 +1,4 @@
-import Connes.Dinur.CutoffSlope
+import Deprecated.Connes.Dinur.CutoffSlopeBase
 
 /-! Declarations formerly in `Connes.Dinur.CutoffSlope` that no main theorem uses. -/
 
