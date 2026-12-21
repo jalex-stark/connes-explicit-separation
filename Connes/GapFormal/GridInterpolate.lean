@@ -1,4 +1,4 @@
-import Connes.GapFormal.SumGrid
+import Connes.GapFormal.SumStage
 import Mathlib.LinearAlgebra.Lagrange
 
 /-! Dinur/paper/costdirections.tex and costpacked.tex. Interpolate
