@@ -50,8 +50,9 @@ theorem stage59 : Stage 59 0.000317 := by
   obtain ⟨L⟩ := layouts.2.1
   exact stage66.closed (by norm_num) (by norm_num) W (by decide) L cap59
 
-/-- Target 2. An actual finite, deterministic game table with two uniform independent 31-bit
-questions and a gap exceeding one half (thm:main). -/
+/-- Target 2. Existence statement: there is a finite game with a deterministic predicate, two
+uniform independent 31-bit questions and a gap exceeding one half (thm:main). The witness is
+obtained through classical choice; no table is produced. -/
 theorem questions31 :
     ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧
       (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000 := by
