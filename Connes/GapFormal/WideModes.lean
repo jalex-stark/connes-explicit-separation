@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 
 variable {F A I : Type} [Field F] [Fintype F]
 local notation "Par" => (Draw.uniform F)
-local notation "δ₀" => Grove.Decode.miss
 local notation "Pts" => (Draw.uniform (V F))
 local notation "Lns" => (Draw.uniform (V F × V F))
 local notation "Dirs" => (Draw.uniform (V F × F))

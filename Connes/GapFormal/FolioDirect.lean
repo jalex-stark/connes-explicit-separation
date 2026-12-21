@@ -5,7 +5,7 @@ import Connes.GapFormal.SquarePlay
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Bell
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open Incidence (Pairing Plane Design Label)
+open Incidence (Pairing Plane)
 open Square (Action same_sign)
 open Matrix Finset
 open scoped MatrixOrder ComplexOrder Classical

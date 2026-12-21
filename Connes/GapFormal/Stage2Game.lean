@@ -5,10 +5,10 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Second
 open Connes.Dinur Connes.Dinur.Bridge BridgeJoin Finset
 open Signal (Draw)
-open Incidence (Pairing Plane Design Label)
+open Incidence (Pairing Design Label)
 open Sampler (Plan)
-open Tableau (Role Alice Bob AKey BKey countA countB)
-open StagePlay (face Answer)
+open Tableau (Role Alice Bob countA countB)
+open StagePlay (Answer)
 open Power (Address Site Projection Letters)
 open scoped Classical Kronecker
 set_option maxHeartbeats 850000
@@ -312,7 +312,6 @@ variable {F V Q I C : Type} [Field F] [Fintype F] [CharP F 2]
     [Fintype Q] [DecidableEq Q] [Fintype I] [DecidableEq I] [Fintype C] [DecidableEq C]
     (G : Design F V) (p : Pairing F V) (L R : Plan F Q V) (f g : V → I → C)
 open StagePlay (Law Reads)
-local notation "S₀" => (StagePlay.free G p L R f g)
 
 /-- Require Alice's total address cost to fit the budget. -/
 def fitsA (x : X K) := (∑ t, east (a h x t)) ≤ budget

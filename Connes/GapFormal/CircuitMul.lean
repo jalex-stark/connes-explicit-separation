@@ -4,15 +4,11 @@ import Connes.GapFormal.CircuitArray
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Circuit
 open Finset Lists
-open SumTest (Record Cubic)
-open Feed (Width)
 open scoped Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
 variable {F X Y I J : Type} [Field F]
-
-section
 
 /-- The two equations and one legality row. The input cell index may also include earlier cells
 for which no new residuals are charged. -/
@@ -64,8 +60,6 @@ def blank : Rules F I R where
   safe _ _ := Formula.const 0
 
 end Rules
-
-end
 
 /-! Exact descriptions of raw and dependent cells (sec:packed). -/
 section
@@ -262,7 +256,6 @@ end Can
 end
 
 /-! A cell with a forced value makes its first three powers available (sec:packed). -/
-section
 
 /-- The value occurs as an individual cell. -/
 def Stored (a : Bank F X) (f : X → F) := ∃ i, ∀ x, a.val x i = f x
@@ -298,8 +291,6 @@ def single (f : X → F) : Bank F X where
 
 /-- A function of one symbol, admissible at every cell index. -/
 def Unary (p : F → F) := ∀ {I : Type} (i : I), Formula (fun v => p (v i))
-
-end
 
 /-! Two equations can force one new cell. -/
 

@@ -29,7 +29,6 @@ section
 omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform L)
 local notation "Par" => (Draw.uniform T)
 
@@ -227,7 +226,6 @@ end Slots
 end
 
 /-! Block recovery at the first-game collision probability. -/
-section
 
 namespace Rare
 open Block Prompt
@@ -310,14 +308,11 @@ lemma line_bound' [DecidableEq B] (C : Projectors A ι)
 
 end Sample
 
-end
-
 /-! Supply the ramp motion bound for the first-game scanner (sec:energy). -/
 open Real Decoder
 
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform L)
 local notation "Par" => (Draw.uniform T)
 open Block Ramp

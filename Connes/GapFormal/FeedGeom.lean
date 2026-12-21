@@ -4,10 +4,8 @@ import Connes.GapFormal.Stage2Game
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Feed
 open Connes.Dinur Connes.Dinur.Bridge BridgeJoin
-open Signal (Draw)
 open First First.Arc First.Stage First.Slot
-open Wide (V Answer Lines through)
-open Incidence (Pairing Design)
+open Wide (V)
 open Sampler (Plan)
 
 section
@@ -15,7 +13,6 @@ open Matrix Finset
 open scoped Classical
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
-local notation "U" => Draw.uniform
 
 section
 
@@ -313,7 +310,6 @@ open Finset
 open scoped Classical
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
-local notation "U" => Draw.uniform
 
 variable {F : Type} [Field F] (d : Control F) (i : Side)
 variable (m : Mode) (t : Bool) (u : V F)

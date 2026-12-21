@@ -40,7 +40,6 @@ lemma penalty_le (h : Apart P R) : penalty p P r R ≤ 1 := by
 
 variable [Field F] (S : Scan F ι) (u : ι → ℂ)
   (b : Codes.Bundle F) (Q : Batch F → Projectors Digest ι)
-local notation "Pts" => (Draw.uniform (Point F))
 
 open Curve
 
@@ -72,7 +71,6 @@ Here the difference T−mU is written as the scaled batch loss. -/
 section
 variable [DecidableEq ι] [Field F] (S : Scan F ι) (u : ι → ℂ)
   (b : Codes.Bundle F) (Q : Batch F → Projectors Digest ι)
-local notation "Pts" => (Draw.uniform (Point F))
 
 /-- Batch contribution to the combined failure effect. -/
 def batchPart := Fee.scale • S.miss b Q

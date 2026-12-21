@@ -6,7 +6,7 @@ namespace MIPStar.GapFormal.ScalePrice.Feed
 open Connes.Dinur Connes.Dinur.Bridge BridgeJoin
 open Signal (Draw)
 open First First.Arc First.Stage First.Slot
-open Wide (V Answer Lines through)
+open Wide (V Answer through)
 open Incidence (Pairing Design)
 open Sampler (Plan)
 open Finset
@@ -227,9 +227,6 @@ end
 /-! costpacked.tex. Counting field coordinates by cardinality (sec:packed). -/
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
-local notation "U" => Draw.uniform
-
-section
 
 /-- An equality of cardinalities, used also to choose linear coordinate systems. -/
 def Width (F A : Type) [Fintype F] [Fintype A] (n : ℕ) :=
@@ -269,8 +266,6 @@ lemma geo : Width F (Geo F) 721 :=
   (addr.pair addr).pair (weight.pair ((arr 153).pair (arr 69)))
 
 end Width
-
-end
 
 /-! Field counts for the three blocks, prompts and answers (sec:packed). -/
 namespace Width

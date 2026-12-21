@@ -138,8 +138,6 @@ set_option maxHeartbeats 1000000
 
 variable {X D : Type} [Fintype X]
 
-section
-
 /-- Send either order to the physical players, averaging after forming the pair. This preserves
 all correlations inside the pair. -/
 def fair (p : Draw (X × X)) : Draw (X × X) where
@@ -229,8 +227,6 @@ lemma ind_swap (f : X × X → ℝ) :
   exact m.ν.flip m.ν (fun x y => f (y,x))
 
 end Menu
-
-end
 
 /-! Dinur/paper/costrest.tex eq:inspect and costscaleprice.tex. Integrate
 out all roles and define the actual question-pair game. -/

@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 
 section
 set_option maxHeartbeats 1400000
@@ -138,7 +137,6 @@ open HS Channel Wire Leakage
 variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [Fintype κ]
   [DecidableEq ι] [DecidableEq κ]
 variable [Nonempty F] {S : Scan F ι} {f : A → Point F → F}
-local notation "Pts" => (Draw.uniform (Point F))
 
 namespace Player
 

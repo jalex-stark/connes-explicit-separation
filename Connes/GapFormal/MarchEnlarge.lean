@@ -5,8 +5,8 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Travel
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
+open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj sq_scale sq_unit)
+open BridgeHybrid (group part)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 900000

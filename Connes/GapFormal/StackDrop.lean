@@ -21,9 +21,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Curve
 
 variable [Field F] (c : Chart F)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 
 variable [DecidableEq F]
 
@@ -73,7 +70,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 
 section
 variable [Nonempty F] {S : Scan F ι} {f : A → Point F → F}
-local notation "Pts" => (Draw.uniform (Point F))
 
 namespace Player
 
@@ -128,7 +124,6 @@ line arrays by the measurement on the second player (sec:label). -/
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
@@ -267,9 +262,6 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 
 /-- Apply a local label factor on the first tensor component. -/
 def weight (X : Op ι) := (AL).op X *ᵥ v

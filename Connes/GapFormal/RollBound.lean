@@ -241,7 +241,6 @@ open HS Matrix Connes.Dinur Connes.Dinur.Bridge
 open Connes.Dinur.BridgePath Real
 
 variable {ι κ A B P : Type} [Fintype ι] [Fintype κ] [Fintype A] [Fintype B] [Fintype P]
-local notation "Pk" => (Draw.uniform (Packet F))
 
 variable [DecidableEq ι] [DecidableEq κ] [Fintype G]
   (D : Full F κ) (C : Prefix F ι) (K : Projectors G ι) (Y : Matrix κ ι ℂ)
@@ -397,7 +396,6 @@ open HS Matrix Connes.Dinur Connes.Dinur.Bridge
 open Connes.Dinur.BridgePath Real
 
 variable {ι κ A B P : Type} [Fintype ι] [Fintype κ] [Fintype A] [Fintype B] [Fintype P]
-local notation "Pk" => (Draw.uniform (Packet F))
 
 variable [DecidableEq ι] [DecidableEq κ] [Fintype G]
   (D : Full F κ) (C : Prefix F ι) (K : Projectors G ι) (Y : Matrix κ ι ℂ)
@@ -504,7 +502,6 @@ open HS Matrix Connes.Dinur Connes.Dinur.Bridge
 open Connes.Dinur.BridgePath Real
 
 variable {ι κ A B P : Type} [Fintype ι] [Fintype κ] [Fintype A] [Fintype B] [Fintype P]
-local notation "Pk" => (Draw.uniform (Packet F))
 
 variable [DecidableEq ι] [DecidableEq κ] [Fintype G]
   (D : Full F κ) (C : Prefix F ι) (K : Projectors G ι) (Y : Matrix κ ι ℂ)

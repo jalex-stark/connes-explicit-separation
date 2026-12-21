@@ -11,8 +11,6 @@ set_option synthInstance.maxSize 4096
 
 variable {F : Type} [Field F]
 
-section
-
 /-- Existence of a univariate polynomial representative within the degree limit. -/
 def Degree (n : ℕ) (f : F → F) : Prop :=
   ∃ p : F[X], p.natDegree ≤ n ∧ ∀ t, p.eval t = f t
@@ -64,8 +62,6 @@ theorem letters (h : Degree n f) : ∃ a : Fin (n+1) → F, ∀ x, evalAt x a = 
   exact ⟨array p,fun x => by rw [evalAt,rebuild p hp,r]⟩
 
 end Degree
-
-end
 
 /-! Dinur/paper/costtranscript.tex. The suffix of the grid at
 any stage. Peel off one grid index without a multiplicity factor (sec:sums). -/

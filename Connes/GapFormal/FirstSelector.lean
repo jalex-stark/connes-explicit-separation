@@ -3,19 +3,16 @@ import Connes.GapFormal.FirstPosition
 /-! costfirst.tex. Seven named coordinates of the powered Ticket game (sec:intermediate). -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.First
-open Signal (Draw)
 open Wire Finset SumTest Power
 open scoped Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
 variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
-local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 section
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 section
 
@@ -195,7 +192,6 @@ lemma quadratic_path (a : Addr F) (g : F → Axis → F)
       (fun s => scale _ (monomial g h s))
 
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 variable (z : F → Wide.V F) (h : ∀ i, Degree 1 (fun t => z t i))
 
 include h
@@ -254,7 +250,6 @@ lemma pattern_degree {n d : ℕ} (a : Fin n → Bit) (x : F → Fin n → F)
   exact h i
 
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 /-- Polynomial indicator of one of the 128 question letters. -/
 def flags (a : Addr F) (z : Wide.V F) (u : Fin 128) :=
@@ -299,7 +294,6 @@ lemma checks : Nonempty Check := by
 abbrev Pair (F : Type) := Addr F × Addr F
 
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 variable (c : Check)
 /-- Interpolate a comparison bit in the two question letters. -/

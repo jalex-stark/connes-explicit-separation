@@ -62,7 +62,6 @@ theorem rich (P : Pairing F V) {p : Draw V} {z : ℝ} (h : 0 ≤ z)
 end
 
 /-! costpacked.tex. The two changes of measure on the actual hidden sampler (sec:packed). -/
-section
 
 /-- The data of a 296-label design. -/
 structure Design (F V : Type) [Field F] [CharP F 2] [Fintype F]
@@ -121,8 +120,6 @@ theorem second_change : Rich D.right (57/100) := by
   exact D.rows.frequency P D.q hx
 
 end Design
-
-end
 
 /-! Density of the visible third row and its conditional price (sec:packed). -/
 namespace Design

@@ -10,7 +10,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -105,7 +104,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 
 section
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 open Fee Bill
 
@@ -131,14 +129,6 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
-
-local notation "S₁" => (scan e M)
-local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 
 /-- Apply the two local trace estimates to the averaged residual data. -/
 theorem paid_average (p : TraceBound m) (q : TraceBound n) :
@@ -160,20 +150,11 @@ local trace bound on each player's scan. -/
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
-local notation "S₁" => (scan e M)
-local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 open Fee
 
 /-- Derive the two final prices for physical failure from the local trace bounds

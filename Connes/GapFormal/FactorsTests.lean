@@ -48,7 +48,6 @@ theorem regroup (ψ : ι × κ → ℂ) (E : O → Op ι) (F : P → Op κ)
   rw [← through]
   simp only [r,BridgeJoin.group_answers,through,atom]
 
-
 /-- Group the full outcome by its matched label and by the answer at the fresh coordinate
 (thm:rate). -/
 lemma reject_group (ψ : ι × κ → ℂ) (E : O → Op ι) (F : P → Op κ)

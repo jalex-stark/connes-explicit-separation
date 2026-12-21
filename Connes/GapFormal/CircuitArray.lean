@@ -5,16 +5,13 @@ noncomputable section
 
 namespace MIPStar.GapFormal.ScalePrice.Feed
 open Connes.Dinur Connes.Dinur.Bridge BridgeJoin
-open Signal (Draw)
 open First First.Arc First.Stage First.Slot
-open Wide (V Answer Lines through)
+open Wide (V)
 open Incidence (Pairing Design)
-open Sampler (Plan)
 open Finset
 open scoped Classical
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
-local notation "U" => Draw.uniform
 
 section
 
@@ -78,15 +75,12 @@ end MIPStar.GapFormal.ScalePrice.Feed
 /-! Cubic formulas on arbitrary finite arrays of cells (sec:packed). -/
 namespace MIPStar.GapFormal.ScalePrice.Circuit
 open Finset Lists
-open SumTest (Record Cubic)
-open Feed (Width)
+open SumTest (Cubic)
 open scoped Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
 variable {F X Y I J : Type} [Field F]
-
-section
 
 /-- A legal expression must remain cubic under any assignment of the local cells to the final
 record. Repeated indices are also allowed. -/
@@ -127,8 +121,6 @@ lemma reindex (a : Formula f) (e : I → J) : Formula (fun v => f (v ∘ e)) :=
   fun p => a (p ∘ e)
 
 end Formula
-
-end
 
 /-! Cells as functions of the raw input (sec:packing). -/
 section
@@ -191,7 +183,6 @@ end Bank
 end
 
 /-! Affine operations on computed expressions (sec:packing). -/
-section
 
 /-- A scalar readable by a cubic formula on the correct record. -/
 def Seen (a : Bank F X) (f : X → F) := ∃ r : (a.I → F) → F, Formula r ∧ ∀ x, r (a.val x) = f x
@@ -244,8 +235,6 @@ lemma sum [Fintype I] {u : I → X → F} (h : ∀ i, Seen a (u i)) :
   exact ⟨_,Formula.sum hr,fun x => by simp only [e]⟩
 
 end Seen
-
-end
 
 /-! Vector expressions and arbitrary linear changes of coordinates (sec:packing). -/
 section

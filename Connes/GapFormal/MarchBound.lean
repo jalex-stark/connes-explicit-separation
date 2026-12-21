@@ -6,8 +6,8 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Travel
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
+open BridgeWalsh (ip ip_adj ip_adj' sq_sub)
+open BridgeHybrid (group part)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 900000
@@ -31,7 +31,6 @@ lemma spend {a b c s t : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
   linarith only [e,h,h']
 
 variable {Q V : Type} [AddCommGroup V] [Fintype V] (K : Scheme Q V)
-local notation "Z" => Q × V
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [Fintype Q] [DecidableEq Q]
     [DecidableEq V] (J : Projectors (Q × V) ι) (X : Projectors V ι) (v : ι → ℂ)
     (z : Q × V)

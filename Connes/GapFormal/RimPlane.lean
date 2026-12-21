@@ -107,13 +107,10 @@ end
 open Module Connes.Dinur Connes.Dinur.BridgePath
 
 variable {F V : Type} [Field F] [Fintype F] [AddCommGroup V] [Module F V] [Fintype V]
-local notation "U" => Draw.uniform
 open Connes.Dinur.BridgeFourier (phase phase_zero phase_one phase_sum
   phase_sub bsign exists_coordinate)
 
 variable [CharP F 2]
-
-section
 
 /-- Primal coordinates for the two seed registers and their field characters. -/
 structure Pairing (F V : Type) [Field F] [AddCommGroup V] [Module F V] where
@@ -170,8 +167,6 @@ lemma value (u v : V) : (if P.twist.bit u v then (-1:ℝ) else 1) = phase (P.for
   rw [ite_not]
 
 end Pairing
-
-end
 
 /-! Field-linear restriction and the fixed twist character (sec:packed). -/
 variable (P : Pairing F V)

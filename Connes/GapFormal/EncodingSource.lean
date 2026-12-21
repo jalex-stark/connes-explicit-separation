@@ -6,7 +6,7 @@ namespace MIPStar.GapFormal.ScalePrice.Encoding
 
 section
 open Finset Circuit Feed First
-open First.Slot (Control Side Prompt)
+open First.Slot (Side)
 open Tableau (Role AKey BKey)
 open scoped Classical
 set_option maxHeartbeats 850000
@@ -148,7 +148,7 @@ theorem paired (j : AKey) (k : BKey) (h : Ready w true j a u) (g : Ready w false
 end
 
 /-! Storage over the full quadratic address grid (sec:packed). -/
-open Lists (Row Rows Cell cells)
+open Lists (cells)
 open Second (Point)
 
 variable (i : Side) (k : Point K → Role L)
@@ -190,15 +190,14 @@ end
 /-! All pointwise equalities share one row of the final record (sec:packed). -/
 open Finset Circuit Feed
 open First hiding Record
-open First.Slot (Control Side Prompt)
-open Tableau (Role AKey BKey)
+open Tableau (AKey BKey)
 open scoped Classical
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 
 variable {F K X Y L : Type} [Field F] {a : Bank F X} {b : Bank F Y}
-open Lists (Row Rows Cell cells)
+open Lists (Rows Cell cells)
 open Second (Point)
 open SumTest (Record Cubic)
 

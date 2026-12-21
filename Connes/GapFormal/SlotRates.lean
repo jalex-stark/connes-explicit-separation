@@ -5,7 +5,7 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.First.Slot
 open Signal (Draw)
 open Arc Stage Finset
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (V Answer Lines through)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -128,10 +128,6 @@ end
 section
 local notation "Dirs" => (U (Bearing F))
 local notation "Pts" => (U (V F))
-local notation "Pk" => (U (Packet F))
-local notation "Pairs" => (U (First.Pair F))
-local notation "Wts" => (U (First.Weight F))
-local notation "Coin" => (U Bool)
 
 section
 
@@ -236,16 +232,11 @@ end
 /-! Rank gating costs only the probability of the deleted comparisons (sec:intermediate). -/
 section
 open Connes.Dinur Connes.Dinur.Bridge
-open BridgeJoin (event event_nn event_le reject sq_nonnegative)
+open BridgeJoin (event_le reject sq_nonnegative)
 local notation "N₂" => BridgeJoin.sq
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-local notation "Dirs" => (U (Bearing F))
 local notation "Pts" => (U (V F))
-local notation "Pk" => (U (Packet F))
-local notation "Pairs" => (U (First.Pair F))
-local notation "Wts" => (U (First.Weight F))
-local notation "Coin" => (U Bool)
 
 section
 
@@ -332,12 +323,6 @@ end
 
 /-! Display maps for all three active modes on a fixed alias tape (sec:intermediate). -/
 section
-local notation "Dirs" => (U (Bearing F))
-local notation "Pts" => (U (V F))
-local notation "Pk" => (U (Packet F))
-local notation "Pairs" => (U (First.Pair F))
-local notation "Wts" => (U (First.Weight F))
-local notation "Coin" => (U Bool)
 
 variable (d : Control F) (i : Side) (h : High × High) (a : Tape F)
 

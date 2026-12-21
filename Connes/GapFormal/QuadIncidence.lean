@@ -171,8 +171,6 @@ variable
   [Fintype I] [Fintype J] [Nonempty I] [Nonempty J] [Fintype D] [DecidableEq D]
   [Fintype A] [Fintype B]
   {G : Game X Y A B} {x : I → D → X} {y : J → D → Y}
-local notation "UI" => Draw.uniform I
-local notation "UJ" => Draw.uniform J
 
 variable [Fintype X] [Nonempty X] [Fintype Y] [Nonempty Y] [Fintype L] [Fintype R]
   [Fintype T] [Fintype O] [Fintype H] [Nonempty A] [Nonempty B]
@@ -245,7 +243,6 @@ theorem rawMoment (hf : ∀ t a, f t a ∈ Set.Icc (0:ℝ) 1) :
 end Letters
 
 /-! Separate zero inspected failures from the rest. -/
-section
 
 /-- Bound the probability of an event supported on zero counts by two moments. -/
 lemma zero_charge (V P : H → ℝ) {m : ℝ} (n : 0 ≤ m)
@@ -292,8 +289,6 @@ lemma no_fail (hs : ∀ i t, s i t = (t,z t i)) :
   · exact Or.inl rfl
 
 end Letters
-
-end
 
 /-! Uniform inspection of the graph of a pairwise-independent word. -/
 namespace Letters

@@ -22,8 +22,6 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 
 variable [Nonempty F] [DecidableEq F] (e : Geometry F)
   (M : Instruments F ι) (N : Instruments F κ) (p : Option A → Point F → F)

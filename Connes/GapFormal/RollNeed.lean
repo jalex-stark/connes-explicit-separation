@@ -12,7 +12,6 @@ set_option synthInstance.maxSize 4096
 
 variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
 local notation "Par" => (Draw.uniform F)
-local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 namespace Stage
 export Wire (Past past)
@@ -156,8 +155,6 @@ set_option synthInstance.maxSize 4096
 
 variable {F G L : Type} [Field F] [Fintype F]
 local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Par" => (Draw.uniform F)
-local notation "Keys" => (Draw.uniform (Report F))
 
 section
 

@@ -10,7 +10,6 @@ namespace MIPStar.GapFormal.ScalePrice.Menu
 
 section
 open Signal Image Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.Transfer Finset
-open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder Kronecker
 local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1300000

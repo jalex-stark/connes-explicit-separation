@@ -4,9 +4,9 @@ import Connes.GapFormal.WiringData
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Reference
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
-open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Slot (Control Mode Side Prompt Geo Pad)
+open Wide (V)
+open First.Stage (Step)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -19,8 +19,6 @@ open Wiring (Kind kind)
 section
 variable {A B C : Type} [AddCommGroup A] [Module F A] [AddCommGroup B] [Module F B]
     [AddCommGroup C] [Module F C] {l k : X → Dual F A}
-
-section
 
 /-- Access to every fixed evaluation of a varying functional. -/
 def Knows (a : Bank F X) (l : X → Dual F A) :=
@@ -50,8 +48,6 @@ lemma snd (h : Knows a d) : Knows a (fun x => (d x).comp (LinearMap.inr F A B)) 
   h.comp _
 
 end Knows
-
-end
 
 /-! Coordinate counts also work in the dual basis (sec:packing). -/
 variable [Fintype F] [CharP F 2] (r : Root F)
@@ -250,7 +246,7 @@ lemma pivots (m : Mode) (t : Bool) (u : V F) (z : Local F) :
   simp only [geometry,expose,locate,LinearMap.coe_mk,AddHom.coe_mk,map_sub,map_add,
     map_smul,twice,on,sub_self,add_zero]
   congr 2
-  abel
+  abel_nf
 
 /-- Restriction of the character to the main geometry. -/
 def main (l : Dual F (Local F)) := l.comp (LinearMap.inl F (Geo F) (Fill F))

@@ -4,7 +4,7 @@ import Connes.GapFormal.MenuLower
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Sampler
 open Connes.Dinur Connes.Dinur.BridgePath
-open Incidence (Pairing Plane Design Label)
+open Incidence (Pairing)
 open Travel (Scheme)
 open Passage (Fiber)
 open Finset

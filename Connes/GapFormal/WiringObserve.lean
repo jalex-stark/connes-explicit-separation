@@ -4,9 +4,9 @@ import Connes.GapFormal.WiringCover
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Wiring
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
-open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Slot (Control Mode Side Geo Private Shared)
+open Wide (V)
+open First.Stage (Step)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -228,7 +228,7 @@ end
 
 /-! Six ordered minors characterize the truncated rank test. -/
 section
-open First.Slot (head independent regular)
+open First.Slot (head independent)
 
 variable {u v : V F}
 

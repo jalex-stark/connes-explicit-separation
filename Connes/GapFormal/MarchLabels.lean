@@ -5,8 +5,8 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Travel
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
+open BridgeWalsh (sq_scale sq_unit)
+open BridgeHybrid (group part)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 900000
@@ -121,7 +121,6 @@ variable {Q V I A B ι : Type} [Fintype Q] [AddCommGroup V] [Fintype V] [Fintype
     [DecidableEq Q] [DecidableEq V] [DecidableEq I]
     (T : Tags Q V I A B) (J : Projectors A ι) (X : Projectors V ι)
     (D : Projectors B ι) (v : ι → ℂ)
-local notation "Z" => Q × V
 
 /-- Extract the question component of a joint answer. -/
 def item (a : A) := (T.label a).1
@@ -167,9 +166,6 @@ variable {Q V I A B ι : Type} [Fintype Q] [AddCommGroup V] [Fintype V] [Fintype
     [DecidableEq Q] [DecidableEq V] [DecidableEq I]
     (T : Tags Q V I A B) (J : Projectors A ι) (X : Projectors V ι)
     (D : Projectors B ι) (v : ι → ℂ)
-local notation "Z" => Q × V
-
-section
 
 /-- Signed difference at the question chosen by one data outcome. -/
 def target (b : B) (k : V) :=
@@ -215,8 +211,6 @@ lemma selected_data (h : Apart J D) (g : Apart X D) :
     (fun k q => cost T.scheme (group J T.label) X v q k)).trans ?_
   rw [← sqrt_mul (by norm_num : (0:ℝ) ≤ 2)]
   exact add_le_add (sqrt_le_sqrt (cap _ (moved_sq T X v h))) le_rfl
-
-end
 
 end
 

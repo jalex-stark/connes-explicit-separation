@@ -5,14 +5,12 @@ import Mathlib.FieldTheory.Finite.Trace
 /-! costfirst.tex sec:intermediate. A binary basis with explicit dual coordinates. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.First
-open Signal (Draw)
 open Wire Finset SumTest Power
 open scoped Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 
 variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Algebra (ZMod 2) F]
-local notation "Par" => (Draw.uniform F)
 local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 section
@@ -241,7 +239,6 @@ def part : Fin 18 ≃ Fin 9 × Fin 2 := Fintype.equivOfCardEq (by
   simp only [Fintype.card_prod,Fintype.card_fin])
 
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 /-- Embed the full array into the raw point space. -/
 def grid (x : Cells) : Wide.V F := fun i => r.sym (x i)

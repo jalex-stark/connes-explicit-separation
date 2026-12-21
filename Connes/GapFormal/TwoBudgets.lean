@@ -86,7 +86,6 @@ end
 /-! Dinur/paper/costmoving.tex, eq:mixroot and preceding information
 price. Return to the actual charged binary verifier on the chosen center. -/
 open scoped ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1300000
 
 variable {J : Type} {price : J → Penalty} {x y T s t k c : ℝ}

@@ -182,7 +182,6 @@ open Real Decoder
 
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform L)
 local notation "Par" => (Draw.uniform T)
 

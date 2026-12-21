@@ -64,7 +64,6 @@ local notation "Par" => (Draw.uniform T)
 
 /-! A decoded label agrees everywhere with one report on each line (sec:grove). -/
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 
 section
@@ -156,10 +155,6 @@ variable [DecidableEq F] {s : Slots e L T} {f : A → Point F → F}
   (d : Review s N f B) (m : Player (scan e M) f) (n : Player (scan e N) f)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
-local notation "loss" => (badPred v m (S₂))
-local notation "fullD" => (√loss + √(pair v m.failure 1))
 
 section
 

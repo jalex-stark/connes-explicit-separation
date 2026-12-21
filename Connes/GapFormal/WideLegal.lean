@@ -11,10 +11,8 @@ set_option synthInstance.maxSize 4096
 
 variable {F A I : Type} [Field F] [Fintype F]
 local notation "Par" => (Draw.uniform F)
-local notation "δ₀" => Grove.Decode.miss
 local notation "Pts" => (Draw.uniform (V F))
 local notation "Lns" => (Draw.uniform (V F × V F))
-local notation "Dirs" => (Draw.uniform (V F × F))
 
 section
 variable (q : Fintype.card F = 2^18)
@@ -146,7 +144,7 @@ section
 open Correction (avg_nn avg_sum avg_eq exists_le_avg avg_univ avg_zero trim trim_size
   trim_mean trim_sub trim_le real_size ordered)
 local notation "R" => (Fintype.card (V F) : ℝ)
-open Correction (reserve reserve_start reserve_next)
+open Correction (reserve)
 
 variable (f g h : FunctionOn F)
 

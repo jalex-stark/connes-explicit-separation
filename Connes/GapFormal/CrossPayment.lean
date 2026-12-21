@@ -9,8 +9,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Signal.Allocation Connes.Dinur Connes.Dinur.Transfer Real
 set_option maxHeartbeats 1200000
 
-section
-
 namespace W
 
 /-- Scale Price coefficient for the two-line test. -/
@@ -133,8 +131,6 @@ structure Reserve.Valid (r : Reserve) (t : Tariff) (q η : ℝ) : Prop where
   second : r.u/(1-r.l) ≤ r.d*(1-W.feedback^2/r.l)
   positive : W.feedback^2 < r.l
   cross : 4*r.d+t.TB/(η*q*W.B) ≤ r.β
-
-end
 
 /-! Dinur/paper/costdirect.tex eq:payboth. Separate the correction
 root from the transcript root by an exact quadratic certificate. -/

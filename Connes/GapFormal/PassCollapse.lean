@@ -5,8 +5,7 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Passage
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
+open BridgeHybrid (group part)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 
@@ -20,7 +19,7 @@ local notation "coarse" => BridgeHybrid.part
 open BridgeHybrid (mismatch)
 open Travel
 open Channel (Actor)
-open Channel.Actor (pvm Opposite left right)
+open Channel.Actor (pvm right)
 open BridgeJoin (event event_nn)
 
 section
@@ -37,7 +36,6 @@ variable {Q V I A B ι : Type} [Fintype Q] [AddCommGroup V] [Fintype V] [Fintype
     [DecidableEq Q] [DecidableEq V] [DecidableEq I]
     (T : Tags Q V I A B) (J : Projectors A ι) (X : Projectors V ι)
     (p : Twist V)
-local notation "Z" => Q × V
 
 variable (d : Fiber p T.ask T.scheme)
 
@@ -254,14 +252,10 @@ end
 set_option maxHeartbeats 320000
 set_option synthInstance.maxSize 4096
 local notation "N₂" => BridgeJoin.sq
-local notation "U" => Draw.uniform
-open BridgeJoin (sq_nonnegative)
-local notation "coarse" => BridgeHybrid.part
 open BridgeHybrid (mismatch)
 open Travel
 open Channel (Actor)
-open Channel.Actor (pvm Opposite left right)
-open BridgeJoin (event event_nn)
+open Channel.Actor (pvm left right)
 
 variable {Q W V I O A B C ι κ : Type} [Fintype Q] [Fintype W] [Fintype I] [Fintype O]
     [AddCommGroup V] [Fintype V] [Fintype A] [Fintype B] [Fintype C] [Fintype ι]
@@ -274,7 +268,6 @@ variable {Q W V I O A B C ι κ : Type} [Fintype Q] [Fintype W] [Fintype I] [Fin
     (p : Twist V) (d : Fiber p T.ask T.scheme) (e : Fiber p S.ask S.scheme)
     (v : ι × κ → ℂ)
 variable (D : Projectors B κ) {δ : ℝ}
-local notation "K₀" => V × V × V
 
 variable (P : Projectors A ι)
 local notation "lft" => (left (ι:=ι) κ)

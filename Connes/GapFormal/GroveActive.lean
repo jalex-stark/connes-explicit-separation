@@ -71,7 +71,6 @@ of the error is bounded by the discrepancy between the two mean readouts. -/
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
@@ -79,12 +78,8 @@ variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Poi
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "U₀" => (fun a => weight v (m.U a))
-local notation "E₁" => (fun a => weight v (m.E a))
 
 section
 
@@ -310,21 +305,13 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "U₀" => (fun a => weight v (m.U a))
-local notation "E₁" => (fun a => weight v (m.E a))
-local notation "V₁" => (Channel.variance (primary (S₁)))
 local notation "V₂" => (Channel.variance (primary (S₂)))
 local notation "loss" => (badPred v m (S₂))
 local notation "fullD" => (√loss + √(pair v m.failure 1))
@@ -409,20 +396,13 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "U₀" => (fun a => weight v (m.U a))
-local notation "E₁" => (fun a => weight v (m.E a))
 local notation "V₁" => (Channel.variance (primary (S₁)))
 local notation "V₂" => (Channel.variance (primary (S₂)))
 local notation "loss" => (badPred v m (S₂))

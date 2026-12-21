@@ -20,7 +20,6 @@ variable (D : Design F V) (P : Pairing F V)
 variable (L : A → V × V) (R : B → V × V)
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     [Fintype A] [Fintype B] (S : Board Label A B ι κ) (v : ι × κ → ℂ)
-open BridgeJoin (event event_nn event_le)
 open Real
 
 /-- Weighted sum of seven root disagreement costs. -/
@@ -217,7 +216,6 @@ end
 variable (L : A → V × V) (R : B → V × V)
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     [Fintype A] [Fintype B] (S : Board Label A B ι κ) (v : ι × κ → ℂ)
-open BridgeJoin (event event_nn event_le)
 
 variable (P : Pairing F V) [DecidableEq V]
 

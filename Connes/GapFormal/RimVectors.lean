@@ -159,7 +159,6 @@ lemma construct (n : ℕ) (hn : n ≤ 476237004) :
 end
 
 /-! Incidence choice with the advertised occupancy and overlap (sec:packed). -/
-section
 
 /-- The coordinates used in one slot of the third row. -/
 def active (I : Index → Places) (t : Label) : Finset Index := univ.filter (fun j => t ∈ I j)
@@ -211,8 +210,6 @@ lemma visit (j : Index) (f : Label → ℝ) :
   exact (C.order j).sum_comp (fun t => f t.val)
 
 end Chart
-
-end
 
 /-! Finite union bound and independent nonidentical coordinate tests (sec:packed). -/
 section

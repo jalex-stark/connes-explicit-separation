@@ -6,7 +6,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 600000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -29,7 +28,6 @@ section
 open Real
 
 variable (p : Draw A) (T : A → Projectors F ι)
-local notation "M₀" => (Leakage.avg p T)
 
 variable (k : ∀ j, Rule Q h (T j))
 
@@ -95,7 +93,6 @@ section
 open Real
 
 variable (p : Draw A) (T : A → Projectors F ι)
-local notation "M₀" => (Leakage.avg p T)
 
 /-- Express twice the integrated label variance by two independent prompts. -/
 lemma pair_stack :
@@ -449,7 +446,6 @@ end
 open Real
 
 variable (p : Draw A) (T : A → Projectors F ι)
-local notation "M₀" => (Leakage.avg p T)
 
 section
 

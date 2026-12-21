@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -22,13 +21,10 @@ section
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 
 section
 variable [Nonempty F] {S : Scan F ι} {R : Scan F κ} {f : A → Point F → F}
   (m : Player S f) (n : Player R f)
-local notation "Pts" => (Draw.uniform (Point F))
 
 /-- Unnormalized marginal weighted by a remote effect. -/
 def weightedState (Y : Op κ) := rect v * Yᵀ * (rect v)ᴴ
@@ -93,9 +89,6 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))

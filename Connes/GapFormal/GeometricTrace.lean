@@ -80,7 +80,6 @@ end
 /-! Dinur/paper/costcharge.tex eq:capoperators. Linear structure
 and covariance of the primary directional channel. -/
 variable [DecidableEq ι] [Nonempty F] (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
 
 section
 variable (X Y : Op ι)

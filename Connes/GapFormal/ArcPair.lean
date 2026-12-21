@@ -8,7 +8,6 @@ open Signal Image Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 section
 open HS Wire Matrix Finset Real Decoder
 open scoped Kronecker MatrixOrder ComplexOrder Classical
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
 
@@ -103,7 +102,6 @@ local notation "Pts" => (Draw.uniform (Wide.V F))
 local notation "Dirs" => (Draw.uniform (Wide.V F × F))
 local notation "Pk" => (Draw.uniform (Packet F))
 local notation "Steps" => (Draw.uniform Step)
-local notation "Wts" => (Draw.uniform (First.Weight F))
 local notation "ok" => (fun _ => true)
 
 section
@@ -284,13 +282,9 @@ section
 open Stage
 
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
 local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
-local notation "Wts" => (Draw.uniform (First.Weight F))
 local notation "ok" => (fun _ => true)
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (V Outcome)
 
 section
 variable (u : ι × κ → ℂ) (P : Projectors (Outcome F) ι)
@@ -422,13 +416,8 @@ end
 open Stage
 
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
-local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
 local notation "Wts" => (Draw.uniform (First.Weight F))
-local notation "ok" => (fun _ => true)
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (Outcome)
 
 variable (u : ι × κ → ℂ) (P : Projectors (Outcome F) ι) (Q : Projectors (Outcome F) κ)
   (U : Full F ι) (D : Full F κ) (a b : Outcome F → F)

@@ -17,8 +17,6 @@ open HS Channel Wire Leakage Real
 
 variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [Fintype κ]
 
-section
-
 /-- Maximum nontrivial match rate for a degree fourteen line test. -/
 def h := (14/262144:ℝ)
 /-- The match cutoff is positive. -/
@@ -100,8 +98,6 @@ lemma bad_eq (u : ι → ℂ) :
 
 end Gate
 
-end
-
 /-! Dinur/paper/costdecode.tex. Spectral gap for the conditional
 line match and the within-line variance (sec:label). -/
 namespace Gate
@@ -155,7 +151,6 @@ end Gate
 
 /-! The array supported
 on the readout hit incurs only √h after projection and averaging. -/
-section
 
 /-- Bound the squared norm of a mean by support probability times mean energy. -/
 lemma sparse_mean (p : Draw A) (t : A → Bool) (u : A → ι → ℂ)
@@ -217,8 +212,6 @@ theorem supported (e : ∀ a, d.test a *ᵥ u a = u a) :
   exact mul_le_mul_of_nonneg_right z (d.p.nn fun _ => sq_nonnegative _)
 
 end Gate
-
-end
 
 /-! Dinur/paper/costdecode.tex and costgrove.tex. Triangle
 inequality in the line mismatch seminorm and the active inner product (sec:label). -/

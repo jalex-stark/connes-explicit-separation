@@ -108,7 +108,6 @@ end
 
 /-! Apply the fixed-report estimate to
 a hidden slot followed by the appropriate private line sampler (sec:reuse). -/
-section
 
 /-- Input to the one-sided estimates. On a joint system the scalar projectors act on one tensor
 factor. -/
@@ -157,8 +156,6 @@ theorem debt_bound (h : S.free Q) :
     (fun b j c => avg_comm _ _ _ (h b (f j)) c) (S.equal_wrong f k)
 
 end Scan
-
-end
 
 /-! Average over the actual tag law
 only after summing out the report, retaining the pair domination (sec:reuse). -/

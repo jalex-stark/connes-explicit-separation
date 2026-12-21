@@ -345,7 +345,6 @@ end
 /-! Dinur/paper/costmoving.tex, sec:moving. Specialize to measurements from costexpose.tex,
 lem:exposed, for either the P law alone or the three-test mixture. -/
 open scoped MatrixOrder Kronecker ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 
 variable {X Y A B ι κ J : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]

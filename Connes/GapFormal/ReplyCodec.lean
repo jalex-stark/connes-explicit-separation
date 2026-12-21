@@ -122,8 +122,6 @@ end
 in costscaleprice.tex. Kraft count for the actual tagged union (sec:direct). -/
 variable {X Y F : Type} [Fintype X] [Fintype Y] [Fintype F]
 
-section
-
 /-- Only the two address caps and field size enter the packet count. -/
 structure Sizes (X Y F : Type) [Fintype X] [Fintype Y] [Fintype F] : Prop where
   x : Fintype.card X ≤ 2^100
@@ -194,8 +192,6 @@ lemma kraft_short :
   exact (volume (a:=8) (h.prefix_sz j)).trans (by norm_num)
 
 end Sizes
-
-end
 
 /-! Dinur/paper/costscaleprice.tex. Check both line and batch
 lengths, plus both common-address formats, on the prompt union (sec:scaleprice). -/

@@ -8,7 +8,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -40,7 +39,6 @@ theorem compress_order (h : 0 ≤ X) (k : X ≤ D) (e : Yᴴ = Y) (g : Y*D*Y = Y
     _ = _ := by rw [q,sub_add_cancel]
 
 variable [Nonempty F] {S : Scan F ι} {f : A → Point F → F}
-local notation "Pts" => (Draw.uniform (Point F))
 namespace Player
 variable (m : Player S f)
 
@@ -297,7 +295,6 @@ end
 successful label is the pairing with the opposite mean mismatch (sec:grove). -/
 variable [Nonempty F] {S : Scan F ι} {R : Scan F κ} {f : A → Point F → F}
   (m : Player S f) (n : Player R f)
-local notation "Pts" => (Draw.uniform (Point F))
 
 section
 

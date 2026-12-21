@@ -13,8 +13,6 @@ set_option maxHeartbeats 1400000
 variable {A T L F X D R : Type} [Fintype T] [Fintype X] [Fintype D] [Fintype R]
   {d : Anchors A T L F}
 
-section
-
 namespace Sampler
 variable (a : Sampler d X R)
 
@@ -82,8 +80,6 @@ theorem on_support {K : Type} [Fintype K] (p : Draw K) {f g : K → ℝ}
   · simp only [e,zero_mul,le_refl]
   · exact mul_le_mul_of_nonneg_left (h x e) (p.pos x)
 end DrawCost
-
-end
 
 /-! Dinur/paper/costdirect.tex, the five terms of the endpoint estimate
 evaluated on a common sample. No compatibility of the two lines is

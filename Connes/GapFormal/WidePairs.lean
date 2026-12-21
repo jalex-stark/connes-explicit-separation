@@ -13,7 +13,6 @@ set_option synthInstance.maxSize 4096
 variable {F A I : Type} [Field F] [Fintype F]
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "Par" => (Draw.uniform F)
-local notation "δ₀" => Grove.Decode.miss
 
 section
 variable [Fintype A] (e : A → ℝ)
@@ -312,8 +311,6 @@ abbrev Answer (F : Type) := Fin (459+1) → F
 abbrev FunctionOn (F : Type) := V F → F
 
 local notation "Pts" => (Draw.uniform (V F))
-local notation "Lns" => (Draw.uniform (V F × V F))
-local notation "Dirs" => (Draw.uniform (V F × F))
 
 /-- Evaluate a raw polynomial answer. -/
 def readAt (t : F) : Answer F → F := evalAt (n:=459) t
@@ -409,7 +406,6 @@ end
 /-! Reparameterization within a raw direction (sec:directions). -/
 local notation "Pts" => (Draw.uniform (V F))
 local notation "Lns" => (Draw.uniform (V F × V F))
-local notation "Dirs" => (Draw.uniform (V F × F))
 
 section
 variable (f : FunctionOn F) (x s : V F)

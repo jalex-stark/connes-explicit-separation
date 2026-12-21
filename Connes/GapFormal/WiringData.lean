@@ -4,9 +4,9 @@ import Connes.GapFormal.WiringObserve
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Wiring
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
-open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Slot (Control Mode Side Geo)
+open Wide (Answer)
+open First.Stage (Triple)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096

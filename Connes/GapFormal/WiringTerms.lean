@@ -4,9 +4,9 @@ import Connes.GapFormal.CircuitFull
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Wiring
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
+open First.Slot (Geo)
 open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Stage (Step)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -185,7 +185,6 @@ variable [Fintype F] [CharP F 2] (r : Root F)
 
 section
 variable [Algebra (ZMod 2) F] (e : Frame F) {z : X → V F} {p : X → Addr F}
-local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 section
 
@@ -352,7 +351,6 @@ end
 
 /-! The two player-specific comparisons and legality fields (sec:intermediate). -/
 variable [Algebra (ZMod 2) F] (e : Frame F) (c : Check) {z : X → V F} {p : X → Pair F}
-local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 variable {y : X → F} {w : X → First.Weight F}
 

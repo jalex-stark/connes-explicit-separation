@@ -37,7 +37,7 @@ end MIPStar.GapFormal.ScalePrice.First.RateCert
 namespace MIPStar.GapFormal.ScalePrice.First.Slot
 open Signal (Draw)
 open Arc Stage Finset
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (V Answer Lines through readAt)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -177,7 +177,6 @@ section
 variable (d : Control F)
 open Real
 local notation "SharedLaw" => (U (Shared F))
-local notation "Personal" => (U (Private F))
 
 variable (f g : Prompt F → ℝ)
 local notation "G₁" => (game r e c d)

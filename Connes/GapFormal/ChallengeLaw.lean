@@ -95,7 +95,6 @@ end
 
 /-! Dinur/paper/costprices.tex P,J,I,A,C,B. Define the actual six
 component laws. Extra entropy prices only change mixture weights (sec:prices). -/
-section
 
 /-- A point of positive image mass has a preimage of nonzero weight. -/
 lemma preimage {p : Draw X} {f : X → Y} {y : Y} (h : (p.map f).w y ≠ 0) :
@@ -183,8 +182,6 @@ theorem rational (hd : FiniteOdds d.anchors.sample)
   · exact fun i r => (hl r.1).map _
 
 end Protocol
-
-end
 
 /-! Dinur/paper/costtranscript.tex. Splice a past seed and a
 fresh vector at the inspection stage. The full question law does not

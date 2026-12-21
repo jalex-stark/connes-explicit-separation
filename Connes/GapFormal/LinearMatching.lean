@@ -168,7 +168,6 @@ end
 inspected positions is a tuple equality. Group by that tuple and the
 one fresh answer, preserving the entire linear payment. -/
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
-open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
 set_option maxHeartbeats 1200000
 

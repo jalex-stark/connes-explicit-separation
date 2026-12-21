@@ -6,7 +6,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 
 section
 set_option maxHeartbeats 600000
@@ -130,7 +129,6 @@ end
 /-! costscore.tex eq:score. Retain only the predicted effect in the mean channel. -/
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 section
 variable (k : A)

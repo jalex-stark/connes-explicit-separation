@@ -5,17 +5,13 @@ noncomputable section
 
 namespace MIPStar.GapFormal.ScalePrice.Reference
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
-open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Slot (Control Side)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 2048
 
 variable {F X I : Type} [Field F] {a b : Bank F X}
-open Module (Dual)
-open Wiring (Kind kind)
 open Incidence (Pairing)
 
 variable (P : Pairing F (Board F)) {v : X → Board F}
@@ -88,8 +84,8 @@ end MIPStar.GapFormal.ScalePrice.Reference
 /-! Restrict storage to the fields used by the prompt (sec:packed). -/
 namespace MIPStar.GapFormal.ScalePrice.Encoding
 open Finset Circuit Feed First
-open First.Slot (Control Side Prompt)
-open Tableau (Role AKey BKey)
+open First.Slot (Side)
+open Tableau (Role)
 open scoped Classical
 set_option maxHeartbeats 850000
 set_option synthInstance.maxSize 4096

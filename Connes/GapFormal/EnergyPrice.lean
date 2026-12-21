@@ -164,12 +164,8 @@ variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Poi
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 local notation "RW" => (root n.W_pos)
 local notation "YT" => ((rect v * RWᵀ)ᴴ)
 local notation "Aₓ" => (primary (S₁))
@@ -214,7 +210,6 @@ of the residual state and its one-orientation energy estimate (sec:grove). -/
 section
 variable [Nonempty F] {S : Scan F ι} {R : Scan F κ} {f : A → Point F → F}
   (m : Player S f) (n : Player R f)
-local notation "Pts" => (Draw.uniform (Point F))
 open Real
 local notation "RW" => (root n.W_pos)
 local notation "YT" => ((rect v * RWᵀ)ᴴ)
@@ -238,18 +233,13 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 
 local notation "RW" => (root n.W_pos)
 local notation "YT" => ((rect v * RWᵀ)ᴴ)
-local notation "Aₓ" => (primary (S₁))
 local notation "Bₓ" => (primary (S₂))
 
 /-- Bound the residual energy in one orientation. -/
@@ -270,13 +260,8 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 
 /-- Mean residual energy over both orientations. -/
 def energy₂ :=

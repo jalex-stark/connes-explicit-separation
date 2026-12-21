@@ -4,9 +4,9 @@ import Connes.GapFormal.WiringTerms
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Wiring
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
+open First.Slot (Control Mode Geo Private Shared)
 open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Stage (Step)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -19,7 +19,6 @@ variable [Fintype F] [CharP F 2] (r : Root F)
 
 section
 variable [Algebra (ZMod 2) F] (e : Frame F) (c : Check) {z : X → V F} {p : X → Pair F}
-local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 variable {y : X → F} {w : X → First.Weight F}
 
@@ -163,7 +162,7 @@ end
 /-! Prefix checksum, selected evaluation and independent hash (sec:packing). -/
 variable [Algebra (ZMod 2) F]
 open Wire (evalAt)
-open Stage (Report checksum supply)
+open Stage (checksum supply)
 
 omit [Fintype F] in
 /-- Compute the checksum using four fixed evaluations. -/

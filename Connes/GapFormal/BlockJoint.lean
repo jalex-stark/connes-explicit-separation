@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 
 section
 set_option maxHeartbeats 1400000
@@ -189,7 +188,6 @@ open Bill
 variable {Q : Grid}
 variable [Field F] (S : Scan F ι) {H : Op ι} (h : 0 ≤ H)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 variable (fit : Fits Q (Ramp.spectra S h))
 
@@ -289,7 +287,6 @@ end
 in the energy term (sec:scaleprice). -/
 variable [Field F] (S : Scan F ι) {H : Op ι} (h : 0 ≤ H)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 open Real
 
 section

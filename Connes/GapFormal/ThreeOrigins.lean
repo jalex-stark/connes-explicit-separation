@@ -12,8 +12,6 @@ set_option maxHeartbeats 1400000
 
 variable {X T I : Type} [Fintype X] [Fintype T] [Fintype I]
 
-section
-
 /-- Conditional law of the two vectors used to compute a midpoint. At the full comparison the two
 laws will be point masses. -/
 structure Origins (T X : Type) [Fintype X] where
@@ -66,8 +64,6 @@ theorem offset (ξ : I → ℂ) :
   ring
 
 end Origins
-
-end
 
 /-! Dinur/paper/costreuse.tex. The exact terminal split equates the
 three center marginals with the independent law (sec:reuse). -/

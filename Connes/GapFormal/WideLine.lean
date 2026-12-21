@@ -15,7 +15,6 @@ open Grove.Decode SumTest
 
 variable [Fintype F]
 local notation "μ" => (Draw.uniform F)
-local notation "δ₀" => Grove.Decode.miss
 
 /-- The two direction tests have a common field and locator size. Only the degree,
 discrepancy threshold and lower bound on half the relative distance change. -/
@@ -234,7 +233,6 @@ set_option synthInstance.maxSize 4096
 
 variable {F A I : Type} [Field F] [Fintype F]
 local notation "Par" => (Draw.uniform F)
-local notation "δ₀" => Grove.Decode.miss
 
 namespace Two
 

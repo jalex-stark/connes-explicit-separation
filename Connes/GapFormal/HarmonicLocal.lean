@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 600000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -386,7 +385,6 @@ end
 section
 variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 /-- Squared norm minus the correlation preserved by the mean channel. -/
 def loss (Z : Op ι) := sqF Z - tr (Z*L S Z)

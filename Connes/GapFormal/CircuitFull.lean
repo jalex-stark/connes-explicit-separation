@@ -4,7 +4,6 @@ import Connes.GapFormal.CircuitInput
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Circuit
 open Finset Lists
-open SumTest (Record Cubic)
 open Feed (Width)
 open scoped Classical
 set_option maxHeartbeats 800000
@@ -134,8 +133,7 @@ end Input
 /-! One raw cell per bit with idempotence as the legality equation (sec:packed). -/
 section
 variable {a b c : Bank F X} {f g : X → F}
-open First (Bit Frame Root binary)
-open Feed (Bits)
+open First (Bit Frame binary)
 
 variable [Algebra (ZMod 2) F] {e : Frame F}
 local notation "↑₂" => (algebraMap (ZMod 2) F)

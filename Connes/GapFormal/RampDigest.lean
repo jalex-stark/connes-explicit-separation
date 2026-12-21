@@ -10,7 +10,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -309,7 +308,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -435,7 +433,6 @@ end
 /-! costreuse.tex eq:returnflow with costrest.tex retained penalty.
 The right side of the static comparison is a quadratic form. -/
 variable [Nonempty F] (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
 open Fee
 
 /-- Price operator P of the return argument. K is the source charge. -/

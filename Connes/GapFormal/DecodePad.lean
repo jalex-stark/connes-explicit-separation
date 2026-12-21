@@ -8,7 +8,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 620000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -142,8 +141,6 @@ end
 section
 variable {b a c G d t w s l x y z e r u v : ℝ}
 
-section
-
 /-- Sufficient coefficients for one rank comparison. -/
 structure Support (G d a c t : ℝ) : Prop where
   gp : 0 ≤ G
@@ -189,8 +186,6 @@ lemma finish (p : 0 ≤ l) :
   · linarith only [z,y,mul_nonneg (mul_nonneg h.tilt_range.1 (sub_nonneg.mpr g)) p]
 
 end Support
-
-end
 
 /-! Combine the two upper bounds for the modal probability. -/
 

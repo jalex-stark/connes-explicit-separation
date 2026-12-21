@@ -15,7 +15,6 @@ local notation "↑₂" => (algebraMap (ZMod 2) F)
 
 section
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 /-- Default zero label for a failed decoding. -/
 def empty : Wide.Label F := ⟨fun _ => 0,fun _ _ => Degree.const _ _⟩
@@ -80,7 +79,6 @@ abbrev Index := Fin 2 ⊕ Bool
 /-- Random grid selector point and linear weights on the comparison rows. -/
 abbrev Weight (F : Type) := Wide.V F × (Index → F)
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 variable (c : Check) (d : Bool) (p : Pair F)
 
 /-- Comparison bits and the legality test assigned to this side. -/
@@ -132,7 +130,6 @@ end
 /-! Honest 68, arbitrary individual 1839 and line 2295 (sec:intermediate). -/
 section
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 variable (c : Check) (d : Bool) (p : Pair F)
 
@@ -323,7 +320,6 @@ end
 
 /-! Uniform discrepancy bound on the initial sums (sec:intermediate). -/
 variable (r : Root F) (e : Frame F)
-local notation "Pts" => (Draw.uniform (Wide.V F))
 
 variable (c : Check) (d : Bool) (p : Pair F)
 

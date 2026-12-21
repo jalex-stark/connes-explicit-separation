@@ -4,8 +4,7 @@ import Connes.GapFormal.FolioAgree
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.StagePlay
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open Incidence (Pairing Plane Design Label)
-open Square (Action same_sign)
+open Incidence (Pairing Design Label)
 open Matrix Finset
 open scoped MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 1100000

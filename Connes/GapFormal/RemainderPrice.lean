@@ -22,16 +22,11 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 open Curve Real
 
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))
@@ -281,13 +276,10 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 open Decoder
 
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 
 section
 variable [Nonempty F] {S : Scan F ι} {R : Scan F κ} {f : A → Point F → F}
   (m : Player S f) (n : Player R f)
-local notation "Pts" => (Draw.uniform (Point F))
 open Fee
 
 variable (j : ℕ)
@@ -349,16 +341,12 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))
 local notation "V₂" => (Channel.variance (primary (S₂)))
 
 variable (j : ℕ)
-local notation "Dⱼ" => (distance v (S₁) (S₂) j)
 local notation "p₂" => (e.rawP M N v)
 local notation "δ" => (slack v (e:=e) M N)
 open Fee
@@ -435,12 +423,10 @@ parameters R₁ equals q₁. Prove the bound directly in operator order (sec:ram
 section
 variable [Nonempty F] {S : Scan F ι} {R : Scan F κ} {f : A → Point F → F}
   (m : Player S f) (n : Player R f)
-local notation "Pts" => (Draw.uniform (Point F))
 open Fee
 
 variable (j : ℕ)
 local notation "C₁" => (Channel.variance (primary S))
-local notation "C₂" => (Channel.variance (primary R))
 open Bill
 
 /-- The remaining signed operator after the two batch deductions. -/
@@ -498,16 +484,10 @@ open Curve Real
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 local notation "S₁" => (scan e M)
-local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
 
 variable (j : ℕ)
-local notation "Dⱼ" => (distance v (S₁) (S₂) j)
 local notation "p₂" => (e.rawP M N v)
 open Bill
 

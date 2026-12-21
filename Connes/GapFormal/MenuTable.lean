@@ -11,8 +11,6 @@ set_option maxHeartbeats 1000000
 
 variable {X D : Type} [Fintype X]
 
-section
-
 /-- A nonnegative rational weight represented by natural tickets. -/
 def Odds (x : ℝ) : Prop := ∃ a b : ℕ, 0 < b ∧ x = a/(b:ℝ)
 
@@ -100,8 +98,6 @@ theorem oriented {r : Draw (X × X)} (h : FiniteOdds r) : FiniteOdds (fair r) :=
   fun z => ((h z).add (h z.swap)).half
 
 end FiniteOdds
-
-end
 
 /-! Dinur/paper/costdirect.tex and costscaleprice.tex. Structural slot
 laws from rational finite sampling of the six comparisons (sec:direct). -/

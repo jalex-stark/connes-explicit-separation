@@ -83,7 +83,6 @@ end
 /-! Return the surviving mass and
 the payment to the actual law, on arbitrary joint quantum answers. -/
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
-open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
 set_option maxHeartbeats 1200000
 

@@ -394,8 +394,6 @@ theorem exists_tickets : Nonempty Tickets := by
   obtain ⟨t,_⟩ := exact_tickets
   exact ⟨t⟩
 
-section
-
 /-- Sum an observable over distinct ordered slots in a list. -/
 def observe {A : Type} (w : Slot → A) (f : A → A → ℝ) :=
   ∑ i, ∑ j, if i = j then 0 else f (w i) (w j)
@@ -427,11 +425,8 @@ theorem expected (f : Survivor → Survivor → ℝ) :
 
 end Tickets
 
-end
-
 /-! Total ticket count and the normalized
 law on the lists (sec:reuse). -/
-section
 
 /-- Each entry occurs eleven times as the first slot of a distinct ordered pair. -/
 lemma observe_left {A : Type} (w : Slot → A) (f : A → ℝ) :
@@ -479,8 +474,6 @@ theorem odds : FiniteOdds t.law :=
   fun i => ⟨t.w i,108285394944,by decide,by simp only [law,Nat.cast_ofNat]⟩
 
 end Tickets
-
-end
 
 /-! The exact law is a convex combination
 of the uniform product and the uniform diagonal (sec:reuse). -/

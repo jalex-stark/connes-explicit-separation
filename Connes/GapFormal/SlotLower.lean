@@ -5,7 +5,7 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.First.Slot
 open Signal (Draw)
 open Arc Stage Finset
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (Answer through readAt)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -13,12 +13,11 @@ set_option synthInstance.maxSize 4096
 variable {F A B Z : Type} [Field F] [Fintype F]
 local notation "U" => Draw.uniform
 open Connes.Dinur Connes.Dinur.Bridge
-open BridgeJoin (event event_nn event_le reject sq_nonnegative)
+open BridgeJoin (event)
 local notation "N₂" => BridgeJoin.sq
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 local notation "Dirs" => (U (Bearing F))
-local notation "Pts" => (U (V F))
 local notation "Pk" => (U (Packet F))
 local notation "Pairs" => (U (First.Pair F))
 local notation "Wts" => (U (First.Weight F))
@@ -104,7 +103,6 @@ variable [CharP F 2] [Algebra (ZMod 2) F] (r : Root F) (e : Frame F) (c : Check)
 variable (d : Control F)
 variable (u : ι × κ → ℂ) (M : Raw F ι) (N : Raw F κ)
 variable (i : Side) (g : Fixed F) (z : Situ F) (m n : Mode) (x y : Bearing F)
-local notation "any" => (fun _ => true)
 open BridgeHybrid
 
 variable (t o : Bool) (p : First.Pair F) (w : First.Weight F)

@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -43,7 +42,6 @@ def energyRate := μ.val/(2*θ)+(1-z)*lam/4
 
 variable [Nonempty F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 section
 variable {T : Op ι} (a : 0 ≤ T) (Y : Op ι)
@@ -248,9 +246,6 @@ end
 trace-square domain and has strictly positive perturbed first variation (sec:flow). -/
 variable {μ S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
-local notation "G₁" => (gradient S T B V)
-
-section
 
 /-- Choose a positive step small enough for two simultaneous inequalities. -/
 lemma small_two {x y : ℝ} (a : 0 < x) (b : 0 < y) (r s : ℝ) :
@@ -294,8 +289,6 @@ lemma rate_nn {P : Op ι} (j : Sufficient μ S P) (a : 0 ≤ T) (g : 0 < u₀) :
   linarith only [b,h,c]
 
 end Choice
-
-end
 
 /-! costflow.tex eq:stopflow. At a perturbed maximum there can be
 no positive insertion, provided the two point tests pay their local price. -/

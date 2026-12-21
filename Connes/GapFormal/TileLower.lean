@@ -71,7 +71,6 @@ end
 /-! costincidence.tex. Cancel the other endpoint before changing the second mask law (sec:incidence). -/
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     [Fintype A] [Fintype B] (S : Board Label A B ι κ) (v : ι × κ → ℂ)
-open BridgeJoin (event event_nn event_le)
 
 section
 
@@ -158,7 +157,7 @@ end
 section
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     [Fintype A] [Fintype B] (S : Board Label A B ι κ) (v : ι × κ → ℂ)
-open BridgeJoin (event event_nn event_le)
+open BridgeJoin (event event_nn)
 
 section
 
@@ -263,7 +262,7 @@ end
 variable (L : A → V × V) (R : B → V × V)
 variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     [Fintype A] [Fintype B] (S : Board Label A B ι κ) (v : ι × κ → ℂ)
-open BridgeJoin (event event_nn event_le)
+open BridgeJoin (event)
 open Real
 
 /-- Disagreement event in the first row and second column. -/

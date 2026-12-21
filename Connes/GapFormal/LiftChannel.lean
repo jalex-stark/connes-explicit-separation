@@ -268,7 +268,6 @@ comparison hypotheses from one orientation of the actual measurements. -/
 section
 variable [DecidableEq ι] [Field F] (S : Scan F ι)
 open Fee
-local notation "Pts" => (Draw.uniform (Point F))
 
 variable (H : Scan F ι) (b : Codes.Bundle F) (Q : Batch F → Projectors Digest ι)
   (k : Masks F) (h : k.Fits b) (p : Oppose S H) (q : ∀ t, S.free (Q t))
@@ -385,8 +384,6 @@ variable {F A B ι κ τ : Type} [Fintype F] [Fintype A] [Fintype B] [Fintype ι
   [Fintype κ] [Fintype τ]
 variable [DecidableEq ι] [DecidableEq κ] [DecidableEq τ]
 
-section
-
 /-- Positive real algebra action of local matrices on the joint system. -/
 structure Actor (ι τ : Type) [Fintype ι] [DecidableEq ι] [Fintype τ] [DecidableEq τ] where
   op : Op ι →ₐ[ℝ] Op τ
@@ -451,8 +448,6 @@ lemma mix_op (p : Draw A) (X : A → Op ι) :
   simp only [mix,map_sum,map_smul]
 
 end Actor
-
-end
 
 /-! Pinching, the
 local mean and the geometric inverse commute with tensor extension. -/

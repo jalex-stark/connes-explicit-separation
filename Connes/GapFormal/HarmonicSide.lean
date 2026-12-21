@@ -6,7 +6,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 600000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -29,7 +28,6 @@ section
 variable (P R : Projectors F ι)
 variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 /-- The preserved correlation is convex under averaging Hermitian inputs. -/
 lemma preserved_mix (p : Draw A) (T : A → Op ι) (g : ∀ i, (T i)ᴴ = T i) :
@@ -70,7 +68,6 @@ section
 open Real
 
 variable (p : Draw A) (T : A → Projectors F ι)
-local notation "M₀" => (Leakage.avg p T)
 
 /-- Conditional J_x in the finite realization of the embedding. -/
 def barycenter (u : ℝ) := mix p.w (fun j => sample Q h (T j) u)
@@ -122,7 +119,6 @@ section
 variable (P R : Projectors F ι)
 variable [Field F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 section
 open Real

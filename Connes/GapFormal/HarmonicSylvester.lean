@@ -8,7 +8,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 
 section
 set_option maxHeartbeats 340000
@@ -26,8 +25,6 @@ open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
 variable [Nonempty F] (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 variable (T X : Op ι) (V : Action F ι)
 
@@ -114,13 +111,10 @@ open scoped Matrix.Norms.L2Operator
 
 section
 variable [Nonempty F] (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 
 section
 variable {S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
-local notation "G₁" => (gradient S T B V)
 
 /-- Mean trace reward after pinching. -/
 def after (S : Scan F ι) (T X : Op ι) := readings S fun P =>
@@ -206,7 +200,6 @@ end
 /-! costwhole.tex with costweighted.tex eq:deduct. Explicit total
 allowance for the two tests, keeping the incoming directional drift. -/
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 local notation "P₁" => (Ramp.priceOp S (chargeOp m))
 

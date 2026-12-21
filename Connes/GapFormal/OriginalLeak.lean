@@ -28,7 +28,6 @@ namespace Scan
 open Curve
 variable [DecidableEq ι] [Field F] (S : Scan F ι) (u : ι → ℂ)
   (b : Codes.Bundle F) (Q : Batch F → Projectors Digest ι)
-local notation "Pts" => (Draw.uniform (Point F))
 
 /-- Report failure effect at a fixed batch question. -/
 def missAt (t : Batch F) := S.loss (member b.slots t) (b.hash t.2.2) (Q t)

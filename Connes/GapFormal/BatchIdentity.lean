@@ -508,7 +508,6 @@ open Curve
 
 variable [Field F] [DecidableEq ι] (m : Masks F) (b : Codes.Bundle F)
   (Q : Batch F → Projectors Digest ι) (h : m.Fits b) (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
 
 /-- Agreement at a specified point using the sampled key and slot. -/
 def hitScore (x : Point F) (a : Sample F) :=

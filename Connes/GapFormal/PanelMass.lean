@@ -6,15 +6,13 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Panel
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
+open BridgeHybrid (group part)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 local notation "N₂" => BridgeJoin.sq
 local notation "U" => Draw.uniform
-open BridgeJoin (sq_nonnegative)
 local notation "coarse" => BridgeHybrid.part
 open BridgeHybrid (mismatch)
 open Travel
@@ -237,7 +235,6 @@ theorem complete_price (h : Prior T.ask S.ask T.report S.report δ) :
 end
 
 /-! sec:packed. Combining the charges by weighted Cauchy. -/
-section
 
 /-- A contribution x paid from raw mass w with squared coefficient c. -/
 structure Paid (x w c : ℝ) : Prop where
@@ -273,8 +270,6 @@ lemma close (a : Paid x w c) {p t : ℝ} (h : √p ≤ x) (k : c ≤ t) : p ≤ 
   exact mul_le_mul_of_nonneg_left k a.hw
 
 end Paid
-
-end
 
 /-! sec:packed. Local fee with the four ordered-pair weights. -/
 section
@@ -350,8 +345,6 @@ variable {Q W V I O A B C ι κ : Type} [Fintype Q] [Fintype W] [Fintype I] [Fin
     (J : Projectors A ι) (L : Projectors B κ)
     (M : Projectors B κ) (N : Projectors A ι)
     (R : Fin 3 → Projectors B κ) (H : Fin 3 → Projectors A ι)
-local notation "lft" => (left (ι:=ι) κ)
-local notation "rgt" => (right (κ:=κ) ι)
 variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Module F V]
     (G : Design F V) (P : Pairing F V) (d : Fiber P.twist T.ask T.scheme)
     (e : Fiber P.twist S.ask S.scheme) {δ : ℝ}
@@ -420,8 +413,6 @@ variable {Q W V I O A B C ι κ : Type} [Fintype Q] [Fintype W] [Fintype I] [Fin
     (J : Projectors A ι) (L : Projectors B κ)
     (M : Projectors B κ) (N : Projectors A ι)
     (R : Fin 3 → Projectors B κ) (H : Fin 3 → Projectors A ι)
-local notation "lft" => (left (ι:=ι) κ)
-local notation "rgt" => (right (κ:=κ) ι)
 variable {F : Type} [Field F] [Fintype F] [CharP F 2] [Module F V]
     (G : Design F V) (P : Pairing F V) (d : Fiber P.twist T.ask T.scheme)
     (e : Fiber P.twist S.ask S.scheme) {δ : ℝ}

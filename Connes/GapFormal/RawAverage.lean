@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 
 section
 set_option maxHeartbeats 600000
@@ -88,13 +87,9 @@ variable {X Y : Op ι} (a : 0 ≤ X) (b : 0 ≤ Y) (Q : Scheme)
 variable {H E D : Op ι} (h : 0 ≤ H) (e : Orth E) (d : Orth D)
 variable (P R : Projectors F ι)
 variable [Field F] (S : Scan F ι)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "C₁" => (Channel.variance (primary S))
 open Real Curve
 
 variable (c : Chart F)
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
 
 variable [DecidableEq F] (e₀ : Geometry F) (N : Instruments F ι)
 local notation "S₁" => (scan e₀ N)
@@ -202,7 +197,6 @@ section
 open Real Ramp BridgeLift Block
 
 variable [Field F] (S : Scan F ι) {X : Op ι} (h : 0 ≤ X)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 
 /-- Movement allowance for the raw incidence and collision rates. -/
@@ -349,11 +343,7 @@ end
 
 section
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
-local notation "P₁" => (Ramp.priceOp S (chargeOp m))
-local notation "K₁" => ((3/2 : ℝ) • chargeOp m)
-local notation "P₂" => (Ramp.priceOp S K₁)
 
 /-- The integrated bound, linear in the four traces. The argument X is the positive square root,
 with no mass normalization required. -/
@@ -377,12 +367,9 @@ end
 
 open Decoder Real Hash
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
-local notation "BR" => (Actor.right (κ:=κ) ι)
 variable [Field F] [DecidableEq F] {e : Geometry F} {f : A → Point F → F}
   (M : Instruments F ι) (N : Instruments F κ)
   (m : Player (scan e M) f) (n : Player (scan e N) f)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
 local notation "V₁" => (Channel.variance (primary (S₁)))

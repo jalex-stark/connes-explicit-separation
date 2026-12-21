@@ -4,8 +4,6 @@ import Connes.GapFormal.CircuitMul
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Circuit
 open Finset Lists
-open SumTest (Record Cubic)
-open Feed (Width)
 open scoped Classical
 set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
@@ -185,7 +183,6 @@ theorem patterns {p : ℕ} {z : X → Fin (n+1) → F} (e : Rate p z)
 end
 
 /-! All control functions of a known tuple of bits (sec:packing). -/
-section
 
 /-- Free access to any field-valued table indexed by this signal. -/
 def Lookup (a : Bank F X) (u : X → I) := ∀ p : I → F, Seen a (fun x => p (u x))
@@ -224,8 +221,6 @@ lemma bool {w : X → Bool} (h : Seen a (fun x => if w x then 1 else 0)) : Looku
 
 end Lookup
 
-end
-
 /-! Combining previously indexed classes with one AND per joint class. -/
 section
 variable {a b c : Bank F X} {f g : X → F}
@@ -255,7 +250,6 @@ end
 
 /-! Free Frobenius powers from individual field bits (sec:packing). -/
 open First (Bit Frame Root binary)
-open Feed (Bits)
 
 variable [Algebra (ZMod 2) F] {e : Frame F}
 local notation "↑₂" => (algebraMap (ZMod 2) F)
@@ -284,7 +278,7 @@ end Unpacked
 
 /-! Actual selectors from the 11-bit and 1-bit aliases (sec:packing). -/
 variable [Fintype F] [CharP F 2] (r : Root F)
-open First.Slot (Mode play bit)
+open First.Slot (play bit)
 open Feed (switches)
 
 include r in

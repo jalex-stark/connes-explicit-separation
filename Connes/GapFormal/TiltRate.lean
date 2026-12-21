@@ -15,8 +15,6 @@ variable {X Y ι : Type} [Fintype X] [Fintype Y] [Fintype ι]
   {p : Draw X} {q : Draw Y} {μ : Draw (X × Y)} {s σ t k c : ℝ}
   {L : Family p ι} {R : Family q ι}
 
-section
-
 namespace Family
 variable (L : Family p ι) (C : ι → ℂ)
 
@@ -86,8 +84,6 @@ theorem shift_cross (op : Opposite L R) (C : ι → ℂ) :
   linarith only [h₁,h₂,he]
 
 end Shift
-
-end
 
 /-! The four contributions
 share one coefficient ts in the sum of cross and exterior errors. -/

@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 
 namespace Wire
@@ -15,8 +14,6 @@ namespace Wire
 variable {X Y F L ι κ : Type} [Fintype F] [Nonempty F] [DecidableEq F]
   [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] [Fintype L]
 open Real
-
-section
 
 /-- The data visible in P and J, independent of the old game. -/
 structure Geometry (F : Type) [Fintype F] where
@@ -80,8 +77,6 @@ def Decodes : Prop :=
     (A : Instruments F ι) (B : Instruments F κ), ∃ M N, e.Bound A B s p M N
 
 end Geometry
-
-end
 
 /-! Dinur/paper/costdecode.tex, a scalar prediction on labelled
 success. Only grouping and postprocessing are used for the endpoint (sec:label). -/

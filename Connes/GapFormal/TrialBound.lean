@@ -164,7 +164,6 @@ end MIPStar.GapFormal.ScalePrice
 the actual inspected game. E₂ already averages both physical placements. -/
 namespace MIPStar.GapFormal.ScalePrice.Menu
 open Signal Image Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.Transfer Finset
-open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder Kronecker
 local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1300000

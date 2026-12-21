@@ -6,21 +6,15 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Tableau
 open Signal (Draw)
 open Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgePath
-open BridgeWalsh (ip ip_self ip_sum_r ip_smul_r ip_adj ip_adj' sq_scale sq_sub sq_unit)
-open BridgeHybrid (group part part_mul)
 open Matrix Finset Real
 open scoped Kronecker MatrixOrder ComplexOrder Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 local notation "N₂" => BridgeJoin.sq
 local notation "U" => Draw.uniform
-open BridgeJoin (sq_nonnegative)
-local notation "coarse" => BridgeHybrid.part
 open BridgeHybrid (mismatch)
 open Travel
-open Channel (Actor)
-open Channel.Actor (pvm Opposite left right)
-open BridgeJoin (event event_nn)
+open BridgeJoin (event)
 open Passage
 open Incidence (Pairing Design Label)
 open Panel (Face word)

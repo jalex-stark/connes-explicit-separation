@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -21,7 +20,6 @@ variable {F E Z ι κ : Type} [Field F] [Fintype F] [Field E] [Fintype E]
   [Fintype Z] [AddCommGroup Z] [Module F Z]
   [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 local notation "Pts" => (Draw.uniform (V F))
-local notation "Lns" => (Draw.uniform (V F × V F))
 local notation "Dirs" => (Draw.uniform (V F × F))
 local notation "Par" => (Draw.uniform F)
 local notation "All" => (Draw.uniform (Point E))
@@ -86,9 +84,7 @@ variable {F E Z ι κ : Type} [Field F] [Fintype F] [Field E] [Fintype E]
   [Fintype Z] [AddCommGroup Z] [Module F Z]
   [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 local notation "Pts" => (Draw.uniform (V F))
-local notation "Lns" => (Draw.uniform (V F × V F))
 local notation "Dirs" => (Draw.uniform (V F × F))
-local notation "Par" => (Draw.uniform F)
 local notation "All" => (Draw.uniform (Point E))
 
 namespace Chart
@@ -350,7 +346,6 @@ namespace Chart
 variable (c : Chart F E Z) [DecidableEq E]
   (m : Player (scan c.geometry (c.instruments M)) c.labels)
   (n : Player (scan c.geometry (c.instruments N)) c.labels)
-local notation "S₁" => (scan c.geometry (c.instruments M))
 local notation "S₂" => (scan c.geometry (c.instruments N))
 
 omit [Module F Z]

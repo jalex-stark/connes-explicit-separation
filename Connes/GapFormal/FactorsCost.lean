@@ -119,7 +119,6 @@ end
 /-! PRODUCT_CODE.md §2, power.tex lem:expose. Ordered conditional averages. -/
 section
 open scoped MatrixOrder
-set_option maxHeartbeats 1000000
 
 variable {ι κ K : Type} [∀ i, Fintype (X i)] [∀ i, Fintype (Y i)]
   (G : ∀ i, Game (X i) (Y i) (A i) (B i)) {i : Fin n}

@@ -6,7 +6,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 set_option synthInstance.maxSize 4096
 open scoped Classical
@@ -87,7 +86,6 @@ end
 
 /-! costweighted.tex eq:deduct and costwhole.tex at weights 1.5 and .15. -/
 variable [Field F] {S : Scan F ι} {f : A → Point F → F} (m : Player S f)
-local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
 local notation "P₁" => (Ramp.priceOp S (chargeOp m))
 local notation "K₁" => ((3/2 : ℝ) • chargeOp m)

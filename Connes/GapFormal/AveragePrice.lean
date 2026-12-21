@@ -198,7 +198,6 @@ choices of player receiving the line question. -/
 variable [Field F] [DecidableEq F] (e : Geometry F)
   (M : Instruments F ι) (N : Instruments F κ)
 local notation "Pts" => (Draw.uniform (Point F))
-local notation "U₁₂" => (Draw.uniform (Fin 12))
 
 section
 open Decoder Fee

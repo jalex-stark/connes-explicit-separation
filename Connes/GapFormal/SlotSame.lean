@@ -5,7 +5,7 @@ noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.First.Slot
 open Signal (Draw)
 open Arc Stage Finset
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (V Answer Lines through readAt)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096

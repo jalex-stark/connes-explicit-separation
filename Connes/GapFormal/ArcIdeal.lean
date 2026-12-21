@@ -16,13 +16,8 @@ section
 open Stage
 
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
-local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
 local notation "Wts" => (Draw.uniform (First.Weight F))
-local notation "ok" => (fun _ => true)
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (Outcome)
 
 section
 variable [CharP F 2] [Algebra (ZMod 2) F]
@@ -32,7 +27,6 @@ open BridgeHybrid
 variable (u : ι × κ → ℂ)
   (P : Addr F → Projectors (Outcome F) ι) (Q : Addr F → Projectors (Outcome F) κ)
 local notation "Pairs" => (Draw.uniform (First.Pair F))
-local notation "Addresses" => (Draw.uniform (Addr F))
 set_option maxRecDepth 4096
 
 omit [CharP F 2] in
@@ -184,14 +178,8 @@ lemma costs {x y a b p i j : ℝ} (hp : 0 ≤ p) (ha : 0 ≤ a) (hb : 0 ≤ b)
 
 open Stage
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
-local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
 local notation "Wts" => (Draw.uniform (First.Weight F))
-local notation "ok" => (fun _ => true)
 
-open Wide (V Answer Lines through readAt Outcome)
 variable (u : ι × κ → ℂ) (M : View F ι) (N : View F κ) (P : Guess F ι) (Q : Guess F κ)
 variable [CharP F 2] [Algebra (ZMod 2) F]
   (r : Root F) (e : Frame F) (c : Check) (p : First.Pair F) (w : First.Weight F)
@@ -235,13 +223,7 @@ section
 open Stage
 
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
-local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
 local notation "Wts" => (Draw.uniform (First.Weight F))
-local notation "ok" => (fun _ => true)
-open Wide (V Answer Lines through readAt Outcome)
 
 variable (u : ι × κ → ℂ) (M : View F ι) (N : View F κ) (P : Guess F ι) (Q : Guess F κ)
 variable [CharP F 2] [Algebra (ZMod 2) F]
@@ -327,13 +309,7 @@ end
 open Stage
 
 variable [Field F] [Fintype F]
-local notation "Pts" => (Draw.uniform (Wide.V F))
-local notation "Dirs" => (Draw.uniform (Wide.V F × F))
-local notation "Pk" => (Draw.uniform (Packet F))
-local notation "Steps" => (Draw.uniform Step)
-local notation "Wts" => (Draw.uniform (First.Weight F))
-local notation "ok" => (fun _ => true)
-open Wide (V Answer Lines through readAt Outcome)
+open Wide (Outcome)
 
 section
 open Enlarge

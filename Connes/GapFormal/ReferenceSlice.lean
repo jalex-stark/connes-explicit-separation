@@ -4,9 +4,7 @@ import Connes.GapFormal.ReferenceCut
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Reference
 open Finset Circuit First Feed
-open First.Slot (Control Mode Side Prompt Geo Private Shared Pad)
-open Wide (V Answer)
-open First.Stage (Triple Packet Step Node)
+open First.Slot (Mode Prompt)
 open scoped Classical
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
@@ -14,7 +12,6 @@ set_option maxRecDepth 2048
 
 variable {F X I : Type} [Field F] {a b : Bank F X}
 open Module (Dual)
-open Wiring (Kind kind)
 
 section
 variable [Fintype F] [Algebra (ZMod 2) F] (e : Frame F)

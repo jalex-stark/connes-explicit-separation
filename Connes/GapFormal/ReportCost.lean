@@ -151,7 +151,6 @@ end
 fixed batch question, averaged over the slot and the private line draw. -/
 variable [DecidableEq ι] (p : Draw A) (P : A → Projectors Seven ι)
   (u : ι → ℂ)
-local notation "U₁₂" => (Draw.uniform (Fin 12))
 
 variable (P : A → Projectors Seven ι) (a : A → Seven) (u : ι → ℂ)
   (M : Fin 12 → POVM Seven ι) (r : A → Fin 12)

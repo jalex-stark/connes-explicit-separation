@@ -390,7 +390,6 @@ variable {ι κ τ θ : Type} [Fintype ι] [Fintype κ] [Fintype τ] [Fintype θ
 
 section
 open Real ScalePrice ScalePrice.Stack
-local notation "N₂" => BridgeJoin.sq
 
 variable {X Y A B L : Type} [Fintype X] [Fintype Y] [Nonempty X] [Nonempty Y]
   [Fintype A] [Fintype B] [Fintype L] [DecidableEq L] [DecidableEq ι] [DecidableEq κ]
