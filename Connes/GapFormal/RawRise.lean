@@ -1,4 +1,4 @@
-import Connes.GapFormal.FlowStatic
+import Connes.GapFormal.FlowPlayer
 
 /-! costcairn.tex and costreuse.tex. Higher insertion weight for long raw reports. -/
 noncomputable section
