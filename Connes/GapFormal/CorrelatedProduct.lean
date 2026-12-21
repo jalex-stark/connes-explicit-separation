@@ -1,4 +1,4 @@
-import Connes.GapFormal.FactorsSound
+import Connes.GapFormal.FactorsRates
 
 /-! PRODUCT_CODE.md §2. A schedule may include both orientations of any game. -/
 namespace MIPStar.GapFormal

@@ -1,4 +1,4 @@
-import Connes.GapFormal.FactorsSharp
+import Connes.GapFormal.FactorsRates
 import Connes.GapFormal.Scale
 
 /-! PRODUCT_CODE.md §4 and correl.tex, eq:update. Apply a certified sharp schedule
