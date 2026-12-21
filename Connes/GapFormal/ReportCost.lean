@@ -18,10 +18,10 @@ open Wire Hash
 variable {F A B ι κ : Type} [Fintype F] [Fintype A] [Fintype B] [Fintype ι] [Fintype κ]
 
 section
-variable [DecidableEq ι] (p : Draw A) (P : A → Projectors Seven ι) (a : A → Seven)
-  (u : ι → ℂ)
+variable [DecidableEq ι] (p : Draw A)
 
 section
+variable (P : A → Projectors F ι) (a : A → F) (u : ι → ℂ)
 
 /-- Projection reporting the designated value at an index. -/
 def right (x : A) := (P x).E (a x)
@@ -65,7 +65,8 @@ end
 report discard equal slots before charging wrong outcomes. -/
 local notation "U₁₂" => (Draw.uniform (Fin 12))
 
-variable (M : Fin 12 → POVM Seven ι) (b : Digest) (r : A → Fin 12)
+variable (P : A → Projectors Seven ι) (a : A → Seven) (u : ι → ℂ)
+  (M : Fin 12 → POVM Seven ι) (b : Digest) (r : A → Fin 12)
 
 /-- Excluding one specified slot retains eleven twelfths of a constant. -/
 lemma except_slot (i : Fin 12) (x : ℝ) :
@@ -152,7 +153,8 @@ variable [DecidableEq ι] (p : Draw A) (P : A → Projectors Seven ι)
   (u : ι → ℂ)
 local notation "U₁₂" => (Draw.uniform (Fin 12))
 
-variable (M : Fin 12 → POVM Seven ι) (r : A → Fin 12)
+variable (P : A → Projectors Seven ι) (a : A → Seven) (u : ι → ℂ)
+  (M : Fin 12 → POVM Seven ι) (r : A → Fin 12)
 variable (Q : Projectors Digest ι)
 
 /-- The batch measurement commutes with each local test outcome. -/

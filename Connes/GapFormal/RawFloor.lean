@@ -26,42 +26,6 @@ namespace Fault
 section
 variable (p : Draw A) (P : A → Projectors F ι) (a : A → F) (u : ι → ℂ)
 
-/-- Outcome projector selected by a fixed raw report. -/
-def right (x : A) := (P x).E (a x)
-/-- Projector onto the remaining outcomes. -/
-def wrong (x : A) := 1 - right P a x
-
-omit [Fintype A] in
-/-- The matching effect is an orthogonal projector. -/
-lemma right_orth (x : A) : Orth (right P a x) := HS.orth _ _
-omit [Fintype A] in
-/-- The mismatching effect is an orthogonal projector. -/
-lemma wrong_orth (x : A) : Orth (wrong P a x) := orth_complement (right_orth P a x)
-
-omit [Fintype A] in
-/-- Applying mismatch subtracts the matching component. -/
-lemma residual (x : A) : wrong P a x *ᵥ u = u-right P a x *ᵥ u := by
-  rw [wrong,sub_mulVec,one_mulVec]
-
-omit [Fintype A] in
-/-- Expand the mismatch after a matching projection. -/
-lemma wrong_pair (x y : A) :
-    N₂ (wrong P a y *ᵥ right P a x *ᵥ u) ≤ N₂ (wrong P a y *ᵥ u) + N₂ (wrong P a x *ᵥ u)
-      - 2*ip (wrong P a x *ᵥ u) (wrong P a y *ᵥ u) := by
-  have e : right P a x *ᵥ u = u - wrong P a x *ᵥ u := by rw [residual,sub_sub_cancel]
-  rw [e,mulVec_sub,sq_sub,ip_sym,(wrong_orth P a y).inner]
-  exact sub_le_sub (add_le_add le_rfl ((wrong_orth P a y).contract _)) le_rfl
-
-/-- Average the two-position cost keeping the square of the mean failure. -/
-theorem correct_cost :
-    p.E (fun x => p.E fun y => 2*N₂ (wrong P a y *ᵥ right P a x *ᵥ u)) ≤
-    4*p.E (fun x => N₂ (wrong P a x *ᵥ u)) -
-    4*N₂ (p.mean (fun x => wrong P a x *ᵥ u)) := by
-  refine le_trans (p.mono fun x => p.mono fun y =>
-    mul_le_mul_of_nonneg_left (wrong_pair P a u x y) (by norm_num : (0:ℝ) ≤ 2)) ?_
-  simp only [p.scale,p.sub,p.add,p.const,← Draw.mean_ip,← Draw.ip_mean,ip_self]
-  exact le_of_eq (by ring)
-
 /-- Mean squared mismatch of the fixed report. -/
 def paid := p.E (fun x => N₂ (wrong P a x *ᵥ u))
 /-- Mean mismatched component for the fixed report. -/
@@ -72,7 +36,7 @@ omit [Fintype A] in
 lemma charge (N : POVM F ι) (x : A) (c : F) :
     Leakage.leak (P x) N u ≤ N₂ (wrong P a x *ᵥ u) +
     2*ip (right P a x *ᵥ u) (right P a x *ᵥ u - N.E c *ᵥ right P a x *ᵥ u) := by
-  rw [residual,Leakage.split _ _ _ (a x),add_comm]
+  rw [Leakage.residual,Leakage.split _ _ _ (a x),add_comm]
   refine add_le_add ?_ (Leakage.correct _ _ _ _ _)
   exact sub_le_self _ (sum_nonneg fun _ _ => sq_nonnegative _)
 
@@ -242,7 +206,7 @@ lemma agree (P : Projectors F ι) (R : Projectors B ι) (y : B → F) :
 lemma slot (w : L) (i : T) (l : Line F) :
     ∑ b, term (firstP S (s.atPt w)) Prod.fst (Q w) (f w) b (i,l) =
     1 - ∑ a, (S.P (s.atPt w i) l).E a * (HS.coarse (Q w) (f w i)).E a := by
-  simp only [term,wrong,Fault.right,firstP,Matrix.sub_mul,Matrix.one_mul,sum_sub_distrib,
+  simp only [term,wrong,Leakage.right,firstP,Matrix.sub_mul,Matrix.one_mul,sum_sub_distrib,
     (Q w).sum]
   rw [agree]
 
