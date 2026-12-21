@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 264,800 |
-| Local bytes | 13,830,602 | 11,740,064 |
+| Local lines | 306,916 | 264,688 |
+| Local bytes | 13,830,602 | 11,735,101 |
 | GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 70,496 |
-| GapFormal bytes | 4,487,811 | 2,943,519 |
+| GapFormal lines | 101,301 | 70,384 |
+| GapFormal bytes | 4,487,811 | 2,938,556 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -372,3 +372,18 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   modules. It identifies 41 likely unused helpers. Refresh after the
   integrated run to retain elaboration dependencies in the last modules.
   Working union 2,126 modules, 264,800 lines and 11,740,064 bytes.
+
+### Checkpoint at 01:52 UTC
+
+* `ba150bd` shares the two array-distance arguments and line gates,
+  including the averaged variance and active inequality. The ordinary
+  branch passed in `1220-8469`. Third integrated build `1220-cf43` has
+  passed the generalized payments and both applications of the active
+  inequality, through RawFloor and RawSides. RawPayment took 8.9 s in
+  this run, down from 19 s in the preceding integrated run. The working
+  union has 2,126 modules, 264,688 lines and 11,735,101 bytes.
+* Pending scratch changes include a direct cubic-source argument that
+  removes three adapter modules (trial test `1220-f695`) and a shared
+  covariance argument (ordinary test `1220-0287`). The latter is now
+  being checked against the second geometry. Baseline has passed
+  11,200 of 11,383 targets. Neither timed build is complete yet.
