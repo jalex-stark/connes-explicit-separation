@@ -1,5 +1,4 @@
 import Connes.GapFormal.WidePencil
-import Connes.GapFormal.RestoreLift
 
 /-! costdirections.tex. Restore every direction by two applications of interpolation. -/
 noncomputable section
