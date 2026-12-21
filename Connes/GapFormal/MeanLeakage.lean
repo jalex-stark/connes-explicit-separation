@@ -74,7 +74,7 @@ lemma residual_gram :
     T*Tᴴ = residual v n := by
   dsimp only
   have e : (root n.W_pos)ᵀᴴ = (root n.W_pos)ᵀ :=
-    congrArg Matrix.transpose (root_star n.W_pos)
+    by rw [transpose_conjTranspose,← conjTranspose_transpose,root_star]
   rw [conjTranspose_mul,e,← Matrix.mul_assoc,Matrix.mul_assoc (rect v),
     ← transpose_mul,root_sq]
   rfl

@@ -81,9 +81,8 @@ def shift (Y : Op κ) := (RW*Y*RW)ᵀ
 omit [DecidableEq ι] in
 /-- Compressed transpose preserves Hermitian symmetry. -/
 lemma shift_star {Y : Op κ} (h : Yᴴ = Y) : (shift n Y)ᴴ = shift n Y := by
-  have a : (RW*Y*RW)ᴴ = RW*Y*RW := by
-    rw [conjTranspose_mul,conjTranspose_mul,root_star,h,Matrix.mul_assoc]
-  exact congrArg Matrix.transpose a
+  rw [shift,transpose_conjTranspose,← conjTranspose_transpose,conjTranspose_mul,
+    conjTranspose_mul,root_star,h,Matrix.mul_assoc]
 
 /-- Right action on a vector multiplies its coefficient matrix by the transpose. -/
 lemma rect_right (Y : Op κ) : rect ((BR).op Y *ᵥ v) = rect v * Yᵀ := by
