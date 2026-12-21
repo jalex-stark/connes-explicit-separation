@@ -21,7 +21,7 @@ lake env lean -j1 -s 65536 <CheckFile>.lean
 | `GapFormal.questions31` | `Connes.GapFormal.Questions` | 37 min 56 s | 9.5 GB | `CheckQuestions.lean` | 9 s | 6.0 GB |
 | `GapFormal.scale_price` | `Connes.GapFormal.ScalePrice` | 45 min 35 s | 9.4 GB | | | |
 | `scale_price` with the other GapFormal headlines | `Connes.GapFormal.Headlines` | 46 min 58 s | 9.5 GB | `CheckGapFormal.lean` | 32 s | 6.3 GB |
-| Everything in the default build | (none: `lake build`) | about 58 min | 27.7 GB | all `Check*.lean` | | |
+| Everything in the default build | (none: `lake build`) | about 58 min | 27.5 GB | all `Check*.lean` | | |
 
 How these were measured (December 2026, Apple silicon Mac Pro, Lean run with `LEAN_NUM_THREADS=8`):
 
@@ -48,7 +48,7 @@ python3 -B data/double_check.py
 python3 -B tools/analysis/check_tree.py --logs logs
 ```
 
-What each check file prints (statement and axioms of each theorem named):
+What each check file prints (statements and axiom dependencies; `Clip57.sizes` has its axioms printed but not its statement, and auxiliary lemmas such as `LowerBd.ternary_gap` and `LowerBd.local_products` are not printed):
 
 | File | Theorems |
 |---|---|

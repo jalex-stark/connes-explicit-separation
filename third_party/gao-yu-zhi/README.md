@@ -81,7 +81,7 @@ class matrix units.
 
 A separate Lean 4.35.0-rc3 preparation uses the pinned upstream Lake
 dependency directly. The reduced port here is for Lean 4.28.0.
-See [PALOMAR.md](../../docs/PALOMAR.md).
+See [PALOMAR.md](../../notes/PALOMAR.md).
 
 ## Code derived from theirs outside this directory
 

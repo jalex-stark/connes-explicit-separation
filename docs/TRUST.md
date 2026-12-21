@@ -14,7 +14,9 @@ Contents: [what to read](#a-what-to-read) · [caveats](#b-caveats) ·
 ## (a) What to read
 
 Lean's kernel checks the proofs. What a reader must check is that the *statements* mean what
-the README and the paper say. For that it is enough to read the following:
+the README and the paper say. For that it is enough to read the following. (Words such as
+`Fjord`, `Clip57` and `Double.First` in the names are arbitrary codenames; see
+[GLOSSARY.md](GLOSSARY.md).)
 
 | What | File:lines | Lines |
 |---|---|---|
@@ -145,7 +147,7 @@ noncomputable def qValue (G : Game X Y A B) : ℝ :=
     (_ : DecidableEq ιB) (S : QStrategy X Y A B ιA ιB), G.winProb S.corr = v}
 ```
 Sup over **all finite dimensions** (index types in `Type`, arbitrary finite cardinality, possibly
-different on the two sides). This is ω*(G), the sup over C_q, equal to the max over C_qa. It is
+different on the two sides). This is ω_q(G), the sup over C_q, equal to the max over C_qa. It is
 not a max; nothing in the theorems claims attainment. `qValue ≤ 1` is proved
 (`Basic.lean:251`), and boundedness is proved inside `le_qValue` (`Basic.lean:211`), so `sSup`
 is the genuine supremum whenever the set is nonempty. Empty index types are allowed but the unit
@@ -171,7 +173,7 @@ def Game.coValue G := sSup {v | ∃ (H : Type) (_ : NormedAddCommGroup H)
 ```
 Complex Hilbert space (complete inner-product space), bounded positive operators summing to the
 identity, every Alice element commuting with every Bob element, `corr = Re ⟨ψ, A^x_a B^y_b ψ⟩`.
-Standard ω^co with POVMs (equivalent to PVMs by a commuting Naimark dilation, standard; not
+Standard ω_qc with POVMs (equivalent to PVMs by a commuting Naimark dilation, standard; not
 proved here).
 
 Subtleties a referee might raise:
@@ -204,10 +206,13 @@ silently ignored), and a list of winning tuples (out-of-range tuples ignored). `
 computability statements, irrelevant here.
 
 Consequences: `weights.length` is the number of **list entries**, not the number of
-positive-weight pairs (entries may be duplicates, zero, or out of range). Where a headline
-quotes `weights.length = 9` it is supplemented by `uniform` (every pair has weight 1), which
-together force exactly one entry of weight 1 per pair. `Clip57.sizes` says only
-`weights.length ≤ 424`.
+positive-weight pairs (entries may be duplicates, zero, or out of range). For game D the
+conjunct `weights.length = 9` is supplemented by the theorem `Double.First.uniform` (every pair
+has weight 1), and together they force exactly one entry of weight 1 per pair. For the seven
+further tables the theorems state only the number of entries (`nX · nY`); unit weight on every
+pair follows from general lemmas (`Tradeoff.Single.cgame_weight`,
+`Tradeoff.SingleRect.cgame_weight`, `Shard.weight`) that no check file prints, and from the
+evaluation in `CheckTradeoff.lean`. `Clip57.sizes` says only `weights.length ≤ 424`.
 
 #### 1.9 Junk values and degenerate games
 
@@ -237,7 +242,7 @@ clause (a restatement of `Binary.necessary`'s question bounds).
 theorem necessary (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
     3 ≤ C.nX ∧ 3 ≤ C.nY ∧ 2 ≤ C.nA ∧ 2 ≤ C.nB ∧ (3 ≤ C.nA ∨ 3 ≤ C.nB)
 ```
-Any game (any question distribution, any weights) with commuting value 1 and finite value < 1 has
+Any game (any question distribution, any weights) with commuting value 1 and finite-dimensional value < 1 has
 ≥ 3 questions per side, ≥ 2 answers per side, and ≥ 3 answers on at least one side. Hypothesis is
 the *sup* coValue = 1, which makes the theorem stronger than a statement about perfect strategies.
 Does not say anything about games with coValue < 1 but coValue > qValue (non-perfect separations).
@@ -287,8 +292,8 @@ All take `(C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)`:
 
 All are universal over CGames, arbitrary (correlated) distributions; hypotheses are satisfiable
 (D satisfies them), so not vacuous. They are about *perfect* separations (coValue = 1) only;
-they say nothing about separations with coValue < 1 (e.g. the Spinel/Silica games with
-coValue = 3059/3222 etc.).
+they say nothing about separations with coValue < 1 (for example the two-answer games in `Deprecated/`, whose
+commuting value is below 1).
 
 #### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:55–57`)
 ```lean
@@ -310,7 +315,7 @@ theorem scale_price_bytes :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
 theorem scale_price : (same without the messageBytes conjunct)
 ```
-A game exists with commuting value 1, finite value < 0.499978, and alphabet sizes bounded so
+A game exists with commuting value 1, finite-dimensional value < 0.499978, and alphabet sizes bounded so
 that the four messages fit in 6,657,612 bits (832,202 bytes when each message is rounded to whole
 bytes). The question distribution is **not** stated (no uniformity, no product structure);
 it is whatever the existential witness has. `messageBits` is the sum of four `Nat.clog 2`
@@ -326,7 +331,7 @@ theorem correlated_power (G : Game X Y A B) {ρ δ : ℝ} {h : ℕ}
     (G.pow (2*h)).coValue = 1 ∧
     (G.pow (2*h)).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/(3*(1+2/(1-ρ)))))
 ```
-Here `X Y A B : Type` with `Fintype` (from `Games.lean:10`). A parallel-repetition bound for
+Here `X Y A B : Type` with `Fintype`, and `A`, `B` nonempty (variables declared at `Correlated.lean:6–7`). A parallel-repetition bound for
 "comparison" games whose question pair has maximal correlation ≤ ρ < 1. Only even powers. Hypotheses
 are satisfiable (e.g. product distributions give ρ = 0 by `Correlation`'s definition).
 

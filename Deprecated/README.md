@@ -17,7 +17,7 @@ declarations, in its statement or proof, or names it in source:
 
 * a theorem or definition printed by a `Check*.lean` file, stated in `docs/PORT.md` or checked in
   `Connes/GapFormal/Headlines.lean`;
-* a name cited in `README.md`, `paper/PAPER.md`, `docs/REVIEW.md` or the notes on the tools;
+* a name cited in `README.md`, `paper/PAPER.md`, `notes/REVIEW.md` or the notes on the tools;
 * any declaration in `Connes/GapFormal` or `Connes/LowerBd` (and, when the split was made, in
   those folders as they then were, and in `Connes/AgyGap`).
 

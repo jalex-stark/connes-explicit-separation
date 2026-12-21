@@ -2,7 +2,7 @@
 """Apply the review edits to the agent's draft and write paper/PAPER.md.
 
 Usage: revise.py DRAFT.md LINKMAP.json OUT.md
-Historical: this records the first round of review edits (see docs/REVIEW.md).
+Historical: this records the first round of review edits (see notes/REVIEW.md).
 paper/PAPER.md has since been edited by hand and is the source of the paper;
 this script no longer reproduces it. paper/paper.tex is generated from
 PAPER.md by tools/md2tex.py.

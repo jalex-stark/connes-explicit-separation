@@ -1,5 +1,7 @@
 # Registering with the Palomar Registry
 
+> **Historical working note.** Kept for the record only. File paths, section numbers and status remarks in it refer to earlier layouts of the repository and paper and are not maintained. The current status is in the [README](../README.md) and [docs/TRUST.md](../docs/TRUST.md).
+
 **Historical checklist, 17 December 2026.** The table describes the companion-only checkout at `a25633d`. The Lean 4.28 release now builds the main and companion games and Appendix B. A separate local branch `phase3/palomar` uses Lean 4.35.0-rc3 and a pinned upstream dependency. It has the module headers, challenge, solution, comparator configuration and draft metadata. The author, maintainer and licence fields need human decisions. The upstream licensing issue also remains open. Nothing has been submitted. Registration is permanent and requires an explicit decision by the human author.
 
 Everything below about Palomar was read on 2026-12-17 from its own documents. The rules are young and its documents disagree in places; re-read before acting.

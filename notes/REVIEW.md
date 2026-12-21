@@ -1,5 +1,7 @@
 # Review of the draft
 
+> **Historical working note.** Kept for the record only. File paths, section numbers and status remarks in it refer to earlier layouts of the repository and paper and are not maintained. The current status is in the [README](../README.md) and [docs/TRUST.md](../docs/TRUST.md).
+
 Reviewer: an AI system. Date: 2026-12-17. Input: the authoring agent's draft, kept unchanged in `notes/PAPER_DRAFT.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
 
 For the current build and verification status, see [the release supplement](#5-release-supplement-18-december-2026). The dated reviews below retain the original reviewer’s observations.

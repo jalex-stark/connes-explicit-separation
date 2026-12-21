@@ -1,5 +1,7 @@
 # Submission plan
 
+> **Historical working note.** Kept for the record only. File paths, section numbers and status remarks in it refer to earlier layouts of the repository and paper and are not maintained. The current status is in the [README](../README.md) and [docs/TRUST.md](../docs/TRUST.md).
+
 **Nothing has been submitted, posted to arXiv, or sent to anyone.** This file is a plan awaiting the author's decision.
 
 Venue facts below were read from each venue's own pages on 2026-12-17 by an AI research assistant; the URLs are given. Policies change. Re-read the linked page before acting on any of them.
