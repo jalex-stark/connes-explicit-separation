@@ -21,7 +21,7 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | GapFormal modules | 1,349 | 242 |
 | GapFormal lines | 101,301 | 68,918 |
 | GapFormal bytes | 4,487,811 | 2,877,250 |
-| Fresh Lake build, both entries | pending | pending |
+| Fresh Lake build, both entries | 3h 29m 30s | pending |
 
 ## Work log
 
@@ -462,3 +462,22 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
 * Baseline is past 11,330 of 11,383 targets. The incremental run is
   through the first rim estimates, with no errors so far. The revised
   import graph and the fresh clone still require verification.
+
+### Checkpoint at 02:55 UTC
+
+* Baseline job `1220-26de` passed at the original revision. The build ran
+  from 23:25:07 to 02:54:37 UTC (12,570 seconds for 11,383 jobs). The
+  nine-thread job used 16.3 GB peak and 2.5 cores on average. The
+  standalone checks took 14 and 38 seconds respectively. Both outputs
+  exactly match the previous successful integrated check (`1220-2870`).
+* All 3,358 local modules have fresh build timings. The median of the
+  1,349 original GapFormal jobs is 8.9 seconds. Slowest are CircuitSplit
+  (63), WiringWords (62), CircuitParallel (60), RampEulerError (59),
+  RampApproximation (58) and WiringChoose (58). The ramp lemmas were
+  superseded by the one-sided integral. The circuit dependencies are
+  being separated from the large Ticket proof to save import time.
+* The revised build has passed GroveRecovery. Queued tests also cover
+  the common motion charge and removal of duplicate zero-counting proofs
+  (`1220-eca8`), and a common sorted-rank argument for both decoder
+  geometries (`1220-d5ce`). The latter allows an explicit slack in the
+  averaged signed inequality to accommodate both collision rates.
