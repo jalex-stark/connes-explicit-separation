@@ -1,5 +1,4 @@
 import Connes.GapFormal.RawIntegral
-import Connes.GapFormal.FailurePrice
 
 /-! costfirst.tex. Close the first-game feedback loop with J=P and K=21. -/
 noncomputable section
