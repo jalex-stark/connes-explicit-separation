@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 265,581 |
-| Local bytes | 13,830,602 | 11,774,701 |
+| Local lines | 306,916 | 265,392 |
+| Local bytes | 13,830,602 | 11,765,888 |
 | GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 71,277 |
-| GapFormal bytes | 4,487,811 | 2,978,156 |
+| GapFormal lines | 101,301 | 71,088 |
+| GapFormal bytes | 4,487,811 | 2,969,343 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -288,3 +288,31 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   definitions match the original verbatim, as do the examples in Headlines.
   Both checks, README, PORT and Game/Defs are byte identical. Baseline
   `1220-26de` and the integrated early chapters `1220-8673` still running.
+
+### Checkpoint at 01:17 UTC
+
+* `1220-8673` passed all eight early targets including WireResult, both
+  product codes, Correlated and Schedules in 16m56s. This is an incremental
+  build. The fresh baseline is past 10,750 of 11,383 Lake jobs.
+* `2598cb8` generalizes Leakage.correct_cost over the measurement alphabet.
+  The raw and seven-valued report proofs now use the same projection residual
+  and squared-mean deduction. Integration check pending.
+* `4c2e9c5` carries the exact tail bound through a single slot-packing proof.
+  The byte theorem projects the result from scale_price_trials. A fully
+  specialized first attempt hit recursion limits with the large cardinals.
+  The chosen proof keeps sizes abstract until instantiation. PackedOnce
+  and the independent power bound passed isolated checks.
+* `422f86f` supplies one plane contraction with two checked sets of margins
+  for degrees 14 and 459. The isolated plane, grid and locator proofs passed
+  in `1220-d02a`. That batch also ran a separate Ticket test which exposed
+  an instance problem.
+* `7e53e17` uses proof constants and source references for the first 154
+  modules available for import analysis. The longest chain inside GapFormal
+  is now 129, down from 156 after the last cuts. All 245 modules remain in
+  the union. First integrated test `1220-00d7` running. Further pruning and
+  repairs pending.
+* `87bbbb1` fixes the types of the inverse maps in the padded Ticket proof
+  before applying the original summaries. The actual Ticket gap, mirrors,
+  summary and total then passed together (`1220-cb77`).
+* Working union 2,126 modules, 265,392 lines and 11,765,888 bytes. No
+  headline changes. Both fresh timing measurements remain outstanding.
