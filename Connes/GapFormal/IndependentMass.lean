@@ -1,6 +1,5 @@
 import Connes.GapFormal.MenuTable
-import Connes.GapFormal.Center
-import Connes.GapFormal.VectorCost
+import Connes.GapFormal.Exterior
 
 /-! Dinur/paper/costrest.tex and costreuse.tex. The observable density
 at one uninspected coordinate gives the exact mean square at the independent

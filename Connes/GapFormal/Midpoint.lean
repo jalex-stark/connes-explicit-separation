@@ -1,4 +1,4 @@
-import Connes.GapFormal.ScalarRule
+import Connes.GapFormal.ScalarDual
 
 /-! Dinur/paper/costmoving.tex, midpoint rule. At a fixed sum the
 determinant is concave in the product, so only three edges remain. -/

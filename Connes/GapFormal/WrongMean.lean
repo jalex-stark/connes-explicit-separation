@@ -1,5 +1,4 @@
 import Connes.GapFormal.LeakCharge
-import Connes.GapFormal.OutsideError
 
 /-! Dinur/paper/costweighted.tex eq:jointM. On a fixed batch report
 the negative cross term is the squared norm of the mean wrong projection. -/

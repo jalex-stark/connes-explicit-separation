@@ -1,4 +1,4 @@
-import Connes.GapFormal.ScalarRule
+import Connes.GapFormal.ScalarDual
 
 /-! Dinur/paper/costmoving.tex, eq:ext and eq:displace.
 After dividing out the positive curvature, the determinant is concave in

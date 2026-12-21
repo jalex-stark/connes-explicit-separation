@@ -1,5 +1,5 @@
 import Connes.GapFormal.MenuResult
-import Connes.GapFormal.CrossError
+import Connes.GapFormal.ApplyMotion
 
 /-! Dinur/paper/costreuse.tex sec:reuse. Three disjoint events use
 different auxiliary centers. Keep the linear correction term until the
