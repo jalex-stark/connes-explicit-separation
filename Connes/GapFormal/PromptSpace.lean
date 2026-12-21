@@ -44,6 +44,12 @@ abbrev Prompt (X Y F : Type) :=
   (Site X Y × Line F) ⊕ (Site X Y × Batch F) ⊕
   (Pair X Y × Packet F) ⊕ (Pair X Y × Short F)
 
+/-- A single line addressed to the left player witnesses nonemptiness. -/
+scoped instance {X Y F : Type} [Nonempty X] [Nonempty F] : Nonempty (Prompt X Y F) := by
+  obtain ⟨x⟩ := ‹Nonempty X›
+  obtain ⟨u⟩ := ‹Nonempty F›
+  exact ⟨.inl (.inl x, fun _ => u)⟩
+
 /-- Fifteen coefficients of a degree-at-most-fourteen line answer (sec:packed). -/
 abbrev Word (F : Type) := Fin 15 → F
 /-- Twelve compressed entries of seven bits each (sec:packed). -/
