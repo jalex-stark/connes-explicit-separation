@@ -387,3 +387,21 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   covariance argument (ordinary test `1220-0287`). The latter is now
   being checked against the second geometry. Baseline has passed
   11,200 of 11,383 targets. Neither timed build is complete yet.
+
+### Checkpoint at 02:02 UTC
+
+* Third integrated run is through EncodingBlocks, with no new failures.
+  Both check scripts, Game/Defs, README and PORT still match the base
+  byte-for-byte. All twelve checked statements still match in place.
+* The shared covariance draft passed on both geometries (`1220-c7f1`,
+  11 concatenated modules). This profile also showed a 4.90 s
+  relative-primality proof. Mathlib's `IsRelPrime.of_map` brings it
+  down to 0.22 s. A single degree argument for either coefficient
+  reduces another 2.95 s to 1.42 s (`1220-e8eb`). Spelling out the
+  transpose rewrite takes shift_star from 6.59 s below the profiler's
+  50 ms threshold (`1220-0db0`). These scratch improvements are queued
+  for the next integration after the current full dependency audit.
+* ScaleCertificate remains one of the slowest modules. An exploratory
+  linear program found a 12-term degree-13 polynomial with fewer
+  subdivisions. Each Bernstein coefficient passes a separate exact
+  rational check (`1220-cf13`). The Lean proof still needs timing.
