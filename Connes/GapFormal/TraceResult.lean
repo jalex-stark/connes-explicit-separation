@@ -1,6 +1,4 @@
 import Connes.GapFormal.FailurePrice
-import Connes.GapFormal.RecordResult
-import Connes.GapFormal.BatchKey
 
 /-! Dinur/paper/costscaleprice.tex. The exact terminal theorem from
 one local trace statement and one independent cubic record game. -/

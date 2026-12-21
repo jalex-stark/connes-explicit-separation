@@ -1,4 +1,4 @@
-import Connes.GapFormal.MergeLeak
+import Connes.GapFormal.LeakCharge
 
 /-! Dinur/paper/costbatch.tex and costshort.tex. The second slot
 has a POVM because its private direction has already been averaged. -/
