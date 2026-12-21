@@ -56,8 +56,4 @@ theorem shortened_exact (h : #S = 11) : Listings S 1 11 := by
     · simp [target,charge,e,hb,absent hb]
   · simp [target,charge,ha,absent ha]
 
-/-- Weight the eleven possible duplications to realize a block with one deletion (sec:reuse). -/
-theorem shortened (h : #S = 11) : Makes S 1 :=
-  ⟨11,by decide,shortened_exact h⟩
-
 end MIPStar.GapFormal.ScalePrice.Prism

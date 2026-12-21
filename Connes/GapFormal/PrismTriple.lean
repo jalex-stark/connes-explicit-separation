@@ -58,9 +58,6 @@ theorem triple_exact (h : #S = 3) : Listings S 9 4 := by
   by_cases a : x ∈ S <;> by_cases b : y ∈ S <;>
     norm_num [special,howMany,charge,target,basic,a,b,e]
 
-/-- Realize the exceptional block by the balanced and three constant lists (sec:reuse). -/
-theorem triple (h : #S = 3) : Makes S 9 := ⟨4,by decide,triple_exact S h⟩
-
 /-- The three block sizes in sec:reuse contribute one, eleven or four lists. -/
 def listCount (d : ℕ) := if d = 9 then 4 else 1+10*d
 
@@ -71,13 +68,5 @@ theorem lists_exact (b : Block) : Listings (kept b) (lost b) (listCount (lost b)
   · exact intact_exact (by omega)
   · exact shortened_exact (by omega)
   · exact triple_exact _ (by omega)
-
-/-- Choose a weighted list realization after any allowed number of deletions (sec:reuse). -/
-theorem local_lists (b : Block) : Makes (kept b) (lost b) := by
-  have k := sizes b
-  rcases losses b with h|h|h <;> rw [h]
-  · exact intact (by omega)
-  · exact shortened (by omega)
-  · exact triple _ (by omega)
 
 end MIPStar.GapFormal.ScalePrice.Prism

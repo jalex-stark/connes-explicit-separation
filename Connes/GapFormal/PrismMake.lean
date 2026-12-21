@@ -17,10 +17,6 @@ def Listings (S : Finset Survivor) (d n : ℕ) : Prop :=
   ∃ (w : Fin n → ℕ) (L : Fin n → Row),
     ∀ x y, (∑ i, (w i : ℝ)*off (L i) x y) = target S d x y
 
-/-- A small weighted list family realizes the prescribed matrix on a surviving block (sec:reuse). -/
-def Makes (S : Finset Survivor) (d : ℕ) : Prop :=
-  ∃ n : ℕ, n ≤ 1+10*d ∧ Listings S d n
-
 /-- Keep the exact size while enumerating a family of multiplicity vectors (sec:reuse). -/
 theorem make_exact {n : ℕ} {S : Finset Survivor} {d : ℕ} {I : Type} [Fintype I]
     (w : I → ℕ) (v : I → Values) (k : Fintype.card I = n)
@@ -33,13 +29,6 @@ theorem make_exact {n : ℕ} {S : Finset Survivor} {d : ℕ} {I : Type} [Fintype
   refine ⟨w ∘ t,L ∘ t,fun x y => ?_⟩
   simp only [Function.comp_apply,hL]
   exact (t.sum_comp (fun i => (w i:ℝ)*charge (v i) x y)).trans (e x y)
-
-/-- Build such a family from histograms and nonnegative integer weights (sec:reuse). -/
-theorem make {S : Finset Survivor} {d : ℕ} {I : Type} [Fintype I]
-    (w : I → ℕ) (v : I → Values) (k : Fintype.card I ≤ 1+10*d)
-    (h : ∀ i, ∑ x, v i x = 12)
-    (e : ∀ x y, (∑ i, (w i:ℝ)*charge (v i) x y) = target S d x y) :
-    Makes S d := ⟨_,k,make_exact w v rfl h e⟩
 
 /-- One copy of each surviving residue in a given set (sec:reuse). -/
 def basic (S : Finset Survivor) : Values := fun x => if x ∈ S then 1 else 0
@@ -55,10 +44,6 @@ theorem intact_exact {S : Finset Survivor} (h : #S = 12) : Listings S 0 1 := by
   rw [Fintype.sum_unique]
   by_cases hx : x ∈ S <;> by_cases hy : y ∈ S <;> by_cases e : x = y <;>
     norm_num [charge,target,basic,hx,hy,e]
-
-/-- Use one list of weight 208 on an intact block (sec:reuse). -/
-theorem intact {S : Finset Survivor} (h : #S = 12) : Makes S 0 :=
-  ⟨1,by decide,intact_exact h⟩
 
 /-- Add one extra copy of the chosen surviving entry (sec:reuse). -/
 def extra (S : Finset Survivor) (i : S) (x : Survivor) : ℕ :=

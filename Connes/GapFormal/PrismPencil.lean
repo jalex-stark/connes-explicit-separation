@@ -16,17 +16,6 @@ lemma lost_sum (b : Block) : lost b = ∑ z ∈ dead, if z ∈ full b then 1 els
   rw [← sum_filter,sum_const,smul_eq_mul,mul_one,filter_mem_eq_inter]
   rfl
 
-/-- A sum of indicators is at most the size of its index set (sec:reuse). -/
-lemma via {X Y : Type} [Fintype X] [Fintype Y] (f : X → Y)
-    (r : Y → Prop) [DecidablePred r] (h : ∀ y, r y → ∃ t, f t = y) :
-    (∑ y, if r y then 1 else 0 : ℕ) ≤ Fintype.card X := by
-  rw [← sum_filter,sum_const,smul_eq_mul,mul_one,← card_univ]
-  have e : univ.filter r ⊆ univ.image f := by
-    intro y hy
-    obtain ⟨t,ht⟩ := h y (mem_filter.mp hy).2
-    exact mem_image.mpr ⟨t,mem_univ _,ht⟩
-  exact (card_le_card e).trans card_image_le
-
 /-- Each scale and slot determines one translation through the specified residue.
 Distinct slots give distinct blocks at the same scale (sec:reuse). -/
 lemma pencil_eq (z : P) : (∑ b, if z ∈ full b then 1 else 0 : ℕ) = 23832 := by

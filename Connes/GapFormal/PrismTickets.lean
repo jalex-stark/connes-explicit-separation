@@ -24,15 +24,6 @@ structure Tickets where
 
 attribute [instance] Tickets.enum
 
-/-- The total number of distinct list indices fits in the tag alphabet (sec:reuse). -/
-lemma total_size {B : Type} [Fintype B] (c n : B → ℕ)
-    (k : ∀ b, n b ≤ 1+10*c b) (u : Fintype.card B = 520635858)
-    (h : ∑ b, c b ≤ 214488) : ∑ b, n b ≤ 2^29 := by
-  refine (sum_le_sum fun b _ => k b).trans ?_
-  rw [sum_add_distrib,sum_const,card_univ,u,smul_eq_mul,← Finset.mul_sum]
-  have e := Nat.mul_le_mul_left 10 h
-  omega
-
 /-- The home block contributes four entries instead of the 91 allowed by the
 linear upper bound. All other blocks meet that bound (sec:reuse). -/
 lemma adjusted (b : Block) :
