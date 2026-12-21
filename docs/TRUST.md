@@ -30,7 +30,7 @@ the README and the paper say. For that it is enough to read the following. (Word
 | Companion game C | `Connes/Clip57.lean` 782–801 | ~20 |
 | Seven lower bounds | `Connes/LowerBd/Bits.lean` 469, 486, 1440, 1449, 1467, 1478, 1484, 1494 | ~25 |
 | `messageBits`, `messageBytes` | `Connes/GapFormal/MessageBits.lean` 12–19 | 8 |
-| `questions31` | `Connes/GapFormal/Questions.lean` 55–57 | 3 |
+| `questions31` | `Connes/GapFormal/Questions.lean` 56–58 | 3 |
 | `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 41–55 | ~15 |
 | `correlated_power` + `Comparison`, `Correlation`, `avg` | `Connes/GapFormal/Correlated.lean` 11–16; `Connes/GapFormal/Games.lean` 14–28 | ~20 |
 | `Game.pow` | `LeanMipstar/ParRep/Pow.lean` 35–38 | 4 |
@@ -210,8 +210,8 @@ positive-weight pairs (entries may be duplicates, zero, or out of range). For ga
 conjunct `weights.length = 9` is supplemented by the theorem `Double.First.uniform` (every pair
 has weight 1), and together they force exactly one entry of weight 1 per pair. For the seven
 further tables the theorems state only the number of entries (`nX · nY`); unit weight on every
-pair follows from general lemmas (`Tradeoff.Single.cgame_weight`,
-`Tradeoff.SingleRect.cgame_weight`, `Shard.weight`) that no check file prints, and from the
+pair follows from general lemmas (`Tradeoff.Single.Plan.cgame_weight`,
+`Tradeoff.SingleRect.Plan.cgame_weight`, `Shard.weight`) that no check file prints, and from the
 evaluation in `CheckTradeoff.lean`. `Clip57.sizes` says only `weights.length ≤ 424`.
 
 #### 1.9 Junk values and degenerate games
@@ -295,7 +295,7 @@ All are universal over CGames, arbitrary (correlated) distributions; hypotheses 
 they say nothing about separations with coValue < 1 (for example the two-answer games in `Deprecated/`, whose
 commuting value is below 1).
 
-#### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:55–57`)
+#### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:56–58`)
 ```lean
 theorem questions31 :
     ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧

@@ -44,12 +44,13 @@ reworked in [Support](../../Support/README.md).
   source release v0.1.0.
 * **Upstream licence: none found.** Checked on 2026-12-21: the upstream repository has no
   `LICENSE` file at the pinned commit or on its default branch, GitHub reports no licence for
-  it, and its README does not state one. The paper is published on arXiv under CC BY 4.0; the
-  paper does not state a licence for the code.
+  it, and a search of its README at the pinned commit for "licen" and "copyright" finds
+  nothing. The paper is published on arXiv under CC BY 4.0; we found no licence statement for
+  the code in the paper.
 * **Why it is here.** The files in items 1 and 2 are included, with credit, so that the proofs
   in this repository can be rebuilt by anyone and compared with their source. No licence is
-  claimed or granted here for them. Copyright in the upstream material remains with its
-  authors, and the `LICENSE` file at the root of this repository does not cover this directory.
+  claimed or granted here for them, and the `LICENSE` file at the root of this repository does
+  not cover this directory.
 * **Contact.** The upstream authors have not been contacted about this copy. If you are one of
   them and want this directory changed or removed, open an issue on this repository.
 

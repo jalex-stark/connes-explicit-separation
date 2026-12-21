@@ -1,6 +1,5 @@
 Six check files, double_check.py and check_tree.py on the same tree as postmove-build.log. 2026-12-21.
 
-[heavy] job 1221-1e72 started (8 GB, 1 cores)
 === lake env lean -j1 -s 65536 Check.lean
 'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MIPStar.Connes.Clip57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -416,4 +415,3 @@ Included modules 2298 Connes 2170, LeanMipstar 12, GaoYuZhi 101, Support 15
 The only direct import from the port into the game library is GaoYuZhi.Interface.
 All 24 axiom reports, both endpoints and seven Appendix B table reports checked.
 === exit 0
-[heavy] job 1221-1e72 done: exit 0, peak memory 0.9 GB of 8 GB declared, 0.9 cores on average of 1, 3m40s. Peak was under half of what was declared; declare about 1 GB next time.
