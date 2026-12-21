@@ -1,4 +1,4 @@
-import Connes.LowerBd.FiveCert
+import Connes.LowerBd.FiveCheck
 import Connes.LowerBd.FiveCosets
 
 /-!
@@ -31,10 +31,10 @@ theorem Sym.difference (h : Sym F X) (w : Word) (u p : V) :
 
 theorem Sym.approx (h : Sym F X) (w : Word) (u p : V) :
     |F.b (u-p) (act X w (u-p)) - 4 * F.b u (act X w u)| ≤
-      (1/5000)*F.b u u + 20001*F.b (u+p) (u+p) := by
+      (1/50000)*F.b u u + 200001*F.b (u+p) (u+p) := by
   rw [h.difference]
-  have h₁ := F.estimate (act X w u) (u+p) 10000
-  have h₂ := F.estimate u (act X w (u+p)) 10000
+  have h₁ := F.estimate (act X w u) (u+p) 100000
+  have h₂ := F.estimate u (act X w (u+p)) 100000
   rw [h.iso, F.symm _ (u+p)] at h₁
   rw [h.iso] at h₂
   have e := abs_le.mp (h.bounded w (u+p))
@@ -123,11 +123,11 @@ theorem moment_empty : 24*32*(4-20*L) ≤ S.moment [] := by
   linarith only [e]
 
 /-- A common bound on the absolute value of every parity sum. -/
-def allowance (L : ℝ) : ℝ := 120 * 32 * (1/5000 + 20001 * (20 * L))
+def allowance (L : ℝ) : ℝ := 120 * 32 * (1/50000 + 200001 * (20 * L))
 
 theorem replace_post (s : Signs) (w : Word) :
     |(∑ d, (S.form s d).b (S.post s d) (act (S.X.sign s) w (S.post s d)))
-      - 4*S.base.b S.u (act (S.X.sign s) w S.u)| ≤ 1/5000 + 20001*(20*L) := by
+      - 4*S.base.b S.u (act (S.X.sign s) w S.u)| ≤ 1/50000 + 200001*(20*L) := by
   rw [← S.total s, mul_sum, ← sum_sub_distrib]
   apply (abs_sum_le_sum_abs _ _).trans
   refine (sum_le_sum fun d _ => ((S.good s d).sign s).approx w S.u
@@ -152,7 +152,7 @@ theorem moment_parity (w : Word) (ho : ∃ j, Odd (w.count j)) :
   have e (π : Perm) :
       |∑ s, ∑ d, (S.form s d).b (S.post s d)
         (act (S.X.sign s) (w.map π) (S.post s d))| ≤
-          32 * (1/5000 + 20001*(20*L)) := by
+          32 * (1/50000 + 200001*(20*L)) := by
     have h := sum_le_sum (s := univ) fun s _ => S.replace_post s (w.map π)
     have g := (abs_sum_le_sum_abs _ _).trans h
     rw [sum_sub_distrib, ← mul_sum, parity_zero _ _ _ π w ho, mul_zero, sub_zero,
@@ -166,11 +166,11 @@ theorem bounds : Bounds S.moment (allowance L) :=
   ⟨S.moment_law, S.moment_abs, S.moment_parity, S.moment_gram⟩
 
 /-- Incompatible sign proposals force an explicit loss. -/
-theorem cost (hl : 0 ≤ L) (S : Experiment V D L) : 1 ≤ 2000100010 * L := by
+theorem cost (hl : 0 ≤ L) (S : Experiment V D L) : 1 ≤ 200000000000 * L := by
   have he : 0 ≤ allowance L := by unfold allowance; positivity
   have h := certificate S.bounds he
   unfold allowance at h
-  linarith only [S.moment_empty, h]
+  linarith only [S.moment_empty, h, hl]
 
 end Experiment
 end

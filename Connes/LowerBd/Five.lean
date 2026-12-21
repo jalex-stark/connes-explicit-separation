@@ -41,7 +41,7 @@ theorem budget (u : H) (s : Signs) (y : Y) (i : D → J)
 /-- The dilation turns a failed Boolean assignment into one conditional moment. -/
 theorem five_cost (u : H) (hu : sq 1 u = 1)
     (h : ∀ s : Signs, ∃ y, ∀ d, ∃ i : J, (P i).fails u (s i) y d) :
-    1 ≤ 2000100010 * L := by
+    1 ≤ 200000000000 * L := by
   choose y hy using h
   choose i hi using hy
   let Q := fun j => (P j).row
@@ -72,7 +72,7 @@ end Five
 theorem five_loss {x : Fin 5 → X} (l : ∀ i, Labels G (x i) (Fin 2))
     (hx : Function.Surjective x) (hw : Scale G W) (ht : G.total ≠ 0)
     (hn : ¬ Winner G) (S : CoStrategy X Y A B H) :
-    1 ≤ 2000100010 * W * (1 - G.winProb S.corr) := by
+    1 ≤ 200000000000 * W * (1 - G.winProb S.corr) := by
   rw [mul_assoc]
   apply Five.five_cost (fun j => account S (l j) hw) S.ψ (unit_sq S)
   intro s
@@ -84,11 +84,11 @@ theorem five_loss {x : Fin 5 → X} (l : ∀ i, Labels G (x i) (Fin 2))
 /-- Five effective binary measurements have a numerical obstruction. -/
 theorem five_labels {x : Fin 5 → X} (l : ∀ i, Labels G (x i) (Fin 2))
     (hx : Function.Surjective x) (hw : Scale G W) :
-    Winner G ∨ G.coValue ≤ 1 - 1/(2000100010 * W) := by
+    Winner G ∨ G.coValue ≤ 1 - 1/(200000000000 * W) := by
   by_cases hn : Winner G
   · exact .inl hn
   right
-  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 2000100010) hw.one
+  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 200000000000) hw.one
   by_cases ht : G.total = 0
   · rw [no_weight ht]
     exact sub_nonneg.mpr (div_le_self zero_le_one hM)
@@ -97,8 +97,8 @@ theorem five_labels {x : Fin 5 → X} (l : ∀ i, Labels G (x i) (Fin 2))
 /-- General alphabet sizes up to five questions and two answers, including empty types. -/
 theorem five_gap {m n : ℕ} {G : Game (Fin m) Y (Fin n) B}
     (hw : Scale G W) (hm : m ≤ 5) (hn : n ≤ 2) :
-    Winner G ∨ G.coValue ≤ 1 - 1/(2000100010 * W) := by
-  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 2000100010) hw.one
+    Winner G ∨ G.coValue ≤ 1 - 1/(200000000000 * W) := by
+  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 200000000000) hw.one
   by_cases hm0 : m = 0
   · subst m
     right
@@ -122,7 +122,7 @@ theorem five_gap {m n : ℕ} {G : Game (Fin m) Y (Fin n) B}
 /-- Main exclusion for binary answers, with completely unrestricted opposite side. -/
 theorem five_winner (C : CGame) (hc : C.coValue = 1)
     (h : (C.nX ≤ 5 ∧ C.nA ≤ 2) ∨ (C.nY ≤ 5 ∧ C.nB ≤ 2)) : Winner C.toGame := by
-  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 2000100010) (game_scale C).one
+  have hM := one_le_mul_of_one_le_of_one_le (by norm_num : (1:ℝ) ≤ 200000000000) (game_scale C).one
   rcases h with ⟨hx, ha⟩ | ⟨hy, hb⟩
   · exact perfect_of_uniform_loss hM hc (five_gap (game_scale C) hx ha)
   · exact Winner.back (perfect_of_uniform_loss hM (flip_one (G := C.toGame) hc)
