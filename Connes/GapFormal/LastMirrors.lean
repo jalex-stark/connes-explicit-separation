@@ -1,6 +1,4 @@
 import Connes.GapFormal.SquarePlay
-import Connes.GapFormal.Control
-import Connes.GapFormal.Terminal
 
 /-! Dinur/paper/data.tex. Allocate an independent old-game copy for
 each of the four possible data cells, using the two relevant readouts

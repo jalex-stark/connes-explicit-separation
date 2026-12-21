@@ -1,6 +1,4 @@
 import Connes.GapFormal.FolioAgree
-import Connes.GapFormal.SyncSwap
-import Connes.GapFormal.Control
 
 /-! sec:packed. Padding the two kinds of spectral answer. -/
 noncomputable section
