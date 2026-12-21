@@ -1,4 +1,4 @@
-import Connes.GapFormal.SortedResult
+import Connes.GapFormal.RawAverage
 
 /-! costscore.tex eq:score at the Scale Price constants. -/
 noncomputable section

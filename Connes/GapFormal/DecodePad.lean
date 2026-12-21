@@ -1,4 +1,4 @@
-import Connes.GapFormal.CollisionResult
+import Connes.GapFormal.DecodePrices
 import Mathlib.Data.Fin.Tuple.Sort
 import Mathlib.Logic.Equiv.Fintype
 
