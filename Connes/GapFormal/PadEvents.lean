@@ -1,6 +1,4 @@
 import Connes.GapFormal.PadScore
-import Connes.GapFormal.PredictionScore
-import Connes.GapFormal.CompressedPair
 
 /-! costfirst.tex. Strip the padding from the point consistency test. -/
 noncomputable section
