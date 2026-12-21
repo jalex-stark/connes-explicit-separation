@@ -219,7 +219,8 @@ section
 
 /-- Squared distance from the local prediction to the remote sampled response. -/
 def apartCost (a : A) :=
-  dist c (localArray v M m a) ((d.screen ι N a).response (weight v (m.U a)))
+  dist (fun w t => localArray v M m a (point c w t))
+    ((d.screen ι N a).response (weight v (m.U a)))
 
 /-- Sum the distances at cost twice the ordinary disagreement. -/
 lemma apart_sum :
@@ -238,7 +239,7 @@ lemma stack_cutoff :
       cutoffA*fullD := by
   have p := Costs.bound (fun a => Cloud.size_nn _) (branch_L v d M N m)
   have r := Costs.bound (fun a => Cloud.size_nn _) (branch_R v d M N m)
-  have g := Costs.bound (fun a => dist_nn _ _ _) (apart_sum v d M N m)
+  have g := Costs.bound (fun a => dist_nn _ _) (apart_sum v d M N m)
   have s : Costs (fun a => √(miss v d N m.U a)) fullD :=
     (Costs.root (miss_nn v d N m.U)).trans (transfer v d M N m)
   have k : 0 ≤ cutoffA := add_nonneg h_pos.le edge_nn

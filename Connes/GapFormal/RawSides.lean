@@ -129,7 +129,7 @@ theorem all_active :
     loss ≤ gapCost v (S₁) (S₂) + (∑ a, moving v N d m.E a) +
       (∑ a, moving v N d m.U a)/2 + 2*err*√loss*fullD := by
   have g := sum_le_sum (s:=univ) fun a _ =>
-    (d.screen ι a).active (weight v (m.U a)) (weight v (m.E a))
+    (d.screen ι a).active (weight v (m.U a)) (weight v (m.E a)) err_pos.le
   simp only [sum_add_distrib,← Finset.sum_div, mul_assoc,← Finset.mul_sum] at g
   have p := sum_sqrt_mul_sqrt_le univ (miss_nn v N d m.E) (miss_nn v N d m.U)
   have k := p.trans (mul_le_mul_of_nonneg_left (active_transfer v M N d m) (sqrt_nonneg _))

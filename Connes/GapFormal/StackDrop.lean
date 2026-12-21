@@ -145,7 +145,7 @@ variable (a : A)
 
 /-- Realize the conditional parameter tests using the opposite line measurement. -/
 def screen (ι : Type) [Fintype ι] [DecidableEq ι] (d : Design c e f)
-    (N : Instruments F κ) (a : A) : Cloud F (Word F) (ι × κ) where
+    (N : Instruments F κ) (a : A) : Cloud (Line F) F (Word F) (ι × κ) h where
   gate w := {
     p := (Par)
     Q := (Actor.right ι).pvm (N.line w)

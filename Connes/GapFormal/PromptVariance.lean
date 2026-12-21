@@ -88,6 +88,7 @@ open HS Channel Wire Leakage Real
 variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [Fintype κ]
 open Curve
 
+section
 variable [Field F] (c : Chart F)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform (Line F))
@@ -193,6 +194,8 @@ theorem centered_along (f : Point F → ι → ℂ) :
 
 end
 
+end
+
 /-! Dinur/paper/costgrove.tex eq:largeractive and costdecode.tex
 eq:cutoff. Move a point function to a nearby incidence function. -/
 
@@ -207,40 +210,37 @@ lemma move_var (p : Draw A) (u v : A → ι → ℂ) :
   rw [← e]
   exact a.trans h
 
-variable (f : Point F → ι → ℂ) (Y : Line F → F → ι → ℂ)
+variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
+variable (Z Y : L → T → ι → ℂ)
+local notation "Lns" => (Draw.uniform L)
+local notation "Par" => (Draw.uniform T)
 
-/-- Mean squared distance of a point array from a line and parameter array. -/
-def dist := (Lns).E (fun w => (Par).E (fun t => N₂ (f (point c w t)-Y w t)))
+/-- Mean squared distance between two line and parameter arrays. -/
+def dist := (Lns).E (fun w => (Par).E (fun t => N₂ (Z w t-Y w t)))
 /-- Average variance over parameters within each line. -/
 def within := (Lns).E (fun w => var (Par) (Y w))
 /-- Variance across the parameter means of the lines. -/
 def between := var (Lns) (fun w => (Par).mean (Y w))
 
 /-- The mean squared distance is nonnegative. -/
-lemma dist_nn : 0 ≤ dist c f Y := Draw.nn _ fun _ => Draw.nn _ fun _ => sq_nonnegative _
-/-- The mean within-line variance is nonnegative. -/
-lemma within_nn : 0 ≤ within Y := Draw.nn _ fun _ => var_nn _ _
-/-- The between-line variance is nonnegative. -/
-lemma between_nn : 0 ≤ between Y := var_nn _ _
+lemma dist_nn : 0 ≤ dist Z Y := Draw.nn _ fun _ => Draw.nn _ fun _ => sq_nonnegative _
 
-variable [CharP F 2] (q : Fintype.card F = 2^18)
-include q
-
-/-- Control the line averages of a point function using a nearby array. -/
-lemma point_motion :
-    √(var (Lns) (meanLine c f)) ≤ ratio*(√(dist c f Y)+√(within Y)) := by
-  refine (centered_along c q f).trans (mul_le_mul_of_nonneg_left ?_ ratio_nn)
-  exact (Lns).lift_add (fun w => move_var (Par) (fun t => f (point c w t)) (Y w))
+/-- A bound on the centered incidence of Z controls the variation of its line means
+in terms of any nearby array. -/
+lemma point_motion (q : √(between Z) ≤ ratio*√(within Z)) :
+    √(between Z) ≤ ratio*(√(dist Z Y)+√(within Y)) := by
+  refine q.trans (mul_le_mul_of_nonneg_left ?_ ratio_nn)
+  exact (Lns).lift_add (fun w => move_var (Par) (Z w) (Y w))
     (fun _ => Draw.nn _ fun _ => sq_nonnegative _) (fun _ => var_nn _ _)
 
-/-- Bound the variation of the nearby line means using incidence. -/
-theorem line_motion :
-    √(between Y) ≤ (1+ratio)*√(dist c f Y)+ratio*√(within Y) := by
-  have g := move_var (Lns) (fun w => (Par).mean (Y w)) (meanLine c f)
-  refine (g.trans (add_le_add (sqrt_le_sqrt (y:=dist c f Y) ?_)
-    (point_motion c f Y q))).trans_eq (by ring)
+/-- Control the variation of the nearby line means themselves. -/
+theorem line_motion (q : √(between Z) ≤ ratio*√(within Z)) :
+    √(between Y) ≤ (1+ratio)*√(dist Z Y)+ratio*√(within Y) := by
+  have g := move_var (Lns) (fun w => (Par).mean (Y w)) (fun w => (Par).mean (Z w))
+  refine (g.trans (add_le_add (sqrt_le_sqrt (y:=dist Z Y) ?_)
+    (point_motion Z Y q))).trans_eq (by ring)
   refine (Lns).mono fun w => ?_
-  rw [Stack.flip_sub,meanLine,← mean_diff]
+  rw [Stack.flip_sub,← mean_diff]
   exact Draw.jensen _ _
 
 end Grove

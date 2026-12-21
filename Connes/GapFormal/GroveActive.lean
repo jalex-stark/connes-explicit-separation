@@ -138,12 +138,13 @@ factor C on each stacked vector and keep the corresponding local effect. -/
 
 /-- Distance from the weighted remote point array to the sampled response. -/
 def remoteChange (T : A → Op ι) (a : A) :=
-  dist c (remoteArray v N e f (T a) a) ((d.screen ι N a).response (weight v (T a)))
+  dist (fun w t => remoteArray v N e f (T a) a (point c w t))
+    ((d.screen ι N a).response (weight v (T a)))
 
 omit [Fintype A] in
 /-- Each remote squared distance is nonnegative. -/
 lemma remote_nn (T : A → Op ι) (a : A) : 0 ≤ remoteChange v d N T a :=
-  dist_nn _ _ _
+  dist_nn _ _
 
 omit [Fintype A] in
 /-- Control a single weighted distance using the opposite variance. -/
@@ -187,7 +188,8 @@ theorem moving_cost [CharP F 2] (q : Fintype.card F = 2^18) (T : A → Op ι) :
   have b := Costs.root (miss_nn v d N T)
   refine ((a.scale (by positivity : 0 ≤ 1+ratio)).plus
     (b.scale (by positivity : 0 ≤ ratio*√h))).cover (fun a => var_nn _ _) ?_
-  exact fun a => Cloud.line_cost c _ _ _ q
+  exact fun a => Cloud.line_cost _ _ h_pos.le _
+    (centered_along c q (remoteArray v N e f (T a) a))
 
 end
 
@@ -332,7 +334,7 @@ theorem all_active :
     loss ≤ gapCost v (S₁) (S₂) + (∑ a, moving v d N m.E a) +
       (∑ a, moving v d N m.U a)/2 + 2*h*√loss*fullD := by
   have g := sum_le_sum (s:=univ) fun a _ =>
-    (d.screen ι N a).active (weight v (m.U a)) (weight v (m.E a))
+    (d.screen ι N a).active (weight v (m.U a)) (weight v (m.E a)) h_pos.le
   simp only [sum_add_distrib,← Finset.sum_div, mul_assoc,← Finset.mul_sum] at g
   have p := sum_sqrt_mul_sqrt_le univ (miss_nn v d N m.E) (miss_nn v d N m.U)
   have k := p.trans (mul_le_mul_of_nonneg_left (transfer v d M N m) (sqrt_nonneg _))

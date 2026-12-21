@@ -280,27 +280,27 @@ end Gate
 an array of matches for a fixed label under uniform line sampling (sec:label). -/
 open Curve
 
-variable [Field F] (c : Chart F)
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
-
 section
+variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
+local notation "Lns" => (Draw.uniform L)
+local notation "Par" => (Draw.uniform T)
 
-/-- A parameter test for every line with the uniform parameter law. -/
-structure Cloud (F B ι : Type) [Fintype F] [Field F] [Fintype B] [Fintype ι] [DecidableEq ι] where
-  gate : Line F → Gate F B ι h
-  uniform : ∀ w, (gate w).p = (Draw.uniform F)
+/-- Uniformly parameterized line tests with a common collision bound.
+The index and parameter sets can vary between the two line geometries. -/
+structure Cloud (L T B ι : Type) (τ : ℝ) [Fintype L] [Fintype T] [Nonempty T]
+    [Fintype B] [Fintype ι] [DecidableEq ι] where
+  gate : L → Gate T B ι τ
+  uniform : ∀ w, (gate w).p = (Draw.uniform T)
 
 namespace Cloud
-variable [DecidableEq ι] (d : Cloud F B ι) (u v : ι → ℂ)
+variable [DecidableEq ι] {τ : ℝ} (d : Cloud L T B ι τ) (u v : ι → ℂ)
 
 /-- Array of tested vectors indexed by line and parameter. -/
-def response (w : Line F) := (d.gate w).sampled u
+def response (w : L) := (d.gate w).sampled u
 /-- Mean mismatch cost over uniform lines. -/
 def cost := (Lns).E fun w => (d.gate w).bad u
 /-- Mean tested vector on a specified line. -/
-def meanHit (w : Line F) := (d.gate w).M *ᵥ u
+def meanHit (w : L) := (d.gate w).M *ᵥ u
 /-- Grand mean of the tested vectors. -/
 def overall := (Lns).mean (d.meanHit u)
 /-- Variance of the tested line means. -/
@@ -315,12 +315,13 @@ lemma triangle : √(d.cost u) ≤ √(d.cost v)+√(N₂ (u-v)) := by
     (fun w => (d.gate w).bad_nn v) (fun _ => sq_nonnegative _)
   rwa [Draw.const] at h
 
+omit [Nonempty L] in
 /-- A parameter average gives the line mean. -/
-lemma avg (w : Line F) : (Par).mean (d.response u w) = d.meanHit u w :=
+lemma avg (w : L) : (Par).mean (d.response u w) = d.meanHit u w :=
   (d.uniform w) ▸ (d.gate w).expected u
 
 /-- The cutoff controls mean within-line variance. -/
-lemma inside : within (d.response u) ≤ h*d.cost u := by
+lemma inside : within (d.response u) ≤ τ*d.cost u := by
   rw [cost,← Draw.scale,within]
   refine Draw.mono _ fun w => ?_
   rw [← d.uniform w]
@@ -330,32 +331,93 @@ lemma inside : within (d.response u) ≤ h*d.cost u := by
 lemma outside : between (d.response u) = d.variation u := by
   simp only [between,avg,variation]
 
-/-- Control the point function through its distance to the tested array. -/
-lemma point_cost (f : Point F → ι → ℂ) [CharP F 2] (q : Fintype.card F = 2^18) :
-    √(var (Lns) (meanLine c f)) ≤ ratio*√(dist c f (d.response u)) +
-      ratio*√h*√(d.cost u) := by
-  refine (point_motion c f (d.response u) q).trans ?_
+/-- Control the point data through their distance to the tested array. -/
+lemma point_cost (nn : 0 ≤ τ) (Z : L → T → ι → ℂ) (q : √(between Z) ≤ ratio*√(within Z)) :
+    √(between Z) ≤ ratio*√(dist Z (d.response u)) + ratio*√τ*√(d.cost u) := by
+  refine (point_motion Z (d.response u) q).trans ?_
   rw [mul_add,mul_assoc ratio]
   exact add_le_add le_rfl (mul_le_mul_of_nonneg_left
-    (by rw [← sqrt_mul h_pos.le]; exact sqrt_le_sqrt (d.inside u)) ratio_nn)
+    (by rw [← sqrt_mul nn]; exact sqrt_le_sqrt (d.inside u)) ratio_nn)
 
 /-- Use the point comparison to control variation of tested line means. -/
-lemma line_cost (f : Point F → ι → ℂ) [CharP F 2] (q : Fintype.card F = 2^18) :
-    √(d.variation u) ≤ (1+ratio)*√(dist c f (d.response u)) +
-      ratio*√h*√(d.cost u) := by
+lemma line_cost (nn : 0 ≤ τ) (Z : L → T → ι → ℂ) (q : √(between Z) ≤ ratio*√(within Z)) :
+    √(d.variation u) ≤ (1+ratio)*√(dist Z (d.response u)) + ratio*√τ*√(d.cost u) := by
   rw [← d.outside,mul_assoc ratio]
-  exact (line_motion c f _ q).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
-    (by rw [← sqrt_mul h_pos.le]; exact sqrt_le_sqrt (d.inside u)) ratio_nn))
+  exact (line_motion Z _ q).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
+    (by rw [← sqrt_mul nn]; exact sqrt_le_sqrt (d.inside u)) ratio_nn))
+
+/-! Dinur/paper/costgrove.tex eq:largeractive. Different Young
+weights on the constant part and on the centered part. -/
+
+omit [DecidableEq ι] in
+/-- Use different quadratic bounds on the mean and centered inner products. -/
+lemma split_inner (p : Draw A) (X Y : A → ι → ℂ) :
+    2*p.E (fun a => ip (X a) (Y a)) ≤
+      p.E (fun a => N₂ (X a)) + N₂ (p.mean Y) + var p X + var p Y/2 := by
+  have h := p.jensen (fun a => X a - (1/2:ℝ) • Y a)
+  have c : p.mean (fun a => (1/2:ℝ) • Y a) = (1/2:ℝ) • p.mean Y := by
+    simp only [Draw.mean,Finset.smul_sum]
+    exact sum_congr rfl fun a _ => smul_comm _ _ _
+  rw [mean_diff,c] at h
+  simp only [sq_sub,sq_scale,ip_smul_r,Draw.sub,Draw.add,Draw.scale] at h
+  unfold var
+  linarith only [h,sq_nonnegative (p.mean X - p.mean Y) |>.trans_eq (sq_sub _ _)]
+
+omit [DecidableEq ι] in
+/-- Subtracting a random vector from a constant preserves variance. -/
+lemma var_sub (p : Draw A) (X : A → ι → ℂ) (x : ι → ℂ) :
+    var p (fun a => x-X a) = var p X := by
+  simp only [var,mean_diff,mean_const,sq_sub,Draw.sub,Draw.add,Draw.const,
+    Draw.scale,← Draw.mean_ip]
+  ring
+
+/-- Difference from the mean tested vector on each line. -/
+def residual (w : L) := v - d.meanHit u w
+/-- Squared distance from the overall tested mean. -/
+def drift := N₂ (v-d.overall u)
+
+/-- Bound the residual inner product using drift and both line variances. -/
+lemma weighted_inner :
+    2*(Lns).E (fun w => ip (d.residual v v w) (d.residual u v w)) ≤
+    d.cost v + d.drift u v + d.variation v + d.variation u/2 := by
+  have g := split_inner (Lns) (d.residual v v) (d.residual u v)
+  unfold residual at g
+  simp only [var_sub,mean_diff,mean_const] at g
+  refine g.trans (add_le_add (add_le_add (add_le_add ?_ le_rfl) le_rfl) le_rfl)
+  refine Draw.mono _ fun w => ?_
+  have t := Leakage.effect v (d.gate w).J_pos (d.gate w).J_le
+  rw [Gate.J,sub_mulVec,one_mulVec] at t
+  rw [Gate.bad,Gate.J,sub_mulVec,one_mulVec]
+  exact t
+
+/-- Bound active cost by drift, line variances and the cutoff correction. -/
+theorem active (nn : 0 ≤ τ) :
+    d.cost v ≤ d.drift u v + d.variation v + d.variation u/2 +
+      2*τ*√(d.cost v)*√(d.cost u) := by
+  have e := (Lns).mono fun w => (d.gate w).active u v nn
+  have a := (Lns).cs (fun w => (d.gate w).bad_nn v) (fun w => (d.gate w).bad_nn u)
+    (fun _ => le_rfl)
+  have k := mul_le_mul_of_nonneg_left a nn
+  have b := d.weighted_inner u v
+  simp only [mul_assoc,Draw.add,Draw.scale,Gate.J,sub_mulVec,one_mulVec] at e
+  unfold residual meanHit at b
+  unfold cost at b ⊢
+  linarith only [e,k,b]
 
 end Cloud
 
 end
 
+variable [Field F] (c : Chart F)
+local notation "Pts" => (Draw.uniform (Point F))
+local notation "Lns" => (Draw.uniform (Line F))
+local notation "Par" => (Draw.uniform F)
+
 /-! Average one line bound
 and use incidence only on the point function, for each fixed label. -/
 namespace Cloud
 
-variable [DecidableEq ι] (d : Cloud F B ι) (u v : ι → ℂ)
+variable [DecidableEq ι] (d : Cloud (Line F) F B ι h) (u v : ι → ℂ)
 
 section
 variable (D : Point F → ι → ℂ) (U V : Line F → F → ι → ℂ)
@@ -404,70 +466,13 @@ lemma projection :
 
 /-- Combine the cutoff estimate with centered point incidence. -/
 theorem cutoff [CharP F 2] (q : Fintype.card F = 2^18) :
-    √(d.cost ((Pts).mean D)) ≤ √(size₂ U)+√h*√(size₂ V)+ratio*√(dist c D (d.response u)) +
+    √(d.cost ((Pts).mean D)) ≤ √(size₂ U)+√h*√(size₂ V)+ratio*√(dist (fun w t => D (point c w t)) (d.response u)) +
       (h + ratio*√h)*√(d.cost u) := by
   exact (d.cost_project c D).trans ((add_le_add
-    (d.projection c u D U V e k) (d.point_cost c u D q)).trans_eq (by ring))
+    (d.projection c u D U V e k)
+      (d.point_cost u h_pos.le (fun w t => D (point c w t)) (centered_along c q D))).trans_eq (by ring))
 
 end
-
-/-! Dinur/paper/costgrove.tex eq:largeractive. Different Young
-weights on the constant part and on the centered part. -/
-
-omit [DecidableEq ι] in
-/-- Use different quadratic bounds on the mean and centered inner products. -/
-lemma split_inner (p : Draw A) (X Y : A → ι → ℂ) :
-    2*p.E (fun a => ip (X a) (Y a)) ≤
-      p.E (fun a => N₂ (X a)) + N₂ (p.mean Y) + var p X + var p Y/2 := by
-  have h := p.jensen (fun a => X a - (1/2:ℝ) • Y a)
-  have c : p.mean (fun a => (1/2:ℝ) • Y a) = (1/2:ℝ) • p.mean Y := by
-    simp only [Draw.mean,Finset.smul_sum]
-    exact sum_congr rfl fun a _ => smul_comm _ _ _
-  rw [mean_diff,c] at h
-  simp only [sq_sub,sq_scale,ip_smul_r,Draw.sub,Draw.add,Draw.scale] at h
-  unfold var
-  linarith only [h,sq_nonnegative (p.mean X - p.mean Y) |>.trans_eq (sq_sub _ _)]
-
-omit [DecidableEq ι] in
-/-- Subtracting a random vector from a constant preserves variance. -/
-lemma var_sub (p : Draw A) (X : A → ι → ℂ) (x : ι → ℂ) :
-    var p (fun a => x-X a) = var p X := by
-  simp only [var,mean_diff,mean_const,sq_sub,Draw.sub,Draw.add,Draw.const,
-    Draw.scale,← Draw.mean_ip]
-  ring
-
-/-- Difference from the mean tested vector on each line. -/
-def residual (w : Line F) := v - d.meanHit u w
-/-- Squared distance from the overall tested mean. -/
-def drift := N₂ (v-d.overall u)
-
-/-- Bound the residual inner product using drift and both line variances. -/
-lemma weighted_inner :
-    2*(Lns).E (fun w => ip (d.residual v v w) (d.residual u v w)) ≤
-    d.cost v + d.drift u v + d.variation v + d.variation u/2 := by
-  have g := split_inner (Lns) (d.residual v v) (d.residual u v)
-  unfold residual at g
-  simp only [var_sub,mean_diff,mean_const] at g
-  refine g.trans (add_le_add (add_le_add (add_le_add ?_ le_rfl) le_rfl) le_rfl)
-  refine Draw.mono _ fun w => ?_
-  have t := Leakage.effect v (d.gate w).J_pos (d.gate w).J_le
-  rw [Gate.J,sub_mulVec,one_mulVec] at t
-  rw [Gate.bad,Gate.J,sub_mulVec,one_mulVec]
-  exact t
-
-/-- Bound active cost by drift, line variances and the cutoff correction. -/
-theorem active :
-    d.cost v ≤ d.drift u v + d.variation v + d.variation u/2 +
-      2*h*√(d.cost v)*√(d.cost u) := by
-  have e := (Lns).mono fun w => (d.gate w).active u v h_pos.le
-  have a := (Lns).cs (fun w => (d.gate w).bad_nn v) (fun w => (d.gate w).bad_nn u)
-    (fun _ => le_rfl)
-  have k := mul_le_mul_of_nonneg_left a h_pos.le
-  have b := d.weighted_inner u v
-  simp only [mul_assoc,Draw.add,Draw.scale,Gate.J,sub_mulVec,one_mulVec] at e
-  unfold residual meanHit at b
-  unfold cost at b ⊢
-  linarith only [e,k,b]
 
 end Cloud
 
