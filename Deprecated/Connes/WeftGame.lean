@@ -1,5 +1,6 @@
 import Connes.WeftGame
 import Deprecated.Connes.SquareGame
+import Deprecated.Connes.CrownWitness
 
 /-! Declarations formerly in `Connes.WeftGame` that no main theorem uses. -/
 

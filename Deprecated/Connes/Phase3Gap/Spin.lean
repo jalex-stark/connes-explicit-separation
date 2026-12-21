@@ -1,4 +1,7 @@
 import Connes.Phase3Gap.Spin
+import Deprecated.Connes.Phase3Gap.Sectors
+import Deprecated.Connes.FocusWitness
+import Deprecated.Connes.Sail.Lift
 
 /-! Declarations formerly in `Connes.Phase3Gap.Spin` that no main theorem uses. -/
 

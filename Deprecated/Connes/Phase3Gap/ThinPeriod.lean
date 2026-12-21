@@ -1,4 +1,6 @@
 import Connes.BlockBias.SaberPeriod
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Arch.Program
 
 /-! The signed-word derivation with an explicit price for each cell.
 Only the initial hypotheses and the numeric bounds have changed. -/

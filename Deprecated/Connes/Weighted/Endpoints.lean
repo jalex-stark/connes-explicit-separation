@@ -1,4 +1,5 @@
 import Connes.Weighted.Endpoints
+import Deprecated.Connes.RootSOS.Unsigned
 
 /-! Declarations formerly in `Connes.Weighted.Endpoints` that no main theorem uses. -/
 

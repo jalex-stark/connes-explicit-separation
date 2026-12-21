@@ -1,4 +1,5 @@
 import Connes.FocusPaths
+import Deprecated.Connes.FocusPair
 
 /-! Declarations formerly in `Connes.FocusPaths` that no main theorem uses. -/
 

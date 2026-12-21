@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.CometLength
+import Deprecated.Connes.Phase3Obstruction.MercuryMain
 
 /-! Use the improved doubled-time comparison for lamp-only
 smoothing, following the earlier five-entry pairing proof. -/

@@ -1,4 +1,16 @@
 import Connes.Phase3Small.Outer
+import Deprecated.Connes.ShardRules
+import Deprecated.Connes.SquarePrecision
+import Deprecated.Connes.DuoEncode
+import Deprecated.Connes.DuoData
+import Deprecated.Connes.Sync.Raw
+import Deprecated.Connes.TritAnswer
+import Deprecated.Connes.WideStripe
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
+import Deprecated.Connes.MuxMain
+import Deprecated.Connes.Binary.Main
 
 /-! Declarations formerly in `Connes.Phase3Small.Outer` that no main theorem uses. -/
 

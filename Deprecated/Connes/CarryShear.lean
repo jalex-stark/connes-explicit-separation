@@ -1,4 +1,5 @@
 import Connes.Accel.Walk
+import Deprecated.Connes.Weighted.Source
 
 /-! Pay the actual displacement of the last shear in a signed relator. -/
 namespace MIPStar.Connes.Carry

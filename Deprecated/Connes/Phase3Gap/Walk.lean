@@ -1,4 +1,6 @@
 import Connes.CrestWalks
+import Deprecated.Connes.SquareExtract
+import Deprecated.Connes.CrownModel
 
 /-! The largest of the 41 residuals in CrestWalks is bounded by 2728
 units (the relation order_a). Keep this price through the final scaling. -/

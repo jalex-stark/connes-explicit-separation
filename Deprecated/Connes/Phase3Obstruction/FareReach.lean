@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.FareGain
+import Deprecated.Connes.Phase3Obstruction.FareTravel
 
 /-! After the first cycle the incoming point is already at the end
 of a lamp trajectory. Its lamp energy is controlled separately from

@@ -1,6 +1,7 @@
 import Connes.Accel.Base
 import Deprecated.Connes.FiveSharp.Final
 import Deprecated.Connes.ShearSharp.Final
+import Deprecated.Connes.CrownReach
 
 /-! Declarations formerly in `Connes.Accel.Base` that no main theorem uses. -/
 

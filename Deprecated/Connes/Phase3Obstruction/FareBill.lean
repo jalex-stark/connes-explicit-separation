@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.FareBill
+import Deprecated.Connes.Phase3Obstruction.BriskPick
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.FareBill` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Deprecated.Connes.Phase3Obstruction.AggregateGain
+
 /-! Accumulate travel for trajectories with decreasing charges,
 and check their individual squared energy updates. -/
 namespace MIPStar.Connes.Phase3Obstruction.Aggregate

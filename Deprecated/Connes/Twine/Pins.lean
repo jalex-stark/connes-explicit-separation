@@ -2,6 +2,15 @@ import Connes.Twine.Pins
 import Deprecated.Connes.Twine.FramePerfect
 import Deprecated.Connes.HalfStack.Dimension
 import Deprecated.Connes.Direct.Regular
+import Deprecated.Connes.Spare.Channel
+import Deprecated.Connes.Orbit.Gradient
+import Deprecated.Connes.Accel.Sharp
+import Deprecated.Connes.WireSound
+import Deprecated.Connes.SixGate
+import Deprecated.Connes.ClipMeet
+import Deprecated.Connes.Pack.Vectors
+import Deprecated.Connes.TritFibre
+import Deprecated.Connes.Narrow.Program
 
 /-! Declarations formerly in `Connes.Twine.Pins` that no main theorem uses. -/
 

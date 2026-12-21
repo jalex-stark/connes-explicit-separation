@@ -1,4 +1,5 @@
 import Connes.HalfStack.Stage
+import Deprecated.Connes.RootCover.Variance
 
 /-! Declarations formerly in `Connes.HalfStack.Stage` that no main theorem uses. -/
 

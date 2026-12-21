@@ -1,4 +1,6 @@
 import Connes.PinScore.Distance
+import Deprecated.Connes.BinaryScore.Penalty
+import Deprecated.Connes.EventScore.Setup
 
 /-! Successive effects are controlled by joint effects and consistency. -/
 namespace MIPStar.Connes.PinScore

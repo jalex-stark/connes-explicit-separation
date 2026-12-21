@@ -1,4 +1,6 @@
 import Connes.Phase3Obstruction.AggregateFleet
+import Deprecated.Connes.Phase3Obstruction.PositiveRate
+import Deprecated.Connes.Phase3Obstruction.OrientedMain
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.AggregateFleet` that no main theorem uses. -/
 

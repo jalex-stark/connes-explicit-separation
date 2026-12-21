@@ -1,5 +1,9 @@
 import Connes.Phase3Wing.TwillRouted
 import Deprecated.Connes.Phase3Wing.Block
+import Deprecated.Connes.SkewSwing
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.BlockWing.SpanCheck
+import Deprecated.Connes.Phase3Small.Capture
 
 /-! Declarations formerly in `Connes.Phase3Wing.TwillRouted` that no main theorem uses. -/
 

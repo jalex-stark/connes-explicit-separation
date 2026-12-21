@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.LensWords
+import Deprecated.Connes.Phase3Obstruction.Closing
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.LensWords` that no main theorem uses. -/
 

@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.Sectors
 import Deprecated.Connes.EnergyBlocks
+import Deprecated.Connes.BlockBias.Read
 
 /-! Declarations formerly in `Connes.Phase3Gap.Sectors` that no main theorem uses. -/
 

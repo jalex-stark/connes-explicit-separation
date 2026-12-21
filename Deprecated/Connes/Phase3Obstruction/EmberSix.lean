@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.EmberSix
+import Deprecated.Connes.Phase3Obstruction.DuneResult
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.EmberSix` that no main theorem uses. -/
 

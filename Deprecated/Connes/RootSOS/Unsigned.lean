@@ -1,5 +1,6 @@
 import Connes.RootSOS.Abstract
 import Connes.RootSOS.UnsignedFee
+import Deprecated.Connes.RootSOS.Costs
 
 /-! KAZHDAN.md §2 with only the unsigned law tests. -/
 

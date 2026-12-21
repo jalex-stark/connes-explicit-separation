@@ -1,4 +1,6 @@
 import Connes.CrownModel
+import Deprecated.Connes.Spin
+import Deprecated.Connes.CrownSpec
 
 /-! Declarations formerly in `Connes.CrownModel` that no main theorem uses. -/
 

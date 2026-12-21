@@ -1,4 +1,5 @@
 import Connes.Phase3Gap.LaneStart
+import Deprecated.Connes.FocusWitness
 
 /-! Declarations formerly in `Connes.Phase3Gap.LaneStart` that no main theorem uses. -/
 

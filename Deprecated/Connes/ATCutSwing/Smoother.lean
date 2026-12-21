@@ -1,4 +1,14 @@
 import Connes.ATCutSwing.Smoother
+import Deprecated.Connes.ShortBand.Global
+import Deprecated.Connes.ATCutTwirl.Main
+import Deprecated.Connes.CapPrice.Pooled
+import Deprecated.Connes.RaceMatch.Mixing
+import Deprecated.Connes.JointTest.Seed
+import Deprecated.Connes.HeatMove
+import Deprecated.Connes.SlopeCut.Path
+import Deprecated.Connes.FreshGap.Retrieval
+import Deprecated.Connes.ProbeWindow.Repair
+import Deprecated.Connes.BroadClip.Leak
 
 /-! Declarations formerly in `Connes.ATCutSwing.Smoother` that no main theorem uses. -/
 

@@ -1,6 +1,9 @@
 import Connes.Phase3Obstruction.HaloPick
 import Connes.Phase3Obstruction.RayFinish
 import Deprecated.Connes.Phase3Obstruction.CometSix
+import Deprecated.Connes.Phase3Obstruction.RaySix
+import Deprecated.Connes.Phase3Obstruction.HaloTerminal
+import Deprecated.Connes.Phase3Obstruction.FarePick
 
 /-!
 Concrete integer schedule at exponent 126. All certificate entries

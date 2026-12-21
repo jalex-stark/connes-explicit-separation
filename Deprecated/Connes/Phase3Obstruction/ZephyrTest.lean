@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.ZephyrTest
+import Deprecated.Connes.Phase3Obstruction.NorthResult
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ZephyrTest` that no main theorem uses. -/
 

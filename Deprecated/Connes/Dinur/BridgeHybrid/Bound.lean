@@ -1,5 +1,6 @@
 import Connes.Dinur.BridgeHybrid.Bound
 import Deprecated.Connes.Dinur.BridgeHybrid.Consistent
+import Deprecated.Connes.Dinur.BridgeJoin.Charge
 
 /-! Declarations formerly in `Connes.Dinur.BridgeHybrid.Bound` that no main theorem uses. -/
 

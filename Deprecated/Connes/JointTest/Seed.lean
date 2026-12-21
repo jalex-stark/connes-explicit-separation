@@ -1,5 +1,6 @@
 import Connes.JointTest.Seed
 import Deprecated.Connes.CommonCut.Reserve
+import Deprecated.Connes.JointTest.Select
 
 /-! Declarations formerly in `Connes.JointTest.Seed` that no main theorem uses. -/
 

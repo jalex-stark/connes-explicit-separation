@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgePath.Normalize
+import Deprecated.Connes.Dinur.BridgePath.Extension
 
 /-! The canonical whole-character equality predicates, including every
 point of each labelled space, prior to the sampling restriction. -/

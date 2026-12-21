@@ -1,5 +1,6 @@
 import Connes.Phase3Small.Star
 import Deprecated.Connes.Phase3Small.StarPayload
+import Deprecated.Connes.Phase3Small.Basis
 
 /-! Declarations formerly in `Connes.Phase3Small.Star` that no main theorem uses. -/
 

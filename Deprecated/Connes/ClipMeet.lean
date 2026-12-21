@@ -1,4 +1,5 @@
 import Connes.ClipMeet
+import Deprecated.Connes.WirePlay
 
 /-! Declarations formerly in `Connes.ClipMeet` that no main theorem uses. -/
 

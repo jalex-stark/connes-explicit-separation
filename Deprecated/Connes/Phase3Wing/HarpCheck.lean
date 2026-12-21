@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.HarpCheck
 import Deprecated.Connes.Phase3Wing.CleanGuide
+import Deprecated.Connes.Twine.Pins
 
 /-! Declarations formerly in `Connes.Phase3Wing.HarpCheck` that no main theorem uses. -/
 

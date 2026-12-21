@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.BayGame
 import Deprecated.Connes.Phase3Gap.BayRecover
+import Deprecated.Connes.Phase3Gap.LoomGame
 
 /-! Declarations formerly in `Connes.Phase3Gap.BayGame` that no main theorem uses. -/
 

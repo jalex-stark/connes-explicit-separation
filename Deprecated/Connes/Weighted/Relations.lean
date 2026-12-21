@@ -1,4 +1,5 @@
 import Connes.Weighted.Relations
+import Deprecated.Connes.CrownWeak
 
 /-! Declarations formerly in `Connes.Weighted.Relations` that no main theorem uses. -/
 

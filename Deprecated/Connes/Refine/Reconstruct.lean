@@ -1,5 +1,7 @@
 import Connes.Refine.Reconstruct
 import Deprecated.Connes.CrownTuned
+import Deprecated.Connes.Lines.Main
+import Deprecated.Connes.Restack.Final
 
 /-! Declarations formerly in `Connes.Refine.Reconstruct` that no main theorem uses. -/
 

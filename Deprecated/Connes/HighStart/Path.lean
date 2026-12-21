@@ -1,4 +1,11 @@
 import Connes.HighStart.Path
+import Deprecated.Connes.Refine.Reconstruct
+import Deprecated.Connes.CommonCut.Excess
+import Deprecated.Connes.CommonCut.Reserve
+import Deprecated.Connes.TallGap.Amount
+import Deprecated.Connes.ThermalReady
+import Deprecated.Connes.HalfStack.Dimension
+import Deprecated.Connes.ResetMain
 
 /-! Declarations formerly in `Connes.HighStart.Path` that no main theorem uses. -/
 

@@ -1,4 +1,6 @@
 import Connes.Move.Regular
+import Deprecated.Connes.Move.Pad
+import Deprecated.Connes.Block.Corners
 
 /-! Declarations formerly in `Connes.Move.Regular` that no main theorem uses. -/
 

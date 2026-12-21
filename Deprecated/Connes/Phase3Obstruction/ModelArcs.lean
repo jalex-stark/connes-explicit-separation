@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.ModelArcs
+import Deprecated.Connes.Phase3Obstruction.ReserveShade
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ModelArcs` that no main theorem uses. -/
 

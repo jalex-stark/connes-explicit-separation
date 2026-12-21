@@ -1,5 +1,6 @@
 import Connes.PinScore.Read
 import Deprecated.Connes.PinScore.Loss
+import Deprecated.Connes.PinScore.Reduce
 
 /-! The original synchronous strategy achieves exactly one unit of loss for each tag. -/
 namespace MIPStar.Connes.PinScore

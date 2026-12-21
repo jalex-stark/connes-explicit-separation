@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.RayBounds
+import Deprecated.Connes.Phase3Obstruction.CometSix
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.RayBounds` that no main theorem uses. -/
 

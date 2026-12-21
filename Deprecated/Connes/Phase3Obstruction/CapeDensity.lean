@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.CapeLayer
+import Deprecated.Connes.Phase3Obstruction.BriskShade
 
 /-! The integral of the clipped triangular density controls the two
 costs of a recut. The same density is bounded above by c when applied

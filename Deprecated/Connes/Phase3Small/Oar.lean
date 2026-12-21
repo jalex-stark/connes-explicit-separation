@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Oar
+import Deprecated.Connes.FocusLinks
 
 /-! Declarations formerly in `Connes.Phase3Small.Oar` that no main theorem uses. -/
 

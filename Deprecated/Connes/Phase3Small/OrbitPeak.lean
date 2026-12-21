@@ -1,4 +1,5 @@
 import Connes.Phase3Small.OrbitSector
+import Deprecated.Connes.Phase3Small.Sector
 
 namespace MIPStar.Connes.Phase3Small.Orbit
 open Square Matrix Sector

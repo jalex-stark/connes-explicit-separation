@@ -1,6 +1,7 @@
 import Connes.RootSOS.Balance
 import Connes.RootSOS.Join
 import Connes.RootSOS.Table
+import Deprecated.Connes.RootSOS.Costs
 
 /-! Price each oriented triangle separately. The path decoder and kernel
 verification follow RootSOS.Words and RootSOS.UnsignedFee. All row totals

@@ -1,5 +1,6 @@
 import Connes.Weighted.Shears
 import Deprecated.Connes.Weighted.Moves
+import Deprecated.Connes.RootSOS.Costs
 
 /-! Declarations formerly in `Connes.Weighted.Shears` that no main theorem uses. -/
 

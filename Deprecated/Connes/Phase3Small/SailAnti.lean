@@ -1,4 +1,6 @@
 import Connes.Phase3Small.SailAnti
+import Deprecated.Connes.Phase3Small.TwigOffer
+import Deprecated.Connes.Phase3Gap.LaneStart
 
 /-! Declarations formerly in `Connes.Phase3Small.SailAnti` that no main theorem uses. -/
 

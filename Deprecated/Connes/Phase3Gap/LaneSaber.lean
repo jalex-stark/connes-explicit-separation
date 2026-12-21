@@ -1,5 +1,7 @@
 import Connes.Phase3Gap.LaneSaber
 import Deprecated.Connes.Phase3Gap.LaneSaberLinks
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Arch.Program
 
 /-! Declarations formerly in `Connes.Phase3Gap.LaneSaber` that no main theorem uses. -/
 

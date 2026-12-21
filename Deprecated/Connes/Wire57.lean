@@ -3,6 +3,7 @@ import Deprecated.Connes.WireSound
 import Deprecated.Connes.WirePerfect
 import Deprecated.Connes.Cove57Perfect
 import Deprecated.Connes.Cove57Size
+import Deprecated.Connes.Cove57Links
 
 /-! Declarations formerly in `Connes.Wire57` that no main theorem uses. -/
 

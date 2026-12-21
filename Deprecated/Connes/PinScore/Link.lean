@@ -1,4 +1,6 @@
 import Connes.PinScore.Operators
+import Deprecated.Connes.PinScore.Pack
+import Deprecated.Connes.PinScore.Recovery
 
 /-! The calibration bound for every commuting strategy and every requested pair. -/
 namespace MIPStar.Connes.PinScore

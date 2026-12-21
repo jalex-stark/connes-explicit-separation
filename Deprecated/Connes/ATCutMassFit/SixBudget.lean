@@ -1,5 +1,11 @@
 import Connes.ATCutMassFit.SixBudget
 import Deprecated.Connes.ATCutTwirl.Main
+import Deprecated.Connes.ShortBand.Global
+import Deprecated.Connes.CapPrice.Pooled
+import Deprecated.Connes.RaceMatch.Mixing
+import Deprecated.Connes.HeatMove
+import Deprecated.Connes.JointTest.Seed
+import Deprecated.Connes.FreshGap.Retrieval
 
 /-! Declarations formerly in `Connes.ATCutMassFit.SixBudget` that no main theorem uses. -/
 

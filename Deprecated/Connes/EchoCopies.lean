@@ -1,5 +1,6 @@
 import Connes.ClipPerfect
 import Deprecated.Connes.Sync.Raw
+import Deprecated.Connes.WirePerfect
 
 /-! ECHO §2. The same signed regular representation answers ordinary
 pin queries and right-hand copies of the four-way measurements. -/

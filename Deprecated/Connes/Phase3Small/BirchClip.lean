@@ -1,5 +1,8 @@
 import Deprecated.Connes.Phase3Small.Birch
 import Connes.Phase3Small.Harbor
+import Deprecated.Connes.Phase3Small.TiltRead
+import Deprecated.Connes.Phase3Small.FeatherRead
+import Deprecated.Connes.Phase3Small.Fletch
 
 /-! The two restricted rows have fewer required tests. A delivery
 bound on the original game applies to this smaller collection. -/

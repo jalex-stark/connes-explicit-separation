@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.SolarGain
+import Deprecated.Connes.Phase3Obstruction.SolarReserve
 
 /-! Adapt PrismEnergy and PrismTravel to the one-sided lamp price of DawnLamp. -/
 namespace MIPStar.Connes.Phase3Obstruction.Solar.Energy

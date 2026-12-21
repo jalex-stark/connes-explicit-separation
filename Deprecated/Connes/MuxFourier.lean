@@ -1,6 +1,7 @@
 import Deprecated.Connes.MuxMeasure
 import Connes.SquarePhase
 import Connes.SquareSide
+import Deprecated.Connes.SquarePair
 
 /-! MUX §4. Fourier inversion for each reported label. It does
 not require the projections in different measurements to commute. -/

@@ -1,4 +1,5 @@
 import Connes.Inset.Estimate
+import Deprecated.Connes.Orbit.Gradient
 
 /-! Declarations formerly in `Connes.Inset.Estimate` that no main theorem uses. -/
 

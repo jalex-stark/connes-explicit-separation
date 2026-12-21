@@ -1,4 +1,6 @@
 import Connes.Phase3Gap.RushSteps
+import Deprecated.Connes.Phase3Gap.Chord
+import Deprecated.Connes.FocusWitness
 
 /-! Compute the mirror error of each generator under the two
 lifts. Only slot three moves between the three sheets. -/

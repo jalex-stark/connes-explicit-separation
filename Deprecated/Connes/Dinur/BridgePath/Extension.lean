@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgePath.Extension
+import Deprecated.Connes.Dinur.BridgePath.Geometry
 
 /-! Declarations formerly in `Connes.Dinur.BridgePath.Extension` that no main theorem uses. -/
 

@@ -1,6 +1,8 @@
 import Deprecated.Connes.Inset.Estimate
 import Connes.CapPrice.Weighted
 import Connes.Snap.Model
+import Deprecated.Connes.ShortBand.Global
+import Deprecated.Connes.CapPrice.Pooled
 
 /-! A concrete budget for the full return comparison. -/
 

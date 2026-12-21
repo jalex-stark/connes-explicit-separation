@@ -1,5 +1,6 @@
 import Connes.SquareExtract
 import Deprecated.Connes.CrownWitness
+import Deprecated.Connes.SquarePath
 
 /-! Declarations formerly in `Connes.SquareExtract` that no main theorem uses. -/
 

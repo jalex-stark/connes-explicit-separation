@@ -1,4 +1,11 @@
 import Connes.Phase3Gap.Binary
+import Deprecated.Connes.Phase3Gap.NewForce
+import Deprecated.Connes.Phase3Wing.TrussStripe
+import Deprecated.Connes.Phase3Wing.CleanReturn
+import Deprecated.Connes.Phase3Wing.Plate
+import Deprecated.Connes.PinScore.Honest
+import Deprecated.Connes.EchoSync
+import Deprecated.Connes.Phase3Gap.Chord
 
 /-! Declarations formerly in `Connes.Phase3Gap.Binary` that no main theorem uses. -/
 

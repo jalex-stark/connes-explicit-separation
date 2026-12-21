@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.IrisCheck
 import Deprecated.Connes.Phase3Wing.CleanGuide
+import Deprecated.Connes.Twine.Pins
 
 /-! Declarations formerly in `Connes.Phase3Wing.IrisCheck` that no main theorem uses. -/
 

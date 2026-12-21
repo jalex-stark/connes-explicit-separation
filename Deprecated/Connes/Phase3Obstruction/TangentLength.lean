@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.TangentLength
+import Deprecated.Connes.Phase3Obstruction.TangentLamp
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.TangentLength` that no main theorem uses. -/
 

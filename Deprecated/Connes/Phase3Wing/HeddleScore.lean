@@ -1,4 +1,5 @@
 import Connes.Phase3Wing.HeddleScore
+import Deprecated.Connes.Phase3Wing.HeddlePayment
 
 /-! Declarations formerly in `Connes.Phase3Wing.HeddleScore` that no main theorem uses. -/
 

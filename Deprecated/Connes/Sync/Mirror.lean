@@ -1,4 +1,5 @@
 import Connes.Sync.Mirror
+import Deprecated.Connes.SquareGame
 
 /-! Declarations formerly in `Connes.Sync.Mirror` that no main theorem uses. -/
 

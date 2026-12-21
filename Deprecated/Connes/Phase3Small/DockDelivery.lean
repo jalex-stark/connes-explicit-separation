@@ -1,4 +1,5 @@
 import Connes.Phase3Small.DockDelivery
+import Deprecated.Connes.Phase3Small.DockCheck
 
 /-! Declarations formerly in `Connes.Phase3Small.DockDelivery` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.FoldBack.Plain
+import Deprecated.Connes.HalfStack.Stage
 
 /-! Declarations formerly in `Connes.FoldBack.Plain` that no main theorem uses. -/
 

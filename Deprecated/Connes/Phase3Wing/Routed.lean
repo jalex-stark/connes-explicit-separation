@@ -1,6 +1,8 @@
 import Deprecated.Connes.Phase3Wing.Block
 import Deprecated.Connes.Phase3Gap.Layer
 import Connes.Tradeoff.SingleWing
+import Deprecated.Connes.SkewSwing
+import Deprecated.Connes.BlockWing.SpanCheck
 
 /-! Use the rectangular raw-amplitude obstruction directly after the
 single-square transport in Phase3Gap.Wing. -/

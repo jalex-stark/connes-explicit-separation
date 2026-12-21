@@ -1,4 +1,6 @@
 import Connes.ThermalPotential
+import Deprecated.Connes.ThermalReady
+import Deprecated.Connes.Weighted.Channels
 
 /-! Declarations formerly in `Connes.ThermalPotential` that no main theorem uses. -/
 

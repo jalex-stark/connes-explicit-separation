@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.Distance
+import Deprecated.Connes.HeatMove
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.Distance` that no main theorem uses. -/
 

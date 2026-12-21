@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.CompactSeries
 import Deprecated.Connes.Phase3Obstruction.Minor
+import Deprecated.Connes.Phase3Obstruction.Travel
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.CompactSeries` that no main theorem uses. -/
 

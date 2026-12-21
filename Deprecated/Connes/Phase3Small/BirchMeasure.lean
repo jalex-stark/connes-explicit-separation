@@ -1,5 +1,6 @@
 import Connes.Phase3Small.BirchMeasure
 import Deprecated.Connes.Phase3Small.BirchAnti
+import Deprecated.Connes.Phase3Small.DockRead
 
 /-! Declarations formerly in `Connes.Phase3Small.BirchMeasure` that no main theorem uses. -/
 

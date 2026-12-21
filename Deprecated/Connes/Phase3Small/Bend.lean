@@ -1,5 +1,7 @@
 import Connes.Phase3Small.Bend
 import Deprecated.Connes.Phase3Small.Sharp
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.Sail.Pulse
 
 /-! Declarations formerly in `Connes.Phase3Small.Bend` that no main theorem uses. -/
 

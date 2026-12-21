@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.Starts
 import Deprecated.Connes.Phase3Wing.EarlyPass
+import Deprecated.Connes.Phase3Wing.RelayPivot
 
 /-! Declarations formerly in `Connes.Phase3Wing.Starts` that no main theorem uses. -/
 

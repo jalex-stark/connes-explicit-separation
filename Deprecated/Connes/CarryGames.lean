@@ -2,6 +2,7 @@ import Deprecated.Connes.CarryCut
 import Deprecated.Connes.ATCutMassFit.Smoother
 import Deprecated.Connes.SkewSwing
 import Connes.DoubleGames
+import Deprecated.Connes.FluxFit.Final
 
 /-! The signed weighted section, the 44-bit channel estimate, and the tighter
 two-channel schedules give one common bound for the explicitly tabulated games. -/

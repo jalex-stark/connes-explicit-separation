@@ -1,5 +1,7 @@
 import Connes.Phase3Gap.PointDelta
 import Connes.Phase3Gap.FoldRows
+import Deprecated.Connes.Phase3Gap.FastFoldLinks
+import Deprecated.Connes.SixGate
 
 /-! Recover the four base unitaries with their true motion charges.
 The order-three and rotation tests do not need a substitution. -/

@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.CompassTransfer
+import Deprecated.Connes.Phase3Obstruction.AtlasRate
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.CompassTransfer` that no main theorem uses. -/
 

@@ -1,6 +1,8 @@
 import Connes.Phase3Wing.VeinBound
 import Deprecated.Connes.Phase3Wing.CleanReturn
 import Deprecated.Connes.Phase3Wing.NestResult
+import Deprecated.Connes.Phase3Wing.CleanFinish
+import Deprecated.Connes.Phase3Wing.TrussStripe
 
 /-! Declarations formerly in `Connes.Phase3Wing.VeinBound` that no main theorem uses. -/
 

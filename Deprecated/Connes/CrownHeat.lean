@@ -1,5 +1,6 @@
 import Connes.CrownHeat
 import Deprecated.Connes.RootSOS.Heat
+import Deprecated.Connes.CrownWeak
 
 /-! Declarations formerly in `Connes.CrownHeat` that no main theorem uses. -/
 

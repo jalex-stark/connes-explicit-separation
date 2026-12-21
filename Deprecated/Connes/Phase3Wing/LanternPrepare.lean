@@ -1,4 +1,5 @@
 import Connes.Phase3Wing.LanternPrepare
+import Deprecated.Connes.Phase3Small.GrainGauge
 
 /-! Declarations formerly in `Connes.Phase3Wing.LanternPrepare` that no main theorem uses. -/
 

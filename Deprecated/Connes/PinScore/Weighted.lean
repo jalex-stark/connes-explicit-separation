@@ -1,4 +1,6 @@
 import Connes.PinScore.Weighted
+import Deprecated.Connes.BinaryScore.Penalty
+import Deprecated.Connes.EventScore.Setup
 
 /-! Declarations formerly in `Connes.PinScore.Weighted` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.ModelInvoice
+import Deprecated.Connes.Phase3Obstruction.ModelArcs
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ModelInvoice` that no main theorem uses. -/
 

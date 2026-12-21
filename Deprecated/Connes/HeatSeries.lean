@@ -1,4 +1,5 @@
 import Connes.HeatSeries
+import Deprecated.Connes.ThermalPotential
 
 /-! Declarations formerly in `Connes.HeatSeries` that no main theorem uses. -/
 

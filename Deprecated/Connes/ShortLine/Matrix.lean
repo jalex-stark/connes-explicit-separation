@@ -1,5 +1,6 @@
 import Connes.ShortLine.Matrix
 import Deprecated.Connes.ShortLine.Residual
+import Deprecated.Connes.ShortPole.Polar
 
 /-! Declarations formerly in `Connes.ShortLine.Matrix` that no main theorem uses. -/
 

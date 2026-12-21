@@ -1,4 +1,5 @@
 import Connes.Lines.Test
+import Deprecated.Connes.Lines.Interface
 
 /-! Declarations formerly in `Connes.Lines.Test` that no main theorem uses. -/
 

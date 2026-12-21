@@ -1,4 +1,6 @@
 import Connes.Phase3Small.Schedule
+import Deprecated.Connes.Phase3Small.Rich
+import Deprecated.Connes.Phase3Small.Original
 
 /-! Declarations formerly in `Connes.Phase3Small.Schedule` that no main theorem uses. -/
 

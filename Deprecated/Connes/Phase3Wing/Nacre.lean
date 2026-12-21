@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.Nacre
 import Deprecated.Connes.Phase3Wing.Harp
+import Deprecated.Connes.Phase3Wing.NacreCheck
 
 /-! Declarations formerly in `Connes.Phase3Wing.Nacre` that no main theorem uses. -/
 

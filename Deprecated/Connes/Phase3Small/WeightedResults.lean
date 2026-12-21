@@ -1,4 +1,13 @@
 import Connes.Phase3Small.WeightedResults
+import Deprecated.Connes.Phase3Small.BendClosed
+import Deprecated.Connes.Phase3Small.KnotClosed
+import Deprecated.Connes.Phase3Small.FoilClosed
+import Deprecated.Connes.Phase3Small.CordClosed
+import Deprecated.Connes.Phase3Small.HalfClosed
+import Deprecated.Connes.Phase3Small.ReedClosed
+import Deprecated.Connes.Phase3Small.Basis
+import Deprecated.Connes.SaberSmall
+import Deprecated.Connes.ShardGame
 
 /-! Declarations formerly in `Connes.Phase3Small.WeightedResults` that no main theorem uses. -/
 

@@ -1,5 +1,25 @@
 import Deprecated.Connes.CarryCharge
 import Connes.HingeGames
+import Deprecated.Connes.PullFit.FourBudget
+import Deprecated.Connes.SignWalk.Main
+import Deprecated.Connes.RaceMatch.Mixing
+import Deprecated.Connes.JointTest.Seed
+import Deprecated.Connes.HighStart.Path
+import Deprecated.Connes.WireSound
+import Deprecated.Connes.FreshGap.Retrieval
+import Deprecated.Connes.ClipMeet
+import Deprecated.Connes.DuoEncode
+import Deprecated.Connes.DuoData
+import Deprecated.Connes.Cove57Links
+import Deprecated.Connes.WirePerfect
+import Deprecated.Connes.Sync.Raw
+import Deprecated.Connes.Cove57Perfect
+import Deprecated.Connes.WideStripe
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
+import Deprecated.Connes.MuxMain
+import Deprecated.Connes.Binary.Main
 
 /-! The initial spectral projection can start with two fewer displacement bits.
 The first recut runs at 100 and hands four remaining recuts to the schedule at 104. -/

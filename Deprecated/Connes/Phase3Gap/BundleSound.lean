@@ -1,4 +1,6 @@
 import Connes.Phase3Gap.BundleSound
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.Phase3Gap.Payload
 
 /-! Declarations formerly in `Connes.Phase3Gap.BundleSound` that no main theorem uses. -/
 

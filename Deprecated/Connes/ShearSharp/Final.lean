@@ -1,4 +1,5 @@
 import Connes.ShearSharp.Final
+import Deprecated.Connes.RootSOS.HeatBridge
 
 /-! Declarations formerly in `Connes.ShearSharp.Final` that no main theorem uses. -/
 

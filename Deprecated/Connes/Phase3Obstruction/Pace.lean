@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.Firm
+import Deprecated.Connes.Phase3Obstruction.Travel
 
 /-!
 Retune the weighted path for a 165-bit target. The estimates are the

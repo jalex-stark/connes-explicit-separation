@@ -1,5 +1,6 @@
 import Connes.Phase3Small.FlintWeighted
 import Deprecated.Connes.Phase3Small.FlintClosed
+import Deprecated.Connes.Phase3Small.Basis
 
 /-! Declarations formerly in `Connes.Phase3Small.FlintWeighted` that no main theorem uses. -/
 

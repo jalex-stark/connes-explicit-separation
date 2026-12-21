@@ -1,4 +1,5 @@
 import Connes.ShortPole.Polar
+import Deprecated.Connes.QuickMatch.Pooled
 
 /-! Declarations formerly in `Connes.ShortPole.Polar` that no main theorem uses. -/
 

@@ -1,5 +1,7 @@
 import Deprecated.Connes.Phase3Small.ExactLoss
 import Connes.Phase3Small.Restore
+import Deprecated.Connes.Phase3Small.Rich
+import Deprecated.Connes.Phase3Small.Original
 
 /-! From the original and compressed three-question rules to the old
 payload trial, using all the whole sign transfers and the exact factor

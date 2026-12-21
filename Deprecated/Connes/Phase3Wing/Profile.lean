@@ -1,4 +1,5 @@
 import Connes.Phase3Gap.PricesL2
+import Deprecated.Connes.Phase3Gap.Chord
 
 /-! Carry the individual budgets through the signed substitutions. -/
 namespace MIPStar.Connes.Phase3Wing.Profile

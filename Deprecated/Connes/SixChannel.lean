@@ -1,5 +1,6 @@
 import Connes.SixChannel
 import Deprecated.Connes.CrownReach
+import Deprecated.Connes.SixGap.Final
 
 /-! Declarations formerly in `Connes.SixChannel` that no main theorem uses. -/
 

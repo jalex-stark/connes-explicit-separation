@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.SteepTilt
+import Deprecated.Connes.Phase3Obstruction.CenterOrbit
 
 /-! Use the links of SkewLink, AngleMean, FlexLines and OrientedLines
 with a 129/128 factor. This gives up some additive precision in exchange

@@ -1,5 +1,7 @@
 import Connes.Phase3Gap.DeskGame
 import Deprecated.Connes.Phase3Gap.DeskBound
+import Deprecated.Connes.SaberSmall
+import Deprecated.Connes.ShardGame
 
 /-! Declarations formerly in `Connes.Phase3Gap.DeskGame` that no main theorem uses. -/
 

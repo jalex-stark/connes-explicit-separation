@@ -1,6 +1,8 @@
 import Connes.DuoRules
 import Deprecated.Connes.MuxMeasure
 import Deprecated.Connes.MuxFourier
+import Deprecated.Connes.CrownWitness
+import Deprecated.Connes.SquareBoard
 
 /-! Declarations formerly in `Connes.DuoRules` that no main theorem uses. -/
 

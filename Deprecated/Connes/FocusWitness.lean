@@ -1,5 +1,6 @@
 import Connes.FocusWitness
 import Deprecated.Connes.CrownWitness
+import Deprecated.Connes.FocusLinks
 
 /-! Declarations formerly in `Connes.FocusWitness` that no main theorem uses. -/
 

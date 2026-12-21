@@ -1,4 +1,5 @@
 import Connes.TritViews
+import Deprecated.Connes.TritGame
 
 /-! Declarations formerly in `Connes.TritViews` that no main theorem uses. -/
 

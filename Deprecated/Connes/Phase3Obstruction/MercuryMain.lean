@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.MercuryMain
+import Deprecated.Connes.Phase3Obstruction.MercurySmooth
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.MercuryMain` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Block.Expectation
+import Deprecated.Connes.AltStatement
 
 /-! Declarations formerly in `Connes.Block.Expectation` that no main theorem uses. -/
 

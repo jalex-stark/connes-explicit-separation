@@ -1,4 +1,6 @@
 import Connes.Phase3Gap.Cyclic
+import Deprecated.Connes.CrownCycle
+import Deprecated.Connes.CrownModel
 
 /-! Declarations formerly in `Connes.Phase3Gap.Cyclic` that no main theorem uses. -/
 

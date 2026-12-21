@@ -1,4 +1,5 @@
 import Connes.Cross.Level
+import Deprecated.Connes.Cross.Edges
 
 /-! Declarations formerly in `Connes.Cross.Level` that no main theorem uses. -/
 

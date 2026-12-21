@@ -1,4 +1,5 @@
 import Connes.Phase3Small.TiltCompare
+import Deprecated.Connes.Phase3Small.SpurBound
 
 /-! Declarations formerly in `Connes.Phase3Small.TiltCompare` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Ease.Pad
+import Deprecated.Connes.Move.Main
 
 /-! Declarations formerly in `Connes.Ease.Pad` that no main theorem uses. -/
 

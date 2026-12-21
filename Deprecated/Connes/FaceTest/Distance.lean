@@ -1,5 +1,6 @@
 import Connes.FaceTest.Distance
 import Deprecated.Connes.Permit.Allowance
+import Deprecated.Connes.RootCover.Variance
 
 /-! Declarations formerly in `Connes.FaceTest.Distance` that no main theorem uses. -/
 

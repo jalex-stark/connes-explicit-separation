@@ -1,5 +1,6 @@
 import Deprecated.Connes.Phase3Obstruction.SteepMain
 import Connes.Phase3Obstruction.TangentAxis
+import Deprecated.Connes.Phase3Obstruction.Exchange
 
 /-!
 Transport the quadratic grid inequalities directly on the two

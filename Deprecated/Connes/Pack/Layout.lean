@@ -1,4 +1,5 @@
 import Connes.Pack.Layout
+import Deprecated.Connes.WireGame
 
 /-! Declarations formerly in `Connes.Pack.Layout` that no main theorem uses. -/
 

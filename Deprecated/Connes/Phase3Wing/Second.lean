@@ -2,6 +2,7 @@ import Deprecated.Connes.Phase3Wing.Skip
 import Deprecated.Connes.Phase3Wing.Plate
 import Connes.BlockWing.SpanData
 import Connes.Taper.Combine
+import Deprecated.Connes.Twine.Pins
 
 /-! The two last missing anticommutators follow from the initial layer,
 with one directly paid shared sign. Directions follow BlockWing.Span,

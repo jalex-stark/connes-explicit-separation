@@ -1,5 +1,7 @@
 import Connes.Phase3Small.DriftCuts
 import Deprecated.Connes.Phase3Small.TideGames
+import Deprecated.Connes.Phase3Gap.TightForces
+import Deprecated.Connes.Phase3Weft.Scoring
 
 /-! Declarations formerly in `Connes.Phase3Small.DriftCuts` that no main theorem uses. -/
 

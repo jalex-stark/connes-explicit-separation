@@ -1,6 +1,8 @@
 import Deprecated.Connes.Phase3Gap.TightTurn
 import Connes.SaberSeal
 import Connes.Weft.Equal
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.Sail.Pulse
 
 /-! Reuse the sequential Kraus strategy and its exact dilation from
 Weft.Derive. For a moved question, exchanging the two readouts costs

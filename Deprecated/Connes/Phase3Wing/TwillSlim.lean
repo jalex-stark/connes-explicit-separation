@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.TwillSlim
 import Deprecated.Connes.Phase3Gap.Slim
+import Deprecated.Connes.Phase3Gap.PointPayload
 
 /-! Declarations formerly in `Connes.Phase3Wing.TwillSlim` that no main theorem uses. -/
 

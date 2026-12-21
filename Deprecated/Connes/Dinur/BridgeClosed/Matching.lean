@@ -1,5 +1,7 @@
 import Connes.Dinur.BridgeClosed.Matching
 import Deprecated.Connes.Dinur.BridgeHybrid.Closed
+import Deprecated.Connes.Dinur.BridgeWalsh.Code
+import Deprecated.Connes.Dinur.BridgeJoin.Charge
 
 /-! Declarations formerly in `Connes.Dinur.BridgeClosed.Matching` that no main theorem uses. -/
 

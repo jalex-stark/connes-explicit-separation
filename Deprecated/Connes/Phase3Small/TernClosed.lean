@@ -1,5 +1,6 @@
 import Connes.Phase3Small.Tern
 import Deprecated.Connes.Phase3Small.TiltRead
+import Deprecated.Connes.Phase3Small.TernPayload
 
 namespace MIPStar.Connes.Phase3Small.Tern
 

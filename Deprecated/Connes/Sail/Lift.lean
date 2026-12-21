@@ -1,4 +1,6 @@
 import Connes.Sail.Lift
+import Deprecated.Connes.CrownCycle
+import Deprecated.Connes.CrownModel
 
 /-! Declarations formerly in `Connes.Sail.Lift` that no main theorem uses. -/
 

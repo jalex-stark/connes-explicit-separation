@@ -9,6 +9,7 @@ import Deprecated.Connes.CrownReady
 import Deprecated.Connes.Stack.Cutoff
 import Deprecated.Connes.TerminalRegular
 import Deprecated.Connes.ResetMain
+import Deprecated.Connes.Refine.Reconstruct
 
 /-! Declarations formerly in `Connes.Direct.Parameters` that no main theorem uses. -/
 

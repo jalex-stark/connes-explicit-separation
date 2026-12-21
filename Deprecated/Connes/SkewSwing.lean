@@ -1,6 +1,22 @@
 import Connes.SkewSwing
 import Deprecated.Connes.SkewHeat
 import Deprecated.Connes.ATCutSwing.Smoother
+import Deprecated.Connes.PullFit.FourBudget
+import Deprecated.Connes.SignWalk.Main
+import Deprecated.Connes.WireSound
+import Deprecated.Connes.ClipMeet
+import Deprecated.Connes.DuoData
+import Deprecated.Connes.DuoEncode
+import Deprecated.Connes.Cove57Links
+import Deprecated.Connes.WirePerfect
+import Deprecated.Connes.Sync.Raw
+import Deprecated.Connes.Cove57Perfect
+import Deprecated.Connes.WideStripe
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Arch.Program
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.MuxMain
+import Deprecated.Connes.Binary.Main
 
 /-! Declarations formerly in `Connes.SkewSwing` that no main theorem uses. -/
 

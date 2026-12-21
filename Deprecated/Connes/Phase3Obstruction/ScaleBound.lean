@@ -1,6 +1,7 @@
 import Connes.Phase3Obstruction.ScaleBound
 import Deprecated.Connes.Phase3Obstruction.ScaleRows
 import Deprecated.Connes.Phase3Obstruction.BendOrbit
+import Deprecated.Connes.Phase3Obstruction.TangentShade
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ScaleBound` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Phase3Gap.TightTurn
+import Deprecated.Connes.Phase3Small.Capture
 
 /-! Declarations formerly in `Connes.Phase3Gap.TightTurn` that no main theorem uses. -/
 

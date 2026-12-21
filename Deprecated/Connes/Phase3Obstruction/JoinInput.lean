@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.JoinSplit
+import Deprecated.Connes.Phase3Obstruction.SpurGain
 
 /-! Apply separate error allowances to the shear and lamp trajectories.
 The fixed lower bound for each comes from half the original budget. -/

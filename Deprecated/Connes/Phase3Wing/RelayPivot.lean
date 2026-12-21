@@ -1,4 +1,5 @@
 import Deprecated.Connes.Phase3Wing.Relay
+
 /-! Use a single isolated mirror to transport a direction from a partial
 law to a second test in the relevant sector. No other side of the proof
 uses the additional mirror. -/

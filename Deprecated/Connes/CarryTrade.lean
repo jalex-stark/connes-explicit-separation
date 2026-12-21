@@ -6,6 +6,10 @@ import Connes.Tradeoff.Single13x8
 import Connes.Tradeoff.Single14x8
 import Connes.Tradeoff.Single17x12
 import Connes.Tradeoff.SingleWing
+import Deprecated.Connes.BlockWing.SpanCheck
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.ShardRules
+import Deprecated.Connes.Fold65Links
 
 /-! Apply Carry.no to the seven separate tradeoff layouts with their own result types. -/
 namespace MIPStar.Connes.Carry

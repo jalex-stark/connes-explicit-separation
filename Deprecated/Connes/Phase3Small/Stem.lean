@@ -1,4 +1,6 @@
 import Connes.Phase3Small.Stem
+import Deprecated.Connes.Phase3Small.SprigTurn
+import Deprecated.Connes.Phase3Small.MastLoss
 
 /-! Declarations formerly in `Connes.Phase3Small.Stem` that no main theorem uses. -/
 

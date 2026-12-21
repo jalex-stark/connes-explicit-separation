@@ -1,4 +1,5 @@
 import Connes.Cross.Calc
+import Deprecated.Connes.ClipMeet
 
 /-! Declarations formerly in `Connes.Cross.Calc` that no main theorem uses. -/
 

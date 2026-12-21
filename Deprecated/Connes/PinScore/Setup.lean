@@ -1,5 +1,6 @@
 import Connes.PinScore.Setup
 import Deprecated.Connes.BinaryScore.Score
+import Deprecated.Connes.WireGame
 
 /-! Declarations formerly in `Connes.PinScore.Setup` that no main theorem uses. -/
 

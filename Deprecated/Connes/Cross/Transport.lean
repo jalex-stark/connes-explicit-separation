@@ -1,4 +1,5 @@
 import Connes.Cross.Transport
+import Deprecated.Connes.Cross.Fixed
 
 /-! Declarations formerly in `Connes.Cross.Transport` that no main theorem uses. -/
 

@@ -1,4 +1,6 @@
 import Connes.Phase3Wing.TwillMix
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.Phase3Small.Capture
 
 /-! Declarations formerly in `Connes.Phase3Wing.TwillMix` that no main theorem uses. -/
 

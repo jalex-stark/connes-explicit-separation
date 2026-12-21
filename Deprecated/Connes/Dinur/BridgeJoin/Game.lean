@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgeJoin.Game
+import Deprecated.Connes.Dinur.BridgeJoin.Charge
 
 /-! Declarations formerly in `Connes.Dinur.BridgeJoin.Game` that no main theorem uses. -/
 

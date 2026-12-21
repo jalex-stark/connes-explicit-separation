@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Corners
+import Deprecated.Connes.Phase3Small.Snap
 
 /-! Declarations formerly in `Connes.Phase3Small.Corners` that no main theorem uses. -/
 

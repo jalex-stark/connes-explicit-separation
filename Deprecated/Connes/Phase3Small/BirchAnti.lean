@@ -1,5 +1,6 @@
 import Connes.Phase3Small.BirchAnti
 import Deprecated.Connes.Phase3Small.BirchPaths
+import Deprecated.Connes.Phase3Small.SpurBound
 
 /-! Declarations formerly in `Connes.Phase3Small.BirchAnti` that no main theorem uses. -/
 

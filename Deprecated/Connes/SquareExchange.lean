@@ -1,4 +1,5 @@
 import Connes.SquareExchange
+import Deprecated.Connes.SquareBoard
 
 /-! Declarations formerly in `Connes.SquareExchange` that no main theorem uses. -/
 

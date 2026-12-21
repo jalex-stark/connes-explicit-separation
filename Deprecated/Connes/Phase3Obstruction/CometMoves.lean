@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.CometMoves
+import Deprecated.Connes.Phase3Obstruction.MercuryMain
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.CometMoves` that no main theorem uses. -/
 

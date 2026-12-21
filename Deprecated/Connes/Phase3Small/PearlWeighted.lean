@@ -1,5 +1,6 @@
 import Connes.Phase3Small.PearlWeighted
 import Deprecated.Connes.Phase3Small.PearlClosed
+import Deprecated.Connes.Phase3Small.Basis
 
 /-! Declarations formerly in `Connes.Phase3Small.PearlWeighted` that no main theorem uses. -/
 

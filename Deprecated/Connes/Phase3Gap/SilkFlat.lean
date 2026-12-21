@@ -3,6 +3,7 @@ import Deprecated.Connes.Phase3Gap.MapleGame
 import Deprecated.Connes.Phase3Gap.CedarGame
 import Deprecated.Connes.Phase3Gap.FirGame
 import Deprecated.Connes.Phase3Gap.SpruceGame
+import Deprecated.Connes.Phase3Wing.HeddleScore
 
 /-! Declarations formerly in `Connes.Phase3Gap.SilkFlat` that no main theorem uses. -/
 

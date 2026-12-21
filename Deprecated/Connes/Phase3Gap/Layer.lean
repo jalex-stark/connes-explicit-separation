@@ -1,6 +1,8 @@
 import Connes.Phase3Gap.Layer
 import Deprecated.Connes.Phase3Gap.Parity
 import Deprecated.Connes.Phase3Small.FastLift
+import Deprecated.Connes.BlockWing.Stage
+import Deprecated.Connes.Prism.Sound
 
 /-! Declarations formerly in `Connes.Phase3Gap.Layer` that no main theorem uses. -/
 

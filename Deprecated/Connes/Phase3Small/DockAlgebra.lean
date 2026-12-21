@@ -1,4 +1,5 @@
 import Connes.Phase3Small.DockAlgebra
+import Deprecated.Connes.Phase3Small.Dock
 
 /-! Declarations formerly in `Connes.Phase3Small.DockAlgebra` that no main theorem uses. -/
 

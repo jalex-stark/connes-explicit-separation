@@ -1,5 +1,7 @@
 import Connes.Phase3Small.Gull
 import Deprecated.Connes.Phase3Small.SpurRead
+import Deprecated.Connes.Phase3Small.SpurBound
+import Deprecated.Connes.Phase3Small.GullPayload
 
 namespace MIPStar.Connes.Phase3Small.Gull
 

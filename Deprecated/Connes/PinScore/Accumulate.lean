@@ -1,5 +1,6 @@
 import Connes.PinScore.Rows
 import Deprecated.Connes.PinScore.Book
+import Deprecated.Connes.Twine.ShortData
 
 /-! Every row has at least one tag, so a primary loss is always covered. -/
 namespace MIPStar.Connes.PinScore

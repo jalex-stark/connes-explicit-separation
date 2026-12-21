@@ -1,4 +1,5 @@
 import Connes.ShortBand.Global
+import Deprecated.Connes.ShortBand.Mass
 
 /-! Declarations formerly in `Connes.ShortBand.Global` that no main theorem uses. -/
 

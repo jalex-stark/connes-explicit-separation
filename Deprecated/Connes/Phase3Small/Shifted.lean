@@ -1,6 +1,7 @@
 import Connes.Phase3Small.RelayCode
 import Deprecated.Connes.Phase3Small.Switched
 import Deprecated.Connes.Phase3Small.PeakLift
+import Deprecated.Connes.Phase3Small.Relay
 
 namespace MIPStar.Connes.Phase3Small.SwitchRow
 open Square Crown

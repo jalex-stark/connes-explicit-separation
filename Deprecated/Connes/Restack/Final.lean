@@ -1,4 +1,8 @@
 import Connes.Restack.Final
+import Deprecated.Connes.CrownReady
+import Deprecated.Connes.Twins.Normalize
+import Deprecated.Connes.Twins.Blocks
+import Deprecated.Connes.Twins.Change
 
 /-! Declarations formerly in `Connes.Restack.Final` that no main theorem uses. -/
 

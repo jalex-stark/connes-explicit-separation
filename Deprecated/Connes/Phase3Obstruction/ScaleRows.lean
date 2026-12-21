@@ -1,5 +1,6 @@
 import Deprecated.Connes.Phase3Obstruction.ScaleGap
 import Connes.SkewShears
+import Deprecated.Connes.HeatMove
 
 /-! Keep the unequal pointwise tolerances in the six triangles of
 SkewShears. Derive the two centralities in row 3 separately by the

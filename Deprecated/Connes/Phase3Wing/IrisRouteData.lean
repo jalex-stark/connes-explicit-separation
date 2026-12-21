@@ -1,5 +1,9 @@
 import Connes.Phase3Wing.IrisRouteData
 import Deprecated.Connes.Phase3Wing.IrisCheck
+import Deprecated.Connes.DuoEncode
+import Deprecated.Connes.WideStripe
+import Deprecated.Connes.MuxMain
+import Deprecated.Connes.Binary.Main
 
 /-! Declarations formerly in `Connes.Phase3Wing.IrisRouteData` that no main theorem uses. -/
 

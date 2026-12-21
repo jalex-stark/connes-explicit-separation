@@ -1,6 +1,7 @@
 import Connes.Phase3Gap.DrakeGame
 import Deprecated.Connes.Phase3Wing.TwillBundle
 import Deprecated.Connes.Phase3Gap.WovenGame
+import Deprecated.Connes.Phase3Gap.Skiff
 
 /-! Declarations formerly in `Connes.Phase3Gap.DrakeGame` that no main theorem uses. -/
 

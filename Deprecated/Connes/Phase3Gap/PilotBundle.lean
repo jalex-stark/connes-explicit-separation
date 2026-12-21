@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.PilotBundle
 import Deprecated.Connes.Phase3Wing.HeddleBundle
+import Deprecated.Connes.Phase3Wing.RayTransport
 
 /-! Declarations formerly in `Connes.Phase3Gap.PilotBundle` that no main theorem uses. -/
 

@@ -1,4 +1,7 @@
 import Connes.CommonCut.Route
+import Deprecated.Connes.UnitBill.Launch
+import Deprecated.Connes.Permit.Allowance
+import Deprecated.Connes.Wide.Schedule
 
 /-! Declarations formerly in `Connes.CommonCut.Route` that no main theorem uses. -/
 

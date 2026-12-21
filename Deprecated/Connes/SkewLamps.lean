@@ -1,4 +1,6 @@
 import Connes.SkewLamps
+import Deprecated.Connes.FiveSharp.Final
+import Deprecated.Connes.SixGap.Powers
 
 /-! Declarations formerly in `Connes.SkewLamps` that no main theorem uses. -/
 

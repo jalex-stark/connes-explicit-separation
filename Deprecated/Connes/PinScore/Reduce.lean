@@ -1,6 +1,8 @@
 import Connes.PinScore.Reduce
 import Deprecated.Connes.PinScore.Setup
 import Deprecated.Connes.PinScore.Reverse
+import Deprecated.Connes.SyncScore.Setup
+import Deprecated.Connes.BinaryScore.Penalty
 
 /-! Declarations formerly in `Connes.PinScore.Reduce` that no main theorem uses. -/
 

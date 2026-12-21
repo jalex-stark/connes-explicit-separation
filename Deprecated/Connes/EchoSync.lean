@@ -1,6 +1,9 @@
 import Connes.EchoSync
 import Deprecated.Connes.Taper.LineCheck
 import Deprecated.Connes.Twine.ShortCheck
+import Deprecated.Connes.EchoClip
+import Deprecated.Connes.SyncScore.Strong
+import Deprecated.Connes.ThinRepeat.Commuting
 
 /-! Declarations formerly in `Connes.EchoSync` that no main theorem uses. -/
 

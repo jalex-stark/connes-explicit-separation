@@ -1,6 +1,7 @@
 import Connes.Weighted.AdaptiveCorner
 import Deprecated.Connes.Weighted.Advance
 import Deprecated.Connes.Weighted.Repeat
+import Deprecated.Connes.Cut.Round
 
 /-! Declarations formerly in `Connes.Weighted.AdaptiveCorner` that no main theorem uses. -/
 

@@ -1,4 +1,7 @@
 import Connes.Arch.Read
+import Deprecated.Connes.SquarePrecision
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
 
 /-! Tighten the 36 block identities in Narrow.Lamp. A uniform error on three
 diagonal blocks costs at most 7/4 times the error on each block. We retain

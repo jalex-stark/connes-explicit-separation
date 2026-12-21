@@ -1,4 +1,5 @@
 import Connes.Dinur.CutoffPenalty
+import Deprecated.Connes.Dinur.CutoffSlope
 
 /-! Declarations formerly in `Connes.Dinur.CutoffPenalty` that no main theorem uses. -/
 

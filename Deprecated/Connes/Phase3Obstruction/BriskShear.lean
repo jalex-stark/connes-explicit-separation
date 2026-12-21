@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.BriskFees
+import Deprecated.Connes.Phase3Obstruction.SharpPace
 
 /-! Specialize the weighted two-step estimate to the shear channel. -/
 namespace MIPStar.Connes.Phase3Obstruction.Brisk.Shear

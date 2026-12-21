@@ -1,4 +1,5 @@
 import Connes.TallGap.Amount
+import Deprecated.Connes.TallGap.Control
 
 /-! Declarations formerly in `Connes.TallGap.Amount` that no main theorem uses. -/
 

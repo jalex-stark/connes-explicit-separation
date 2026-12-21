@@ -1,4 +1,5 @@
 import Connes.Sync.Four
+import Deprecated.Connes.SquareGame
 
 /-! Declarations formerly in `Connes.Sync.Four` that no main theorem uses. -/
 

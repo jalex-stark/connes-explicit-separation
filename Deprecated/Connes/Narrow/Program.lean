@@ -1,4 +1,6 @@
 import Connes.Narrow.Program
+import Deprecated.Connes.CrownCycle
+import Deprecated.Connes.CrownModel
 
 /-! Declarations formerly in `Connes.Narrow.Program` that no main theorem uses. -/
 

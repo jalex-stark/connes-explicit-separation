@@ -4,6 +4,7 @@ import Deprecated.Connes.Phase3Gap.ElmGame
 import Deprecated.Connes.Phase3Gap.OakGame
 import Deprecated.Connes.Phase3Gap.AspenGame
 import Deprecated.Connes.Phase3Gap.AshGame
+import Deprecated.Connes.Phase3Wing.HeddleScore
 
 /-! Declarations formerly in `Connes.Phase3Gap.SilkSlim` that no main theorem uses. -/
 

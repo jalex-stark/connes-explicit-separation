@@ -1,4 +1,5 @@
 import Connes.ShardRules
+import Deprecated.Connes.DuoRules
 
 /-! Declarations formerly in `Connes.ShardRules` that no main theorem uses. -/
 

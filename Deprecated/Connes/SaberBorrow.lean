@@ -1,5 +1,10 @@
 import Connes.SaberBorrow
 import Deprecated.Connes.SaberTiles
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.DuoEncode
+import Deprecated.Connes.DuoData
+import Deprecated.Connes.WideStripe
+import Deprecated.Connes.Sail.Pulse
 
 /-! Declarations formerly in `Connes.SaberBorrow` that no main theorem uses. -/
 

@@ -1,4 +1,9 @@
 import Connes.Phase3Gap.FlintBinary
+import Deprecated.Connes.Phase3Wing.Nacre
+import Deprecated.Connes.PinScore.Honest
+import Deprecated.Connes.EchoClip
+import Deprecated.Connes.SyncScore.Strong
+import Deprecated.Connes.ThinRepeat.Commuting
 
 /-! Declarations formerly in `Connes.Phase3Gap.FlintBinary` that no main theorem uses. -/
 

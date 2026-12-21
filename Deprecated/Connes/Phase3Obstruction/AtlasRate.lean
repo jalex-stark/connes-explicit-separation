@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.AtlasRate
+import Deprecated.Connes.Phase3Obstruction.AtlasPanel
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.AtlasRate` that no main theorem uses. -/
 

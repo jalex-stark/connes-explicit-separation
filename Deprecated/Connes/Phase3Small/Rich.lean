@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Rich
+import Deprecated.Connes.Phase3Small.Capture
 
 /-! Declarations formerly in `Connes.Phase3Small.Rich` that no main theorem uses. -/
 

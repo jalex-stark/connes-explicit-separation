@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.Parity
 import Deprecated.Connes.SquarePrecision
+import Deprecated.Connes.MuxMeasure
 
 /-! Declarations formerly in `Connes.Phase3Gap.Parity` that no main theorem uses. -/
 

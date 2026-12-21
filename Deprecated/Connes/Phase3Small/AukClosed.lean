@@ -1,4 +1,8 @@
 import Connes.Phase3Small.AukClosed
+import Deprecated.Connes.Phase3Small.TiltRead
+import Deprecated.Connes.Phase3Small.FeatherRead
+import Deprecated.Connes.Phase3Small.Fletch
+import Deprecated.Connes.Phase3Small.AukPayload
 
 /-! Declarations formerly in `Connes.Phase3Small.AukClosed` that no main theorem uses. -/
 

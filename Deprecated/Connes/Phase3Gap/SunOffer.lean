@@ -1,6 +1,8 @@
 import Connes.Phase3Gap.SunOffer
 import Deprecated.Connes.Phase3Gap.DeskGame
 import Deprecated.Connes.Phase3Small.SpurBound
+import Deprecated.Connes.Phase3Wing.GlazeOffer
+import Deprecated.Connes.Phase3Wing.RayTransport
 
 /-! Declarations formerly in `Connes.Phase3Gap.SunOffer` that no main theorem uses. -/
 

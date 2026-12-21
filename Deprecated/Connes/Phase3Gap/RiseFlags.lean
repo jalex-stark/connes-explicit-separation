@@ -1,5 +1,8 @@
 import Connes.Phase3Gap.Fare
 import Connes.Phase3Gap.RushBraid
+import Deprecated.Connes.FocusWitness
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Arch.Program
 
 /-! Reuse the signed reductions with the sum of the actual generator
 costs on each conjugating word. All subsequent bounds are kernel checked. -/

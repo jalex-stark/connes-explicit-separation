@@ -1,4 +1,7 @@
 import Connes.CarryShift
+import Deprecated.Connes.SixGap.Powers
+import Deprecated.Connes.Weighted.Moves
+import Deprecated.Connes.FiveSharp.WeightedPowers
 
 /-! Declarations formerly in `Connes.CarryShift` that no main theorem uses. -/
 

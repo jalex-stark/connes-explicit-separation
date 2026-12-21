@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.OrientedResidual
+import Deprecated.Connes.Phase3Obstruction.AngleMean
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.OrientedResidual` that no main theorem uses. -/
 

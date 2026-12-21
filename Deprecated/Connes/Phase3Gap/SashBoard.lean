@@ -1,6 +1,9 @@
 import Connes.Phase3Gap.BranchCodec
 import Connes.Phase3Gap.BranchBits
 import Deprecated.Connes.Phase3Small.Fletch
+import Deprecated.Connes.Phase3Gap.PointForce
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.Phase3Gap.Payload
 
 /-! A retained row may also report only its first sign on one branch.
 The second sign must be represented by another row on a fixed column. -/

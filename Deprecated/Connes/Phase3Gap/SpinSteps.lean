@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.SpinSteps
 import Deprecated.Connes.Phase3Gap.Spin
+import Deprecated.Connes.Phase3Gap.Chord
 
 /-! Declarations formerly in `Connes.Phase3Gap.SpinSteps` that no main theorem uses. -/
 

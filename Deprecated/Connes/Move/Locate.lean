@@ -1,4 +1,6 @@
 import Connes.Move.Locate
+import Deprecated.Connes.Move.Scale
+import Deprecated.Connes.Block.Corners
 
 /-! Declarations formerly in `Connes.Move.Locate` that no main theorem uses. -/
 

@@ -2,6 +2,8 @@ import Connes.SixBalanced
 import Deprecated.Connes.SixGate
 import Deprecated.Connes.Accel.Six
 import Deprecated.Connes.Ease.Main
+import Deprecated.Connes.FineCut.Reconstruct
+import Deprecated.Connes.Accel.Sharp
 
 /-! Declarations formerly in `Connes.SixBalanced` that no main theorem uses. -/
 

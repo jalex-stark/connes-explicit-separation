@@ -1,5 +1,6 @@
 import Connes.Phase3Small.TwigOffer
 import Deprecated.Connes.Phase3Small.TwigGame
+import Deprecated.Connes.Phase3Small.CanopyGame
 
 /-! Declarations formerly in `Connes.Phase3Small.TwigOffer` that no main theorem uses. -/
 

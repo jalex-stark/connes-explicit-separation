@@ -1,4 +1,5 @@
 import Connes.Lines.Pool
+import Deprecated.Connes.Lines.Witness
 
 /-! Declarations formerly in `Connes.Lines.Pool` that no main theorem uses. -/
 

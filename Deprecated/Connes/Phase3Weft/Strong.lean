@@ -1,4 +1,6 @@
 import Connes.Phase3Weft.Strong
+import Deprecated.Connes.Phase3Gap.TightForces
+import Deprecated.Connes.Phase3Weft.Scoring
 
 /-! Declarations formerly in `Connes.Phase3Weft.Strong` that no main theorem uses. -/
 

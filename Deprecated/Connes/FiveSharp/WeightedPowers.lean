@@ -1,4 +1,5 @@
 import Connes.FiveSharp.WeightedPowers
+import Deprecated.Connes.CrownWeak
 
 /-! Declarations formerly in `Connes.FiveSharp.WeightedPowers` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Fold65Paths
+import Deprecated.Connes.SquarePath
 
 /-! Declarations formerly in `Connes.Fold65Paths` that no main theorem uses. -/
 

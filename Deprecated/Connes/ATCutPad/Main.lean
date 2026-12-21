@@ -1,5 +1,8 @@
 import Connes.ATCutPad.Main
 import Deprecated.Connes.ATCutPad.Shift
+import Deprecated.Connes.Inset.Estimate
+import Deprecated.Connes.Accel.Sharp
+import Deprecated.Connes.SixGate
 
 /-! Declarations formerly in `Connes.ATCutPad.Main` that no main theorem uses. -/
 

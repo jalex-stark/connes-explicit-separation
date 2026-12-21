@@ -1,4 +1,5 @@
 import Connes.Phase3Gap.FastFoldPaths
+import Deprecated.Connes.FocusWitness
 
 /-! Declarations formerly in `Connes.Phase3Gap.FastFoldPaths` that no main theorem uses. -/
 

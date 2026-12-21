@@ -1,5 +1,6 @@
 import Connes.Dinur.BridgePath.Family
 import Deprecated.Connes.Dinur.BridgePath.Binary
+import Deprecated.Connes.Dinur.Inspection
 
 /-! Declarations formerly in `Connes.Dinur.BridgePath.Family` that no main theorem uses. -/
 

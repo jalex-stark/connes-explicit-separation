@@ -1,4 +1,5 @@
 import Connes.Dinur.SecantTransfer
+import Deprecated.Connes.Dinur.DirectCost
 
 /-! Declarations formerly in `Connes.Dinur.SecantTransfer` that no main theorem uses. -/
 

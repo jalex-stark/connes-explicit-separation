@@ -1,4 +1,5 @@
 import Connes.Phase3Wing.LanternBudget
+import Deprecated.Connes.Phase3Wing.LanternTurn
 
 /-! Declarations formerly in `Connes.Phase3Wing.LanternBudget` that no main theorem uses. -/
 

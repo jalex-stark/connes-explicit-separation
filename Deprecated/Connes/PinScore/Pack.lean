@@ -1,4 +1,6 @@
 import Connes.PinScore.Pack
+import Deprecated.Connes.PinScore.Board
+import Deprecated.Connes.PinScore.Count
 
 /-! Declarations formerly in `Connes.PinScore.Pack` that no main theorem uses. -/
 

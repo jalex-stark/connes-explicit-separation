@@ -1,5 +1,15 @@
 import Connes.Phase3Gap.PilotRay
 import Deprecated.Connes.Phase3Small.TwigOffer
+import Deprecated.Connes.Phase3Small.KestrelBill
+import Deprecated.Connes.Phase3Small.StemGame
+import Deprecated.Connes.Phase3Wing.GlazeOffer
+import Deprecated.Connes.Phase3Wing.RayTransport
+import Deprecated.Connes.Phase3Small.FinchPayload
+import Deprecated.Connes.Phase3Small.PipitPayload
+import Deprecated.Connes.Phase3Small.RookPayload
+import Deprecated.Connes.Phase3Small.GullPayload
+import Deprecated.Connes.Phase3Small.TernPayload
+import Deprecated.Connes.Phase3Small.WrenPayload
 
 /-! Declarations formerly in `Connes.Phase3Gap.PilotRay` that no main theorem uses. -/
 

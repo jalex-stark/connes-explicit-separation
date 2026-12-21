@@ -1,4 +1,6 @@
 import Connes.Phase3Obstruction.HaloAverage
+import Deprecated.Connes.Phase3Obstruction.FareReach
+import Deprecated.Connes.Phase3Obstruction.LensFinish
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.HaloAverage` that no main theorem uses. -/
 

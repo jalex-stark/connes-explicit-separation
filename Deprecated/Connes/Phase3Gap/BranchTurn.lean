@@ -1,4 +1,6 @@
 import Connes.Phase3Gap.BranchBits
+import Deprecated.Connes.Phase3Gap.PointForce
+import Deprecated.Connes.Phase3Small.Feather
 
 /-! Use an unchanged column for the second mirror and the three labels
 of the moved column to see one corner of the commutator. -/

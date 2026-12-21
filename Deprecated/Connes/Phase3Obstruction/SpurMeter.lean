@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.SpurMeter
+import Deprecated.Connes.Phase3Obstruction.CapeShade
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.SpurMeter` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.ATCutPad.Pad
+import Deprecated.Connes.Move.Main
 
 /-! Declarations formerly in `Connes.ATCutPad.Pad` that no main theorem uses. -/
 

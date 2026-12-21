@@ -1,4 +1,7 @@
 import Connes.Pack.Blend
+import Deprecated.Connes.Pack.Game
+import Deprecated.Connes.WirePerfect
+import Deprecated.Connes.Sync.Raw
 
 /-! Declarations formerly in `Connes.Pack.Blend` that no main theorem uses. -/
 

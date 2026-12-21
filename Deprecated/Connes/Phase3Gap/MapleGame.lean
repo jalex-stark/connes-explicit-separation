@@ -1,6 +1,7 @@
 import Connes.Phase3Gap.MapleGame
 import Deprecated.Connes.Phase3Gap.Radius
 import Deprecated.Connes.Phase3Obstruction.QuadResult
+import Deprecated.Connes.Phase3Gap.Slim
 
 /-! Declarations formerly in `Connes.Phase3Gap.MapleGame` that no main theorem uses. -/
 

@@ -1,4 +1,7 @@
 import Connes.LiftCut.Embed
+import Deprecated.Connes.Spare.Channel
+import Deprecated.Connes.Direct.Regular
+import Deprecated.Connes.HalfStack.Dimension
 
 /-! Declarations formerly in `Connes.LiftCut.Embed` that no main theorem uses. -/
 

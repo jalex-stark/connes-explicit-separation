@@ -2,6 +2,12 @@ import Connes.JointTest.Select
 import Deprecated.Connes.CommonCut.Excess
 import Deprecated.Connes.FaceTest.Distance
 import Deprecated.Connes.CommonCut.Reserve
+import Deprecated.Connes.Refine.Reconstruct
+import Deprecated.Connes.TallGap.Amount
+import Deprecated.Connes.ThermalReady
+import Deprecated.Connes.TightCharge.Allowance
+import Deprecated.Connes.HalfStack.Dimension
+import Deprecated.Connes.ResetMain
 
 /-! Declarations formerly in `Connes.JointTest.Select` that no main theorem uses. -/
 

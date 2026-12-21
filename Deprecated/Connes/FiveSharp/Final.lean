@@ -1,4 +1,5 @@
 import Connes.FiveSharp.Final
+import Deprecated.Connes.CrownWeak
 
 /-! Declarations formerly in `Connes.FiveSharp.Final` that no main theorem uses. -/
 

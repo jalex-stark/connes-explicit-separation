@@ -1,5 +1,6 @@
 import Connes.Phase3Small.TideBasics
 import Deprecated.Connes.Phase3Small.CoastCost
+import Deprecated.Connes.FocusPair
 
 /-! Declarations formerly in `Connes.Phase3Small.TideBasics` that no main theorem uses. -/
 

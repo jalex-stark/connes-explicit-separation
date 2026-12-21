@@ -1,6 +1,7 @@
 import Deprecated.Connes.Phase3Wing.Layer
 import Connes.Prism.Shift
 import Connes.Phase3Wing.Center
+import Deprecated.Connes.EnergyBlocks
 
 /-! A common price for comparisons of both activation groups, with
 each comparison proved from the original rectangular measurements. -/

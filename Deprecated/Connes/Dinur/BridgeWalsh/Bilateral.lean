@@ -1,4 +1,6 @@
 import Connes.Dinur.BridgeWalsh.Bilateral
+import Deprecated.Connes.Dinur.BridgePath.Extension
+import Deprecated.Connes.Dinur.BridgeJoin.Charge
 
 /-! Declarations formerly in `Connes.Dinur.BridgeWalsh.Bilateral` that no main theorem uses. -/
 

@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgeWalsh.Code
+import Deprecated.Connes.Dinur.BridgePath.Extension
 
 /-! Declarations formerly in `Connes.Dinur.BridgeWalsh.Code` that no main theorem uses. -/
 

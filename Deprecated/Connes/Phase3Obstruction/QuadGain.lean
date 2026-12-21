@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.Quad
+import Deprecated.Connes.Phase3Obstruction.Distance
 
 /-!
 Apply the quadrilateral estimate to the end of the channel. The

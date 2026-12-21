@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.BirchDistance
+import Deprecated.Connes.Phase3Obstruction.EmberResult
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.BirchDistance` that no main theorem uses. -/
 

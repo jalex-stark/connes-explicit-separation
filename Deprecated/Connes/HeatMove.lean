@@ -1,4 +1,5 @@
 import Connes.HeatMove
+import Deprecated.Connes.HeatSeries
 
 /-! Declarations formerly in `Connes.HeatMove` that no main theorem uses. -/
 

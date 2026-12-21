@@ -1,4 +1,5 @@
 import Connes.QuickMatch.Pooled
+import Deprecated.Connes.LiftCut.Locate
 
 /-! Declarations formerly in `Connes.QuickMatch.Pooled` that no main theorem uses. -/
 

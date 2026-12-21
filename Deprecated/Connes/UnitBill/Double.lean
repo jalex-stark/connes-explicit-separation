@@ -1,4 +1,5 @@
 import Connes.UnitBill.Double
+import Deprecated.Connes.RootCover.Variance
 
 /-! Declarations formerly in `Connes.UnitBill.Double` that no main theorem uses. -/
 

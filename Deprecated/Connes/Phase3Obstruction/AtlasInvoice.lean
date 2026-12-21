@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.AtlasTip
+import Deprecated.Connes.Phase3Obstruction.AtlasRate
 
 /-! Apply the four Fees from LedgerInvoice, adding a fifth coefficient for nonflat panels. -/
 namespace MIPStar.Connes.Phase3Obstruction.Atlas

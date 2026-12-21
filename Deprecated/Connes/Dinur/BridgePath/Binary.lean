@@ -1,4 +1,6 @@
 import Connes.Dinur.BridgePath.Binary
+import Deprecated.Connes.Dinur.BridgePath.Tests
+import Deprecated.Connes.Dinur.BridgePath.Labels
 
 /-! Declarations formerly in `Connes.Dinur.BridgePath.Binary` that no main theorem uses. -/
 

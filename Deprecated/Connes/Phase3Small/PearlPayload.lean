@@ -1,4 +1,6 @@
 import Connes.Phase3Small.PearlPayload
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.Sail.Pulse
 
 /-! Declarations formerly in `Connes.Phase3Small.PearlPayload` that no main theorem uses. -/
 

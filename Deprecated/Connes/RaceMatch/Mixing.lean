@@ -1,4 +1,5 @@
 import Connes.RaceMatch.Mixing
+import Deprecated.Connes.LiftCut.Locate
 
 /-! Declarations formerly in `Connes.RaceMatch.Mixing` that no main theorem uses. -/
 

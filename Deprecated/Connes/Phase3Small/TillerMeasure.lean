@@ -1,4 +1,5 @@
 import Connes.Phase3Small.CrewGame
+import Deprecated.Connes.Phase3Small.BirchGame
 
 /-! Read two signs of a recovered row on the original state.
 An exact Gram decomposition replaces a second Naimark dilation. -/

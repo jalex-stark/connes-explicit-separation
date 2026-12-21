@@ -1,4 +1,6 @@
 import Connes.Phase3Wing.HeddlePayment
+import Deprecated.Connes.Phase3Gap.PointPayload
+import Deprecated.Connes.Phase3Gap.Bridge
 
 /-! Declarations formerly in `Connes.Phase3Wing.HeddlePayment` that no main theorem uses. -/
 

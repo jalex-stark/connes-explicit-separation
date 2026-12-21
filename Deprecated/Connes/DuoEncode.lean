@@ -1,4 +1,5 @@
 import Connes.DuoEncode
+import Deprecated.Connes.DuoRules
 
 /-! Declarations formerly in `Connes.DuoEncode` that no main theorem uses. -/
 

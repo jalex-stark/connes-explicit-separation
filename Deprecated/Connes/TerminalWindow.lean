@@ -1,5 +1,6 @@
 import Connes.TerminalWindow
 import Deprecated.Connes.TerminalProfile
+import Deprecated.Connes.Lines.Main
 
 /-! Declarations formerly in `Connes.TerminalWindow` that no main theorem uses. -/
 

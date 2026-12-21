@@ -1,4 +1,6 @@
 import Connes.Phase3Small.KestrelBill
+import Deprecated.Connes.Phase3Small.Stem
+import Deprecated.Connes.Phase3Small.KestrelPayload
 
 /-! Declarations formerly in `Connes.Phase3Small.KestrelBill` that no main theorem uses. -/
 

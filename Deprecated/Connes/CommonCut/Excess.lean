@@ -1,4 +1,5 @@
 import Connes.CommonCut.Excess
+import Deprecated.Connes.CommonCut.Geometry
 
 /-! Declarations formerly in `Connes.CommonCut.Excess` that no main theorem uses. -/
 

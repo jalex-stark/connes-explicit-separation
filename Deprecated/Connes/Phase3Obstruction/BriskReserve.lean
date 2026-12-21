@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.BriskReserve
+import Deprecated.Connes.Phase3Obstruction.ModelPick
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.BriskReserve` that no main theorem uses. -/
 

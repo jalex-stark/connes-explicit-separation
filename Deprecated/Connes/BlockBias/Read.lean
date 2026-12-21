@@ -1,4 +1,10 @@
 import Connes.BlockBias.Read
+import Deprecated.Connes.WireSound
+import Deprecated.Connes.ClipMeet
+import Deprecated.Connes.Pack.Vectors
+import Deprecated.Connes.TritFibre
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
 
 /-! Declarations formerly in `Connes.BlockBias.Read` that no main theorem uses. -/
 

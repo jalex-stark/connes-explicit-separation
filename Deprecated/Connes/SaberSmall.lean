@@ -1,5 +1,7 @@
 import Connes.SaberSmall
 import Deprecated.Connes.SaberBorrow
+import Deprecated.Connes.MuxMain
+import Deprecated.Connes.Binary.Main
 
 /-! Declarations formerly in `Connes.SaberSmall` that no main theorem uses. -/
 

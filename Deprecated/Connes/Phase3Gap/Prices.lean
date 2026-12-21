@@ -1,5 +1,7 @@
 import Connes.SaberSeal
 import Connes.Braid.FrameCycles
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.Sail.Pulse
 
 /-! The mirror cost of a restored generator is just its word length.
 Separate these estimates from the costs of the restored relations in

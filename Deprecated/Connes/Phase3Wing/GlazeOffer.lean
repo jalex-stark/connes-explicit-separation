@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.GlazeOffer
 import Deprecated.Connes.Phase3Gap.PointTransport
+import Deprecated.Connes.Phase3Small.TiltBound
 
 /-! Declarations formerly in `Connes.Phase3Wing.GlazeOffer` that no main theorem uses. -/
 

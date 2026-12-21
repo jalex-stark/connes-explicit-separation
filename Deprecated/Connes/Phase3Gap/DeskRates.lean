@@ -1,4 +1,5 @@
 import Connes.Phase3Gap.DeskRates
+import Deprecated.Connes.Phase3Small.GrainGauge
 
 /-! Declarations formerly in `Connes.Phase3Gap.DeskRates` that no main theorem uses. -/
 

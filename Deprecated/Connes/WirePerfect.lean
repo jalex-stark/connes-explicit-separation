@@ -1,5 +1,6 @@
 import Connes.WireShadow
 import Deprecated.Connes.WireGame
+import Deprecated.Connes.WireWin
 
 /-! WIRE §2. A pinning certificate suffices to preserve the perfect
 strategy, including all registered occurrences of a shared question. -/

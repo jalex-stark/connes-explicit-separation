@@ -1,4 +1,7 @@
 import Connes.LiftCut.Support
+import Deprecated.Connes.Spare.Channel
+import Deprecated.Connes.Direct.Regular
+import Deprecated.Connes.HalfStack.Dimension
 
 /-! Declarations formerly in `Connes.LiftCut.Support` that no main theorem uses. -/
 

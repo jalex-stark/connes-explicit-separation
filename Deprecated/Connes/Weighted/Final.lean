@@ -1,6 +1,7 @@
 import Connes.Weighted.Project
 import Deprecated.Connes.Weighted.Repeat
 import Deprecated.Connes.Weighted.Weight
+import Deprecated.Connes.Cut.Round
 
 /-! Quantitative weighted extraction for the signed circuit. -/
 namespace MIPStar.Connes.Weighted

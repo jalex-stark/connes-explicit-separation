@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.EarlyPass
 import Deprecated.Connes.Phase3Wing.Rung
+import Deprecated.Connes.Twine.Pins
 
 /-! Declarations formerly in `Connes.Phase3Wing.EarlyPass` that no main theorem uses. -/
 

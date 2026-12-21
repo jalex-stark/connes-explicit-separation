@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.DuneBill
+import Deprecated.Connes.Phase3Obstruction.DawnResult
 
 /-! Shorter heat schedule with the initial and central lamp charges separated. -/
 namespace MIPStar.Connes.Phase3Obstruction.Dune

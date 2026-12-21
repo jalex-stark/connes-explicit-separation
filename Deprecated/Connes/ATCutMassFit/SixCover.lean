@@ -1,4 +1,10 @@
 import Connes.ATCutMass.Channel
+import Deprecated.Connes.JointTest.Seed
+import Deprecated.Connes.SlopeCut.Path
+import Deprecated.Connes.ThermalPotential
+import Deprecated.Connes.FreshGap.Retrieval
+import Deprecated.Connes.ProbeWindow.Repair
+import Deprecated.Connes.BroadClip.Leak
 
 /-! The narrow prefix, broad tail and final occupied column. -/
 namespace MIPStar.Connes.ATCutMassFit.Six

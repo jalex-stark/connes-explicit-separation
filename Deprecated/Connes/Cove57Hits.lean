@@ -1,4 +1,6 @@
 import Connes.Cove57Hits
+import Deprecated.Connes.SquarePath
+import Deprecated.Connes.Cove57Edges
 
 /-! Declarations formerly in `Connes.Cove57Hits` that no main theorem uses. -/
 

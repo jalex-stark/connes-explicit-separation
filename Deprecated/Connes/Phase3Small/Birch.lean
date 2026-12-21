@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Birch
+import Deprecated.Connes.SquarePath
 
 /-! Declarations formerly in `Connes.Phase3Small.Birch` that no main theorem uses. -/
 

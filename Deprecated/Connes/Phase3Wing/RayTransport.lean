@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.RayTransport
 import Deprecated.Connes.Phase3Gap.PointTransport
+import Deprecated.Connes.Phase3Wing.LanternLimits
 
 /-! Declarations formerly in `Connes.Phase3Wing.RayTransport` that no main theorem uses. -/
 

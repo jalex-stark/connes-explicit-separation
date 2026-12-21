@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.DawnLamp
+import Deprecated.Connes.Phase3Obstruction.NorthResult
 
 /-! Adapt AggregateFleet, AggregateQuotas and BriskEntries to the one-sided lamp price of DawnLamp. -/
 namespace MIPStar.Connes.Phase3Obstruction.Dawn.Slots

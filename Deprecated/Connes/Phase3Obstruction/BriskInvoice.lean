@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.BriskInvoice
+import Deprecated.Connes.Phase3Obstruction.ModelPick
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.BriskInvoice` that no main theorem uses. -/
 

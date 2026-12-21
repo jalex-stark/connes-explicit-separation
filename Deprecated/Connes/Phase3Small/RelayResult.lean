@@ -1,4 +1,5 @@
 import Connes.Phase3Small.RelayCode
+import Deprecated.Connes.Phase3Small.Relay
 
 namespace MIPStar.Connes.Phase3Small.Relay
 open Square Crown

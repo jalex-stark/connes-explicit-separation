@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.FareTravel
+import Deprecated.Connes.Phase3Obstruction.TangentShade
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.FareTravel` that no main theorem uses. -/
 

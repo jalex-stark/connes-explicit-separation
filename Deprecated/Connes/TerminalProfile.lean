@@ -2,6 +2,8 @@ import Connes.TerminalProfile
 import Deprecated.Connes.Relax.Domain
 import Deprecated.Connes.CrownFinish
 import Deprecated.Connes.Relax.Shift
+import Deprecated.Connes.Relax.Locate
+import Deprecated.Connes.Move.Main
 
 /-! Declarations formerly in `Connes.TerminalProfile` that no main theorem uses. -/
 

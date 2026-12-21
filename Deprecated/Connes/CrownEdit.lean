@@ -1,5 +1,6 @@
 import Connes.CrownEdit
 import Deprecated.Connes.CrownFixed
+import Deprecated.Connes.Block.Stationary
 
 /-! Declarations formerly in `Connes.CrownEdit` that no main theorem uses. -/
 

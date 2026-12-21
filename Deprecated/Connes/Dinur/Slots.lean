@@ -1,4 +1,5 @@
 import Connes.Dinur.Slots
+import Deprecated.Connes.SquareBoard
 
 /-! Declarations formerly in `Connes.Dinur.Slots` that no main theorem uses. -/
 

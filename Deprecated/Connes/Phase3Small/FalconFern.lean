@@ -1,5 +1,8 @@
 import Connes.Phase3Small.FalconFern
 import Deprecated.Connes.Phase3Small.Falcon
+import Deprecated.Connes.Phase3Gap.PointForce
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.Phase3Gap.Payload
 
 /-! Declarations formerly in `Connes.Phase3Small.FalconFern` that no main theorem uses. -/
 

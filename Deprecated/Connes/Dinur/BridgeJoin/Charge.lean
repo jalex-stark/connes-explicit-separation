@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgeJoin.Charge
+import Deprecated.Connes.Dinur.BridgeJoin.Stack
 
 /-! Declarations formerly in `Connes.Dinur.BridgeJoin.Charge` that no main theorem uses. -/
 

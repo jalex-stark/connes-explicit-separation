@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.Meter
 import Deprecated.Connes.Phase3Obstruction.FleetRate
+import Deprecated.Connes.Phase3Obstruction.Distance
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.Meter` that no main theorem uses. -/
 

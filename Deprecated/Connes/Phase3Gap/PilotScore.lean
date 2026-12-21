@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.PilotScore
 import Deprecated.Connes.Phase3Gap.PointScore
+import Deprecated.Connes.Phase3Wing.RayTransport
 
 /-! Declarations formerly in `Connes.Phase3Gap.PilotScore` that no main theorem uses. -/
 

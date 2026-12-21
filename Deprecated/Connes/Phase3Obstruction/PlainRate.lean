@@ -1,5 +1,6 @@
 import Deprecated.Connes.Phase3Obstruction.Plain
 import Connes.Phase3Obstruction.Precise
+import Deprecated.Connes.Phase3Obstruction.Timed
 
 /-! Evaluate the geometric account with the reduced charge on
 the eight flat pairs, using the estimates of FleetRate and QuotaRate. -/

@@ -1,4 +1,5 @@
 import Connes.Direct.Signed
+import Deprecated.Connes.Block.Stationary
 
 /-! Declarations formerly in `Connes.Direct.Signed` that no main theorem uses. -/
 

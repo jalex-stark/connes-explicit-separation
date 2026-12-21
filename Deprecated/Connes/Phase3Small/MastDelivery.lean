@@ -1,4 +1,5 @@
 import Connes.Phase3Small.MastDelivery
+import Deprecated.Connes.Phase3Small.Mast
 
 /-! Declarations formerly in `Connes.Phase3Small.MastDelivery` that no main theorem uses. -/
 

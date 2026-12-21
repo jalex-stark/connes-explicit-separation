@@ -1,6 +1,12 @@
 import Connes.FluxFit.Final
 import Deprecated.Connes.ThermalPotential
 import Deprecated.Connes.SignWalk.Main
+import Deprecated.Connes.ShortBand.Global
+import Deprecated.Connes.CapPrice.Pooled
+import Deprecated.Connes.RaceMatch.Mixing
+import Deprecated.Connes.JointTest.Seed
+import Deprecated.Connes.SlopeCut.Path
+import Deprecated.Connes.FreshGap.Retrieval
 
 /-! Declarations formerly in `Connes.FluxFit.Final` that no main theorem uses. -/
 

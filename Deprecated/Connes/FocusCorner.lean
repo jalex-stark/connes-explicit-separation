@@ -1,4 +1,5 @@
 import Connes.FocusCorner
+import Deprecated.Connes.EnergyPick
 
 /-! Declarations formerly in `Connes.FocusCorner` that no main theorem uses. -/
 

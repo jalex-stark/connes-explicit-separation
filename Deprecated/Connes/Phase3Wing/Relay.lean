@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.Micro
 import Deprecated.Connes.Phase3Wing.Crossing
+import Deprecated.Connes.Phase3Wing.Sector
 
 /-! Transfer selected directions across a change of left mirrors.
 Only the three addresses of the frame and the tested pin have to agree

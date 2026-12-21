@@ -1,5 +1,7 @@
 import Connes.Phase3Wing.Seed
 import Connes.Twine.Rate
+import Deprecated.Connes.Phase3Wing.EarlyPass
+import Deprecated.Connes.EnergyBlocks
 
 /-! Isolate the cost of a single shared report. Only the two comparisons
 that refer to it and the commutator with its second control need to

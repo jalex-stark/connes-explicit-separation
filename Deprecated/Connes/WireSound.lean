@@ -1,4 +1,5 @@
 import Connes.WireSound
+import Deprecated.Connes.WirePlay
 
 /-! Declarations formerly in `Connes.WireSound` that no main theorem uses. -/
 

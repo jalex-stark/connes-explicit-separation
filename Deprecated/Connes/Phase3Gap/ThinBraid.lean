@@ -1,5 +1,7 @@
 import Deprecated.Connes.Phase3Gap.FlowBraidLinks
 import Connes.Braid.Vector
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Arch.Program
 
 /-! Same Braid.Frame table, orientations and signed identities. Each link
 uses its actual cost in the focused comparison on whole signs. -/

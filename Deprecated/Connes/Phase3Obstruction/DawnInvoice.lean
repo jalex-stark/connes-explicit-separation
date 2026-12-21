@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.DawnRate
+import Deprecated.Connes.Phase3Obstruction.DawnTerminal
 
 /-! Adapt BriskInvoice and NorthInvoice to the one-sided lamp price of DawnLamp. -/
 namespace MIPStar.Connes.Phase3Obstruction.Dawn.Invoice

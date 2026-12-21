@@ -1,5 +1,6 @@
 import Connes.TritGame
 import Deprecated.Connes.TritLabels
+import Deprecated.Connes.SquareGame
 
 /-! Declarations formerly in `Connes.TritGame` that no main theorem uses. -/
 

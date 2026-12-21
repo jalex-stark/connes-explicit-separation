@@ -1,4 +1,5 @@
 import Connes.Phase3Small.PeakGauge
+import Deprecated.Connes.Phase3Small.Sector
 
 namespace MIPStar.Connes.Phase3Small.Sector
 open Square Matrix

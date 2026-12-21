@@ -1,4 +1,6 @@
 import Connes.Phase3Wing.Port
+import Deprecated.Connes.BlockWing.Stage
+import Deprecated.Connes.Prism.Sound
 
 /-! Declarations formerly in `Connes.Phase3Wing.Port` that no main theorem uses. -/
 

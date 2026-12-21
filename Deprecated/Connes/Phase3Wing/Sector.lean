@@ -1,4 +1,6 @@
 import Connes.Phase3Wing.Sector
+import Deprecated.Connes.Phase3Wing.Port
+import Deprecated.Connes.EnergyBlocks
 
 /-! Declarations formerly in `Connes.Phase3Wing.Sector` that no main theorem uses. -/
 

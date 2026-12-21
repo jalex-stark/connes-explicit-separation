@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.SharpFees
 import Deprecated.Connes.Phase3Obstruction.CreditPick
+import Deprecated.Connes.Phase3Obstruction.SteepGap
 
 /-! Repeat the Pace argument for the lamp block. Only 15000 steps
 are needed for the transient. Use the original Pace on the shears. -/

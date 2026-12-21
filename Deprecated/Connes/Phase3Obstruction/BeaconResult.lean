@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.FlintResult
 import Deprecated.Connes.Phase3Obstruction.CompassPick
+import Deprecated.Connes.Phase3Obstruction.FlintShift
 
 /-! Retune the initial pair of allowances in CompassResult and recalculate the terminal projection schedule. -/
 namespace MIPStar.Connes.Phase3Obstruction.Beacon

@@ -1,4 +1,7 @@
 import Connes.Phase3Small.IvyRound
+import Deprecated.Connes.Phase3Small.TiltRead
+import Deprecated.Connes.Phase3Small.FeatherRead
+import Deprecated.Connes.Phase3Small.Fletch
 
 /-! Declarations formerly in `Connes.Phase3Small.IvyRound` that no main theorem uses. -/
 

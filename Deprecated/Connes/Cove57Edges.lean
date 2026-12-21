@@ -1,4 +1,5 @@
 import Connes.Cove57Edges
+import Deprecated.Connes.SquareBoard
 
 /-! Declarations formerly in `Connes.Cove57Edges` that no main theorem uses. -/
 

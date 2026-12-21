@@ -1,4 +1,5 @@
 import Connes.Lines.Mixing
+import Deprecated.Connes.Lines.Interface
 
 /-! Declarations formerly in `Connes.Lines.Mixing` that no main theorem uses. -/
 

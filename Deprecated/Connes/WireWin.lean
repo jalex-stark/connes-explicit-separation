@@ -1,5 +1,6 @@
 import Connes.WireWin
 import Deprecated.Connes.TritViews
+import Deprecated.Connes.WireLabels
 
 /-! Declarations formerly in `Connes.WireWin` that no main theorem uses. -/
 

@@ -1,4 +1,7 @@
 import Connes.Phase3Gap.Estuary
+import Deprecated.Connes.Phase3Gap.LaneSaber
+import Deprecated.Connes.Phase3Gap.Chord
+import Deprecated.Connes.Phase3Gap.Sectors
 
 /-! Declarations formerly in `Connes.Phase3Gap.Estuary` that no main theorem uses. -/
 

@@ -1,5 +1,7 @@
 import Connes.Phase3Small.Foil
 import Deprecated.Connes.Phase3Small.Coding
+import Deprecated.Connes.BlockBias.Read
+import Deprecated.Connes.Sail.Pulse
 
 /-! Declarations formerly in `Connes.Phase3Small.Foil` that no main theorem uses. -/
 

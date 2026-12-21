@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.LedgerInvoice
+import Deprecated.Connes.Phase3Obstruction.RayResult
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.LedgerInvoice` that no main theorem uses. -/
 

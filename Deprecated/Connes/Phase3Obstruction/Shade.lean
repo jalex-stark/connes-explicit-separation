@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.Shade
+import Deprecated.Connes.Phase3Obstruction.Window
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.Shade` that no main theorem uses. -/
 

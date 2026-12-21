@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.JointInterface
+import Deprecated.Connes.Phase3Obstruction.Exchange
 
 /-!
 The slot and fleet arguments of Fund, Fleet and GainInputs

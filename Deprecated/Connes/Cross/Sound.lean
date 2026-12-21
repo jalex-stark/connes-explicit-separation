@@ -1,4 +1,10 @@
 import Connes.Cross.Sound
+import Deprecated.Connes.Cross.Level
+import Deprecated.Connes.WireSound
+import Deprecated.Connes.Pack.Vectors
+import Deprecated.Connes.TritFibre
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
 
 /-! Declarations formerly in `Connes.Cross.Sound` that no main theorem uses. -/
 

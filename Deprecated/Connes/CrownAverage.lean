@@ -1,4 +1,6 @@
 import Connes.CrownAverage
+import Deprecated.Connes.CrownInputs
+import Deprecated.Connes.CrownGrid
 
 /-! Declarations formerly in `Connes.CrownAverage` that no main theorem uses. -/
 

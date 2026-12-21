@@ -1,4 +1,7 @@
 import Connes.Twine.FramePerfect
+import Deprecated.Connes.SquareGame
+import Deprecated.Connes.Sail.Pulse
+import Deprecated.Connes.Arch.Program
 
 /-! Declarations formerly in `Connes.Twine.FramePerfect` that no main theorem uses. -/
 

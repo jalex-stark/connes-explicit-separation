@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Sector
+import Deprecated.Connes.Phase3Small.Basis
 
 /-! Declarations formerly in `Connes.Phase3Small.Sector` that no main theorem uses. -/
 

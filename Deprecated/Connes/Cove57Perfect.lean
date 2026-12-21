@@ -1,4 +1,7 @@
 import Connes.Cove57Perfect
+import Deprecated.Connes.SquareGame
+import Deprecated.Connes.CrownCycle
+import Deprecated.Connes.CrownModel
 
 /-! Declarations formerly in `Connes.Cove57Perfect` that no main theorem uses. -/
 

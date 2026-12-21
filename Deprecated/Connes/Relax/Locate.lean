@@ -1,4 +1,5 @@
 import Connes.Relax.Locate
+import Deprecated.Connes.Relax.Pad
 
 /-! Declarations formerly in `Connes.Relax.Locate` that no main theorem uses. -/
 

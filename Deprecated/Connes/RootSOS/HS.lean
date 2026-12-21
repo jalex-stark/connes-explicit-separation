@@ -1,5 +1,6 @@
 import Connes.RootSOS.HS
 import Deprecated.Connes.RootSOS.Interface
+import Deprecated.Connes.RootSOS.Costs
 
 /-! Declarations formerly in `Connes.RootSOS.HS` that no main theorem uses. -/
 

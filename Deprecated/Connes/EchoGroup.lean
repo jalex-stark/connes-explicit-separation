@@ -1,5 +1,6 @@
 import Connes.FiniteRules
 import Deprecated.Connes.BinaryScore.Interface
+import Deprecated.Connes.SquareGame
 
 /-! ECHO §1. Retain a two-answer copy of each event of a grouped
 measurement. Alice and Bob need not have the same output alphabet. -/

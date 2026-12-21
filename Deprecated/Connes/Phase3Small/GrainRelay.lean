@@ -1,4 +1,5 @@
 import Connes.Phase3Small.GrainCost
+import Deprecated.Connes.Phase3Small.OrbitPeak
 
 /-! Weighted versions of both lift bounds. -/
 namespace MIPStar.Connes.Phase3Small.Orbit

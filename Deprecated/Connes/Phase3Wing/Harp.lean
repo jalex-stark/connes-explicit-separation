@@ -1,4 +1,12 @@
 import Connes.Phase3Wing.Harp
+import Deprecated.Connes.Phase3Gap.NewForce
+import Deprecated.Connes.Phase3Wing.TrussStripe
+import Deprecated.Connes.Phase3Wing.CleanReturn
+import Deprecated.Connes.Phase3Wing.HarpCheck
+import Deprecated.Connes.Phase3Wing.Plate
+import Deprecated.Connes.Taper.LineCheck
+import Deprecated.Connes.Twine.ShortCheck
+import Deprecated.Connes.Phase3Gap.Chord
 
 /-! Declarations formerly in `Connes.Phase3Wing.Harp` that no main theorem uses. -/
 

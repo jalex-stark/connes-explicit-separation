@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.SpurInputs
+import Deprecated.Connes.Phase3Obstruction.SpurGain
 
 /-!
 Write h for the square root of the current allowance after subtracting

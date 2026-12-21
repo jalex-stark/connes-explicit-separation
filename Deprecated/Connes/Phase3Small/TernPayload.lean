@@ -1,4 +1,10 @@
 import Connes.Phase3Small.TernPayload
+import Deprecated.Connes.SquarePrecision
+import Deprecated.Connes.Sync.Raw
+import Deprecated.Connes.TritAnswer
+import Deprecated.Connes.Sail.Lift
+import Deprecated.Connes.Narrow.Program
+import Deprecated.Connes.Arch.Program
 
 /-! Declarations formerly in `Connes.Phase3Small.TernPayload` that no main theorem uses. -/
 

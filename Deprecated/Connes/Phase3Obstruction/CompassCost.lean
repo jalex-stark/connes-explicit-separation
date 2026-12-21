@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.CompassCost
+import Deprecated.Connes.Phase3Obstruction.CompassTransfer
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.CompassCost` that no main theorem uses. -/
 

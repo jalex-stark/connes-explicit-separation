@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.SolarReserve
+import Deprecated.Connes.Phase3Obstruction.BirchDistance
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.SolarReserve` that no main theorem uses. -/
 

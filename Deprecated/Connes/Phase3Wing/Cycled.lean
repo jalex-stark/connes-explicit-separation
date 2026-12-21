@@ -1,6 +1,7 @@
 import Deprecated.Connes.Phase3Wing.Reading
 import Deprecated.Connes.Phase3Wing.FareTwine
 import Connes.Phase3Gap.PricesL2
+import Deprecated.Connes.Phase3Gap.Chord
 
 /-! Mirror widths for the two and three copies in the Twine reader. -/
 namespace MIPStar.Connes.Phase3Wing

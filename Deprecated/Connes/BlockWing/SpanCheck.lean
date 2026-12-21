@@ -1,4 +1,7 @@
 import Connes.BlockWing.SpanCheck
+import Deprecated.Connes.BlockWing.Stage
+import Deprecated.Connes.Prism.Sound
+import Deprecated.Connes.Twine.Pins
 
 /-! Declarations formerly in `Connes.BlockWing.SpanCheck` that no main theorem uses. -/
 

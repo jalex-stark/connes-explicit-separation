@@ -1,4 +1,5 @@
 import Connes.Dinur.BridgeFiber.Domination
+import Deprecated.Connes.Dinur.BridgeFiber.Affine
 
 /-! Declarations formerly in `Connes.Dinur.BridgeFiber.Domination` that no main theorem uses. -/
 

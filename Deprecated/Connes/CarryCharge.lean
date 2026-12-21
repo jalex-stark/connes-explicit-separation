@@ -1,6 +1,8 @@
 import Deprecated.Connes.CarryWalk
 import Deprecated.Connes.CarryShear
 import Connes.HingeExtract
+import Deprecated.Connes.HeatMove
+import Deprecated.Connes.Accel.Sharp
 
 /-! Bound all observations at the smaller uniform tolerance. -/
 namespace MIPStar.Connes.Carry

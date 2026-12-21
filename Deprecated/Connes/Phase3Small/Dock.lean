@@ -1,4 +1,8 @@
 import Connes.Phase3Small.Dock
+import Deprecated.Connes.Phase3Small.IvyLink
+import Deprecated.Connes.Phase3Gap.PointForce
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.Phase3Gap.Payload
 
 /-! Declarations formerly in `Connes.Phase3Small.Dock` that no main theorem uses. -/
 

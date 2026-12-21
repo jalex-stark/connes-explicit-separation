@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.Plain
+import Deprecated.Connes.Phase3Obstruction.Rate
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.Plain` that no main theorem uses. -/
 

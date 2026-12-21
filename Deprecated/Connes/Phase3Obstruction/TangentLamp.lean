@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.TangentLamp
+import Deprecated.Connes.Phase3Obstruction.JoinInput
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.TangentLamp` that no main theorem uses. -/
 

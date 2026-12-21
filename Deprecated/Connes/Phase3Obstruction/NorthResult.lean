@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.FlintResult
 import Connes.Phase3Obstruction.NorthPick
+import Deprecated.Connes.Phase3Obstruction.BeaconResult
 
 /-! Use the smaller section charges with the initial allowances from BeaconResult. -/
 namespace MIPStar.Connes.Phase3Obstruction.North

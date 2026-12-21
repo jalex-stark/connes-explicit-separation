@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.FlintShift
+import Deprecated.Connes.Phase3Obstruction.CompassMoments
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.FlintShift` that no main theorem uses. -/
 

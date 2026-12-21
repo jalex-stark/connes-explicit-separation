@@ -1,4 +1,5 @@
 import Connes.Phase3Small.Projection
+import Deprecated.Connes.Phase3Small.Outer
 
 /-! Declarations formerly in `Connes.Phase3Small.Projection` that no main theorem uses. -/
 

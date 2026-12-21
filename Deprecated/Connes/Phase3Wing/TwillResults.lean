@@ -1,6 +1,7 @@
 import Connes.Phase3Wing.TwillResults
 import Deprecated.Connes.Phase3Wing.TwillRouted
 import Deprecated.Connes.Phase3Wing.VeinBound
+import Deprecated.Connes.Phase3Wing.TwillMix
 
 /-! Declarations formerly in `Connes.Phase3Wing.TwillResults` that no main theorem uses. -/
 

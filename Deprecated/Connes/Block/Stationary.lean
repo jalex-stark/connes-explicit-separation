@@ -1,4 +1,6 @@
 import Connes.Block.Stationary
+import Deprecated.Connes.Block.Corners
+import Deprecated.Connes.DriftFlow
 
 /-! Declarations formerly in `Connes.Block.Stationary` that no main theorem uses. -/
 

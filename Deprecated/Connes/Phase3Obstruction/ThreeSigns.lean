@@ -1,4 +1,5 @@
 import Connes.Phase3Obstruction.ThreeSigns
+import Deprecated.Connes.Phase3Obstruction.Signs
 
 /-! Declarations formerly in `Connes.Phase3Obstruction.ThreeSigns` that no main theorem uses. -/
 

@@ -1,5 +1,7 @@
 import Connes.Phase3Wing.NestGame
 import Deprecated.Connes.Phase3Wing.Block
+import Deprecated.Connes.Phase3Gap.Bridge
+import Deprecated.Connes.BlockWing.SpanCheck
 
 /-! Reject a finite strategy by extracting a strategy for the original
 rectangular game. Only the second square uses paths of length three. -/

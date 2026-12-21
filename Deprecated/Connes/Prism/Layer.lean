@@ -1,5 +1,6 @@
 import Connes.Prism.Layer
 import Deprecated.Connes.Cross.Sound
+import Deprecated.Connes.Prism.Polynomial
 
 /-! Declarations formerly in `Connes.Prism.Layer` that no main theorem uses. -/
 

@@ -1,5 +1,6 @@
 import Connes.SkewHeat
 import Deprecated.Connes.SkewLamps
+import Deprecated.Connes.HeatMove
 
 /-! Declarations formerly in `Connes.SkewHeat` that no main theorem uses. -/
 

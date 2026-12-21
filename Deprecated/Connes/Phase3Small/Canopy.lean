@@ -1,4 +1,6 @@
 import Connes.Phase3Small.Canopy
+import Deprecated.Connes.Phase3Small.BudTurn
+import Deprecated.Connes.Phase3Small.MastLoss
 
 /-! Declarations formerly in `Connes.Phase3Small.Canopy` that no main theorem uses. -/
 

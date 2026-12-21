@@ -1,4 +1,7 @@
 import Connes.SignWalk.Main
+import Deprecated.Connes.Inset.Estimate
+import Deprecated.Connes.Accel.Sharp
+import Deprecated.Connes.SixGate
 
 /-! Declarations formerly in `Connes.SignWalk.Main` that no main theorem uses. -/
 

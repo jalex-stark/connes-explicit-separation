@@ -1,5 +1,6 @@
 import Connes.Lines.Powers
 import Connes.GyzInterface
+import Deprecated.Connes.Lines.Interface
 
 /-! FINITE2.md §6. Translate mixed norm approximation back into the two
 regularity tests, first with the denominator equal to the stacked dimension. -/
