@@ -307,11 +307,8 @@ lemma split (U H : F[X][Y]) (h : U ≠ 0) :
 
 /-- Relative primality survives swapping the variables. -/
 lemma flip_prime (h : IsRelPrime P J) : IsRelPrime (swap P) (swap J) := by
-  intro z hz hy
-  have i := map_dvd swap hz
-  have j := map_dvd swap hy
-  rw [swap_twice] at i j
-  simpa only [swap_twice] using (h i j).map swap
+  apply IsRelPrime.of_map swap
+  rwa [swap_twice,swap_twice]
 
 /-- Effective first degree after allowing for the answer degree. -/
 def width (P J : F[X][Y]) (d : ℕ) := max (dx P) (dx J-d)
@@ -350,9 +347,15 @@ lemma width_le (g : G ≠ 0) (p : P ≠ 0) (h : dx (G*P) ≤ a) (j : dx (G*J) �
   · rw [← map_mul]; exact h
   · rw [← map_mul]; exact j
 
-/-- Divisibility bounds first degrees for a nonzero multiple (prop:collision). -/
-lemma x_dvd {U V : F[X][Y]} (h : U ∣ V) (v : V ≠ 0) : dx U ≤ dx V :=
-  natDegree_le_of_dvd (map_dvd swap h) (swapped v)
+/-- A nonzero coefficient in a relation must cover the opposite first degree. -/
+lemma relation_dx (c : IsRelPrime P J) {U V : F[X][Y]}
+    (h : U*P+V*J = 0) (v : V ≠ 0) : dx P ≤ dx V := by
+  have k : P ∣ V := c.dvd_of_dvd_mul_right (by
+    rw [eq_neg_of_add_eq_zero_right h]
+    exact dvd_neg.mpr ⟨U,mul_comm _ _⟩)
+  obtain ⟨A,rfl⟩ := k
+  have z := mul_ne_zero_iff.mp v
+  exact (Nat.le_add_right _ _).trans_eq (dx_product z.1 z.2).symm
 
 /-- Zero effective width bounds both first degrees (prop:collision). -/
 lemma width_zero (h : width P J d = 0) : dx P = 0 ∧ dx J ≤ d := by
@@ -370,14 +373,10 @@ lemma height_zero (h : height P J d = 0) : dy P = 0 ∧ dy J ≤ d := by
 lemma kernel (p : P ≠ 0) (c : IsRelPrime P J) {U V : F[X][Y]}
     (u : dx U < width P J d+d) (v : dx V < width P J d) (h : U*P+V*J = 0) :
     U = 0 ∧ V = 0 := by
-  have e : V*J = -(U*P) := eq_neg_of_add_eq_zero_left ((add_comm _ _).trans h)
-  have i : P ∣ V := c.dvd_of_dvd_mul_right (by
-    rw [e]
-    exact dvd_neg.mpr (dvd_mul_left _ _))
   by_cases z : V = 0
   · rw [z,zero_mul,add_zero] at h
     exact ⟨(mul_eq_zero.mp h).resolve_right p,z⟩
-  have t := x_dvd i z
+  have t := relation_dx c h z
   unfold width at v u
   have k : J ≠ 0 := by
     intro r
@@ -388,10 +387,7 @@ lemma kernel (p : P ≠ 0) (c : IsRelPrime P J) {U V : F[X][Y]}
     intro r
     rw [r,zero_mul,zero_add] at h
     exact mul_ne_zero z k h
-  have w : J ∣ U := c.symm.dvd_of_dvd_mul_right (by
-    rw [eq_neg_of_add_eq_zero_left h]
-    exact dvd_neg.mpr (dvd_mul_left _ _))
-  have j := x_dvd w y
+  have j := relation_dx c.symm ((add_comm _ _).trans h) y
   omega
 
 /-- Bound the second degree of the same linear combination. -/
