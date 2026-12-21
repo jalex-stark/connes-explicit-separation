@@ -46,7 +46,7 @@ Scope: everything outside `Connes/GapFormal`, `Connes/AgyGap` and `Connes/LowerB
 * "Used" means reachable from a root through the terms of statements and proofs, or named in
   the source of a kept declaration. Roots: every name printed by a check file or checked in
   `GapFormal/Headlines.lean`, and every name cited in the README, PORT.md, the paper,
-  REVIEW.md and the tool notes.
+  notes/REVIEW.md (then docs/REVIEW.md) and the tool notes.
 * Kept although implied by the Fjord theorems: `Double.First.closed`, `Hinge.Flux.no`,
   `Skew.no` and the seven `Tradeoff.*.closed`, because the paper states their exponents.
 * Left untouched: the 117 `Connes` files that use Lean's `module` keyword, `LeanMipstar`,

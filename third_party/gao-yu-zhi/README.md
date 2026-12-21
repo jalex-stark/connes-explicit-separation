@@ -36,15 +36,22 @@ reworked in [Support](../../Support/README.md).
 3. **`GaoYuZhi/Interface.lean`**, ours: the single module through which the
    rest of the repository reaches this directory.
 
-## Licence
+## Source and licence
 
-**The upstream repository has no licence file.** No licence is claimed or
-granted here for the files in items 1 and 2. They are redistributed, with
-credit, so that the proofs in this repository can be rebuilt by anyone; the
-copyright in the upstream material remains with its authors, and the `LICENSE`
-file at the root of this repository does not cover this directory. The authors
-have not been contacted. If you are one of them and want this directory
-changed or removed, open an issue on this repository.
+* **Where it came from.** The repository above is the one named in the paper (arXiv:2610.10248,
+  §1.4, footnote 1, "Source repository"), and the commit pinned here,
+  `714041680d5a7125d0f475d63241e433fce65713`, is the one the paper's Appendix B gives as its
+  source release v0.1.0.
+* **Upstream licence: none found.** Checked on 2026-12-21: the upstream repository has no
+  `LICENSE` file at the pinned commit or on its default branch, GitHub reports no licence for
+  it, and its README does not state one. The paper is published on arXiv under CC BY 4.0; the
+  paper does not state a licence for the code.
+* **Why it is here.** The files in items 1 and 2 are included, with credit, so that the proofs
+  in this repository can be rebuilt by anyone and compared with their source. No licence is
+  claimed or granted here for them. Copyright in the upstream material remains with its
+  authors, and the `LICENSE` file at the root of this repository does not cover this directory.
+* **Contact.** The upstream authors have not been contacted about this copy. If you are one of
+  them and want this directory changed or removed, open an issue on this repository.
 
 ## What was changed in the port
 
@@ -76,12 +83,6 @@ results taken from the ported modules, in four groups: resolvent coverage and
 spectral rounding; projection improvement and the orthogonal selection of
 Alekseev, Liu and Thom; their Lemma 4.2; and their high-line rectangles and
 class matrix units.
-
-## Separate port to the upstream toolchain
-
-A separate Lean 4.35.0-rc3 preparation uses the pinned upstream Lake
-dependency directly. The reduced port here is for Lean 4.28.0.
-See [PALOMAR.md](../../notes/PALOMAR.md).
 
 ## Code derived from theirs outside this directory
 

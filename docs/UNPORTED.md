@@ -20,36 +20,44 @@ What *is* proved here is listed in the [README](../README.md).
 |---|---|---|
 | A game with 97 × 59 questions and 3 × 2 answers, commuting value 1, finite-dimensional value at most 1 − 2^−370 | development tree, `Jasper.jasper` | Lean in the development tree only. Not here. The 3 × 2-answer game in this repository is game C (150 × 86 questions, exponent 1235). |
 | A game with 51 × 31 questions and 4 × 4 answers, commuting value 1, finite-dimensional value at most 1 − 2^−270 | development tree, `July.plainBraid` | Lean in the development tree only. Not here. |
-| Two-answer games (92 × 92 and 126 × 60 questions) whose commuting value exceeds their finite-dimensional value by a multiple of 2^−330 | development tree, `Wave1.spinelBalanced`, `Wave1.spinelThin` | Lean in the development tree only. **These are not games of commuting value 1** (the commuting values are 4997/5256 and 4037/4200). They separate the two values and are not games of commuting value 1. |
+| Two-answer games (92 × 92 and 126 × 60 questions) whose commuting value exceeds their finite-dimensional value by a multiple of 2^−330 | development tree, `Wave1.spinelBalanced`, `Wave1.spinelThin` | Lean in the development tree only. **These are not games of commuting value 1** (the commuting values are 4997/5256 and 4037/4200); they separate the two values only. |
 
 ## 3. Lower bounds
 
-All for games with commuting value 1; "gap one half" means finite-dimensional value at most 1/2.
+The statements below are worded from the Lean sources in the development tree. Each was built only by its authoring session and has not been independently rebuilt. (By contrast, the seven lower bounds that are in this repository were rebuilt independently.) Throughout, `C` is any game, nX, nY are its numbers of questions and nA, nB its numbers of answers.
 
-| Claim | Source | Status |
-|---|---|---|
-| `three_two_five_six`: finite-dimensional value < 1 and answers at most 3 × 2 force questions at least 5 × 6 | development tree | Lean in the development tree only. This repository proves 4 × 6 (`LowerBd.three_two_six`). |
-| `binary_opposite_four` | development tree | A further lower bound for two-answer games; its exact statement is not recorded here. Not here. |
-| At gap one half: nX · nY · nA · nB ≥ 3,888 | development tree | Latest reported figure (earlier reported: 1,540, then 1,680; under a product question distribution 2,916). Not here; not independently rebuilt. |
-| At gap one half: nA + nB ≥ 17 | development tree | Latest reported figure (earlier reported: 12). Not here. |
-| At gap one half: at least 13 bits in total with each message rounded to whole bits | development tree | Latest reported figure (earlier reported: 12). Not here. |
-| At gap one half, per side (as last recorded, `half_large`; later figures may be stronger): at least 5 questions and 3 answers; at most 5 questions ⇒ at least 9 answers; at most 6 ⇒ at least 7; at most 7 ⇒ at least 6; at most 4 answers ⇒ at least 10 questions; at most 3 answers ⇒ at least 16 questions | development tree | Not here; not independently rebuilt. |
-| At gap one half: at least 3 question bits per player | amplification notes | Paper argument. Not here. |
+For games with commuting value 1 and finite-dimensional value < 1:
+
+| Theorem (development tree) | Statement |
+|---|---|
+| `three_two_five_six` | nA ≤ 3 and nB ≤ 2 imply nX ≥ 5 and nY ≥ 6. (This repository proves nX ≥ 4 and nY ≥ 6, `LowerBd.three_two_six`.) |
+| `binary_opposite_four` | nB ≤ 2 implies nX ≥ 4, and nA ≤ 2 implies nY ≥ 4: a player with two answers forces at least four questions for the *other* player. |
+| `binary_volume` | nA ≤ 2 or nB ≤ 2 implies nX · nY · nA · nB ≥ 180. |
+
+For games with commuting value 1 and finite-dimensional value ≤ 1/2:
+
+| Theorem (development tree) | Statement |
+|---|---|
+| `half_large` | On each side, with m questions and k answers: m ≥ 5; k ≥ 3; m ≤ 5 implies k ≥ 9; m ≤ 6 implies k ≥ 7; m ≤ 7 implies k ≥ 6; k ≤ 4 implies m ≥ 10; k ≤ 3 implies m ≥ 16. |
+| `half_seven_grid` | nX = 7 and nY = 7 imply nA ≥ 9 and nB ≥ 9. |
+| `half_seventeen` | nA + nB ≥ 17. |
+| `half_3888` | nX · nY · nA · nB ≥ 3,888. |
+| `half_thirteen_bits` | ⌈log₂ nX⌉ + ⌈log₂ nY⌉ + ⌈log₂ nA⌉ + ⌈log₂ nB⌉ ≥ 13. |
 
 ## 4. Attainment of the commuting value
 
-| Claim | Source | Status |
-|---|---|---|
-| `perfect_realization`: the commuting value 1 is attained by a commuting-operator strategy | development tree | Not here. The theorems of this repository state `coValue = 1`, a supremum; see [TRUST.md](TRUST.md), section (a), point 5. |
+| Theorem (development tree) | Statement |
+|---|---|
+| `perfect_realization` | For a game G with finite question and answer sets, `coValue = 1` implies that some commuting-operator strategy on a Hilbert space wins with probability exactly 1. Built only by its authoring session; not independently rebuilt. Not in this repository, whose theorems state `coValue = 1` as a supremum; see [TRUST.md](TRUST.md), section (a), point 5. |
 
 ## 5. Total communication below 832 kB, and answer lengths
 
-The 832 kB bound (`GapFormal.scale_price_bytes`) is a Lean theorem of this repository. Every smaller figure is an unreviewed paper argument, with parameters found by numerical search and with Lean checks of small arithmetic identities and conditional steps only.
+The 832 kB bound (`GapFormal.scale_price_bytes`) is a Lean theorem of this repository; its development-tree version and that of `questions31` were also rebuilt independently. Every smaller figure is an unreviewed paper argument, with parameters found by numerical search and with Lean checks of small arithmetic identities and conditional steps only.
 
 | Claim | Source | Status |
 |---|---|---|
-| Commuting value 1 and finite-dimensional value ≤ 1/2 with 3,034,592 bits (about 379 kB) of total communication, variable message lengths under a joint cap; 3,083,808 bits at fixed widths | development notes | Paper only. Not reviewed. |
-| Earlier figures: 3,253,008; 11,372,808; 13,467,400; 14,533,858; 463,089,040 bits | development notes; `communication.pdf` in [notes/amplification](../notes/amplification/README.md) for 13,467,400 and 14,533,858 | Paper only. Not reviewed. |
+| Commuting value 1 and finite-dimensional value ≤ 1/2 with 3,034,592 bits (about 379 kB) of total communication | development notes | Paper only. Not reviewed. |
+| Bounds of 13,467,400 bits and larger | `communication.pdf` in [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. Superseded by the Lean theorem above. |
 | The game of `questions31` (31 question bits per player, finite-dimensional value ≤ 0.495) can be taken with answers shorter than 2^10393 bits | `subspace.pdf` in [notes/amplification](../notes/amplification/README.md) | Paper only. The Lean theorem `questions31` states no bound on the answers. |
 | A variant with finite-dimensional value ≤ 0.4999 and answers shorter than 2^993 bits; a 121-bit-question variant with answers shorter than 2^625 bits | [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. |
 

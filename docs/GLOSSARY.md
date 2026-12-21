@@ -266,7 +266,7 @@ None of these is proved here. Their status is recorded in [UNPORTED.md](UNPORTED
 | `AgyGap.CarinaMeridian` | Dev-tree only; content unknown |
 | `Wave1.spinelBalanced` / `spinelThin` (Spinel) | Non-perfect binary games 92 × 92 / 126 × 60 at b = 330 — dev tree only |
 | `Jasper.jasper` | 97 × 59-question, 3 × 2-answer game, b = 370 — dev tree only |
-| Laurel (`Laurel/PRICE.md`) | Dev-ledger construction for the ~3.03 Mbit communication bound — dev tree only |
-| `Dinur/TOTAL.md` | Dev-ledger total-communication file — dev tree only (Connes/Dinur Lean folder does exist here) |
-| `three_two_five_six`, `half_large`, `half_1680`, `half_twelve`, `half_fixed_bits`, `half_free_total`, `half_minimum` | Dev-tree lower bounds, not ported |
+| Laurel (`Laurel/PRICE.md`) | Development-tree note on the construction behind the ~3.03 Mbit communication claim; not in this repo |
+| `Dinur/TOTAL.md` | Development-tree note on total communication; not in this repo (the Lean folder Connes/Dinur does exist here) |
+| `three_two_five_six`, `binary_opposite_four`, `binary_volume`, `half_large`, `half_seven_grid`, `half_seventeen`, `half_3888`, `half_thirteen_bits`, `perfect_realization` | Development-tree lower bounds and an attainment theorem, not ported; statements in [UNPORTED.md](UNPORTED.md) |
 | Linden | Not found anywhere in this repo — unknown |
