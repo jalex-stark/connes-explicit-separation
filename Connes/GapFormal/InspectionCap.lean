@@ -1,4 +1,5 @@
 import Connes.GapFormal.InspectedTrial
+import Connes.GapFormal.SecantWidths
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. The three rows now
 operate on the same actual law. Keep the sharp rational bound until

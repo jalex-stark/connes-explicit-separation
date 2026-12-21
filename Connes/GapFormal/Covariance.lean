@@ -1,10 +1,12 @@
 import Connes.GapFormal.Density
+import Connes.GapFormal.Subsets
 
 /-! Dinur/paper/costexpose.tex, eq:nu. The probability of the inspected event
 given all questions is an arbitrary function in [0,1]. It can depend on every
 question in both words. Average its covariance before applying Cauchy. -/
 noncomputable section
 namespace MIPStar.GapFormal.Signal
+open Independent hiding Sample
 open Finset Function
 set_option maxHeartbeats 1000000
 
@@ -13,7 +15,7 @@ variable {n j : ℕ} {X Y A B : Type} [Fintype X] [Fintype Y]
 
 /-- Average over both the random subset and the word of question pairs (eq:nu). -/
 def mixed (j : ℕ) (f : Finset (Fin n) → Sample n X Y → ℝ) : ℝ :=
-  layer j fun T => expect G (f T)
+  layer j fun T => expect (copies n G) (f T)
 
 omit [Fintype A] [Fintype B] in
 /-- Subtraction under the joint average of a set and a question string (eq:nu). -/
@@ -30,20 +32,20 @@ lemma mixed_scale (b : ℝ) (f : Finset (Fin n) → Sample n X Y → ℝ) :
 /-- The joint average preserves an inequality on every set in the layer (eq:nu). -/
 lemma mixed_mono {f g : Finset (Fin n) → Sample n X Y → ℝ}
     (h : ∀ T, T.card = j → ∀ z, f T z ≤ g T z) :
-    mixed G j f ≤ mixed G j g := layer_mono fun T hT => expect_mono G (h T hT)
+    mixed G j f ≤ mixed G j g := layer_mono fun T hT => expect_mono (copies n G) (h T hT)
 
 omit [Fintype A] [Fintype B] in
 /-- Combine the two averages over tested sets and questions (eq:nu). -/
 private lemma product_sum (j : ℕ) (f : Finset (Fin n) → Sample n X Y → ℝ) :
     mixed G j f = ∑ a ∈ sets n j ×ˢ (univ : Finset (Sample n X Y)),
-      prob G a.2 / (sets n j).card * f a.1 a.2 := by
-  simp only [mixed, layer, expect, sum_product, div_mul_eq_mul_div, ← sum_div]
+      prob (copies n G) a.2 / (sets n j).card * f a.1 a.2 := by
+  simp only [mixed, layer, Independent.expect, sum_product, div_mul_eq_mul_div, ← sum_div]
 
 /-- Cauchy in the product of the subset law and the question law (eq:nu). -/
 theorem mixed_cs (j : ℕ) (f g : Finset (Fin n) → Sample n X Y → ℝ) :
     mixed G j (fun T z => f T z * g T z) ^ 2 ≤
       mixed G j (fun T z => f T z ^ 2) * mixed G j (fun T z => g T z ^ 2) := by
-  have pos (z : Sample n X Y) : 0 ≤ prob G z / (sets n j).card :=
+  have pos (z : Sample n X Y) : 0 ≤ prob (copies n G) z / (sets n j).card :=
     div_nonneg (prod_nonneg fun _ _ => G.μ_nonneg ..) (by positivity)
   rw [product_sum, product_sum, product_sum]
   exact sum_sq_le_sum_mul_sum_of_sq_eq_mul _
@@ -53,7 +55,7 @@ theorem mixed_cs (j : ℕ) (f g : Finset (Fin n) → Sample n X Y → ℝ) :
 /-- A constant is unchanged by averaging over a nonempty layer and the normalized law (eq:nu). -/
 lemma mixed_const (ht : G.total ≠ 0) (hj : j ≤ n) (x : ℝ) :
     mixed G j (fun (_ : Finset (Fin n)) _ => x) = x := by
-  simp only [mixed, expect_const G ht, layer_const hj]
+  simp only [mixed, expect_const (copies n G) (fun _ => ht), layer_const hj]
 
 /-- The variance of a bounded success fraction is at most its Bernoulli variance (eq:nu). -/
 private lemma mixed_var (ht : G.total ≠ 0) (hj : j ≤ n)

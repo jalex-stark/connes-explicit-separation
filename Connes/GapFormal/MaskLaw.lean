@@ -4,6 +4,7 @@ import Connes.GapFormal.SkipLaw
 the payment to the actual law, on arbitrary joint quantum answers. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
@@ -17,17 +18,17 @@ open scoped Classical
 
 /-- The joint mass of a specified mask and passing its inspections (eq:inspect). -/
 def passMask (b : Mask n) :=
-  expect G (fun z => maskProb a q b z * given G S (Coin.inspected b) z)
+  expect (copies n G) (fun z => maskProb a q b z * given G S (Coin.inspected b) z)
 
 /-- The payment, averaged over the complete mask (eq:inspect). -/
 def payment (b : Mask n) :=
-  expect G (fun z => maskProb a q b z * score G S k (Coin.inspected b) z)
+  expect (copies n G) (fun z => maskProb a q b z * score G S k (Coin.inspected b) z)
 
 /-- The averaged inspection-mask probabilities sum to one (eq:inspect). -/
 theorem masks_one (ht : G.total ≠ 0) :
-    ∑ b : Mask n, expect G (maskProb a q b) = 1 := by
-  rw [← expect_sum G (fun z b => maskProb a q b z)]
-  simp only [maskProb,Coin.normalize_inspect,expect_const G ht]
+    ∑ b : Mask n, expect (copies n G) (maskProb a q b) = 1 := by
+  rw [← expect_sum (copies n G) (fun z b => maskProb a q b z)]
+  simp only [maskProb,Coin.normalize_inspect,expect_const (copies n G) (fun _ => ht)]
 
 /-- Evaluate one mask's pass probability by keeping its mass on accepting outcomes (eq:inspect). -/
 lemma pass_one (b : Mask n) :

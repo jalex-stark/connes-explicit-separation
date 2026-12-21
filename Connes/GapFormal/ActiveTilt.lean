@@ -6,6 +6,7 @@ on the visible draw to take the covariance. Integrating out any remaining
 role randomness can only lower the variance of the tilt. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Finset
 set_option maxHeartbeats 900000
 
@@ -32,7 +33,7 @@ lemma conditional_bounds (hq : q ∈ Set.Icc (0:ℝ) 1) (z : Sample n X Y) :
 
 /-- Sum of the unnormalized surviving masses after changing one position (eq:inspect). -/
 def weighted (q : ℝ) :=
-  expect G fun z => conditional G a S q z * ∑ i, w (z i).1 (z i).2
+  expect (copies n G) fun z => conditional G a S q z * ∑ i, w (z i).1 (z i).2
 
 /-- Evaluate the weighted survival by summing all local weights on the same play (eq:inspect). -/
 theorem weighted_eq (q : ℝ) :
@@ -55,9 +56,9 @@ theorem paid_covariance (ht : G.total ≠ 0) (hn : 0 < n)
     let p := passed G a S q
     n*(p-weighted G a S w q/n)^2 ≤ σ*(p*(1-p)) := by
   let p := passed G a S q
-  have e : expect G (fun z => conditional G a S q z *
+  have e : expect (copies n G) (fun z => conditional G a S q z *
       fluctuation (fun x y => 1-w x y) univ z) = (n:ℝ)*p-weighted G a S w q := by
-    change _ = n * expect G (conditional G a S q) - _
+    change _ = n * expect (copies n G) (conditional G a S q) - _
     rw [weighted,← expect_scale,← expect_sub]
     congr 1
     funext z

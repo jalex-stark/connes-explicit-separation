@@ -1,3 +1,4 @@
+import Connes.GapFormal.IntegrateMask
 import Connes.GapFormal.MaskCost
 
 /-! Dinur/paper/costrest.tex eq:inspect. All hypotheses of DirectTrial for
@@ -5,6 +6,7 @@ the same joint measurement and the correct count moments, conditional
 only on the one-position inequality and the indicated question laws. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder

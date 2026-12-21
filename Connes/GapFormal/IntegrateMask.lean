@@ -1,9 +1,11 @@
+import Connes.GapFormal.OneMask
 import Connes.GapFormal.MaskLaw
 
 /-! Dinur/paper/costrest.tex eq:inspect. Sum the entropy budgets for the
 actual mask law. The common tangent becomes exact at the global mass. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
@@ -19,12 +21,12 @@ theorem UnitCost.integrate (h : UnitCost H k t) (l : SkipLaw G H a q U)
     (hc : Comparison G) (hq : q ∈ Set.Icc (0:ℝ) 1) (hn : 0 ≤ t) (hp : 0 < p)
     (b : Mask n) :
     payment G a S q k b ≤
-      t * (2*(p*expect G (maskProb a q b)-(Real.log p+1)*passMask G a S q b)) := by
+      t * (2*(p*expect (copies n G) (maskProb a q b)-(Real.log p+1)*passMask G a S q b)) := by
   let T := Coin.inspected b
   unfold payment passMask
   rw [← l.resample b (score G S k T),← l.resample b (given G S T),
-    ← expect_scale,← expect_scale G (Real.log p+1),← expect_sub,
-    ← expect_scale G 2,← expect_scale G t]
+    ← expect_scale,← expect_scale (copies n G) (Real.log p+1),← expect_sub,
+    ← expect_scale (copies n G) 2,← expect_scale (copies n G) t]
   apply expect_mono
   intro z
   have hz : 0 ≤ maskProb a q b z := Coin.inspect_nn _ (a.word_bounds z) hq _

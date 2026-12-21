@@ -1,4 +1,4 @@
-import Connes.GapFormal.SecantWidths
+import Connes.GapFormal.Games
 
 /-! Dinur/paper/costrest.tex eq:inspect. Product coins with a weight at
 one distinguished coordinate. The weights can depend on the complete

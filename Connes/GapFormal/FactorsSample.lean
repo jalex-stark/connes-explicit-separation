@@ -230,3 +230,14 @@ lemma miss_eraseR [∀ i, Nonempty (Y i)] (ht : ∀ i, (G i).total ≠ 0) (hne :
 end
 
 end MIPStar.GapFormal.Independent
+
+namespace MIPStar.GapFormal
+
+/-- Constant families realize a power as an independent product (lem:expose). -/
+abbrev copies (n : ℕ) {X Y A B : Type} (G : Game X Y A B) := fun _ : Fin n => G
+
+/-- All paired questions, before flags or erasures (lem:expose). -/
+abbrev Sample (n : ℕ) (X Y : Type) :=
+  Independent.Sample (fun _ : Fin n => X) (fun _ => Y)
+
+end MIPStar.GapFormal

@@ -1,10 +1,12 @@
-import Connes.GapFormal.OneMask
+import Connes.GapFormal.Frozen
+import Connes.GapFormal.ActiveCounts
 
 /-! Dinur/paper/costrest.tex eq:inspect. A swap of the uninspected positions
 realizes exactly the fresh law m/U. This does not condition on the
 answers or provide the players with an inspection flag. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Finset Function
 set_option maxHeartbeats 1000000
 
@@ -41,8 +43,8 @@ omit [Fintype A] [Fintype B] in
 /-- Swapping the uninspected coordinates preserves the weighted pair of sample laws (eq:inspect). -/
 private lemma preserve (p : Sample n X Y × Sample n X Y) :
     let v := swapFree (Coin.inspected b) p
-    prob G v.1 * maskProb a q b v.1 * prob H v.2 =
-      prob G p.1 * maskProb a q b p.1 * prob H p.2 := by
+    prob (copies n G) v.1 * maskProb a q b v.1 * prob (copies n H) v.2 =
+      prob (copies n G) p.1 * maskProb a q b p.1 * prob (copies n H) p.2 := by
   simp only [prob,maskProb,Coin.mass,← prod_mul_distrib]
   apply prod_congr rfl
   intro i _
@@ -55,22 +57,22 @@ private lemma preserve (p : Sample n X Y × Sample n X Y) :
 
 /-- Integrate an arbitrary statistic, including the full conditional play (eq:inspect). -/
 theorem resample (f : Sample n X Y → ℝ) :
-    expect G (fun z => maskProb a q b z *
-      expect H (fun y => f (fixAt (Coin.inspected b) z y))) =
-    expect G (fun z => maskProb a q b z * f z) := by
+    expect (copies n G) (fun z => maskProb a q b z *
+      expect (copies n H) (fun y => f (fixAt (Coin.inspected b) z y))) =
+    expect (copies n G) (fun z => maskProb a q b z * f z) := by
   let F := fun p : Sample n X Y × Sample n X Y =>
-    prob G p.1 * maskProb a q b p.1 * prob H p.2 * f p.1
+    prob (copies n G) p.1 * maskProb a q b p.1 * prob (copies n H) p.2 * f p.1
   let σ := Involutive.toPerm _ (swap_inv (X:=X) (Y:=Y) (Coin.inspected b))
   have e := Equiv.sum_comp σ F
   have he (p) : F (σ p) =
-      prob G p.1 * maskProb a q b p.1 * prob H p.2 * f (fixAt (Coin.inspected b) p.1 p.2) :=
+      prob (copies n G) p.1 * maskProb a q b p.1 * prob (copies n H) p.2 * f (fixAt (Coin.inspected b) p.1 p.2) :=
     congrArg (· * f (fixAt (Coin.inspected b) p.1 p.2)) (h.preserve b p)
-  have hn : ∑ y : Sample n X Y, prob H y = 1 := by
-    simpa only [expect,mul_one] using expect_const (n:=n) H h.total 1
+  have hn : ∑ y : Sample n X Y, prob (copies n H) y = 1 := by
+    simpa only [Independent.expect,mul_one] using expect_const (copies n H) (fun _ => h.total) 1
   simp only [he] at e
   simp only [F,Fintype.sum_prod_type] at e
   simp only [← Finset.sum_mul,← Finset.mul_sum,hn,mul_one] at e
-  simp only [expect,Finset.mul_sum]
+  simp only [Independent.expect,Finset.mul_sum]
   simpa only [mul_assoc,Finset.mul_sum] using e
 
 end SkipLaw

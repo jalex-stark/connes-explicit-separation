@@ -1,9 +1,9 @@
-import Connes.GapFormal.Play
-import Connes.GapFormal.Subsets
+import Connes.GapFormal.FactorsTests
 
 /-! Averages over a full play, before inspecting any of its positions. -/
 noncomputable section
 namespace MIPStar.GapFormal.Signal
+open Independent hiding Sample Play
 open Finset
 open scoped Classical
 set_option maxHeartbeats 800000
@@ -16,7 +16,7 @@ variable [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
 
 /-- Integrate a function of the complete outcome, before sampling test positions (eq:countbound). -/
 def playMean (f : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ) : ℝ :=
-  expect G fun z => ∑ u, ∑ v, S.corr (fun i => (z i).1) (fun i => (z i).2) u v * f z u v
+  expect (copies n G) fun z => ∑ u, ∑ v, S.corr (fun i => (z i).1) (fun i => (z i).2) u v * f z u v
 
 /-- A nonnegative observable has nonnegative average over the full play (eq:countbound). -/
 lemma playMean_nonneg {f : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ}
@@ -27,18 +27,18 @@ lemma playMean_nonneg {f : Sample n X Y → (Fin n → A) → (Fin n → B) → 
 
 /-- The joint play has unit mass on a normalized game (eq:countbound). -/
 lemma playMean_one (ht : G.total ≠ 0) : playMean G S (fun _ _ _ => 1) = 1 := by
-  simp only [playMean, mul_one, S.corr_isProb.sum_eq_one, expect_const G ht]
+  simp only [playMean, mul_one, S.corr_isProb.sum_eq_one, expect_const (copies n G) (fun _ => ht)]
 
 /-- Move a fixed scalar inside the full play average (eq:countbound). -/
 lemma playMean_scale (f : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ) (a : ℝ) :
     playMean G S f * a = playMean G S (fun z u v => f z u v * a) := by
-  simp only [playMean, expect, Finset.sum_mul, mul_assoc]
+  simp only [playMean, Independent.expect, Finset.sum_mul, mul_assoc]
 
 /-- Sum observables before or after averaging the play (eq:countbound). -/
 lemma playMean_sum {I : Type} (s : Finset I)
     (f : I → Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ) :
     (∑ i ∈ s, playMean G S (f i)) = playMean G S (fun z u v => ∑ i ∈ s, f i z u v) := by
-  unfold playMean expect
+  unfold playMean Independent.expect
   rw [sum_comm]
   refine sum_congr rfl fun z _ => ?_
   rw [← mul_sum, sum_comm]
@@ -49,6 +49,6 @@ lemma playMean_sum {I : Type} (s : Finset I)
 
 /-- Pass probability on the chosen subset, conditional on both whole words (eq:nu). -/
 def given (T : Finset (Fin n)) (z : Sample n X Y) : ℝ :=
-  ∑ u, ∑ v, if AllAt G T z u v then
+  ∑ u, ∑ v, if AllAt (copies n G) T z u v then
     S.corr (fun i => (z i).1) (fun i => (z i).2) u v else 0
 end MIPStar.GapFormal.Signal

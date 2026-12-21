@@ -1,5 +1,6 @@
 import Connes.GapFormal.CoinCharge
 import Connes.GapFormal.Outcomes
+import Connes.Dinur.InspectLaw
 
 /-! Dinur/paper/costrest.tex eq:inspect. The coin is active with the
 posterior probability of the active roles given the visible pair. When it
@@ -7,6 +8,7 @@ is active count the failure of the complete comparison at that pair.
 Passing all real comparisons implies zero such failures. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Finset
 open scoped Classical
 set_option maxHeartbeats 1000000
@@ -42,7 +44,7 @@ lemma mean_mono {f g : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ}
 /-- Move a left scalar outside the joint play average (eq:inspect). -/
 lemma mean_scale (c : ℝ) (f : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ) :
     playMean G S (fun z u v => c*f z u v) = c*playMean G S f := by
-  simp only [playMean,Finset.mul_sum,mul_left_comm c,expect]
+  simp only [playMean,Finset.mul_sum,mul_left_comm c,Independent.expect]
 
 /-- Subtract observables before or after averaging (eq:inspect). -/
 lemma mean_sub (f g : Sample n X Y → (Fin n → A) → (Fin n → B) → ℝ) :
@@ -79,8 +81,8 @@ theorem law_counts (ht : G.total ≠ 0) : Transfer.Counts n (law G a S) := by
 
 /-- Winning every comparison implies zero active failures (eq:inspect). -/
 theorem win_le : (G.pow n).winProb S.corr ≤ law G a S 0 := by
-  rw [← survive_all]
-  refine expect_mono G fun z => sum_le_sum fun u _ => sum_le_sum fun v _ => ?_
+  refine (survive_all (copies n G) S).symm.le.trans ?_
+  refine expect_mono (copies n G) fun z => sum_le_sum fun u _ => sum_le_sum fun v _ => ?_
   have hn := S.corr_isProb.nonneg (fun i => (z i).1) (fun i => (z i).2) u v
   have h (b : Mask n) := Coin.nonnegative _ (checks G z u v) (a.word_bounds z) b
   split

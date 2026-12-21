@@ -1,11 +1,11 @@
 import Connes.GapFormal.ShiftPair
-import Connes.GapFormal.ActiveTilt
 
 /-! Dinur/paper/costrest.tex eq:inspect. Allow a real linear functional
 of the local answer statistics. This includes both the mass under the
 changed density and the charge only on active comparisons. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
@@ -28,7 +28,7 @@ omit [DecidableEq ι] [DecidableEq κ] in
 (eq:inspect). -/
 lemma valueAt_eq (i : Fin n) (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ) :
     valueAt G k ψ i e f =
-      expect G (fun z => ∑ u, ∑ v, k (z i).1 (z i).2 u v * pair ψ (e u z) (f v z)) := by
+      expect (copies n G) (fun z => ∑ u, ∑ v, k (z i).1 (z i).2 u v * pair ψ (e u z) (f v z)) := by
   simp only [valueAt,shifted,expect_sum]
 
 variable [Nonempty X] [Nonempty Y]
@@ -53,8 +53,8 @@ theorem UnitCost.transition (h : UnitCost G k t) (ht : G.total ≠ 0)
     (ep : ∀ u z, 0 ≤ e u z) (fp : ∀ v z, 0 ≤ f v z)
     (et : ∀ z, ∑ u, e u z = M z) (ft : ∀ z, ∑ v, f v z = N z) :
     valueAt G k ψ i e f ≤ t *
-      (potential G ψ M (eraseR G i N) - potential G ψ (eraseL G i M) N) := by
-  rw [← potential_step ψ ht hL hR,← expect_scale,valueAt_eq,← resample G ht i
+      (potential (copies n G) ψ M (eraseR (copies n G) i N) - potential (copies n G) ψ (eraseL (copies n G) i M) N) := by
+  rw [← potential_step ψ (fun _ => ht) hL hR,← expect_scale,valueAt_eq,← resample (copies n G) (fun _ => ht) i
     (fun z => ∑ u, ∑ v, k (z i).1 (z i).2 u v * pair ψ (e u z) (f v z))]
   simp only [Function.update_self,(he _).row_eq,(hf _).col_eq]
   exact expect_mono _ fun z =>

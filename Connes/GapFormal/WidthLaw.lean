@@ -1,4 +1,4 @@
-import Connes.GapFormal.Samples
+import Connes.GapFormal.FactorsSample
 import Connes.GapFormal.Laws
 import Connes.Dinur.SlotTail
 
@@ -6,6 +6,7 @@ import Connes.Dinur.SlotTail
 from one-trial marginals. They need no conditioning on the strategy or success. -/
 noncomputable section
 namespace MIPStar.GapFormal.Signal
+open Independent (expect_split)
 open Finset Connes.Dinur.Packing
 open scoped Classical
 set_option maxHeartbeats 800000
@@ -38,7 +39,7 @@ lemma width_event [Fintype A] [Fintype B] (G : Game X Y A B) (x : X × Y → I)
   have e := push_expect (fun a : Sample n X Y => ∏ k, r (a k))
     (fun a k => x (a k)) f
   simp only [push_pi, show push r x = p from hp] at e
-  have h := expect_split G (fun a : Sample n X Y => f (fun k => x (a k)))
+  have h := expect_split (copies n G) (fun a : Sample n X Y => f (fun k => x (a k)))
   change (∑ a : Sample n X Y, (∏ k, r (a k)) * f (fun k => x (a k))) =
     avg (G.pow n) (fun a b => f (fun k => x (a k,b k))) at h
   change avg (G.pow n) (fun a b => f (fun k => x (a k,b k))) = _

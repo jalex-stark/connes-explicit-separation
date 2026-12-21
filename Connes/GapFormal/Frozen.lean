@@ -1,11 +1,12 @@
 import Connes.GapFormal.LinearMatching
-import Connes.GapFormal.Readout
+import Connes.GapFormal.Outcomes
 
 /-! Dinur/paper/costrest.tex eq:inspect. Freeze the inspected positions
 before the mixed exposure. Arbitrary full-string measurements are still
 allowed on either side, with the frozen questions substituted. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
@@ -33,7 +34,7 @@ lemma fix_update {i : Fin n} (hi : i ∉ T) (z : Sample n X Y) (x : X) (y : Y) :
 
 /-- Conditional payment after a successful inspection of T (eq:inspect). -/
 def scoreAt (i : Fin n) (z : Sample n X Y) :=
-  ∑ u, ∑ v, if AllAt G T z u v then
+  ∑ u, ∑ v, if AllAt (copies n G) T z u v then
     k (z i).1 (z i).2 (u i) (v i) *
       S.corr (fun j => (z j).1) (fun j => (z j).2) u v else 0
 
@@ -45,14 +46,14 @@ variable {K : Type} [Fintype K] [DecidableEq K]
 
 /-- Identification of the entropy mass (eq:inspect). -/
 lemma fixed_mass (H : Game X Y A B)
-    (h : ∀ z u v, s u = r v ↔ AllAt G T (fixAt T b z) u v) :
-    (∑ c, joint H S.ψ (coarse (fun z => alice S (fixAt T b z)) (fun _ => s) c)
+    (h : ∀ z u v, s u = r v ↔ AllAt (copies n G) T (fixAt T b z) u v) :
+    (∑ c, joint (copies n H) S.ψ (coarse (fun z => alice S (fixAt T b z)) (fun _ => s) c)
       (coarse (fun z => bob S (fixAt T b z)) (fun _ => r) c)) =
-    expect H (fun z => given G S T (fixAt T b z)) := by
+    expect (copies n H) (fun z => given G S T (fixAt T b z)) := by
   let L := fun z => alice S (fixAt T b z)
   let R := fun z => bob S (fixAt T b z)
   unfold joint coarse
-  rw [← expect_sum H (fun z c => pair S.ψ
+  rw [← expect_sum (copies n H) (fun z c => pair S.ψ
     (BridgeJoin.group (L z).E s c) (BridgeJoin.group (R z).E r c))]
   simp only [BridgeJoin.group_match,given,← h]
   rfl
@@ -60,12 +61,12 @@ lemma fixed_mass (H : Game X Y A B)
 /-- Regroup matching labels to recover the fresh payment with the inspected substring fixed
 (eq:inspect). -/
 lemma fixed_payment [DecidableEq A] [DecidableEq B] (H : Game X Y A B)
-    (h : ∀ z u v, s u = r v ↔ AllAt G T (fixAt T b z) u v) (i : Fin n) (hi : i ∉ T) :
+    (h : ∀ z u v, s u = r v ↔ AllAt (copies n G) T (fixAt T b z) u v) (i : Fin n) (hi : i ∉ T) :
     (∑ c, valueAt H k S.ψ i
       (part (fun z => alice S (fixAt T b z)) (fun _ => s) c i)
       (part (fun z => bob S (fixAt T b z)) (fun _ => r) c i)) =
-    expect H (fun z => scoreAt G S k T i (fixAt T b z)) := by
-  simp only [valueAt_eq,expect]
+    expect (copies n H) (fun z => scoreAt G S k T i (fixAt T b z)) := by
+  simp only [valueAt_eq,Independent.expect]
   rw [sum_comm]
   refine sum_congr rfl fun z _ => ?_
   rw [← Finset.mul_sum]

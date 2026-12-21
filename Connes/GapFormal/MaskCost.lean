@@ -1,9 +1,11 @@
-import Connes.GapFormal.IntegrateMask
+import Connes.GapFormal.MaskLaw
+import Connes.GapFormal.ActiveTilt
 
 /-! Dinur/paper/costrest.tex eq:inspect. Combine the active loss and the
 change of measure in one price on the normalized skip distribution. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder

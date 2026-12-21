@@ -1,9 +1,11 @@
 import Connes.GapFormal.Frozen
+import Connes.GapFormal.Density
 
 /-! Dinur/paper/costrest.tex eq:inspect. Bound the payment for fixed
 inspected pairs with all other slots drawn from the conditional skip law. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
+open Independent hiding Sample Play
 open Signal Connes.Dinur Connes.Dinur.Bridge Finset
 open Connes.Dinur.BridgeJoin (pair)
 open scoped MatrixOrder
@@ -19,8 +21,8 @@ questions. The comparison on frozen positions is G's (eq:inspect). -/
 theorem UnitCost.mask (h : UnitCost H k t) (ht : H.total ≠ 0)
     (hc : Comparison G) (hn : 0 ≤ t) (hp : 0 < p)
     (T : Finset (Fin n)) (b : Sample n X Y) :
-    expect H (fun z => score G S k T (fixAt T b z)) ≤
-      t * budget p (expect H (fun z => given G S T (fixAt T b z))) := by
+    expect (copies n H) (fun z => score G S k T (fixAt T b z)) ≤
+      t * budget p (expect (copies n H) (fun z => given G S T (fixAt T b z))) := by
   classical
   obtain ⟨C,_,s,r,hs⟩ := hc
   let l := Tᶜ.toList
@@ -34,10 +36,10 @@ theorem UnitCost.mask (h : UnitCost H k t) (ht : H.total ≠ 0)
   have hR (i) (h : i ∈ l) : RightAt i R := by
     intro z x x' y
     simp only [R,fix_update _ _ (hi i h),bob_at S i (fixAt T b z) x x' y]
-  let α := tag T s b
-  let β := tag T r b
-  have he (z u v) : α u = β v ↔ AllAt G T (fixAt T b z) u v := by
-    refine (tag_match G T s r hs b u v).trans ?_
+  let α := tag T (fun _ => s) b
+  let β := tag T (fun _ => r) b
+  have he (z u v) : α u = β v ↔ AllAt (copies n G) T (fixAt T b z) u v := by
+    refine (tag_match (copies n G) T (fun _ => s) (fun _ => r) (fun _ => hs) b u v).trans ?_
     unfold AllAt
     exact forall_congr' fun i => forall_congr' fun h => by rw [show fixAt T b z i = b i from
       if_pos h]
