@@ -2,7 +2,7 @@ import Connes.MuxRules
 import Connes.Amplify.Table
 import Connes.Amplify.Labels
 import Connes.MuxCompass
-import Connes.NineGate
+import Connes.NineReturn
 import Connes.NineBob
 import Connes.MuxProduct
 import Connes.SquarePerfect

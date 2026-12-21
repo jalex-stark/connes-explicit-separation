@@ -49,13 +49,6 @@ end General
 /-- Literal count used by the two-answer proof. -/
 def symbols (C : CGame) := count (Fin C.nX) (Fin C.nY)
 
-theorem symbols_eq (C : CGame) :
-    symbols C = max 1 (2 * ((C.nX : ℝ) + C.nY)) := by
-  simp only [symbols,count,Literal,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,
-    Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  congr 1
-  ring
-
 /-- With at most two answers on each side, the alternative to a perfect
 deterministic strategy is a uniform quantitative commuting gap. -/
 theorem binary_gap (C : CGame) (ha : C.nA ≤ 2) (hb : C.nB ≤ 2) :
@@ -89,12 +82,6 @@ theorem binary_perfect (C : CGame) (ha : C.nA ≤ 2) (hb : C.nB ≤ 2)
     (hc : C.coValue = 1) : Perfect C.toGame :=
   perfect_of_gap C (count_mul (Fin C.nX) (Fin C.nY)) hc (binary_gap C ha hb)
 
-/-- Commuting perfection for binary outputs implies classical and finite-dimensional
-perfection, even with different question sets. -/
-theorem binary (C : CGame) (ha : C.nA ≤ 2) (hb : C.nB ≤ 2) (hc : C.coValue = 1) :
-    C.cValue = 1 ∧ C.qValue = 1 :=
-  ⟨(binary_perfect C ha hb hc).values.1, (binary_perfect C ha hb hc).values.2.1⟩
-
 /-- Every commuting-perfect separation requires at least three questions
 on each side, at least two answers on each, and at least three answers on one. -/
 theorem necessary (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
@@ -113,7 +100,6 @@ theorem necessary (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
 #print axioms questions_left
 #print axioms questions_right
 #print axioms binary_perfect
-#print axioms binary
 #print axioms necessary
 
 end

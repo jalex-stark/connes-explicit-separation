@@ -30,12 +30,6 @@ theorem loss_pos : 0 ≤ t.loss := mass_pos t.sub_proj.one_sub.nonneg
 
 theorem price : t.retained + t.loss/32 ≤ t.budget := t.cost
 
-theorem cost_pos : 0 ≤ t.budget := by
-  linarith only [t.retained_pos,t.loss_pos,t.price]
-
-theorem retained_cost : t.retained ≤ t.budget := by
-  linarith only [t.loss_pos,t.price]
-
 theorem left (X : CMatrix m) (i j : t.S) : t.block i * t.box X i j = t.box X i j := by
   rw [box,← mul_assoc,← mul_assoc,(t.proj i).isIdempotentElem.eq]
 

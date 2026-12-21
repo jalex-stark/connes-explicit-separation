@@ -79,11 +79,6 @@ theorem seed6 : Crest.Bound s.Z ε 0 (letters s 6)⁻¹ (s.ray 11 1 3 false) := 
   rw [Attempt.ray_inv]
   exact Crest.Bound.same _ _ _
 
-theorem seed7 : Crest.Bound s.Z ε 0 (letters s 7)⁻¹ (s.ray 12 2 1 false) := by
-  change Crest.Bound s.Z ε 0 (s.ray 12 1 2 false)⁻¹ _
-  rw [Attempt.ray_inv]
-  exact Crest.Bound.same _ _ _
-
 theorem seed8 : Crest.Bound s.Z ε 0 (letters s 8)⁻¹ (s.ray 13 3 0 false) := by
   change Crest.Bound s.Z ε 0 (s.ray 13 0 3 false)⁻¹ _
   rw [Attempt.ray_inv]
@@ -116,11 +111,6 @@ theorem seed13 : Crest.Bound s.Z ε 0 (letters s 13)⁻¹ (s.ray 17 1 3 false) :
 
 theorem seed14 : Crest.Bound s.Z ε 0 (letters s 14)⁻¹ (s.ray 46 2 0 false) := by
   change Crest.Bound s.Z ε 0 (s.ray 46 0 2 false)⁻¹ _
-  rw [Attempt.ray_inv]
-  exact Crest.Bound.same _ _ _
-
-theorem seed15 : Crest.Bound s.Z ε 0 (letters s 15)⁻¹ (s.ray 18 2 3 false) := by
-  change Crest.Bound s.Z ε 0 (s.ray 18 3 2 false)⁻¹ _
   rw [Attempt.ray_inv]
   exact Crest.Bound.same _ _ _
 

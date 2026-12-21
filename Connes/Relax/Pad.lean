@@ -65,9 +65,6 @@ def pad (d : ℕ) : UnitaryMatrix d →* UnitaryMatrix (size d) where
 theorem pad_left (u : UnitaryMatrix d) :
     (inclusion d)ᴴ * (pad d u).val = u.val * (inclusion d)ᴴ := extend_left _
 
-theorem pad_right (u : UnitaryMatrix d) :
-    (pad d u).val * inclusion d = inclusion d * u.val := extend_right _
-
 theorem pad_sub (u v : UnitaryMatrix d) :
     (pad d u).val - (pad d v).val = inclusion d * (u.val-v.val) * (inclusion d)ᴴ := by
   change extend u.val - extend v.val = _

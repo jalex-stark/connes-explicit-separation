@@ -28,10 +28,6 @@ theorem roundDown (s : Phase3Wing.Loom.Result g x y b) :
   rw [pow_add]
   linarith only [t]
 
-theorem split (p : k+m=98) (h : ¬ Point.Witness (tiny r)) :
-    Result (slice p) (61+k) (61+m) (2*r+99) :=
-  roundDown (slice_of p h)
-
 theorem balanced (h : ¬ Point.Witness (tiny r)) :
     Result Phase3Wing.Loom.balanced 110 110 (2*r+99) :=
   roundDown (balanced_of h)
@@ -41,7 +37,6 @@ theorem narrow (h : ¬ Point.Witness (tiny r)) :
   roundDown (thin_of h)
 
 #print axioms roundDown
-#print axioms split
 #print axioms balanced
 #print axioms narrow
 end MIPStar.Connes.Phase3Gap.Binary

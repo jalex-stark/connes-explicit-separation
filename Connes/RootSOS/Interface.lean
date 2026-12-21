@@ -15,8 +15,4 @@ def Close (ε : ℝ) (a b : unitary (M d)) : Prop := q (a.val - b.val) ≤ ε ^ 
 def UnsignedLaws (u : Fin 6 → unitary (M d)) (ε : ℝ) : Prop :=
   AllTriples (Laws (Close ε)) u
 
-/-- The thirty-six laws in `root_check.py`, with tolerance ε in each. -/
-def SignedLaws (u : Fin 6 → unitary (M d)) (ε : ℝ) : Prop :=
-  AllTriples (Signed (Close ε)) u
-
 end MIPStar.Connes.RootSOS

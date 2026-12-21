@@ -21,23 +21,6 @@ structure Play (c : Board n m) (s : Plan n w) (T : Rect d k) (δ : ℝ) where
   bad : ∀ r ∈ rules c s, ∀ i j, r.accept i j = false →
     size (face (P r.x) i*T*reply (Q r.y) j) ≤ δ
 
-theorem from_loss {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
-    (S : QStrategy (Fin ((n+m)*2)) (Fin w) J K ι κ)
-    (hw : (spec c s).pairs.length ≤ 2^b)
-    (h : 1-(spec c s).played.winProb S.corr ≤ tiny (a*2+b)) :
-    ∃ (d k : ℕ) (T : Rect d k), size T = 1 ∧ Nonempty (Play c s T (tiny a)) := by
-  obtain ⟨d,k,T,P,Q,ht,e⟩ := rectangle S
-  refine ⟨d,k,T,ht,⟨⟨fun x => P ((spec c s).x x),fun y => Q ((spec c s).y y),
-    (tiny_pos _).le,?_⟩⟩⟩
-  intro r u i j t
-  obtain ⟨v,f⟩ := Rule.fails idxA (Equiv.refl _) (rules c s) u t
-  apply to_amplitude (w := b) (rectHSNorm_nonneg _ _)
-  apply (e _ _ i j).le.trans
-  apply ((spec c s).event S.corr_isProb v f).trans
-  refine mul_le_mul ?_ h (sub_nonneg.mpr ((spec c s).played.winProb_le_one S.corr_isProb))
-    (by positivity)
-  exact_mod_cast hw
-
 theorem mismatch (p q : K) (a : J) : (q = p ↔ a ≠ 2) ↔ (q = opp p ↔ a = 2) :=
   (show ∀ p q a, (q = p ↔ a ≠ (2:J)) ↔ (q = opp p ↔ a = 2) by decide) p q a
 
@@ -91,7 +74,6 @@ theorem box_test {x : Fin n} {y : Fin m} (f : y ∈ c.choices x) {p i : K} {a : 
   apply t.bad _ (has_box c s x y p f)
   exact (pair_at _ _ _ _ _ _).trans h
 
-#print axioms from_loss
 #print axioms row_test
 #print axioms box_mirror
 

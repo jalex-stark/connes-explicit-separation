@@ -1,4 +1,5 @@
-import Connes.Move.Main
+import Connes.Move.Locate
+import Connes.Move.Regular
 import Connes.Refine.Interface
 
 /-! FINITE2 §§7–8 at the reconstruction tolerances of Refine.

@@ -162,17 +162,7 @@ def small : CGame := game cover scheme board
 
 theorem unit_weights (x y : Fin 4) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem point_at {i z : ℕ} (f : Point.Forces LoomBoard.board z) (h : ¬ Point.Witness (tiny i)) :
-    Result small 4 4 41 41 (2*i+2*z+68) := by
-  obtain ⟨G,_,⟨v⟩⟩ := BlockBias.Saber.solution
-  have hg := Double.transfer LoomBoard.valid v.base.nontrivial v.base.involution
-    v.base.central (Saber.magic v) (Saber.fits v)
-  rw [show 2*i+2*z+68 = point_bits i (z+7) 0 4 by unfold Bundle.point_bits Bundle.point_budget; omega]
-  exact Bundle.weak_close equiv safeA safeB v.base.nontrivial v.base.central
-    (good _ _ (Branch.good _ _ hg)) (by decide) routing (forces ok f) h
-
 #print axioms ok
 #print axioms routing
 #print axioms unit_weights
-#print axioms point_at
 end MIPStar.Connes.Phase3Gap.Bay

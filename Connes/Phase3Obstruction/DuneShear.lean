@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.DawnResult
+import Connes.Phase3Obstruction.DawnRate
 
 /-! Specialize the weighted two-step estimate to the shear channel. -/
 namespace MIPStar.Connes.Phase3Obstruction.Dune.Shear
@@ -22,7 +22,6 @@ theorem decay256 (hn : n = 9700) : (1-2/101:ℝ)^n ≤ tiny 256 := by
   apply le_trans _ (pow_le_pow_left₀ (Real.exp_pos _).le e 256)
   rw [← Real.exp_nat_mul,← Real.exp_nat_mul,Real.exp_le_exp,hn]
   norm_num
-
 
 structure Pace (U : Fin h → UnitaryMatrix d) (n : ℕ) (q : ℝ) (X : CMatrix d) : Prop where
   travel : length U n X ^ 2 ≤ 102*cost U X + 74908800*q^2

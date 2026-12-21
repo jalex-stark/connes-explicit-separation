@@ -1,4 +1,4 @@
-import Connes.CrownRelative
+import Connes.CrownSpare
 import Connes.CrownTuned
 
 /-! Scalar consequences of the weak gap with coefficient 1/200.

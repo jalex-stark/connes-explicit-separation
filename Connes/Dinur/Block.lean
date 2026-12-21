@@ -1,4 +1,3 @@
-import Connes.Dinur.Doubling
 import Mathlib.Tactic.Positivity
 
 /-! Independent integer and scalar check of the 256-block calculation.
@@ -143,14 +142,8 @@ theorem rate {h : ℕ} {X d : ℕ → ℝ} (hpos : 0 < h)
     35868365 ≤ X (256*h) :=
   run steps mono hpos (i:=0) (by simp) (by simp [init]) root_check
 
-theorem doubling {ε : ℝ} (h : 0 ≤ ε) :
-    min (2*ε) (1/2) ≤ 1-Real.exp (-((7424*35868365/(256*1000000)/(11600/31))*ε)) := by
-  apply Doubling.double _ h
-  linarith only [Real.log_two_lt_d9]
-
 #print axioms root_check
 #print axioms rate
-#print axioms doubling
 
 #print axioms single
 #print axioms jump

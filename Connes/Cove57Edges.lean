@@ -336,9 +336,6 @@ theorem e23_02 : table.Edge 23 41 0 2 false :=
 theorem e23_12 : table.Edge 23 1 1 2 false :=
   ⟨rfl, 0, Or.inl rfl, rfl⟩
 
-theorem e23_03 : table.Edge 23 1 0 3 false :=
-  ⟨rfl, 1, Or.inl rfl, rfl⟩
-
 theorem e24_01 : table.Edge 24 8 0 1 false :=
   ⟨rfl, 0, Or.inl rfl, rfl⟩
 

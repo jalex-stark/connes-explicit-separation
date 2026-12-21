@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.OspreyBudget
-import Connes.Phase3Small.DriftRead
+import Connes.Phase3Small.DriftOuter
+import Connes.Phase3Small.DriftPart
 import Connes.Phase3Weft.Strong
 
 open MIPStar.Connes.Phase3Small

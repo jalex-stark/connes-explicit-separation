@@ -1,5 +1,7 @@
 import Connes.PinScore.Pack
-import Connes.PinScore.Recovery
+import Connes.PinScore.Projection
+import Connes.PinScore.Weighted
+import Connes.PinScore.Distance
 
 /-! The binary checks as state probabilities of commuting effects. -/
 namespace MIPStar.Connes.PinScore

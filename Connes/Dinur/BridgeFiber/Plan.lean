@@ -22,24 +22,6 @@ theorem uniformOn_fiber_symm (H : V →ₗ[K] Y) (j i : V) :
   rw [uniformOn, uniformOn, fiber_card_eq H j, fiber_card_eq H i]
   simp [present, eq_comm]
 
-/-- Expose H j on a uniform j, then resample i uniformly from that fiber. -/
-theorem disintegrate (H : V →ₗ[K] Y) (f : Y → V → ℝ) :
-    (∑ j, fair V j * ∑ i, uniformOn (fiber H j) i * f (H j) i) =
-      ∑ i, fair V i * f (H i) i := by
-  simp_rw [mul_sum]
-  rw [sum_comm]
-  refine sum_congr rfl fun i _ => ?_
-  have ht : 0 < (fiber H i).card := card_pos.mpr ⟨i, mem_fiber.mpr rfl⟩
-  calc
-    _ = ∑ j, uniformOn (fiber H i) j * (fair V i * f (H i) i) := by
-      refine sum_congr rfl fun j _ => ?_
-      rw [uniformOn_fiber_symm]
-      by_cases h : H j = H i
-      · rw [h, mul_left_comm]
-        rfl
-      · simp [uniformOn, present, h]
-    _ = _ := by rw [← sum_mul, uniformOn_total ht, one_mul]
-
 theorem uniform_base (H : V →ₗ[K] Y) (i : V) :
     (∑ j, fair V j * uniformOn (fiber H j) i) = fair V i := by
   have ht : 0 < (fiber H i).card := card_pos.mpr ⟨i, mem_fiber.mpr rfl⟩
@@ -125,9 +107,6 @@ def raw (x : X) (i : V) (s : Seed K V W) : ℝ :=
 theorem raw_nonneg (x : X) (i : V) (s : Seed K V W) : 0 ≤ P.raw x i s :=
   mul_nonneg (fair_nonneg s) (P.factor_nonneg x i s)
 
-theorem raw_total (x : X) (i : V) : ∑ s, P.raw x i s = 1 := by
-  simpa only [raw, factor, mul_assoc] using prefix_seed_total (P.C x) (P.onto x) (P.b x) i
-
 theorem conditional_total (f : F) (x : X) (i : V) : ∑ s, P.conditional f x i s = 1 := by
   simpa only [conditional, factor, mul_assoc] using
     prefix_conditioned_total (P.π f) (P.rep f) (P.enough_fiber f) (P.C x) (P.onto x) (P.b x) i
@@ -158,19 +137,12 @@ theorem density (f : F) (x : X) (i : V) (s : Seed K V W) :
   simpa only [scheme, conditional, factor, mul_assoc] using
     seed_density (P.π f) (P.rep f) (P.C x) (P.onto x) (P.b x) s i
 
-theorem seed_le (f : F) (s : Seed K V W) :
-    P.scheme.seed f s ≤ fair (Seed K V W) s / P.g :=
-  seed_domination_of_lower (P.π f) (P.rep f) (zero_lt_one.trans P.large)
-    (P.lower f) P.g_pos le_rfl s
-
 end Plan
 
-#print axioms disintegrate
 #print axioms uniform_base
 #print axioms Plan.scheme
 #print axioms Plan.density
 #print axioms Plan.conditional_total
-#print axioms Plan.raw_total
 #print axioms Plan.conditional_le
 
 end MIPStar.Connes.Dinur.BridgeFiber

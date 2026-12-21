@@ -43,17 +43,6 @@ theorem charged (hp : p.IsProb) {x : X} {y : Y} (h : (x,y) ∈ s.pairs) :
     mul_comm _ s.played.total,s.total] at g
   exact (le_mul_of_one_le_left (miss_nonneg hp _ _) (s.one_le x y h)).trans g
 
-theorem charge {w a : ℕ} (S : FiniteSpec n m 4 4 X Y) {q : Corr (Fin n) (Fin m) I I}
-    (hp : q.IsProb) {x : X} {y : Y} (h : (x,y) ∈ S.pairs)
-    (hw : S.pairs.length ≤ 2^w) (hl : 1-S.played.winProb q ≤ Crown.tiny (a*2+w)) :
-    missProb S.played q (S.x x) (S.y y) ≤ Crown.tiny a ^ 2 := by
-  apply (charged S hp h).trans
-  rw [Crown.tiny_pow]
-  apply le_trans _ (Crown.tiny_mul (m := w) (n := a*2+w) (by omega))
-  exact mul_le_mul (by exact_mod_cast hw) hl
-    (sub_nonneg.mpr (S.played.winProb_le_one hp)) (by positivity)
-
 #print axioms blocks
-#print axioms charge
 end
 end MIPStar.Connes.Energy

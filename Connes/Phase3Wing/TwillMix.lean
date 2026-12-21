@@ -18,10 +18,6 @@ def Schedule (g : Grid X Y) (m : Mask X Y) (f : J → J → ℕ) (a b c : ℕ) :
     ∀ j, (∑ z, ∑ i, f i z) + f 0 j ≤ a ∧ f 0 j ≤ b ∧
       2*(∑ i, f i j)+(∑ z, f 0 z) ≤ c
 
-instance [∀ i j, Decidable (m i j)] : Decidable (Schedule g m f a b c) := by
-  unfold Schedule
-  infer_instance
-
 namespace Schedule
 variable (z : Schedule g m f a b c) (t : Links m g P Q T θ)
   (v : g.Covers (g.indirect m))

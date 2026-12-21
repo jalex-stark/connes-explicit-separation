@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.RayProjection
-import Connes.Phase3Obstruction.RaySix
+import Connes.Phase3Obstruction.RayBounds
 import Connes.Phase3Obstruction.HaloWords
 
 /-! Use the comparisons from LensWords and HaloWords on the longest

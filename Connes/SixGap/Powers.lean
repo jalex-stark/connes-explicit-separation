@@ -57,13 +57,5 @@ theorem weak_core (g : B.Strong δ) :
   have h := pointwise B X (fun i j => shift_of_local (local19 g i j) hx)
   linarith only [h, sq_nonneg δ]
 
-/-- The dyadic weak gap used to heat the nine-generator compressor tuple. -/
-theorem weak (g : B.Strong δ) :
-    FiniteMatrixWeakGap B.powers (1/256) ((2^32*δ)^2) := by
-  intro X hx
-  have h := weak_core g X hx
-  rw [← cost_egy] at h ⊢
-  linarith only [h, cost_pos B.powers X, sq_nonneg δ]
-
 end
 end MIPStar.Connes.SixGap

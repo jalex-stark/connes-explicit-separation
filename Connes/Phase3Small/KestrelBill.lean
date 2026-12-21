@@ -22,12 +22,4 @@ def design : Stem.Design 44 31 31 where
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 32768
 
-theorem checked : Stem.Ready (w:=mask) true centers sheet KestrelPayload.plan Braid.Frame.table
-    design oldAgain 1000000 := by
-  refine Stem.verify (by decide) (by decide +kernel) ?_ ?_ ?_
-  · decide +kernel
-  · decide +kernel
-  · decide +kernel
-
-#print axioms checked
 end MIPStar.Connes.Phase3Small.Kestrel

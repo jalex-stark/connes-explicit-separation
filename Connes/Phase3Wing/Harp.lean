@@ -41,8 +41,6 @@ theorem exact_size : game.weights.length = 262 ∧ game.wins.length = 950 := by
   have h := Twine.Tally.tally apart live_pairs
   exact ⟨h.1.trans count,h.2.trans won⟩
 
-theorem unit_weights : ∀ v ∈ game.weights, v.2.2 = 1 := Lace.unit_weights scheme
-
 variable {r d k : ℕ} {T : Rect d k} {δ : ℝ} {Q : Clip.Bits 60 k} {X : Fin 98 → Square.Obs d}
 
 theorem recoverPoint (ev : Actual scheme T X Q δ) (n : 0 ≤ δ)
@@ -62,7 +60,6 @@ theorem point_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
     (by norm_num) (by rw [count]; norm_num) recoverPoint h)
 
 #print axioms exact_size
-#print axioms unit_weights
 #print axioms recoverPoint
 #print axioms point_of
 end MIPStar.Connes.Phase3Wing.Harp

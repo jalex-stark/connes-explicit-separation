@@ -11,7 +11,6 @@ def flip (a : I) : I := ![1,0,3,2] a
 
 theorem flip0 (a : I) : sign (flip a) 0 = sign a 0 := by revert a; decide
 theorem flip1 (a : I) : sign (flip a) 1 = !(sign a 1) := by revert a; decide
-theorem flip2 (a : I) : sign (flip a) 2 = !(sign a 2) := by revert a; decide
 
 theorem row_two (P : Obs d) (j : J) :
     (P.row j).val = 1 - (2:ℂ) • part P j true := by

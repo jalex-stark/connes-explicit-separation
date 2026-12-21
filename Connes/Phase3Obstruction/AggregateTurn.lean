@@ -1,5 +1,9 @@
-import Connes.Phase3Obstruction.OrientedMain
-import Connes.Phase3Obstruction.PositiveRate
+import Connes.Phase3Obstruction.OrientedGap
+import Connes.Phase3Obstruction.Heat31
+import Connes.Phase3Obstruction.FlexLines
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.Phase3Obstruction.JointInterface
 
 /-! Adapt Accel.Controls and HingeTurn/Spin, using the smaller exceptional
 coefficient of Minor and retaining the additive rotation error. -/

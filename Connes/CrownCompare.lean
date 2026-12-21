@@ -80,33 +80,7 @@ theorem shears_le : cost B.shears X ≤ disp B.t X ^ 2 + disp B.u X ^ 2 + disp B
   linarith only [l,comm_sq X B.t B.u,comm_sq X B.u B.v,comm_sq X B.v B.t,
     cost_pos B.shears X]
 
-/-- Single inequality for the three terms in the smoothing distance estimate. -/
-theorem weighted_distance :
-    46 * Real.sqrt (cost B.powers X) + 46 * Real.sqrt (cost B.shears X) + disp B.r X ≤
-    1024 * Real.sqrt (cost B.G X) := by
-  have g := B.split_cost X
-  have p := B.powers_le X
-  rw [cost_sum] at p
-  norm_num at p
-  have u := B.shears_le X
-  have h := cost_pos B.H X
-  have a := cost_pos B.powers X
-  have b := cost_pos B.shears X
-  have c := Real.sq_sqrt (cost_pos B.G X)
-  have t := sq_nonneg (disp B.r X)
-  have hr : disp B.r X ≤ 6 * Real.sqrt (cost B.G X) := by
-    apply (sq_le_sq₀ (disp_pos _ _) (by positivity)).mp
-    linarith only [c,g,u,h,b]
-  have hp : Real.sqrt (cost B.powers X) ≤ 15 * Real.sqrt (cost B.G X) := by
-    apply Real.sqrt_le_iff.mpr
-    exact ⟨by positivity,by linarith only [g,c,p,h,u,b,t]⟩
-  have ht : Real.sqrt (cost B.shears X) ≤ 6 * Real.sqrt (cost B.G X) := by
-    apply Real.sqrt_le_iff.mpr
-    exact ⟨by positivity, by linarith only [g,c,h,u,t]⟩
-  linarith only [hp,ht,hr,Real.sqrt_nonneg (cost B.G X)]
-
 #print axioms powers_single
-#print axioms weighted_distance
 
 end
 end MIPStar.Connes.Crown.Base

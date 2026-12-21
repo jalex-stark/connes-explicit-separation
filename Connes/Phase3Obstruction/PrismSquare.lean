@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.FareReach
+import Connes.Phase3Obstruction.FareGain
 
 /-!
 A seven-point inequality. The six vectors are measured from the

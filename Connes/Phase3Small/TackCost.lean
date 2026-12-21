@@ -60,21 +60,5 @@ theorem cell (x : Fin l ⊕ Fin t) (e : Exception j x) (a b : I)
     simp only [entry,operator,flipped,Sum.elim_inr,step,readBit,cor.2.1,cor.2.2.1,box,if_true] at k h ⊢
     exact fresh _ _ _ _ _ _ _ h k
 
-theorem signal_loss (x : Fin l ⊕ Fin t) (e : Exception j x) (V : I → I → Bool)
-    (z : ∀ a b, V a b = false → sign a 1 = !sign b 1) :
-    (∑ a, ∑ b, if V a b then 0 else
-      entry u (seen D a₀) x a T (box j (bob D) j.column b)) ≤ ((L:ℝ)*δ)^2 := by
-  have f (a b : I) : (if V a b then 0 else
-      entry u (seen D a₀) x a T (box j (bob D) j.column b)) ≤ (128000*δ)^2 := by
-    cases h : V a b
-    · exact cell D ready x e a b (z _ _ h)
-    · exact sq_nonneg _
-  refine (sum_le_sum (s:=univ) fun a _ => sum_le_sum (s:=univ) fun b _ => f a b).trans ?_
-  have p := D.nonneg
-  have y : (580000:ℝ) ≤ L := by exact_mod_cast ready.2.2.2.2.2
-  simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
-  linarith only [pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right y p) 2,sq_nonneg δ]
-
-#print axioms signal_loss
 end
 end MIPStar.Connes.Phase3Small.Tack

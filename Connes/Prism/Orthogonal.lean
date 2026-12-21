@@ -15,11 +15,6 @@ theorem left_le {X : Rect k d} (p : IsStarProjection P) : size (P*X) ≤ size X 
   rw [Matrix.mul_zero] at t
   exact Wire.of_zero t
 
-theorem right_le {X : Rect d k} (p : IsStarProjection P) : size (X*P) ≤ size X := by
-  have t := (Wire.at_zero (le_refl (size X))).rproj p
-  rw [Matrix.zero_mul] at t
-  exact Wire.of_zero t
-
 theorem cross_bound (A B : M k) :
     matrixTraceReal 1 (A * B) ≤ size A ^ 2 / 8 + 2 * size B ^ 2 := by
   have h := sq_nonneg (size (Aᴴ - ((4:ℝ) • B)))

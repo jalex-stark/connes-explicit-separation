@@ -1,5 +1,5 @@
 import Connes.Dinur.BridgePath.Labels
-import Connes.Dinur.BridgePath.Tests
+import Connes.Dinur.BridgePath.Normalize
 
 /-! A law on 4K labels and one residual alphabet. The marginal mask identity
 is an exact finite change of variables, also for lists with repetitions. -/

@@ -13,9 +13,6 @@ def extra (d : ℕ) : ℕ := d / 2^120
 /-- Use a single enlarged ambient algebra for both regularity conclusions. -/
 def size (d : ℕ) := d + extra d
 
-instance size_neZero (d : ℕ) [NeZero d] : NeZero (size d) :=
-  ⟨(Nat.add_pos_left (NeZero.pos d) _).ne'⟩
-
 /-- Recovered unital algebra with the two tests of FINITE2.md (20).
 The trace denominator remains d, even on the stacked space of dimension m. -/
 structure Recovered {h m : ℕ} (d : ℕ) (W : Fin (h+h) → UnitaryMatrix m)

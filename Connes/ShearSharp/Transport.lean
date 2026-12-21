@@ -1,4 +1,5 @@
-import Connes.RootSOS.Unsigned
+import Connes.RootSOS.Abstract
+import Connes.RootSOS.UnsignedFee
 
 /-! KAZHDAN §2. The certificate only needs the values of the original
 coefficient on products of the form a⁻¹b for basis words a and b. The

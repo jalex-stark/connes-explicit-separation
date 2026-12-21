@@ -46,15 +46,4 @@ theorem levelBound (k : ℕ) : ∑ j ∈ range k, levelFee j ≤ 32/3 := by
     rw [Nat.cast_ofNat] at h₀
     linarith only [h₀,ht]
 
-theorem levelFin (k : ℕ) : ∑ i : Fin (k+1), levelFee (k-i.val) ≤ 32/3 := by
-  have t := levelBound (k+1)
-  rw [← Fin.sum_univ_eq_sum_range] at t
-  have h : ∑ i : Fin (k+1), levelFee (k-i.val) = ∑ i : Fin (k+1), levelFee i.val := by
-    apply Fintype.sum_equiv (Fin.revPerm : Equiv.Perm (Fin (k+1)))
-    intro i
-    change levelFee (k-i.val) = levelFee i.rev.val
-    rw [Fin.val_rev,show k+1-(i.val+1) = k-i.val by omega]
-  exact h.trans_le t
-
-#print axioms levelFin
 end MIPStar.Connes.Phase3Obstruction

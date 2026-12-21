@@ -1,5 +1,7 @@
 import Connes.Phase3Obstruction.Quad
-import Connes.Phase3Obstruction.Travel
+import Connes.Phase3Obstruction.Distance
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Pump
 
 /-!
 A one-sided version of HeatPolar. The final defect paired against

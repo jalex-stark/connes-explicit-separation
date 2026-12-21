@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.FarePick
+import Connes.Phase3Obstruction.FareBill
 
 /-!
 The price at stage i depends on the number of cycles already

@@ -38,8 +38,5 @@ theorem exact_gradient (Q : Resolution B) {F : Frame A} (W : Weights F) (c : Q.I
   change (∑ k, q (x k*Q.p k)) ≤ 4*r^2 + Block.ip y (conjBy (w*v).val y)
   linarith only [ht]
 
-def moment (p : Profile) (δ r : ℝ) :=
-  5*r^2 + (25/16)*(2*δ + (p.distance + tiny 16))^2
-
 end
 end MIPStar.Connes.Inset

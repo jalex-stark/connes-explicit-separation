@@ -27,12 +27,6 @@ def read (u : Slot) := clip (s.part u)
 def board : Test := fun u v a b =>
   decide (∃ i : I, s.read u i = s.read u a ∧ s.p.board c u v i b = true)
 
-theorem refine_old {u v : Slot} {a b : I} (h : s.board c u v a b = false) :
-    s.p.board c u v a b = false := by
-  apply Bool.eq_false_iff.mpr
-  intro t
-  exact (of_decide_eq_false h) ⟨a,rfl,t⟩
-
 def safe (x : Fin n) (y : Fin m) (u : Slot) :=
   ∀ a b i, s.read u i = s.read u a → c.check x y i b = c.check x y a b
 

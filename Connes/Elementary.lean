@@ -1,4 +1,4 @@
-import Connes.Transport
+import Connes.RelSpec
 import Mathlib.Algebra.Group.Hom.End
 import Mathlib.Algebra.Group.Prod
 import Mathlib.Tactic.Abel
@@ -40,17 +40,12 @@ def E (r : Pair) (f : A →+ A) : AddAut (Vec A) where
   map_add' x y := by cases r <;> simp [row, Prod.ext_iff] <;> abel
 
 theorem E_apply (r : Pair) (f : A →+ A) (x : Vec A) : E r f x = row f x r := rfl
-theorem E_inv (r : Pair) (f : A →+ A) (x : Vec A) :
-    (E r f)⁻¹ x = row (-f) x r := rfl
 
 theorem cm_iff {G : Type} [Group G] (u v w : G) : cm u v = w ↔ u*v = w*v*u := by
   rw [cm, mul_inv_eq_iff_eq_mul, mul_inv_eq_iff_eq_mul]
 
 theorem comm_iff {G : Type} [Group G] (u v : G) : cm u v = 1 ↔ u*v = v*u := by
   rw [cm_iff, one_mul]
-
-theorem comm_rev {G : Type} [Group G] {u v : G} (h : cm u v = 1) : cm v u = 1 :=
-  (comm_iff _ _).mpr ((comm_iff _ _).mp h).symm
 
 theorem E_add (r : Pair) (f g : A →+ A) : E r (f+g) = E r f * E r g := by
   apply AddEquiv.ext

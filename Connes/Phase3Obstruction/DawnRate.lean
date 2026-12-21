@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.DawnFlatRate
-import Connes.Phase3Obstruction.DawnTerminal
+import Connes.Phase3Obstruction.DawnLamp
 
 /-! Evaluate the one-sided lamp price with ten panels and five
 elementary order tests. The first pair has its own multiplier. -/

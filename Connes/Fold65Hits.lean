@@ -181,9 +181,6 @@ theorem h19_23 : s.Hit (limit ε) 19 5 2 3 false :=
 theorem h20_01 : s.Hit (limit ε) 20 15 0 1 false :=
   (c15_01 s).hit e20_01 (by decide)
 
-theorem h20_03 : s.Hit (limit ε) 20 20 0 3 false :=
-  (c20_03 s).hit e20_03 (by decide)
-
 theorem h20_23 : s.Hit (limit ε) 20 15 2 3 false :=
   (c15_23 s).hit e20_23 (by decide)
 
@@ -469,9 +466,6 @@ theorem h44_02 : s.Hit (limit ε) 44 38 0 2 false :=
 theorem h44_03 : s.Hit (limit ε) 44 30 0 3 false :=
   (c30_03 s).hit e44_03 (by decide)
 
-theorem h44_12 : s.Hit (limit ε) 44 30 1 2 false :=
-  (c30_12 s).hit e44_12 (by decide)
-
 theorem h44_01 : s.Hit (limit ε) 44 4 0 1 false :=
   (c4_01 s).hit e44_01 (by decide)
 
@@ -495,9 +489,6 @@ theorem h46_03 : s.Hit (limit ε) 46 19 0 3 false :=
 
 theorem h46_02 : s.Hit (limit ε) 46 33 0 2 false :=
   (c33_02 s).hit e46_02 (by decide)
-
-theorem h46_12 : s.Hit (limit ε) 46 19 1 2 false :=
-  (c19_12 s).hit e46_12 (by decide)
 
 theorem h46_13 : s.Hit (limit ε) 46 33 1 3 false :=
   (c33_13 s).hit e46_13 (by decide)

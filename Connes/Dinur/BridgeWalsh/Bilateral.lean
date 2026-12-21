@@ -62,17 +62,5 @@ theorem bilateral (hv1 : v < 1) (x : ι × κ → ℂ) :
       BridgeJoin.sq x by ring] at h
   exact h
 
-/-- The unit-state form with average real endpoint overlap. -/
-theorem bilateral_unit (hv1 : v < 1) (x : ι × κ → ℂ) (hx : BridgeJoin.sq x = 1) :
-    Real.sqrt ((event x P.row P.col (P.data W) + event x R.row R.col (R.data W') +
-      (event x S.row S.col (S.data F) + event x T.row T.col (T.data F'))) / 4) ≤
-    Real.sqrt v +
-      Real.sqrt (1-v) * Real.sqrt (1 - (ip x (P.cross R H *ᵥ x) + ip x (S.cross T K *ᵥ x))/2) := by
-  have h := P.bilateral R H hsym hinj hv hp hr S T K ksym kinj hs ht hv1 x
-  rw [P.chord_formula, S.chord_formula, hx, Real.sqrt_one, mul_one] at h
-  convert h using 4
-  ring
-
 #print axioms bilateral
-#print axioms bilateral_unit
 end MIPStar.Connes.Dinur.BridgeWalsh.Cell

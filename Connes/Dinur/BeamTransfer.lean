@@ -108,12 +108,6 @@ theorem checked (i : Fin 9) : Admissible 5852 rates (prices i) (cuts i) := by
   · exact pay7
   · exact pay8
 
-theorem from_trials {p : ℕ → ℝ} {s : ℝ} (counts : Counts 5852 p)
-    (tr : 0.49 ≤ p 0 → ∀ i, AtRow 5852 p rates (prices i) (cuts i))
-    (loss : s ≤ p 0 + 4*exp (-(87/10))) : s < 0.499961 :=
-  conditional counts.pos counts.mass (fun hi i => counts.valid hi (checked i) (tr hi i)) loss
-
 #print axioms checked
-#print axioms from_trials
 end
 end MIPStar.Connes.Dinur.BeamRun

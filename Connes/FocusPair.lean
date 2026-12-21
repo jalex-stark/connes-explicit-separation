@@ -18,10 +18,6 @@ only on the box. -/
 def Pair (i j : I) (x : U d) (s : U k) :=
   Close (3*ε) (L x (g.atC i+g.atC j)) (R s (g.atC i+g.atC j))
 
-theorem Pair.swap {g : Sharp T ε} {x : U d} {s : U k}
-    (h : g.Pair i j x s) : g.Pair j i x s := by
-  rw [Pair,add_comm]; exact h
-
 theorem compare_pair (h : i ≠ j) (q : Obs k) (c : Bits)
     (a : Close ε ((g.p 0).pick (together i j)*T) (T*q.pick c))
     (p : Obs d) (b : Bits)

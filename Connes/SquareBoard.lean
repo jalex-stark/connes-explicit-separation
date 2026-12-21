@@ -57,9 +57,6 @@ def Edge (x : Fin n) (y : Fin m) (i j : I) (f : Bool) : Prop :=
   c.row x = none ∧ ∃ p : K, OnSide i j (c.color y) p ∧
     c.slot x (c.color y) p = some (y,f)
 
-instance (x : Fin n) (y : Fin m) (i j : I) (f : Bool) :
-    Decidable (c.Edge x y i j f) := by unfold Edge; infer_instance
-
 variable {c} {x : Fin n} {y : Fin m} {i j : I} {f : Bool}
 
 theorem Edge.flip (h : c.Edge x y i j f) : c.Edge x y j i f := by

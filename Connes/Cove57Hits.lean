@@ -190,9 +190,6 @@ theorem h19_23 : s.Hit (limit ε) 19 3 2 3 false :=
 theorem h20_01 : s.Hit (limit ε) 20 12 0 1 false :=
   (c12_01 s).hit e20_01 (by decide)
 
-theorem h20_03 : s.Hit (limit ε) 20 28 0 3 false :=
-  (c28_03 s).hit e20_03 (by decide)
-
 theorem h20_23 : s.Hit (limit ε) 20 12 2 3 false :=
   (c12_23 s).hit e20_23 (by decide)
 

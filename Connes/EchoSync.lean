@@ -45,13 +45,7 @@ theorem line_model : SyncScore.Model Line.game.toGame (BinaryScore.bits rfl) := 
   exact model Line.honest Pins.valid v.base.nontrivial v.base.involution v.base.central
     (Frame.magic v) (Frame.fits v) _
 
-theorem short_model : SyncScore.Model Short.game.toGame (BinaryScore.bits rfl) := by
-  obtain ⟨G,_,⟨v⟩⟩ := Twine.solution
-  exact model Short.honest Pins.valid v.base.nontrivial v.base.involution v.base.central
-    (Frame.magic v) (Frame.fits v) _
-
 #print axioms model
 #print axioms line_model
-#print axioms short_model
 end
 end MIPStar.Connes.Echo

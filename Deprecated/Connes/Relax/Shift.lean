@@ -1,0 +1,97 @@
+import Connes.Relax.Shift
+import Deprecated.Connes.Relax.Pad
+import Deprecated.Connes.SixReturn.Main
+
+/-! Declarations formerly in `Connes.Relax.Shift` that no main theorem uses. -/
+
+/-! Identity extension for both presentations on the new common dimension.
+Only unsigned constraints are transported. -/
+namespace MIPStar.Connes.Relax
+
+open Crown AltPort ConnesSeven Weighted
+noncomputable section
+
+variable {d : ℕ} {δ : ℝ} {u v : UnitaryMatrix d}
+
+theorem unpad [NeZero d] (h : Near (49/100) (pad d u) (pad d v)) : Near (1/2) u v := by
+  have m := pow_le_pow_left₀ (unitaryDist_nonneg _ _) h 2
+  rw [pad_dist_sq] at m
+  apply (sq_le_sq₀ (unitaryDist_nonneg _ _) (by norm_num : (0:ℝ) ≤ 1/2)).mp
+  linarith only [m,mul_le_mul_of_nonneg_right (pad_range (d := d)).1
+    (sq_nonneg (unitaryDist u v))]
+
+namespace Independent
+
+variable {η : ℝ} {B : Six d}
+
+end Independent
+
+namespace Four
+
+open Crown.Base
+variable {B : Base d}
+
+/-- Identity extension applied to each of the four literal generators. -/
+def padded (B : Base d) : Base (size d) :=
+  ⟨pad d B.a,pad d B.r,pad d B.t,pad d B.y⟩
+
+theorem inputs [NeZero d] (g : B.Inputs δ) : (padded B).Inputs δ := by
+  constructor
+  · simpa only [padded,map_pow,map_one]
+      using pad_near g.order
+  · simpa only [padded,map_pow,map_one]
+      using pad_near g.cycle
+  · simpa only [padded,map_ck,map_one]
+      using pad_near g.ra
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.rb
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.cd
+  · simpa only [padded,map_ck,map_one,z,map_pow]
+      using pad_near g.za
+  · simpa only [padded,map_ck,map_one,z,map_pow]
+      using pad_near g.zr
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.na
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.nb
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.tp
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.up
+  · simpa only [padded,map_ck,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.qp
+  · simpa only [padded,map_ck,map_one]
+      using pad_near g.ta
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.tb
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.tc
+  · simpa only [padded,map_ck,map_one,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.te
+  · simpa only [padded,map_ck,b,c,d1,e,Base.u,Base.v,p,q,map_ad,map_inv]
+      using pad_near g.move
+
+theorem pad_H (B : Base d) :
+    (padded B).H = (fun i => pad d (B.H i)) := by
+  funext i
+  fin_cases i <;> simp [H,b,c,d1,e,padded,map_ad]
+
+theorem pad_G (B : Base d) :
+    (padded B).G = (fun i => pad d (B.G i)) := by
+  funext i
+  fin_cases i <;> simp [G,Base.u,Base.v,b,c,d1,e,padded,map_ad]
+
+theorem pad_mark (B : Base d) :
+    (padded B).g = pad d B.g ∧ (padded B).l = pad d B.l := by
+  simp only [g,l,d1,c,b,z,padded,map_ad,map_pow,and_self]
+
+#print axioms inputs
+#print axioms pad_mark
+
+end Four
+
+#print axioms unpad
+
+end
+end MIPStar.Connes.Relax

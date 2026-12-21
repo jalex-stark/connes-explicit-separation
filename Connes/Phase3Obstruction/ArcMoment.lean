@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenTest
+import Connes.Phase3Obstruction.LumenFinish
 
 /-!
 Keep the first moment of a mixed conjugation in the price estimate.

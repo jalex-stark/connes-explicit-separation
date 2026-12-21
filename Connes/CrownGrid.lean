@@ -127,11 +127,6 @@ theorem skew_cancel (f : Array19 E) : skew (unskew f) = f := by
   funext i j k
   simp only [skew, unskew, sub_add_cancel]
 
-omit [AddCommGroup E] [Module ℝ E] in
-theorem unskew_cancel (f : Array19 E) : unskew (skew f) = f := by
-  funext i j k
-  simp only [skew, unskew, add_sub_cancel_right]
-
 theorem unskew_adj (b : Form E) (f g : Array19 E) :
     (dot3 b).dot (unskew f) g = (dot3 b).dot f (skew g) := by
   rw [dot3_eq, dot3_eq]

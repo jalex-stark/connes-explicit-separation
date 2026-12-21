@@ -21,12 +21,6 @@ def matchOn (u : Site) (i : I) (v a p : Site) (b : I) : Prop :=
   w.p.w.row a = x ∧ w.p.w.col p = m ∧ w.p.link (r.x x) p ∧ w.p.link a p ∧
   edge a v ∧ (∀ y z, w.left a y = w.left a z → bitA m y = bitA m z)
 
-instance (u : Site) (i : I) (v a p : Site) (b : I) :
-    Decidable (matchOn (w:=w) r u i v a p b) := by
-  unfold matchOn
-  dsimp only
-  infer_instance
-
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {δ : ℝ} {c : Test}
   {s : Aligned w.p c T δ} (t : Deep w s)

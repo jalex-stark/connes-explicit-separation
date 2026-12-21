@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.CompassMoments
+import Connes.Phase3Obstruction.CompassCost
 
 /-! Apply the centered slide of Compass to the uniform chart of
 OrientedWalk. The weight is the identity so all displacements vanish. -/

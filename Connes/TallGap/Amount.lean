@@ -18,11 +18,6 @@ variable {d h n m j : ℕ} {U : Fin h → UnitaryMatrix d} {β γ ν a e D g b :
 variable {c : Channel U β} {s : Aperture.Seed c n γ ν}
 variable {ι : Type} [Fintype ι] {X : ι → CMatrix m}
 
-private theorem solve {x y z L V A B : ℝ} (h : g*x ≤ y + z)
-    (hz : z ≤ 2^44 * B) (hy : y ≤ 2*L + 8*V) (hv : V ≤ A) :
-    g/2*x ≤ L + (4*A + 2^43*B) := by
-  linarith only [h,hz,hy,hv]
-
 private theorem contract {P Z : CMatrix d} (hp : IsStarProjection P)
     (hx : Charge.Test P Z) (hz : Z*Z ≤ P) : Z ≤ P := by
   have hh := congrArg star hx.2.1

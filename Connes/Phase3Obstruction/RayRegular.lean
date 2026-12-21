@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.RayRows
-import Connes.Phase3Obstruction.CometSix
+import Connes.Phase3Obstruction.CometTotal
+import Connes.Phase3Obstruction.MercurySix
 
 /-! Refine the precision profile of Weighted.Interface and ATCutPad.Shift.
 The rotation order gets a tighter bound than the lamps, while the three

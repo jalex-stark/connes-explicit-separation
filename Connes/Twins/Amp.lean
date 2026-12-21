@@ -20,11 +20,6 @@ def block (Z : Full n d) (i j : Fin n) : CMatrix d :=
 def assemble (Z : Fin n → Fin n → CMatrix d) : Full n d :=
   fun a b => Z a.1 b.1 a.2 b.2
 
-theorem block_assemble (Z : Fin n → Fin n → CMatrix d) (i j : Fin n) :
-    block (assemble Z) i j = Z i j := rfl
-
-theorem assemble_block (Z : Full n d) : assemble (block Z) = Z := rfl
-
 theorem block_one (i j : Fin n) :
     block (1 : Full n d) i j = if i = j then 1 else 0 := by
   by_cases he : i = j

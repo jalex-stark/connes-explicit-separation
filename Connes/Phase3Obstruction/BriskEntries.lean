@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.ModelPick
+import Connes.Phase3Obstruction.ModelInvoice
 
 /-! Split a unit's charges into those at its initial point and
 those at the result. Some endpoint and order charges are paid

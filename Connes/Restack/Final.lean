@@ -26,17 +26,6 @@ theorem stack_sharp (C : Refine.OverlapCover U n) {b : ℝ} (g : Crown.Ready U b
   exact ⟨m, hm, R.W, R.Y, R.partition, R.partition_nonzero, R.dim_le, hs,
     R.partial_isometry, R.coverage.trans (by norm_num), R.intertwining.trans (by norm_num)⟩
 
-/-- Reconstruction from the common ready tolerance used for the cover. -/
-theorem stack (C : Refine.OverlapCover U n) {b : ℝ} (g : Crown.Ready U b)
-    (hb : b ≤ (1/2:ℝ)^240) :
-    ∃ m, NeZero m ∧ ∃ (W : Fin (h+h) → UnitaryMatrix m)
-      (Y : Matrix (Fin m) (Fin d) ℂ) (P : MatrixScalarGapPartition W ((1/2:ℝ)^70)),
-      (∀ i, P.E i ≠ 0) ∧ m ≤ 3*d ∧ Refine.NormalSmooth W ∧
-      IsStarProjection (Yᴴ*Y) ∧ matrixTraceReal d (1-Yᴴ*Y) ≤ (1/2:ℝ)^54 ∧
-      matrixIntertwiningEnergy d (Fin.append U U) W Y ≤ (1/2:ℝ)^124 :=
-  stack_sharp C g (hb.trans (by norm_num))
-
 #print axioms stack_sharp
-#print axioms stack
 
 end MIPStar.Connes.Restack

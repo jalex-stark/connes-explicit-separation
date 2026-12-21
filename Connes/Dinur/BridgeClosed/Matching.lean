@@ -98,12 +98,6 @@ theorem unit_cross (hval : G.qValue ≤ v) (hv : v ≤ 1) (ψ : ι × κ → ℂ
       Real.sqrt (S.cubeMean R H ψ unif) := by
   simpa only [hψ, Real.sqrt_one, mul_one] using h.cross S hval hv ψ
 
-theorem normalized_cross (hval : G.qValue ≤ v) (hv : v ≤ 1) (ξ : ι × κ → ℂ)
-    (hξ : 0 < BridgeJoin.sq ξ) :
-    Real.sqrt (1-v) ≤ Real.sqrt (event (normalizeVec ξ) S.row1 S.col2 D.hybrid.loss12) +
-      Real.sqrt (S.cubeMean R H (normalizeVec ξ) unif) :=
-  h.unit_cross S hval hv (normalizeVec ξ) (sq_normalize hξ)
-
 end Matches
 
 #print axioms Matches.ofHalves
@@ -111,5 +105,4 @@ end Matches
 #print axioms Matches.loss12
 #print axioms Matches.cross
 #print axioms Matches.unit_cross
-#print axioms Matches.normalized_cross
 end MIPStar.Connes.Dinur.BridgeClosed

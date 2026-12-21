@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.MercurySmooth
+import Connes.Phase3Obstruction.MercuryHeat
 
 /-! Repeat ShortWalk.Moment with a one-third Young coefficient
 because the full distance charge is now the larger term. -/

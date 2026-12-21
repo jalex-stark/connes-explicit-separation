@@ -18,9 +18,6 @@ structure Moves (B : Six d) (δ : ℝ) : Prop where
   te : Near δ (ck B.t B.e) 1
   move : Near δ (ad B.t B.d1) (ck (ck B.c B.a) (ck B.b B.d1))
 
-theorem base_moves {A : Base d} (g : A.Inputs δ) : Moves (initial A) δ :=
-  ⟨g.cycle,g.ra,g.rb,g.ta,g.tb,g.tc,g.te,g.move⟩
-
 theorem six_moves (g : B.Strong δ) : Moves B δ :=
   ⟨g.cycle,g.ra,g.rb,g.ta,g.tb,g.tc,g.te,g.move⟩
 

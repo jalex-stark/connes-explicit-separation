@@ -45,44 +45,8 @@ theorem symmetric (t : Four) (v w : U) :
   rw [C.left_apply, C.left_apply, H.bit_combine, H.bit_combine, C.proj_right,
     C.proj_right, Four.symmetric]
 
-include C in
-theorem combine_injective : Function.Injective (combine x y) := by
-  intro a b h
-  have he := congrArg (fun z => H.bit z C.p) h
-  have hf := congrArg (fun z => H.bit z C.q) h
-  simp only [H.bit_combine, C.first, C.second, Four.dot, Four.E, Four.F,
-    Bool.and_true, Bool.and_false, Bool.xor_false, Bool.false_xor] at he hf
-  exact Prod.ext he hf
-
-/-- The chart has no hidden multiplicities, even for the zero label. -/
-theorem injective (t : Four) : Function.Injective (fun v => (C.left v, C.right t v)) := by
-  intro v w h
-  have hp := C.combine_injective (congrArg Prod.fst h)
-  have hr : C.right t v = C.right t w := congrArg Prod.snd h
-  calc
-    v = C.move (C.right t v) (H.proj x y v) := (C.restore v _).symm
-    _ = C.move (C.right t w) (H.proj x y w) := by rw [hr, hp]
-    _ = w := C.restore w _
-
-/-- The image is exactly the prescribed space S. -/
-theorem mem_range_iff (t : Four) (u w : U) :
-    (∃ v, C.left v = u ∧ C.right t v = w) ↔
-    ∃ q, combine x y q = u ∧ H.proj x y w = Four.twist t q := by
-  constructor
-  · rintro ⟨v,rfl,rfl⟩
-    exact ⟨H.proj x y v,rfl,C.proj_right t v⟩
-  · rintro ⟨q,rfl,hq⟩
-    refine ⟨C.move w q, ?_, ?_⟩
-    · rw [C.left_apply, C.proj_move]
-    · rw [C.right_apply, C.proj_move, ← hq, C.restore]
-
 /-- Retain exactly the points with nonzero first component. -/
 abbrev Kept (H : Twist U) (x y : U) := {v : U // H.proj x y v ≠ Four.O}
-
-theorem retained (v : U) : H.proj x y v ≠ Four.O ↔ C.left v ≠ 0 := by
-  have h0 : combine x y Four.O = 0 := by simp [combine, Four.O]
-  rw [C.left_apply, ← h0]
-  exact C.combine_injective.ne_iff.symm
 
 /-- This bijection gives both the precise retained fraction and the sampling
 identity. Its inverse recovers the label from the nonzero coefficient and w. -/
@@ -110,6 +74,5 @@ theorem kept_card [Fintype U] : 3 * Fintype.card U = 4 * Fintype.card (Kept H x 
 
 end Plane
 #print axioms Plane.symmetric
-#print axioms Plane.mem_range_iff
 #print axioms Plane.reparam
 end MIPStar.Connes.Dinur.BridgePath

@@ -185,19 +185,5 @@ namespace MIPStar.Connes.Phase3Wing.Ray.Cygnet
 open Phase3Small Phase3Small.Cygnet
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 32768
-theorem point_at {r b : ℕ} {C : ℝ}
-    (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 8 ≤ C)
-    (hb : 9*(233564705095680*C)^2 ≤ (2:ℝ)^b) :
-    Duo.Result small 43 43 (2*r+b) :=
-  Ray.exclude_code (w:=mask) (s:=sheet) (e:=enc) (o:=CygnetPayload.board)
-    (c:=Braid.Frame.table) (a:=233564705095680) (C:=C) (b:=b) (r:=r)
-    (Ray.tilted_offer (w:=mask) (s:=sheet) (o:=CygnetPayload.board)
-      (c:=Braid.Frame.table) (a:=324395423744000) centers paths fits
-      (fun D ht => by
-        simpa only [show ∀ γ : ℝ, 43288*(6416*(2*↑(584000:ℕ)*γ)) = 324395423744000*γ by
-          intro γ; push_cast; ring] using
-          (Twig.offer (Harbor.tilt D) (point_support _) checked CygnetPayload.clipped fine ht)))
-    (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Cygnet

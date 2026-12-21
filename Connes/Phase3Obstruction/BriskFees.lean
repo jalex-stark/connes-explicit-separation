@@ -1,4 +1,6 @@
-import Connes.Phase3Obstruction.SharpPace
+import Connes.Phase3Obstruction.SharpFees
+import Connes.Phase3Obstruction.CreditInputs
+import Connes.Phase3Obstruction.CreditReserve
 
 /-! Use both terms of Thermal.strong_drop at each step.
 The two endpoint defects are charged only once. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenBill
+import Connes.Phase3Obstruction.LumenShade
 
 /-! Sharpen SolarAverage by retaining the shared allowance for
 the lamp speed and the not-yet-used rotation tests. -/

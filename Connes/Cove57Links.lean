@@ -234,11 +234,6 @@ theorem r25_03 : s.Rep (limit ε) 9 25 0 3 (letters s 14) :=
     (s.empty_path 512 18 0)
     (s.unit_path (z := 0) e18_23.flip (by decide))
 
-theorem r28_03 : s.Rep (limit ε) 9 28 0 3 (letters s 17) :=
-  (r12_23 s).next (h20_23 s) (h20_03 s)
-    (s.unit_path (z := 2) e20_02.flip (by decide))
-    (s.empty_path 512 20 3)
-
 theorem r16_12 : s.Rep (limit ε) 9 16 2 1 (letters s 18) :=
   (r15_01 s).next (h22_01 s) (h22_12 s).flip
     (s.unit_path (z := 2) e22_02 (by decide))

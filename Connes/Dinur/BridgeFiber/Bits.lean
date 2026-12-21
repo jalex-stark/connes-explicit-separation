@@ -25,34 +25,6 @@ theorem fiber_lower_bits [Fintype Y] (H : V →ₗ[K] Y) (x : V)
   rw [← pow_add, Nat.add_sub_of_le le]
   exact lower
 
-/-- Package arbitrary field-linear spaces whose cardinalities are given in bits. -/
-def Plan.ofBits [Fintype Y] (π : F → V →ₗ[K] Y) (rep : F → V)
-    (C : ∀ x, W →ₗ[K] Z x) (onto : ∀ x, Function.Surjective (C x)) (word : ∀ x, Z x)
-    {b h r : ℕ} (hb : Fintype.card V = 2 ^ b) (hh : Fintype.card Y = 2 ^ h)
-    (hr : Fintype.card W = 2 ^ r) (gap : h < b) (fits : r ≤ b - h) :
-    Plan F X K V Y W Z where
-  π := π
-  rep := rep
-  C := C
-  onto := onto
-  b := word
-  n := 2 ^ (b - h)
-  large := one_lt_pow₀ (by decide) (Nat.sub_ne_zero_of_lt gap)
-  enough := by rw [hr]; exact Nat.pow_le_pow_right (by decide) fits
-  lower f := fiber_lower_bits (π f) (rep f) hb hh gap.le
-
-theorem Plan.g_bits (P : Plan F X K V Y W Z) {r n : ℕ}
-    (hr : Fintype.card W = 2 ^ r) (hn : P.n = 2 ^ n) :
-    P.g = 1 - ((2 : ℝ) ^ r - 1) / (2 ^ n : ℝ) := by
-  simp [Plan.g, hr, hn]
-
-theorem Plan.coeff_bits [DecidableEq V] [Fintype (V →ₗ[K] W)]
-    [∀ x, Fintype (Z x)] [∀ x, DecidableEq (Z x)]
-    (P : Plan F X K V Y W Z) (x : X) {a n : ℕ}
-    (ha : Fintype.card (Z x) = 2 ^ a) (hn : P.n = 2 ^ n) :
-    P.scheme.coeff x = ((2 : ℝ) ^ a - 1) / ((2 : ℝ) ^ n - 1) := by
-  simp [Plan.scheme, ha, hn]
-
 end Finite
 
 /-- Coordinate restriction to the first a field symbols of an r-symbol word. -/
@@ -100,36 +72,12 @@ abbrev Head (x : X) := Fin (D.a x / D.q) → K
 
 variable [Field K] [Fintype K] [DecidableEq K]
 
-/-- Concrete coordinate sampler. The exposure matrix and representative may
-be projections of a larger flag that also records the opposite side. -/
-def plan (hK : Fintype.card K = 2 ^ D.q)
-    (π : F → D.Index K →ₗ[K] D.Exposed K) (rep : F → D.Index K)
-    (word : ∀ x, D.Head K x) :
-    Plan F X K (D.Index K) (D.Exposed K) (D.Word K) (D.Head K) := by
-  let le (x : X) : D.a x / D.q ≤ D.r / D.q := Nat.div_le_div_right (D.depth x)
-  exact Plan.ofBits π rep (fun x => leading K (le x)) (fun x => leading_onto K (le x))
-    word (card_coordinates K hK D.qb) (card_coordinates K hK D.qh) (card_coordinates K hK D.qr)
-    D.gap D.fits
-
 variable (hK : Fintype.card K = 2 ^ D.q)
   (π : F → D.Index K →ₗ[K] D.Exposed K) (rep : F → D.Index K)
   (word : ∀ x, D.Head K x)
 
-theorem plan_g :
-    (D.plan K hK π rep word).g = 1 - ((2 : ℝ) ^ D.r - 1) / (2 ^ (D.b - D.h) : ℝ) :=
-  (D.plan K hK π rep word).g_bits (card_coordinates K hK D.qr) (n := D.b - D.h) rfl
-
-theorem plan_coeff [Fintype (D.Index K →ₗ[K] D.Word K)] (x : X) :
-    (D.plan K hK π rep word).scheme.coeff x =
-      ((2 : ℝ) ^ D.a x - 1) / ((2 : ℝ) ^ (D.b - D.h) - 1) :=
-  (D.plan K hK π rep word).coeff_bits x (card_coordinates K hK (D.qa x)) (n := D.b - D.h) rfl
-
 end Widths
 
 #print axioms fiber_lower_bits
-#print axioms Plan.ofBits
-#print axioms Widths.plan
-#print axioms Widths.plan_g
-#print axioms Widths.plan_coeff
 
 end MIPStar.Connes.Dinur.BridgeFiber

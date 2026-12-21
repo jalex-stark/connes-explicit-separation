@@ -1,4 +1,5 @@
-import Connes.SixGap.Final
+import Connes.SixGap.Powers
+import Connes.SixGap.Shears
 import Connes.CrownSpare
 
 /-!

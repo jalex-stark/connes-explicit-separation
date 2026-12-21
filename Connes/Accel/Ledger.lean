@@ -1,4 +1,5 @@
-import Connes.Weighted.Block
+import Connes.Weighted.Itinerary
+import Connes.Weighted.Propagate
 import Connes.Accel.Fee
 
 /-! Keep the score cost on each heat path. Restriction to future

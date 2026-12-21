@@ -52,27 +52,7 @@ theorem ray_cycle (x : Fin n) (i : I) (f : Bool) :
 
 variable {s}
 
-/-- Equality on a tested side gives a genuine unitary mirror on the
-common source without dividing by any Schmidt coefficient. -/
-theorem Exchange.ray_step (p : s.Exchange a y i j) (u : c.Edge x y i j f) :
-    Step (a+64*ε) s.Z s.Z (s.ray x i j f) (s.mirror y i j) := by
-  have t := p.flip x f u.flip
-  have g : s.edge x j i f = s.edge x i j f := by rw [edge,edge,plus_flip]
-  rw [g] at t
-  exact (((s.frame.to_zero i).comp t).comp (s.frame.from_zero j)).mono (by linarith)
-
-theorem identity_mirror (s : Attempt c T ε) (r : J) (h : plus i j = move r) :
-    Step (96*ε) s.Z s.Z 1 (s.mirror (c.Y r) i j) := by
-  have t := s.frame.shift_step (plus i j) j
-  rw [plus_flip i j,plus_flip (plus j i) j,plus_left,plus_flip j i,h,
-    Sharp.B_move,Sharp.v,Obs.col_middle] at t
-  have m := ((s.frame.to_zero i).comp t).comp (s.frame.from_zero j)
-  rw [← h,Sharp.F_mul,plus_left,Sharp.F_mul,plus_self,Sharp.F_zero] at m
-  exact m.mono (by linarith)
-
 #print axioms ray_chain
-#print axioms Exchange.ray_step
-#print axioms identity_mirror
 
 section
 variable {n m d k : ℕ} {ε a η : ℝ} {T : Rect d k} {c : Board n m}
@@ -89,8 +69,6 @@ def Hit (η : ℝ) (x : Fin n) (y : Fin m) (i j : I) (f : Bool) :=
 
 variable {s}
 
-theorem Reads.mono (h : s.Reads a y i j V) (k : a ≤ η) : s.Reads η y i j V := Step.mono h k
-
 theorem Reads.inv (h : s.Reads a y i j V) : s.Reads a y j i V⁻¹ := by
   have k := Step.inv h
   rw [mirror_inv] at k
@@ -101,8 +79,6 @@ theorem Hit.flip (h : s.Hit η x y i j f) : s.Hit η x y j i f := by
   rw [ray_inv] at k
   exact k
 
-theorem Exchange.hit (p : s.Exchange a y i j) (u : c.Edge x y i j f)
-    (h : a+64*ε ≤ η) : s.Hit η x y i j f := (p.ray_step u).mono h
 end
 
 end

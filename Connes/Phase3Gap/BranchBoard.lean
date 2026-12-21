@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.PointForce
-import Connes.Phase3Small.Feather
+import Connes.Phase3Small.BeamOld
+import Connes.ClipTurn
 
 /-! A moved row reports its first sign and, only on the true branch,
 its second sign. Keep all original columns and both pin locations. -/

@@ -1,5 +1,5 @@
 import Connes.Phase3Small.SpurBound
-import Connes.Phase3Small.IvyCheck
+import Connes.Phase3Small.IvyLink
 import Connes.Phase3Small.FalconPayload
 
 /-! Placement and encoding data generated from Falcon.json by ivy_gen.py.
@@ -109,18 +109,6 @@ def reportB : List I :=
     0,1,2,3,0,1,2,3,0,0,0,0,0,0,0,0,0,1,2,3,0,1,2,3,
     0,1,0,3,0,1,2,3,0,1,0,3,0,1,2,3,0,1,2,3,0,1,2,3,
     0,0,2,3,0,1,2,3,0,1,2,0,0,1,2,3,0,1,2,3,0,1,2,3]
-
-def readOld : List (Ivy.Seed 31 20) :=
-  [.inl (.inl (2,1)),.inl (.inl (0,1)),
-    .inl (.inl (18,1)),.inl (.inl (2,1)),
-    .inl (.inl (6,1)),.inl (.inl (2,1)),
-    .inl (.inl (14,1)),.inl (.inl (7,1)),
-    .inl (.inl (6,1)),.inl (.inl (28,1)),
-    .inl (.inl (11,1)),.inl (.inr ⟨27,1,true,0,1,130210424⟩),
-    .inl (.inr ⟨0,1,true,22,1,162442750⟩),.inl (.inr ⟨37,2,true,19,1,173238468⟩),
-    .inr (⟨27,26,atSlot 34,atSlot 31,atSlot 43,2⟩,⟨27,0,true,5,1,986576453⟩),.inl (.inr ⟨6,1,true,21,1,70068915⟩),
-    .inr (⟨23,28,atSlot 34,atSlot 34,atSlot 43,2⟩,⟨23,0,true,13,1,760252066⟩),.inl (.inr ⟨6,1,true,26,1,167705120⟩),
-    .inr (⟨29,23,atSlot 31,atSlot 34,atSlot 43,2⟩,⟨29,0,true,5,1,1053721052⟩),.inl (.inr ⟨26,1,true,10,1,79088478⟩)]
 
 def readA : List Reply :=
   [(0,0,0),(0,0,1),(0,0,2),(0,0,3),(0,1,0),(0,1,1),(0,1,2),(0,1,3),(0,2,0),
@@ -268,8 +256,6 @@ def sheet : Relay 40 51 where
   col _ j b :=
     let t := pairs.getD j.val (0,0,false)
     if Win.sign b t.2.1 != t.2.2 then 1 else 0
-
-def old (i : Fin 20) := readOld.getD i.val (.inl (.inl (0,0)))
 
 def pos (x : J) (a : Reply) : ℕ :=
   64*x.val + 16*a.1.val + 4*a.2.1.val + a.2.2.val

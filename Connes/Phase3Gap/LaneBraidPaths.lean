@@ -15,10 +15,6 @@ theorem d4_10 : Lane.Dir s 28 4 1 0 :=
   Lane.via (by decide) e16_01.flip e16_02.flip
     (Lane.known (Lane.first s 1 1 2) e16_12)
 
-theorem d4_32 : Lane.Dir s 28 4 3 2 :=
-  Lane.via (by decide) e16_23.flip e16_02
-    (Lane.known (Lane.first s 1 3 0) e16_03.flip)
-
 theorem d5_01 : Lane.Dir s 28 5 0 1 :=
   Lane.via (by decide) e15_01 e15_12.flip
     (Lane.known (Lane.first s 2 0 2) e15_02)
@@ -34,10 +30,6 @@ theorem d5_23 : Lane.Dir s 28 5 2 3 :=
 theorem d5_32 : Lane.Dir s 28 5 3 2 :=
   Lane.via (by decide) e15_23.flip e15_12
     (Lane.known (Lane.first s 2 3 1) e15_13.flip)
-
-theorem d7_10 : Lane.Dir s 28 7 1 0 :=
-  Lane.via (by decide) e10_01.flip e10_02.flip
-    (Lane.known (Lane.first s 1 1 2) e10_12)
 
 theorem d7_32 : Lane.Dir s 28 7 3 2 :=
   Lane.via (by decide) e10_23.flip e10_02
@@ -91,10 +83,6 @@ theorem d12_32 : Lane.Dir s 28 12 3 2 :=
   Lane.via (by decide) e18_23.flip e18_12
     (Lane.known (Lane.first s 2 3 1) e18_13.flip)
 
-theorem d13_03 : Lane.Dir s 28 13 0 3 :=
-  Lane.via (by decide) e20_03 e20_13
-    (Lane.known (Lane.first s 0 0 1) e20_01)
-
 theorem d13_12 : Lane.Dir s 28 13 1 2 :=
   Lane.via (by decide) e20_12 e20_02
     (Lane.known (Lane.first s 0 1 0) e20_01.flip)
@@ -102,10 +90,6 @@ theorem d13_12 : Lane.Dir s 28 13 1 2 :=
 theorem d13_21 : Lane.Dir s 28 13 2 1 :=
   Lane.via (by decide) e20_12.flip e20_13.flip
     (Lane.known (Lane.first s 0 2 3) e20_23)
-
-theorem d13_30 : Lane.Dir s 28 13 3 0 :=
-  Lane.via (by decide) e20_03.flip e20_02.flip
-    (Lane.known (Lane.first s 0 3 2) e20_23.flip)
 
 theorem d14_03 : Lane.Dir s 28 14 0 3 :=
   Lane.via (by decide) e40_03 e40_13
@@ -135,14 +119,6 @@ theorem d16_03 : Lane.Dir s 28 16 0 3 :=
   Lane.via (by decide) e7_03 e7_23
     (Lane.known (Lane.first s 2 0 2) e7_02)
 
-theorem d16_12 : Lane.Dir s 28 16 1 2 :=
-  Lane.via (by decide) e7_12 e7_23.flip
-    (Lane.known (Lane.first s 2 1 3) e7_13)
-
-theorem d16_21 : Lane.Dir s 28 16 2 1 :=
-  Lane.via (by decide) e7_12.flip e7_01
-    (Lane.known (Lane.first s 2 2 0) e7_02.flip)
-
 theorem d16_30 : Lane.Dir s 28 16 3 0 :=
   Lane.via (by decide) e7_03.flip e7_01.flip
     (Lane.known (Lane.first s 2 3 1) e7_13.flip)
@@ -167,10 +143,6 @@ theorem d19_21 : Lane.Dir s 28 19 2 1 :=
   Lane.via (by decide) e15_12.flip e15_01
     (Lane.known (Lane.first s 2 2 0) e15_02.flip)
 
-theorem d19_30 : Lane.Dir s 28 19 3 0 :=
-  Lane.via (by decide) e15_03.flip e15_01.flip
-    (Lane.known (Lane.first s 2 3 1) e15_13.flip)
-
 theorem d20_03 : Lane.Dir s 28 20 0 3 :=
   Lane.via (by decide) e18_03 e18_23
     (Lane.known (Lane.first s 2 0 2) e18_02)
@@ -183,17 +155,9 @@ theorem d21_02 : Lane.Dir s 28 21 0 2 :=
   Lane.via (by decide) e20_02 e20_12
     (Lane.known (Lane.first s 0 0 1) e20_01)
 
-theorem d21_13 : Lane.Dir s 28 21 1 3 :=
-  Lane.via (by decide) e20_13 e20_03
-    (Lane.known (Lane.first s 0 1 0) e20_01.flip)
-
 theorem d21_20 : Lane.Dir s 28 21 2 0 :=
   Lane.via (by decide) e20_02.flip e20_03.flip
     (Lane.known (Lane.first s 0 2 3) e20_23)
-
-theorem d21_31 : Lane.Dir s 28 21 3 1 :=
-  Lane.via (by decide) e20_13.flip e20_12.flip
-    (Lane.known (Lane.first s 0 3 2) e20_23.flip)
 
 theorem d23_02 : Lane.Dir s 28 23 0 2 :=
   Lane.via (by decide) e16_02 e16_23.flip
@@ -206,10 +170,6 @@ theorem d23_20 : Lane.Dir s 28 23 2 0 :=
 theorem d24_02 : Lane.Dir s 28 24 0 2 :=
   Lane.via (by decide) e40_02 e40_12
     (Lane.known (Lane.first s 0 0 1) e40_01)
-
-theorem d24_13 : Lane.Dir s 28 24 1 3 :=
-  Lane.via (by decide) e40_13 e40_03
-    (Lane.known (Lane.first s 0 1 0) e40_01.flip)
 
 theorem d25_02 : Lane.Dir s 28 25 0 2 :=
   Lane.via (by decide) e10_02 e10_23.flip
@@ -255,14 +215,6 @@ theorem d4_01 : Lane.Dir s 43 4 0 1 :=
   Lane.via (by decide) e34_01 e34_13.flip
     (Lane.go (d15_03 s) e34_03)
 
-theorem d4_23 : Lane.Dir s 43 4 2 3 :=
-  Lane.via (by decide) e16_23 e16_03
-    (Lane.go (d23_20 s) e16_02.flip)
-
-theorem d7_01 : Lane.Dir s 43 7 0 1 :=
-  Lane.via (by decide) e10_01 e10_12.flip
-    (Lane.go (d25_02 s) e10_02)
-
 theorem d7_23 : Lane.Dir s 43 7 2 3 :=
   Lane.via (by decide) e10_23 e10_03
     (Lane.go (d25_20 s) e10_02.flip)
@@ -294,10 +246,6 @@ theorem d20_21 : Lane.Dir s 43 20 2 1 :=
 theorem d20_30 : Lane.Dir s 43 20 3 0 :=
   Lane.via (by decide) e18_03.flip e18_02.flip
     (Lane.go (d12_32 s) e18_23.flip)
-
-theorem d24_31 : Lane.Dir s 43 24 3 1 :=
-  Lane.via (by decide) e40_13.flip e40_12.flip
-    (Lane.go (d9_32 s) e40_23.flip)
 
 theorem d25_13 : Lane.Dir s 43 25 1 3 :=
   Lane.via (by decide) e34_13 e34_03
@@ -524,12 +472,6 @@ theorem c25_02 : s.Cross 23 25 0 2 :=
 theorem c26_02 : s.Cross 23 26 0 2 :=
   Lane.cross (d26_02 s) (d26_20 s) (by decide) (by decide)
 
-theorem c13_03 : s.Cross 23 13 0 3 :=
-  Lane.cross (d13_03 s) (d13_30 s) (by decide) (by decide)
-
-theorem c19_03 : s.Cross 23 19 0 3 :=
-  Lane.cross (d19_03 s) (d19_30 s) (by decide) (by decide)
-
 theorem c15_03 : s.Cross 23 15 0 3 :=
   Lane.cross (d15_03 s) (d15_30 s) (by decide) (by decide)
 
@@ -542,17 +484,11 @@ theorem c13_12 : s.Cross 23 13 1 2 :=
 theorem c15_12 : s.Cross 23 15 1 2 :=
   Lane.cross (d15_12 s) (d15_21 s) (by decide) (by decide)
 
-theorem c16_12 : s.Cross 23 16 1 2 :=
-  Lane.cross (d16_12 s) (d16_21 s) (by decide) (by decide)
-
 theorem c17_12 : s.Cross 23 17 1 2 :=
   Lane.cross (d17_12 s) (d17_21 s) (by decide) (by decide)
 
 theorem c19_12 : s.Cross 23 19 1 2 :=
   Lane.cross (d19_12 s) (d19_21 s) (by decide) (by decide)
-
-theorem c21_13 : s.Cross 23 21 1 3 :=
-  Lane.cross (d21_13 s) (d21_31 s) (by decide) (by decide)
 
 theorem c30_13 : s.Cross 23 30 1 3 :=
   Lane.cross (d30_13 s) (d30_31 s) (by decide) (by decide)
@@ -572,14 +508,8 @@ theorem c10_23 : s.Cross 23 10 2 3 :=
 theorem c4_01 : s.Cross 29 4 0 1 :=
   Lane.cross (d4_01 s) (d4_10 s) (by decide) (by decide)
 
-theorem c7_01 : s.Cross 29 7 0 1 :=
-  Lane.cross (d7_01 s) (d7_10 s) (by decide) (by decide)
-
 theorem c9_01 : s.Cross 29 9 0 1 :=
   Lane.cross (d9_01 s) (d9_10 s) (by decide) (by decide)
-
-theorem c11_01 : s.Cross 29 11 0 1 :=
-  Lane.cross (d11_01 s) (d11_10 s) (by decide) (by decide)
 
 theorem c28_02 : s.Cross 29 28 0 2 :=
   Lane.cross (d28_02 s) (d28_20 s) (by decide) (by decide)
@@ -602,9 +532,6 @@ theorem c9_23 : s.Cross 29 9 2 3 :=
 theorem c7_23 : s.Cross 29 7 2 3 :=
   Lane.cross (d7_23 s) (d7_32 s) (by decide) (by decide)
 
-theorem c4_23 : s.Cross 29 4 2 3 :=
-  Lane.cross (d4_23 s) (d4_32 s) (by decide) (by decide)
-
 theorem c24_02 : s.Cross 35 24 0 2 :=
   Lane.cross (d24_02 s) (d24_20 s) (by decide) (by decide)
 
@@ -613,9 +540,6 @@ theorem c14_03 : s.Cross 29 14 0 3 :=
 
 theorem c14_12 : s.Cross 35 14 1 2 :=
   Lane.cross (d14_12 s) (d14_21 s) (by decide) (by decide)
-
-theorem c24_13 : s.Cross 29 24 1 3 :=
-  Lane.cross (d24_13 s) (d24_31 s) (by decide) (by decide)
 
 theorem c25_13 : s.Cross 33 25 1 3 :=
   Lane.cross (d25_13 s) (d25_31 s) (by decide) (by decide)

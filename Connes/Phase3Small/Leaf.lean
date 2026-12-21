@@ -1,4 +1,4 @@
-import Connes.Phase3Small.MastLoss
+import Connes.Phase3Small.MastDelivery
 
 /-! A relocated row can borrow its second pin from two complementary
 slices of old columns. The reverse corner uses a unitary partner. -/

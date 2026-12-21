@@ -1,5 +1,5 @@
 import Connes.Phase3Gap.Pilot
-import Connes.Phase3Obstruction.AtlasTest
+import Connes.Phase3Obstruction.AtlasTip
 
 /-! Separate uniform control of the basic relations from control
 used for the long paths through individual generators. -/

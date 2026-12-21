@@ -50,10 +50,6 @@ theorem send_sign {x : Fin n} {j : J} (e : c.row x = none) (b : I) :
     send c (x,j) b = Trit.bit (sign b 1) := by
   simp [send,mode,e,colsign]
 
-theorem send_phase {j : J} (b : I) :
-    send c (c.X 0,j) b = phase j (side (some j) b) := by
-  simp only [send,mode,c.rowX,Option.getD_some,physical]
-
 attribute [local irreducible] effect in
 theorem zero_row (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l)
     (x : Fin n) (j : J) (a b : I) (f : split j a ≠ send c (x,j) b) :

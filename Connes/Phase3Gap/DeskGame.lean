@@ -1,4 +1,7 @@
-import Connes.Phase3Gap.DeskBound
+import Connes.Phase3Gap.DeskRates
+import Connes.Phase3Small.DriftOuter
+import Connes.Phase3Small.DriftPart
+import Connes.Phase3Weft.Strong
 import Connes.Phase3Small.PublicBases
 
 open MIPStar.Connes.Phase3Small
@@ -130,9 +133,6 @@ theorem valid : sheet.Valid mask base := by
     · simp only [pick,if_neg p,id_eq] at eq
       rwa [← eq]
 
-theorem price : DPrice.Supports (w:=mask) centers sheet Weft.Equal.plan Braid.Frame.table :=
-  by decide +kernel
-
 theorem same {n m : ℕ} (x : Double.Readout n) (y : Double.Readout m) :
     mask.played (sheet.board base) x y = Double.played Double.First.w (old.board base) x y := by
   rw [collapse,← Original.played]
@@ -146,6 +146,5 @@ theorem same {n m : ℕ} (x : Double.Readout n) (y : Double.Readout m) :
 
 #print axioms valid
 #print axioms priced
-#print axioms price
 #print axioms same
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD

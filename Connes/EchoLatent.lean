@@ -1,4 +1,6 @@
-import Connes.EchoClip
+import Connes.EchoRules
+import Connes.ClipPerfect
+import Connes.Sync.Raw
 import Connes.SyncScore.Regroup
 
 /-! ECHO §8. For event regrouping, replace the predicate only

@@ -56,18 +56,6 @@ theorem both_paths (hc : Caps ν M T) (h : Costs S x y T a e₂ e₃ m₂ m₃) 
     S.swap.sampled ν (fun z => (M z).swap) x ≤ chordPrice a e₂ e₃ m₂ m₃ :=
   ⟨sampled_path hc h, sampled_path hc.swap h.swap⟩
 
-/-- The common factor in the shift lemma is sqrt(1-P). Substitute
-a = A_r, e₂ = E_(t,2), e₃ = E_(t,ℓ), m₂ = D_(r,2)+B₂, m₃ = D_(r,ℓ)+B_ℓ. -/
-theorem segment {P : ℝ} (hc : Caps ν M T)
-    (h : Costs S x y T (a * Real.sqrt (1-P))
-      (e₂ * Real.sqrt (1-P)) (e₃ * Real.sqrt (1-P))
-      (m₂ * Real.sqrt (1-P)) (m₃ * Real.sqrt (1-P))) :
-    S.sampled ν M x ≤ chordPrice a e₂ e₃ m₂ m₃ * Real.sqrt (1-P) ∧
-    S.swap.sampled ν (fun z => (M z).swap) x ≤ chordPrice a e₂ e₃ m₂ m₃ * Real.sqrt (1-P) := by
-  rw [← chordPrice_scale]
-  exact both_paths hc h
-
 #print axioms sampled_path
 #print axioms both_paths
-#print axioms segment
 end MIPStar.Connes.Dinur.BridgePath

@@ -56,11 +56,6 @@ def mid (B : Base d) (n : ℕ) : Chan d := rotateMap B.r * heat B.shears n
 
 def block (B : Base d) (n : ℕ) : Chan d := heat B.powers n * mid B n
 
-theorem mid_eq (B : Base d) (n : ℕ) (X : CMatrix d) : mid B n X = B.middle n X := rfl
-
-theorem block_eq (B : Base d) (n : ℕ) (X : CMatrix d) :
-    block B n X = B.smooth n X := rfl
-
 theorem sound_mid [NeZero d] (B : Base d) (n : ℕ) : Sound (mid B n) :=
   (sound_rotate _).mult (sound_heat _ _)
 

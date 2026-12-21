@@ -174,9 +174,6 @@ theorem h19_23 : s.Hit ((46:ℕ)*ε) 19 5 2 3 false :=
 theorem h20_01 : s.Hit ((41:ℕ)*ε) 20 15 0 1 false :=
   Quick.hit (c15_01 s) e20_01 (by decide)
 
-theorem h20_03 : s.Hit ((29:ℕ)*ε) 20 20 0 3 false :=
-  Quick.hit (c20_03 s) e20_03 (by decide)
-
 theorem h20_23 : s.Hit ((46:ℕ)*ε) 20 15 2 3 false :=
   Quick.hit (c15_23 s) e20_23 (by decide)
 
@@ -462,9 +459,6 @@ theorem h44_02 : s.Hit ((29:ℕ)*ε) 44 38 0 2 false :=
 theorem h44_03 : s.Hit ((41:ℕ)*ε) 44 30 0 3 false :=
   Quick.hit (c30_03 s) e44_03 (by decide)
 
-theorem h44_12 : s.Hit ((46:ℕ)*ε) 44 30 1 2 false :=
-  Quick.hit (c30_12 s) e44_12 (by decide)
-
 theorem h44_01 : s.Hit ((41:ℕ)*ε) 44 4 0 1 false :=
   Quick.hit (c4_01 s) e44_01 (by decide)
 
@@ -488,9 +482,6 @@ theorem h46_03 : s.Hit ((52:ℕ)*ε) 46 19 0 3 false :=
 
 theorem h46_02 : s.Hit ((52:ℕ)*ε) 46 33 0 2 false :=
   Quick.hit (c33_02 s) e46_02 (by decide)
-
-theorem h46_12 : s.Hit ((57:ℕ)*ε) 46 19 1 2 false :=
-  Quick.hit (c19_12 s) e46_12 (by decide)
 
 theorem h46_13 : s.Hit ((46:ℕ)*ε) 46 33 1 3 false :=
   Quick.hit (c33_13 s) e46_13 (by decide)

@@ -1,5 +1,5 @@
 import Connes.Phase3Wing.GlazeDesk
-import Connes.Phase3Small.BeamRead
+import Connes.Phase3Small.BeamOld
 
 namespace MIPStar.Connes.Phase3Wing.Glaze
 open Square Matrix Finset Weft Phase3Small

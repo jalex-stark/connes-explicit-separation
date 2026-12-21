@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.NorthResult
+import Connes.Phase3Obstruction.FlintResult
+import Connes.Phase3Obstruction.NorthPick
 
 /-! Keep the two contributions to travel in a sum of squares.
 The optimum for the resulting product on a circle is the

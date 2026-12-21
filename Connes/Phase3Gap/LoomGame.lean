@@ -1,7 +1,7 @@
 import Connes.Phase3Gap.LoomBoard
 import Connes.Phase3Gap.WovenGame
 import Connes.Phase3Gap.BranchLayer
-import Connes.Phase3Gap.BranchRecover
+import Connes.Phase3Gap.BranchBits
 
 /-! A uniform game on four questions each. Send the second bit of a
 moved row only on one outcome of the first. -/
@@ -75,21 +75,6 @@ def small : CGame := game cover plan LoomBoard.board
 
 theorem unit_weights (x y : Q) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem force {C : ℝ} {z : ℕ} (h : Point.Reading Saber.table C) (e : 11*C ≤ 4*2^z) :
-    Point.Forces LoomBoard.board z :=
-  Branch.forces LoomBoard.valid LoomBoard.ready h e
-
-theorem point_at {i z : ℕ} (f : Point.Forces LoomBoard.board z) (h : ¬ Point.Witness (tiny i)) :
-    Result small 4 4 43 41 (2*i+2*z+54) := by
-  obtain ⟨G,_,⟨v⟩⟩ := BlockBias.Saber.solution
-  have hg := Double.transfer LoomBoard.valid v.base.nontrivial v.base.involution
-    v.base.central (Saber.magic v) (Saber.fits v)
-  rw [show 2*i+2*z+54 = point_bits i z 0 4 by unfold Bundle.point_bits Bundle.point_budget; omega]
-  exact Bundle.weak_close compatible safeA safeB v.base.nontrivial v.base.central
-    (Branch.good _ _ hg) (by decide) valid f h
-
 #print axioms valid
 #print axioms unit_weights
-#print axioms force
-#print axioms point_at
 end MIPStar.Connes.Phase3Gap.Loom

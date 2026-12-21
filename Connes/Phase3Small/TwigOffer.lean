@@ -1,4 +1,7 @@
-import Connes.Phase3Small.TwigGame
+import Connes.Phase3Small.TwigLoss
+import Connes.Phase3Small.BirchGame
+import Connes.Phase3Small.Birch
+import Connes.Phase3Small.Harbor
 import Connes.Phase3Small.TwigDirect
 
 /-! Supply the clipped game and the six side conditions with one and
@@ -66,14 +69,7 @@ theorem start (ht : size T = 1) :
     have eq := (hr x y a b).trans (Canopy.corr (reduced D) d valid ht x y a b)
     exact eq.le.trans (direct D (fine _ _ g) z (good.resolve_left (by simp [g])))
 
-theorem offer (ht : size T = 1) :
-    ∃ (d' k' : ℕ) (Y : Rect d' k'), size Y = 1 ∧
-      Nonempty (Attempt table Y (43288*(6416*(2*(L:ℝ)*δ)))) := by
-  obtain ⟨d',k',Y,e,p,safe⟩ := start D drives ready valid fine ht
-  exact rebuild p safe e
-
 #print axioms coord
 #print axioms start
-#print axioms offer
 end
 end MIPStar.Connes.Phase3Small.Twig

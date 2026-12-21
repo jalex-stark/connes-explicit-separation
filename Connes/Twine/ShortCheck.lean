@@ -12,9 +12,6 @@ set_option maxHeartbeats 7000000
 
 theorem supplied : Clip.supplied scheme find = true := by decide
 
-theorem more_supplied :
-    Clip.supplied (Fin.append scheme extra) reader = true := by decide
-
 theorem permits : Clip.permits (Fin.append scheme extra) guide = true := by decide
 
 private theorem first :
@@ -42,23 +39,15 @@ theorem honest : Clip.honest table Pins.plan scheme witness = true :=
 
 theorem count : (Clip.rules scheme).length = 266 := by decide
 
-theorem sizes :
-    game.nX = 99 ∧ game.nY = 61 ∧ game.nA = 3 ∧ game.nB = 2 ∧
-    game.weights.length ≤ 266 := by
-  refine ⟨rfl,rfl,rfl,rfl,(Clip.spec scheme).mass.le.trans ?_⟩
-  exact (Rule.mass _ _ _).trans count.le
-
 theorem commuting : game.coValue = 1 := by
   obtain ⟨G,_,⟨t⟩⟩ := Twine.solution
   exact Clip.perfect honest Pins.valid t.base.nontrivial t.base.involution t.base.central
     (magic t) (fits t)
 
 #print axioms supplied
-#print axioms more_supplied
 #print axioms permits
 #print axioms enough
 #print axioms honest
-#print axioms sizes
 #print axioms commuting
 
 end MIPStar.Connes.Twine.Short

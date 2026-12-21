@@ -80,8 +80,6 @@ theorem face_last : face P 2 = P.P 2 + P.P 3 := by
   rw [← h]
   abel
 
-theorem reply_total : ∑ r, reply P r = 1 := by rw [Fin.sum_univ_two]; exact pick_sum _
-
 theorem reply_last : reply P 1 = P.P 1 + P.P 2 + P.P 3 := by
   have h := P.ok.total
   rw [Fin.sum_univ_four] at h

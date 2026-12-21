@@ -125,17 +125,6 @@ structure Moves (g : Snap T ε) where
   bob : ∀ j b, Square.Close ((13+283/400)*ε) (start g * (right j b).val)
     (factor • L (g.F (lo j b)) (base g j b * Shift.cell g j b))
 
-theorem available : Nonempty (Moves g) := by
-  have w (x : J) (a : I) : ∃ u : U d, (x=0 → u = g.F (gray a)) ∧
-      (x ≠ 0 → Square.Close (15*ε) (u.val * start g) ((2:ℂ) • (target g x a * start g))) := by
-    by_cases h : x=0
-    · exact ⟨_,fun _ => rfl,fun q => False.elim (q h)⟩
-    obtain ⟨u,t⟩ := to_alice g x h a
-    exact ⟨u,fun q => False.elim (h q),fun _ => t⟩
-  choose u hu using w
-  choose v hv using to_bob g
-  exact ⟨⟨u,v,fun a => (hu 0 a).1 rfl,fun x h a => (hu x a).2 h,hv⟩⟩
-
 theorem first (j : J) (a b : I) (h : sign a j = colsign b j 0) :
     ∃ f : Bool, Square.Close (5*ε)
       (L (g.F (gray a)) (L (g.F (lo j b)) (base g j b * Shift.cell g j b)))

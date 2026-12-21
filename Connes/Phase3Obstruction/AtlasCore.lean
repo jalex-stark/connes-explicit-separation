@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.AtlasPanel
+import Connes.Phase3Obstruction.AtlasMoments
 
 /-! Supply the two oriented sections directly from seven measured prices.
 A repeated conjugation uses only the displacement of its conjugator. -/

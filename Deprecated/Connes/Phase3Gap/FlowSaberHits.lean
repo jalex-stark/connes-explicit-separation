@@ -1,0 +1,505 @@
+import Deprecated.Connes.Phase3Gap.FlowSaberPaths
+
+/-! Same Saber table, orientations and signed identities. Each link
+uses its actual cost in the focused comparison on whole signs. -/
+namespace MIPStar.Connes.Phase3Gap.FlowSaber
+open Square Win Saber
+noncomputable section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 16384
+variable {d k : ℕ} {ε : ℝ} {T : Rect d k} (s : Attempt table T ε)
+
+theorem h3_12 : s.Hit ((364:ℕ)*ε) 3 14 1 2 false :=
+  (c14_12 s).hit e3_12 (by decide)
+
+theorem h3_03 : s.Hit ((164:ℕ)*ε) 3 14 0 3 false :=
+  (c14_03 s).hit e3_03 (by decide)
+
+theorem h4_02 : s.Hit ((224:ℕ)*ε) 4 24 0 2 false :=
+  (c24_02 s).hit e4_02 (by decide)
+
+theorem h4_03 : s.Hit ((164:ℕ)*ε) 4 14 0 3 false :=
+  (c14_03 s).hit e4_03 (by decide)
+
+theorem h4_13 : s.Hit ((224:ℕ)*ε) 4 24 1 3 false :=
+  (c24_13 s).hit e4_13 (by decide)
+
+theorem h5_01 : s.Hit ((3324:ℕ)*ε) 5 6 0 1 false :=
+  (c6_01 s).hit e5_01 (by decide)
+
+theorem h5_23 : s.Hit ((6684:ℕ)*ε) 5 6 2 3 false :=
+  (c6_23 s).hit e5_23 (by decide)
+
+theorem h6_12 : s.Hit ((13764:ℕ)*ε) 6 15 1 2 false :=
+  (c15_12 s).hit e6_12 (by decide)
+
+theorem h6_03 : s.Hit ((27564:ℕ)*ε) 6 15 0 3 false :=
+  (c15_03 s).hit e6_03 (by decide)
+
+theorem h7_02 : s.Hit ((604:ℕ)*ε) 7 23 0 2 false :=
+  (c23_02 s).hit e7_02 (by decide)
+
+theorem h7_13 : s.Hit ((604:ℕ)*ε) 7 23 1 3 false :=
+  (c23_13 s).hit e7_13 (by decide)
+
+theorem h8_01 : s.Hit ((164:ℕ)*ε) 8 7 0 1 false :=
+  (c7_01 s).hit e8_01 (by decide)
+
+theorem h8_03 : s.Hit ((164:ℕ)*ε) 8 13 0 3 false :=
+  (c13_03 s).hit e8_03 (by decide)
+
+theorem h8_12 : s.Hit ((164:ℕ)*ε) 8 13 1 2 false :=
+  (c13_12 s).hit e8_12 (by decide)
+
+theorem h9_01 : s.Hit ((164:ℕ)*ε) 9 5 0 1 false :=
+  (c5_01 s).hit e9_01 (by decide)
+
+theorem h9_13 : s.Hit ((164:ℕ)*ε) 9 21 1 3 false :=
+  (c21_13 s).hit e9_13 (by decide)
+
+theorem h9_02 : s.Hit ((164:ℕ)*ε) 9 21 0 2 false :=
+  (c21_02 s).hit e9_02 (by decide)
+
+theorem h9_23 : s.Hit ((164:ℕ)*ε) 9 5 2 3 false :=
+  (c5_23 s).hit e9_23 (by decide)
+
+theorem h10_02 : s.Hit ((164:ℕ)*ε) 10 25 0 2 false :=
+  (c25_02 s).hit e10_02 (by decide)
+
+theorem h10_03 : s.Hit ((224:ℕ)*ε) 10 16 0 3 false :=
+  (c16_03 s).hit e10_03 (by decide)
+
+theorem h10_12 : s.Hit ((224:ℕ)*ε) 10 16 1 2 false :=
+  (c16_12 s).hit e10_12 (by decide)
+
+theorem h11_12 : s.Hit ((6744:ℕ)*ε) 11 17 1 2 false :=
+  (c17_12 s).hit e11_12 (by decide)
+
+theorem h11_03 : s.Hit ((6744:ℕ)*ε) 11 17 0 3 false :=
+  (c17_03 s).hit e11_03 (by decide)
+
+theorem h12_01 : s.Hit ((164:ℕ)*ε) 12 8 0 1 false :=
+  (c8_01 s).hit e12_01 (by decide)
+
+theorem h12_03 : s.Hit ((164:ℕ)*ε) 12 12 0 3 false :=
+  (c12_03 s).hit e12_03 (by decide)
+
+theorem h12_12 : s.Hit ((164:ℕ)*ε) 12 12 1 2 false :=
+  (c12_12 s).hit e12_12 (by decide)
+
+theorem h12_23 : s.Hit ((164:ℕ)*ε) 12 8 2 3 false :=
+  (c8_23 s).hit e12_23 (by decide)
+
+theorem h13_01 : s.Hit ((164:ℕ)*ε) 13 9 0 1 false :=
+  (c9_01 s).hit e13_01 (by decide)
+
+theorem h13_03 : s.Hit ((164:ℕ)*ε) 13 11 0 3 false :=
+  (c11_03 s).hit e13_03 (by decide)
+
+theorem h13_12 : s.Hit ((164:ℕ)*ε) 13 11 1 2 false :=
+  (c11_12 s).hit e13_12 (by decide)
+
+theorem h13_23 : s.Hit ((164:ℕ)*ε) 13 9 2 3 false :=
+  (c9_23 s).hit e13_23 (by decide)
+
+theorem h14_02 : s.Hit ((404:ℕ)*ε) 14 27 0 2 false :=
+  (c27_02 s).hit e14_02 (by decide)
+
+theorem h14_13 : s.Hit ((404:ℕ)*ε) 14 20 1 3 false :=
+  (c20_13 s).hit e14_13 (by decide)
+
+theorem h15_02 : s.Hit ((604:ℕ)*ε) 15 28 0 2 false :=
+  (c28_02 s).hit e15_02 (by decide)
+
+theorem h15_13 : s.Hit ((1244:ℕ)*ε) 15 28 1 3 false :=
+  (c28_13 s).hit e15_13 (by decide)
+
+theorem h16_03 : s.Hit ((4044:ℕ)*ε) 16 10 0 3 false :=
+  (c10_03 s).hit e16_03 (by decide)
+
+theorem h16_12 : s.Hit ((2004:ℕ)*ε) 16 10 1 2 false :=
+  (c10_12 s).hit e16_12 (by decide)
+
+theorem h17_01 : s.Hit ((224:ℕ)*ε) 17 3 0 1 false :=
+  (c3_01 s).hit e17_01 (by decide)
+
+theorem h17_02 : s.Hit ((164:ℕ)*ε) 17 19 0 2 false :=
+  (c19_02 s).hit e17_02 (by decide)
+
+theorem h17_23 : s.Hit ((224:ℕ)*ε) 17 3 2 3 false :=
+  (c3_23 s).hit e17_23 (by decide)
+
+theorem h18_02 : s.Hit ((164:ℕ)*ε) 18 19 0 2 false :=
+  (c19_02 s).hit e18_02 (by decide)
+
+theorem h18_13 : s.Hit ((364:ℕ)*ε) 18 19 1 3 false :=
+  (c19_13 s).hit e18_13 (by decide)
+
+theorem h19_12 : s.Hit ((2044:ℕ)*ε) 19 18 1 2 false :=
+  (c18_12 s).hit e19_12 (by decide)
+
+theorem h19_03 : s.Hit ((1004:ℕ)*ε) 19 18 0 3 false :=
+  (c18_03 s).hit e19_03 (by decide)
+
+theorem h20_02 : s.Hit ((224:ℕ)*ε) 20 22 0 2 false :=
+  (c22_02 s).hit e20_02 (by decide)
+
+theorem h20_12 : s.Hit ((164:ℕ)*ε) 20 13 1 2 false :=
+  (c13_12 s).hit e20_12 (by decide)
+
+theorem h20_03 : s.Hit ((164:ℕ)*ε) 20 13 0 3 false :=
+  (c13_03 s).hit e20_03 (by decide)
+
+theorem h20_13 : s.Hit ((224:ℕ)*ε) 20 22 1 3 false :=
+  (c22_13 s).hit e20_13 (by decide)
+
+theorem h21_01 : s.Hit ((624:ℕ)*ε) 21 4 0 1 false :=
+  (c4_01 s).hit e21_01 (by decide)
+
+theorem h21_02 : s.Hit ((564:ℕ)*ε) 21 20 0 2 false :=
+  (c20_02 s).hit e21_02 (by decide)
+
+theorem h22_23 : s.Hit ((164:ℕ)*ε) 22 9 2 3 false :=
+  (c9_23 s).hit e22_23 (by decide)
+
+theorem h22_13 : s.Hit ((604:ℕ)*ε) 22 23 1 3 false :=
+  (c23_13 s).hit e22_13 (by decide)
+
+theorem h22_01 : s.Hit ((164:ℕ)*ε) 22 9 0 1 false :=
+  (c9_01 s).hit e22_01 (by decide)
+
+theorem h22_02 : s.Hit ((224:ℕ)*ε) 22 24 0 2 false :=
+  (c24_02 s).hit e22_02 (by decide)
+
+theorem h23_12 : s.Hit ((164:ℕ)*ε) 23 11 1 2 false :=
+  (c11_12 s).hit e23_12 (by decide)
+
+theorem h23_13 : s.Hit ((224:ℕ)*ε) 23 22 1 3 false :=
+  (c22_13 s).hit e23_13 (by decide)
+
+theorem h23_03 : s.Hit ((164:ℕ)*ε) 23 11 0 3 false :=
+  (c11_03 s).hit e23_03 (by decide)
+
+theorem h23_02 : s.Hit ((604:ℕ)*ε) 23 23 0 2 false :=
+  (c23_02 s).hit e23_02 (by decide)
+
+theorem h24_03 : s.Hit ((164:ℕ)*ε) 24 11 0 3 false :=
+  (c11_03 s).hit e24_03 (by decide)
+
+theorem h24_13 : s.Hit ((224:ℕ)*ε) 24 24 1 3 false :=
+  (c24_13 s).hit e24_13 (by decide)
+
+theorem h24_12 : s.Hit ((164:ℕ)*ε) 24 11 1 2 false :=
+  (c11_12 s).hit e24_12 (by decide)
+
+theorem h24_02 : s.Hit ((604:ℕ)*ε) 24 28 0 2 false :=
+  (c28_02 s).hit e24_02 (by decide)
+
+theorem h25_23 : s.Hit ((164:ℕ)*ε) 25 8 2 3 false :=
+  (c8_23 s).hit e25_23 (by decide)
+
+theorem h25_13 : s.Hit ((364:ℕ)*ε) 25 19 1 3 false :=
+  (c19_13 s).hit e25_13 (by decide)
+
+theorem h25_01 : s.Hit ((164:ℕ)*ε) 25 8 0 1 false :=
+  (c8_01 s).hit e25_01 (by decide)
+
+theorem h25_02 : s.Hit ((164:ℕ)*ε) 25 19 0 2 false :=
+  (c19_02 s).hit e25_02 (by decide)
+
+theorem h26_23 : s.Hit ((6684:ℕ)*ε) 26 6 2 3 false :=
+  (c6_23 s).hit e26_23 (by decide)
+
+theorem h26_02 : s.Hit ((224:ℕ)*ε) 26 22 0 2 false :=
+  (c22_02 s).hit e26_02 (by decide)
+
+theorem h26_01 : s.Hit ((3324:ℕ)*ε) 26 6 0 1 false :=
+  (c6_01 s).hit e26_01 (by decide)
+
+theorem h26_13 : s.Hit ((2844:ℕ)*ε) 26 27 1 3 false :=
+  (c27_13 s).hit e26_13 (by decide)
+
+theorem h27_12 : s.Hit ((6744:ℕ)*ε) 27 17 1 2 false :=
+  (c17_12 s).hit e27_12 (by decide)
+
+theorem h27_02 : s.Hit ((604:ℕ)*ε) 27 23 0 2 false :=
+  (c23_02 s).hit e27_02 (by decide)
+
+theorem h27_03 : s.Hit ((6744:ℕ)*ε) 27 17 0 3 false :=
+  (c17_03 s).hit e27_03 (by decide)
+
+theorem h27_13 : s.Hit ((224:ℕ)*ε) 27 24 1 3 false :=
+  (c24_13 s).hit e27_13 (by decide)
+
+theorem h28_03 : s.Hit ((164:ℕ)*ε) 28 13 0 3 false :=
+  (c13_03 s).hit e28_03 (by decide)
+
+theorem h28_13 : s.Hit ((1244:ℕ)*ε) 28 28 1 3 false :=
+  (c28_13 s).hit e28_13 (by decide)
+
+theorem h28_12 : s.Hit ((164:ℕ)*ε) 28 13 1 2 false :=
+  (c13_12 s).hit e28_12 (by decide)
+
+theorem h28_02 : s.Hit ((604:ℕ)*ε) 28 28 0 2 false :=
+  (c28_02 s).hit e28_02 (by decide)
+
+theorem h29_23 : s.Hit ((224:ℕ)*ε) 29 3 2 3 false :=
+  (c3_23 s).hit e29_23 (by decide)
+
+theorem h29_13 : s.Hit ((364:ℕ)*ε) 29 19 1 3 false :=
+  (c19_13 s).hit e29_13 (by decide)
+
+theorem h29_01 : s.Hit ((224:ℕ)*ε) 29 3 0 1 false :=
+  (c3_01 s).hit e29_01 (by decide)
+
+theorem h29_02 : s.Hit ((224:ℕ)*ε) 29 24 0 2 false :=
+  (c24_02 s).hit e29_02 (by decide)
+
+theorem h30_13 : s.Hit ((224:ℕ)*ε) 30 24 1 3 false :=
+  (c24_13 s).hit e30_13 (by decide)
+
+theorem h30_12 : s.Hit ((364:ℕ)*ε) 30 14 1 2 false :=
+  (c14_12 s).hit e30_12 (by decide)
+
+theorem h30_02 : s.Hit ((224:ℕ)*ε) 30 24 0 2 false :=
+  (c24_02 s).hit e30_02 (by decide)
+
+theorem h30_03 : s.Hit ((1004:ℕ)*ε) 30 18 0 3 false :=
+  (c18_03 s).hit e30_03 (by decide)
+
+theorem h31_12 : s.Hit ((2044:ℕ)*ε) 31 18 1 2 false :=
+  (c18_12 s).hit e31_12 (by decide)
+
+theorem h31_23 : s.Hit ((224:ℕ)*ε) 31 3 2 3 false :=
+  (c3_23 s).hit e31_23 (by decide)
+
+theorem h31_03 : s.Hit ((1004:ℕ)*ε) 31 18 0 3 false :=
+  (c18_03 s).hit e31_03 (by decide)
+
+theorem h31_01 : s.Hit ((3324:ℕ)*ε) 31 6 0 1 false :=
+  (c6_01 s).hit e31_01 (by decide)
+
+theorem h32_02 : s.Hit ((224:ℕ)*ε) 32 24 0 2 false :=
+  (c24_02 s).hit e32_02 (by decide)
+
+theorem h32_01 : s.Hit ((164:ℕ)*ε) 32 7 0 1 false :=
+  (c7_01 s).hit e32_01 (by decide)
+
+theorem h32_13 : s.Hit ((224:ℕ)*ε) 32 24 1 3 false :=
+  (c24_13 s).hit e32_13 (by decide)
+
+theorem h32_23 : s.Hit ((284:ℕ)*ε) 32 7 2 3 false :=
+  (c7_23 s).hit e32_23 (by decide)
+
+theorem h33_02 : s.Hit ((404:ℕ)*ε) 33 27 0 2 false :=
+  (c27_02 s).hit e33_02 (by decide)
+
+theorem h33_03 : s.Hit ((164:ℕ)*ε) 33 13 0 3 false :=
+  (c13_03 s).hit e33_03 (by decide)
+
+theorem h33_13 : s.Hit ((404:ℕ)*ε) 33 20 1 3 false :=
+  (c20_13 s).hit e33_13 (by decide)
+
+theorem h33_12 : s.Hit ((164:ℕ)*ε) 33 13 1 2 false :=
+  (c13_12 s).hit e33_12 (by decide)
+
+theorem h33_23 : s.Hit ((284:ℕ)*ε) 33 7 2 3 false :=
+  (c7_23 s).hit e33_23 (by decide)
+
+theorem h34_23 : s.Hit ((164:ℕ)*ε) 34 8 2 3 false :=
+  (c8_23 s).hit e34_23 (by decide)
+
+theorem h34_13 : s.Hit ((604:ℕ)*ε) 34 23 1 3 false :=
+  (c23_13 s).hit e34_13 (by decide)
+
+theorem h34_01 : s.Hit ((164:ℕ)*ε) 34 8 0 1 false :=
+  (c8_01 s).hit e34_01 (by decide)
+
+theorem h34_02 : s.Hit ((604:ℕ)*ε) 34 23 0 2 false :=
+  (c23_02 s).hit e34_02 (by decide)
+
+theorem h35_12 : s.Hit ((164:ℕ)*ε) 35 12 1 2 false :=
+  (c12_12 s).hit e35_12 (by decide)
+
+theorem h35_13 : s.Hit ((224:ℕ)*ε) 35 22 1 3 false :=
+  (c22_13 s).hit e35_13 (by decide)
+
+theorem h35_03 : s.Hit ((164:ℕ)*ε) 35 12 0 3 false :=
+  (c12_03 s).hit e35_03 (by decide)
+
+theorem h35_02 : s.Hit ((224:ℕ)*ε) 35 22 0 2 false :=
+  (c22_02 s).hit e35_02 (by decide)
+
+theorem h36_23 : s.Hit ((164:ℕ)*ε) 36 9 2 3 false :=
+  (c9_23 s).hit e36_23 (by decide)
+
+theorem h36_13 : s.Hit ((404:ℕ)*ε) 36 20 1 3 false :=
+  (c20_13 s).hit e36_13 (by decide)
+
+theorem h36_01 : s.Hit ((164:ℕ)*ε) 36 9 0 1 false :=
+  (c9_01 s).hit e36_01 (by decide)
+
+theorem h36_02 : s.Hit ((564:ℕ)*ε) 36 20 0 2 false :=
+  (c20_02 s).hit e36_02 (by decide)
+
+theorem h37_03 : s.Hit ((6744:ℕ)*ε) 37 17 0 3 false :=
+  (c17_03 s).hit e37_03 (by decide)
+
+theorem h37_02 : s.Hit ((164:ℕ)*ε) 37 25 0 2 false :=
+  (c25_02 s).hit e37_02 (by decide)
+
+theorem h37_12 : s.Hit ((6744:ℕ)*ε) 37 17 1 2 false :=
+  (c17_12 s).hit e37_12 (by decide)
+
+theorem h37_13 : s.Hit ((164:ℕ)*ε) 37 21 1 3 false :=
+  (c21_13 s).hit e37_13 (by decide)
+
+theorem h38_13 : s.Hit ((164:ℕ)*ε) 38 21 1 3 false :=
+  (c21_13 s).hit e38_13 (by decide)
+
+theorem h38_03 : s.Hit ((164:ℕ)*ε) 38 14 0 3 false :=
+  (c14_03 s).hit e38_03 (by decide)
+
+theorem h38_02 : s.Hit ((164:ℕ)*ε) 38 21 0 2 false :=
+  (c21_02 s).hit e38_02 (by decide)
+
+theorem h38_12 : s.Hit ((364:ℕ)*ε) 38 14 1 2 false :=
+  (c14_12 s).hit e38_12 (by decide)
+
+theorem h39_03 : s.Hit ((6744:ℕ)*ε) 39 17 0 3 false :=
+  (c17_03 s).hit e39_03 (by decide)
+
+theorem h39_02 : s.Hit ((6744:ℕ)*ε) 39 26 0 2 false :=
+  (c26_02 s).hit e39_02 (by decide)
+
+theorem h39_23 : s.Hit ((6684:ℕ)*ε) 39 6 2 3 false :=
+  (c6_23 s).hit e39_23 (by decide)
+
+theorem h39_12 : s.Hit ((6744:ℕ)*ε) 39 17 1 2 false :=
+  (c17_12 s).hit e39_12 (by decide)
+
+theorem h39_13 : s.Hit ((6744:ℕ)*ε) 39 26 1 3 false :=
+  (c26_13 s).hit e39_13 (by decide)
+
+theorem h40_12 : s.Hit ((13764:ℕ)*ε) 40 15 1 2 false :=
+  (c15_12 s).hit e40_12 (by decide)
+
+theorem h40_02 : s.Hit ((164:ℕ)*ε) 40 21 0 2 false :=
+  (c21_02 s).hit e40_02 (by decide)
+
+theorem h40_03 : s.Hit ((27564:ℕ)*ε) 40 15 0 3 false :=
+  (c15_03 s).hit e40_03 (by decide)
+
+theorem h40_13 : s.Hit ((284:ℕ)*ε) 40 25 1 3 false :=
+  (c25_13 s).hit e40_13 (by decide)
+
+theorem h41_13 : s.Hit ((6744:ℕ)*ε) 41 26 1 3 false :=
+  (c26_13 s).hit e41_13 (by decide)
+
+theorem h41_12 : s.Hit ((13764:ℕ)*ε) 41 15 1 2 false :=
+  (c15_12 s).hit e41_12 (by decide)
+
+theorem h41_02 : s.Hit ((6744:ℕ)*ε) 41 26 0 2 false :=
+  (c26_02 s).hit e41_02 (by decide)
+
+theorem h41_03 : s.Hit ((224:ℕ)*ε) 41 16 0 3 false :=
+  (c16_03 s).hit e41_03 (by decide)
+
+theorem h42_01 : s.Hit ((164:ℕ)*ε) 42 5 0 1 false :=
+  (c5_01 s).hit e42_01 (by decide)
+
+theorem h42_03 : s.Hit ((224:ℕ)*ε) 42 16 0 3 false :=
+  (c16_03 s).hit e42_03 (by decide)
+
+theorem h42_23 : s.Hit ((164:ℕ)*ε) 42 5 2 3 false :=
+  (c5_23 s).hit e42_23 (by decide)
+
+theorem h42_12 : s.Hit ((224:ℕ)*ε) 42 16 1 2 false :=
+  (c16_12 s).hit e42_12 (by decide)
+
+theorem h42_13 : s.Hit ((284:ℕ)*ε) 42 25 1 3 false :=
+  (c25_13 s).hit e42_13 (by decide)
+
+theorem h43_12 : s.Hit ((13764:ℕ)*ε) 43 15 1 2 false :=
+  (c15_12 s).hit e43_12 (by decide)
+
+theorem h43_02 : s.Hit ((224:ℕ)*ε) 43 22 0 2 false :=
+  (c22_02 s).hit e43_02 (by decide)
+
+theorem h43_03 : s.Hit ((27564:ℕ)*ε) 43 15 0 3 false :=
+  (c15_03 s).hit e43_03 (by decide)
+
+theorem h43_13 : s.Hit ((224:ℕ)*ε) 43 22 1 3 false :=
+  (c22_13 s).hit e43_13 (by decide)
+
+theorem h44_02 : s.Hit ((164:ℕ)*ε) 44 21 0 2 false :=
+  (c21_02 s).hit e44_02 (by decide)
+
+theorem h44_03 : s.Hit ((164:ℕ)*ε) 44 13 0 3 false :=
+  (c13_03 s).hit e44_03 (by decide)
+
+theorem h44_13 : s.Hit ((164:ℕ)*ε) 44 21 1 3 false :=
+  (c21_13 s).hit e44_13 (by decide)
+
+theorem h44_12 : s.Hit ((164:ℕ)*ε) 44 13 1 2 false :=
+  (c13_12 s).hit e44_12 (by decide)
+
+theorem h45_02 : s.Hit ((404:ℕ)*ε) 45 27 0 2 false :=
+  (c27_02 s).hit e45_02 (by decide)
+
+theorem h45_01 : s.Hit ((624:ℕ)*ε) 45 4 0 1 false :=
+  (c4_01 s).hit e45_01 (by decide)
+
+theorem h45_13 : s.Hit ((2844:ℕ)*ε) 45 27 1 3 false :=
+  (c27_13 s).hit e45_13 (by decide)
+
+theorem h45_23 : s.Hit ((1584:ℕ)*ε) 45 4 2 3 false :=
+  (c4_23 s).hit e45_23 (by decide)
+
+theorem h46_23 : s.Hit ((1584:ℕ)*ε) 46 4 2 3 false :=
+  (c4_23 s).hit e46_23 (by decide)
+
+theorem h46_13 : s.Hit ((404:ℕ)*ε) 46 20 1 3 false :=
+  (c20_13 s).hit e46_13 (by decide)
+
+theorem h46_01 : s.Hit ((624:ℕ)*ε) 46 4 0 1 false :=
+  (c4_01 s).hit e46_01 (by decide)
+
+theorem h47_03 : s.Hit ((27564:ℕ)*ε) 47 15 0 3 false :=
+  (c15_03 s).hit e47_03 (by decide)
+
+theorem h47_13 : s.Hit ((2844:ℕ)*ε) 47 27 1 3 false :=
+  (c27_13 s).hit e47_13 (by decide)
+
+theorem h47_12 : s.Hit ((13764:ℕ)*ε) 47 15 1 2 false :=
+  (c15_12 s).hit e47_12 (by decide)
+
+theorem h47_02 : s.Hit ((604:ℕ)*ε) 47 28 0 2 false :=
+  (c28_02 s).hit e47_02 (by decide)
+
+theorem h48_02 : s.Hit ((604:ℕ)*ε) 48 28 0 2 false :=
+  (c28_02 s).hit e48_02 (by decide)
+
+theorem h48_03 : s.Hit ((164:ℕ)*ε) 48 12 0 3 false :=
+  (c12_03 s).hit e48_03 (by decide)
+
+theorem h48_13 : s.Hit ((1244:ℕ)*ε) 48 28 1 3 false :=
+  (c28_13 s).hit e48_13 (by decide)
+
+theorem h48_12 : s.Hit ((2004:ℕ)*ε) 48 10 1 2 false :=
+  (c10_12 s).hit e48_12 (by decide)
+
+theorem h49_03 : s.Hit ((4044:ℕ)*ε) 49 10 0 3 false :=
+  (c10_03 s).hit e49_03 (by decide)
+
+theorem h49_23 : s.Hit ((164:ℕ)*ε) 49 8 2 3 false :=
+  (c8_23 s).hit e49_23 (by decide)
+
+theorem h49_12 : s.Hit ((2004:ℕ)*ε) 49 10 1 2 false :=
+  (c10_12 s).hit e49_12 (by decide)
+
+theorem h49_01 : s.Hit ((164:ℕ)*ε) 49 8 0 1 true :=
+  (c8_01 s).hit e49_01 (by decide)
+
+end
+end MIPStar.Connes.Phase3Gap.FlowSaber

@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.BeaconResult
+import Connes.Phase3Obstruction.FlintResult
+import Connes.Phase3Obstruction.CompassCost
 
 /-! A conjugation of the reference section is exact on its second
 letter. Cancel the initial power in the section before comparing

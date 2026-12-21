@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SundialTest
+import Connes.Phase3Obstruction.SundialSix
 
 /-! Add exactly one family of probes to the Solar reserve, evaluated
 after the final rotation. Keep the previous cost at every internal step. -/
@@ -48,7 +48,6 @@ theorem Saved.bound (s : Saved B n k q a h X) (hp : 0 ≤ X) (hq : 1 ≤ q)
   apply (sq_le_sq₀ (mul_nonneg p.le s.pos) (by positivity)).mp
   linarith only [s.cap,reservePos B n k hp,mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) (sq_nonneg a)]
 
-
 #print axioms Saved.bound
 end
 end MIPStar.Connes.Phase3Obstruction.Lumen.Paid
@@ -67,7 +66,6 @@ structure State (B : Base d) (n : ℕ) (P Q : CMatrix d) (r k e q l : ℕ) : Pro
   paid : ∃ v : ℝ, Saved B n k q (budget r (hsNorm P)) v Q ∧
     Real.sqrt (cost B.G Q) ≤ e*v
   near : hsNorm (P-Q) ≤ budget l (hsNorm P)
-
 
 end MIPStar.Connes.Phase3Obstruction.Lumen.Paid
 

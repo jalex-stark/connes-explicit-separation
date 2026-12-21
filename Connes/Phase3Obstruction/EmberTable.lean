@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.DuneResult
+import Connes.Phase3Obstruction.DuneBill
 
 /-! Recompute one fee for each generator in the shear estimate.
 Each coefficient uses the number of appearances in its two endpoint

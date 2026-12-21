@@ -1,5 +1,6 @@
 import Connes.Phase3Wing.TwillLayer
-import Connes.Phase3Gap.PointPayload
+import Connes.Phase3Gap.Payload
+import Connes.Phase3Gap.PointForce
 
 /-! Use the preserved tag bits for copied payload questions.
 Four such comparisons and one rejected rectangle cost 512 in all. -/

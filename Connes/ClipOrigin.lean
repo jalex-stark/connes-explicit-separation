@@ -1,5 +1,6 @@
 import Connes.ClipQuery
-import Connes.WirePerfect
+import Connes.WireShadow
+import Connes.WireGame
 
 /-! CLIP §4. The positive certificate associates each question
 with a grouping of one of the original four-outcome measurements. -/

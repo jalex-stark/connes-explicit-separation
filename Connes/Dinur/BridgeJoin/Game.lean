@@ -27,9 +27,6 @@ def Transfer.strategy (hp : 0 < p) : QStrategy X Y A B U V where
   alice x := povm (T.P x)
   bob y := povm (T.Q y)
 
-theorem Transfer.projective (hp : 0 < p) : (T.strategy hp).IsProjective :=
-  ⟨fun x a => (T.P x).proj a, fun y b => (T.Q y).proj b⟩
-
 def reject (G : Game X Y A B) (x : X) (y : Y) (a : A) (b : B) := !(G.V x y a b)
 
 variable [Fintype X] [Fintype Y] (G : Game X Y A B)
@@ -93,7 +90,6 @@ theorem amplify {I J O P : Type} [Fintype I] [Fintype J] [Fintype O] [Fintype P]
   exact H.qValue_le (div_nonneg ht (add_nonneg hδ.le ht)) fun ι κ _ _ _ _ S =>
     of_certificate G hG hδ hval (h ι κ S)
 
-#print axioms Transfer.projective
 #print axioms Transfer.loss
 #print axioms amplify
 end MIPStar.Connes.Dinur.BridgeJoin

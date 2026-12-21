@@ -36,32 +36,6 @@ theorem marks_post (u : Meter I d) (f : I → I) (a : I) :
     (u.post f).P a = (u.post (marks a ∘ f)).P true := by
   rw [← twice,yes,twice,Function.id_comp]
 
-def rich : Rich p c l.state δ where
-  a u := l.left (p.w.row u.1,u.2) ((s.p u.1).post Prod.snd)
-  b v := l.right (p.w.col v.1,v.2) ((s.q v.1).post Prod.snd)
-  pos := mul_nonneg (by norm_num) s.pos
-  nonneg := s.pos
-  hit := by
-    intro A B _ _ _ _ u v h f g a b z
-    rw [FastLift.left,FastLift.right,read_pull,read_pull]
-    apply le_trans _ (show 127*(6*δ)+3*(28*δ) ≤ 846*δ by linarith)
-    apply l.send _ _ h.1.2 _ _ a b (mul_nonneg (by norm_num) s.pos)
-    rw [twice,twice]
-    exact s.local_bound r u v h f g a b z
-  agrees := by
-    intro u v h f g eq x
-    rw [marks_post _ f x, marks_post _ g x,FastLift.left,FastLift.right,read_pull,read_pull]
-    apply Square.Close.mono _ (show 127*(6*δ)+5*(28*δ) ≤ 902*δ by linarith)
-    apply FastLift.relay _ _ l _ _ h.1.2 true (mul_nonneg (by norm_num) s.pos)
-    intro a b n
-    rw [twice,twice]
-    apply s.local_bound r u v h
-    intro i j hi hj
-    apply Bool.eq_false_iff.mpr
-    intro t
-    exact n (hi.symm.trans ((congrArg (marks x) (eq i j t)).trans hj))
-
-#print axioms rich
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

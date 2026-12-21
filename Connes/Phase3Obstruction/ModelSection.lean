@@ -1,4 +1,6 @@
-import Connes.Phase3Obstruction.ReserveShade
+import Connes.Phase3Obstruction.SharpFees
+import Connes.Phase3Obstruction.CreditInputs
+import Connes.Phase3Obstruction.CreditReserve
 
 /-! Adapt Accel.Section and Accel.Powers to just (a,b) or (b,a).
 Here both generator displacements are at most 3ε, and their

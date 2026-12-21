@@ -270,10 +270,6 @@ theorem weighted_of {r b : ℕ} (f : Weft.Forces StarPayload.board b)
     Duo.Result small 52 52 (Weighted.bits .seven r b) :=
   Mask.code centers paths fits layout f h wins
 
-theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
-    Duo.Result small 52 52 (Weighted.bits .seven r 34) :=
-  weighted_of StarPayload.forces h
-
 #print axioms paths
 #print axioms fits
 #print axioms weighted_of
@@ -282,5 +278,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
 #print axioms left_ok
 #print axioms right_ok
 #print axioms wins
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Star

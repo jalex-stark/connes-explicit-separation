@@ -1,5 +1,5 @@
 import Connes.DuoEncode
-import Connes.NineGate
+import Connes.NineReturn
 import Connes.NineBob
 import Connes.MuxRules
 import Connes.Amplify.Table
@@ -18,7 +18,6 @@ import Connes.Weft.Interface
 import Connes.MuxMeasure
 import Connes.SquarePhase
 import Connes.SquareSide
-import Connes.MuxFourier
 import Connes.MuxTrace
 import Connes.DuoNaimark
 import Connes.WideOrigin

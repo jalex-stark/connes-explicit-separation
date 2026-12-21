@@ -1,8 +1,8 @@
 import Connes.Sync.Raw
 import Connes.TritKraus
-import Connes.TritFibre
+import Connes.TritTest
 import Connes.SquarePrecision
-import Connes.TritMass
+import Connes.TritGame
 
 /-! Generic synchronous and rectangular separations with an arbitrary
 matrix exclusion threshold and an exact, computable support mass. -/

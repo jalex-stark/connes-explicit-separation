@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SpurGain
+import Connes.Phase3Obstruction.SpurMeter
 import Connes.Phase3Obstruction.BriskReserve
 
 /-! Supply the one-step assumptions of Metered from just

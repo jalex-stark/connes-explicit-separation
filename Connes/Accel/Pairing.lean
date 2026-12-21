@@ -1,4 +1,4 @@
-import Connes.CrownRelative
+import Connes.CrownSpare
 
 /-! Cauchy–Schwarz for the positive, possibly degenerate Dirichlet
 form in CrownDirichlet. -/

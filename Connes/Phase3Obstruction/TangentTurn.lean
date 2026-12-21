@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.JoinInput
+import Connes.Phase3Obstruction.JoinSplit
 import Connes.Phase3Obstruction.TangentGap
 
 /-! As in CrownTwirlBound, displace the rotated average by the

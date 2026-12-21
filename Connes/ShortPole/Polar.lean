@@ -87,10 +87,6 @@ theorem Link.small (u : Link t i j r) : hsNorm u.U^2 ≤ mass (t.E j) := by
   rw [← gram]
   exact mass_mono u.initial
 
-theorem Link.other (u : Link t i j r) : hsNorm u.U^2 ≤ mass (t.E i) := by
-  rw [← gram,exchange]
-  exact mass_mono u.final
-
 theorem Link.first (u : Link t i j r) (hs : r ≤ 1/32) :
     (1-2*r)*mass (t.E j) ≤ mass (star u.U * u.U) := by
   rw [gram]

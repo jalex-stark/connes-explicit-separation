@@ -15,22 +15,6 @@ def weight (X : M k) := (X+X-X*X)+(X+X-X*X)
 theorem weight_herm (h : IsHermitian A) : IsHermitian (weight A) := by
   simp only [IsHermitian,weight,conjTranspose_add,conjTranspose_sub,conjTranspose_mul,h.eq]
 
-theorem weight_adj (A : M k) : (weight A)ᴴ = weight Aᴴ := by
-  simp only [weight,conjTranspose_add,conjTranspose_sub,conjTranspose_mul]
-
-theorem weight_total (z : Square.Close a (T*weight (P+R)) T)
-    (h : size (T*P*R) ≤ δ) (g : size (T*R*P) ≤ δ) :
-    Square.Close (4*δ+a) (T*(weight P+weight R)) T := by
-  have k := Cross.factor ((Wire.at_zero h).add (Wire.at_zero g))
-  rw [zero_add,zero_add,show 2*(δ+δ) = 4*δ by ring] at k
-  refine Square.Close.trans ?_ z
-  rw [Square.Close,← Matrix.mul_sub,show weight P + weight R - weight (P+R) =
-      (P*R+R*P)+(P*R+R*P) by
-    simp only [weight,add_mul,mul_add]
-    abel]
-  simp only [Matrix.mul_add,← Matrix.mul_assoc]
-  exact Wire.of_zero k
-
 theorem strip (z : size (T*A) ≤ δ) (h : IsStarProjection P) (g : IsStarProjection R)
     (e : A = P+R) : size (T*weight A) ≤ 8*δ := by
   have u := Wire.at_zero z

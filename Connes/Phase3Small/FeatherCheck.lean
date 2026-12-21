@@ -23,18 +23,12 @@ def Selected (i : Fin t) (f : Face l) : Prop :=
   (c.choices (u.origin f.index)).all (fun y =>
     decide (c.color y = f.axis → Allow (w:=w) r s u z L i f y)) = true
 
-instance (i : Fin t) (f : Face l) : Decidable (Selected (w:=w) r s u c z L i f) := by
-  unfold Selected
-  infer_instance
-
 def Ready : Prop :=
   (∀ x, (c.choices (u.origin x)).all (fun y =>
     decide (cost (w:=w) r s x (Fin.castAdd t y) ≤ 5*L)) = true) ∧
   ∀ i, Valid (w:=w) s u c z i ∧
     Selected (w:=w) r s u c z L i (u.moved i).first ∧
     Selected (w:=w) r s u c z L i (u.moved i).last
-
-instance : Decidable (Ready (w:=w) r s u c z L) := by unfold Ready; infer_instance
 
 variable {r s u c z L}
 theorem direct (h : LayoutOK (w:=w) s u c) (x : Fin l) (y : Fin m)

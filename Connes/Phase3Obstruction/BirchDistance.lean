@@ -46,15 +46,5 @@ theorem distance (g : Regular B δ) (hd : 2048*δ ≤ tiny s) (v₁ : Shift B.sh
     unfold Y at a b c
     linarith only [a,b,c,ih,pathFee g hd v₁ u₁ hn X hx]
 
-theorem movement (g : Regular B δ) (hd : 2048*δ ≤ tiny s) (v₁ : Shift B.shears (11/30*tiny s))
-    (u₁ : Bound B.powers ((5/16*tiny s))) (hn : n = 5600) (X : CMatrix d)
-    (hx : matrixOpNorm X ≤ 1) :
-    hsNorm (X - B.channel n X)^2 ≤ 1540 * cost B.G X + 114000 * tiny s ^ 2 := by
-  have a := distance g hd v₁ u₁ hn X hx 1
-  rw [chain_last] at a
-  change hsNorm (X-B.channel n X)^2 ≤ (↑(1:ℕ):ℝ) * _ at a
-  simpa only [Nat.cast_one,one_mul] using a
-
-#print axioms movement
 #print axioms distance
 end MIPStar.Connes.Phase3Obstruction.Birch

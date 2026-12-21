@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SolarResult
+import Connes.Phase3Obstruction.SolarInvoice
 
 /-! Tighten only the six relations governing the central coordinate
 of a noncommuting lamp pair. -/

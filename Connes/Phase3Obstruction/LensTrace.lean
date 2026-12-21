@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.Closing
+import Connes.Phase3Obstruction.BriskShade
 
 /-!
 For the final compression we use the rank-scaled rectangular trace

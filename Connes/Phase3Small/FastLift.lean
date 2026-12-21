@@ -39,20 +39,6 @@ theorem total : ∑ a, size (g.atC (gray a))^2 = size T^2 := by
   simp only [Fintype.sum_unique,e,Matrix.mul_one] at t
   simpa only [Snap.atC,Obs.E,gray_gray,p] using t
 
-theorem origin (ht : size T = 1) (he : 5000*ε ≤ 1) :
-    499/1000 ≤ size (start g) := by
-  have h := sum_le_sum (s:=univ) fun a _ =>
-    pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (g.size_le (gray a)) 2
-  rw [total,ht,one_pow,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at h
-  have t : 1/2 ≤ size (g.atC 0) + 5*ε := by
-    have hn : 0 ≤ size (g.atC 0) := rectHSNorm_nonneg _ _
-    have hp := g.pos
-    apply (sq_le_sq₀ (by norm_num) (by positivity)).mp
-    norm_num at h
-    linarith
-  exact show 499/1000 ≤ size (g.atC 0) by linarith
-
-#print axioms origin
 end Flow
 variable {δ : ℝ} {g : Snap T ε} {A B : Type} [Fintype A] [Fintype B]
 
@@ -65,8 +51,6 @@ variable (r : FastLift g)
 def state (_ : FastLift g) := Mux.unit (start g)
 def left (u : Site) (p : Meter A d) := Nine.pull p (r.moves.left u.1 u.2)
 def right (v : Site) (q : Meter B k) := Nine.pull q (r.moves.right v.1 v.2)⁻¹
-
-theorem norm : size r.state = 1 := Mux.unit_size (by linarith only [r.lower])
 
 theorem send (u v : Site) (h : edge u v)
     (p : Meter A d) (q : Meter B k) (a : A) (b : B) (hδ : 0 ≤ δ)
@@ -95,13 +79,7 @@ theorem send (u v : Site) (h : edge u v)
 
 end FastLift
 
-theorem fast_exists (g : Snap T ε) (ht : size T = 1) (he : 5000*ε ≤ 1) :
-    Nonempty (FastLift g) := by
-  obtain ⟨m⟩ := Flow.available g
-  exact ⟨⟨m,Flow.origin g ht he⟩⟩
-
 #print axioms pick_obs
-#print axioms fast_exists
 
 end
 end MIPStar.Connes.Phase3Small

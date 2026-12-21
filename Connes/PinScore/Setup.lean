@@ -37,8 +37,5 @@ theorem mem_draws (d : Draw l w) : d ∈ draws s ↔ d.2 ∈ (s d.1).tests := by
   rcases d with ⟨i,y⟩
   simp [draws,List.mem_flatMap,List.mem_map]
 
-def mass := (touched s).length + 28 * (draws s).length
-
 #print axioms mem_draws
-#print axioms mass
 end MIPStar.Connes.PinScore

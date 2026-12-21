@@ -14,8 +14,6 @@ set_option maxHeartbeats 8000000
 
 theorem good : valid scheme find = true := by decide
 
-theorem all_done : complete find 2 = true := by decide
-
 theorem permits : Clip.permits (Fin.append scheme extra) guide = true := by decide
 
 private theorem first :

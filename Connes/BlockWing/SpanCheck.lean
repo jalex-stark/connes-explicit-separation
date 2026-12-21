@@ -45,8 +45,6 @@ private theorem back :
 theorem honest : Clip.honest Frame.table Pins.plan scheme witness = true :=
   Clip.together 131 front back
 
-theorem count : (Clip.rules scheme).length = 263 := by decide
-
 #print axioms paired
 #print axioms good
 #print axioms honest

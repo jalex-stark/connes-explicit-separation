@@ -81,12 +81,6 @@ theorem alert (s : Attempt page T ε) (x : Fin 51) (e : trimmed x = true) :
     norm_num [price] at h ⊢
     exact h
 
-theorem alert8 (s : Attempt page T ε) :
-    Twig.Anti (Twig.control s) ((s.P 33).row 0) T (276*ε) := by
-  have h := Twig.both (c8_01 s) (c8_23 s) e33_01 e33_23 rfl
-  norm_num at h
-  exact h
-
 theorem anti_path (s : Attempt page T ε) :
     Anti (control s) (path s) (hi s) (368*ε) := by
   have a := anti_step (s:=s) (out s) (by decide)
@@ -97,7 +91,6 @@ theorem anti_path (s : Attempt page T ε) :
       Matrix.mul_add, neg_add]
   exact r.mono (by linarith)
 
-#print axioms alert8
 #print axioms anti_path
 #print axioms paired
 #print axioms alert

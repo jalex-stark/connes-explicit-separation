@@ -31,18 +31,4 @@ structure Route (_ : Schedule γ β ν η ρ) (U : Fin h → UnitaryMatrix d) (n
 
 variable [NeZero d] [NeZero h]
 
-theorem select (c : Channel U β) (sch : Schedule γ β ν η ρ) (q : Quality U η ρ) : ∃ n, Nonempty (Route sch U n) := by
-  obtain ⟨k,hgood⟩ := q
-  obtain ⟨n,P,F,hnext,hstop,hF,he⟩ := family sch.pos hgood
-  have hp (i : Fin n) := (hnext i).corrected.1
-  have hs := Finset.sum_nonneg (s := Finset.univ) fun i _ => (hp i).nonneg
-  have hS := matrixCoordinateEnergy_projection_sum_sqrt_le U F hp
-  refine ⟨n,⟨⟨k.B,F,k.pos,k.small,hp,hF,he,
-    terminal_bound sch c k hs (by linarith only [hS,he]) hstop,?_⟩⟩⟩
-  intro i y hy hpos hsmall hby ho hE
-  obtain ⟨q,hq,hqrank⟩ := candidate_of_test k hy hpos hby ho hE
-  have hc := ((hnext i).minimal q hq).trans hqrank
-  have ht := matrixProjection_rank_trace_mono (hnext i).eligible.proj hy hc
-  linarith only [ht,hsmall,hpos,(hnext i).mass.2]
-
 end MIPStar.Connes.CommonCut

@@ -40,11 +40,6 @@ theorem conditional_hit (f : F) (x : X) (i : V) (s : Seed K V W)
 
 variable [Fintype (V →ₗ[K] W)]
 
-theorem raw_hit (x : X) (i : V) (s : Seed K V W) (h : P.raw x i s ≠ 0) :
-    P.C x (s.1 i + s.2) = P.b x := by
-  by_contra bad
-  exact h (by simp only [raw, factor, if_neg bad, mul_zero])
-
 variable [DecidableEq V]
 
 /-- The base distribution is supported on its flag's affine fiber. -/
@@ -62,7 +57,6 @@ end Plan
 
 #print axioms Plan.selected_iff
 #print axioms Plan.conditional_hit
-#print axioms Plan.raw_hit
 #print axioms Plan.base_fiber
 #print axioms Plan.selected_base
 

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.OrbitPeak
+import Connes.Phase3Small.OrbitSector
 
 /-! The outer transfer can be priced separately at each physical site.
 The first row uses no Alice rounding. The phase correction in the second

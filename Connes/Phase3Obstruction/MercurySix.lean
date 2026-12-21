@@ -15,14 +15,4 @@ theorem mercurySixFit : Mercury.Budget 8 15 Mass62.test Mass57.test (415/1000) (
   all_goals norm_num [Mass62.test,Mass62.tuned,Mass57.test,Mass57.tuned,Mercury.backSq,
     Mercury.moment,Mercury.single,Mercury.frame,Mercury.edit,Profile.price,tiny]
 
-theorem denial82 : Heat.Denial 82 := by
-  intro d hd B h
-  obtain ⟨q,s,_⟩ := Scale.twinSix (r:=57) h.toUnsigned.toStrong (by decide) le_rfl
-  have g := (ATCutPad.Independent.pad_unsigned h.toUnsigned).toStrong
-  obtain ⟨_,k,j⟩ := Scale.twinSix (r:=57) g (by decide) le_rfl
-  have w := Mercury.warmSix (r:=57) g (by decide) (by decide) le_rfl k.ready
-  exact Mercury.impossible Mass62.provide Mass57.provide mercurySixFit h q s j.ready k.ready w
-    (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass57.test,Mass57.tuned]) le_rfl
-
-#print axioms denial82
 end MIPStar.Connes.Phase3Obstruction

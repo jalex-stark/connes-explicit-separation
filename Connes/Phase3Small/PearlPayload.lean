@@ -38,9 +38,5 @@ def board : Play 38 41 := plan.board Saber.table
 
 theorem valid : plan.Valid Saber.table := ⟨by decide,by decide⟩
 
-theorem forces : Forces board 59 :=
-  Saber.forces_of_reading valid (b := 53) Saber.canRead (by norm_num)
-
 #print axioms valid
-#print axioms forces
 end MIPStar.Connes.Phase3Small.PearlPayload

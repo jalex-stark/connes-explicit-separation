@@ -45,10 +45,6 @@ theorem mem (i : P.I) : P.p i ∈ A := (memZ.mp (P.cen i)).1
 theorem comm (i : P.I) {x : M d} (hx : x ∈ A) : P.p i * x = x * P.p i :=
   (memZ.mp (P.cen i)).2 _ hx
 
-theorem pos (i : P.I) : 0 ≤ P.p i := by
-  have h := (posSemidef_conjTranspose_mul_self (P.p i)).nonneg
-  rwa [P.adj, P.idem] at h
-
 theorem norm (i : P.I) : ‖P.p i‖ ≤ 1 := by
   have h : ‖star (P.p i) * P.p i‖ = ‖P.p i‖ * ‖P.p i‖ :=
     CStarRing.norm_star_mul_self

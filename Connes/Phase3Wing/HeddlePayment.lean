@@ -16,8 +16,6 @@ variable {a b n m l t d k : ℕ} {p : Plan a b l (m+t)} {s : Weft.Layout n l t}
 def Single (p : Plan a b l (m+t)) (s : Weft.Layout n l t) (c : Board n m) : Prop :=
   ∀ i j, p.pass i j ≠ p.x i → c.row (s.origin i) = some 0
 
-instance : Decidable (Single p s c) := by unfold Single; infer_instance
-
 theorem plain (A : Meter I d) (u : I) : ((A.post id).P u) = A.P u := by
   simp [Meter.post,Meter.bunch]
 

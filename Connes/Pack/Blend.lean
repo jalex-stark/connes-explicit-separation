@@ -97,23 +97,7 @@ def small : CoStrategy (Fin d) (Fin w) I K H where
   bob_sum := L.S.bob_sum
   comm x y a b := join_comm (fun i k => L.S.comm i y k b) x a
 
-def large : CoStrategy (Fin d) (Fin d) I I H where
-  ψ := L.S.ψ
-  norm_ψ := L.S.norm_ψ
-  alice := join L.S.alice
-  bob := join L.T.bob
-  alice_pos := join_pos L.S.alice_pos L.S.alice_sum
-  bob_pos := join_pos L.T.bob_pos L.T.bob_sum
-  alice_sum := join_sum L.S.alice_sum
-  bob_sum := join_sum L.T.bob_sum
-  comm x y a b := by
-    rw [← L.left]
-    apply join_comm _ x a
-    intro i k
-    exact (join_comm (fun j l => (show Commute _ _ from L.T.comm i j k l).symm) y b).symm
-
 #print axioms blend_pos
-#print axioms large
 
 end Source
 end

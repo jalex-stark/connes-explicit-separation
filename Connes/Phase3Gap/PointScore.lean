@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.PointTransport
-import Connes.Phase3Weft.Specialize
+import Connes.Phase3Weft.Exact
+import Connes.Phase3Weft.Tables
 
 /-! Use the same energy extraction with the direct four-generator
 endpoint. All tests and sample counts are inherited from the tables. -/
@@ -81,26 +82,10 @@ theorem point_moved_at {N : ℕ} (g : s.Valid c) (mass : (s.board c).samples.len
   moved_result mass pos perf
     (point_exact_moved g read hC (by rw [mass]; exact pos) (by rw [mass]; exact cost) deny)
 
-theorem point_fold_at (read : Point.Reading Fold65.table C) (hC : 0 < C)
-    (h : 4*C^2*238 ≤ 2^w) (deny : ¬ Point.Witness (tiny r)) :
-    Result Fold65.table.game 65 45 238 (2*r+w) :=
-  point_original_at Fold65.mass Fold65.commuting read hC (by norm_num; exact h) deny
-
-theorem point_braid_at (read : Point.Reading Braid.Frame.table C) (hC : 0 < C)
-    (h : 4*C^2*165 ≤ 2^w) (deny : ¬ Point.Witness (tiny r)) :
-    Result Braid.Frame.table.game 51 31 165 (2*r+w) :=
-  point_original_at Braid.Frame.mass Braid.Frame.commuting read hC (by norm_num; exact h) deny
-
 theorem point_saber_at (read : Point.Reading Saber.table C) (hC : 0 < C)
     (h : 4*C^2*158 ≤ 2^w) (deny : ¬ Point.Witness (tiny r)) :
     Result Saber.table.game 50 29 158 (2*r+w) :=
   point_original_at Saber.mass Saber.commuting read hC (by norm_num; exact h) deny
-
-theorem point_equal_at (read : Point.Reading Braid.Frame.table C) (hC : 0 < C)
-    (h : 32*C^2*164 ≤ 3*2^w) (deny : ¬ Point.Witness (tiny r)) :
-    Result Weft.Equal.board.game 41 41 164 (2*r+w) :=
-  point_moved_at Weft.Equal.valid equal_count Weft.Equal.perfect read hC (by decide)
-    (by norm_num; exact h) deny
 
 theorem point_smallerLeft_at (read : Point.Reading Saber.table C) (hC : 0 < C)
     (h : 32*C^2*157 ≤ 3*2^w) (deny : ¬ Point.Witness (tiny r)) :
@@ -114,10 +99,7 @@ theorem point_smallerRight_at (read : Point.Reading Saber.table C) (hC : 0 < C)
   point_moved_at Saber.Balance.valid right_count Saber.Balance.perfect read hC (by decide)
     (by norm_num; exact h) deny
 
-#print axioms point_fold_at
-#print axioms point_braid_at
 #print axioms point_saber_at
-#print axioms point_equal_at
 #print axioms point_smallerLeft_at
 #print axioms point_smallerRight_at
 end

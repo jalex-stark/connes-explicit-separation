@@ -21,9 +21,6 @@ theorem edge_flip (x : Fin n) (i j : I) (f : Bool) :
 
 theorem B_inv (y : Fin m) : (s.B y)⁻¹ = s.B y := Obs.row_inv _ _
 
-theorem Exchange.mono {s : Attempt c T ε} (h : s.Exchange a y i j) (p : a ≤ b) :
-    s.Exchange b y i j := fun x f r => (h x f r).mono p
-
 theorem Exchange.flip {s : Attempt c T ε} (h : s.Exchange a y i j) :
     s.Exchange a y j i := by
   intro x f r

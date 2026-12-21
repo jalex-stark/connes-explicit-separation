@@ -104,10 +104,6 @@ theorem continueRep {p : ℕ} (h : s.Rep ε t y i j V) (u : s.Hit (a*ε) x y i j
   push_cast
   linarith
 
-theorem close {p : ℕ} (h : Clear s p x i j) :
-    AtVec s.Z (p*ε) (s.ray x i j false) 1 := by
-  simpa only [add_zero] using Step.same h (Step.one _)
-
 #print axioms compare
 #print axioms first
 #print axioms forward

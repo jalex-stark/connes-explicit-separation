@@ -1,5 +1,5 @@
 import Connes.Phase3Small.Granular
-import Connes.Phase3Small.GrainGauge
+import Connes.Phase3Small.GrainLinks
 
 /-! A zero low endpoint needs no preliminary shift on the right.
 When it is also the left answer there is no endpoint correction. -/

@@ -1,4 +1,9 @@
-import Connes.PinScore.Loss
+import Connes.PinScore.Reverse
+import Connes.PinScore.OldTest
+import Connes.PinScore.Rows
+import Connes.PinScore.Book
+import Connes.PinScore.Operators
+import LeanMipstar.Game.Projective
 
 /-! Convert unnormalized losses into explicit upper bounds at both orientations. -/
 namespace MIPStar.Connes.PinScore

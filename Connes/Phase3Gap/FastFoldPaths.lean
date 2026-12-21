@@ -420,13 +420,6 @@ theorem c29_12 : s.Cross 36 29 1 2 := Quick.joint
       (Quick.first s 2 2 0) e11_02.flip)
     (by decide) (by decide)
 
-theorem c30_12 : s.Cross 36 30 1 2 := Quick.joint
-    (Quick.via_one (by decide) e44_12 e44_23.flip
-      (Quick.first s 2 1 3) e44_13)
-    (Quick.via_one (by decide) e44_12.flip e44_01
-      (c38_02 s).flip e44_02.flip)
-    (by decide) (by decide)
-
 theorem c31_12 : s.Cross 36 31 1 2 := Quick.joint
     (Quick.via_one (by decide) e15_12 e15_02
       (Quick.first s 0 1 0) e15_01.flip)
@@ -523,13 +516,6 @@ theorem c19_03 : s.Cross 47 19 0 3 := Quick.joint
       (Quick.first s 0 0 1) e46_01)
     (Quick.via_one (by decide) e46_03.flip e46_01.flip
       (c33_13 s).flip e46_13.flip)
-    (by decide) (by decide)
-
-theorem c19_12 : s.Cross 47 19 1 2 := Quick.joint
-    (Quick.via_one (by decide) e46_12 e46_02
-      (Quick.first s 0 1 0) e46_01.flip)
-    (Quick.via_one (by decide) e46_12.flip e46_13.flip
-      (c6_23 s) e46_23)
     (by decide) (by decide)
 
 theorem c20_12 : s.Cross 44 20 1 2 := Quick.joint

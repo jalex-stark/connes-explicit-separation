@@ -1,5 +1,5 @@
 import Connes.PinScore.Match
-import Connes.PinScore.Link
+import Connes.PinScore.Operators
 
 /-! A positive row answer has the correct marginal and forces the selected sign. -/
 namespace MIPStar.Connes.PinScore

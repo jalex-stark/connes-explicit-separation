@@ -3,7 +3,28 @@ import Connes.Phase3Gap.PanelChord
 import Connes.Phase3Gap.PanelWalk
 import Connes.Phase3Gap.RushFlags
 import Connes.Phase3Gap.Minor
-import Connes.Phase3Gap.NewForce
+import Connes.Phase3Gap.Six
+import Connes.Phase3Gap.TightTurn
+import Connes.SaberSeal
+import Connes.Weft.Equal
+import Connes.FocusWitness
+import Connes.Fold65Edges
+import Connes.CrownLetters
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.SkewSwing
+import Connes.DoubleGames
+import Connes.Tradeoff.Shard55
+import Connes.Tradeoff.Single10
+import Connes.Tradeoff.Single11
+import Connes.Tradeoff.Single13x8
+import Connes.Tradeoff.Single14x8
+import Connes.Tradeoff.Single17x12
+import Connes.Tradeoff.SingleWing
 import Connes.Phase3Weft.Recover
 
 /-! Assemble the priced Braid reader. The cyclic proof and the
@@ -82,15 +103,7 @@ theorem braidRows {s : Layout 51 l t} (g : s.Valid Frame.table) :
     Forces (s.board Frame.table) 7 :=
   Phase3Weft.forces (a:=21) g (by decide) first
 
-theorem braidBase : Forces Single14x8.baseBoard 6 := by
-  intro d k r T ε u ht he
-  apply first (Six.attempt (Six.source (c:=Frame.table) u)) ht
-  have p : 2^19*ε ≤ tiny r :=
-    (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
-  linarith only [p]
-
 #print axioms sharp
 #print axioms braidRows
-#print axioms braidBase
 end
 end MIPStar.Connes.Phase3Gap.RushReader

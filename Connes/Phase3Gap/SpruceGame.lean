@@ -1,7 +1,45 @@
 import Connes.Phase3Gap.SlimSigns
-import Connes.Phase3Gap.Radius
-import Connes.Phase3Obstruction.QuadResult
+import Connes.Phase3Gap.Minor
+import Connes.Braid.Vector
+import Connes.Phase3Gap.Chord
+import Connes.BlockBias.SaberVector
+import Connes.SaberSeal
+import Connes.Braid.FrameCycles
+import Connes.Phase3Gap.Six
+import Connes.Braid.FrameEdges
+import Connes.FocusWitness
+import Connes.SaberEdges
+import Connes.BlockBias.SaberRead
+import Connes.BlockBias.SaberPeriod
+import Connes.Phase3Gap.Sectors
+import Connes.Phase3Gap.TightTurn
+import Connes.Weft.Equal
+import Connes.Fold65Edges
+import Connes.CrownLetters
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.SkewSwing
+import Connes.DoubleGames
+import Connes.Tradeoff.Shard55
+import Connes.Tradeoff.Single10
+import Connes.Tradeoff.Single11
+import Connes.Tradeoff.Single13x8
 import Connes.Tradeoff.Single14x8
+import Connes.Tradeoff.Single17x12
+import Connes.Tradeoff.SingleWing
+import Connes.Phase3Obstruction.Short
+import Connes.Phase3Obstruction.Rate
+import Connes.Phase3Obstruction.Pump
+import Connes.Phase3Obstruction.Fund
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Stage
+import Connes.Phase3Obstruction.Distance
+import Connes.Phase3Obstruction.Quad
+import Connes.SkewHeat
 
 /-! Redistribute the Single14x8 payload by the color and outcome of
 each slot, using at most 3 live slots for Alice and 3 for Bob. -/
@@ -96,21 +134,8 @@ theorem last : shape.right.Safe plan.right := by unfold Codec.Safe; decide +kern
 def small : CGame := game shape plan Single14x8.baseBoard
 theorem unit_weights (x : Fin 18) (y : Fin 11) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem at_threshold {i z : ℕ} (f : Weft.Forces Single14x8.baseBoard z) (h : ¬ Witness (tiny i)) :
-    Bundle.Result small 18 11 13 13 (2*i+2*z+66) := by
-  obtain ⟨G, _, ⟨v⟩⟩ := Braid.solution
-  have hg := Double.transfer Single14x8.valid0 v.base.nontrivial v.base.involution
-    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
-  rw [show 2*i+2*z+66 = loss i z 8 by unfold loss price; omega]
-  exact Slim.close v.base.nontrivial v.base.central hg (by decide) layout first last f h
-
-theorem closed : Bundle.Result small 18 11 13 13 424 :=
-  at_threshold (i:=167) (z:=12) (Radius.braidBase) Phase3Obstruction.no167
-
 #print axioms layout
 #print axioms first
 #print axioms last
 #print axioms unit_weights
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Spruce

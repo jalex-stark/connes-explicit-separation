@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.TangentShade
+import Connes.Phase3Obstruction.SpurInputs
+import Connes.Phase3Obstruction.TangentReach
 
 /-! For the cyclic triple of commutators, aggregate the differences
 of the three inverse translates. Their squared differences sum

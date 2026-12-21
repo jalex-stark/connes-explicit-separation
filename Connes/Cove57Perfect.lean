@@ -1177,13 +1177,7 @@ theorem fits : table.Fits s.base.j (labels s) (points s) := by
   · exact fit55 s
   · exact fit56 s
 
-/-- At least one strategy actually achieves the commuting value one. -/
-theorem commuting : table.game.coValue = 1 := by
-  obtain ⟨G,_,⟨t⟩⟩ := solution
-  exact Board.co_one t.base.nontrivial t.base.involution t.base.central (magic t) (fits t)
-
 #print axioms fits
-#print axioms commuting
 
 end
 end MIPStar.Connes.Cove57

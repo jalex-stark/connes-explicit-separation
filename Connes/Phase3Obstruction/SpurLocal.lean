@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.CapeShade
+import Connes.Phase3Obstruction.CapeTransfer
 
 /-! Revisit Accel.ShearMean with the positive-contraction comparison.
 Use a stronger relative coefficient at the price of a larger absolute

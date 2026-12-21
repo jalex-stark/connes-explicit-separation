@@ -19,14 +19,6 @@ structure Basis (w : Frame) (τ : Tier) where
 namespace Basis
 variable {w : Frame} {τ : Tier} {n m l t : ℕ} {s : Sheet n m} {o : Weft.Play n m}
 
-def defaultBasis (z : w.Centers) : Basis w .general where
-  frame := w
-  roles := rfl
-  left _ _ _ := Iff.rfl
-  right _ _ _ := Iff.rfl
-  centers := z
-  fits := always z
-
 variable (q : Basis w τ)
 
 theorem valid (a : Valid s w o) : Valid s q.frame o where

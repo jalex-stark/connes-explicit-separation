@@ -78,9 +78,6 @@ theorem E_adj (x : M d) : E A xᴴ = (E A x)ᴴ := by
   rw [← ip_both_adj a, ← ip_both_adj a (E A x)ᴴ, conjTranspose_conjTranspose,
     conjTranspose_conjTranspose, E_pair A (mem_adj ha)]
 
-theorem E_symm (x y : M d) : ip (E A x) y = ip x (E A y) := by
-  rw [← E_pair A (E_mem A x), ip_comm, E_pair A (E_mem A y), ip_comm]
-
 theorem E_pyth (x : M d) : q (x - E A x) = q x - q (E A x) := by
   have h : ip x (E A x) = q (E A x) := by
     rw [ip_comm, ← E_pair A (E_mem A x), ip_self]

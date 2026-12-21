@@ -52,19 +52,6 @@ theorem capture (g : Grid X Y) (V : Test (X × I) (Y × I) A B)
   obtain ⟨e,⟨u⟩⟩ := Twill.initial g V F H hv hc (pos r h) hm p q hr
   exact Twill.transport e u ht (small r h ha)
 
-omit [Fintype X] [Fintype Y] [DecidableEq A] [DecidableEq B] in
-theorem echo {m : Mask X Y} {V : Test X Y A B} {P : X → Meter A d} {Q : Y → Meter B k}
-    (s : Errors m V P Q T δ) : Echo m V P Q T (283/200*δ) := by
-  refine ⟨mul_nonneg (by norm_num) s.pos,?_⟩
-  intro x y h f g ok b
-  have z (i j : Bool) (hne : i ≠ j) :
-      size (((P x).post f).P i*T*((Q y).post g).P j) ≤ δ := by
-    apply s.hit x y h
-    intro l t hl ht
-    exact Bool.eq_false_iff.mpr (fun v => hne (hl.symm.trans ((ok l t v).trans ht)))
-  exact paired _ _ _ _ s.pos (z b (!b) (by cases b <;> decide)) (z (!b) b (by cases b <;> decide))
-
 #print axioms capture
-#print axioms echo
 end
 end MIPStar.Connes.Phase3Wing.Heddle

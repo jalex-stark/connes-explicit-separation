@@ -1,4 +1,4 @@
-import Connes.Phase3Small.RelayResult
+import Connes.Phase3Small.RelayCode
 import Connes.Phase3Small.QuillPayload
 
 /-! Placement and encoding data generated from Quill.json by maskgen.py.
@@ -229,8 +229,6 @@ theorem paths : mask.Paths centers := by
     mask.last centers (j,c) l t.1 (site t.2.1) (site t.2.2) := by decide +kernel
   exact ⟨fun u i => ⟨_,_,_,a u.1 u.2 i⟩,fun v i => ⟨_,_,_,b v.1 v.2 i⟩⟩
 
-theorem fits : Fits centers .seven := by decide +kernel
-
 def p : Plan 40 42 where
   left u := leftList.getD (code u) none
   right v := rightList.getD (code v) none
@@ -281,22 +279,10 @@ theorem wins : small.coValue = 1 := by
     v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
   exact Relay.Code.co left_ok right_ok v.base.nontrivial v.base.central h
 
-theorem weighted_of {r b : ℕ} (f : Weft.Forces QuillPayload.board b)
-    (h : ¬ Crown.Witness (Crown.tiny r)) :
-    Duo.Result small 50 50 (Weighted.bits .seven r b) :=
-  Relay.code centers paths fits layout f h wins
-
-theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
-    Duo.Result small 50 50 (Weighted.bits .seven r 34) :=
-  weighted_of QuillPayload.forces h
-
 #print axioms paths
-#print axioms fits
-#print axioms weighted_of
 #print axioms centers
 #print axioms layout
 #print axioms left_ok
 #print axioms right_ok
 #print axioms wins
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Quill

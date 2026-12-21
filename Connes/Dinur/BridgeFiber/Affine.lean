@@ -115,21 +115,8 @@ theorem design_affine [DecidableEq V] (H : V →ₗ[K] Y) (x : V) (C : W →ₗ[
   rw [← hc]
   exact design_of_twoTransitive h (affine_twoTransitive H x C b)
 
-theorem affine_variance [DecidableEq V] (H : V →ₗ[K] Y) (x : V) (C : W →ₗ[K] Z)
-    (onto : Function.Surjective C) (b : Z) [Fintype (Coins H W)] [Nonempty (Coins H W)]
-    (large : 1 < (fiber H x).card) {ι : Type} [Fintype ι] [DecidableEq ι]
-    (E : V → Op ι) (pos : ∀ i, 0 ≤ E i) (le : ∀ i, E i ≤ 1) :
-    (∑ o : Coins H W, fair (Coins H W) o •
-      ((mix (uniformOn (prefixSet H x C b o)) E - mix (uniformOn (fiber H x)) E) *
-       (mix (uniformOn (prefixSet H x C b o)) E - mix (uniformOn (fiber H x)) E))) ≤
-    (((Fintype.card Z : ℝ) - 1) / ((fiber H x).card - 1 : ℝ)) •
-      (mix (uniformOn (fiber H x)) E -
-        mix (uniformOn (fiber H x)) E * mix (uniformOn (fiber H x)) E) :=
-  variance (design_affine H x C onto b large) E pos le
-
 #print axioms affine_twoTransitive
 #print axioms card_mul_prefix
 #print axioms design_affine
-#print axioms affine_variance
 
 end MIPStar.Connes.Dinur.BridgeFiber

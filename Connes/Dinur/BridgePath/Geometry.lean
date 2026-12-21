@@ -76,9 +76,6 @@ def sample (C : Grid L U V A B) (z : L × R) : Mask A B :=
     (fun a => (C.g z.1 a).bit (G.embed z.1 z.2))
     (fun a => (C.h z.1 a).bit (G.embed z.1 z.2))
 
-theorem sample_swap (C : Grid L U V A B) (z : L × R) :
-    G.sample C.swap z = (G.sample C z).swap := rfl
-
 theorem twist_parity (l : L) :
     Parity (fun v => H.bit (G.left l v) (G.right l v)) := by
   intro x y

@@ -52,13 +52,6 @@ theorem blocks_compress (M : C → Op ι) (c d : C) :
     simp
   · simp [h,Ne.symm h]
 
-omit [DecidableEq ι] [DecidableEq κ] in
-theorem root_smul_sq (p : ℝ) (hp : 0 ≤ p) (v : ι × κ → ℂ) :
-    sq (Real.sqrt p • v) = p * sq v := by
-  rw [sq, star_smul, star_trivial, smul_dotProduct, dotProduct_smul, smul_smul,
-    Real.mul_self_sqrt hp]
-  simp [Complex.real_smul,sq]
-
 def stack (p : C → ℝ) (u : C → ι × κ → ℂ) : (ι × C) × (κ × C) → ℂ :=
   ∑ c, Real.sqrt (p c) • ((inject c ⊗ₖ inject c) *ᵥ u c)
 

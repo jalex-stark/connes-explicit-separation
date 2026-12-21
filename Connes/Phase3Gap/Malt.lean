@@ -1,6 +1,7 @@
 import Connes.Phase3Gap.ChiselScale
 import Connes.Phase3Gap.MaltProfile
-import Connes.Phase3Gap.FoldTerms
+import Connes.Phase3Gap.PointDelta
+import Connes.Phase3Gap.FoldRows
 
 /-! Use the costs of the individual tests on the 65 by 45 board. -/
 namespace MIPStar.Connes.Phase3Gap.FastFold

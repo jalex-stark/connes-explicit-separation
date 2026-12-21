@@ -1,4 +1,5 @@
-import Connes.Move.Main
+import Connes.Move.Locate
+import Connes.Move.Regular
 
 /-! The common padding in Relax, with floor(d/2²⁸) spare coordinates. -/
 namespace MIPStar.Connes.ATCutPad

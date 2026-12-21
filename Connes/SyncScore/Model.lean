@@ -1,4 +1,4 @@
-import Connes.SyncScore.Setup
+import Connes.EventScore.Setup
 
 /-! A synchronous model of the source game. Events may come from different latent questions. -/
 namespace MIPStar.Connes.SyncScore

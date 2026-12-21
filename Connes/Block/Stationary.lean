@@ -15,9 +15,6 @@ structure Preserves (v : M d) : Prop where
   unit : v ∈ unitary (M d)
   comm : ∀ k, v * Q.p k = Q.p k * v
 
-theorem preserves_one : Preserves Q 1 :=
-  ⟨(unitary _).one_mem,fun k => by rw [one_mul,mul_one]⟩
-
 theorem preserves_unit {v : M d} (hv : v ∈ unitsOf B) : Preserves Q v :=
   ⟨hv.2,fun k => (Q.comm k hv.1).symm⟩
 

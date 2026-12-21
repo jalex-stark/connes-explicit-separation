@@ -14,11 +14,6 @@ def second : Gates := fun x =>
   if x=16 ∨ x=34 ∨ x=41 ∨ x=43 then some 1 else
   none
 
-def third : Gates := fun x =>
-  if x=46 ∨ x=47 then some 0 else
-  if x=16 then some 1 else
-  none
-
 theorem frame : Frame first := by decide
 
 #print axioms frame

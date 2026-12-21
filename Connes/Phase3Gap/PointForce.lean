@@ -1,5 +1,26 @@
 import Connes.Phase3Gap.PointTransport
-import Connes.Phase3Gap.NewForce
+import Connes.Phase3Gap.Six
+import Connes.Phase3Gap.TightTurn
+import Connes.SaberSeal
+import Connes.Weft.Equal
+import Connes.FocusWitness
+import Connes.Fold65Edges
+import Connes.CrownLetters
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.SkewSwing
+import Connes.DoubleGames
+import Connes.Tradeoff.Shard55
+import Connes.Tradeoff.Single10
+import Connes.Tradeoff.Single11
+import Connes.Tradeoff.Single13x8
+import Connes.Tradeoff.Single14x8
+import Connes.Tradeoff.Single17x12
+import Connes.Tradeoff.SingleWing
 import Connes.Phase3Weft.Recover
 
 /-! The ordered rows and the unmoved rows have different costs.
@@ -25,16 +46,6 @@ theorem rows {s : Layout n l t} (g : s.Valid c) (read : Point.Reading c C)
   rw [show 2*2^(z:ℕ)*(ε/2) = 2^z*ε by ring]
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-theorem orig (read : Point.Reading c C)
-    (h : C ≤ 4*2^z) : Forces ((Six.plain n).board c) z := by
-  intro d k r T ε u ht he
-  apply read (Six.attempt (Six.source (c:=c) u)) ht
-  have p : 0 ≤ ε := u.pos
-  refine le_trans (mul_le_mul_of_nonneg_right h (by positivity)) ?_
-  rw [show 4*2^(z:ℕ)*(ε/4) = 2^z*ε by ring]
-  exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
-
 #print axioms rows
-#print axioms orig
 end
 end MIPStar.Connes.Phase3Gap.Point

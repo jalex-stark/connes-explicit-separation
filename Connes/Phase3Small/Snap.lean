@@ -44,8 +44,6 @@ instance (a b c : J) : Decidable (Third a b c) := by unfold Third; infer_instanc
 theorem other : ∀ i j : J, i ≠ j → ∃ m : J, Third i j m := by decide
 theorem cycle {i j m : J} (h : Third i j m) : Third j m i :=
   ⟨h.2.1,h.2.2.symm,h.1.symm⟩
-theorem rev {i j m : J} (h : Third i j m) : Third m j i :=
-  ⟨h.2.1.symm,h.1.symm,h.2.2.symm⟩
 theorem flip {i j m : J} (h : Third i j m) : Third j i m :=
   ⟨h.1.symm,h.2.2,h.2.1⟩
 

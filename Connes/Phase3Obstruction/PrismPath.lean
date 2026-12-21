@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.SpurPath
+import Connes.Phase3Obstruction.SpurInputs
 import Connes.Phase3Obstruction.PrismReach
 
 /-!

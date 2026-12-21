@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.EmberResult
+import Connes.Phase3Obstruction.EmberSix
 import Connes.Phase3Obstruction.Mass65Budget
 
 /-! For measuring the distance moved, lower the shear gap to 1/120.

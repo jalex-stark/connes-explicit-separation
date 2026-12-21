@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.HaloTerminal
+import Connes.Phase3Obstruction.HaloWords
 
 /-! Retain the smaller terminal bound supplied by Tangent.Metered.
 The ratio of consecutive levels at the last transition is one.

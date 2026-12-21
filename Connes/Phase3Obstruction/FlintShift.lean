@@ -12,11 +12,6 @@ def Shift (U : Fin h → UnitaryMatrix d) (q : ℝ) :=
 
 local notation "M" => matrixLazyMarkov U
 
-omit [NeZero d] [NeZero h] in
-theorem Shift.raise {u : ℝ} (g : Shift U q) (hp : 0 ≤ q) (hu : q ≤ u) : Shift U u := by
-  intro X hx
-  exact (g _ hx).trans (add_le_add le_rfl (pow_le_pow_left₀ hp hu 2))
-
 theorem sum_drop (g : Shift U q) (n : ℕ) (X : CMatrix d) (hx : matrixOpNorm X ≤ 1) :
     hsNorm X^2 - hsNorm (heat U n X)^2 ≤
       106*(cost U X + hsNorm (X-M X)^2) + 212*n*q^2 := by

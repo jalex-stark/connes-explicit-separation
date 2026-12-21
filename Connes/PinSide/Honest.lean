@@ -1,5 +1,11 @@
 import Connes.PinSide.Calibration
-import Connes.PinScore.Honest
+import Connes.PinScore.Read
+import Connes.PinScore.Reverse
+import Connes.PinScore.OldTest
+import Connes.PinScore.Rows
+import Connes.PinScore.Book
+import Connes.PinScore.Operators
+import LeanMipstar.Game.Projective
 
 /-! The synchronous strategy attains the exact minimum despite asymmetry of the board. -/
 namespace MIPStar.Connes.PinSide

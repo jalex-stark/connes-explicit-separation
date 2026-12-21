@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.PrismShade
-import Connes.Phase3Obstruction.LensFinish
+import Connes.Phase3Obstruction.LensWords
 
 /-!
 A direct threshold estimate lets us change the matrix before

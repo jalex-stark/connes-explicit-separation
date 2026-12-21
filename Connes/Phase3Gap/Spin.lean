@@ -362,15 +362,6 @@ theorem whole (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (h : 0 ≤ �
     simp only [link_inv,link_mul]
     exact unsigned hs (a _ _ p.c29)
 
-theorem doubled (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (h : 0 ≤ η)
-    (p : RushSaber.Inputs (Bound Z η) X (-1)) (b : 499/1000 ≤ size Z) :
-    ∃ S : Rect d k, size S = 1 ∧
-      (∀ i, Moves (echo S) η (fee i) (lampFree X i) (lampFree Y i)) ∧
-      Inputs (Bound (echo S) η) (lampFree X) (-1) := by
-  obtain ⟨S,t,_,hi,hj⟩ := whole m h p b
-  exact ⟨S,t,hi,hj⟩
-
 #print axioms whole
-#print axioms doubled
 end
 end MIPStar.Connes.Phase3Gap.Spin

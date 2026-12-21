@@ -35,27 +35,12 @@ theorem check_live (x : Fin n) (y : Fin m) (a b : I) (e : c.check x y a b = fals
 with column 1 reversed. -/
 def phase (j : J) (p : K) : K := if j = 1 then opp p else p
 
-theorem phase_perm : ∀ j p q, phase j p = phase j q ↔ p = q := by decide
-theorem physical : ∀ j b, phase j (side (some j) b) = Trit.bit (colsign b j 0) := by decide
-
 def idx (a : J) : K := if a = 0 then 0 else 1
 
-theorem slot_idx : ∀ a, a ≠ 2 → slot (idx a) = a := by decide
 theorem idx_slot : ∀ i, idx (slot i) = i := by decide
 
 def row_ok (k : J) (p : K) (j : J) (a : J) (r : K) : Bool :=
   if a = 2 then decide (j ≠ k ∨ r ≠ p) else split j (label k p (idx a)) == r
-
-theorem keep (k : J) (p : K) (j : J) (i : I) :
-    row_ok k p j (answer k p i) (split j i) = true := by
-  by_cases e : answer k p i = 2
-  · rw [row_ok,if_pos e,decide_eq_true_eq]
-    by_cases h : j = k
-    · subst j
-      exact Or.inr ((answer_null _ _ _).mp e)
-    · exact Or.inl h
-  · have t := (answer_slot k p i _).mp (slot_idx _ e).symm
-    simp [row_ok,e,t]
 
 theorem require_slot (k : J) (p : K) (j : J) (i r : K) :
     row_ok k p j (slot i) r = true ↔ split j (label k p i) = r := by
@@ -99,7 +84,6 @@ theorem pair_at (x : Fin n) (y : Fin m) (p i : K) (a : I) :
   simp only [pair_ok,beq_eq_false_iff_ne.mpr h,Bool.false_or,idx_slot]
   exact keep_check c x y _ _ _ (split_label _ _ _)
 
-#print axioms keep
 #print axioms pair_at
 
 end MIPStar.Connes.Wire

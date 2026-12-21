@@ -44,10 +44,6 @@ theorem Side.mix_fixed (f : F) (k : K) :
     mix (S.seed f) (fun _ => S.mean f k) = S.mean f k := by
   rw [mix, ← Finset.sum_smul, S.seed_total, one_smul]
 
-theorem pass_nn : 0 ≤ pass μ S T v :=
-  sum_nonneg fun f _ => mul_nonneg (μ.pos _) (sum_nonneg fun k _ =>
-    pair_nn v (S.mean_nn f k) (T.mean_nn f k))
-
 omit [Nonempty X] [Fintype F] [Fintype L] in
 theorem right_sum (hv : sq v = 1) (f : F) :
     (∑ k, pair v 1 (T.mean f k)) ≤ 1 := by

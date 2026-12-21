@@ -38,21 +38,4 @@ theorem first_pair [NeZero d] (hx : 0 ≤ X) :
   unfold middle
   linarith only [hz,hh]
 
-theorem tight_norm (j : ℕ) (hx : 0 ≤ X) :
-    hsNorm (plain c j X) ≤ hsNorm (c.T X) := by
-  cases j with
-  | zero =>
-    rw [plain,twice]
-    exact ((symmetric c).hs (c.symm_pos hx).isSelfAdjoint).trans
-      ((forward c).hs (c.pos' _ hx).isSelfAdjoint)
-  | succ j => exact FoldBack.plain_norm c j (c.pos' _ hx).isSelfAdjoint
-
-theorem retrieval [NeZero d] (j : ℕ) (hx : 0 ≤ X) :
-    hsNorm (X-plain c j X)^2 ≤ c.variance X + 4*(middle c X * hsNorm X) +
-      2*j*(defect c X * hsNorm X) := by
-  have hu := pow_le_pow_left₀ (hsNorm_nonneg _) (tight_norm c j hx) 2
-  rw [t_norm c hx] at hu
-  rw [hsNorm_sub_sq,hx.isSelfAdjoint.star_eq,Channel.variance,square hx.isSelfAdjoint]
-  linarith only [pairing c (X:=X) j hx,first_pair c hx,hu]
-
 end MIPStar.Connes.FreshGap

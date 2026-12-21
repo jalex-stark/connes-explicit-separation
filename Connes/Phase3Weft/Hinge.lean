@@ -1,4 +1,6 @@
-import Connes.Phase3Gap.TightForces
+import Connes.Phase3Gap.TightTurn
+import Connes.SaberSeal
+import Connes.Weft.Equal
 import Connes.FocusAttempt
 
 /-! Square the commutator estimate before rounding the constants.

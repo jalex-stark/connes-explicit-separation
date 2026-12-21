@@ -69,9 +69,5 @@ theorem bad4 (hj : j ≠ 1) (hj₂ : j*j = 1) (hc : ∀ g : G, j*g = g*j)
     (fun r f => ⟨c.matchCol y r f,u y r f⟩) a b (h.forbidden x y a b e)
   simp only [CoStrategy.corr,both,potential,scale,view,t,inner_zero_right,Complex.zero_re]
 
-theorem pos_sum (c : Board n m) : 0 < n+m := by
-  have h := (c.X 0).isLt
-  omega
-
 end
 end MIPStar.Connes.Sync

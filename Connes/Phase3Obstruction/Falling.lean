@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.Window
+import Connes.Phase3Obstruction.Start
 
 /-!
 Weighted coarea with a function bounded above by both distances to

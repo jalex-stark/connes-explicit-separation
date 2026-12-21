@@ -64,32 +64,5 @@ theorem direct (x : Fin n) (y : Fin m) (e : y ∈ o.choices x)
   rw [u] at a q
   exact ⟨a,fun i j t => q _ _ _ rfl t⟩
 
-include paid in
-theorem row (x : Fin n) (y : Fin m) (e : y ∈ o.choices x)
-    (a : I) (g : Bits) (bad : ∀ j, g j = true → o.check x y a j = false) :
-    size ((D.a (s.p.x x)).P a*T*(plain (D.b (s.p.y y))).pick g) ≤ 60000*δ := by
-  let f := s.row x y
-  let v := D.a (s.p.x x)
-  let z := s.p.pass x y
-  let B := D.b (s.p.y y)
-  have l : size (((D.a z).post f).P (f a)*T*(B.post g).P true) ≤
-      (Coast.hitCost (w:=w) r z (s.p.y y) : ℝ)/10*δ := by
-    obtain ⟨k,_,q⟩ := h x y e
-    apply D.hit _ _ k
-    intro i j hi hj
-    exact Bool.eq_false_iff.mpr fun t => Bool.false_ne_true ((bad j hj).symm.trans (q a j i hi t))
-  have t := (Coast.agree D h x y e (f a)).rproj ((B.post g).proj true)
-  have q : (Coast.extra (w:=w) r s x y : ℝ) + Coast.hitCost (w:=w) r z (s.p.y y) ≤ 600000 := by
-    exact_mod_cast paid x y e
-  have top : size ((v.post f).P (f a)*T*(B.post g).P true) ≤ 60000*δ :=
-    t.bound.trans (by linarith only [l,mul_le_mul_of_nonneg_right q D.nonneg])
-  have a₁ := restrict_factor top (v.proj a)
-  rw [← Matrix.mul_assoc,← Matrix.mul_assoc] at a₁
-  change size (v.P a * v.bunch f (f a) * _ * _) ≤ _ at a₁
-  rw [Meter.mul_bunch,if_pos rfl] at a₁
-  rw [pick]
-  exact a₁
-
-#print axioms row
 end
 end MIPStar.Connes.Phase3Small.Tide

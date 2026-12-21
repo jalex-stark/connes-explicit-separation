@@ -80,14 +80,6 @@ theorem near_iff {ε : ℝ} (he : 0 ≤ ε) : (uCost d).Near ε = Close (d := d)
   change Real.sqrt (q (a.val - b.val)) ≤ ε ↔ q (a.val - b.val) ≤ ε ^ 2
   rw [Real.sqrt_le_iff, and_iff_right he]
 
-/-- Passage from the usual eighteen test laws to all thirty-six signed laws
-costs a factor of at most three in unsquared distance. -/
-theorem signed_of_unsigned {u : Fin 6 → unitary (M d)} {ε : ℝ}
-    (he : 0 ≤ ε) (h : UnsignedLaws u ε) : SignedLaws u (3*ε) := by
-  rw [UnsignedLaws, ← near_iff he] at h
-  rw [SignedLaws, ← near_iff (show 0 ≤ 3*ε by positivity)]
-  exact fun i => (uCost d).signed he (h i)
-
 /-- A columnwise formula for the real normalized trace. This uses the same
 Euclidean column estimate as the GYZ matrix norm bounds. -/
 theorem q_columns (x : M d) :
@@ -109,16 +101,6 @@ theorem q_contract_left (x : M d) (hx : ‖x‖ ≤ 1) (y : M d) :
   simpa only [EuclideanSpace.norm_sq_eq, v, w] using
     (pow_le_pow_left₀ (norm_nonneg _) hv 2)
 
-theorem hs_contraction (x : M d) (hx : ‖x‖ ≤ 1) : hs x ≤ 1 := by
-  rcases isEmpty_or_nonempty (Fin d) with h | h
-  · have e : x = 0 := Subsingleton.elim _ _
-    simp [hs, q, e, tr_zero]
-  · have ht := q_contract_left x hx 1
-    have e : q (1 : M d) = 1 := by rw [q, conjTranspose_one, one_mul, tr_one]
-    rw [mul_one, e] at ht
-    rw [hs, Real.sqrt_le_iff, one_pow]
-    exact ⟨by norm_num, ht⟩
-
 theorem q_contract_right (x : M d) (hx : ‖x‖ ≤ 1) (y : M d) :
     q (y * x) ≤ q y := by
   have h : ‖xᴴ‖ ≤ 1 := by
@@ -127,7 +109,6 @@ theorem q_contract_right (x : M d) (hx : ‖x‖ ≤ 1) (y : M d) :
   rw [← q_adj, conjTranspose_mul, ← q_adj y]
   exact q_contract_left xᴴ h yᴴ
 
-#print axioms signed_of_unsigned
 #print axioms hs_cs
 #print axioms q_contract_right
 

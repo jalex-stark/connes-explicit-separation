@@ -30,32 +30,8 @@ theorem played (w : Roles) (c : Test) (f : Readout l) (g : Readout t) :
   unfold Frame.played Double.played
   simp only [same]
 
-theorem linked {u v : Site} (h : edge u v) : (frame w).link u v :=
-  ⟨h,fun a i e => congrArg _ ((left w u a i).mp e),fun b j e => congrArg _ ((right w v b j).mp e)⟩
-
-theorem along {u v : Site} (h : Double.path w u v) : (frame w).path u v := by
-  obtain ⟨a,b,x,y,q,r,s⟩ := h
-  exact ⟨a,b,x,y,linked q,linked r,linked s⟩
-
-def centers (z : Reps w) : (frame w).Centers where
-  x := z.x
-  y := z.y
-  rx := z.rx
-  cy := z.cy
-  cells _ _ := along (z.first _ _)
-  first _ := ⟨along (z.first _ _),along (z.first _ _)⟩
-  last _ := ⟨along (z.last _ _),along (z.last _ _)⟩
-
 theorem usable {u v : Slot} (h : Double.reach w u v) : (frame w).usable u v :=
   ⟨h,fun i j a b _ => ⟨(left w u.1 i u.2).mp a,(right w v.1 j v.2).mp b⟩⟩
 
-def delivered (s : Delivered (frame w) c T δ) : Double.Delivered w c T δ where
-  p := s.a
-  q := s.b
-  pos := s.pos
-  hit _ _ h := s.hit _ _ (usable h)
-
 #print axioms played
-#print axioms centers
-#print axioms delivered
 end MIPStar.Connes.Phase3Small.Original

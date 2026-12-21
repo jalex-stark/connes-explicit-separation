@@ -29,9 +29,6 @@ def Near (ε : ℝ) (a b : G) : Prop := D.dist a b ≤ ε
 theorem inv (x y : G) : D.dist x⁻¹ y⁻¹ = D.dist x y := by
   rw [← D.left y, ← D.right x, inv_mul_cancel_right, mul_inv_cancel, one_mul, D.symm]
 
-theorem conj (a b c : G) : D.dist (a * b * a⁻¹) (a * c * a⁻¹) = D.dist b c := by
-  rw [D.right, D.left]
-
 theorem comm_dist (a b : G) : D.dist (a⁻¹ * b * a) b = D.dist (comm a b) 1 := by
   rw [← D.left a (a⁻¹ * b * a), ← mul_assoc a,
     mul_inv_cancel_left, D.symm, comm,

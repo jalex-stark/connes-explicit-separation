@@ -20,23 +20,6 @@ def Correct (U : Fin h → UnitaryMatrix d) (u : ℝ) (p w : CMatrix d) : Prop :
   IsStarProjection w ∧ hsNorm (w-p)^2 ≤ 225/4096 * (normalizedTrace p).re ∧
     matrixCoordinateEnergy U w ≤ u * (normalizedTrace p).re
 
-theorem after_first {e x t : ℝ} (ht : 0 ≤ t) (hl : 2^40*t ≤ e)
-    (hr : e ≤ 2^59*t) (h : x^2 ≤ e*t) :
-    x ≤ rate 1 * t ∧ x ≤ (1/2)^20 * e := by
-  have he := (by positivity : 0 ≤ 2^40*t).trans hl
-  rw [rate]
-  constructor
-  · refine (Real.le_sqrt_of_sq_le h).trans (Real.sqrt_le_iff.mpr ⟨by positivity,?_⟩)
-    linarith only [mul_le_mul_of_nonneg_right hr ht,sq_nonneg t]
-  · refine (Real.le_sqrt_of_sq_le h).trans (Real.sqrt_le_iff.mpr ⟨by positivity,?_⟩)
-    linarith only [mul_le_mul_of_nonneg_left hl he]
-
-theorem add_move {a b r t e x : ℝ} (hr : 0 ≤ r) (ht : 0 ≤ t) (h : r ≤ a+b)
-    (ha : a^2 ≤ (6*1024)^2 * x) (hb : b^2 ≤ 25/4*2^20 * e)
-    (hx : x ≤ (1/2)^20*e) (he : e ≤ (1/2)^27*t) :
-    r^2 ≤ 225/4096 * t := by
-  linarith only [pow_le_pow_left₀ hr h 2,ha,hb,hx,he,ht,sq_nonneg (20*a-b)]
-
 variable [NeZero h] [NeZero d] {c : Channel U v}
 
 end MIPStar.Connes.ProbeWindow

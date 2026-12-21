@@ -33,3 +33,10 @@ moreLeanArgs = ["--tstack=65536", "-j1"]
 name = "Support"
 globs = ["Support.+"]
 moreLeanArgs = ["-j1"]
+
+# Superseded results and declarations that no main theorem uses. Not a default target:
+# build on request with `lake build Deprecated`. See Deprecated/README.md.
+[[lean_lib]]
+name = "Deprecated"
+globs = ["Deprecated.+"]
+moreLeanArgs = ["--tstack=65536", "-j1"]

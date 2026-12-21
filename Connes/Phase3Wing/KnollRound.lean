@@ -1,4 +1,4 @@
-import Connes.Phase3Small.DockLoss
+import Connes.Phase3Small.DockDelivery
 
 /-! Refine the rounding loss for a binary choice of two representatives.
 The control error on the intended branch passes through an off-diagonal

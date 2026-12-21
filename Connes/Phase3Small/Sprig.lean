@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TackRead
+import Connes.Phase3Small.TackCost
 
 /-! Complete a ternary old column as a POVM. Read the control first,
 then either use that column's observed sign or read another column.
