@@ -10,17 +10,17 @@ in Headlines unchanged.
 
 Count each local Lean module reachable by imports once, including the two
 entry points. Exclude the external packages and the check scripts themselves.
-Lines count LF bytes as in `wc -l`. The two AgyGap imports and their entry
-point are counted in the full closure.
+Lines count LF bytes as in `wc -l`. The original closure counts the three
+AgyGap modules. The current one no longer imports the extra seven-bit proof.
 
 | Measure | Base | Working result |
 | --- | ---: | ---: |
-| Local modules | 3,358 | 3,109 |
-| Local lines | 306,916 | 281,658 |
-| Local bytes | 13,830,602 | 12,503,631 |
-| GapFormal modules | 1,349 | 1,225 |
-| GapFormal lines | 101,301 | 87,067 |
-| GapFormal bytes | 4,487,811 | 3,696,103 |
+| Local modules | 3,358 | 2,131 |
+| Local lines | 306,916 | 267,010 |
+| Local bytes | 13,830,602 | 11,840,893 |
+| GapFormal modules | 1,349 | 247 |
+| GapFormal lines | 101,301 | 72,419 |
+| GapFormal bytes | 4,487,811 | 3,033,365 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -213,3 +213,59 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   modules outside astra's scope. Include a list or nonredundant roots at
   handoff. The working column above counts the current union, before the
   next round of import pruning and file grouping.
+
+
+### Checkpoint at 00:54 UTC
+
+* `331a69e` computes the physical price at a representative of each style.
+  The other formats agree by reduction. The isolated physical_width proof
+  went from 10.39 s to 1.03 s under profiling (`1220-a0f9`).
+* `abb1e78` turns 16 files into six and starts the menu before the
+  inspection proof. `ce2e742` groups 31 files into eight with scalar
+  feasibility independent of operator estimates.
+* The full revised scale certificate passed an isolated check against the
+  original ScalePrimitive (`1220-f720`). This includes all four payment
+  branches and slope nonnegativity. PricePositive had passed a similar
+  isolated test (`1220-0fc8`).
+* The chapter grouping below replaces 1,113 files with 168. Before and at
+  each step I checked the import DAG and preservation of the original
+  proof bodies in order within each new file, ignoring whitespace and
+  relocated section references. All 12 public module paths stay in
+  place. The longest GapFormal chain is now 158 files before detailed
+  pruning, down from 886 in the original tree.
+* The two-core check `1220-86b4` remained queued and I released that
+  request after eight minutes. The one-core job `1220-8673` is building
+  the changed branches through WireResult, Tuned, Advance, Charges,
+  Schedules, Correlated, ProductCode and ProductSharp. The untouched
+  baseline is still running separately.
+
+| Commit | Files before → after | Grouped proofs |
+| --- | ---: | --- |
+| `6902eff` | 25 → 6 | Group active trial prices, detection and tariff tests |
+| `83b3642` | 25 → 5 | Combine direct readout and coherent trace estimates |
+| `3ad25e6` | 31 → 5 | Unify the tiling, stage and matrix event proof files |
+| `11b3e37` | 23 → 6 | Combine address drift, sampler laws and conditional stage proofs |
+| `7d69fa1` | 31 → 7 | Group local recovery and wire comparisons with their codecs |
+| `9eb776c` | 32 → 6 | Co-locate covariance, rim inequalities and the plane sums |
+| `f462851` | 19 → 5 | Group line integration, source realization and rim frequencies |
+| `9253ab7` | 36 → 6 | Collect tile estimates, rank-one checks and prism deletion |
+| `f8efb9a` | 51 → 6 | Group March comparisons, hidden slots and prism keys |
+| `80592df` | 37 → 7 | Combine report bounds, conditional masks and geometric iteration |
+| `27cc771` | 44 → 7 | Group spectral prices, channel lifting and pass estimates |
+| `92ddc8a` | 50 → 8 | Group the Grove spectral, variance and active pair proofs |
+| `28fd5f6` | 45 → 7 | Combine word transfer, charge and recovery estimates |
+| `0501868` | 45 → 7 | Group ramp quadrature and isolate the scale certificate |
+| `51b166b` | 34 → 5 | Co-locate block eigenspace, moment and prompt estimates |
+| `9a7a440` | 52 → 7 | Group the flow optimization and stopping argument |
+| `560e334` | 70 → 7 | Co-locate harmonic and raw-payoff estimates |
+| `a1b79c6` | 28 → 7 | Group score control and remote decoder bounds |
+| `23b9118` | 50 → 6 | Combine the mode, incident and inverse decoder proofs |
+| `c194ee2` | 66 → 7 | Group the plane counting and wide-line arguments |
+| `324e439` | 51 → 7 | Group wide recovery and the padded quadratic input |
+| `6409f32` | 63 → 8 | Group first-power encoding and transcript recovery |
+| `7bbb6e7` | 42 → 6 | Unify slot schedules, menu bank and gait comparisons |
+| `a22cbdd` | 47 → 6 | Group folio, cast and second-stage verifier estimates |
+| `1305a30` | 32 → 4 | Consolidate circuit banks, gates and input lookup |
+| `3ae49fa` | 37 → 4 | Group wiring templates by their output operations |
+| `f355710` | 41 → 4 | Co-locate references, binary encodings and source production |
+| `b03923d` | 6 → 2 | Combine finite menu odds, tables and the trial bridge |
