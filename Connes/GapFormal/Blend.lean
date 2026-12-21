@@ -1,4 +1,4 @@
-import Connes.GapFormal.InspectionFees
+import Connes.GapFormal.Tuned
 
 /-! Dinur/paper/costmoving.tex. Condition on a type and an address,
 then choose line or batch independently on either side. -/

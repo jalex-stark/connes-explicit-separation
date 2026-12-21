@@ -1,4 +1,4 @@
-import Connes.GapFormal.SupportTune
+import Connes.GapFormal.Tuned
 
 /-! Dinur/paper/costdirect.tex, last claim on the full vector.
 Keep the P component inside the mixed-law decoder cost until splitting

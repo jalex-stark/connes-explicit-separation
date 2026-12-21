@@ -1,4 +1,4 @@
-import Connes.GapFormal.InspectionFees
+import Connes.GapFormal.Tuned
 
 /-! Dinur/paper/costdirect.tex eq:dualtest. A possibly incomplete
 projective measurement on the joint space, indexed by the compared

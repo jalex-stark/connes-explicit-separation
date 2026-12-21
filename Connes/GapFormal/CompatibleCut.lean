@@ -1,4 +1,4 @@
-import Connes.GapFormal.InspectionFees
+import Connes.GapFormal.Tuned
 
 /-! Dinur/paper/costdirect.tex eq:separate, applied in the joint
 space. Split the actual displacement costs into matching and losing
