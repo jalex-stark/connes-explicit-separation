@@ -99,7 +99,7 @@ section
 /-- Raw parameter tests with the same uniform parameter law on every line. -/
 structure Cloud (L T B ι : Type) [Fintype L] [Fintype T] [Nonempty T]
     [Fintype B] [Fintype ι] [DecidableEq ι] where
-  gate : L → Gate T B ι
+  gate : L → Gate T B ι err
   uniform : ∀ w, (gate w).p = (Draw.uniform T)
 
 namespace Cloud
@@ -170,7 +170,7 @@ lemma weighted_inner :
 theorem active :
     d.cost v ≤ d.drift u v + d.variation v + d.variation u/2 +
       2*err*√(d.cost v)*√(d.cost u) := by
-  have e := (Lns).mono fun w => (d.gate w).active u v
+  have e := (Lns).mono fun w => (d.gate w).active u v err_pos.le
   have a := (Lns).cs (fun w => (d.gate w).bad_nn v) (fun w => (d.gate w).bad_nn u)
     (fun _ => le_rfl)
   have k := mul_le_mul_of_nonneg_left a err_pos.le

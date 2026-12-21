@@ -27,16 +27,16 @@ lemma h_pos : 0 < h := by norm_num [h]
 /-- Probability that a Boolean test accepts. -/
 def rate (p : Draw A) (t : A → Bool) := p.E fun a => if t a then 1 else 0
 
-/-- Per full answer, the report is either identical or matches on a fraction at most h of the
-parameters. -/
-structure Gate (A B ι : Type) [Fintype A] [Fintype B] [Fintype ι] [DecidableEq ι] where
+/-- Per full answer, the report is either identical or matches on a fraction at most τ of the
+parameters. The same estimates apply to the degree 14 and 459 cutoffs. -/
+structure Gate (A B ι : Type) (τ : ℝ) [Fintype A] [Fintype B] [Fintype ι] [DecidableEq ι] where
   p : Draw A
   Q : Projectors B ι
   hit : A → B → Bool
-  few : ∀ b, rate p (fun a => hit a b) ≤ h ∨ rate p (fun a => hit a b) = 1
+  few : ∀ b, rate p (fun a => hit a b) ≤ τ ∨ rate p (fun a => hit a b) = 1
 
 namespace Gate
-variable [DecidableEq ι] (d : Gate A B ι)
+variable [DecidableEq ι] {τ : ℝ} (d : Gate A B ι τ)
 
 /-- Probability of matching a fixed line answer. -/
 def prob (b : B) := rate d.p (fun a => d.hit a b)
@@ -106,7 +106,7 @@ end
 line match and the within-line variance (sec:label). -/
 namespace Gate
 
-variable [DecidableEq ι] (d : Gate A B ι) (u v : ι → ℂ)
+variable [DecidableEq ι] {τ : ℝ} (d : Gate A B ι τ) (u v : ι → ℂ)
 
 /-- Resolve the mean vector into the individual answer spaces. -/
 lemma on_mean (b : B) :
@@ -114,11 +114,11 @@ lemma on_mean (b : B) :
   rw [mulVec_mulVec,Q_M,smul_mulVec]
 
 /-- Applying the mean match reduces mismatch by the squared cutoff. -/
-lemma missed_mean : d.bad (d.M *ᵥ u) ≤ h^2*d.bad u := by
+lemma missed_mean : d.bad (d.M *ᵥ u) ≤ τ^2*d.bad u := by
   simp only [bad_eq,on_mean,sq_scale,Finset.mul_sum]
   refine sum_le_sum fun b _ => ?_
-  rcases (show d.prob b ≤ h ∨ d.prob b = 1 from d.few b) with e|e
-  · rw [← mul_assoc,← mul_assoc,mul_comm (h^2)]
+  rcases (show d.prob b ≤ τ ∨ d.prob b = 1 from d.few b) with e|e
+  · rw [← mul_assoc,← mul_assoc,mul_comm (τ^2)]
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (d.prob_nn b) e 2)
         (sub_nonneg.mpr (d.prob_le b))) (sq_nonnegative _)
@@ -139,7 +139,7 @@ def sampled (a : A) := d.test a *ᵥ u
 lemma expected : d.p.mean (d.sampled u) = d.M *ᵥ u := (apply_mix ..).symm
 
 /-- The within-line variance costs at most the cutoff times mismatch. -/
-lemma sampled_var : var d.p (d.sampled u) ≤ h*d.bad u := by
+lemma sampled_var : var d.p (d.sampled u) ≤ τ*d.bad u := by
   have e : d.p.E (fun a => N₂ (d.sampled u a)) = ip u (d.M *ᵥ u) := by
     simp only [M,m_ip,sampled,energy u (d.orth _)]
   rw [var,e,expected,accepted,← Leakage.resolve d.Q (d.M *ᵥ u),bad_eq]
@@ -147,7 +147,7 @@ lemma sampled_var : var d.p (d.sampled u) ≤ h*d.bad u := by
   refine sum_le_sum fun b _ => ?_
   rw [← sub_mul,← mul_assoc]
   refine mul_le_mul_of_nonneg_right ?_ (sq_nonnegative _)
-  rcases (show d.prob b ≤ h ∨ d.prob b = 1 from d.few b) with k|k
+  rcases (show d.prob b ≤ τ ∨ d.prob b = 1 from d.few b) with k|k
   · nlinarith only [mul_nonneg (sub_nonneg.mpr k) (sub_nonneg.mpr (d.prob_le b))]
   · simp [k]
 
@@ -185,7 +185,7 @@ lemma sparse_mean (p : Draw A) (t : A → Bool) (u : A → ι → ℂ)
   exact b'
 
 namespace Gate
-variable [DecidableEq ι] (d : Gate A B ι) (u : A → ι → ℂ)
+variable [DecidableEq ι] (d : Gate A B ι h) (u : A → ι → ℂ)
 
 /-- An unmatched answer component vanishes on a supported array. -/
 lemma off (e : ∀ a, d.test a *ᵥ u a = u a) (b : B) (a : A) (k : d.hit a b = false) :
@@ -224,7 +224,7 @@ end
 inequality in the line mismatch seminorm and the active inner product (sec:label). -/
 namespace Gate
 
-variable [DecidableEq ι] (d : Gate A B ι) (u v : ι → ℂ)
+variable [DecidableEq ι] {τ : ℝ} (d : Gate A B ι τ) (u v : ι → ℂ)
 
 /-- The square root of mismatch satisfies the triangle inequality. -/
 lemma bad_add :
@@ -242,18 +242,23 @@ lemma bad_move :
   exact k.trans (add_le_add le_rfl (sqrt_le_sqrt (d.bad_le _)))
 
 /-- Separate the active mismatch into an inner product and a cutoff error. -/
-lemma active :
-    d.bad v ≤ ip (d.J *ᵥ v) (v-d.M *ᵥ u) + h*√(d.bad v)*√(d.bad u) := by
+lemma active (nn : 0 ≤ τ) :
+    d.bad v ≤ ip (d.J *ᵥ v) (v-d.M *ᵥ u) + τ*√(d.bad v)*√(d.bad u) := by
   have b := le_sqrt_of_sq_le (cauchy (root d.J_pos *ᵥ v)
     (root d.J_pos *ᵥ (d.M *ᵥ u)))
   rw [sqrt_mul (sq_nonnegative _),ip_adj,root_star,mulVec_mulVec,root_sq,
     sq_gram,sq_gram,Bridge.gram,root_star,root_sq] at b
   have k := mul_le_mul_of_nonneg_left (sqrt_le_sqrt (d.missed_mean u))
     (sqrt_nonneg (d.bad v))
-  rw [sqrt_mul (sq_nonneg _),sqrt_sq h_pos.le] at k
+  rw [sqrt_mul (sq_nonneg _),sqrt_sq nn] at k
   rw [ip_adj,d.J_pos.posSemidef.isHermitian.eq,mulVec_sub,ip_sub_r]
   unfold bad at *
   linarith only [b,k]
+
+end Gate
+
+namespace Gate
+variable [DecidableEq ι] (d : Gate A B ι h) (u : ι → ℂ)
 
 /-- Bound mismatch after averaging a decomposition into matched and error terms. -/
 lemma cutoff (U V : A → ι → ℂ) (e : ∀ a, d.test a *ᵥ V a = V a) :
@@ -284,7 +289,7 @@ section
 
 /-- A parameter test for every line with the uniform parameter law. -/
 structure Cloud (F B ι : Type) [Fintype F] [Field F] [Fintype B] [Fintype ι] [DecidableEq ι] where
-  gate : Line F → Gate F B ι
+  gate : Line F → Gate F B ι h
   uniform : ∀ w, (gate w).p = (Draw.uniform F)
 
 namespace Cloud
@@ -454,7 +459,7 @@ lemma weighted_inner :
 theorem active :
     d.cost v ≤ d.drift u v + d.variation v + d.variation u/2 +
       2*h*√(d.cost v)*√(d.cost u) := by
-  have e := (Lns).mono fun w => (d.gate w).active u v
+  have e := (Lns).mono fun w => (d.gate w).active u v h_pos.le
   have a := (Lns).cs (fun w => (d.gate w).bad_nn v) (fun w => (d.gate w).bad_nn u)
     (fun _ => le_rfl)
   have k := mul_le_mul_of_nonneg_left a h_pos.le
