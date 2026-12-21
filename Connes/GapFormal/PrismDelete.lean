@@ -1,5 +1,8 @@
-import Mathlib.Tactic.NormNum.Prime
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.Data.Fin.VecNotation
 import Mathlib.GroupTheory.OrderOfElement
+import Mathlib.Order.Interval.Finset.Fin
+import Mathlib.Tactic.NormNum.Prime
 
 /-! Dinur/paper/costreuse.tex, the 29-bit list. Use representatives
 10^(6i), 0 ≤ i < 1986. Check their distinctness on the 22nd powers
@@ -7,7 +10,7 @@ of differences directly. These representatives merely reorder and
 renormalize the same blocks (sec:reuse). -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice.Prism
-open Wire Signal Finset
+open Finset
 set_option maxHeartbeats 900000
 set_option maxRecDepth 4096
 set_option synthInstance.maxSize 4096
