@@ -1,5 +1,4 @@
 import Connes.GapFormal.RollBound
-import Connes.GapFormal.TwoSuccess
 
 /-! costtranscript.tex eq:ends. Three comparisons on the original vector. -/
 noncomputable section

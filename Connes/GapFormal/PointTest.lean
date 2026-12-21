@@ -1,5 +1,4 @@
 import Connes.GapFormal.SampledStages
-import Connes.GapFormal.LastMean
 
 /-! Dinur/paper/costdirect.tex, last claim on the full vector. Couple
 the P test and the A test by an independent second line at the same point. -/

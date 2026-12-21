@@ -1,5 +1,5 @@
 import Connes.GapFormal.BlendCorr
-import Connes.GapFormal.LocalDrift
+import Connes.GapFormal.MatrixEvent
 
 /-! Dinur/paper/costmoving.tex eq:mixroot. Allocate the actual rejection
 loss on P and J and only the entropy cost on the pilot. -/

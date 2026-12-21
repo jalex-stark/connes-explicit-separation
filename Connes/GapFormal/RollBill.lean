@@ -1,5 +1,4 @@
 import Connes.GapFormal.RollSecret
-import Connes.GapFormal.FullEvents
 
 /-! costtranscript.tex. Label-weighted arrays on the two sides of the comparison. -/
 noncomputable section
