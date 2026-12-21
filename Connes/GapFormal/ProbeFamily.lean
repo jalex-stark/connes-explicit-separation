@@ -1,4 +1,4 @@
-import Connes.GapFormal.GeometryInput
+import Connes.GapFormal.LocalRecovery
 import Connes.Dinur.BridgeFourier.Characters
 
 /-! Dinur/paper/costdirections.tex sec:directions. Extend the argument

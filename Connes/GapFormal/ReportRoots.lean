@@ -1,4 +1,4 @@
-import Connes.GapFormal.PromptSpace
+import Connes.GapFormal.ReplyCodec
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.BigOperators
 
