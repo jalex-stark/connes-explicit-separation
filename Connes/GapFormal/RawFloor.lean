@@ -206,7 +206,7 @@ lemma agree (P : Projectors F ι) (R : Projectors B ι) (y : B → F) :
 lemma slot (w : L) (i : T) (l : Line F) :
     ∑ b, term (firstP S (s.atPt w)) Prod.fst (Q w) (f w) b (i,l) =
     1 - ∑ a, (S.P (s.atPt w i) l).E a * (HS.coarse (Q w) (f w i)).E a := by
-  simp only [term,wrong,Leakage.right,firstP,Matrix.sub_mul,Matrix.one_mul,sum_sub_distrib,
+  simp only [term,Leakage.wrong,Leakage.right,firstP,Matrix.sub_mul,Matrix.one_mul,sum_sub_distrib,
     (Q w).sum]
   rw [agree]
 
