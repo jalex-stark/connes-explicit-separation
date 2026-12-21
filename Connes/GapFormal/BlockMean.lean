@@ -1,4 +1,4 @@
-import Connes.GapFormal.RampNorm
+import Connes.GapFormal.RampTriangle
 
 /-! costramp.tex eq:rampdist and costenergy.tex eq:varD. Variance under
 a finite law in the Hilbert-Schmidt norm. -/

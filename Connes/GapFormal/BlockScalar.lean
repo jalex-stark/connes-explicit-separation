@@ -1,4 +1,4 @@
-import Connes.GapFormal.RampNorm
+import Connes.GapFormal.RampTriangle
 
 /-! costscaleprice.tex, joint cost at t=74/5. -/
 noncomputable section

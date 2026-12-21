@@ -1,5 +1,5 @@
 import Connes.GapFormal.BlockTiles
-import Connes.GapFormal.RampNorm
+import Connes.GapFormal.RampTriangle
 
 /-! costramp.tex eq:rampdist. Common rule for two pinched matrices. -/
 noncomputable section
