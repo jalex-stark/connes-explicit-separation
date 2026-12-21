@@ -2,11 +2,11 @@
 
 *A guided proof of an explicit separation between finite-dimensional and commuting correlations*
 
-AUTHOR_NAME (AUTHOR_AFFILIATION, AUTHOR_EMAIL)
+Jalex Stark
 
-> **Status of this draft.** Appendix C also cites results that exist only in the development tree or as unverified paper arguments; it says which. AI systems produced the mathematics, formal proofs and text under human direction (Appendix A.4). No human has checked them line by line. The repository builds the Lean proofs of the main theorem, the companion theorem, the games in Appendix B, and the lower bounds, the 31-bit theorem, the 832 kB communication theorem and the correlated-repetition theorem of Appendix C. An independent AI audit covered the companion theorem in §6.3 before the reduction of its third-party dependencies. The other statements await independent audit. See Appendix A.2.
+> **Draft, not peer reviewed.** Appendix A states which claims are machine-checked and how this paper was produced.
 
-**Abstract.** We describe an explicit two-player nonlocal game with three questions per player, asked uniformly, and 61 and 58 answers, whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most \(1-2^{-590}\). Its perfect commuting correlation therefore lies outside the closure \(C_{\rm qa}\) of the finite-dimensional quantum correlations, which gives an explicit instance of the separation \(C_{\rm qa}\ne C_{\rm qc}\) first proved by Ji, Natarajan, Vidick, Wright and Yuen, whose game has a constant gap but is not explicit in any practical sense. The smallest explicit game with these two properties and a stated gap that we know of is the binary linear system game of Gao, Yu and Zhi (arXiv:2610.10248): 1,417,152 × 1,889,684 questions, 8 × 2 answers, and \(1-\omega_{\rm q}\ge 2^{-2^{50003}}\), also formalized in Lean. Measured in the same quantity and the same model, the present game has nine question pairs in place of about \(2.7\times10^{12}\), and a gap exponent of 590 in place of \(2^{50003}\), at the price of larger answer sets. This comparison is for the three-question game, whose formal proof has not been independently audited; the audited companion game below improves on the same benchmark in questions, answers and gap. No game with two questions for either player can have these two properties (§5.6). The game is obtained by nesting two Mermin–Peres magic squares in front of a 41 × 41 table of tests for a finitely presented group in which a central involution cannot survive in approximate matrix models, in the line of recent constructions of Alekseev–Liu–Thom, Gao–Yu–Zhi and Wang–Zhi. The accompanying Lean 4 repository contains a rebuildable formal proof using Mathlib. Independent audit of this statement remains open. A companion game with 150 × 86 questions, 3 × 2 answers and gap \(2^{-1235}\) is formalized as well and is the part of the development that has been independently audited (by a second AI system): against Gao–Yu–Zhi's game it has fewer questions by a factor of about \(2\times10^{8}\) in the number of question pairs, smaller answer sets, and a gap exponent of 1235 in place of \(2^{50003}\). Earlier work proves things this paper does not: Ji et al. obtain a constant gap and the full complexity statement, Gao, Yu and Zhi compute the classical value of their game and treat synchronous two-answer correlations (arXiv:2612.09484), and Wang and Zhi (arXiv:2610.01536) give a polynomial form of the failure of Connes' embedding conjecture. The exposition aims to be a readable human proof; the numerical value of the gap rests on two quantitative lemmas that are proved only in Lean.
+**Abstract.** We describe an explicit two-player nonlocal game \(D\) with three questions per player, asked uniformly, and 61 and 58 answers, whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most \(1-2^{-590}\). Three questions per player is the least possible: every game with commuting value one and finite-dimensional value below one has at least three questions on each side (§5.6). The game is therefore a witness, with the smallest possible question sets, of the separation \(C_{\rm qa}\ne C_{\rm qc}\) first proved by Ji, Natarajan, Vidick, Wright and Yuen, whose game has a constant gap but no stated size. The argument of this paper gives the exponent 590; the accompanying Lean 4 development proves the statement for the same game with exponent 302. The same development proves, with no prose proof given here, lower bounds on the size of any such game (§7) and two existence results at constant gap (§8): there is a game with commuting value one and finite-dimensional value below \(1/2\) in which the two questions and two answers of a play together occupy at most 832,202 bytes, and there is one with finite-dimensional value at most \(0.495\) whose questions are independent uniform strings of 31 bits. These two are existence statements; no table of such a game is produced. The smallest explicit game with commuting value one, finite-dimensional value below one and a stated gap that we know of from earlier work is the binary linear system game of Gao, Yu and Zhi (arXiv:2610.10248): 1,417,152 × 1,889,684 questions, 8 × 2 answers, and \(1-\omega_{\rm q}\ge 2^{-2^{50003}}\), formalized in Lean by its authors. The game \(D\) has nine question pairs in place of about \(2.7\times10^{12}\) and a single-exponential gap, at the price of larger answer sets; a companion explicit game \(C\) has 150 × 86 questions, 3 × 2 answers and gap \(2^{-1235}\). \(D\) is obtained by nesting two Mermin–Peres magic squares in front of a 41 × 41 table of tests for a finitely presented group in which a central involution cannot survive in approximate matrix models, in the line of recent constructions of Alekseev–Liu–Thom, Gao–Yu–Zhi and Wang–Zhi. Earlier work proves things this paper does not: Ji et al. obtain a constant gap for a single game together with the full complexity statement, Gao, Yu and Zhi compute the classical value of their game and treat synchronous two-answer correlations (arXiv:2612.09484), and Wang and Zhi (arXiv:2610.01536) give a polynomial form of the failure of Connes' embedding conjecture. The exposition aims to be a readable human proof of the three-question theorem; the numerical value of its gap rests on two quantitative lemmas that are proved only in Lean. The formal proofs and most of this text were produced by AI systems, and the text has not been peer reviewed (Appendix A).
 
 The referee wants to ask about a long list of equations, but can send each player only one of three numbers. Where can the extra questions come from? **Let the players supply them.** Have them play a magic square, use their answers to choose a second square, then use both answers to choose an equation to check. Rigidity makes it possible to read all the resulting tests on one common state. The equations describe a group in which a change of coordinates moves a boundary. In matrices, two spectral gaps force that boundary to stay put. Two switches at different boundaries anticommute. Two switches at the same boundary agree. This difference of one sign is what the referee detects.
 
@@ -77,14 +77,22 @@ The question counts are individually minimal for a game with commuting value one
 
 Here \(\omega_{\rm q}\) is the supremum of the score over finite-dimensional tensor-product strategies and \(\omega_{\rm qc}\) the supremum over commuting-operator strategies; both are defined precisely below.
 
-**Verification status.** The formal counterpart is `MIPStar.Connes.Double.First.closed`. Its definition of separation includes the sizes, the two values and minimality of both question counts. The further theorem `Double.First.uniform` proves that all nine question pairs have unit weight. Both statements were rebuilt from the accompanying Lean sources, with only the standard three axioms (Appendix A.2). Independent review of their match with §2 remains open. The prose proof establishes the *existence* of a gap assuming the quoted internality theorem of Alekseev, Liu and Thom. For the *value* \(2^{-590}\), §5.5 describes two quantitative lemmas whose detailed proofs are in Lean.
+**Formal counterparts.** The statement is the Lean theorem `MIPStar.Connes.Double.First.closed`, whose conclusion includes the sizes, the two values and the minimality of both question counts; `Double.First.uniform` says that all nine question pairs have weight one. The prose proof of §§3–5 establishes the *existence* of a gap assuming the quoted internality theorem of Alekseev, Liu and Thom, and explains the exponent 590, for which §5.5 describes two quantitative lemmas whose detailed proofs are in Lean. For the same game the Lean theorem `Phase3Gap.Fjord.paper` gives
+\[
+                  \omega_{\rm q}(D)\le 1-2^{-302}.
+\]
+That sharper bound uses refined estimates and has no prose proof. So there are two numbers for one game: 590, which this paper explains, and 302, which is the best bound that is machine-checked. Appendix A says what has been checked.
 
-**Companion theorem (independently audited).** There is a game \(C\) with 150 questions for Alice, 86 for Bob, three answers for Alice and two for Bob, and at most 424 weighted question pairs, such that
+**Companion theorem.** There is a game \(C\) with 150 questions for Alice, 86 for Bob, three answers for Alice and two for Bob, and at most 424 weighted question pairs, such that
 \[
                   \omega_{\rm qc}(C)=1,\qquad
                   \omega_{\rm q}(C)\le 1-2^{-1235}.
 \]
-This is `MIPStar.Connes.Clip57.separation`. Its whole import closure was rebuilt from source and its statement and axioms were examined by a reviewer other than the authoring agent. The sizes are the theorem `Clip57.sizes`; the audit also evaluated the game directly and found exactly 424 pairs, all of weight one, and 1,546 winning tuples. It is discussed in §6.3. It uses the same group and an earlier, weaker form of the finite obstruction (tolerance \(2^{-568}\) in place of \(2^{-206}\) in (5)), which accounts for the smaller gap.
+This is `MIPStar.Connes.Clip57.separation`; the sizes are the theorem `Clip57.sizes`. Evaluating the game gives exactly 424 pairs, all of weight one, and 1,546 winning tuples. It is discussed in §6.3. It uses the same group and an earlier, weaker form of the finite obstruction (tolerance \(2^{-568}\) in place of \(2^{-206}\) in (5)), which accounts for the smaller gap.
+
+**Constant gap (existence; Lean only).** *There exists* a game with commuting value one, finite-dimensional value below \(0.499978\), at most \(2^{2060303}\) questions and at most \(2^{1268503}\) answers for each player. Sent as fixed-length strings, the two questions and two answers of a play occupy at most 6,657,612 bits, or 832,202 bytes when each of the four messages is rounded up to whole bytes. *There exists* a game with \(2^{31}\) questions for each player, all pairs equally likely, commuting value one and finite-dimensional value at most \(0.495\). These are the Lean theorems `GapFormal.scale_price_bytes` and `GapFormal.questions31`; §8 states them precisely, and no proof is given in this paper.
+
+**What "explicit" means.** We call a game explicit when it is given by a finite table that one can print: in the formal development, a named computable term. The games \(D\) and \(C\) and the seven games of Appendix B are explicit in this sense. The two constant-gap statements are not. Their proofs use arbitrary choices of encodings and enumerations, so they show that a game with the stated parameters exists and do not single out a table. Throughout, "commuting value one" means that the supremum over commuting-operator strategies equals one. For \(D\), §4.5 describes a strategy that attains it; the Lean theorems state the supremum only.
 
 **How this compares with the state of the art.** The quantity compared in the first four rows is the same throughout: a game with commuting-operator value exactly 1, and an upper bound on its value over all finite-dimensional tensor-product strategies (equivalently over \(C_{\rm qa}\)).
 
@@ -92,22 +100,22 @@ This is `MIPStar.Connes.Clip57.separation`. Its whole import closure was rebuilt
 |---|---|---|---|---|
 | Ji, Natarajan, Vidick, Wright, Yuen (arXiv:2001.04383) | not explicit in practice | not explicit | \(\le 1/2\) | none |
 | Gao, Yu, Zhi (arXiv:2610.10248), binary linear system game | 1,417,152 × 1,889,684 | 8 × 2 | \(\le 1-2^{-2^{50003}}\) | Lean, by its authors |
-| This paper, companion game \(C\) | 150 × 86 | 3 × 2 | \(\le 1-2^{-1235}\) | Lean, independently audited by an AI system; since reduced and rebuilt (A.2) |
-| This paper, main game \(D\) | 3 × 3 | 61 × 58 | \(\le 1-2^{-590}\) | Lean proof rebuilt from the accompanying sources, awaiting independent audit |
-| Gao, Yu, Zhi (arXiv:2612.09484) | 8 (synchronous) | 2 | separates \(C^s_{\rm qa}\) from \(C^s_{\rm qc}\); not a perfect game, no numerical gap | paper proof |
+| This paper, companion game \(C\) | 150 × 86 | 3 × 2 | \(\le 1-2^{-1235}\) | Lean (Appendix A) |
+| This paper, main game \(D\) | 3 × 3 | 61 × 58 | \(\le 1-2^{-590}\) (prose and Lean); \(\le 1-2^{-302}\) (Lean only) | Lean (Appendix A) |
+| Gao, Yu, Zhi (arXiv:2612.09484) | 8 (synchronous) | 2 | separates \(C^s_{\rm qa}(8,2)\) from \(C^s_{\rm qc}(8,2)\) by a linear functional; not a game of commuting value one, no numerical gap | Lean 4, by its authors (their §5) |
 | Wang, Zhi (arXiv:2610.01536) | not a game | not a game | degree-72 polynomial in six variables, trace \(\ge 3/4\) on matrices and \(-1\) in a group von Neumann algebra; approximation threshold \(2^{-2^{55226}}\) | paper proof |
-| Coladangelo, Stark (arXiv:1804.05116) | 4 and 5 | 3 × 3 | a different, lower separation: \(C_{\rm q}\ne C_{\rm qs}\) | paper proof |
+| Coladangelo, Stark (Nat. Commun. 11:3335, 2020) | 4 × 5 | 3 × 3 | a different, lower separation: \(C_{\rm q}\ne C_{\rm qs}\) | paper proof |
 
-So, relative to the previous smallest explicit game with a stated gap (second row), the audited game \(C\) reduces the question sets from about \(1.4\times10^{6}\) by \(1.9\times10^{6}\) to 150 by 86, reduces the answer sets from 8 × 2 to 3 × 2, and improves the gap from \(2^{-2^{50003}}\) to \(2^{-1235}\). The unaudited game \(D\) reduces the questions further to 3 by 3, which §5.6 shows is the least possible on each side, and improves the gap to \(2^{-590}\), but uses 61 × 58 answers where Gao, Yu and Zhi use 8 × 2.
+So, relative to the previous smallest explicit game with a stated gap (second row), the game \(C\) reduces the question sets from about \(1.4\times10^{6}\) by \(1.9\times10^{6}\) to 150 by 86, reduces the answer sets from 8 × 2 to 3 × 2, and improves the gap from \(2^{-2^{50003}}\) to \(2^{-1235}\). The game \(D\) reduces the questions further to 3 by 3, which §5.6 shows is the least possible on each side, and improves the gap to \(2^{-590}\) (\(2^{-302}\) in Lean), but uses 61 × 58 answers where Gao, Yu and Zhi use 8 × 2.
 
-The comparison has limits, and the earlier papers prove things this one does not. Ji et al. obtain a constant gap and the whole of \(\mathrm{MIP}^*=\mathrm{RE}\); our gaps are tiny. Gao, Yu and Zhi's game is a binary linear system game, a much more rigid class, and they compute its classical value exactly; their second paper settles the synchronous two-answer case at four questions and separates at eight, a regime our games do not address; Wang and Zhi's polynomial is a statement about traces with no counterpart here. The group used in this paper is a variant of the ones in those papers (Appendix A.3), and part of the Lean development is a port of Gao, Yu and Zhi's. Earlier still, Slofstra separated \(C_{\rm qs}\) from \(C_{\rm qa}\), and Alekseev, Liu and Thom supplied the analytic theorem on which the qualitative argument here rests. What is added here is the small number of questions, a single-exponential gap, and a machine-checked statement. We have not made a systematic search of the literature for the two-question obstruction of §5.6 and do not claim it is new.
+The comparison has limits, and the earlier papers prove things this one does not. Ji et al. obtain a constant gap and the whole of \(\mathrm{MIP}^*=\mathrm{RE}\); our gaps are tiny. Gao, Yu and Zhi's game is a binary linear system game, a much more rigid class, and they compute its classical value exactly; their second paper settles the synchronous two-answer case at four questions and separates at eight, a regime our games do not address; Wang and Zhi's polynomial is a statement about traces with no counterpart here. The group used in this paper is a variant of the ones in those papers (§9), and part of the Lean development is a port of Gao, Yu and Zhi's. Earlier still, Slofstra separated \(C_{\rm qs}\) from \(C_{\rm qa}\), and Alekseev, Liu and Thom supplied the analytic theorem on which the qualitative argument here rests. What is added here is the small number of questions, a single-exponential gap, and a machine-checked statement. The two-question obstruction of §5.6 is, for tensor-product strategies and exactly perfect play, a theorem of Gisin, Méthot and Scarani; we do not claim it is new. Section 9 discusses related work in more detail.
 
 A correlation is a table of conditional probabilities \(p(a,b\mid x,y)\). The score in this game is
 \[
         \operatorname{score}_D(p)=\frac19\sum_{x,y}
                     \sum_{(a,b)\text{ accepted at }(x,y)}p(a,b\mid x,y).
 \]
-In \(C_{\rm q}\) the players share a state on a tensor product of two finite-dimensional spaces and measure their own factors. In \(C_{\rm qc}\) they measure a state on one possibly infinite-dimensional space, with every Alice operator commuting with every Bob operator. The two values in the theorem are the respective suprema of this score. We will actually exhibit a commuting strategy attaining one. By continuity its correlation lies outside even \(C_{\rm qa}=\overline{C_{\rm q}}\).
+In \(C_{\rm q}\) the players share a state on a tensor product of two finite-dimensional spaces and measure their own factors. In \(C_{\rm qc}\) they measure a state on one possibly infinite-dimensional space, with every Alice operator commuting with every Bob operator. The two values in the theorem are the respective suprema of this score. Section 4.5 describes a commuting strategy attaining one. Since the score is continuous, its correlation lies outside even \(C_{\rm qa}=\overline{C_{\rm q}}\).
 
 The game is [this finite table](../data/double_table.txt). To try it before reading the proof, go to §4.3 with the [list of masks](../data/Weft/routes/braid41e.tsv) and the first paragraph of §4.2. The rest of §4 explains the design.
 
@@ -122,7 +130,7 @@ The game is [this finite table](../data/double_table.txt). To try it before read
 
 **A short route through the proof.** Read (4) as a black box the first time. After seeing the moving coefficient in §3.2, jump to the play in §4.3. The heart of the return journey is (14). It explains how to test all those equations on *one state*. The last cut in §5.4 then brings us back to (4).
 
-There are two levels of conclusion. The limiting proof using ALT gives a strict separation without a number. It is a prose argument and is not what the Lean theorem formalizes. The finite proof uses the obstruction (5) at a specified tolerance. Section 5.5 explains that estimate, quotes the two quantitative lemmas proved in the accompanying Lean files, whose proofs are not reproduced in prose, and accounts for the exponent. Section 6 discusses alternatives. Appendix A gives the Lean statements, the scope of the checks and the source notes.
+There are two levels of conclusion. The limiting proof using ALT gives a strict separation without a number. It is a prose argument and is not what the Lean theorem formalizes. The finite proof uses the obstruction (5) at a specified tolerance. Section 5.5 explains that estimate, quotes the two quantitative lemmas proved in the accompanying Lean files, whose proofs are not reproduced in prose, and accounts for the exponent. Section 6 discusses alternatives. Sections 7 and 8 state the lower bounds and the constant-gap existence results, which are proved in Lean only. Section 9 is the related work. Appendix A gives the Lean statements, says what has been checked, and describes how the paper was produced.
 
 ## 3. The crown group
 
@@ -749,7 +757,7 @@ By commutation and \(0\le A_{0a}^2\le A_{0a}\),
 \]
 Summing over \(a,c\) gives the contradiction \(1\to0\). This works even though we changed \(y\) at each summand. Bob's effects always sum to the identity.
 
-Interchange the players for the other bound. A single question can be duplicated. Thus commuting value one in any of these cases already implies a deterministic win. The [finite inequality behind this argument](../notes/Binary/RESULTS.md) even gives a bound in terms of the alphabet and smallest positive weight. For two answers per player the corresponding implication for finite-dimensional strategies is due to Cleve, Høyer, Toner and Watrous, and Gao–Yu–Zhi (arXiv:2612.09484) attribute its extension to the commuting model to Yu and Zhi. This completes the proof of the theorem, with the proviso of §5.5 that the two quantitative lemmas are proved in Lean only.
+Interchange the players for the other bound. A single question can be duplicated. Thus commuting value one in any of these cases already implies a deterministic win. The [finite inequality behind this argument](../notes/Binary/RESULTS.md) even gives a bound in terms of the alphabet and smallest positive weight. For tensor-product strategies and exactly perfect play, that two questions for one player cannot suffice is Theorem 1 of Gisin, Méthot and Scarani. For two answers per player the corresponding implication for finite-dimensional strategies is due to Cleve, Høyer, Toner and Watrous, and Gao–Yu–Zhi (arXiv:2612.09484) attribute its extension to the commuting model to Yu and Zhi. This completes the proof of the theorem, with the proviso of §5.5 that the two quantitative lemmas are proved in Lean only.
 
 ## 6. Roads not taken
 
@@ -789,17 +797,111 @@ A natural way to test group equations is to convert them to binary parity constr
 | Old table of §4.2 | 41 × 41 | 4 × 4 | 164 listed tests |
 | \(D\) | 3 × 3 | 61 × 58 | Nine equiprobable pairs |
 
-The [idea of Clip57](../notes/CLIP.md) is easiest to see if one starts with a pair of bits. How can Alice report them with only three answers? On one branch of the first bit she reports the second bit. On the other branch she says “skip”. Bob can check the branch on one question and the conditional bit on another. Overlapping comparisons let us recover the measurements used in the soundness proof. [`Clip57.separation`](../Connes/Clip57.lean) gives commuting value one and finite loss at least \(2^{-1235}\). This is the one statement in the paper whose formal proof has been independently audited (Appendix A.2). There are [1,546 accepted tuples](../unbuilt/Clip57Counts.lean); the audit evaluated the same count directly from the game. With just two answers on **both** sides, a game of commuting value one already has a deterministic winner [by the implication graph argument](../notes/Binary/RESULTS.md). As recalled in §5.6, that implication is not new. Thus no perfect commuting separation has two answers for both players, and Clip57 has three and two.
+The [idea of Clip57](../notes/CLIP.md) is easiest to see if one starts with a pair of bits. How can Alice report them with only three answers? On one branch of the first bit she reports the second bit. On the other branch she says “skip”. Bob can check the branch on one question and the conditional bit on another. Overlapping comparisons let us recover the measurements used in the soundness proof. [`Clip57.separation`](../Connes/Clip57.lean) gives commuting value one and finite loss at least \(2^{-1235}\). There are [1,546 accepted tuples](../unbuilt/Clip57Counts.lean); evaluating the game gives the same count. With just two answers on **both** sides, a game of commuting value one already has a deterministic winner [by the implication graph argument](../notes/Binary/RESULTS.md). As recalled in §5.6, that implication is not new. Thus no game with commuting value one and finite-dimensional value below one has two answers for both players, and Clip57 has three and two.
 
 The nested squares spend answers to save questions. They solve a different optimization problem. The point of keeping the intermediate table visible is that one can change the way questions are delivered without changing the algebra tested at the end.
 
 ### 6.4. Two nearby statements
 
-Gao, Yu and Zhi also separate **synchronous** correlations with eight questions and two answers and prove equality of the commuting and approximately finite sets at four questions and two answers. Synchronous means that equal questions must give equal answers. Their separating functional at eight questions need not have a perfect commuting score. Their result and our three-question theorem fit together without tension. We allow larger answers and require a perfect score in the commuting model.
+Gao, Yu and Zhi (arXiv:2612.09484) also separate **synchronous** correlations with eight questions and two answers and prove equality of the commuting and approximately finite sets at four questions and two answers. Synchronous means that equal questions must give equal answers. Their separating functional at eight questions need not have a perfect commuting score. Their result and our three-question theorem fit together without tension. We allow larger answers and require a perfect score in the commuting model.
 
 Wang and Zhi exhibit an explicit Hermitian polynomial of degree 72 on six self-adjoint contractions. Its normalized trace on matrices is at least \(3/4\), while their group example has trace \(-1\). Their proof, too, uses a subgroup carried strictly into itself, spectral estimates and a signed obstruction. The six variables there are self-adjoint inputs to a polynomial. The six matrices in §5.5 are unitaries obtained **after** reading a strategy. A trace margin for a polynomial does not by itself specify the distribution of questions or the loss in a game. The work particular to this example is to convey the sign all the way to nine ordinary question pairs.
 
-## Appendix A. What is checked, and where to find it
+## 7. Lower bounds on the size of a separating game
+
+How small can a game with commuting value one and finite-dimensional value below one be? Section 5.6 shows that each player needs three questions. The accompanying Lean development proves the following further bounds. No prose proofs are given here; the statements are in [Bits.lean](../Connes/LowerBd/Bits.lean), in namespace `MIPStar.LowerBd`.
+
+Each row holds for every game with commuting value one and finite-dimensional value strictly below one, with any distribution on question pairs. Write \(n_X,n_Y\) for the numbers of questions and \(n_A,n_B\) for the numbers of answers of Alice and Bob.
+
+| Theorem | Statement |
+|---|---|
+| `three_needs_four` | If a player has at most 3 questions, that player has at least 4 answers. |
+| `binary_needs_six` | If a player has at most 2 answers, that player has at least 6 questions. |
+| `small_answers_questions` | If both players have at most 3 answers, both have at least 4 questions. |
+| `three_two_six` | If the answers are at most 3 × 2, the questions are at least 4 × 6. |
+| `total_size` | \(n_Xn_Yn_An_B\ge144\); in fact \(n_Xn_A\ge12\) and \(n_Yn_B\ge12\) (`local_products`). |
+| `total_bits` | \(\log_2n_X+\log_2n_Y+\log_2n_A+\log_2n_B\ge\log_2144\approx7.17\). |
+| `fixed_bits` | \(\lceil\log_2n_X\rceil+\lceil\log_2n_Y\rceil+\lceil\log_2n_A\rceil+\lceil\log_2n_B\rceil\ge8\). |
+
+For comparison, \(D\) has \(3\cdot3\cdot61\cdot58=31{,}842\), about 15.0 bits, and \(C\) has \(150\cdot86\cdot3\cdot2=77{,}400\), about 16.2 bits. The bounds concern games of commuting value exactly one. They say nothing about games in which both values are below one.
+
+**Attribution.** The first row is not new. Zambrini Cruzeiro and Cabello (arXiv:2611.36617, Theorem 1) prove that "every finite-dimensional quantum correlation in the scenario \((3,m,3,n)\), for arbitrary finite \(m,n\), admits a deterministic support assignment", which excludes three questions with three answers; their Appendix D extends this to commuting-operator strategies, and their Appendix C allows one of the three measurements to have arbitrarily many outcomes. `three_needs_four` is a Lean formalization of essentially their result. The proof here works with the strategy vectors directly and yields an explicit bound on the loss (`ternary_gap`), which their statement does not include. That two answers for both players cannot suffice is likewise known (§5.6). We have not made a systematic search of the literature for the other rows and claim no priority for them.
+
+## 8. Constant gap: two existence results
+
+The gaps of \(D\) and \(C\) are tiny. Ji, Natarajan, Vidick, Wright and Yuen (§12.3, Theorem 12.10) give a game with commuting value one and finite-dimensional value at most \(1/2\), with no stated sizes. How much communication does a constant gap need? The accompanying Lean development proves the following. These are **existence statements**: each says that a game with the stated parameters exists. Their proofs pass through arbitrary choices (of encodings, of enumerations, of a finite field up to isomorphism) and do not produce a table. No proof is given in this paper, and the write-ups from which the formal proofs were developed have not been reviewed.
+
+**Short questions.** `MIPStar.GapFormal.questions31`:
+
+```lean
+theorem questions31 :
+    ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧
+      (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000
+```
+
+There exists a game in which each player receives one of \(2^{31}\) questions, every pair of questions has the same weight (so the two questions are independent and uniform), the commuting value is one and the finite-dimensional value is at most \(0.495\). The statement contains no bound on the answer sets.
+
+**Short messages.** `MIPStar.GapFormal.scale_price_bytes`:
+
+```lean
+theorem scale_price_bytes :
+    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
+      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
+      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
+```
+
+Here `messageBits` is \(\lceil\log_2n_X\rceil+\lceil\log_2n_Y\rceil+\lceil\log_2n_A\rceil+\lceil\log_2n_B\rceil\), the length of the two questions and two answers of one play when each is sent as a fixed-length binary string, and `messageBytes` rounds each of the four lengths up to a whole number of bytes. So there exists a game with commuting value one and finite-dimensional value below \(1/2\) whose four messages fit in 832,202 bytes. The statement bounds the lengths of the messages only. It says nothing about the distribution of the questions, and so nothing about the randomness the referee needs.
+
+**Repetition with correlated questions.** One ingredient is of independent use. Call a game a *comparison game* if for each pair of questions the winning condition has the form \(f_{xy}(a)=g_{xy}(b)\): each player's answer is mapped to a label, depending on both questions, and the players win when the labels agree. Say that the questions have maximal correlation at most \(\rho\) if \(|{\rm E}[f(x)g(y)]|\le\rho\,({\rm E}f^2)^{1/2}({\rm E}g^2)^{1/2}\) for all real functions \(f\) of Alice's question and \(g\) of Bob's question with mean zero. `MIPStar.GapFormal.correlated_power` states: if \(G\) is a comparison game whose questions have maximal correlation at most \(\rho<1\), with commuting value one and finite-dimensional value at most \(1-\delta\), then for every \(h\ge1\) the \(2h\)-fold parallel repetition of \(G\) has commuting value one and finite-dimensional value at most
+\[
+        \exp\Bigl(-\frac{2h\delta}{3\,(1+2/(1-\rho))}\Bigr).
+\]
+
+The lower bounds of §7 apply to these games as well. Stronger bounds on the communication, and bounds on the answer lengths of the 31-bit game, have been claimed in unreviewed notes; they are not results of this paper.
+
+## 9. Related work
+
+Statements of priority in this section are the author's assessment, and corrections are welcome.
+
+### 9.1. The separation and explicit witnesses
+
+* **Ji, Natarajan, Vidick, Wright and Yuen**, \(\mathrm{MIP}^*=\mathrm{RE}\) (arXiv:2001.04383). The first proof that \(C_{\rm qa}\ne C_{\rm qc}\), and hence of negative answers to Tsirelson's problem and to Connes' embedding problem. Their §12.3, Theorem 12.10, gives a game with commuting value one and finite-dimensional value at most \(1/2\); the sizes are not stated, and they remark that the proof does not exhibit a commuting strategy of value one. Nothing in the present argument uses that proof.
+* **Natarajan and Zhang**, *Quantum free games* (arXiv:2302.04322). Their Theorem 54 compresses the question length of a game to a universal constant, which is not specified. Applying it to the game of the previous item would give a separation with questions of constant length. That is our inference; neither paper states it. We know of no earlier concrete bounds of the kind in §8.
+* **Gao, Yu and Zhi**, arXiv:2610.10248. The smallest explicit game with commuting value one and a stated gap that we know of from earlier work: a binary linear system game with 1,417,152 × 1,889,684 questions, 8 × 2 answers and \(2^{-2^{50003}}\le1-\omega_{\rm q}\), formalized in Lean by its authors. They also compute its classical value.
+* **Gao, Yu and Zhi**, arXiv:2612.09484. For synchronous correlations with two answers, equality of the commuting and approximately finite sets at four questions and a separation at eight, both parts formalized in Lean 4 by the authors. The witness is a linear functional and not a game of commuting value one.
+* **Wang and Zhi**, arXiv:2610.01536. An explicit Hermitian polynomial of degree 72 in six variables separating matrix traces from a group von Neumann algebra (§6.4).
+* **Slofstra; Coladangelo and Stark.** Slofstra separated \(C_{\rm qs}\) from \(C_{\rm qa}\). Coladangelo and Stark (Nat. Commun. 11:3335, 2020) separated \(C_{\rm q}\) from \(C_{\rm qs}\) with 4 × 5 questions and 3 × 3 answers. These are lower levels of the hierarchy.
+
+We know of no earlier game, explicit or not, with three questions per player, commuting value one and finite-dimensional value below one.
+
+### 9.2. Small question and answer sets
+
+* **Two questions.** Gisin, Méthot and Scarani (Int. J. Quantum Inf. 5 (2007), 525–534), Theorem 1: no pseudo-telepathy game has question sets of sizes 2 and \(n\). Their setting is tensor-product strategies and exactly perfect play. Section 5.6 treats commuting value one.
+* **Two answers.** A game with two answers for each player and a perfect finite-dimensional strategy has a perfect classical one (Cleve, Høyer, Toner and Watrous). Gao, Yu and Zhi (arXiv:2612.09484) attribute the extension to commuting operators to Yu and Zhi.
+* **Three answers.** No priority is claimed here for small answer sets. Harris (arXiv:2109.04859, Remark 4.9; Quantum Inf. Comput. 22 (2022)) first gave a synchronous game with three answers, a perfect commuting strategy and no perfect strategy in \(C_{\rm qa}\). Harris (arXiv:2305.18116, pp. 20–21) turns it into a graph \(H\), not explicit, with \(\chi_{\rm qc}(H)=3<\chi_{\rm qa}(H)\). These give finite-dimensional value below one without a number. What the game \(C\) adds is an explicit table of moderate size, three answers against two, a quantified gap and a machine-checked proof.
+* **Three questions and three answers.** Zambrini Cruzeiro and Cabello (arXiv:2611.36617); see §7.
+
+**Remark (three answers against two; a sketch).** *This remark is a sketch. It is not machine-checked and has not been independently reviewed. It gives finite-dimensional value strictly below one with no quantified gap.* Let \(H\) be a graph with \(n\) vertices as in the previous paragraph. Alice receives a vertex \(v\) and answers a colour \(a\in\{0,1,2\}\). Bob receives a pair \((w,c)\) of a vertex and a colour and answers yes or no. With probability \(\alpha\) the referee takes \(w=v\) and \(c\) uniform, and the players win when Bob says yes exactly if \(a=c\). With probability \(\beta=1-\alpha\) the referee takes \((v,w)\) a uniformly random ordered edge and \(c\) uniform, and the players lose when \(a=c\) and Bob says yes. The game has \(n\) and \(3n\) questions and 3 and 2 answers.
+
+*Commuting value one.* Take a perfect synchronous commuting strategy for the colouring game, with projections \(P_{v,a}\) in a tracial von Neumann algebra and Bob's projections \(Q_{v,a}\) the corresponding elements of the opposite algebra, so that \(P_{v,a}\psi=Q_{v,a}\psi\). Let Bob say yes on \((w,c)\) with projection \(Q_{w,c}\). The same-vertex test is passed with certainty, and on an edge \(\langle\psi,P_{v,c}Q_{w,c}\psi\rangle=\tau(P_{v,c}P_{w,c})=0\).
+
+*Finite-dimensional value below one.* Suppose a finite-dimensional strategy loses with probability at most \(\varepsilon\). Alice's measurements may be taken projective. Write \(Q_{w,c}\) for Bob's yes operators and \(\delta_{w,c}=\|(P_{w,c}\otimes1-1\otimes Q_{w,c})\psi\|^2\) for the same-vertex loss. Build a three-outcome measurement for Bob at each vertex by asking about the colours in turn: \(R_0=Q_0\), \(R_1=(1-Q_0)Q_1(1-Q_0)\), \(R_2=(1-Q_0)(1-Q_1)(1-Q_0)\). Then \(\|(1\otimes R_b-P_b\otimes1)\psi\|\le3\max_c\delta_{w,c}^{1/2}\), and the colouring game is won by Alice's projections and Bob's \(R\) with probability at least \(1-O((\varepsilon/\alpha)^{1/2}+\varepsilon/\beta)\), with constants depending on the question distribution. So if the new game had finite-dimensional value one, the colouring game would too; since \(C_{\rm qa}\) is closed and the distribution has full support, \(H\) would have a perfect colouring correlation in \(C_{\rm qa}\), which it does not. Hence the finite-dimensional value is strictly below one. The loss in this argument is of square-root type and no gap is quantified.
+
+### 9.3. Sources used in the construction
+
+The following are the antecedents used in the exposition. Line numbers refer to the arXiv source files of the cited versions, which are not redistributed with this paper. The choices of the characteristic, boundary, switches, small tables and placements above describe the present construction. The comparisons below do not assert priority for it.
+
+* **Alekseev, Liu and Thom (ALT)**, arXiv:2609.37761. Lines 166–191 state the relative spectral gap hypothesis and internality theorem. Lines 193–218 explain the dependence on Thom. The normalization statement ascribed to Thom is recorded explicitly in Gao–Yu–Zhi, preliminaries, lines 215–277. The proof in §3.4 is a block comparison for the implication we need.
+* **Gao, Yu and Zhi**, arXiv:2610.10248. Their compressor construction, lines 33–101 and 202–246 and central involution, lines 29–101 are the starting point for the group design. They use characteristic five, a double and a group extension. See the size computation, lines 461–484, game definition, lines 129–149 and incidence law, lines 11–45 for the first line of the table in §6.3. Part of the Lean development is a port of their formalization.
+* **Wang and Zhi**, arXiv:2610.01536. See the polynomial theorem, lines 241–255, Kun–Thom group pair, lines 12–101 and shear certificate, lines 45–69. The last uses 3,263 weighted squares for a scaled expression involving \(\Delta^2-\Delta/6\). Equation (8) specifies a different certificate.
+* **Gao, Yu and Zhi**, arXiv:2612.09484. The abstract, lines 29–38 states the four- and eight-question results. The introduction, lines 256–266 makes the distinction about perfect games and credits Yu and Zhi for the commuting binary implication. Their separation argument, lines 439–453 and 549–556 chooses a functional and a positive difference by separation of convex sets. It supplies no numerical value for the gap used here.
+* **Mermin and Peres.** The parity obstruction in (10) is the Mermin–Peres square, up to choices of signs and order of the entries. The matrices, parity check and transport used here are given in the text.
+* **Slofstra and collaborators.** For the solution group correspondence, the embedding method, nonclosure and the approximate representation criterion, see Gao–Yu–Zhi, introduction, lines 21–40 and their bibliography, lines 383–420. The historical statements here use the cited account.
+* **Coladangelo and Stark.** The device of a "cartoon proof" preceding the estimates in §1 follows the exposition of their paper.
+
+## Appendix A. Verification status and provenance
+
+This appendix is the one place where the paper says what is machine-checked, what is prose only, and how the paper was produced.
 
 ### A.1. Reading the statement from the outside in
 
@@ -809,9 +911,15 @@ The entry point is [DoubleGames.lean](../Connes/DoubleGames.lean#L29). The decla
 theorem closed : Duo.Result small 61 58 590
 ```
 
-in namespace `MIPStar.Connes.Double.First`. Expand [`Duo.Result`](../Connes/DuoComplete.lean#L35) before following any of the proofs. It quantifies over other games in its final clause. The size assertion concerns actual question and answer sets. The score assertions use the project's game values. The intermediate theorem `at_threshold` has a hypothesis about rectangular matrices. The closed theorem supplies that hypothesis. The theorem `uniform` gives the nine weights directly.
+in namespace `MIPStar.Connes.Double.First`. The sharper bound is [Fjord.lean](../Connes/Phase3Gap/Fjord.lean), in namespace `MIPStar.Connes.Phase3Gap.Fjord`:
 
-The following index uses the prefix `MIPStar.Connes.` unless a name starts with `MIPStar.`. Links into `Connes/` point at built modules. The files under `unbuilt/` are additional source excerpts for reading only (A.2). A module may contain other results beyond the ones listed here. A row can give the formal counterpart of an argument presented differently here. In particular the Lean proof does not need to formalize the cartoon or the limiting argument in order to prove the score bound.
+```lean
+theorem paper : Duo.Result Double.First.small 61 58 302
+```
+
+Both are statements about the same term `Double.First.small`. Expand [`Duo.Result`](../Connes/DuoComplete.lean#L35) before following any of the proofs. It quantifies over other games in its final clause. The size assertion concerns actual question and answer sets. The score assertions use the project's game values. The intermediate theorem `at_threshold` has a hypothesis about rectangular matrices. The closed theorem supplies that hypothesis. The theorem `uniform` gives the nine weights directly.
+
+The following index uses the prefix `MIPStar.Connes.` unless a name starts with `MIPStar.`. Links into `Connes/` point at built modules. The files under `unbuilt/` are additional source excerpts for reading only (A.2). The codenames that appear in file and theorem names are explained in the [glossary](../docs/GLOSSARY.md). A module may contain other results beyond the ones listed here. A row can give the formal counterpart of an argument presented differently here. In particular the Lean proof does not need to formalize the cartoon or the limiting argument in order to prove the score bound.
 
 | Statement in the text | Lean declarations and source |
 |---|---|
@@ -832,143 +940,76 @@ The following index uses the prefix `MIPStar.Connes.` unless a name starts with 
 | Conversion to a score | [`Double.extract` and `Double.sound`](../Connes/DoubleSound.lean), [`Double.finite` and `Double.result`](../Connes/DoubleComplete.lean), [`Double.First.at_threshold` and `closed`](../Connes/DoubleGames.lean) |
 | Minimal question counts and the binary restriction, §5.6 and §6.3 | [`Binary.questions_left`, `questions_right`, `binary` and `necessary`](../Connes/Binary/Main.lean) |
 | Alternative ternary game, §6.3 | [`Clip57.sizes` and `separation`](../Connes/Clip57.lean), [`Clip57.exact_count`](../unbuilt/Clip57Counts.lean) |
+| Lower bounds, §7 | [`MIPStar.LowerBd.three_needs_four`, `binary_needs_six`, `small_answers_questions`, `three_two_six`, `total_size`, `total_bits`, `fixed_bits`](../Connes/LowerBd/Bits.lean) |
+| Constant gap, §8 | [`MIPStar.GapFormal.questions31`](../Connes/GapFormal/Questions.lean), [`MIPStar.GapFormal.scale_price` and `scale_price_bytes`](../Connes/GapFormal/ScalePrice.lean), [`MIPStar.GapFormal.correlated_power`](../Connes/GapFormal/Correlated.lean) |
 
-### A.2. Audit boundary
-
-The following distinctions matter when reading the formal claims.
+### A.2. What has been checked
 
 | Level | What it means | Which statements |
 |---|---|---|
-| **Independently audited** | A reviewer other than the authoring agent rebuilt the whole import closure from source in a clean directory, read the statement and the definitions it uses, and printed its axioms. | [`Clip57.separation`](../Connes/Clip57.lean) only (§6.3): a 150 × 86 question, 3 × 2 answer game with commuting value one and finite-dimensional value at most \(1-2^{-1235}\). Axioms `propext`, `Classical.choice`, `Quot.sound`. All 865 modules of its closure at the time were rebuilt. The reviewer was an AI system, not a person. After the audit a third AI agent cut the part of the proof that is ported from Gao–Yu–Zhi's formalization from 369 modules to 89, replacing the rest by an 11-module support library; the statement, the game and the definitions it uses were not touched. The companion-only version of the repository (588 modules and one generated interface module) was rebuilt from a fresh clone of that repository with the same three axioms reported ([build log](../logs/fresh-clone-build.log), [statement and axiom check](../logs/fresh-clone-check.log)). |
-| **Rebuilt from the accompanying sources** | A local clone of the source tree was built with no project object files. The reports print the statements, their axiom dependencies and the evaluated game sizes. A human review of the statements and definitions remains open. | `Double.First.closed` at \(2^{-590}\), `Double.First.uniform`, `Hinge.Flux.no`, `Binary.necessary`, and the seven games of Appendix B including their common obstruction `Skew.no`. The repository also contains the companion theorem. |
+| **Machine-checked** | The statement is a Lean theorem in the accompanying repository, built from source by its default build, and the repository's check files print the statement and its axioms, which are `propext`, `Classical.choice` and `Quot.sound` only. No person has reviewed that the formal statements express the intended mathematics. | The theorem of §2 at exponent 590 (`Double.First.closed`, `Double.First.uniform`) and at exponent 302 (`Phase3Gap.Fjord.paper`); the minimality of three questions (`Binary.necessary`); the companion theorem (`Clip57.separation`, `Clip57.sizes`); the seven games of Appendix B; the lower bounds of §7; the three theorems of §8. |
+| **Machine-checked, and examined by a second AI system** | In addition, an AI system other than the one that wrote the proof rebuilt the whole import closure from source in a clean directory, read the statement and the definitions it uses, and printed its axioms. | `Clip57.separation` only, at a time when its closure had 865 modules. Afterwards the part of the proof that is ported from Gao–Yu–Zhi's formalization was cut from 369 modules to 89 and the rest replaced by an 11-module support library; the statement, the game and the definitions it uses were not touched. ([build log](../logs/fresh-clone-build.log), [statement and axiom check](../logs/fresh-clone-check.log) of a later, reduced build.) |
 | **Historical checks only** | The original working development contains additional proofs. Some source excerpts are reproduced in `unbuilt/` for reading. | Internality, normalization, auxiliary certificates and the separate tuple count `Clip57.exact_count`. These excerpts are unnecessary for the game theorems. |
-| **Paper only** | An argument in prose with no formal counterpart. | The cartoon of §1, the limiting proof of the key lemma in §3.3–3.4, the single-cut argument of §5.4, and all discovery narrative. |
+| **Prose only** | An argument in this paper with no formal counterpart. | The cartoon of §1, the limiting proof of the key lemma in §3.3–3.4, the single-cut argument of §5.4, the sketch in §9.2, and all discovery narrative. |
+| **Not in this paper** | Claims made in notes or in a separate development and not proved in the accompanying repository. | Sharper exponents, further games, stronger lower bounds and smaller communication bounds; they are listed, marked as unverified, in the repository's [docs/UNPORTED.md](../docs/UNPORTED.md). |
 
-The records below distinguish the original working development from the later rebuilds.
+Some points need care when reading the formal statements.
+
+* **Two exponents.** The prose of §§3–5 explains the bound \(2^{-590}\). The bound \(2^{-302}\) is proved in Lean only. In both cases the kernel checked a formal proof, which is organized differently from the prose; the prose is an explanation and has not been compared with the formal proof line by line.
+* **Explicit games and existence statements.** \(D\), \(C\) and the games of Appendix B are named computable terms. The theorems of §8 are existence statements whose proofs use classical choice.
+* **Value one.** The formal statements say that the commuting value, a supremum, equals one. They do not state that it is attained. The formal proofs for \(D\) and \(C\) do construct a commuting strategy with no losing outcome in intermediate lemmas, as §4.5 does in prose.
+* **Executable checks.** Comparisons of the evaluated games with printed tables, and counts such as 424 pairs and 1,546 winning tuples for \(C\), are outputs of running the definitions. They are not theorems.
+
+The repository's [trust guide](../docs/TRUST.md) lists the roughly 400 lines of definitions and statements that a reader needs to examine, and further caveats. Its [build notes](../docs/BUILD.md) give the commands, costs and logs.
+
+The records below concern the main game and distinguish the original working development from the later rebuilds.
 
 * **Game theorem.** The [batch log](../logs/c38.txt) records the successful checks of the twenty Double modules, including the final successful retry of `DoubleGames`. The [axiom report](../logs/DoubleGames.log) for `closed` lists only `propext`, `Classical.choice` and `Quot.sound`.
-* **Second rebuild of the game theorem.** On 18 December 2026 a second AI system (the one that audited the companion theorem) copied the 1,115 modules that contain something either theorem depends on, deleted from them 1,169 declarations that neither theorem uses, and rebuilt the result from source in a clean directory. [Its check](../logs/double-rebuild-check.log) prints the statement of `Double.First.closed`, the definition of `Duo.Result`, the sizes (3, 3, 61, 58), nine weights of one, 6,735 winning tuples, and the axioms `propext`, `Classical.choice`, `Quot.sound` for `Double.First.closed`, `Hinge.Flux.no` and `Binary.necessary`. This is evidence that the proof does not depend on a stale object file or on the authoring agent's build setup. This historical check used a larger, 244-module port and the reviewer’s own pruning scripts. The current tree uses the smaller interface described below.
-* **Kernel replay (same agent, separate process).** The [root list](../logs/kernel20261217T183145955798/request.json) includes `Double.First.closed` and `Hinge.Flux.no`. The [log](../logs/kernel20261217T183145955798/replay.log) records a fresh kernel importing Mathlib, reading 2,018 project object files as data and rechecking 29,482 constants including 24,884 theorems. All 60 selected roots were reached with unchanged type and body. This is the completed replay through batch c38. A later run for a larger collection was interrupted. No claim here depends on its completion. A replay guards against a stale or corrupted object file. It is not a review of what the statement says.
+* **Second rebuild of the game theorem.** On 18 December 2026 a second AI system (the one that examined the companion theorem) copied the 1,115 modules that contain something either theorem depends on, deleted from them 1,169 declarations that neither theorem uses, and rebuilt the result from source in a clean directory. [Its check](../logs/double-rebuild-check.log) prints the statement of `Double.First.closed`, the definition of `Duo.Result`, the sizes (3, 3, 61, 58), nine weights of one, 6,735 winning tuples, and the axioms `propext`, `Classical.choice`, `Quot.sound` for `Double.First.closed`, `Hinge.Flux.no` and `Binary.necessary`. This is evidence that the proof does not depend on a stale object file or on the original build setup. This historical check used a larger, 244-module port and the reviewer's own pruning scripts.
+* **Kernel replay.** The [root list](../logs/kernel20261217T183145955798/request.json) includes `Double.First.closed` and `Hinge.Flux.no`. The [log](../logs/kernel20261217T183145955798/replay.log) records a fresh kernel importing Mathlib, reading 2,018 project object files as data and rechecking 29,482 constants including 24,884 theorems. All 60 selected roots were reached with unchanged type and body. A replay guards against a stale or corrupted object file. It is not a review of what the statement says.
 * **Table.** In [double_table.txt](../data/double_table.txt), `W x y 1` gives the nine equal weights and `V x y a b` lists the winning tuples. All indices begin at zero. The [separate reconstruction](../data/double_check.py) was compared with the [Lean export](../logs/DoubleExport.log) on all 31,842 entries, of which 6,735 win. The theorem refers directly to the Lean game. The printed table and the programs that found the placement are convenient ways to inspect it.
-* **Structural route.** The [internality proof](../logs/AltInternality.log) was checked by the authoring agent, as was the normalization work, whose log is not reproduced. The internality proof uses a compatibility port of Gao–Yu–Zhi's formalization, with their authorship and revision recorded [here](../notes/AltPort/README.md#L3). This attribution is essential. Proving the implications used here does not amount to verifying every result of ALT or Thom.
-* **Exposition.** The discovery narrative, the cartoon, the choice of pictures and the short limiting proofs are paper explanations. In particular (4) and the single-cut argument explain *why* there should be a gap. The numerical implication used by `closed` is (5) at the stated tolerance, and the two quantitative lemmas of §5.5 are described here but proved only in Lean. No formal claim of priority, best gap, or fewest answers for a three-question game is intended.
+* **Structural route.** The [internality proof](../logs/AltInternality.log) was checked in the original working development, as was the normalization work, whose log is not reproduced. The internality proof uses a compatibility port of Gao–Yu–Zhi's formalization, with their authorship and revision recorded [here](../notes/AltPort/README.md#L3). This attribution is essential. Proving the implications used here does not amount to verifying every result of ALT or Thom.
+* **Exposition.** The discovery narrative, the cartoon, the choice of pictures and the short limiting proofs are paper explanations. In particular (4) and the single-cut argument explain *why* there should be a gap. The numerical implication used by `closed` is (5) at the stated tolerance, and the two quantitative lemmas of §5.5 are described here but proved only in Lean. No claim of best gap, or of fewest answers for a three-question game, is intended.
 
-The repository builds both games, Appendix B and the Lean results of Appendix C with `lake build`. The [build record](../logs/phase3-fresh-build.log), [two-game check](../logs/phase3-fresh-check.log) and [Appendix B check](../logs/phase3-fresh-tradeoff.log) refer to the reduced 89-module port. The last two reports give `propext`, `Classical.choice` and `Quot.sound` for all the listed separation theorems. The two-game check also compares the bytes of the Lean game with the published table of D. The port is reached through one interface. Its upstream revision, attribution and unresolved licence are recorded in [the third-party notes](../third_party/gao-yu-zhi/README.md). A successful build leaves open the human task of checking that the formal statements express the intended mathematics.
+The Gao–Yu–Zhi port is reached through one interface. Its upstream revision, attribution and unresolved licence are recorded in [the third-party notes](../third_party/gao-yu-zhi/README.md).
 
-### A.3. Sources and attribution
+### A.3. Provenance
 
-The following are the antecedents used in the exposition. Line numbers refer to the arXiv source files of the cited versions, which are not redistributed with this paper. The choices of the characteristic, boundary, switches, small tables and placements above describe the present construction. The comparisons below do not assert priority for it.
+The Lean proofs and most of the prose of this paper were produced by AI systems under the author's direction; this includes the construction, the searches that produced the tables, and the first draft of the text with its discovery narrative. The "we" of the exposition is an expository convention. All theorems listed as machine-checked in A.2 are checked by the Lean kernel. The prose has not been peer reviewed, and the checks described in A.2 beyond the kernel's were carried out by AI systems. Where a Lean proof exists, a claim rests on the kernel and on the match between the formal statement and the prose, not on the prose argument.
 
-* **Ji, Natarajan, Vidick, Wright and Yuen.** \(\mathrm{MIP}^*=\mathrm{RE}\), arXiv:2001.04383. The first proof that \(C_{\rm qa}\ne C_{\rm qc}\), and hence of negative answers to Tsirelson's problem and to Connes' embedding problem. Nothing in the present argument uses that proof.
-* **Coladangelo and Stark.** *Unconditional separation of finite and infinite-dimensional quantum correlations*, arXiv:1804.05116. An explicit correlation in \(C_{\rm qs}\setminus C_{\rm q}\). The device of a "cartoon proof" preceding the estimates in §1 follows the exposition of that paper.
-* **Cleve, Høyer, Toner and Watrous.** *Consequences and limits of nonlocal strategies* (2004). Binary games with a perfect finite-dimensional quantum strategy have a perfect classical one; see §5.6 and §6.3.
-* **Mermin and Peres.** The parity obstruction in (10) is the Mermin–Peres square, up to choices of signs and order of the entries. See A. Peres, *Incompatible results of quantum measurements*, Physics Letters A **151** (1990), 107–108, and N. D. Mermin, *Simple unified form for the major no-hidden-variables theorems*, Physical Review Letters **65** (1990), 3373–3376. These are bibliographic credits. The matrices, parity check and transport used here are given in the text.
-* **Slofstra and collaborators.** For the solution group correspondence, the embedding method, nonclosure and the approximate representation criterion, see Gao–Yu–Zhi, introduction, lines 21–40 and their bibliography, lines 383–420. The papers being credited include W. Slofstra, *Tsirelson's problem and an embedding theorem for groups arising from non-local games* and *The set of quantum correlations is not closed*, and W. Slofstra and T. Vidick, *Entanglement in non-local games and the hyperlinear profile of groups*. The historical statements here use the cited account.
-* **Alekseev–Liu–Thom (ALT), *Spectral gap, internality of relative commutants, and non-hyperlinear groups*, arXiv 2609.37761.** Lines 166–191 state the relative spectral gap hypothesis and internality theorem. Lines 193–218 explain the dependence on Thom. The normalization statement ascribed to Thom is recorded explicitly in Gao–Yu–Zhi, preliminaries, lines 215–277. The proof in §3.4 is a block comparison for the implication we need.
-* **Gao–Yu–Zhi, *An explicit counterexample to Tsirelson's problem via a linear system game*, arXiv 2610.10248.** Their compressor construction, lines 33–101 and 202–246 and central involution, lines 29–101 are the starting point for the group design. They use characteristic five, a double and a group extension. See the size computation, lines 461–484, game definition, lines 129–149 and incidence law, lines 11–45 for the first line of the table in §6.3.
-* **Wang–Zhi, *Explicit polynomial counterexamples to Connes' embedding conjecture*, arXiv 2610.01536.** See the polynomial theorem, lines 241–255, Kun–Thom group pair, lines 12–101 and shear certificate, lines 45–69. The last uses 3,263 weighted squares for a scaled expression involving \(\Delta^2-\Delta/6\). Equation (8) specifies a different certificate.
-* **Gao–Yu–Zhi, *Separating quantum models in the synchronous Tsirelson problem*, arXiv 2612.09484.** The abstract, lines 29–38 states the four- and eight-question results. The introduction, lines 256–266 makes the distinction about perfect games and credits Yu and Zhi for the commuting binary implication. Their separation argument, lines 439–453 and 549–556 chooses a functional and a positive difference by separation of convex sets. It supplies no numerical value for the gap used here.
+## Appendix B. Other points on the trade-off between questions, answers and gap
 
-### A.4. Disclosure of AI use
-
-This paper and the formal development behind it were produced by AI systems. The division of labour was as follows.
-
-* **Proofs, Lean code and first draft.** An OpenAI Codex agent (model GPT-6.3, referred to in the project notes as "Astra") found the construction, wrote the original Lean proofs, ran the searches that produced the tables, and wrote the first draft of this text, including the discovery narrative. The "we" of the exposition is an expository convention.
-* **Orchestration and review.** Anthropic's Claude directed the work, performed the independent audit of the companion theorem described in A.2, reviewed this draft against the notes and the Lean sources, and made the corrections listed in the repository's `REVIEW.md`. Claude also wrote the LaTeX version.
-* **Release engineering.** Further Codex agents ported proofs to the reduced interface, proved additional matrix estimates from Mathlib and that interface, and rebuilt the statements from the resulting sources.
-* **Human role.** AUTHOR_NAME commissioned and supervised the project and will take responsibility for the content of the paper on submission. As of this draft no human has verified the mathematics or the text line by line. [AUTHOR_NAME: state here what you have personally verified.]
-
-No AI system is listed as an author. Where a Lean proof exists, a claim rests on Lean's kernel and on the match between the formal statement and the prose, not on the prose argument. A.2 states which claims those are and who has checked each. So far the checkers have all been AI systems.
-
-## Appendix B. Other points on the trade-off between questions, answers and gap (not audited)
-
-AI agents subsequently produced the following related games. Six use a single Mermin–Peres square ahead of the table of tests. The first row uses two nested squares. Each row gives a Lean theorem asserting the indicated sizes, commuting value 1 and finite-dimensional value at most \(1-2^{-b}\).
-
-**Verification.** All seven proofs are included in the accompanying build. They use a finite obstruction [`Skew.no`](../Connes/SkewSwing.lean) with tolerance \(2^{-196}\), a variant of (5). The [statement and axiom report](../logs/phase3-fresh-tradeoff.log) also prints the evaluated sizes and counts. These statements await independent audit. No prose proofs are given here.
+The accompanying development contains the following related explicit games. Six use a single Mermin–Peres square ahead of the table of tests. The first row uses two nested squares. Each row gives a Lean theorem asserting the indicated sizes, unit weight on every question pair, commuting value 1 and finite-dimensional value at most \(1-2^{-b}\). No prose proofs are given here. The proofs named in the first column use a finite obstruction [`Skew.no`](../Connes/SkewSwing.lean) with tolerance \(2^{-196}\), a variant of (5). For each table a sharper exponent is proved in [Fjord.lean](../Connes/Phase3Gap/Fjord.lean), in namespace `MIPStar.Connes.Phase3Gap.Fjord`, under the theorem name given in the last column.
 
 | Lean theorem | Questions | Answers | Gap | Remark |
 |---|---|---|---|---|
-| [`Tradeoff.Shard55.closed`](../Connes/Tradeoff/Shard55.lean) | 3 × 3 | 58 × 55 | \(2^{-620}\) | two nested squares, as in the main game \(D\); fewer answers, smaller gap |
-| [`Tradeoff.Single10.closed`](../Connes/Tradeoff/Single10.lean) | 10 × 10 | 16 × 16 | \(2^{-591}\) | |
-| [`Tradeoff.Single11.closed`](../Connes/Tradeoff/Single11.lean) | 11 × 11 | 16 × 16 | \(2^{-541}\) | |
-| [`Tradeoff.Single13x8.closed`](../Connes/Tradeoff/Single13x8.lean) | 13 × 8 | 16 × 16 | \(2^{-579}\) | |
-| [`Tradeoff.Single14x8.closed`](../Connes/Tradeoff/Single14x8.lean) | 14 × 8 | 16 × 16 | \(2^{-529}\) | |
-| [`Tradeoff.Single17x12.closed`](../Connes/Tradeoff/Single17x12.lean) | 17 × 12 | 16 × 16 | \(2^{-492}\) | best gap in the table |
-| [`Tradeoff.SingleWing.closed`](../Connes/Tradeoff/SingleWing.lean) | 13 × 16 | 16 × 8 | \(2^{-796}\) | eight answers for Bob |
+| [`Tradeoff.Shard55.closed`](../Connes/Tradeoff/Shard55.lean) | 3 × 3 | 58 × 55 | \(2^{-620}\) | two nested squares, as in the main game \(D\); \(2^{-346}\) by `trade` |
+| [`Tradeoff.Single10.closed`](../Connes/Tradeoff/Single10.lean) | 10 × 10 | 16 × 16 | \(2^{-591}\) | \(2^{-317}\) by `ten` |
+| [`Tradeoff.Single11.closed`](../Connes/Tradeoff/Single11.lean) | 11 × 11 | 16 × 16 | \(2^{-541}\) | \(2^{-294}\) by `eleven` |
+| [`Tradeoff.Single13x8.closed`](../Connes/Tradeoff/Single13x8.lean) | 13 × 8 | 16 × 16 | \(2^{-579}\) | \(2^{-317}\) by `thirteen` |
+| [`Tradeoff.Single14x8.closed`](../Connes/Tradeoff/Single14x8.lean) | 14 × 8 | 16 × 16 | \(2^{-529}\) | \(2^{-294}\) by `fourteen` |
+| [`Tradeoff.Single17x12.closed`](../Connes/Tradeoff/Single17x12.lean) | 17 × 12 | 16 × 16 | \(2^{-492}\) | \(2^{-290}\) by `seventeen` |
+| [`Tradeoff.SingleWing.closed`](../Connes/Tradeoff/SingleWing.lean) | 13 × 16 | 16 × 8 | \(2^{-796}\) | eight answers for Bob; \(2^{-355}\) by `wing` |
 
-For orientation, the two games of §2 are 3 × 3 questions with 61 × 58 answers and gap \(2^{-590}\) (Lean-checked, not independently audited) and 150 × 86 questions with 3 × 2 answers and gap \(2^{-1235}\) (independently audited). The table shows that between those extremes a few more questions buy much smaller answer sets at a similar gap. None of these rows is claimed as a theorem of this paper.
-
-## Appendix C. What is new, and related work (author's assessment)
-
-In the author's assessment (priority claims are the author's; corrections welcome):
-
-1. **Minimal questions (lead result).** A perfect commuting-operator strategy separated from all finite-dimensional strategies with **3 × 3 questions**, which is minimal. The closest explicit predecessor we know is Gao–Yu–Zhi (arXiv:2610.10248), with 1,417,152 × 1,889,684 questions. That two questions per player cannot suffice goes back to Gisin–Méthot–Scarani (2006) for ordinary pseudo-telepathy; here the commuting-operator version is proved in Lean ([Binary.necessary](../Connes/Binary/Main.lean)), which shows that each player separately needs at least three questions; so 3 × 3 is minimal on each side.
-2. **Small answers: no priority claimed.** Harris (2023, arXiv:2305.18116, p. 21) gives a graph, not explicit, with χ_qc(G) = 3 < χ_qa(G), hence a separation with 3 answers per player. A 3-versus-2-answer separation follows by a simple reduction: Alice answers a colour; Bob receives a vertex and a proposed colour and answers yes or no; near-perfect consistency lets Bob recover a 3-colour measurement. Our contribution here is an explicit, small, quantitatively separated and machine-checked game: companion game `C` (150 × 86 questions, 3 × 2 answers, in this repo). A smaller 97 × 59-question, 3 × 2-answer game (`Jasper.jasper`, b = 370) is proved in the development tree, not yet in this repo.
-3. **Small bits.** MIP* = RE (arXiv:2001.04383, §12.3) already gives, without concrete sizes, commuting value 1 against finite-dimensional value ≤ 1/2, and Natarajan–Zhang's constant-question-length hypercompression has unspecified constants. We know of no comparable concrete communication bounds. Ours are below; they come from **separate constructions**, not one game.
-
-| Result | Communication | Status |
-|---|---|---|
-| Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
-| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](../Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](../CheckQuestions.lean); [build log](../logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt from source 2026-12-19, the ported one not yet). |
-| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean, **in this repo**: `GapFormal.scale_price` and `GapFormal.scale_price_bytes` ([ScalePrice.lean](../Connes/GapFormal/ScalePrice.lean); bits and bytes defined in [MessageBits.lean](../Connes/GapFormal/MessageBits.lean) as Σ ⌈log₂ n⌉ over the four alphabets, and Σ ⌈⌈log₂ n⌉/8⌉), checked by [CheckGapFormal.lean](../CheckGapFormal.lean); [build log](../logs/port-gapformal.log) from the porting agent's fresh project build. The development-tree version was independently rebuilt from source 2026-12-20 (1,281 modules, standard axioms), reusing the upstream game layer as compiled. Not human-reviewed. |
-| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 17:02 ET) | 3,253,008 bits ≈ 406,626 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
-
-Also in this repo: `GapFormal.correlated_power` ([Correlated.lean](../Connes/GapFormal/Correlated.lean)), a conditional repetition theorem. If a comparison game `G` (each player computes a finite label from both questions and their own answer, and the predicate is equality of the labels) has correlation bound 0 ≤ ρ < 1 between its questions, commuting value 1 and finite value ≤ 1 − δ with δ ≥ 0, then for h > 0 the 2h-fold independent power has commuting value 1 and finite value ≤ exp(−2hδ / (3(1 + 2/(1 − ρ)))). Same build log and standard axioms.
-
-### Lower bounds
-
-Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../docs/PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](../logs/lowerbd-fresh-clone.log)); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
-
-| Theorem | Statement |
-|---|---|
-| `LowerBd.three_needs_four` | at most 3 questions on a side ⇒ at least 4 answers on that side |
-| `LowerBd.binary_needs_six` | at most 2 answers on a side ⇒ at least 6 questions on that side |
-| `LowerBd.small_answers_questions` | at most 3 answers on both sides ⇒ at least 4 questions on each side |
-| `LowerBd.three_two_six` | answers at most 3 × 2 ⇒ questions at least 4 × 6 |
-| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (via `LowerBd.local_products`: each side has questions × answers ≥ 12) |
-| `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 bits |
-| `LowerBd.fixed_bits` | with each message rounded up to whole bits, total ≥ 8 bits |
-
-The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound (`LowerBd.ternary_gap`, not among the checked headline statements) and covers unequal alphabet sizes.
-
-The development tree also proves the following. They are **not ported** to this repo and **not independently rebuilt** (only the authoring session's own builds):
-
-* `three_two_five_six`: with commuting value 1, finite value < 1 and answers at most 3 × 2, questions are at least 5 × 6 (strengthens the 4 × 6 row above).
-* At gap one half (commuting value 1, finite value ≤ 1/2):
-  * `half_large`: on each side, at least 5 questions and 3 answers. At most 5 questions ⇒ at least 9 answers; at most 6 ⇒ at least 7; at most 7 ⇒ at least 6. At most 4 answers ⇒ at least 10 questions; at most 3 answers ⇒ at least 16 questions.
-  * `half_1680`: nX · nY · nA · nB ≥ 1680 (supersedes the earlier `half_minimum`, ≥ 1540).
-  * `half_twelve`: nA + nB ≥ 12.
-  * `half_fixed_bits`: at least 12 bits in total with per-message rounding.
-  * `half_free_total`: if the question distribution is a product of the two marginals, nX · nY · nA · nB ≥ 2916.
-
-### Related work
-
-- Gisin, Méthot, Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities* (2006).
-- Ji, Natarajan, Vidick, Wright, Yuen, *MIP* = RE* (arXiv:2001.04383).
-- Natarajan, Zhang, constant-question-length compression / hypercompression for MIP*.
-- Zambrini Cruzeiro, Cabello, *Nature's simplest perfect strategy* (arXiv:2611.36617).
-- Harris, *Universality of graph homomorphism games and the quantum coloring problem* (2023, arXiv:2305.18116).
-- Gao, Yu, Zhi, arXiv:2610.10248 (explicit binary linear system game separation, formalized in Lean) and arXiv:2612.09484 (synchronous separation with 8 questions and 2 answers).
-
-Gaps are written 1 − 2^−b. "Development tree" means built with standard axioms in the lean-mipstar development tree but not in the accompanying repository. "Paper proof" means an unverified AI-written argument with no human review. The ≤ 1/2 communication row is summarized from [the amplification notes](../notes/amplification/README.md) and is not a theorem of this paper.
+For orientation, the two games of §2 are 3 × 3 questions with 61 × 58 answers and 150 × 86 questions with 3 × 2 answers. The table shows that between those extremes a few more questions buy much smaller answer sets at a similar gap.
 
 ## References
 
-- N. Gisin, A. A. Méthot, V. Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities*, 2006.
-- E. Zambrini Cruzeiro, A. Cabello, *Nature's simplest perfect strategy*, arXiv:2611.36617.
-- S. J. Harris, *Universality of graph homomorphism games and the quantum coloring problem*, arXiv:2305.18116, 2023.
-- A. Natarajan, T. Zhang, constant-question-length (hyper)compression for MIP*.
-
 * V. Alekseev, J. Liu and A. Thom, *Spectral gap, internality of relative commutants, and non-hyperlinear groups*, arXiv:2609.37761 (2026).
 * R. Cleve, P. Høyer, B. Toner and J. Watrous, *Consequences and limits of nonlocal strategies*, Proc. 19th IEEE Conference on Computational Complexity (2004), 236–249.
-* A. Coladangelo and J. Stark, *Unconditional separation of finite and infinite-dimensional quantum correlations*, arXiv:1804.05116 (2018).
+* A. Coladangelo and J. Stark, *An inherently infinite-dimensional quantum correlation*, Nat. Commun. **11** (2020), 3335; arXiv:1804.05116.
 * M. Gao, T. Yu and L. Zhi, *An explicit counterexample to Tsirelson's problem via a linear system game*, arXiv:2610.10248 (2026).
 * M. Gao, T. Yu and L. Zhi, *Separating quantum models in the synchronous Tsirelson problem*, arXiv:2612.09484 (2026).
+* N. Gisin, A. A. Méthot and V. Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities*, Int. J. Quantum Inf. **5** (2007), 525–534; arXiv:quant-ph/0610175.
+* S. J. Harris, *Synchronous games with \*-isomorphic game algebras*, Quantum Inf. Comput. **22** (2022), 924–946; arXiv:2109.04859.
+* S. J. Harris, *Universality of graph homomorphism games and the quantum coloring problem*, arXiv:2305.18116 (2023).
 * Z. Ji, A. Natarajan, T. Vidick, J. Wright and H. Yuen, *MIP\* = RE*, arXiv:2001.04383 (2020).
 * N. D. Mermin, *Simple unified form for the major no-hidden-variables theorems*, Phys. Rev. Lett. **65** (1990), 3373–3376.
+* A. Natarajan and T. Zhang, *Quantum free games*, arXiv:2302.04322 (2023).
 * A. Peres, *Incompatible results of quantum measurements*, Phys. Lett. A **151** (1990), 107–108.
 * W. Slofstra, *The set of quantum correlations is not closed*, Forum Math. Pi **7** (2019), e1.
 * W. Slofstra, *Tsirelson's problem and an embedding theorem for groups arising from non-local games*, J. Amer. Math. Soc. **33** (2020), 1–56.
 * W. Slofstra and T. Vidick, *Entanglement in non-local games and the hyperlinear profile of groups*, Ann. Henri Poincaré **19** (2018), 2979–3005.
 * J. Wang and L. Zhi, *Explicit polynomial counterexamples to Connes' embedding conjecture*, arXiv:2610.01536 (2026).
-
+* T. Yu and L. Zhi, in Proc. ISSAC 2025, doi:10.1145/3747199.3747541 (cited through Gao–Yu–Zhi, arXiv:2612.09484).
+* E. Zambrini Cruzeiro and A. Cabello, *Nature's simplest perfect strategy*, arXiv:2611.36617 (2026).

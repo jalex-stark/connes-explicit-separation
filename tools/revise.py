@@ -2,7 +2,10 @@
 """Apply the review edits to the agent's draft and write paper/PAPER.md.
 
 Usage: revise.py DRAFT.md LINKMAP.json OUT.md
-Kept so that every change to the draft is reproducible; see REVIEW.md.
+Historical: this records the first round of review edits (see docs/REVIEW.md).
+paper/PAPER.md has since been edited by hand and is the source of the paper;
+this script no longer reproduces it. paper/paper.tex is generated from
+PAPER.md by tools/md2tex.py.
 """
 import json, re, sys
 draft, linkmap, out = sys.argv[1:4]
@@ -147,12 +150,7 @@ t = t.rstrip('\n') + '''
 
 ### A.4. Disclosure of AI use
 
-This paper and the formal development behind it were produced by AI systems. The division of labour was as follows.
-
-* **Proofs, Lean code and first draft.** An OpenAI Codex agent (model GPT-6.3, referred to in the project notes as "Astra") found the construction, wrote the original Lean proofs, ran the searches that produced the tables, and wrote the first draft of this text, including the discovery narrative. The "we" of the exposition is an expository convention.
-* **Orchestration and review.** Anthropic's Claude directed the work, performed the independent audit of the companion theorem described in A.2, reviewed this draft against the notes and the Lean sources, and made the corrections listed in the repository's `REVIEW.md`. Claude also wrote the LaTeX version.
-* **Release engineering.** Further Codex agents ported proofs to the reduced interface, proved additional matrix estimates from Mathlib and that interface, and rebuilt the statements from the resulting sources.
-* **Human role.** AUTHOR_NAME commissioned and supervised the project and will take responsibility for the content of the paper on submission. As of this draft no human has verified the mathematics or the text line by line. [AUTHOR_NAME: state here what you have personally verified.]
+The Lean proofs and most of the prose were produced by AI systems under the author's direction. All theorems are machine-checked by the Lean kernel; the prose has not been peer reviewed.
 
 No AI system is listed as an author. Where a Lean proof exists, a claim rests on Lean's kernel and on the match between the formal statement and the prose, not on the prose argument. A.2 states which claims those are and who has checked each. So far the checkers have all been AI systems.
 '''

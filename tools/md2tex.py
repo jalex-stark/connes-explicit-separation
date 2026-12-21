@@ -12,8 +12,10 @@ L = open(src).read().split('\n')
 
 UNI = {'→': r'\ensuremath{\to}', '−': r'\ensuremath{-}', '×': r'\ensuremath{\times}',
        '·': r'\ensuremath{\cdot}', '§': r'\S{}', '–': '--', '—': '---', '“': '``', '”': "''",
-       '’': "'", '‘': '`', 'ø': r'\o{}', 'é': r"\'e", '…': r'\dots{}'}
-ASCII = {'↑': '^', '│': '|', '─': '-', '└': '+', '┘': '+', '↕': '|', '→': '>', '←': '<', '·': '.', '−': '-', '–': '-'}
+       '’': "'", '‘': '`', 'ø': r'\o{}', 'é': r"\'e", '…': r'\dots{}',
+       '≤': r'\ensuremath{\le}', '≥': r'\ensuremath{\ge}'}
+ASCII = {'∃': 'exists', '∀': 'forall', '∧': '/\\', '≤': '<=',
+         '↑': '^', '│': '|', '─': '-', '└': '+', '┘': '+', '↕': '|', '→': '>', '←': '<', '·': '.', '−': '-', '–': '-'}
 
 def uni(s):
     for k, v in UNI.items():
@@ -178,9 +180,10 @@ while i < len(L):
         out.append(''); i += 1; continue
     if not state['made_title'] and title and st.startswith('*') and st.endswith('*') and not st.startswith('**'):
         subtitle = st.strip('*'); i += 1; continue
-    if not state['made_title'] and st.startswith('AUTHOR_NAME'):
+    if not state['made_title'] and subtitle and st and not st.startswith(('>', '#', '*', '|')):
+        # The first plain line after the subtitle is the author line.
         out.append(r'\title{%s\\[4pt]\large %s}' % (inline(title), inline(subtitle)))
-        out.append(r'\author{AUTHOR\_NAME\thanks{AUTHOR\_AFFILIATION. \texttt{AUTHOR\_EMAIL}. See Appendix A.4 for the disclosure of AI use.}}')
+        out.append(r'\author{%s\thanks{See the section on verification status and provenance for how this paper was produced.}}' % inline(st))
         out.append(r'\date{Draft of \today}' + '\n' + r'\maketitle' + '\n')
         state['made_title'] = True; i += 1; continue
     if st.startswith('> '):
