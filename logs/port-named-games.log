@@ -1,4 +1,4 @@
-[heavy] job 1221-097a started (22 GB, 8 cores)
+[build] started (22 GB, 8 cores)
 Mon Dec 21 18:40:41 UTC 2026
 Branch phase3/linden based on 13c4e3e5f51b6cb69cd14af14cc7091ee26c6c63
 Fresh worktree, no local build products. Only the manifest dependencies were cached.
@@ -2397,4 +2397,4 @@ Deprecated holds 1671 modules; 9 modules outside it are imported only from there
 Included modules 2300 Connes 2172, LeanMipstar 12, GaoYuZhi 101, Support 15
 The only direct import from the port into the game library is GaoYuZhi.Interface.
 Mon Dec 21 19:35:59 UTC 2026
-[heavy] job 1221-097a done: exit 0, peak memory 14.2 GB of 22 GB declared, 3.7 cores on average of 8, 55m17s. Averaged 3.7 cores of 8 declared; declare about 10 next time.
+[build] done: exit 0, peak memory 14.2 GB, 55m17s
