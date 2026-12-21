@@ -1,0 +1,419 @@
+Six check files, double_check.py and check_tree.py on the same tree as postmove-build.log. 2026-12-21.
+
+[heavy] job 1221-1e72 started (8 GB, 1 cores)
+=== lake env lean -j1 -s 65536 Check.lean
+'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.sizes' depends on axioms: [propext, Quot.sound]
+'MIPStar.Connes.Double.First.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Double.First.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Hinge.Flux.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Binary.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Clip57.separation : MIPStar.Connes.Clip57.game.coValue = 1 ∧
+  MIPStar.Connes.Clip57.game.qValue ≤ 1 - (1 / 2) ^ 1235 ∧ MIPStar.Connes.Clip57.game.qValue < 1
+MIPStar.Connes.Double.First.closed : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 590
+Connes.Double.First.uniform : ∀ (x y : Connes.Square.J), Connes.Double.First.small.toGame.w x y = 1
+Connes.Hinge.Flux.no : ¬Connes.Crown.Witness (Connes.Crown.tiny 206)
+Connes.Binary.necessary : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 3 ≤ C.nX ∧ 3 ≤ C.nY ∧ 2 ≤ C.nA ∧ 2 ≤ C.nB ∧ (3 ≤ C.nA ∨ 3 ≤ C.nB)
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+def MIPStar.CGame.IsValid : CGame → Prop :=
+fun C => 0 < C.toGame.total ∧ 0 < C.nA ∧ 0 < C.nB
+def MIPStar.CGame.toGame : (C : CGame) → Game (Fin C.nX) (Fin C.nY) (Fin C.nA) (Fin C.nB) :=
+fun C => { w := fun x y => ↑(C.weight ↑x ↑y), w_nonneg := ⋯, V := fun x y a b => decide ((↑x, ↑y, ↑a, ↑b) ∈ C.wins) }
+def MIPStar.Game.μ.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} → {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → Game X Y A B → X → Y → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] G x y => G.w x y / G.total
+def MIPStar.Game.winProb.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → Corr X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G p =>
+  ∑ x, ∑ y, G.μ x y * ∑ a, ∑ b, if G.V x y a b = true then p x y a b else 0
+def MIPStar.CGame.qValue : CGame → ℝ :=
+fun C => C.toGame.qValue
+def MIPStar.CGame.coValue : CGame → ℝ :=
+fun C => C.toGame.coValue
+def MIPStar.Game.qValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ ιA ιB x x_1 x_2 x_3 S, G.winProb S.corr = v}
+def MIPStar.Game.coValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ S, G.winProb S.corr = v}
+Connes.Clip57.game : CGame
+(150, 86, 3, 2)
+(424, 424, 1546)
+true
+Connes.Double.First.small : CGame
+(3, 3, 61, 58)
+(9, 9, 6735)
+true
+[(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 1), (1, 1, 1), (1, 2, 1), (2, 0, 1), (2, 1, 1), (2, 2, 1)]
+Game D matches data/double_table.txt byte for byte.
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckTradeoff.lean
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+structure MIPStar.Connes.Tradeoff.Single.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.Single.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.Single.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.Single.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.Single.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.Single.Result.nB : G.nB = 16
+  MIPStar.Connes.Tradeoff.Single.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.Single.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.Single.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.Single.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.Single.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 16) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : Single.Result G QA QB b
+structure MIPStar.Connes.Tradeoff.SingleRect.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nB : G.nB = 8
+  MIPStar.Connes.Tradeoff.SingleRect.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.SingleRect.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.SingleRect.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 8) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : SingleRect.Result G QA QB b
+def MIPStar.Connes.Crown.tiny : ℕ → ℝ :=
+fun n => (1 / 2) ^ n
+Skew.no : ¬Crown.Witness (Crown.tiny 196)
+'MIPStar.Connes.Skew.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shard55.closed : Duo.Result Shard55.small 58 55 620
+'MIPStar.Connes.Tradeoff.Shard55.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single10.closed : Single.Result Single10.game 10 10 591
+'MIPStar.Connes.Tradeoff.Single10.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single11.closed : Single.Result Single11.game 11 11 541
+'MIPStar.Connes.Tradeoff.Single11.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single13x8.closed : Single.Result Single13x8.game 13 8 579
+'MIPStar.Connes.Tradeoff.Single13x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single14x8.closed : Single.Result Single14x8.game 14 8 529
+'MIPStar.Connes.Tradeoff.Single14x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single17x12.closed : Single.Result Single17x12.game 17 12 492
+'MIPStar.Connes.Tradeoff.Single17x12.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWing.closed : SingleRect.Result SingleWing.game 13 16 796
+'MIPStar.Connes.Tradeoff.SingleWing.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+((3, 3, 58, 55), 9, 9, 6163, true)
+((10, 10, 16, 16), 100, 100, 11632, true)
+((11, 11, 16, 16), 121, 121, 14264, true)
+((13, 8, 16, 16), 104, 104, 12080, true)
+((14, 8, 16, 16), 112, 112, 13064, true)
+((17, 12, 16, 16), 204, 204, 24368, true)
+((13, 16, 16, 8), 208, 208, 12786, true)
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckFrontier.lean
+'MIPStar.Connes.Phase3Gap.Fjord.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.wing' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Phase3Gap.Fjord.paper : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 302
+MIPStar.Connes.Phase3Gap.Fjord.trade : MIPStar.Connes.Duo.Result MIPStar.Connes.Tradeoff.Shard55.small 58 55 346
+MIPStar.Connes.Phase3Gap.Fjord.ten : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single10.game 10 10
+  317
+MIPStar.Connes.Phase3Gap.Fjord.eleven : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single11.game 11
+  11 294
+MIPStar.Connes.Phase3Gap.Fjord.thirteen : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single13x8.game
+  13 8 317
+MIPStar.Connes.Phase3Gap.Fjord.fourteen : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single14x8.game
+  14 8 294
+MIPStar.Connes.Phase3Gap.Fjord.seventeen : MIPStar.Connes.Tradeoff.Single.Result
+  MIPStar.Connes.Tradeoff.Single17x12.game 17 12 290
+MIPStar.Connes.Phase3Gap.Fjord.wing : MIPStar.Connes.Tradeoff.SingleRect.Result MIPStar.Connes.Tradeoff.SingleWing.game
+  13 16 355
+def MIPStar.Connes.Duo.Result : MIPStar.CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : MIPStar.CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+structure MIPStar.Connes.Tradeoff.Single.Result (G : MIPStar.CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.Single.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.Single.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.Single.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.Single.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.Single.Result.nB : G.nB = 16
+  MIPStar.Connes.Tradeoff.Single.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.Single.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.Single.Result.q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Tradeoff.Single.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.Single.Result.mk {G : MIPStar.CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 16) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : G.qValue < 1) :
+    MIPStar.Connes.Tradeoff.Single.Result G QA QB b
+structure MIPStar.Connes.Tradeoff.SingleRect.Result (G : MIPStar.CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nB : G.nB = 8
+  MIPStar.Connes.Tradeoff.SingleRect.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.SingleRect.Result.q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Tradeoff.SingleRect.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.mk {G : MIPStar.CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 8) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : G.qValue < 1) :
+    MIPStar.Connes.Tradeoff.SingleRect.Result G QA QB b
+Matched First.txt, G First 3 3 61 58, 9 weights and 6735 wins.
+Matched Shard55.txt, G Shard55 3 3 58 55, 9 weights and 6163 wins.
+Matched Single10.txt, G Single10 10 10 16 16, 100 weights and 11632 wins.
+Matched Single11.txt, G Single11 11 11 16 16, 121 weights and 14264 wins.
+Matched Single13x8.txt, G Single13x8 13 8 16 16, 104 weights and 12080 wins.
+Matched Single14x8.txt, G Single14x8 14 8 16 16, 112 weights and 13064 wins.
+Matched Single17x12.txt, G Single17x12 17 12 16 16, 204 weights and 24368 wins.
+Matched SingleWing.txt, G SingleWing 13 16 16 8, 208 weights and 12786 wins.
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckLowerBd.lean
+LowerBd.three_needs_four : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)
+LowerBd.binary_needs_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nA ≤ 2 → 6 ≤ C.nX) ∧ (C.nB ≤ 2 → 6 ≤ C.nY)
+LowerBd.three_two_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 2 → 4 ≤ C.nX ∧ 6 ≤ C.nY
+LowerBd.small_answers_questions : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 3 → 4 ≤ C.nX ∧ 4 ≤ C.nY
+LowerBd.total_size : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → 144 ≤ C.nX * C.nY * C.nA * C.nB
+LowerBd.total_bits : ∀ (C : CGame),
+  C.coValue = 1 →
+    C.qValue < 1 → Real.logb 2 144 ≤ Real.logb 2 ↑C.nX + Real.logb 2 ↑C.nY + Real.logb 2 ↑C.nA + Real.logb 2 ↑C.nB
+LowerBd.fixed_bits : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 8 ≤ Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+'MIPStar.LowerBd.three_needs_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.binary_needs_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.three_two_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.small_answers_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckQuestions.lean
+MIPStar.GapFormal.questions31 : ∃ C,
+  C.nX = 2 ^ 31 ∧
+    C.nY = 2 ^ 31 ∧ (∀ (x : Fin C.nX) (y : Fin C.nY), C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495 / 1000
+'MIPStar.GapFormal.questions31' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckGapFormal.lean
+MIPStar.GapFormal.scale_price : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧ C.nA ≤ 2 ^ 1268503 ∧ C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612
+MIPStar.GapFormal.scale_price_bytes : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧
+            C.nA ≤ 2 ^ 1268503 ∧
+              C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+@MIPStar.GapFormal.correlated_power : ∀ {X Y A B : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A]
+  [inst_3 : Fintype B] [Nonempty A] [Nonempty B] (G : MIPStar.Game X Y A B) {ρ δ : ℝ} {h : ℕ},
+  MIPStar.GapFormal.Comparison G →
+    MIPStar.GapFormal.Correlation G ρ →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            G.qValue ≤ 1 - δ →
+              G.coValue = 1 →
+                0 < h →
+                  (G.pow (2 * h)).coValue = 1 ∧
+                    (G.pow (2 * h)).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+def MIPStar.GapFormal.messageBits : MIPStar.CGame → ℕ :=
+fun C => Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+def MIPStar.GapFormal.messageBytes : MIPStar.CGame → ℕ :=
+fun C => (Nat.clog 2 C.nX + 7) / 8 + (Nat.clog 2 C.nY + 7) / 8 + (Nat.clog 2 C.nA + 7) / 8 + (Nat.clog 2 C.nB + 7) / 8
+def MIPStar.GapFormal.Comparison : {X Y A B : Type} → MIPStar.Game X Y A B → Prop :=
+fun {X Y A B} G => ∃ C x f g, ∀ (x : X) (y : Y) (a : A) (b : B), G.V x y a b = Bool.true ↔ f x y a = g x y b
+def MIPStar.GapFormal.avg : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → (X → Y → ℝ) → ℝ :=
+fun {X Y A B} [Fintype X] [Fintype Y] G v => ∑ x, ∑ y, G.μ x y * v x y
+def MIPStar.GapFormal.Correlation : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → ℝ → Prop :=
+fun {X Y A B} [Fintype X] [Fintype Y] G ρ =>
+  ∀ (f : X → ℝ) (g : Y → ℝ),
+    (MIPStar.GapFormal.avg G fun x x_1 => f x) = 0 →
+      (MIPStar.GapFormal.avg G fun x y => g y) = 0 →
+        |MIPStar.GapFormal.avg G fun x y => f x * g y| ≤
+          ρ * √(MIPStar.GapFormal.avg G fun x x_1 => f x ^ 2) * √(MIPStar.GapFormal.avg G fun x y => g y ^ 2)
+def MIPStar.Game.pow.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → MIPStar.Game X Y A B → (n : ℕ) → MIPStar.Game (Fin n → X) (Fin n → Y) (Fin n → A) (Fin n → B) :=
+fun {X} {Y} {A} {B} G n =>
+  { w := fun x y => ∏ i, G.w (x i) (y i), w_nonneg := ⋯,
+    V := fun x y a b => Decidable.decide (∀ (i : Fin n), G.V (x i) (y i) (a i) (b i) = Bool.true) }
+MIPStar.GapFormal.scale_price_trials : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    have C := s.packet 4048 2060302 1268503;
+    (G.pow 4048).qValue ≤ 4992542905 / 9998852543 ∧
+      C.coValue = 1 ∧
+        C.qValue ≤ 4992542905 / 9998852543 + 4 * Real.exp (-(87 / 10)) ∧
+          C.qValue < 499978 / 1000000 ∧
+            C.qValue < 1 / 2 ∧
+              C.nX ≤ 2 ^ 2060303 ∧
+                C.nY ≤ 2 ^ 2060303 ∧
+                  C.nA ≤ 2 ^ 1268503 ∧
+                    C.nB ≤ 2 ^ 1268503 ∧
+                      MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+MIPStar.GapFormal.scale_price_flagged : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    let C := s.packet 4048 2060302 1268503;
+    C.coValue = 1 ∧
+      C.qValue < 499978 / 1000000 ∧
+        C.qValue < 1 / 2 ∧
+          MIPStar.GapFormal.messageBits C ≤ 6657612 ∧
+            MIPStar.GapFormal.messageBytes C ≤ 832202 ∧
+              C.nX = C.nY ∧
+                C.nX ≤ 2 ^ 2060302 + 1 ∧
+                  C.nA = 2 ^ 1268503 ∧
+                    C.nB = 2 ^ 1268503 ∧
+                      ∃ E,
+                        E ((Fintype.equivFin (c.Packet 4048 2060302)) Option.none) = (Bool.true, fun x => Bool.false) ∧
+                          ∀ (x_2 : Fin 4048 → X),
+                            (E ((Fintype.equivFin (c.Packet 4048 2060302)) (c.send 2060302 x_2))).1 = Bool.true ↔
+                              2060302 < ∑ i, MIPStar.GapFormal.ScalePrice.widths.ask (c.kind (x_2 i))
+MIPStar.GapFormal.messageBits_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBits C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin x → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin y → Bool) ∧ Nonempty (Fin C.nA ↪ Fin a → Bool) ∧ Nonempty (Fin C.nB ↪ Fin b → Bool)
+MIPStar.GapFormal.messageBytes_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBytes C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin (8 * x) → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin (8 * y) → Bool) ∧
+            Nonempty (Fin C.nA ↪ Fin (8 * a) → Bool) ∧ Nonempty (Fin C.nB ↪ Fin (8 * b) → Bool)
+@MIPStar.GapFormal.correlated_product : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type}
+  [inst : (i : Fin (2 * h)) → Fintype (X i)] [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)]
+  [inst_2 : (i : Fin (2 * h)) → Fintype (A i)] [inst_3 : (i : Fin (2 * h)) → Fintype (B i)]
+  [∀ (i : Fin (2 * h)), Nonempty (A i)] [∀ (i : Fin (2 * h)), Nonempty (B i)]
+  (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {ρ δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Correlation (G i) ρ) →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+              (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+                0 < h →
+                  (MIPStar.GapFormal.Independent.game G).coValue = 1 ∧
+                    (MIPStar.GapFormal.Independent.game G).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+@MIPStar.GapFormal.product_code : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type} [inst : (i : Fin (2 * h)) → Fintype (X i)]
+  [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)] [inst_2 : (i : Fin (2 * h)) → Fintype (A i)]
+  [inst_3 : (i : Fin (2 * h)) → Fintype (B i)] [∀ (i : Fin (2 * h)), Nonempty (A i)]
+  [∀ (i : Fin (2 * h)), Nonempty (B i)] (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    0 ≤ δ →
+      (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+        (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+          0 < h →
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).coValue = 1 ∧
+              (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).qValue ≤
+                Real.exp (-(2 * ↑h * δ / 30))
+MIPStar.GapFormal.ticket_product_start : (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game
+        (2 ^ 281)).coValue =
+    1 ∧
+  (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game (2 ^ 281)).qValue ≤ 1 / 80
+@MIPStar.GapFormal.product_code_sharp : ∀ {X Y A B : Fin 15000 → Type} [inst : (i : Fin 15000) → Fintype (X i)]
+  [inst_1 : (i : Fin 15000) → Fintype (Y i)] [inst_2 : (i : Fin 15000) → Fintype (A i)]
+  [inst_3 : (i : Fin 15000) → Fintype (B i)] [∀ (i : Fin 15000), Nonempty (A i)] [∀ (i : Fin 15000), Nonempty (B i)]
+  (G : (i : Fin 15000) → MIPStar.Game (X i) (Y i) (A i) (B i)),
+  (∀ (i : Fin 15000), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin 15000), (G i).qValue ≤ 1 - 79 / 80 / 1024) →
+      (∀ (i : Fin 15000), (G i).coValue = 1) →
+        (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).coValue = 1 ∧
+          (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue ≤
+              Real.exp (-(704 / 1000)) ∧
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue < 1 / 2
+'MIPStar.GapFormal.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBytes_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit 0
+=== python3 -B data/double_check.py
+0 0 770
+0 1 733
+0 2 746
+1 0 729
+1 1 773
+1 2 741
+2 0 740
+2 1 750
+2 2 753
+6735 exact wins on 31842 entries
+0984df7b0dbae398576e4ea7f5f4bfaaf98c06100f53bd5ba2d37ecf33178e47
+=== exit 0
+=== python3 -B tools/analysis/check_tree.py --logs logs
+Connes.Clip57 imports 544 local modules including itself
+Connes.DoubleGames imports 985 local modules including itself
+Connes.Tradeoff.Shard55 imports 1105 local modules including itself
+Connes.Tradeoff.Single10 imports 1095 local modules including itself
+Connes.Tradeoff.Single11 imports 1064 local modules including itself
+Connes.Tradeoff.Single13x8 imports 1094 local modules including itself
+Connes.Tradeoff.Single14x8 imports 1064 local modules including itself
+Connes.Tradeoff.Single17x12 imports 1072 local modules including itself
+Connes.Tradeoff.SingleWing imports 1138 local modules including itself
+Connes.Phase3Gap.Fjord imports 1830 local modules including itself
+Connes.LowerBd.Bits imports 7 local modules including itself
+Connes.GapFormal.Questions imports 1631 local modules including itself
+Connes.GapFormal.Headlines imports 1867 local modules including itself
+Deprecated holds 1671 modules; 9 modules outside it are imported only from there
+Included modules 2298 Connes 2170, LeanMipstar 12, GaoYuZhi 101, Support 15
+The only direct import from the port into the game library is GaoYuZhi.Interface.
+All 24 axiom reports, both endpoints and seven Appendix B table reports checked.
+=== exit 0
+[heavy] job 1221-1e72 done: exit 0, peak memory 0.9 GB of 8 GB declared, 0.9 cores on average of 1, 3m40s. Peak was under half of what was declared; declare about 1 GB next time.

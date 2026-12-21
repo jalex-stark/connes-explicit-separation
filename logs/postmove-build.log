@@ -1,0 +1,356 @@
+Incremental `LEAN_NUM_THREADS=8 lake build` of the default target on the tree after the move of the
+non-headline games to Deprecated (revision e21eadf plus the comment-only change to the docstring of
+questions31 in Connes/GapFormal/Questions.lean). All other modules were already built from this
+tree by the full build of the cleanup step; Lake replays their saved messages below.
+date 2026-12-21
+
+⚠ [8030/10324] Replayed GaoYuZhi.MatrixKit.Markov
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:112:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.lazyHilbertAverage_nonneg`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:210:79: unused variable `hT1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8043/10324] Replayed GaoYuZhi.MatrixKit.Spectral
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:411:60: unused variable `hX`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:882:5: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8044/10324] Replayed GaoYuZhi.MatrixKit.Polar
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:35:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_isHermitian`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:39:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_sub`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:43:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrix_fromBlocks_diagonal_nonneg`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_fromBlocks_sq`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:76:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_nonneg`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:82:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_mul_self`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:208:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectPolar_mul_support`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:290:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_of_initial_projection`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:310:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_unitary_right_intertwine`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:511:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjection_compression_gram`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:525:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_ge_gram_of_gram_le_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:44: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, m̵u̵l̵_̵o̵n̵e̵,̵ ̵Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:53: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, mul_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8048/10324] Replayed GaoYuZhi.MatrixProjectionImprovementStep
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:72: This simp argument is unused:
+  rectHSNorm
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, r̵e̵c̵t̵H̵S̵N̵o̵r̵m̵,̵ ̵matrixTraceReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:84: This simp argument is unused:
+  matrixTraceReal
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, rectHSNorm,̵ ̵m̵a̵t̵r̵i̵x̵T̵r̵a̵c̵e̵R̵e̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8095/10324] Replayed GaoYuZhi.MatrixKit.BimoduleUnits
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/BimoduleUnits.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.symmetric_eigenbasis_norm_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8348/10324] Replayed Connes.Remedy.Median
+warning: Connes/Remedy/Median.lean:20:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Remedy.median`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8372/10324] Replayed Connes.Twins.Product
+warning: Connes/Twins/Product.lean:38:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Twins.hs_right`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8609/10324] Replayed LeanMipstar.Game.Basic
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8636/10324] Replayed LeanMipstar.QInfo.Helstrom
+warning: LeanMipstar/QInfo/Helstrom.lean:31:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+⚠ [8977/10324] Replayed Connes.MuxBlocks
+warning: Connes/MuxBlocks.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.Family.conj`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxBlocks.lean:98:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.compress_rotation`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8978/10324] Replayed Connes.MuxNaimark
+warning: Connes/MuxNaimark.lean:22:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.J_iso`:
+  [DecidableEq α]
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxNaimark.lean:25:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.stack`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8980/10324] Replayed Connes.MuxMain
+warning: Connes/MuxMain.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.gram`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8986/10324] Replayed Connes.EnergyPick
+warning: Connes/EnergyPick.lean:34:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8987/10324] Replayed Connes.FocusBits
+warning: Connes/FocusBits.lean:46:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9346/10324] Replayed Connes.Phase3Gap.Layer
+warning: Connes/Phase3Gap/Layer.lean:118:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Gap.Errors.preimage`:
+  [DecidableEq A]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9593/10324] Replayed Connes.Phase3Obstruction.Heat31
+warning: Connes/Phase3Obstruction/Heat31.lean:21:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.ninePairing`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9741/10324] Replayed LeanMipstar.ParRep.Pow
+warning: LeanMipstar/ParRep/Pow.lean:37:41: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [10008/10324] Replayed Connes.Phase3Obstruction.CreditEntries
+warning: Connes/Phase3Obstruction/CreditEntries.lean:23:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Credit.ordPos`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10025/10324] Replayed Connes.Phase3Obstruction.BriskInvoice
+warning: Connes/Phase3Obstruction/BriskInvoice.lean:19:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Brisk.sumEq`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10030/10324] Replayed Connes.Phase3Obstruction.FarePrice
+warning: Connes/Phase3Obstruction/FarePrice.lean:36:15: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [10038/10324] Replayed Connes.Phase3Obstruction.FareInvoice
+warning: Connes/Phase3Obstruction/FareInvoice.lean:14:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10054/10324] Replayed Connes.Phase3Obstruction.TangentSum
+warning: Connes/Phase3Obstruction/TangentSum.lean:19:5: unused variable `hv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [10066/10324] Replayed Connes.Phase3Obstruction.FareTravel
+warning: Connes/Phase3Obstruction/FareTravel.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.powers`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [10136/10324] Replayed Connes.Phase3Gap.ChiselScale
+warning: Connes/Phase3Gap/ChiselScale.lean:40:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [10198/10324] Replayed Connes.Phase3Obstruction.DawnSum
+warning: Connes/Phase3Obstruction/DawnSum.lean:19:5: unused variable `np`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [10322/10324] Built Connes.GapFormal.Questions (33s)
+ℹ [10323/10324] Built Connes.GapFormal.Headlines (36s)
+info: Connes/GapFormal/Headlines.lean:86:0: 'MIPStar.GapFormal.correlated_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:87:0: 'MIPStar.GapFormal.questions31' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:88:0: 'MIPStar.GapFormal.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:89:0: 'MIPStar.GapFormal.scale_price_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:90:0: 'MIPStar.GapFormal.scale_price_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:91:0: 'MIPStar.GapFormal.scale_price_flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:92:0: 'MIPStar.GapFormal.messageBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:93:0: 'MIPStar.GapFormal.messageBytes_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:94:0: 'MIPStar.GapFormal.correlated_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:95:0: 'MIPStar.GapFormal.product_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:96:0: 'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Connes/GapFormal/Headlines.lean:97:0: 'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (10324 jobs).
+EXIT 0
