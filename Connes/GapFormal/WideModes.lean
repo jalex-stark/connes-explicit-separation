@@ -96,113 +96,12 @@ lemma mixed_cov (u : V F → ℝ) (g : Lines F → ℝ) :
   simp only [f,mul_comm (g _)] at z
   linarith only [z,i]
 
-/-- Extend the raw incidence bound to vector profiles (sec:directions). -/
-theorem coarse (u : V F → B → ℝ) (g : Lines F → B → ℝ) :
-    2*((Lns).E (fun w => (Par).E fun t => Grove.Decode.inner (u (run w t)) (g w)) -
-      Grove.Decode.inner (meanV (Pts) u) (meanV (Lns) g)) ≤
-    radius * (fluct (Pts) u + fluct (Lns) g) := by
-  have k := sum_le_sum (s:=univ) fun i _ =>
-    mixed_cov q (fun x => u x i) (fun w => g w i)
-  simp only [Moving.variance,← Finset.mul_sum,sum_sub_distrib,sum_add_distrib] at k
-  simp only [Grove.Decode.inner,fluct,meanV,mass,Draw.sum]
-  exact k
-
 end
-
-/-! Fine covariance and total variation for the rank profiles (sec:directions). -/
-section
 
 /-- Weight in the within-line covariance estimate for raw reports. -/
 def slack : ℝ := 7/100
 /-- The raw covariance weight is positive. -/
 lemma slack_ok : 0 < slack := by norm_num [slack]
-/-- Separate one scalar cross term with the chosen quadratic weights. -/
-lemma young_one (x y z u : ℝ) :
-    2*(x*y-x*z) ≤ 2*(u*y-u*z) + slack*(x-u)^2 + slack⁻¹*(y-z)^2 := by
-  apply le_of_mul_le_mul_left _ slack_ok
-  rw [mul_add,← mul_assoc slack slack⁻¹,mul_inv_cancel₀ slack_ok.ne']
-  linarith only [sq_nonneg (slack*(x-u)-(y-z))]
-
-/-- Sum the weighted estimate over all profile components. -/
-lemma young_sum (x y z u : A → ℝ) :
-    2*(Grove.Decode.inner x y-Grove.Decode.inner x z) ≤
-      2*(Grove.Decode.inner u y-Grove.Decode.inner u z) +
-      slack*Grove.Decode.dist x u + slack⁻¹*Grove.Decode.dist y z := by
-  have k := sum_le_sum (s:=univ) fun i _ => young_one (x i) (y i) (z i) (u i)
-  simp only [sum_add_distrib,← Finset.mul_sum,sum_sub_distrib] at k
-  exact k
-
-/-- Control the inner product change on one line by both variances. -/
-theorem fine_line (p : Draw B) (x y : B → A → ℝ) (u : A → ℝ) :
-    2*(p.E (fun i => Grove.Decode.inner (x i) (y i)) -
-      p.E (fun i => Grove.Decode.inner (x i) (meanV p y))) ≤
-      slack*p.E (fun i => Grove.Decode.dist (x i) u) + slack⁻¹*fluct p y := by
-  have k := p.mono fun i => young_sum (x i) (y i) (meanV p y) u
-  rw [p.scale,p.sub,p.add,p.add,p.scale,p.sub,inner_avg,p.const,sub_self,mul_zero,
-    zero_add,p.scale,p.scale,avg_dist] at k
-  exact k
-
-variable (u : V F → B → ℝ) (p : Lines F → F → B → ℝ)
-
-/-- Mean profile along a raw line. -/
-def groupMean (w : Lines F) := meanV (Par) (p w)
-/-- Mean pairing of point and observed profiles. -/
-def jointMean := (Lns).E fun w => (Par).E fun t => Grove.Decode.inner (u (run w t)) (p w t)
-/-- Mean of the line profiles. -/
-def overall := meanV (Lns) (groupMean p)
-/-- Covariance of point and observed profiles. -/
-def cov := jointMean u p - Grove.Decode.inner (meanV (Pts) u) (overall p)
-/-- Sum of the point and line profile fluctuations. -/
-def totalVar := fluct (Pts) u + fluct (Lns) (groupMean p)
-/-- Mean within-line fluctuation. -/
-def internalVar := (Lns).E fun w => fluct (Par) (p w)
-
-/-- Bound the part of the covariance due to within-line changes. -/
-lemma fine :
-    2*(jointMean u p - (Lns).E fun w =>
-        (Par).E fun t => Grove.Decode.inner (u (run w t)) (groupMean p w)) ≤
-    slack*fluct (Pts) u + slack⁻¹*internalVar p := by
-  have k := (Lns).mono fun w => fine_line (Par) (fun t => u (run w t)) (p w) (meanV (Pts) u)
-  rw [Draw.scale,Draw.sub,Draw.add,Draw.scale,Draw.scale,
-    points (F:=F) (fun x => Grove.Decode.dist (u x) (meanV (Pts) u)),avg_dist] at k
-  exact k
-
-/-- Combine the two covariance contributions at the raw incidence rates. -/
-theorem cov_upper (q : Fintype.card F = 2^18) :
-    2*cov u p ≤ (radius+slack)*totalVar u p + slack⁻¹*internalVar p := by
-  have k := fine u p
-  have h := coarse q u (groupMean p)
-  have i := mul_nonneg slack_ok.le (fluct_pos (Lns) (groupMean p))
-  unfold cov totalVar overall
-  linarith only [k,h,i]
-
-/-- Mean squared distance of the incident profiles. -/
-def jointDist := (Lns).E fun w => (Par).E fun t => Grove.Decode.dist (u (run w t)) (p w t)
-/-- Average squared mass of the observed profiles. -/
-def secondMoment := (Lns).E fun w => (Par).E fun t => mass (p w t)
-
-/-- Express mean squared distance using the second moments and pairing. -/
-lemma joint_dist_eq :
-    jointDist u p = (Pts).E (fun x => mass (u x))+secondMoment p-2*jointMean u p := by
-  simp only [jointDist,Grove.Decode.dist_eq,Draw.sub,Draw.add,Draw.scale,
-    points (F:=F) (fun x => mass (u x))]
-  rfl
-
-/-- Averaging over line parameters can only reduce the second moment. -/
-lemma group_mass :
-    (Lns).E (fun w => mass (groupMean p w)) ≤ secondMoment p :=
-  (Lns).mono fun w => avg_mass (Par) (p w)
-
-/-- Use the joint distance to lower bound the covariance. -/
-lemma cov_lower : totalVar u p - 2*cov u p ≤ jointDist u p := by
-  have i := dist_pos (meanV (Pts) u) (overall p)
-  rw [Grove.Decode.dist_eq] at i
-  rw [joint_dist_eq]
-  unfold totalVar fluct cov
-  change _ + (_ - mass (overall p)) - _ ≤ _
-  linarith only [group_mass p,i]
-
-end
 
 /-! Concrete variables for 153 coordinates and 460 letters (sec:directions). -/
 section
@@ -393,7 +292,7 @@ lemma point_joint (x : V F) :
   exact k
 
 /-- The joint pairing covers the mean squared point mass. -/
-lemma joint_ge : (Pts).E (fun x => mass (U ρ x)) ≤ jointMean (U ρ) (P ρ) := by
+lemma joint_ge : (Pts).E (fun x => mass (U ρ x)) ≤ jointMean run (U ρ) (P ρ) := by
   have k := incident fun x w t => Grove.Decode.inner (U ρ x) (P ρ w t)
   exact ((Pts).mono (point_joint ρ)).trans k.le
 
@@ -450,7 +349,7 @@ lemma reverse_dist (f g : A → ℝ) : Grove.Decode.dist f g = Grove.Decode.dist
   rw [Grove.Decode.dist_eq,Grove.Decode.dist_eq,inner_flip,add_comm (mass f)]
 
 /-- The mean distance of incident profiles is bounded by raw directional change. -/
-lemma dist_le : jointDist (U ρ) (P ρ) ≤ change ρ := by
+lemma dist_le : jointDist run (U ρ) (P ρ) ≤ change ρ := by
   have i := incident (fun x w t => Grove.Decode.dist (pointLaw ρ x).w (localLaw ρ w t).w)
   unfold change price nearby
   simp only [reverse_dist (pointLaw ρ _).w] at i
@@ -465,9 +364,10 @@ include q h
 
 /-- Verify the final covariance budget for the raw report law. -/
 theorem cov_paid :
-    2*gamma*cov (U ρ) (P ρ) ≤ 5/100 := by
-  refine cov_price ((cov_lower _ _).trans (dist_le ρ)) h (change_nn ρ) (d_bound ρ q) ?_
-  exact (cov_upper _ _ q).trans (add_le_add le_rfl
+    2*gamma*cov run (U ρ) (P ρ) ≤ 5/100 := by
+  have m : Incidence run := ⟨points (F:=F),mixed_cov q⟩
+  refine cov_price ((cov_lower run m _ _).trans (dist_le ρ)) h (change_nn ρ) (d_bound ρ q) ?_
+  exact (cov_upper run m _ _ slack_ok).trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (internal_le ρ) (inv_nonneg.mpr slack_ok.le)))
 
 end
@@ -520,10 +420,10 @@ variable (ρ : Reports F)
 
 /-- Derive the signed rank inequality from the raw tariff threshold (sec:directions). -/
 theorem rank_ineq (h : tariff ρ ≤ fee) :
-    1-2*fee ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov (U ρ) (P ρ) := by
+    1-2*fee ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov run (U ρ) (P ρ) := by
   rw [tariff_moment] at h
   have i : (Pts).E (fun x => mass (U ρ x)) ≤
-      Grove.Decode.inner (meanV (Pts) (U ρ)) (Z ρ)+cov (U ρ) (P ρ) := by
+      Grove.Decode.inner (meanV (Pts) (U ρ)) (Z ρ)+cov run (U ρ) (P ρ) := by
     rw [cov,Z,add_sub_cancel]
     exact joint_ge ρ
   have k := rank_main h i (rank_cap ρ) (shape_mass _ (z_shape ρ)) (rank_jensen ρ)

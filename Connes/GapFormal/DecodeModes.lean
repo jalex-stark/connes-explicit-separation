@@ -47,21 +47,10 @@ lemma mixed_cov (u : Point F → ℝ) (g : Line F → ℝ) :
   exact (mul_le_mul_of_nonneg_left (le_abs_self _) (by norm_num : (0:ℝ) ≤ 2)).trans
     (k.trans (add_le_add le_rfl i))
 
+end
+
 /-- Total coordinate variance. -/
 def fluct (p : Draw A) (f : A → B → ℝ) := p.E (fun i => mass (f i)) - mass (meanV p f)
-
-/-- Sum the scalar covariance estimates over vector coordinates. -/
-theorem coarse (u : Point F → B → ℝ) (g : Line F → B → ℝ) :
-    2*((Lns).E (fun w => (Par).E fun t => inner (u (run w t)) (g w)) -
-      inner (meanV (Pts) u) (meanV (Lns) g)) ≤
-    radius * (fluct (Pts) u + fluct (Lns) g) := by
-  have k := sum_le_sum (s:=univ) fun i _ =>
-    mixed_cov q (fun x => u x i) (fun w => g w i)
-  simp only [Moving.variance,← Finset.mul_sum,sum_sub_distrib,sum_add_distrib] at k
-  simp only [inner,fluct,meanV,mass,Draw.sum]
-  exact k
-
-end
 
 /-! Inner-product error from within-line variation (sec:directions). -/
 
@@ -69,82 +58,117 @@ end
 lemma fluct_pos (p : Draw A) (f : A → B → ℝ) : 0 ≤ fluct p f :=
   sub_nonneg.mpr (avg_mass p f)
 
+section
+variable {δ : ℝ} (hd : 0 < δ)
+include hd
+
 /-- Apply a weighted square inequality to one centered product. -/
 lemma young_one (x y z u : ℝ) :
-    2*(x*y-x*z) ≤ 2*(u*y-u*z) + slack*(x-u)^2 + slack⁻¹*(y-z)^2 := by
-  apply le_of_mul_le_mul_left _ slack_ok
-  rw [mul_add,← mul_assoc slack slack⁻¹,mul_inv_cancel₀ slack_ok.ne']
-  linarith only [sq_nonneg (slack*(x-u)-(y-z))]
+    2*(x*y-x*z) ≤ 2*(u*y-u*z) + δ*(x-u)^2 + δ⁻¹*(y-z)^2 := by
+  apply le_of_mul_le_mul_left _ hd
+  rw [mul_add,← mul_assoc δ δ⁻¹,mul_inv_cancel₀ hd.ne']
+  linarith only [sq_nonneg (δ*(x-u)-(y-z))]
 
 /-- Apply the weighted bound to the vector inner product. -/
 lemma young_sum (x y z u : A → ℝ) :
     2*(inner x y-inner x z) ≤ 2*(inner u y-inner u z) +
-      slack*dist x u + slack⁻¹*dist y z := by
-  have k := sum_le_sum (s:=univ) fun i _ => young_one (x i) (y i) (z i) (u i)
+      δ*dist x u + δ⁻¹*dist y z := by
+  have k := sum_le_sum (s:=univ) fun i _ => young_one hd (x i) (y i) (z i) (u i)
   simp only [sum_add_distrib,← Finset.mul_sum,sum_sub_distrib] at k
   exact k
 
 /-- Charge the within-line inner product change to two fluctuation terms. -/
 theorem fine_line (p : Draw B) (x y : B → A → ℝ) (u : A → ℝ) :
     2*(p.E (fun i => inner (x i) (y i)) - p.E (fun i => inner (x i) (meanV p y))) ≤
-      slack*p.E (fun i => dist (x i) u) + slack⁻¹*fluct p y := by
-  have k := p.mono fun i => young_sum (x i) (y i) (meanV p y) u
+      δ*p.E (fun i => dist (x i) u) + δ⁻¹*fluct p y := by
+  have k := p.mono fun i => young_sum hd (x i) (y i) (meanV p y) u
   rw [p.scale,p.sub,p.add,p.add,p.scale,p.sub,inner_avg,p.const,sub_self,mul_zero,
     zero_add,p.scale,p.scale,avg_dist] at k
   exact k
 
-/-! Joint covariance with the conditional rank vector (sec:directions). -/
-variable [Field F]
-local notation "Pts" => (Draw.uniform (Point F))
-local notation "Lns" => (Draw.uniform (Line F))
-local notation "Par" => (Draw.uniform F)
+end
 
+/-! Covariance of incident rank vectors for both line geometries (sec:directions).
+Only the uniform point marginal and the scalar mixing bound depend on the geometry. -/
 section
-variable (u : Point F → B → ℝ) (p : Line F → F → B → ℝ)
+variable {X L T : Type} [Fintype X] [Fintype L] [Fintype T]
+    [Nonempty X] [Nonempty L] [Nonempty T] (atPt : L → T → X)
+local notation "Pts" => (Draw.uniform X)
+local notation "Lns" => (Draw.uniform L)
+local notation "Par" => (Draw.uniform T)
+/-- Regularity of the incidence map used by the two rank comparisons. -/
+structure Incidence : Prop where
+  points : ∀ f : X → ℝ,
+    (Lns).E (fun w => (Par).E fun t => f (atPt w t)) = (Pts).E f
+  mixing : ∀ (f : X → ℝ) (g : L → ℝ),
+    2*((Lns).E (fun w => (Par).E fun t => f (atPt w t)*g w) - (Pts).E f * (Lns).E g) ≤
+      radius * (Moving.variance (Pts) f + Moving.variance (Lns) g)
+
+variable (m : Incidence atPt)
+include m in
+/-- Sum the scalar covariance estimates over vector coordinates. -/
+theorem coarse (u : X → B → ℝ) (g : L → B → ℝ) :
+    2*((Lns).E (fun w => (Par).E fun t => inner (u (atPt w t)) (g w)) -
+      inner (meanV (Pts) u) (meanV (Lns) g)) ≤
+    radius * (fluct (Pts) u + fluct (Lns) g) := by
+  have k := sum_le_sum (s:=univ) fun i _ =>
+    m.mixing (fun x => u x i) (fun w => g w i)
+  simp only [Moving.variance,← Finset.mul_sum,sum_sub_distrib,sum_add_distrib] at k
+  simp only [inner,fluct,meanV,mass,Draw.sum]
+  exact k
+
+variable (u : X → B → ℝ) (p : L → T → B → ℝ)
 
 /-- Mean rank vector along each line. -/
-def groupMean (w : Line F) := meanV (Par) (p w)
+def groupMean (w : L) := meanV (Par) (p w)
 /-- Mean pairing of the point vector and the report vector on incidences. -/
-def jointMean := (Lns).E fun w => (Par).E fun t => inner (u (run w t)) (p w t)
+def jointMean := (Lns).E fun w => (Par).E fun t => inner (u (atPt w t)) (p w t)
 /-- Overall mean of the line rank vectors. -/
 def overall := meanV (Lns) (groupMean p)
 /-- Excess joint pairing over the pairing of the means. -/
-def cov := jointMean u p - inner (meanV (Pts) u) (overall p)
+def cov := jointMean atPt u p - inner (meanV (Pts) u) (overall p)
 /-- Sum of point and line mean fluctuations. -/
 def totalVar := fluct (Pts) u + fluct (Lns) (groupMean p)
 /-- Mean of the fluctuations within individual lines. -/
 def internalVar := (Lns).E fun w => fluct (Par) (p w)
 
+section
+variable {δ : ℝ} (hd : 0 < δ)
+include m hd
+
 /-- Control the covariance contribution from variation within a line. -/
 lemma fine :
-    2*(jointMean u p - (Lns).E fun w =>
-        (Par).E fun t => inner (u (run w t)) (groupMean p w)) ≤
-    slack*fluct (Pts) u + slack⁻¹*internalVar p := by
-  have k := (Lns).mono fun w => fine_line (Par) (fun t => u (run w t)) (p w) (meanV (Pts) u)
+    2*(jointMean atPt u p - (Lns).E fun w =>
+        (Par).E fun t => inner (u (atPt w t)) (groupMean p w)) ≤
+    δ*fluct (Pts) u + δ⁻¹*internalVar p := by
+  have k := (Lns).mono fun w => fine_line hd (Par) (fun t => u (atPt w t)) (p w) (meanV (Pts) u)
   rw [Draw.scale,Draw.sub,Draw.add,Draw.scale,Draw.scale,
-    on_point (fun x => dist (u x) (meanV (Pts) u)),avg_dist] at k
+    m.points (fun x => dist (u x) (meanV (Pts) u)),avg_dist] at k
   exact k
 
 /-- Combine the incidence and within-line covariance bounds. -/
-theorem cov_upper [CharP F 2] (q : Fintype.card F = 2^18) :
-    2*cov u p ≤ (radius+slack)*totalVar u p + slack⁻¹*internalVar p := by
-  have k := fine u p
-  have h := coarse q u (groupMean p)
-  have i := mul_nonneg slack_ok.le (fluct_pos (Lns) (groupMean p))
+theorem cov_upper :
+    2*cov atPt u p ≤ (radius+δ)*totalVar u p + δ⁻¹*internalVar p := by
+  have k := fine atPt m u p hd
+  have h := coarse atPt m u (groupMean p)
+  have i := mul_nonneg hd.le (fluct_pos (Lns) (groupMean p))
   unfold cov totalVar overall
   linarith only [k,h,i]
+
+end
 
 /-! The opposite covariance bound by contraction (sec:directions). -/
 
 /-- Mean squared distance of incident point and report vectors. -/
-def jointDist := (Lns).E fun w => (Par).E fun t => dist (u (run w t)) (p w t)
+def jointDist := (Lns).E fun w => (Par).E fun t => dist (u (atPt w t)) (p w t)
 /-- Mean squared mass of the report vectors. -/
 def secondMoment := (Lns).E fun w => (Par).E fun t => mass (p w t)
 
+include m in
 /-- Expand the joint squared distance using the two masses and joint pairing. -/
 lemma joint_dist_eq :
-    jointDist u p = (Pts).E (fun x => mass (u x))+secondMoment p-2*jointMean u p := by
-  simp only [jointDist,dist_eq,Draw.sub,Draw.add,Draw.scale,on_point (fun x => mass (u x))]
+    jointDist atPt u p = (Pts).E (fun x => mass (u x))+secondMoment p-2*jointMean atPt u p := by
+  simp only [jointDist,dist_eq,Draw.sub,Draw.add,Draw.scale,m.points (fun x => mass (u x))]
   rfl
 
 /-- Averaging within lines cannot increase the second moment. -/
@@ -152,16 +176,22 @@ lemma group_mass :
     (Lns).E (fun w => mass (groupMean p w)) ≤ secondMoment p :=
   (Lns).mono fun w => avg_mass (Par) (p w)
 
+include m in
 /-- Bound total fluctuation minus twice covariance by the joint squared distance. -/
-lemma cov_lower : totalVar u p - 2*cov u p ≤ jointDist u p := by
+lemma cov_lower : totalVar u p - 2*cov atPt u p ≤ jointDist atPt u p := by
   have i := dist_pos (meanV (Pts) u) (overall p)
   rw [dist_eq] at i
-  rw [joint_dist_eq]
+  rw [joint_dist_eq atPt m]
   unfold totalVar fluct cov
   change _ + (_ - mass (overall p)) - _ ≤ _
   linarith only [group_mass p,i]
 
 end
+
+variable [Field F]
+local notation "Pts" => (Draw.uniform (Point F))
+local notation "Lns" => (Draw.uniform (Line F))
+local notation "Par" => (Draw.uniform F)
 
 /-! Concrete rank variables for n=18, d=14 (sec:directions). -/
 variable (ρ : Reports F)
@@ -284,7 +314,7 @@ lemma reverse_dist (f g : A → ℝ) : dist f g = dist g f := by
   rw [dist_eq,dist_eq,inner_flip,add_comm (mass f)]
 
 /-- Sorting contracts the incident distance to at most the directional change. -/
-lemma dist_le : jointDist (U ρ) (P ρ) ≤ change ρ := by
+lemma dist_le : jointDist run (U ρ) (P ρ) ≤ change ρ := by
   have i := incident (fun x w => dist (pointLaw ρ x).w (localLaw ρ w (x 0)).w)
   simp only [param] at i
   unfold change price nearby
@@ -303,9 +333,10 @@ include q h
 
 /-- Pay for the actual covariance at the decoder threshold (sec:directions). -/
 theorem cov_paid [CharP F 2] :
-    2*gamma*cov (U ρ) (P ρ) ≤ 1003/100000 := by
-  refine cov_price ((cov_lower _ _).trans (dist_le ρ)) h (raw_nn ρ) (d_bound ρ q) ?_
-  exact (cov_upper _ _ q).trans (add_le_add le_rfl
+    2*gamma*cov run (U ρ) (P ρ) ≤ 1003/100000 := by
+  have m : Incidence run := ⟨on_point,mixed_cov q⟩
+  refine cov_price ((cov_lower run m _ _).trans (dist_le ρ)) h (raw_nn ρ) (d_bound ρ q) ?_
+  exact (cov_upper run m _ _ slack_ok).trans (add_le_add le_rfl
     (mul_le_mul_of_nonneg_left (internal_le ρ) (inv_nonneg.mpr slack_ok.le)))
 
 /-- Bound the averaged signed expression when mean affinity is below the cutoff (sec:directions). -/
@@ -395,7 +426,7 @@ lemma point_joint (x : Point F) :
   exact k
 
 /-- The joint incidence pairing dominates average squared point mass. -/
-lemma joint_ge : (Pts).E (fun x => mass (U ρ x)) ≤ jointMean (U ρ) (P ρ) := by
+lemma joint_ge : (Pts).E (fun x => mass (U ρ x)) ≤ jointMean run (U ρ) (P ρ) := by
   have k := incident fun x w => inner (U ρ x) (P ρ w (x 0))
   simp only [param] at k
   exact ((Pts).mono (point_joint ρ)).trans k.le
@@ -430,10 +461,10 @@ lemma rank_jensen :
 
 /-- Low charged loss forces a lower bound on the signed mean plus covariance. -/
 theorem rank_ineq (h : tariff ρ ≤ θ) :
-    1-2*θ ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov (U ρ) (P ρ) := by
+    1-2*θ ≤ signedMean (Lns) (bs ρ) (ls ρ) (ws ρ)+2*gamma*cov run (U ρ) (P ρ) := by
   rw [tariff_moment] at h
   have i : (Pts).E (fun x => mass (U ρ x)) ≤
-      inner (meanV (Pts) (U ρ)) (Z ρ)+cov (U ρ) (P ρ) := by
+      inner (meanV (Pts) (U ρ)) (Z ρ)+cov run (U ρ) (P ρ) := by
     rw [cov,Z,add_sub_cancel]
     exact joint_ge ρ
   have k := rank_main h i (rank_cap ρ) (shape_mass _ (z_shape ρ)) (rank_jensen ρ)
