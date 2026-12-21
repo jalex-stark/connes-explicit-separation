@@ -1,38 +1,39 @@
 # Explicit small games separating commuting from finite-dimensional quantum correlations
 
-**Draft. AI-written. Not peer reviewed. No human has checked the mathematics. See the scope of the checks below.**
+This repository contains Lean 4 proofs, checked by the Lean kernel against Mathlib, of explicit separations between the quantum-approximate correlations C_qa and the quantum-commuting correlations C_qc, witnessed by small two-player nonlocal games. The main result is a game with **three questions per player** whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most 1 − 2^−302; three questions per player is the least possible. The repository also proves lower bounds on the size of any such game, and the *existence* of games with a constant gap (finite-dimensional value below 1/2) and less than one megabyte of total communication. A draft [paper](paper/PAPER.md) explains the three-question construction. The proofs and most of the prose were produced by AI systems and have not been reviewed by a person; see [Provenance](#provenance).
 
-This repository holds a draft paper and the Lean 4 formalization behind it. The [main theorem](Connes/DoubleGames.lean), [companion theorem](Connes/Clip57.lean) and [seven Appendix B games](Connes/Tradeoff) build with `lake build`, as do the [lower bounds](Connes/LowerBd), `GapFormal.questions31`, `GapFormal.scale_price(_bytes)` and `GapFormal.correlated_power` ([GapFormal](Connes/GapFormal)). The [paper](paper/PAPER.md) states the original exponents in its prose. The lean-mipstar development tree (not this repo) also proves [stronger bounds for the same tables](#what-the-proofs-establish): for the main game, **b = 294** (`Phase3Gap.July.paper`) and, by a further agent, **b = 288** (`AgyGap.AgyDouble.paper`). The prose proof supports only b = 590; the sharper exponents are Lean-only.
+Notation: for a game G, `coValue` is the supremum of the winning probability over commuting-operator strategies (ω_qc) and `qValue` is the supremum over finite-dimensional tensor-product strategies (ω_q, which is also the maximum over C_qa). "Questions m × n" means m questions for Alice and n for Bob, and likewise for answers. The definitions are in [LeanMipstar/Game/Defs.lean](LeanMipstar/Game/Defs.lean) (216 lines).
 
-## What is new
+## Results proved here
 
-In the author's assessment (priority claims are the author's; corrections welcome):
+Theorem names have the prefix `MIPStar.Connes.` unless they start with `GapFormal.` or `LowerBd.`, which have the prefix `MIPStar.`.
 
-1. **Minimal questions (lead result).** A perfect commuting-operator strategy separated from all finite-dimensional strategies with **3 × 3 questions**, which is minimal. The closest explicit predecessor we know is Gao–Yu–Zhi (arXiv:2610.10248), with 1,417,152 × 1,889,684 questions. That two questions per player cannot suffice goes back to Gisin–Méthot–Scarani (2006) for ordinary pseudo-telepathy; here the commuting-operator version is proved in Lean ([Binary.necessary](Connes/Binary/Main.lean)), which shows that each player separately needs at least three questions; so 3 × 3 is minimal on each side.
-2. **Small answers: no priority claimed.** Harris (2023, arXiv:2305.18116, p. 21) gives a graph, not explicit, with χ_qc(G) = 3 < χ_qa(G), hence a separation with 3 answers per player. A 3-versus-2-answer separation follows by a simple reduction: Alice answers a colour; Bob receives a vertex and a proposed colour and answers yes or no; near-perfect consistency lets Bob recover a 3-colour measurement. Our contribution here is an explicit, small, quantitatively separated and machine-checked game: companion game `C` (150 × 86 questions, 3 × 2 answers, in this repo). A smaller 97 × 59-question, 3 × 2-answer game (`Jasper.jasper`, b = 370) is proved in the development tree, not yet in this repo.
-3. **Small bits.** MIP* = RE (arXiv:2001.04383, §12.3) already gives, without concrete sizes, commuting value 1 against finite-dimensional value ≤ 1/2, and Natarajan–Zhang's constant-question-length hypercompression has unspecified constants. We know of no comparable concrete communication bounds. Ours are below; they come from **separate constructions**, not one game.
+### Explicit games
 
-| Result | Communication | Status |
+| Theorem | File | Statement |
 |---|---|---|
-| Gap 1 − 2^−590 in the prose; Lean down to 2^−288 (main game `D`: 3 × 3 questions, 61 × 58 answers) | log₂(3·3·61·58) ≈ 15.0 bits total | Lean: 2^−590 (`Double.First.closed`) and 2^−302 (`Phase3Gap.Fjord.paper`, in the `Connes` build target but not in the recorded fresh-clone logs) in this repo; 2^−294 and 2^−288 in the development tree only. Dev-tree games of similar total communication reach b = 270 (`July.plainBraid`: 51 × 31 questions, 4 × 4 answers, ≈ 14.6 bits). |
-| Finite value ≤ 0.495 | 31 question bits per player; answers fewer than 2^10393 bits | Lean theorem `GapFormal.questions31`, **in this repo** ([Questions.lean](Connes/GapFormal/Questions.lean), checked by [CheckQuestions.lean](CheckQuestions.lean); [build log](logs/port-questions.log) from the porting agent; the development-tree version was independently rebuilt from source 2026-12-19, the ported one not yet). |
-| Finite value < 0.499978 | 6,657,612 bits before padding; 832,202 bytes with each message padded to whole bytes | Lean, **in this repo**: `GapFormal.scale_price` and `GapFormal.scale_price_bytes` ([ScalePrice.lean](Connes/GapFormal/ScalePrice.lean); bits and bytes defined in [MessageBits.lean](Connes/GapFormal/MessageBits.lean) as Σ ⌈log₂ n⌉ over the four alphabets, and Σ ⌈⌈log₂ n⌉/8⌉), checked by [CheckGapFormal.lean](CheckGapFormal.lean); [build log](logs/port-gapformal.log) from the porting agent's fresh project build of the original 1,349-module layout; rebuilt in its current 242-module layout as described under [Rebuilding](#rebuilding). The development-tree version was independently rebuilt from source 2026-12-20 (1,281 modules, standard axioms), reusing the upstream game layer as compiled. Not human-reviewed. |
-| Finite value ≤ 1/2 (best current bound, ledger read 2026-12-20 17:02 ET) | 3,253,008 bits ≈ 406,626 bytes total | Paper proof with partial Lean checks (arithmetic and conditional transfer steps); not human-reviewed. |
+| `Phase3Gap.Fjord.paper` | [Connes/Phase3Gap/Fjord.lean](Connes/Phase3Gap/Fjord.lean) | Game **D**: 3 × 3 questions, 61 × 58 answers, `coValue = 1`, `qValue ≤ 1 − 2^−302`; and any game with `coValue = 1` and `qValue < 1` has at least 3 questions on each side. |
+| `Double.First.closed`, `Double.First.uniform` | [Connes/DoubleGames.lean](Connes/DoubleGames.lean) | The same game D with `qValue ≤ 1 − 2^−590`, the bound whose proof the paper explains in prose; all nine question pairs have weight 1 (uniform distribution). |
+| `Binary.necessary` | [Connes/Binary/Main.lean](Connes/Binary/Main.lean) | Every game with `coValue = 1` and `qValue < 1` has at least 3 questions on each side, at least 2 answers on each side, and at least 3 answers on one side. Hence 3 × 3 questions is minimal on each side. |
+| `Clip57.separation`, `Clip57.sizes` | [Connes/Clip57.lean](Connes/Clip57.lean) | Game **C**: 150 × 86 questions, 3 × 2 answers, `coValue = 1`, `qValue ≤ 1 − 2^−1235`. |
 
-Also in this repo: `GapFormal.correlated_power` ([Correlated.lean](Connes/GapFormal/Correlated.lean)), a conditional repetition theorem. If a comparison game `G` (each player computes a finite label from both questions and their own answer, and the predicate is equality of the labels) has correlation bound 0 ≤ ρ < 1 between its questions, commuting value 1 and finite value ≤ 1 − δ with δ ≥ 0, then for h > 0 the 2h-fold independent power has commuting value 1 and finite value ≤ exp(−2hδ / (3(1 + 2/(1 − ρ)))). Same build log and standard axioms.
+D and C are given as concrete tables; D is also printed in [data/double_table.txt](data/double_table.txt).
 
-## Related work
+Seven further explicit games trade questions against answers. Each theorem states the sizes, `coValue = 1` and `qValue ≤ 1 − 2^−b`; all question pairs have weight 1. The first exponent is the one cited in the paper's Appendix B (`….closed` in [Connes/Tradeoff](Connes/Tradeoff)); the second is the sharper bound for the same table in [Fjord.lean](Connes/Phase3Gap/Fjord.lean).
 
-- Gisin, Méthot, Scarani, *Pseudo-telepathy: input cardinality and Bell-type inequalities* (2006).
-- Ji, Natarajan, Vidick, Wright, Yuen, *MIP* = RE* (arXiv:2001.04383).
-- Natarajan, Zhang, constant-question-length compression / hypercompression for MIP*.
-- Zambrini Cruzeiro, Cabello, *Nature's simplest perfect strategy* (arXiv:2611.36617).
-- Harris, *Universality of graph homomorphism games and the quantum coloring problem* (2023, arXiv:2305.18116).
-- Gao, Yu, Zhi, arXiv:2610.10248 (explicit binary linear system game separation, formalized in Lean) and arXiv:2612.09484 (synchronous separation with 8 questions and 2 answers).
+| Game | Questions | Answers | b (`Tradeoff.….closed`) | b (`Phase3Gap.Fjord.…`) |
+|---|---|---|---:|---:|
+| `Shard55` | 3 × 3 | 58 × 55 | 620 | 346 (`trade`) |
+| `Single10` | 10 × 10 | 16 × 16 | 591 | 317 (`ten`) |
+| `Single11` | 11 × 11 | 16 × 16 | 541 | 294 (`eleven`) |
+| `Single13x8` | 13 × 8 | 16 × 16 | 579 | 317 (`thirteen`) |
+| `Single14x8` | 14 × 8 | 16 × 16 | 529 | 294 (`fourteen`) |
+| `Single17x12` | 17 × 12 | 16 × 16 | 492 | 290 (`seventeen`) |
+| `SingleWing` | 13 × 16 | 16 × 8 | 796 | 355 (`wing`) |
 
-## Lower bounds
+### Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](docs/PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](logs/lowerbd-fresh-clone.log)); both logs are of the original 28-module layout, and the current 5-module layout was rebuilt as described under [Rebuilding](#rebuilding); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Each theorem in [Connes/LowerBd/Bits.lean](Connes/LowerBd/Bits.lean) holds for every game with `coValue = 1` and `qValue < 1`, with any question distribution; nX, nY are the numbers of questions and nA, nB the numbers of answers.
 
 | Theorem | Statement |
 |---|---|
@@ -40,175 +41,76 @@ Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md
 | `LowerBd.binary_needs_six` | at most 2 answers on a side ⇒ at least 6 questions on that side |
 | `LowerBd.small_answers_questions` | at most 3 answers on both sides ⇒ at least 4 questions on each side |
 | `LowerBd.three_two_six` | answers at most 3 × 2 ⇒ questions at least 4 × 6 |
-| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 (via `LowerBd.local_products`: each side has questions × answers ≥ 12) |
-| `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 bits |
-| `LowerBd.fixed_bits` | with each message rounded up to whole bits, total ≥ 8 bits |
+| `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 |
+| `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 |
+| `LowerBd.fixed_bits` | ⌈log₂ nX⌉ + ⌈log₂ nY⌉ + ⌈log₂ nA⌉ + ⌈log₂ nB⌉ ≥ 8 |
 
-The qualitative exclusion of three questions with three answers is due to Zambrini Cruzeiro and Cabello ("Nature's simplest perfect strategy", arXiv:2611.36617); no priority is claimed for it. Our proof works with the strategy vectors directly; it adds an explicit loss bound (`LowerBd.ternary_gap`, not among the checked headline statements) and covers unequal alphabet sizes.
+For comparison, game D has 3 · 3 · 61 · 58 = 31,842, about 15.0 bits.
 
-The development tree also proves the following. They are **not ported** to this repo and **not independently rebuilt** (only the authoring session's own builds):
+### Constant gap: existence results
 
-* `three_two_five_six`: with commuting value 1, finite value < 1 and answers at most 3 × 2, questions are at least 5 × 6 (strengthens the 4 × 6 row above).
-* At gap one half (commuting value 1, finite value ≤ 1/2):
-  * `half_large`: on each side, at least 5 questions and 3 answers. At most 5 questions ⇒ at least 9 answers; at most 6 ⇒ at least 7; at most 7 ⇒ at least 6. At most 4 answers ⇒ at least 10 questions; at most 3 answers ⇒ at least 16 questions.
-  * `half_1680`: nX · nY · nA · nB ≥ 1680 (supersedes the earlier `half_minimum`, ≥ 1540).
-  * `half_twelve`: nA + nB ≥ 12.
-  * `half_fixed_bits`: at least 12 bits in total with per-message rounding.
-  * `half_free_total`: if the question distribution is a product of the two marginals, nX · nY · nA · nB ≥ 2916.
+These three theorems are **existence statements**. Lean proves that a game with the stated parameters exists; it does not produce the game.
 
-## The claim, and how it compares
+| Theorem | File | Statement |
+|---|---|---|
+| `GapFormal.questions31` | [Connes/GapFormal/Questions.lean](Connes/GapFormal/Questions.lean) | There exists a game with 2^31 questions for each player (31 bits each), every question pair of weight 1 (independent uniform questions), `coValue = 1` and `qValue ≤ 0.495`. The theorem gives no bound on the answer sets. |
+| `GapFormal.scale_price`, `GapFormal.scale_price_bytes` | [Connes/GapFormal/ScalePrice.lean](Connes/GapFormal/ScalePrice.lean) | There exists a game with `coValue = 1`, `qValue < 0.499978`, at most 2^2060303 questions and 2^1268503 answers per player, so that the four messages of one play (two questions, two answers, each sent as a fixed-length string) total at most 6,657,612 bits, or 832,202 bytes when each message is rounded up to whole bytes. The theorem bounds message lengths only and says nothing about the question distribution. |
+| `GapFormal.correlated_power` | [Connes/GapFormal/Correlated.lean](Connes/GapFormal/Correlated.lean) | A parallel-repetition bound. Let G be a game whose predicate has the form "Alice's label equals Bob's label", each label computed from both questions and that player's answer, and whose two questions have maximal correlation at most ρ < 1. If `coValue = 1` and `qValue ≤ 1 − δ`, then for h > 0 the 2h-fold parallel repetition has `coValue = 1` and `qValue ≤ exp(−2hδ / (3(1 + 2/(1 − ρ))))`. |
 
-Two explicit two-player nonlocal games, each with commuting-operator value exactly 1 and a proved upper bound on the value over all finite-dimensional tensor-product strategies:
+### What "explicit" and "value 1" mean here
 
-| | Questions | Answers | Finite-dimensional value | Status of the Lean proof |
-|---|---|---|---|---|
-| Companion game `C` | 150 × 86 | 3 × 2 | ≤ 1 − 2^−1235 | **Audited by a second AI before dependency reduction. The reduced proof was rebuilt from a fresh clone.** |
-| Main game `D` | 3 × 3, uniform | 61 × 58 | ≤ 1 − 2^−294 (Lean; the prose proof gives 2^−590; a further Lean theorem gives 2^−288) | **Built with standard axioms only. Not independently audited.** The 590 theorem was rebuilt from a fresh clone. The 294 and 288 theorems are verified in the development tree, **not yet in this repo** (see below). |
+A game is called *explicit* in this repository only when the theorem is about a named, computable Lean term (a finite list of weights and of winning answer tuples) that can be evaluated and printed. Games D and C and the seven further games are explicit in this sense. `questions31` and `scale_price` are not: their proofs pass through classical choice (arbitrary encodings and enumerations, a finite field given only up to isomorphism), so they show that a game with those parameters exists without writing down its table.
 
-Either is an explicit witness that C_qa ≠ C_qc. The comparison below is in the same quantity and the same model throughout (commuting value 1; bound on the supremum over finite-dimensional strategies, equivalently over C_qa).
+All theorems state "commuting value 1", a supremum. No theorem listed here states that the value 1 is attained by a commuting-operator strategy. (The proofs for D and C do construct such a strategy in intermediate lemmas, and attainment follows in general because C_qc is closed, but neither fact is part of an advertised statement.)
 
-- **Ji, Natarajan, Vidick, Wright, Yuen** (MIP* = RE, arXiv:2001.04383) proved the separation first, with a constant gap (value ≤ 1/2), by a game that is not explicit in any practical sense.
-- **Gao, Yu, Zhi** (arXiv:2610.10248) gave the smallest previous explicit game with a stated gap that we know of: a binary linear system game with 1,417,152 × 1,889,684 questions, 8 × 2 answers and 1 − ω_q ≥ 2^−2^50003, formalized in Lean by them. The audited game `C` has fewer questions (150 × 86), smaller answer sets (3 × 2) and a gap exponent of 1,235 in place of 2^50003. The unaudited game `D` has 3 × 3 questions, which its Lean theorem says is minimal on each side, and gap 2^−294 in Lean (2^−590 in the prose) against Gao–Yu–Zhi's 1,417,152 × 1,889,684 questions, 8 × 2 answers and 2^−2^50003, but larger answer sets (61 × 58).
-- **Gao, Yu, Zhi** (arXiv:2612.09484) separate synchronous correlations with 8 questions and 2 answers and prove equality at 4 questions. That is not a perfect game and has no numerical gap; it covers a regime (synchronous, two answers) that our games do not.
-- **Wang, Zhi** (arXiv:2610.01536) give a degree-72 polynomial in six variables whose trace is ≥ 3/4 on matrices and −1 in a group von Neumann algebra, with approximation threshold 2^−2^55226. It is a statement about traces, not a game.
-- **Coladangelo, Stark** (arXiv:1804.05116) separated C_q from C_qs with question sets of sizes 4 and 5 and three answers. That is a different, lower level of the hierarchy.
+Only games with `coValue = 1` are listed above. Some games in [Deprecated](Deprecated/README.md) have commuting value below 1; they separate the two values but are not counted among these results.
 
-What the earlier work has and this does not: a constant gap and the complexity-theoretic theorem (Ji et al.); the exact classical value and the rigid binary-linear-system form (Gao–Yu–Zhi); the synchronous case; the polynomial form. Our gaps are tiny. The group behind our games is a variant of the ones in those papers, the key analytic input of the prose argument is a theorem of Alekseev, Liu and Thom (arXiv:2609.37761), and part of the Lean development is Gao, Yu and Zhi's code, ported (see `third_party/gao-yu-zhi/`).
+## What is new, and prior work
 
-## Who wrote it
+Priority statements are the author's assessment; corrections are welcome. The paper's related-work section has more detail.
 
-An OpenAI Codex agent (GPT-6.3, called “Astra” in the notes) developed the original constructions, Lean proofs and draft. Anthropic's Claude directed the work, audited the earlier companion proof, reviewed the draft and wrote the LaTeX version. Further Codex agents worked on the additional games, the reduced dependency tree, matrix estimates and verification. A human commissioned and supervises the project. **Human review of the mathematics and the Lean statements remains open.**
+* **Three questions per player.** We know of no earlier game, explicit or not, with 3 × 3 questions, commuting value 1 and finite-dimensional value below 1. The closest explicit predecessor we know is the binary linear system game of Gao–Yu–Zhi (arXiv:2610.10248): 1,417,152 × 1,889,684 questions, 8 × 2 answers, 1 − ω_q ≥ 2^−2^50003, formalized in Lean by its authors. That two questions cannot suffice is, for tensor-product strategies and exactly perfect play, Gisin–Méthot–Scarani, IJQI 5:525 (2007), Thm 1 (no 2 × n pseudo-telepathy); `Binary.necessary` is the corresponding statement for commuting value 1.
+* **Small answers: no priority claimed.** Harris [arXiv:2109.04859, Remark 4.9; QIC 22 (2022)] first gave a synchronous game with 3 answers, a perfect qc strategy and no perfect qa strategy; Harris [arXiv:2305.18116, pp. 20–21] turns it into a non-explicit graph H with χ_qc(H) = 3 < χ_qa(H). A 3 × 2-answer game with ω_qc = 1 and ω_qa < 1 (strict, no quantified gap) follows from this by a short reduction, sketched in the paper; the sketch is not machine-checked and not independently reviewed. Two answers on both sides cannot give a perfect separation (Cleve–Høyer–Toner–Watrous for finite dimensions; attributed to Yu–Zhi for commuting operators by Gao–Yu–Zhi, arXiv:2612.09484). What game C adds is an explicit table of moderate size with a quantified gap and a machine-checked proof.
+* **Lower bounds.** Zambrini Cruzeiro–Cabello [arXiv:2611.36617] prove ω < 1 for every (3,m,3,n) game, including commuting operators (App. D) and one unbounded-outcome measurement (App. C). `LowerBd.three_needs_four` is a Lean formalization of essentially their result; the proof here adds an explicit loss bound (`LowerBd.ternary_gap`). No priority is claimed for it, and we have not made a systematic literature search for the other rows.
+* **Constant gap.** Ji–Natarajan–Vidick–Wright–Yuen, MIP\* = RE, arXiv:2001.04383 v4, §12.3, Thm 12.10, give a game with commuting value 1 and finite-dimensional value ≤ 1/2 (non-explicit sizes; no explicit value-1 strategy). Natarajan–Zhang, Quantum free games, arXiv:2302.04322, Thm 54, compress question length to a universal constant Q₀, not specified; that this yields a constant-question-length separation is our inference, not stated there. We know of no earlier concrete bounds of the kind in `questions31` and `scale_price`.
+* **What earlier work has and this does not.** A constant gap for an explicit game together with the complexity-theoretic theorem (Ji et al.); the exact classical value and the rigid binary-linear-system form (Gao–Yu–Zhi); the synchronous two-answer case (Gao–Yu–Zhi, arXiv:2612.09484, also formalized in Lean). The gaps of our explicit games are tiny. The group behind the games is a variant of those of Alekseev–Liu–Thom (arXiv:2609.37761), Gao–Yu–Zhi and Wang–Zhi (arXiv:2610.01536), and part of the Lean development is a port of Gao–Yu–Zhi's code ([third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md)).
 
-## What the proofs establish
+## How to verify
 
-The names in this section have prefix `MIPStar.Connes.`. Read the [definitions of the values](LeanMipstar/Game/Defs.lean) and [validity](LeanMipstar/Game/Valid.lean) first.
-
-* [Double.First.closed](Connes/DoubleGames.lean#L29) proves [Duo.Result](Connes/DuoComplete.lean#L35) for `Double.First.small` with answer sizes 61 and 58 and exponent 590. This includes validity, the dimensions, nine weights, the two value statements, strict separation and minimality of both question counts. [Double.First.uniform](Connes/DoubleGames.lean#L35) proves that each question pair has weight one. [Hinge.Flux.no](Connes/HingeFlux.lean) supplies the matrix obstruction at tolerance 2⁻²⁰⁶. [Binary.necessary](Connes/Binary/Main.lean) proves the lower bounds on question counts.
-* [Clip57.separation](Connes/Clip57.lean) proves the value statements for the companion game. `Clip57.sizes` proves the dimensions and **at most** 424 weights. Executing the definition gives 424 weights summing to 424 and 1,546 winning tuples. An AI reviewer audited this theorem and the definitions it uses before the third-party code was reduced. The original 865-module audit log was not retained. The [earlier build](logs/fresh-clone-build.log) and [check](logs/fresh-clone-check.log) document a subsequent reduced, companion-only build.
-* The [Appendix B proofs](Connes/Tradeoff) use [Skew.no](Connes/SkewSwing.lean) at tolerance 2⁻¹⁹⁶. An intermediate bound at the same game definitions, using [Carry.no](Deprecated/Connes/CarryGames.lean) at 2⁻¹⁹², is superseded by `Phase3Gap.Fjord` and now lives in [Deprecated](Deprecated/README.md), outside the default build: see [Carry.paper](Deprecated/Connes/CarryGames.lean) for the main game and [CarryTrade](Deprecated/Connes/CarryTrade.lean) for the other seven.
-
-Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. "Carry" is `Carry.*` in [CarryGames.lean](Deprecated/Connes/CarryGames.lean) / [CarryTrade.lean](Deprecated/Connes/CarryTrade.lean) (built only by `lake build Deprecated`); "July" is `Phase3Gap/July.lean` (Astra); "Agy" is `AgyGap/Wave1.lean`, with `AgyGap/AgyDouble.lean` for the main game (a Gemini-based agent, "agy"). Theorem names have the prefix `MIPStar.Connes.`. Only the paper exponents have prose proofs.
-
-| Questions | Answers | Paper b | Carry b | July b | Agy b | Paper theorem |
-|---|---|---:|---:|---:|---:|---|
-| 3 × 3 | 61 × 58 | 590 | 562 | 294 | **288** (Wave1: 289) | [Double.First.closed](Connes/DoubleGames.lean) |
-| 3 × 3 | 58 × 55 | 620 | 612 | 340 | **334** | [Tradeoff.Shard55.closed](Connes/Tradeoff/Shard55.lean) |
-| 10 × 10 | 16 × 16 | 591 | 583 | 307 | **301** | [Tradeoff.Single10.closed](Connes/Tradeoff/Single10.lean) |
-| 11 × 11 | 16 × 16 | 541 | 533 | 288 | **282** | [Tradeoff.Single11.closed](Connes/Tradeoff/Single11.lean) |
-| 13 × 8 | 16 × 16 | 579 | 571 | 307 | **301** | [Tradeoff.Single13x8.closed](Connes/Tradeoff/Single13x8.lean) |
-| 14 × 8 | 16 × 16 | 529 | 521 | 288 | **282** | [Tradeoff.Single14x8.closed](Connes/Tradeoff/Single14x8.lean) |
-| 17 × 12 | 16 × 16 | 492 | 484 | 285 | **279** | [Tradeoff.Single17x12.closed](Connes/Tradeoff/Single17x12.lean) |
-| 13 × 16 | 16 × 8 | 796 | 788 | 349 | **343** | [Tradeoff.SingleWing.closed](Connes/Tradeoff/SingleWing.lean) |
-
-### Further games (Lean only, no prose, not audited)
-
-`July.lean` and `AgyGap/Wave1.lean` each prove about 100 game statements; the files list them all. A selection from `AgyGap.Wave1` (perfect games: commuting value exactly 1 unless noted):
-
-| Theorem | Questions | Answers | b |
-|---|---|---|---:|
-| `Wave1.tern` | 3 × 3 | 50 × 46 | 290 |
-| `Wave1.kite` / `plover` / `murre` | 3 × 3 | 49 × 49 / 49 × 48 / 50 × 45 | 292 |
-| `Wave1.plainFold` (`Fold65` table, 238 unit-weight question pairs) | 65 × 45 | 4 × 4 | 261 |
-| `Wave1.dockthirtytwo` | 32 × 32 | 8 × 8 | 316 |
-| `Wave1.spinelBalanced` | 92 × 92 | 2 × 2 | 330 — **not a perfect game**: coValue = 4997/5256 and qValue ≤ 4997/5256 − (65/22348512)·2⁻³³⁰ |
-| `Wave1.spinelThin` | 126 × 60 | 2 × 2 | 330 — not perfect: coValue = 4037/4200, qValue ≤ 4037/4200 − (13/3425520)·2⁻³³⁰ |
-
-Spinel gives binary-answer separations of the values but not a perfect commuting correlation outside C_qa in the sense of the main game.
-
-**Build status: verified in the development tree, not yet in this repo.** `Phase3Gap.July`, `AgyGap.Wave1`, `AgyGap.AgyDouble` and `AgyGap.CarinaMeridian` are not in this repository. They were built in the lean-mipstar development tree, where `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`. A port was attempted but the development tree's versions of about 270 shared modules have diverged from this repo's (this repo refactored them around `GaoYuZhi.Interface`), so it was not completed. None of these theorems has been part of a fresh-clone build or of the replay checks below.
-
-The checks below are mechanical. Independent review of the main game, Appendix B and the stronger bounds remains open.
-
-## UNVERIFIED: amplification to gap 1/2 (paper claims, not formally verified)
-
-**Except where marked, nothing in this section is formally verified or human-reviewed.** The marked exceptions are `questions31` and the 832 kB bound (`scale_price_bytes`), both Lean in this repo; the repetition step behind the latter is `correlated_power`, also Lean in this repo. These are paper arguments written by an AI agent (Codex, "Astra"), audited internally only by AI sub-agents, with parameters found by numerical search. Only small arithmetic identities and conditional implications are checked in Lean. The rest are not theorems of this repository. Write-ups: [notes/amplification](notes/amplification/README.md). Figures as of the development notes of 2026-12-20:
-
-* **Question bits.** A game with independent uniform questions of **31 bits per player**, a deterministic predicate, commuting value 1 and finite-dimensional value **≤ 0.495** (answers fewer than 2^10393 bits). *This one is proved in Lean in this repo* ([Questions.lean](Connes/GapFormal/Questions.lean)): `MIPStar.GapFormal.questions31 : ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495/1000`, standard axioms only, the development-tree version rebuilt from source independently of the authoring agent (2026-12-19); the ported version has the porting agent's build log only. A variant with finite value **≤ 0.4999** and answers fewer than 2^993 bits via a capped power is paper-only. Lower bound: at least **3 question bits** per player (log₂ 7 unrounded) for any game with commuting value 1 and finite value ≤ 1/2. Exact minimum open.
-* **Total communication** (both questions and both answers, both players; each message padded to whole bytes). Smallest paper bound (ledger read 2026-12-21 UTC): **3,034,592 bits ≈ 379,324 bytes** with variable message lengths under a joint cap, and 3,083,808 bits ≈ 385,476 bytes at fixed widths (development ledger `Dinur/TOTAL.md`, construction `Laurel/PRICE.md`; paper proof with partial Lean checks). A separate construction gives **6,657,612 bits ≈ 832 kB** for finite value < 0.499978 (4,048 trials); it is a Lean theorem in this repo (`GapFormal.scale_price_bytes`; see the table above for its build status). Earlier bounds: 3,253,008, 11,372,808, 13,467,400 (the best in `notes/amplification/communication.pdf`), 14,533,858 and 463,089,040 bits. These bounds are still moving.
-
-Context: cubic bounds for entangled parallel repetition have been announced (OpenAI, "Ten Advances"; ECCC TR26-199; arXiv:2610.21410). They are **unrefereed**, and the constructions above do not rely on them.
-
-## Rebuilding
-
-Install `elan` and use a checkout of the revision under review. The toolchain is Lean v4.28.0. The manifest pins Mathlib to `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. On a smaller machine, set `LEAN_NUM_THREADS` to limit build parallelism.
+Install `elan`; the toolchain (Lean v4.28.0) and Mathlib revision are pinned. Then
 
 ```sh
 lake exe cache get
 lake build
-lake env lean -j1 -s 65536 Check.lean
-lake env lean -j1 -s 65536 CheckTradeoff.lean
-lake env lean -j1 -s 65536 CheckFrontier.lean
-lake env lean -j1 -s 65536 CheckLowerBd.lean
-lake env lean -j1 -s 65536 CheckQuestions.lean
-lake env lean -j1 -s 65536 CheckGapFormal.lean
-python3 -B data/double_check.py
+lake env lean -j1 -s 65536 Check.lean   # likewise the other five Check*.lean files
 ```
 
-`lake build` builds the `Connes` library: 2,673 modules, and with the 130 modules of the other three libraries that they import, 2,803 in all (before the [size reduction](#size-reduction): 4,457). It does not build what no advertised theorem uses. Those files are in [Deprecated](Deprecated/README.md) (515 moved modules, among them the `Carry` bounds that `Phase3Gap.Fjord` supersedes, and 650 files of unused declarations). They build on request, and `Deprecated/CheckCarry.lean` then prints the `Carry` statements and axioms:
+The check files print each advertised statement and its axioms, which are `propext`, `Classical.choice` and `Quot.sound` only. A full build takes about one hour at eight threads; allow 32 GB of memory. Each group of results can be built separately in 1 to 47 minutes and under 10 GB per process: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
 
-```sh
-lake build Deprecated
-```
+The default build has 2,298 modules (2,170 in `Connes`, 101 in the third-party port, 15 in `Support`, 12 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
 
-**Measured cost.** From a fresh clone of the merged tree (`f844208`; this revision differs from it in documentation and logs only), after `lake exe cache get`, with `LEAN_NUM_THREADS=8` on a 20-core Apple-silicon machine that was also running other jobs:
+## What to trust
 
-| Step | Wall time | Peak memory |
-|---|---:|---:|
-| `lake build` (10,829 Lake jobs, of which 2,803 are this repository's modules) | 57 min 29 s | 27.5 GB |
-| the six check files, `double_check.py` and `check_tree.py` | 11 min 36 s (`CheckFrontier.lean` alone 9 min 13 s) | 1.0 GB |
-| `lake build Deprecated`, after the above | 25 min 17 s | 9.1 GB |
+[docs/TRUST.md](docs/TRUST.md) lists the roughly 400 lines of Lean that a reader must check to know what the theorems say, explains each statement, and records caveats (existence through choice, heavy use of `decide +kernel`, raised resource limits) and open audit points.
 
-Allow 32 GB of memory at eight threads. Fewer threads should need less memory and more time; that was not measured. Before the size reduction the same build took 3 h 23 min with a 27.3 GB peak at the same thread setting, on a busier machine. Logs: [build](logs/golf-fresh-build.log), [checks](logs/golf-fresh-checks.log), [Deprecated](logs/golf-fresh-deprecated.log). The build log has no `sorry` warning and no error. The check files print 196 axiom reports: 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. The output of `Check.lean`, `CheckLowerBd.lean`, `CheckQuestions.lean` and `CheckGapFormal.lean` equals the corresponding part of the earlier logs below character for character, and that of `CheckTradeoff.lean` does apart from the `Carry` lines.
+## Provenance
 
-The library files no longer print axioms as they build, except [Headlines.lean](Connes/GapFormal/Headlines.lean). The check files above print the axioms of every advertised theorem, and `CheckFrontier.lean` does so for the `Phase3Gap.Fjord` results.
-
-Earlier logs, of earlier layouts of the same statements: the lower bounds, `questions31` and the communication theorems are covered by [port-lower.log](logs/port-lower.log), [lowerbd-fresh-clone.log](logs/lowerbd-fresh-clone.log), [port-questions.log](logs/port-questions.log) and [port-gapformal.log](logs/port-gapformal.log); the port logs were made by the porting agent from fresh project builds (the GapFormal one on base 2643df8 plus the ported package). The [build log](logs/phase3-fresh-build.log) covers a fresh local clone of `5b837f003d4a59408f53b8051cb56a1abf7ef036` with no project build products. The run used a local copy of the nine dependencies and their caches, verified at the revisions in the manifest. The [two-game check](logs/phase3-fresh-check.log) and [tradeoff check](logs/phase3-fresh-tradeoff.log) print 24 axiom reports. Their union is `propext`, `Classical.choice` and `Quot.sound`.
-
-[Check.lean](Check.lean) prints the statements and definitions of the values. It also compares the evaluated main game with [double_table.txt](data/double_table.txt) byte for byte. An independent [Python reconstruction](data/double_check.py) matches all nine weights and 6,735 winning entries out of 31,842 tuples. [CheckTradeoff.lean](CheckTradeoff.lean) prints the seven further tables' dimensions, weight counts, sums of weights, numbers of wins, and a check on ranges and unit weights. These are executable tests. The game proofs have no input files.
-
-Additional checks after building are available with
-
-```sh
-python3 -B tools/analysis/check_tree.py --logs logs
-lake env lean -j1 -s 65536 --run tools/analysis/Replay.lean
-python3 -B tools/analysis/compare_matrixkit.py
-```
-
-The first command inspects the imports (among them that nothing outside `Deprecated` imports it and that a root theorem's module reaches every `Connes` module) and the saved reports of the earlier build. The second replays the declarations reachable from its root theorems through Lean's kernel (15 roots now; the [saved log](logs/phase3-replay.log) is of the earlier 24, which included the nine `Carry` results since moved to `Deprecated/`) in a fresh environment that imports only Mathlib. The third [compares](logs/phase3-matrixkit.log) 307 printed signatures and the four module export sets with their pre-replacement versions. That comparison needs the Git history including `a25633d`. See [the verification notes](tools/analysis/README.md) for the scope of the checks.
-
-## Size reduction
-
-Since revision `4685e96` the default build has shrunk from 4,457 modules (463,979 lines, 21.1 MB of Lean) to 2,803 (339,518 lines, 15.1 MB), and its fresh build from 3 h 23 min to 57 min, without a change to any advertised statement:
-
-* unused modules and declarations moved to [Deprecated](Deprecated/README.md), and per-module axiom printouts were dropped (4,036 modules after this step);
-* [Connes/LowerBd](Connes/LowerBd) went from 28 modules and 6,952 lines to 5 and 1,904, with a smaller five-question certificate;
-* [Connes/GapFormal](Connes/GapFormal) went from 1,349 modules and 101,301 lines to 242 and 68,920.
-
-[docs/GOLF.md](docs/GOLF.md) has the details and what was removed.
+The Lean proofs and most of the prose in this repository were produced by AI systems under the author's direction. Every theorem listed above is machine-checked by the Lean kernel. The prose, including the paper and the notes, has not been peer reviewed, and no person has yet checked line by line that the formal statements match the prose. Claims that appeared in earlier versions of this README but are not proved in this repository are collected, clearly marked, in [docs/UNPORTED.md](docs/UNPORTED.md).
 
 ## Contents
 
 | Path | Contents |
 |---|---|
-| [paper](paper) | [Markdown](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). The TeX was compiled locally with Tectonic. Author fields remain placeholders. |
-| [Connes](Connes) | 2,673 modules including the main game, companion game, all seven Appendix B games, the lower bounds and the GapFormal port. |
-| [Deprecated](Deprecated/README.md) | 515 modules moved out of `Connes` because no advertised theorem uses them (among them the superseded `Carry` bounds), and 650 files with the unused declarations cut from modules that stay. Not part of `lake build`; built by `lake build Deprecated`. |
-| [LeanMipstar](LeanMipstar) | 21 modules with game definitions, the finite-dimensional and commuting models, and supporting lemmas. The default build uses 14; the other seven (`NPA`, `ParRep.Anchor`) build with `Deprecated`. |
-| [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 ported analysis modules, 11 MatrixKit modules and the single interface module. See the attribution and unresolved licensing issue there. |
-| [Support](Support/README.md) | 15 elementary matrix and finite-combinatorics modules that import only Mathlib and one another. |
-| [data](data) | The main game table, tests, word list, sum-of-squares certificate and executable checks. |
-| [unbuilt](unbuilt/README.md) | Seven historical source excerpts on side results. These lie outside the build. |
-| [notes](notes) | Derivation notes and the original draft. Some links refer to the original working layout. |
-| [tools](tools) | Reproduction and analysis scripts, including the original companion extraction method. |
-| [REVIEW.md](docs/REVIEW.md) | Review history, remaining doubts and a release supplement. |
-| [PALOMAR.md](docs/PALOMAR.md), [SUBMISSION.md](docs/SUBMISSION.md) | Historical planning notes. Preparation for the registry uses a separate Lean 4.35 branch. Nothing was submitted. |
-
-## Known gaps
-
-Human review is still needed to check the match between the paper, the model and the formal statements. The exact gap proofs rely on quantitative lemmas supplied in Lean. The prose argument for a qualitative gap quotes Alekseev, Liu and Thom. The formal side results in `unbuilt/` and the prose-only arguments in the paper do not have the same verification as the game proofs.
-
-The upstream formalization has no licence file at the pinned commit. The reduced port and the other code using that work need further review, including a comparison of the port with upstream. The original review also records an unresolved finite-quotient sanity check. See [REVIEW.md](docs/REVIEW.md).
+| [paper](paper) | The draft paper: [Markdown source](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). |
+| [Connes](Connes) | The proofs. |
+| [LeanMipstar](LeanMipstar) | Definitions of games, strategies and values, and supporting lemmas. |
+| [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | Port of part of Gao–Yu–Zhi's Lean development; attribution and an unresolved licence question are recorded there. |
+| [Support](Support/README.md) | Elementary matrix and combinatorics lemmas that import only Mathlib. |
+| [Deprecated](Deprecated/README.md) | Superseded bounds and unused declarations, outside the default build. |
+| [data](data), [logs](logs), [tools](tools) | The table of game D and executable checks; build and check logs; analysis scripts. |
+| [docs](docs) | [BUILD.md](docs/BUILD.md) (building and checking), [TRUST.md](docs/TRUST.md) (what the statements say), [GLOSSARY.md](docs/GLOSSARY.md) (codenames used in file and theorem names), [UNPORTED.md](docs/UNPORTED.md) (claims not proved here), [GOLF.md](docs/GOLF.md) and [PORT.md](docs/PORT.md) (history of the size reduction and of the ported results), [REVIEW.md](docs/REVIEW.md) (review history of the paper). |
+| [notes](notes), [unbuilt](unbuilt/README.md) | Working notes and unreviewed write-ups; historical source excerpts outside the build. Some links in the notes refer to an earlier layout. |
 
 ## Licence
 
-See [LICENSE](LICENSE). No licence has been chosen for the project's own contributions. The upstream code remains the work of its authors.
+See [LICENSE](LICENSE). No licence has been chosen yet for the project's own contributions. The third-party code remains the work of its authors.
