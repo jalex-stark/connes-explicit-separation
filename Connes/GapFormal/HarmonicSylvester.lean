@@ -247,7 +247,7 @@ lemma incoming_price (w : BlockPrice S) (X : Op ι) (h : 0 ≤ X)
 improvements and retaining the deficit at each pinching. -/
 
 /-- Local point estimate from a sorted density score and a block price. -/
-theorem sufficient (s : Scored m) (w : BlockPrice S) : Sufficient S P₁ := by
+theorem sufficient (s : Scored m) (w : BlockPrice S) : Sufficient ordinaryRate S P₁ := by
   intro T B V a k g
   obtain ⟨u,v⟩ := k.tests g
   have f := mul_le_mul_of_nonneg_left v (by norm_num [mult] : 0 ≤ mult-1)
@@ -258,7 +258,7 @@ theorem sufficient (s : Scored m) (w : BlockPrice S) : Sufficient S P₁ := by
   have e : payoff S T B V = tr ((1-T)*(B*B))-lam*effort S B V := by
     rw [payoff,k.star]
   have l := congrArg (fun t : ℝ => (mult-θ)*t) e
-  unfold slack
+  simp only [slack,ordinaryRate]
   linarith only [u,f,h,r,b,c,l]
 
 /-- Derive the decoder's static comparison from the collision and block estimates. -/

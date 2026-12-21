@@ -95,7 +95,11 @@ theorem paired_square (x : ℝ) : first x^2+decay*(β-second x)^2 ≤ (β-x)^2 :
   simpa using sq_nonneg (β-x)
 
 /-- The energy coefficient covers the immediate cost. -/
-lemma spend_energy : spend*lam ≤ ce := by norm_num [spend,lam,ce,mult,z,θ]
+lemma energyRate_ge (μ : Insertion) : ce ≤ energyRate μ :=
+  add_le_add (div_le_div_of_nonneg_right μ.property.1 (by norm_num [θ])) le_rfl
+
+lemma spend_energy (μ : Insertion) : spend*lam ≤ energyRate μ :=
+  le_trans (by norm_num [spend,lam,ce,mult,z,θ] : spend*lam ≤ ce) (energyRate_ge μ)
 
 /-- The variance coefficient covers the immediate price. -/
 lemma spend_price : θ*spend*lam ≤ c₀/f₀ := by
@@ -111,6 +115,8 @@ variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [
 namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
+
+variable (μ : Insertion)
 
 section
 open BridgeLift Block
@@ -286,21 +292,22 @@ lemma reserve_price {P : Op ι} (h : 0 ≤ P) :
 
 include a in
 /-- Separate the clipped reward and retained deficit in the spectral gain. -/
-lemma cash_eq : spectral cash X =
-    spectral clipped X - Penalty.fee*spectral deficit X := by
-  have e : cash = clipped - Penalty.fee • deficit := rfl
+lemma cash_eq : spectral (gainAt μ) X =
+    spectral clipped X - (μ.val/(2*θ))*spectral deficit X := by
+  have e : gainAt μ = clipped - (μ.val/(2*θ)) • deficit := rfl
   rw [spectral_eq a,spectral_eq a,spectral_eq a,e,map_sub,map_smul,tr_sub,tr_smul]
 
 /-- Lift the scalar return bound to a trace inequality. -/
 lemma reward_return :
     spectral clipped X ≤ spend*tr ((1-X)*(fc a first*fc a first)) +
-      decay*spectral cash (fc a second) := by
-  have e : fc a clipped ≤ fc a (spend • (first*first*first) + decay • (cash ∘ second)) := by
+      decay*spectral (gainAt μ) (fc a second) := by
+  have e : fc a clipped ≤ fc a (spend • (first*first*first) + decay • (gainAt μ ∘ second)) := by
     apply fc_le
     intro i
     simpa only [Pi.add_apply,Pi.smul_apply,smul_eq_mul,Pi.mul_apply,Function.comp_apply,
-      pow_succ,pow_zero,one_mul] using return_scalar (eig a i)
-  rw [spectral_eq a,spectral_eq (fc_second a),fc_comp,← Matrix.mul_assoc,first_support]
+      pow_succ,pow_zero,one_mul] using return_scalar μ (eig a i)
+  rw [spectral_eq a clipped,spectral_eq (fc_second a) (gainAt μ),
+    fc_comp a second (fc_second a) (gainAt μ),← Matrix.mul_assoc (1-X),first_support a]
   apply le_trans (mono e)
   rw [map_add,map_smul,map_smul,map_mul,map_mul,tr_add,tr_smul,tr_smul]
 
@@ -329,55 +336,58 @@ lemma covers_pos (h : Covers S P) : 0 ≤ P :=
 
 /-- Charge a stopped penalty to energy and the price operator. -/
 lemma stop_price (h : Covers S P) (k : Stopped S T) (b : 0 ≤ Y) :
-    θ*spend*tr ((1-T)*(Y*Y)) ≤ θ*ce*energy S Y + tr (P*(Y*Y))/2 := by
+    θ*spend*tr ((1-T)*(Y*Y)) ≤ θ*energyRate μ*energy S Y + tr (P*(Y*Y))/2 := by
   have e := mul_le_mul_of_nonneg_left (Stopped.test S T Y k b)
     (mul_nonneg θ_pos.le spend_pos.le)
   have v := bound_left h (square_pos b.posSemidef.isHermitian.eq)
   rw [Matrix.smul_mul,tr_smul] at v
-  have f := mul_le_mul_of_nonneg_right spend_energy
+  have f := mul_le_mul_of_nonneg_right (spend_energy μ)
     (mul_nonneg θ_pos.le (energy_nn S b.posSemidef.isHermitian.eq))
   linarith only [e,v,f]
 
 include a in
 /-- Bound the corrected gain after costs by the potential. -/
 lemma cash_paid (P : Op ι) :
-    θ*spectral cash T - cost P T/2 - θ*ce*energy S T ≤ potential S P T := by
-  rw [cash_eq a,potential]
-  have e : θ*Penalty.fee = mult/2 := by norm_num [Penalty.fee,mult,θ]
-  rw [mul_sub,← mul_assoc θ Penalty.fee,e]
+    θ*spectral (gainAt μ) T - cost P T/2 - θ*energyRate μ*energy S T ≤ potential μ S P T := by
+  rw [cash_eq μ a,potential]
+  have e : θ*(μ.val/(2*θ)) = μ.val/2 := by norm_num [θ]; ring
+  rw [mul_sub,← mul_assoc θ (μ.val/(2*θ)),e]
   linarith only [mul_le_mul_of_nonneg_left (correction_le S a)
-    (div_nonneg mult_pos.le (by norm_num : (0:ℝ)≤2))]
+    (div_nonneg (rate_pos μ).le (by norm_num : (0:ℝ)≤2))]
 
 /-- Control the potential at a stopped penalty by the discounted second potential. -/
 theorem transfer (h : Covers S P) (k : Stopped S T) :
-    potential S P T ≤ decay*potential S P Second := by
-  have e := mul_le_mul_of_nonneg_left (reward_return a) θ_pos.le
-  have c := stop_price S h k (fc_first a)
+    potential μ S P T ≤ decay*potential μ S P Second := by
+  have e := mul_le_mul_of_nonneg_left (reward_return μ a) θ_pos.le
+  have c := stop_price μ S h k (fc_first a)
   have g := reserve_price a (covers_pos S h)
-  have m := mul_le_mul_of_nonneg_left (energy_share S a) (mul_nonneg θ_pos.le ce_pos.le)
-  have d := mul_nonneg (by norm_num [mult] : 0 ≤ mult/2) (correction_nn S T a)
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left (cash_paid S (fc_second a) P) decay_pos.le)
+  have m := mul_le_mul_of_nonneg_left (energy_share S a)
+    (mul_nonneg θ_pos.le (ce_pos.le.trans (energyRate_ge μ)))
+  have d := mul_nonneg (by have := rate_pos μ; positivity : 0 ≤ μ.val/2) (correction_nn S T a)
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left (cash_paid μ S (fc_second a) P) decay_pos.le)
   rw [potential]
   linarith only [e,c,g,m,d]
 
 end
 
+variable {μ}
+
 /-! Nonpositivity of the maximum, including zero-dimensional
 input. An arbitrarily small positive linear perturbation forces stopping. -/
 
 /-- The compact maximum argument forces the potential to be nonpositive (sec:reuse). -/
-theorem nonpositive (h : Covers S P) (j : Sufficient S P) (d : T ∈ domain ι) :
-    potential S P T ≤ 0 := by
+theorem nonpositive (h : Covers S P) (j : Sufficient μ S P) (d : T ∈ domain ι) :
+    potential μ S P T ≤ 0 := by
   by_contra! r
   obtain ⟨η,p,u,_⟩ := small_two (mul_pos (sub_pos.mpr decay_lt) r)
     (by norm_num : (0:ℝ)<1) (radius ι) 0
-  obtain ⟨X,x,m⟩ := exists_max S P η
+  obtain ⟨X,x,m⟩ := exists_max μ S P η
   have k : Stopped S X := stop (covers_pos S h) j x p m
-  have c := transfer S x.1 h k
+  have c := transfer μ S x.1 h k
   have l := in_domain (fc_second x.1) (second_box x.1)
-  have f : potential S P T ≤ objective S P η X :=
+  have f : potential μ S P T ≤ objective μ S P η X :=
     (le_add_of_nonneg_right (mul_nonneg p.le (positive d.1))).trans (m d)
-  have g : potential S P (fc x.1 second) ≤ objective S P η X :=
+  have g : potential μ S P (fc x.1 second) ≤ objective μ S P η X :=
     (le_add_of_nonneg_right (mul_nonneg p.le (positive l.1))).trans (m l)
   have w := mul_le_mul_of_nonneg_left g decay_pos.le
   have z := mul_le_mul_of_nonneg_left f (sub_pos.mpr decay_lt).le
@@ -387,9 +397,9 @@ theorem nonpositive (h : Covers S P) (j : Sufficient S P) (d : T ∈ domain ι) 
 
 include a in
 /-- Deduce the gain bound for every positive penalty below the scalar cap (sec:reuse). -/
-theorem base_bound (h : Covers S P) (j : Sufficient S P) (d : T ≤ β • (1:Op ι)) :
-    θ*spectral cash T ≤ cost P T/2 + θ*ce*energy S T := by
-  linarith only [cash_paid S a P,nonpositive S h j (in_domain a d)]
+theorem base_bound (h : Covers S P) (j : Sufficient μ S P) (d : T ≤ β • (1:Op ι)) :
+    θ*spectral (gainAt μ) T ≤ cost P T/2 + θ*energyRate μ*energy S T := by
+  linarith only [cash_paid μ S a P,nonpositive S h j (in_domain a d)]
 
 end
 
@@ -463,12 +473,13 @@ single-insertion joint point inequality, with explicit source charge. -/
 
 /-- Deduce the static inequality from coverage and the local insertion bound. -/
 theorem fixed_charge {K : Op ι} (p : Covers S (Ramp.priceOp S K))
-    (j : Sufficient S (Ramp.priceOp S K)) : Ramp.Static S K := by
+    (j : Sufficient ordinaryRate S (Ramp.priceOp S K)) : Ramp.Static S K := by
   intro X a b
   apply le_trans (reward_initial a b)
   apply le_of_mul_le_mul_left _ θ_pos
   have e := base_bound S (initial_pos b) p j (initial_upper a)
-  rw [cost_initial,energy_initial] at e
+  rw [show gainAt ordinaryRate = cash from rfl,show energyRate ordinaryRate = ce from rfl,
+    cost_initial,energy_initial] at e
   rw [Ramp.digest]
   norm_num [θ] at e ⊢
   linarith only [e]
@@ -516,7 +527,7 @@ lemma covers : Covers S P₁ :=
       (resol_pos S m.good_pos))).trans (price_floor m))
 
 /-- Obtain the static bound for the decoder from the local insertion bound. -/
-theorem player_static (h : Sufficient S P₁) : Ramp.Static S (chargeOp m) :=
+theorem player_static (h : Sufficient ordinaryRate S P₁) : Ramp.Static S (chargeOp m) :=
   fixed_charge S (covers m) h
 
 end Flow

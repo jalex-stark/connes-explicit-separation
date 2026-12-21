@@ -22,6 +22,25 @@ namespace Flow
 open Fee Bill
 open scoped Matrix.Norms.L2Operator
 
+/-- Higher insertion multiplier for the raw line reports. -/
+def big : ℝ := 165/100
+
+/-- The same perturbed maximum argument works throughout this interval.
+Its lower endpoint pays for the energy and its upper endpoint controls the return. -/
+abbrev Insertion := Set.Icc mult big
+
+def ordinaryRate : Insertion := ⟨mult,le_rfl,by norm_num [mult,big]⟩
+def rawRate : Insertion := ⟨big,by norm_num [mult,big],le_rfl⟩
+
+variable (μ : Insertion)
+
+/-- The correction multiplier is positive. -/
+lemma mult_pos : 0 < mult := by norm_num [mult]
+lemma rate_pos : 0 < μ.val := mult_pos.trans_le μ.property.1
+
+/-- Energy coefficient corresponding to the insertion multiplier. -/
+def energyRate := μ.val/(2*θ)+(1-z)*lam/4
+
 variable [Nonempty F] (S : Scan F ι)
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "C₁" => (Channel.variance (primary S))
@@ -97,10 +116,10 @@ def energyPair := tr (T*(Y-D S Y))
 
 /-- The return functional, scaled by θ. -/
 def potential := θ*spectral clipped T - cost P T/2 -
-  θ*ce*energy S T - mult/2*correction S T
+  θ*energyRate μ*energy S T - μ.val/2*correction S T
 
 /-- Add a linear trace perturbation to the potential. -/
-def objective (η : ℝ) (X : Op ι) := potential S P X + η*tr X
+def objective (η : ℝ) (X : Op ι) := potential μ S P X + η*tr X
 
 /-- The averaged correction is continuous on the feasible set. -/
 lemma cont_correction : ContinuousOn (correction S) (domain ι) := by
@@ -132,7 +151,7 @@ lemma cont_cost : Continuous (cost P) := by
   fun_prop
 
 /-- The perturbed potential is continuous on the feasible set. -/
-lemma cont_objective (η : ℝ) : ContinuousOn (objective S P η) (domain ι) := by
+lemma cont_objective (η : ℝ) : ContinuousOn (objective μ S P η) (domain ι) := by
   have c : ContinuousOn (spectral clipped (ι := ι)) (domain ι) :=
     spectral_cont (G := id) clipped_cont continuousOn_id (fun X e => e.1)
   exact ((((continuousOn_const.mul c).sub ((cont_cost P).continuousOn.div_const _)).sub
@@ -142,8 +161,8 @@ lemma cont_objective (η : ℝ) : ContinuousOn (objective S P η) (domain ι) :=
 
 /-- The perturbed potential attains a maximum. -/
 theorem exists_max (η : ℝ) :
-    ∃ T ∈ domain ι, IsMaxOn (objective S P η) (domain ι) T :=
-  domain_compact.exists_isMaxOn ⟨0,domain_zero⟩ (cont_objective S P η)
+    ∃ T ∈ domain ι, IsMaxOn (objective μ S P η) (domain ι) T :=
+  domain_compact.exists_isMaxOn ⟨0,domain_zero⟩ (cont_objective μ S P η)
 
 /-! costreuse.tex eq:returnflow. Quadratic remainders for the two costs. -/
 section
@@ -199,20 +218,20 @@ end
 that depends on the fixed insertion (sec:reuse). -/
 
 /-- Coefficient controlling the quadratic remainder of the potential. -/
-def remainderCost := θ*radius ι*sqF Y + tr (P*(Y*Y))/2 + θ*ce*energy S Y + mult/2*sqF Y
+def remainderCost := θ*radius ι*sqF Y + tr (P*(Y*Y))/2 + θ*energyRate μ*energy S Y + μ.val/2*sqF Y
 
 /-- First order lower bound for the change of potential. -/
 def rate {T : Op ι} (a : 0 ≤ T) (Y : Op ι) :=
-  tr (P*(slack T*Y)) - θ*tr (fc a demand*Y) - 2*θ*ce*energyPair S T Y + mult*saved S a Y
+  tr (P*(slack T*Y)) - θ*tr (fc a demand*Y) - 2*θ*energyRate μ*energyPair S T Y + μ.val*saved S a Y
 
 /-- Bound the change of potential from below through second order. -/
 theorem potential_shift (p : 0 ≤ P) (a : T ∈ domain ι) (b : 0 ≤ Y)
     (s : ℝ) (d : T+s • Y ∈ domain ι) :
-    potential S P T + s*rate S P a.1 Y - s^2*remainderCost S P Y ≤
-    potential S P (T+s • Y) := by
+    potential μ S P T + s*rate μ S P a.1 Y - s^2*remainderCost μ S P Y ≤
+    potential μ S P (T+s • Y) := by
   have h := mul_le_mul_of_nonneg_left (reward_shift T Y s a d) θ_pos.le
   have e := mul_le_mul_of_nonneg_left (correction_shift S a.1 Y s d.1)
-    (by norm_num [mult] : 0 ≤ mult/2)
+    (by have := rate_pos μ; positivity : 0 ≤ μ.val/2)
   unfold potential rate remainderCost
   rw [cost_shift P T Y s p a.1 b,energy_shift]
   linarith only [h,e]
@@ -221,13 +240,13 @@ theorem potential_shift (p : 0 ≤ P) (a : T ∈ domain ι) (b : 0 ≤ Y)
 def Sufficient (P : Op ι) : Prop :=
   ∀ {T B : Op ι} {V : Action F ι} (a : 0 ≤ T), Choice S T B V → 0 < payoff S T B V →
     θ*tr ((1-T)*(B*B)) ≤ tr (P*(slack T*(B*B))) -
-      mult*energyPair S T (B*B) + mult*saved S a (B*B)
+      μ.val*energyPair S T (B*B) + μ.val*saved S a (B*B)
 
 end
 
 /-! costflow.tex. A profitable insertion points strictly into the
 trace-square domain and has strictly positive perturbed first variation (sec:flow). -/
-variable {S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
+variable {μ S} {T B : Op ι} {V : Action F ι} (k : Choice S T B V)
 local notation "u₀" => (payoff S T B V)
 local notation "G₁" => (gradient S T B V)
 
@@ -263,15 +282,15 @@ lemma mass_sq (g : 0 < u₀) : 0 < tr (B*B) := by
   simp [tr] at e
 
 /-- The sufficient local inequality makes the insertion rate nonnegative. -/
-lemma rate_nn {P : Op ι} (j : Sufficient S P) (a : 0 ≤ T) (g : 0 < u₀) :
-    0 ≤ rate S P a (B*B) := by
+lemma rate_nn {P : Op ι} (j : Sufficient μ S P) (a : 0 ≤ T) (g : 0 < u₀) :
+    0 ≤ rate μ S P a (B*B) := by
   have b := bound_left (fc_le a (f := demand) (g := toll) (fun _ => demand_le _))
     (square_pos k.star)
   have h := j a k g
   have c := k.cubic a g
-  unfold rate energyPair ce
+  unfold rate energyPair energyRate
   unfold energyPair at h
-  norm_num [θ,z,mult,lam] at h c ⊢
+  norm_num [θ,z,lam] at h c ⊢
   linarith only [b,h,c]
 
 end Choice
@@ -293,15 +312,15 @@ lemma enter {Y : Op ι} (d : T ∈ domain ι) (b : 0 ≤ Y)
 
 include k in
 /-- A profitable insertion strictly increases the perturbed objective. -/
-theorem Choice.strict (p : 0 ≤ P) (j : Sufficient S P) (d : T ∈ domain ι)
+theorem Choice.strict (p : 0 ≤ P) (j : Sufficient μ S P) (d : T ∈ domain ι)
     (g : 0 < u₀) (h : 0 < η) :
-    ∃ U ∈ domain ι, objective S P η T < objective S P η U := by
+    ∃ U ∈ domain ι, objective μ S P η T < objective μ S P η U := by
   obtain ⟨s,e,m,n⟩ := small_two (mul_pos (by norm_num : (0:ℝ)<2) (k.inward g))
-    (mul_pos h (k.mass_sq g)) (sqF (B*B)) (remainderCost S P (B*B))
+    (mul_pos h (k.mass_sq g)) (sqF (B*B)) (remainderCost μ S P (B*B))
   have c := square_pos k.star
   have f := enter d c e m
   refine ⟨_,f,?_⟩
-  have w := potential_shift S P T (B*B) p d c s f
+  have w := potential_shift μ S P T (B*B) p d c s f
   rw [objective,objective,tr_add,tr_smul]
   linarith only [w,mul_nonneg e.le (k.rate_nn j d.1 g),mul_lt_mul_of_pos_left n e]
 
@@ -311,8 +330,8 @@ def Stopped (S : Scan F ι) (T : Op ι) : Prop :=
     tr ((1-T)*(Y*Y)) ≤ lam*effort S Y W
 
 /-- Every maximizer satisfies the stopping inequality. -/
-theorem stop (p : 0 ≤ P) (j : Sufficient S P) (d : T ∈ domain ι) (h : 0 < η)
-    (m : IsMaxOn (objective S P η) (domain ι) T) : Stopped S T := by
+theorem stop (p : 0 ≤ P) (j : Sufficient μ S P) (d : T ∈ domain ι) (h : 0 < η)
+    (m : IsMaxOn (objective μ S P η) (domain ι) T) : Stopped S T := by
   obtain ⟨B,V,r⟩ := choose S T
   have e : payoff S T B V ≤ 0 := by
     by_contra! g

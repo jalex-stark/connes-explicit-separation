@@ -209,10 +209,23 @@ lemma decay_pos : 0 < decay := by norm_num [decay,stretch]
 lemma decay_lt : decay < 1 := by norm_num [decay,stretch]
 /-- The immediate cubic coefficient is positive. -/
 lemma spend_pos : 0 < spend := by norm_num [spend]
+
+/-- Corrected gain at any admissible insertion rate. -/
+def gainAt (μ : Insertion) (s : ℝ) := clipped s-μ.val/(2*θ)*deficit s
+
+/-- Maximal deficit price, used for raw line reports. -/
+def billFee := big/(2*θ)
+def billCash (s : ℝ) := clipped s-billFee*deficit s
+def billHigh (y : ℝ) := Penalty.mid y-billFee*(y-1+keep)^2
+
+/-- It suffices to prove the scalar return at the largest insertion rate. -/
+lemma min_gain (μ : Insertion) (s : ℝ) : billCash s ≤ gainAt μ s := by
+  exact sub_le_sub_left (mul_le_mul_of_nonneg_right
+    (div_le_div_of_nonneg_right μ.property.2 (by norm_num [θ]))
+    (sq_nonneg _)) _
+
 /-- The retained deficit price is positive. -/
-lemma fee_pos : 0 < Penalty.fee := by norm_num [Penalty.fee,mult,θ]
-/-- The correction multiplier is positive. -/
-lemma mult_pos : 0 < mult := by norm_num [mult]
+lemma billFee_pos : 0 < billFee := by norm_num [billFee,big,θ]
 
 /-- The first penalty is nonnegative. -/
 lemma first_pos (x : ℝ) : 0 ≤ first x := le_max_right _ _
@@ -228,15 +241,15 @@ lemma cubic_of_le (h : x ≤ 1) : cubic x = Penalty.mid (1-x) := by
   ring
 
 /-- The unclipped corrected middle branch bounds the gain from below. -/
-lemma cash_low (h : x ≤ 1) : Penalty.mid (1-x)-Penalty.fee*deficit x ≤ cash x := by
-  rw [cash,clipped,cubic_of_le h]
+lemma billCash_low (h : x ≤ 1) : Penalty.mid (1-x)-billFee*deficit x ≤ billCash x := by
+  rw [billCash,clipped,cubic_of_le h]
   gcongr
   exact le_max_left _ _
 
-/-- The corrected clipped gain is nonnegative. -/
-lemma cash_pos (h : 0 ≤ x) : 0 ≤ cash x := by
+/-- The corrected clipped gain at the highest price is nonnegative. -/
+lemma billCash_pos (h : 0 ≤ x) : 0 ≤ billCash x := by
   rcases le_total keep x with g|g
-  · simp only [cash,deficit,shortfall,max_eq_right (sub_nonpos.mpr g)]
+  · simp only [billCash,deficit,shortfall,max_eq_right (sub_nonpos.mpr g)]
     norm_num
     exact le_max_right _ _
   have a : 1-keep ≤ 1-x := by linarith
@@ -247,11 +260,11 @@ lemma cash_pos (h : 0 ≤ x) : 0 ≤ cash x := by
     have z2 : 0 ≤ 1-z := by norm_num [z]
     unfold Penalty.mid
     gcongr
-  apply le_trans _ (cash_low (show x ≤ 1 by linarith))
+  apply le_trans _ (billCash_low (show x ≤ 1 by linarith))
   rw [sub_nonneg,deficit,shortfall,max_eq_left e]
-  refine le_trans ?_ ((show Penalty.fee*keep^2 ≤ Penalty.mid (1-keep) by
-    norm_num [Penalty.fee,mult,θ,keep,Penalty.mid,baseFee,z]).trans m)
-  exact mul_le_mul_of_nonneg_left (by gcongr; linarith) fee_pos.le
+  refine le_trans ?_ ((show billFee*keep^2 ≤ Penalty.mid (1-keep) by
+    norm_num [billFee,big,θ,keep,Penalty.mid,baseFee,z]).trans m)
+  exact mul_le_mul_of_nonneg_left (by gcongr; linarith) billFee_pos.le
 
 /-! Exact rational cubic comparisons in costreuse.tex eq:returnscalar,
 with the retained deduction of costrest.tex. -/
@@ -265,21 +278,21 @@ lemma cubic_of_ge (h : 1 ≤ x) : cubic x = negSide (x-1) := by
   ring
 
 /-- Lower bound the corrected gain at zero. -/
-lemma cash_zero : Penalty.high 1 ≤ cash 0 := by
-  have e := cash_low (x := 0) (by norm_num)
-  simpa [deficit,shortfall,Penalty.high,max_eq_left (by norm_num [keep] : 0 ≤ keep)] using e
+lemma billCash_zero : billHigh 1 ≤ billCash 0 := by
+  have e := billCash_low (x := 0) (by norm_num)
+  simpa [deficit,shortfall,billHigh,max_eq_left (by norm_num [keep] : 0 ≤ keep)] using e
 
 /-- Pay for the middle branch by the immediate cubic term and the discounted gain at zero. -/
 lemma return_pos (h : 0 ≤ x) :
-    Penalty.mid x ≤ spend*x^3+decay*cash 0 := by
-  apply le_trans _ (add_le_add le_rfl (mul_le_mul_of_nonneg_left cash_zero decay_pos.le))
-  norm_num [Penalty.mid,Penalty.high,Penalty.fee,mult,θ,z,baseFee,keep,spend,decay,stretch]
+    Penalty.mid x ≤ spend*x^3+decay*billCash 0 := by
+  apply le_trans _ (add_le_add le_rfl (mul_le_mul_of_nonneg_left billCash_zero decay_pos.le))
+  norm_num [Penalty.mid,billHigh,billFee,big,θ,z,baseFee,keep,spend,decay,stretch]
   linarith only [h,sq_nonneg (x-173/1000),mul_nonneg h (sq_nonneg (x-173/1000))]
 
 /-- Pay for the excess branch near one by the discounted gain at zero. -/
-lemma return_neg (h : 0 ≤ x) : negSide x ≤ decay*cash 0 := by
-  apply le_trans _ (mul_le_mul_of_nonneg_left cash_zero decay_pos.le)
-  norm_num [negSide,lam,Penalty.high,Penalty.mid,Penalty.fee,mult,θ,z,baseFee,keep,decay,stretch]
+lemma return_neg (h : 0 ≤ x) : negSide x ≤ decay*billCash 0 := by
+  apply le_trans _ (mul_le_mul_of_nonneg_left billCash_zero decay_pos.le)
+  norm_num [negSide,lam,billHigh,Penalty.mid,billFee,big,θ,z,baseFee,keep,decay,stretch]
   linarith only [h,sq_nonneg (x-317/1000),mul_nonneg h (sq_nonneg (x-317/1000))]
 
 /-- The cubic is nonpositive from 1.65 onward. -/
@@ -297,11 +310,11 @@ def turnAt (s : ℝ) := β-stretch*(β-s)
 
 /-- Compare the excess cubic to the upper branch at the transformed argument. -/
 lemma turn_low (a : 0 ≤ turnAt x) (b : turnAt x ≤ keep) :
-    negSide (x-1) ≤ decay * Penalty.high (1-turnAt x) := by
+    negSide (x-1) ≤ decay * billHigh (1-turnAt x) := by
   norm_num [turnAt,stretch,β,keep] at a b
   have l : 0 ≤ x-148/100 := by linarith only [a]
   have r : 0 ≤ 152/100-x := by linarith only [b]
-  norm_num [negSide,Penalty.high,Penalty.mid,Penalty.fee,turnAt,lam,z,baseFee,mult,
+  norm_num [negSide,billHigh,Penalty.mid,billFee,turnAt,lam,z,baseFee,big,
     θ,decay,stretch,β,keep]
   linarith only [r,mul_nonneg r l,pow_nonneg r 3]
 
@@ -314,12 +327,12 @@ lemma turn_high (h : x ≤ 165/100) :
 
 /-- Control the excess by the discounted corrected gain throughout the transition. -/
 lemma turn_cash (a : 0 ≤ turnAt x) (h : x ≤ 165/100) :
-    negSide (x-1) ≤ decay * cash (turnAt x) := by
+    negSide (x-1) ≤ decay * billCash (turnAt x) := by
   have e : turnAt x ≤ 1 := by norm_num [turnAt,stretch,β]; linarith
-  apply le_trans _ (mul_le_mul_of_nonneg_left (cash_low e) decay_pos.le)
+  apply le_trans _ (mul_le_mul_of_nonneg_left (billCash_low e) decay_pos.le)
   rcases le_total (turnAt x) keep with g|g
   · refine (turn_low a g).trans_eq ?_
-    rw [deficit,shortfall,max_eq_left (sub_nonneg.mpr g),Penalty.high]
+    rw [deficit,shortfall,max_eq_left (sub_nonneg.mpr g),billHigh]
     ring
   · rw [deficit,shortfall,max_eq_right (sub_nonpos.mpr g)]
     norm_num
@@ -336,18 +349,18 @@ lemma second_zero (a : x ≤ 1) : second x = 0 := by
 
 /-- Cover the cubic on the left using both the immediate and discounted terms. -/
 lemma return_left (a : x ≤ 1) :
-    cubic x ≤ spend*first x^3+decay*cash (second x) := by
+    cubic x ≤ spend*first x^3+decay*billCash (second x) := by
   have e := sub_nonneg.mpr a
   rw [second_zero a,cubic_of_le a,first,max_eq_left e]
   exact return_pos e
 
 /-- Cover the cubic on the right by the discounted term alone. -/
-lemma return_right (a : 1 ≤ x) : cubic x ≤ decay * cash (second x) := by
+lemma return_right (a : 1 ≤ x) : cubic x ≤ decay * billCash (second x) := by
   rcases le_total (165/100) x with h|h
-  · exact (return_far h).trans (mul_nonneg decay_pos.le (cash_pos (second_pos x)))
+  · exact (return_far h).trans (mul_nonneg decay_pos.le (billCash_pos (second_pos x)))
   have e : 0 ≤ β-x := by norm_num [β]; linarith only [h]
   rw [cubic_of_ge a,second,max_eq_left e]
-  change negSide (x-1) ≤ decay*cash (max (turnAt x) 0)
+  change negSide (x-1) ≤ decay*billCash (max (turnAt x) 0)
   rcases le_total (turnAt x) 0 with c|c
   · rw [max_eq_right c]
     exact return_neg (sub_nonneg.mpr a)
@@ -355,13 +368,19 @@ lemma return_right (a : 1 ≤ x) : cubic x ≤ decay * cash (second x) := by
     exact turn_cash c h
 
 /-- The two terms together pay for the clipped cubic on the full range. -/
-theorem return_scalar (x : ℝ) :
-    clipped x ≤ spend*first x^3+decay*cash (second x) := by
+theorem raw_return (x : ℝ) :
+    clipped x ≤ spend*first x^3+decay*billCash (second x) := by
   have p := mul_nonneg spend_pos.le (pow_nonneg (first_pos x) 3)
-  refine max_le ?_ (add_nonneg p (mul_nonneg decay_pos.le (cash_pos (second_pos x))))
+  refine max_le ?_ (add_nonneg p (mul_nonneg decay_pos.le (billCash_pos (second_pos x))))
   rcases le_total x 1 with h|h
   · exact return_left h
   · exact (return_right h).trans (le_add_of_nonneg_left p)
+
+/-- The same return inequality applies at all the smaller rates. -/
+theorem return_scalar (μ : Insertion) (x : ℝ) :
+    clipped x ≤ spend*first x^3+decay*gainAt μ (second x) :=
+  (raw_return x).trans (add_le_add le_rfl
+    (mul_le_mul_of_nonneg_left (min_gain μ _) decay_pos.le))
 
 /-! Recover the actual Penalty.retained reward at the initial penalty (sec:inspect). -/
 
@@ -388,7 +407,7 @@ lemma neg_base (b : x ≤ sideFee) : baseFee ≤ negSide x := by
 lemma retained_right (a : 1 ≤ x) : Penalty.retained (1-x) ≤ cash x := by
   rw [Penalty.retained]
   split
-  · exact cash_pos (by linarith)
+  · exact (billCash_pos (by linarith : 0 ≤ x)).trans (min_gain ordinaryRate x)
   next h =>
     rw [if_pos (by linarith : 1-x ≤ 0)]
     refine (low_bound (by linarith) (by linarith)).trans ?_
@@ -401,7 +420,10 @@ lemma retained_right (a : 1 ≤ x) : Penalty.retained (1-x) ≤ cash x := by
 lemma retained_le (x : ℝ) : Penalty.retained (1-x) ≤ cash x := by
   rcases le_or_gt 1 x with e|e
   · exact retained_right e
-  apply le_trans _ (cash_low e.le)
+  have u : Penalty.mid (1-x)-Penalty.fee*deficit x ≤ cash x := by
+    rw [cash,clipped,cubic_of_le e.le]
+    exact sub_le_sub_right (le_max_left _ _) _
+  apply le_trans _ u
   rw [Penalty.retained,if_neg (by linarith [side_pos] : ¬1-x ≤ -sideFee),
     if_neg (by linarith : ¬1-x ≤ 0),deficit,shortfall]
   split
