@@ -15,12 +15,12 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 
 | Measure | Base | Working result |
 | --- | ---: | ---: |
-| Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 264,688 |
-| Local bytes | 13,830,602 | 11,735,101 |
-| GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 70,384 |
-| GapFormal bytes | 4,487,811 | 2,938,556 |
+| Local modules | 3,358 | 2,123 |
+| Local lines | 306,916 | 263,277 |
+| Local bytes | 13,830,602 | 11,676,170 |
+| GapFormal modules | 1,349 | 242 |
+| GapFormal lines | 101,301 | 68,973 |
+| GapFormal bytes | 4,487,811 | 2,879,625 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -405,3 +405,26 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   linear program found a 12-term degree-13 polynomial with fewer
   subdivisions. Each Bernstein coefficient passes a separate exact
   rational check (`1220-cf13`). The Lean proof still needs timing.
+
+### Checkpoint at 02:10 UTC
+
+* The third incremental build passed both targets at `ba150bd`
+  (`1220-cf43`). Both standalone checks passed at that source revision
+  (`1220-2870`), with one and eleven axiom reports respectively, all
+  restricted to the allowed three. This is an intermediate result.
+* `258a8dc` removed 113 unreachable declarations, including two instances,
+  from 61 files. Every nonempty file had a use. The audit used both the
+  kernel constant graph and the references in the elaboration metadata.
+* `1692685` shared the covariance proof between both decoding geometries.
+  `7c3e90c` made both transpose calculations explicit. `7d6524d` used
+  the coprime map lemma and one common degree bound for the two variables.
+* `69fb7d1` stored the polynomial and derivative together and checked the
+  degree-13 candidate on eight subintervals. Both candidate proofs passed
+  (`1220-c1f9`). The 12-term choice used 16.58 user seconds against 18.39
+  for the 13-term alternative. Neither uses executable certificate checks.
+* `f906d18` applied the score and harmonic bounds directly, bypassing
+  CollisionResult, SortedResult, StaticResult and the LocalTrace adapter.
+  `84da36a` trimmed unused local notation and explicit open lists.
+* The next full incremental build is `1220-2bdf`. Further work includes
+  pruning imports from the refreshed graph and testing the last few
+  slow modules before the clean clone run.
