@@ -39,7 +39,4 @@ theorem messageBytes_le_iff (C : CGame) (budget : ℕ) :
   · rintro ⟨x,y,a,b,h,hx,hy,ha,hb⟩
     omega
 
-#print axioms binary_index_iff
-#print axioms messageBits_le_iff
-#print axioms messageBytes_le_iff
 end MIPStar.GapFormal

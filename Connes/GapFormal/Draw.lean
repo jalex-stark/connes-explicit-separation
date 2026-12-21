@@ -120,8 +120,5 @@ lemma point_E (x : X) (f : X → ℝ) : (point x).E f = f x := by
   classical
   simp [point,E]
 
-#print axioms ext
-#print axioms bind_E
-#print axioms product_E
 end Draw
 end MIPStar.GapFormal.Signal

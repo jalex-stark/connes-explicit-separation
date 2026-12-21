@@ -61,6 +61,4 @@ theorem transfer (hr : Orth R) (he : Orth E) (hc : R*E = E*R) (hz : R *ᵥ z = z
     mul_le_mul_of_nonneg_right hu (mul_nonneg ht' hn)]
 
 end Forward
-#print axioms Forward.split
-#print axioms Forward.transfer
 end MIPStar.GapFormal.ScalePrice

@@ -85,5 +85,4 @@ theorem correlation_product (p : X → ℝ) (q : Y → ℝ)
   rw [he, hf, hg]
   simp
 
-#print axioms correlation_product
 end MIPStar.GapFormal

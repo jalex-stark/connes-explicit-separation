@@ -37,7 +37,6 @@ theorem flagged {I X A : Type} [Fintype X] {d : WidthLaw I} (c : Codec d X A) (n
   · simp [send,p,emit,not_lt.mpr p]
   · simp [send,p,emit,lt_of_not_ge p]
 
-#print axioms flagged
 end Signal.Codec
 
 namespace ScalePrice
@@ -67,7 +66,6 @@ theorem Slot.packet_layout {X D : Type} [Fintype X] [Fintype D]
     rw [l.symm_apply_apply]
     exact k x
 
-#print axioms Slot.packet_layout
 end ScalePrice
 
 /-- The 4,048-trial witness of sec:scaleprice with the explicit flag, answer
@@ -88,5 +86,4 @@ theorem scale_price_flagged :
   obtain ⟨X,D,b,d,G,c,s,_,co,_,q,r,_,_,_,_,m,h⟩ := scale_price_trials
   exact ⟨X,D,b,d,G,c,s,co,q,r,m,h,s.packet_layout 4048 2060302 1268503⟩
 
-#print axioms scale_price_flagged
 end MIPStar.GapFormal

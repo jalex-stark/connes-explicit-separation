@@ -62,6 +62,4 @@ theorem symmetric (S : Synchronous Z D) (x y : Z) (a b : D) :
   exact S.agree
 
 end Synchronous
-#print axioms Synchronous.diagonal
-#print axioms Synchronous.symmetric
 end MIPStar.GapFormal

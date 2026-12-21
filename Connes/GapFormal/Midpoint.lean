@@ -1,4 +1,4 @@
-import Connes.GapFormal.ScalarRule
+import Connes.GapFormal.ScalarDual
 
 /-! Dinur/paper/costmoving.tex, midpoint rule. At a fixed sum the
 determinant is concave in the product, so only three edges remain. -/
@@ -58,16 +58,6 @@ private lemma disc_same (ht : 3/2 ≤ t) (hk : 1 ≤ k) (he : k*(4*t-1) = t*(t+2
     ring
   rw [e]
   exact mul_nonneg (by positivity) hb
-
-/-- Interpolate between endpoint values of a concave quadratic (sec:moving). -/
-private lemma concave_quad {a b c l r x : ℝ} (ha : a ≤ 0) (hl : l ≤ x) (hr : x ≤ r)
-    (u : 0 ≤ a*l^2+b*l+c) (v : 0 ≤ a*r^2+b*r+c) : 0 ≤ a*x^2+b*x+c := by
-  rcases (hl.trans hr).eq_or_lt with he | he
-  · rwa [le_antisymm (hr.trans_eq he.symm) hl]
-  apply nonneg_of_mul_nonneg_right _ (sub_pos.mpr he)
-  linarith only [mul_nonneg (sub_nonneg.mpr hr) u,mul_nonneg (sub_nonneg.mpr hl) v,
-    mul_nonneg (mul_nonneg (neg_nonneg.mpr ha) (sub_pos.mpr he).le)
-      (mul_nonneg (sub_nonneg.mpr hl) (sub_nonneg.mpr hr))]
 
 /-- Leading coefficient in the product variable (sec:moving). -/
 private def qa (t k : ℝ) := 8*(k+t-2*k*t)
@@ -131,5 +121,4 @@ theorem midpoint (ht : 3/2 ≤ t) : Scalar t (mid t) 0 := by
   field_simp
   ring
 
-#print axioms midpoint
 end MIPStar.GapFormal.Moving

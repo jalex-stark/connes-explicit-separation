@@ -1,6 +1,6 @@
-import Connes.GapFormal.RawDrift
+import Connes.GapFormal.RawEdge
 
-/-! costgrove.tex. Transfer active mass through a single raw-line reading. -/
+/-! costgrove.tex. Compare the between-line variation to deviation from point data (sec:grove). -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
@@ -8,50 +8,220 @@ open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
 local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
-
 set_option synthInstance.maxSize 4096
 open scoped Classical
+
 namespace Grove
 open HS Channel Wire Leakage
+
 variable {A B F ι κ : Type} [Fintype A] [Fintype B] [Fintype F] [Fintype ι] [Fintype κ]
   [DecidableEq ι] [DecidableEq κ]
 
 namespace Raw
 open Fee Bill Flow
 open scoped Matrix.Norms.L2Operator
-
-
 open Real Decoder
+
+section
+
+omit [DecidableEq ι]
 variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
 variable [Field F] {e : Geometry F}
 local notation "Pts" => (Draw.uniform (Point F))
 local notation "Lns" => (Draw.uniform L)
 local notation "Par" => (Draw.uniform T)
 
+namespace Slots
+variable (s : Slots e L T)
+
+/-- Compare between-line and within-line variation for sampled point data. -/
+lemma centered (f : Point F → ι → ℂ) :
+    √(var (Lns) (s.along f)) ≤
+      ratio * √((Lns).E (fun w => var (Par) (fun i => f (s.atPt w i)))) := by
+  have a := (s.along_bound f).trans (mul_le_mul_of_nonneg_right
+    (by norm_num [rep,W.s₀] : rep ≤ W.s₀) (var_nn _ _))
+  have c : var (Pts) f = var (Lns) (s.along f) +
+      (Lns).E (fun w => var (Par) (fun i => f (s.atPt w i))) := by
+    simp only [var,s.along_mean,Draw.sub,s.mass (fun x => N₂ (f x))]
+    unfold along
+    abel
+  rw [c] at a
+  unfold ratio
+  rw [← sqrt_mul (by norm_num [W.s₀] : 0 ≤ W.s₀/(1-W.s₀)),div_mul_eq_mul_div]
+  apply sqrt_le_sqrt
+  rw [le_div_iff₀ (by norm_num [W.s₀])]
+  linarith only [a]
+end Slots
+
+end
+
+/-! Mismatch and variance of all parameterized line gates (sec:grove). -/
+variable {L T : Type} [Fintype L] [Fintype T] [Nonempty L] [Nonempty T]
+variable [Field F] {e : Geometry F}
+local notation "Pts" => (Draw.uniform (Point F))
+local notation "Lns" => (Draw.uniform L)
+local notation "Par" => (Draw.uniform T)
+
+/-! A decoded label agrees everywhere with one report on each line (sec:grove). -/
 variable (v : ι × κ → ℂ)
-local notation "AL" => (Actor.left (ι:=ι) κ)
 local notation "BR" => (Actor.right (κ:=κ) ι)
+
+section
+variable [DecidableEq F] {s : Slots e L T} {f : A → Point F → F}
+
+/-- Require an exact raw report for the restriction of each label to each line. -/
+structure Review (s : Slots e L T) (N : Instruments F κ) (f : A → Point F → F)
+    (B : Type) [Fintype B] extends Probe s N B where
+  exact_read : ∀ a w, ∃ b, ∀ i, read w i b = f a (s.atPt w i)
+
+namespace Review
+variable {N : Instruments F κ} (d : Review s N f B) (a : A)
+
+omit [Fintype A] in
+/-- An answer agrees with a label either everywhere or with small probability. -/
+lemma rare (w : L) (b : B) :
+    let r := Grove.rate (Par) (fun t => decide (d.read w t b = f a (s.atPt w t)))
+    r ≤ err ∨ r = 1 := by
+  obtain ⟨c,k⟩ := d.exact_read a w
+  simp only [Grove.rate,← k,decide_eq_true_eq]
+  by_cases h : b = c
+  · right; simp only [h,if_true,Draw.const]
+  exact Or.inl (d.collision w b c h)
+
+/-- Build the raw parameter tests from the physical measurement. -/
+def screen (ι : Type) [Fintype ι] [DecidableEq ι] (d : Review s N f B)
+    (a : A) : Cloud L T B (ι × κ) err where
+  gate w := {
+    p := (Par)
+    Q := (Actor.right ι).pvm (d.Q w)
+    hit t b := decide (d.read w t b = f a (s.atPt w t))
+    few := d.rare a w }
+  uniform _ := rfl
+
+omit [Fintype A] in
+/-- Identify each parameter test with the corresponding lifted scalar effect. -/
+lemma single (w : L) (t : T) :
+    ((d.screen ι a).gate w).test t =
+      (BR).op (((scan e N).P (s.atPt w t) (s.prompt w t)).E (f a (s.atPt w t))) := by
+  rw [d.observed]
+  simp only [screen,Gate.test,BridgeWalsh.select,Actor.pvm,HS.coarse,
+    BridgeHybrid.group,BridgeHybrid.part,map_sum,decide_eq_true_eq]
+  exact sum_congr rfl fun b _ => by split <;> simp
+
+omit [Fintype ι] [DecidableEq ι] [DecidableEq F] in
+/-- Transfer a raw line average to the original point and prompt distribution. -/
+lemma across (s : Slots e L T) (G : Point F → Line F → Op ι) :
+    mix (Lns).w (fun w => mix (Par).w fun t => G (s.atPt w t) (s.prompt w t)) =
+    mix (Pts).w (fun z => mix (e.lines z).w (G z)) := by
+  ext i j
+  apply Complex.ext
+  · simp only [m_re]; exact (s.incidence fun z w => (G z w i j).re).symm
+  · simp only [m_im]; exact (s.incidence fun z w => (G z w i j).im).symm
+
+omit [Fintype A] in
+/-- The mean raw test is the lifted prediction effect. -/
+lemma screen_mean :
+    mix (Lns).w (fun w => ((d.screen ι a).gate w).M) =
+    (BR).op (prediction (scan e N) f a) := by
+  change mix (Lns).w (fun w => mix (Par).w (fun t => ((d.screen ι a).gate w).test t)) = _
+  simp only [single,Actor.mix_op]
+  rw [across s (G:=fun x w => ((scan e N).P x w).E (f a x))]
+  rfl
+
+omit [Fintype A] in
+/-- Compute the overall sampled response by applying the prediction. -/
+lemma response_mean :
+    (d.screen ι a).overall v = (BR).op (prediction (scan e N) f a) *ᵥ v := by
+  rw [← screen_mean d a,apply_mix]
+  rfl
+
+omit [Fintype A] in
+/-- The mean raw cost equals the pairing with prediction failure. -/
+lemma screen_cost :
+    (d.screen ι a).cost v = pair v 1 (missLabel (scan e N) f a) := by
+  have g := m_ip (Lns) (fun w => ((d.screen ι a).gate w).J) v v
+  rw [show (d.screen ι a).cost v = _ from g.symm]
+  simp only [Gate.J,m_sub,m_const,screen_mean,missLabel]
+  change _ = ip v ((BR).op (1 - prediction (scan e N) f a) *ᵥ v)
+  rw [map_sub,map_one]
+
+end Review
+
+end
+
+/-! Weighted active mass and its constant component (sec:grove). -/
 variable [DecidableEq F] {s : Slots e L T} {f : A → Point F → F}
   (M : Instruments F ι) (N : Instruments F κ)
   (d : Review s N f B) (m : Player (scan e M) f) (n : Player (scan e N) f)
 local notation "S₁" => (scan e M)
 local notation "S₂" => (scan e N)
-local notation "V₁" => (Channel.variance (primary (S₁)))
-local notation "V₂" => (Channel.variance (primary (S₂)))
-local notation "loss" => (badPred v m (S₂))
-local notation "fullD" => (√loss + √(pair v m.failure 1))
 
-/-- Distance between the raw sampled response and the weighted remote point values (sec:grove). -/
+section
+
+/-- Raw mismatch against one weighted label. -/
+def miss (T : A → Op ι) (a : A) :=
+  (d.screen ι a).cost (weight v (T a))
+
+omit [Fintype A] in
+/-- Weighted mismatch is nonnegative. -/
+lemma miss_nn (T : A → Op ι) (a : A) :
+    0 ≤ miss v N d T a := Cloud.nonneg _ _
+
+/-- Summing weighted mismatch for successful factors gives prediction error. -/
+lemma actual_bad :
+    ∑ a, miss v N d m.E a = badPred v m (scan e N) := by
+  simp only [miss,Review.screen_cost,weighted_pair,Player.gram_E,badPred]
+
+/-- Change from successful factors to label factors at the cost of root failure. -/
+theorem active_transfer :
+    √(∑ a, miss v N d m.U a) ≤ √(badPred v m (scan e N)) + √(pair v m.failure 1) := by
+  rw [← actual_bad v M N d m]
+  exact ((Costs.root (miss_nn v N d m.E)).plus (Costs.bound
+    (fun a => sq_nonnegative _) (total_move v M m))).cover (miss_nn v N d m.U)
+    (fun a => Cloud.triangle _ _ _)
+include d in
+omit [Fintype A] in
+/-- Identify the remote mean array with the raw response mean. -/
+lemma remote_mean (X : Op ι) (a : A) :
+    (Pts).mean (remoteArray v N e f X a) =
+    (d.screen ι a).overall (weight v X) := by
+  rw [Review.response_mean]
+  unfold remoteArray Bat
+  simp only [← apply_mix,Actor.mix_op]
+  rfl
+
+/-- Sum the mean displacements over the label alphabet. -/
+def driftSum := ∑ a, (d.screen ι a).drift (weight v (m.U a)) (weight v (m.E a))
+
+/-- Charge all mean displacements to the ordinary discrepancy. -/
+lemma drift_bound : driftSum v M N d m ≤ gapCost v (S₁) (S₂) := by
+  rw [← mean_gap]
+  refine le_trans (b:=∑ a, (Pts).E fun x =>
+    N₂ (weight (offset v (S₁) (S₂) x (f a x)) (m.U a))) ?_ ?_
+  · refine sum_le_sum fun a _ => ?_
+    rw [Cloud.drift,← local_mean,← remote_mean,← mean_diff]
+    refine ((Pts).jensen _).trans_eq (Draw.cong _ fun x => ?_)
+    rw [localArray,remoteArray,Bat,swap_weight,offset,sub_mulVec]
+    simp only [weight,Matrix.mulVec_sub,Bat]
+  · rw [← Draw.sum]
+    exact Draw.mono _ fun x => drop m (offset v (S₁) (S₂) x) (fun a => f a x)
+
+end
+
+/-! Transfer active mass through a single raw-line reading (sec:grove). -/
+
+/-- Distance between the raw sampled response and the weighted remote point values. -/
 def remoteChange (T : A → Op ι) (a : A) :=
-  Slots.distance s (remoteArray v N e f (T a) a) ((d.screen ι a).response (weight v (T a)))
+  dist (fun w t => remoteArray v N e f (T a) a (s.atPt w t))
+    ((d.screen ι a).response (weight v (T a)))
 
 omit [Fintype A] in
-/-- The raw weighted distance is nonnegative (sec:grove). -/
+/-- The raw weighted distance is nonnegative. -/
 lemma remote_nn (T : A → Op ι) (a : A) : 0 ≤ remoteChange v N d T a :=
-  Slots.dist_nn _ _ _
+  dist_nn _ _
 
 omit [Fintype A] in
-/-- Bound one label's distance by the remote variance with its local weight (sec:grove). -/
+/-- Bound one label's distance by the remote variance with its local weight. -/
 lemma remote_cap (T : A → Op ι) (a : A) :
     remoteChange v N d T a ≤ pair v (Bridge.gram (T a)) (Channel.variance (primary (S₂))) := by
   let H := (BR).reader (S₂)
@@ -71,18 +241,18 @@ lemma remote_cap (T : A → Op ι) (a : A) :
   rw [Actor.mean_op,Cloud.response,Gate.sampled,Review.single]
   rfl
 
-/-- Keep the total local weight when adding the variance costs (sec:grove). -/
+/-- Keep the total local weight when adding the variance costs. -/
 theorem remote_total (T : A → Op ι) :
     ∑ a, remoteChange v N d T a ≤
     pair v (∑ a, Bridge.gram (T a)) (Channel.variance (primary (S₂))) := by
   rw [pair_sum_l]
   exact sum_le_sum fun a _ => remote_cap v N d T a
 
-/-- Variation of the raw line means under a chosen weight (sec:grove). -/
+/-- Variation of the raw line means under a chosen weight. -/
 def moving (T : A → Op ι) (a : A) :=
   (d.screen ι a).variation (weight v (T a))
 
-/-- Control the total raw variation by the changes and mismatch (sec:grove). -/
+/-- Control the total raw variation by the changes and mismatch. -/
 theorem moving_cost (T : A → Op ι) :
     √(∑ a, moving v N d T a) ≤
       (1+ratio)*√(pair v (∑ a, Bridge.gram (T a)) (Channel.variance (primary (S₂)))) +
@@ -92,10 +262,8 @@ theorem moving_cost (T : A → Op ι) :
   have b := Costs.root (miss_nn v N d T)
   refine ((a.scale (by positivity : 0 ≤ 1+ratio)).plus
     (b.scale (by positivity : 0 ≤ ratio*√err))).cover (fun a => var_nn _ _) ?_
-  exact fun a => Cloud.line_cost _ _ s _
-
-#print axioms remote_total
-#print axioms moving_cost
+  exact fun a => Cloud.line_cost _ _ err_pos.le _
+    (s.centered (remoteArray v N e f (T a) a))
 
 end Raw
 end Grove

@@ -1,68 +1,54 @@
 import Connes.Dinur.TicketGame
-import Connes.AgyGap.FastFoldMeridian
+import Connes.Phase3Obstruction.MeridianResult
 
-/-! Upgrade the Dinur equality-check game (121x101 questions, 4x4 answers)
-from b = 276 to b = 270 using FastFoldMeridian.growing (C = 455/100 at r = 123). -/
-namespace MIPStar.Connes.AgyGap.AgyTicket
-open Square Win Fold65 Phase3Gap AltPort Crown Finset Dinur.Ticket
+/-! Fold65 exclusion for Dinur.SignalTicket. The folded Meridian profile at
+r = 123 gives the contradiction used in the seven-bit game at b = 270. -/
+namespace MIPStar.Connes.AgyGap.Meridian
+open Phase3Obstruction Phase3Obstruction.Meridian
+open AltPort Crown Weighted Hinge
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 16000
+
+theorem folded :
+    let t := tiny 123/(2271/1000)
+    Fits 6 (161*t) (109*t) (4118/100*t) (4118/100*t)
+      ⟨9482*t,2638*t,962*t,2444*t,7402*t,8594*t,8486*t⟩ (44109*t) := by
+  norm_num [Fits,Arc.totalRate,Arc.subtotal,Arc.numerals.1,Arc.numerals.2,Arc.fullRate,North.extra,Arc.baseRate,Arc.shearRate,Atlas.rateTip,
+    Ledger.load,Ledger.path,tiny,Arc.lampRate,Arc.pairRate,Arc.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
+    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
+end MIPStar.Connes.AgyGap.Meridian
+
+namespace MIPStar.Connes.AgyGap.FastFoldMeridian
+open Phase3Gap Phase3Gap.FastFold Square Crest Crown ConnesSeven Point Phase3Obstruction
 noncomputable section
-set_option maxRecDepth 8192
+set_option maxHeartbeats 7200000
+set_option maxRecDepth 65536
+variable {d k : ℕ} {Z : Rect d k} {η : ℝ} {X : Fin 27 → U d} {Y : Fin 27 → U k}
 
-theorem q_bound : spec.game.qValue ≤ 1 - (1/2 : ℝ)^270 := by
-  change spec.played.qValue ≤ 1 - tiny (2*123+24)
-  apply spec.played.qValue_le (sub_nonneg.mpr (tiny_one _))
-  intro ι κ _ _ _ _ S
-  by_contra! h
-  obtain ⟨d, k, _, _, ψ, L, R, unit, l, r, corr⟩ := Dilate.rectangular S
-  let δ := tiny 123 / (2 * (273 / 20 : ℝ))
-  have pos : 0 < δ := by unfold δ; have := tiny_pos 123; positivity
-  let P : X → Obs d := fun x => ⟨L (spec.x x), l _⟩
-  let Q : Y → Obs k := fun y => ⟨R (spec.y y), r _⟩
-  have paid (x : X) (y : Y) : Energy.Budget ψ (P x) (Q y) (check x y) δ := by
-    have bill := (Energy.charged spec S.corr_isProb (pair_mem x y)).trans
-      (mul_le_mul_of_nonneg_left (sub_le_comm.mp h.le) (by positivity))
-    have cost : missProb spec.played S.corr (spec.x x) (spec.y y) ≤ δ^2 := by
-      simpa only [one_mul] using
-        Phase3Weft.scale_charge (A:=1) (B:=1) (N:=spec.pairs.length)
-        (C:=273/20) (r:=123) (w:=24) (by norm_num) (by norm_num)
-        (by rw [Dinur.Ticket.mass]; norm_num) bill
-    apply le_trans _ cost
-    refine le_of_eq (sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_)
-    simp only [FiniteSpec.win, pair_mem, true_and]
-    rw [show spec.test x y a b = check x y a b from rfl]
-    split
-    · rfl
-    · exact corr _ _ a b
-  apply FastFoldMeridian.growing (η:=2*(3*δ)) (Z:=ψ) _ unit
-  · unfold δ
-    exact le_of_eq (by ring)
-  refine ⟨fun x => P (.inl x), fun y => Q (.inl y), by positivity, ?_⟩
-  intro x y _
-  rw [mul_div_cancel_left₀ _ (by norm_num)]
-  exact via_box pos.le paid x y
+theorem season (n : 0 < size Z) (q : η ≤ size Z*(tiny 123/(2271/1000)))
+    (m : ∀ i, Moves Z η (fee i) (X i) (Y i))
+    (b : Chisel.Claims fees (first X) (Bound Z η)) : False := by
+  have p := tiny_pos 123
+  refine Chisel.receive (J:=161) (K:=109) (W:=44109)
+    (x:=4118/100) (z:=4118/100) (δ:=tiny 123/(2271/1000))
+    (a:=29) (r:=29) (t:=29) (y:=29) (C:=first Y)
+    n q (by positivity) b (m 0) (m 1) (m 2) (m 3)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) ?_
+  intro _ D raw sh mo fi ba hd ha
+  exact Phase3Obstruction.Meridian.raw raw sh mo fi ba hd ha AgyGap.Meridian.folded
 
-theorem ticket_result : Phase3Weft.Result spec.game 121 101 12221 270 := by
-  have ht : 0 < spec.played.total := by rw [spec.total, Dinur.Ticket.mass]; norm_num
-  refine ⟨⟨ht, Nat.succ_pos _, Nat.succ_pos _⟩, rfl, rfl, rfl, rfl,
-    spec.mass.trans Dinur.Ticket.mass, ?_, co_one, q_bound, q_bound.trans_lt (sub_lt_self _ (tiny_pos _))⟩
-  intro e h
-  obtain ⟨z, _, rfl⟩ := List.mem_map.mp h
-  rfl
+theorem growing (s : Attempt Fold65.table Z η) (ht : size Z = 1)
+    (q : (455/100)*η ≤ tiny 123) : False := by
+  have v : 1/2 ≤ size s.Z+32*η := s.frame.concentrated ht
+  have x : 4999/10000 ≤ size s.Z := by
+    have e : tiny 123 ≤ 1/1000000000 := by norm_num [tiny]
+    linarith only [v,q,e]
+  have e := mul_le_mul_of_nonneg_right x (tiny_pos 123).le
+  have g := mirror_all s
+  exact season (by linarith only [x]) (by linarith only [e,q,s.pos]) g
+    (claims s.pos g (gather g (cycles s)))
 
-theorem ticket_summary :
-    Phase3Weft.Result spec.game 121 101 12221 270 ∧
-    (∀ x y, spec.game.toGame.w x y = 1) ∧
-    (∀ x y, ∃ f g : I → K × Bool, ∀ a b,
-      spec.game.toGame.V x y a b = true ↔ f a = g b) := by
-  refine ⟨ticket_result, weight, ?_⟩
-  intro x y
-  obtain ⟨u, rfl⟩ := spec.x.surjective x
-  obtain ⟨v, rfl⟩ := spec.y.surjective y
-  obtain ⟨f, g, e⟩ := matching u v
-  refine ⟨f, g, fun a b => ?_⟩
-  exact (spec.win u v a b).trans ((and_iff_right (pair_mem u v)).trans (e a b))
-
-#print axioms ticket_result
-#print axioms ticket_summary
 end
-end MIPStar.Connes.AgyGap.AgyTicket
+end MIPStar.Connes.AgyGap.FastFoldMeridian

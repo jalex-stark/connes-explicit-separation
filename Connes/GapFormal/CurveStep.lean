@@ -1,31 +1,40 @@
-import Connes.GapFormal.Schedules
+import Connes.Dinur.Rate
 
-/-! costproduct.tex, eq:rate. Integer iteration at scale 10⁸. -/
+/-! Integer lower bounds for eq:rate (costfirst.tex and PRODUCT_CODE.md §4).
+Use one scale for both schedules. Two rounded Newton steps starting from
+the previous root are enough. We check each proposed root by squaring,
+so even a poor seed can only cause an early stop or a weaker bound. -/
 noncomputable section
-namespace MIPStar.GapFormal.ScalePrice.First.RateCert
+namespace MIPStar.GapFormal.RateCert
 open Connes.Dinur
 set_option maxHeartbeats 900000
 
-/-- Scale in the last paragraph of costfirst.tex (eq:rate). -/
-def M : ℕ := 100000000
-/-- The integer scale is positive (eq:rate). -/
-lemma Mpos : 0 < M := by decide
+private def M : ℕ := 1000000000
+private def inc (v : ℕ) := (M-v)^2/M
 
-/-- Truncated increment (eq:rate). -/
-def inc (v : ℕ) := (M-v)^2/M
+private def newton (p q w : ℕ) := (w + p/(q*w))/2 + 1
+
+/-- With t steps left, take at most k of them, starting at the lower bound x. -/
+def advance (a b : ℕ) : ℕ → ℕ → ℕ → ℕ → ℕ
+  | 0, _, x, _ => x
+  | k+1, t, x, w =>
+    let v := newton (a*M*x) (t*b) (newton (a*M*x) (t*b) w)
+    if Nat.ble v M && Nat.ble (a*M*x) (t*b*v^2) then
+      advance a b k (t-1) (x+inc v) v
+    else x
 
 /-- eq:rate with the scale of sec:intermediate. -/
-def Bounds (a b n : ℕ) (X d : ℕ → ℝ) : Prop :=
+private def Bounds (a b n : ℕ) (X d : ℕ → ℝ) : Prop :=
   ∀ i : ℕ, i < n →
     d i ^ 2 ≤ (M:ℝ)*(X (i+1)-X i) ∧
     (max 0 ((M:ℝ)-d i))^2*(n-(i:ℝ))*b ≤ a*(M:ℝ)*X i
 
-/-- Integer move from Dinur.Rate.single, scaled up by a factor of 100 (eq:rate). -/
-theorem single {a b n r v i t : ℕ} {X d : ℕ → ℝ}
+/-- Integer move from Dinur.Rate.single, scaled up by a factor of 1000 (eq:rate). -/
+private theorem single {a b n r v i t : ℕ} {X d : ℕ → ℝ}
     (H : Bounds a b n X d) (ha : 0 < a) (base : M ≤ r) (start : (r:ℝ) ≤ X i)
     (time : i + (t+1) = n) (hv : v ≤ M) (root : a*M*r ≤ (t+1)*b*v^2) :
     (↑(r + inc v) : ℝ) ≤ X (i+1) := by
-  have mm : 0 < (M:ℝ) := by exact_mod_cast Mpos
+  have mm : 0 < (M:ℝ) := by norm_num [M]
   have lo : (M:ℝ) ≤ r := by exact_mod_cast base
   have hi : (v:ℝ) ≤ M := by exact_mod_cast hv
   obtain ⟨hd,hs⟩ := H i (by omega)
@@ -48,39 +57,13 @@ theorem single {a b n r v i t : ℕ} {X d : ℕ → ℝ}
   apply le_of_mul_le_mul_left _ mm
   linarith only [cast,bud,hd]
 
-/-- A block ends only when both the target and remaining time check out (eq:rate). -/
-def check (j a b goal : ℕ) : List ℕ → ℕ → ℕ → Bool
-  | [],x,t => Nat.ble goal x && decide (t = j)
-  | _::_,_,0 => false
-  | v::vs,x,t+1 =>
-    Nat.ble v M && Nat.ble (a*M*x) ((t+1)*b*v^2) && check j a b goal vs (x+inc v) t
-
-/-- Check one segment of the iteration, retaining the index for the next (eq:rate). -/
-theorem run {a b n g j u : ℕ} {X d : ℕ → ℝ} (H : Bounds a b n X d)
-    (mono : Monotone X) (ha : 0 < a)
-    {vs : List ℕ} {i x t : ℕ} (time : i+t=n) (base : M ≤ x)
-    (stop : j + u = n) (start : (x:ℝ) ≤ X i) (cert : check u a b g vs x t = true) :
-    (g:ℝ) ≤ X j := by
-  induction vs generalizing i x t with
-  | nil =>
-    simp only [check,Bool.and_eq_true,Nat.ble_eq,decide_eq_true_eq] at cert
-    have h : g ≤ x := cert.1
-    exact (show (g:ℝ) ≤ x by exact_mod_cast h).trans (start.trans (mono (by omega)))
-  | cons v vs ih =>
-    cases t with
-    | zero => simp [check] at cert
-    | succ t =>
-      simp only [check,Bool.and_eq_true,Nat.ble_eq] at cert
-      exact ih (by omega) (base.trans (Nat.le_add_right _ _))
-        (single H ha base start time cert.1.1 cert.1.2) cert.2
-
 /-- Transport the existing exposure bound at scale 10⁶ (eq:rate). -/
-lemma large {a b n : ℕ} {X d : ℕ → ℝ} (h : Rate.Bounds a b n X d) :
-    Bounds a b n (fun i => 100*X i) (fun i => 100*d i) := by
+private lemma large {a b n : ℕ} {X d : ℕ → ℝ} (h : Rate.Bounds a b n X d) :
+    Bounds a b n (fun i => 1000*X i) (fun i => 1000*d i) := by
   intro i hi
   obtain ⟨p,q⟩ := h i hi
-  have e : max 0 ((M:ℝ)-100*d i) = 100 * max 0 ((Block.M:ℝ)-d i) := by
-    rw [mul_max_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 100),mul_zero]
+  have e : max 0 ((M:ℝ)-1000*d i) = 1000 * max 0 ((Block.M:ℝ)-d i) := by
+    rw [mul_max_of_nonneg _ _ (by norm_num : (0:ℝ) ≤ 1000),mul_zero]
     norm_num [Block.M,M,mul_sub]
   rw [e]
   norm_num only [Block.M,M,Nat.cast_ofNat] at p q ⊢
@@ -88,20 +71,33 @@ lemma large {a b n : ℕ} {X d : ℕ → ℝ} (h : Rate.Bounds a b n X d) :
   · linarith only [p]
   · linarith only [q]
 
-/-- Block invariant at γ = 2048/217 (eq:rate). -/
-def Span (i x j y : ℕ) : Prop :=
-  ∀ {X d : ℕ → ℝ}, Bounds 2048 217 65536 X d → Monotone X → (x:ℝ) ≤ X i → (y:ℝ) ≤ X j
+private theorem run {a b n k t i x w : ℕ} {X d : ℕ → ℝ} (h : Bounds a b n X d)
+    (m : Monotone X) (ha : 0 < a) (len : k ≤ t) (time : i+t = n)
+    (base : M ≤ x) (start : (x:ℝ) ≤ X i) : (advance a b k t x w : ℝ) ≤ X n := by
+  induction k generalizing t i x w with
+  | zero => exact start.trans (m (by omega))
+  | succ k ih =>
+    cases t with
+    | zero => omega
+    | succ t =>
+      rw [advance]
+      split
+      next ok =>
+        simp only [Bool.and_eq_true,Nat.ble_eq] at ok
+        exact ih (i:=i+1) (by omega) (by omega) (base.trans (Nat.le_add_right _ _))
+          (single h ha base start time ok.1 ok.2)
+      exact start.trans (m (by omega))
 
-/-- Concatenate two verified spans of the rate recurrence (eq:rate). -/
-lemma Span.trans {i x j y k z : ℕ} (a : Span i x j y) (b : Span j y k z) :
-    Span i x k z := fun h m l => b h m (a h m l)
+/-- After the last certified step, monotonicity covers the remaining rounds. -/
+theorem bound {a b n : ℕ} {X d : ℕ → ℝ} (h : Rate.Bounds a b n X d)
+    (m : Monotone X) (start : (Block.M:ℝ) ≤ X 1) (k w g : ℕ)
+    (ha : 0 < a) (len : k < n) (cert : g ≤ advance a b k (n-1) 1000000000 w) :
+    (g:ℝ) ≤ 1000 * X n := by
+  have l : (M:ℝ) ≤ 1000 * X 1 := by
+    norm_num [M,Block.M] at start ⊢
+    linarith
+  exact (Nat.cast_le.mpr cert).trans (run (large h)
+    (fun i j hij => mul_le_mul_of_nonneg_left (m hij) (by norm_num)) ha
+    (by omega) (by omega) le_rfl l)
 
-/-- Convert an accepted integer segment into a bound for the real recurrence (eq:rate). -/
-theorem segment {i x j y t u : ℕ} (vs : List ℕ)
-    (time : i+t=65536) (base : M ≤ x) (stop : j+u=65536)
-    (cert : check u 2048 217 y vs x t = true) : Span i x j y :=
-  fun h m start => run h m (by decide) time base stop start cert
-
-#print axioms segment
-#print axioms large
-end MIPStar.GapFormal.ScalePrice.First.RateCert
+end MIPStar.GapFormal.RateCert

@@ -1,6 +1,6 @@
-import Connes.GapFormal.Games
-import Connes.Dinur.SecantPacking
 import Mathlib.Data.Nat.Log
+import Connes.Dinur.SecantPacking
+import LeanMipstar.Game.Defs
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. Only the four transmitted
 messages count. Use one least fixed-length binary index per alphabet. -/
@@ -34,6 +34,4 @@ theorem scale_caps (C : CGame) (hx : C.nX ≤ 2^2060303) (hy : C.nY ≤ 2^206030
     messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
   message_caps C hx hy ha hb
 
-#print axioms message_caps
-#print axioms scale_caps
 end MIPStar.GapFormal

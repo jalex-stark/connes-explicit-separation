@@ -1,6 +1,6 @@
-import Connes.GapFormal.Correlated
-import Connes.Amplify.Table
 import Connes.Amplify.Labels
+import Connes.Amplify.Table
+import LeanMipstar.ParRep.Pow
 
 /-! Finite table realization of paper/game.tex and correl.tex, lem:correlated. Use the original
 CGame encoding and four independent bijections. No extra questions or answers. -/
@@ -71,12 +71,6 @@ def powerTable (C : CGame) (n : ℕ) : CGame :=
   describe (C.toGame.pow n) (fun x y => ∏ i, C.weight (x i) (y i))
     finFunctionFinEquiv finFunctionFinEquiv finFunctionFinEquiv finFunctionFinEquiv
 
-/-- All four alphabets have the exact product cardinalities (lem:correlated). -/
-theorem table_sizes (C : CGame) (n : ℕ) :
-    (powerTable C n).nX = C.nX^n ∧ (powerTable C n).nY = C.nY^n ∧
-    (powerTable C n).nA = C.nA^n ∧ (powerTable C n).nB = C.nB^n :=
-  ⟨rfl, rfl, rfl, rfl⟩
-
 /-- Both trusted values are unchanged by the enumeration of strings (lem:correlated). -/
 theorem table_values (C : CGame) (n : ℕ) :
     (powerTable C n).coValue = (C.toGame.pow n).coValue ∧
@@ -85,17 +79,4 @@ theorem table_values (C : CGame) (n : ℕ) :
     finFunctionFinEquiv finFunctionFinEquiv finFunctionFinEquiv finFunctionFinEquiv
     one_ne_zero (by intros; simp only [Game.pow, CGame.toGame_w, Nat.cast_prod, one_mul])
   exact ⟨e.co_eq.symm,e.q_eq.symm⟩
-
-/-- lem:correlated for the finite, integer-weighted CGame constructor. -/
-theorem correlated_table (C : CGame) [Nonempty (Fin C.nA)] [Nonempty (Fin C.nB)]
-    {ρ δ : ℝ} {h : ℕ} (cmp : Comparison C.toGame) (mc : Correlation C.toGame ρ)
-    (hr : 0 ≤ ρ) (hr' : ρ < 1) (hd : 0 ≤ δ)
-    (hq : C.qValue ≤ 1 - δ) (hc : C.coValue = 1) (hh : 0 < h) :
-    (powerTable C (2*h)).coValue = 1 ∧
-    (powerTable C (2*h)).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/(3*(1+2/(1-ρ))))) := by
-  rw [(table_values C _).1, (table_values C _).2]
-  exact correlated_power C.toGame cmp mc hr hr' hd hq hc hh
-
-#print axioms uniform_description
-#print axioms correlated_table
 end MIPStar.GapFormal

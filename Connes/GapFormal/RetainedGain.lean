@@ -1,4 +1,4 @@
-import Connes.GapFormal.TraceResult
+import Connes.GapFormal.ChargeActive
 
 /-! Dinur/paper/costrest.tex, costreuse.tex eq:returnscalar, and
 costscaleprice.tex. Polynomial lower comparison for the averaged cutoff. -/
@@ -7,7 +7,6 @@ namespace MIPStar.GapFormal.ScalePrice
 open Signal Image Moving Connes.Dinur Connes.Dinur.Bridge Connes.Dinur.BridgeJoin
 open Connes.Dinur.BridgeWalsh Connes.Dinur.BridgeHybrid Matrix Finset
 open scoped Kronecker MatrixOrder ComplexOrder
-local notation "N₂" => BridgeJoin.sq
 set_option maxHeartbeats 1400000
 
 set_option synthInstance.maxSize 4096
@@ -18,8 +17,6 @@ open Fee Real
 open Bill
 namespace Penalty
 
-/-- Excess of the affine slope above one (eq:returnscalar). -/
-def gap := β-1
 /-- Width of the quadratic branch below zero (eq:returnscalar). -/
 def sideFee := 3*z/(2*(1-z)*(1+1/(2*lam)))
 /-- Penalty value at the zero breakpoint (eq:returnscalar). -/
@@ -61,13 +58,6 @@ structure Certificate (p q : ℝ → ℝ) : Prop where
   compare : ∀ x : ℝ, 0 ≤ x → x ≤ 1 →
     x*q x - powerRatio*p x + quadratic x ≤ retained (affine x)
 
-/-- The primitive has no constant term (eq:returnscalar). -/
-lemma at_zero {p q : ℝ → ℝ} (h : Primitive p q) : p 0 = 0 := by
-  induction h with
-  | nil => rfl
-  | cons n c _ ih => simp only [zero_pow (Nat.succ_ne_zero _),mul_zero,zero_add,ih]
-
-#print axioms at_zero
 end Penalty
 end Grove
 end MIPStar.GapFormal.ScalePrice

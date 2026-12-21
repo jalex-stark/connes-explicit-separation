@@ -28,8 +28,12 @@ theorem scale_price_trials :
       C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 := by
   obtain ⟨X,D,fx,fd,G,c,n,s,u⟩ := scale_price_trial
-  obtain ⟨co,q,h⟩ := s.packed u
-  exact ⟨X,D,fx,fd,G,c,s,u,co,s.precise u,q,h⟩
+  have t := s.packed tails u
+  rw [show 2060302+1 = (2060303:ℕ) by rfl] at t
+  obtain ⟨co,q,hx,hy,ha,hb⟩ := t
+  have r := q.trans_lt cutoff
+  exact ⟨X,D,fx,fd,G,c,s,u,co,q,r,r.trans (by norm_num),
+    hx,hy,ha,hb,scale_caps (s.packet 4048 2060302 1268503) hx hy ha hb⟩
 
 /-- Scale Price, including separate byte rounding for all four messages. The two questions each
 include the overflow flag. The two answer caps count only what is sent in this play, including
@@ -37,8 +41,9 @@ any padding (sec:scaleprice). -/
 theorem scale_price_bytes :
     ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
       C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  scale_price_trial.pack
+      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 := by
+  obtain ⟨X,D,_,_,G,c,s,_,co,_,h⟩ := scale_price_trials
+  exact ⟨s.packet 4048 2060302 1268503,co,h⟩
 
 /-- Scale Price, sec:scaleprice. Total communication is the sum of the four
 independently rounded binary logarithms of the finite message cardinalities. -/
@@ -49,8 +54,4 @@ theorem scale_price :
   obtain ⟨C,h,g,q,x,y,a,b,m,_⟩ := scale_price_bytes
   exact ⟨C,h,g,q,x,y,a,b,m⟩
 
-#print axioms scale_price_trial
-#print axioms scale_price_trials
-#print axioms scale_price_bytes
-#print axioms scale_price
 end MIPStar.GapFormal
