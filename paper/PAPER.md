@@ -965,7 +965,7 @@ The records below concern the main game and distinguish the original working dev
 * **Structural route.** The [internality proof](../logs/AltInternality.log) was checked in the original working development, as was the normalization work, whose log is not reproduced. The internality proof uses a compatibility port of Gao–Yu–Zhi's formalization, with their authorship and revision recorded [here](../notes/AltPort/README.md#L3). Proving the implications used here does not amount to verifying every result of ALT or Thom.
 * **Exposition.** The discovery narrative, the cartoon, the choice of pictures and the short limiting proofs are paper explanations. In particular (4) and the single-cut argument explain *why* there should be a gap. The numerical implication used by `closed` is (5) at the stated tolerance, and the two quantitative lemmas of §5.5 are described here but proved only in Lean. No claim of best gap, or of fewest answers for a three-question game, is intended.
 
-The Gao–Yu–Zhi port is reached through one interface. Its upstream revision, attribution and unresolved licence are recorded in [the third-party notes](../third_party/gao-yu-zhi/README.md).
+The Gao–Yu–Zhi port is reached through one interface. Its upstream revision, attribution and licence status (upstream publishes no licence) are recorded in [the third-party notes](../third_party/gao-yu-zhi/README.md).
 
 ### A.3. Provenance
 

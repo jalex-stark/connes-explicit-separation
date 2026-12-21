@@ -49,8 +49,8 @@ reworked in [Support](../../Support/README.md).
   the code in the paper.
 * **Why it is here.** The files in items 1 and 2 are included, with credit, so that the proofs
   in this repository can be rebuilt by anyone and compared with their source. No licence is
-  claimed or granted here for them, and the licences at the root of this repository (`LICENSE`, `NOTICE`) do
-  not cover this directory.
+  claimed or granted here for them, and the repository's licences (see `LICENSE` and `NOTICE`) do
+  not cover the Lean files in this directory, apart from `Interface.lean`.
 * **Contact.** The upstream authors have not been contacted about this copy. If you are one of
   them and want this directory changed or removed, open an issue on this repository.
 
