@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 265,117 |
-| Local bytes | 13,830,602 | 11,754,767 |
+| Local lines | 306,916 | 265,114 |
+| Local bytes | 13,830,602 | 11,754,425 |
 | GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 70,813 |
-| GapFormal bytes | 4,487,811 | 2,958,222 |
+| GapFormal lines | 101,301 | 70,810 |
+| GapFormal bytes | 4,487,811 | 2,957,880 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -336,3 +336,19 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
 * Working union 2,126 modules, 265,117 lines and 11,754,767 bytes.
   Rerunning both targets as `1220-d377`. The baseline is over 10,900
   of 11,383 jobs. Next, audit the remaining proof dependencies.
+
+### Checkpoint at 01:38 UTC
+
+* Both import repairs now pass in the integrated build. The namespace
+  audit caught two premature section endings in merged files. Commit
+  `38e0ca9` repairs both. EnergyPrice and TraceResult have now passed.
+* Job `1220-b9e1` found an expensive duplicated rewrite in RawPay
+  (5.17 s) and profiled RecordResult, PrismKey, TicketStage and Questions.
+  The last four each had no individual asynchronous proof above 0.6 s.
+* Testing a shared compact maximum argument covering both insertion rates.
+  The generalized stop test passed (`1220-e8de`), then the simultaneous
+  scalar return bound passed (`1220-3c50`). A separate generalization of
+  the active quadratic also passed in isolation (`1220-b586`). These
+  drafts stay in scratch until all uses have been checked.
+* The fresh baseline and the integrated build continue. The latter has
+  passed the streamlined ramp proof, both block estimates and FlowStationary.
