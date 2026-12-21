@@ -1,6 +1,6 @@
-import Connes.GapFormal.Games
-import Connes.Dinur.SecantPacking
 import Mathlib.Data.Nat.Log
+import Connes.Dinur.SecantPacking
+import LeanMipstar.Game.Defs
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. Only the four transmitted
 messages count. Use one least fixed-length binary index per alphabet. -/

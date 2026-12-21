@@ -1,4 +1,4 @@
-import Connes.GapFormal.SeparateRead
+import Connes.GapFormal.ApplyMotion
 
 /-! Dinur/paper/costcoherent.tex eq:coherent and costflow.tex.
 Real Hilbert-Schmidt pairings in the computational bases. The matrix

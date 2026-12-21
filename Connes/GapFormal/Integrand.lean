@@ -1,5 +1,6 @@
-import Connes.GapFormal.SumStage
 import Mathlib.LinearAlgebra.Lagrange
+import Connes.GapFormal.RimNumber
+import Connes.GapFormal.SumStage
 
 /-! Dinur/paper/costdirections.tex and costpacked.tex. Interpolate
 arbitrary weights on the full grid, keeping each degree at most 14 (sec:directions). -/

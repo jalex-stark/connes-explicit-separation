@@ -1,5 +1,5 @@
-import Connes.GapFormal.BatchCov
 import Mathlib.Analysis.Complex.ExponentialBounds
+import Connes.GapFormal.ChallengeLaw
 
 /-! Dinur/paper/costpacked.tex sec:packed, two short random lists.
 Uniform random linear maps kill each nonzero vector with probability

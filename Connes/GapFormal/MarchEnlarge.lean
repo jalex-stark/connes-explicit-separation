@@ -1,4 +1,4 @@
-import Connes.GapFormal.TileBound
+import Connes.GapFormal.TileDraw
 
 /-! costshift.tex. Real spectral multipliers for a finite PVM (sec:freegame). -/
 noncomputable section

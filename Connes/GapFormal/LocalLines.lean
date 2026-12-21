@@ -1,3 +1,4 @@
+import Connes.GapFormal.BatchCov
 import Connes.GapFormal.Integrand
 
 /-! Dinur/paper/costdirections.tex, an information set. Any 18

@@ -1,5 +1,4 @@
 import Connes.GapFormal.AddressDrift
-import Connes.GapFormal.AddressGap
 
 /-! Dinur/paper/costreuse.tex, the exact signed correction and the
 variance in the law of three events (sec:reuse). -/

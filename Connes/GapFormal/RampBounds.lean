@@ -1,6 +1,6 @@
-import Connes.GapFormal.RetainedGain
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Connes.GapFormal.ChargeActive
 
 /-! Dinur/paper/costscaleprice.tex eq:scalederivative. Use
 s=((1-u)/u)^5 with u in [0,1]. At an eigenvalue y^5 the cutoff is

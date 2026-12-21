@@ -1,4 +1,4 @@
-import Connes.GapFormal.StaticResult
+import Connes.GapFormal.BlockMoment
 
 /-! costflow.tex eq:rightenergy and costblock.tex eq:common.
 The auxiliary action is a sub-POVM at each point, shared across

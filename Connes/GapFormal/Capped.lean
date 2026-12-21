@@ -1,6 +1,6 @@
-import Connes.Dinur.BridgeJoin.Predicate
 import Connes.GapFormal.Codec
 import Connes.GapFormal.Mirrors
+import Connes.GapFormal.Tables
 
 /-! Dinur/paper/costproduct.tex, maximum lengths. Simulate the player's
 packed strategy by local coarse graining of its ordinary finite POVM (sec:product). -/

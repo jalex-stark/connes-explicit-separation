@@ -1,4 +1,4 @@
-import Connes.GapFormal.Tables
+import Connes.GapFormal.Games
 
 /-! Dinur/paper/costproduct.tex, maximum lengths. Encoding a local question
 is a deterministic map. Sum the original weights on its fibers, including all

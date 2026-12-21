@@ -1,7 +1,6 @@
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Algebra.Polynomial.BigOperators
-import Connes.GapFormal.LocalRecovery
-import Connes.Dinur.BridgeFourier.Characters
+import Connes.GapFormal.ChallengeLaw
 
 /-! Dinur/paper/costdirections.tex and costpacked.tex. Coefficient
 vectors give degree bounds and distinct reports rarely agree (sec:directions). -/

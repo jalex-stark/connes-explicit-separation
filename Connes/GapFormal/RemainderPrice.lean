@@ -1,5 +1,5 @@
+import Connes.GapFormal.MeanLeakage
 import Connes.GapFormal.WordTransfer
-import Connes.GapFormal.EnergyPrice
 
 /-! Dinur/paper/costbatch.tex, principal survival. Account for
 all the lost mass in the initial state, averaged over orientations (sec:ramp). -/

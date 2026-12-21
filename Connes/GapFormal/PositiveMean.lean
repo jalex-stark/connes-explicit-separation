@@ -1,6 +1,6 @@
-import Connes.GapFormal.AveragePrice
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Connes.GapFormal.OriginalLeak
 
 /-! Dinur/paper/costdecode.tex sec:label, trace optimization.
 Compactness of finite outcome POVMs in each dimension. -/

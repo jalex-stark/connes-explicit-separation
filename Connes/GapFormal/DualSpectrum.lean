@@ -1,4 +1,5 @@
 import Connes.GapFormal.PositiveMean
+import Connes.GapFormal.ViewInsertion
 
 /-! Dinur/paper/costgrove.tex eq:larger. Spectral order in both
 directions, including zeros. -/

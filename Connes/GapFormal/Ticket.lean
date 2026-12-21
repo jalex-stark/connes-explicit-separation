@@ -1,5 +1,6 @@
-import Connes.GapFormal.Tables
 import Connes.Dinur.TicketGame
+import Connes.GapFormal.Average
+import Connes.GapFormal.Tables
 
 /-! The Ticket premise from paper/ticketpremise.tex and the free comparison
 power in paper/power.tex, thm:rate. This also checks the integer-table transport. -/

@@ -1,4 +1,4 @@
-import Connes.GapFormal.TraceOrder
+import Connes.GapFormal.Draw
 
 /-! Dinur/paper/costdirect.tex and costcoherent.tex.
 Common root-mean-square operations for finite sums and laws (sec:direct). -/

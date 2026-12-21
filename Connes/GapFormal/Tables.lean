@@ -1,6 +1,6 @@
-import Connes.GapFormal.Average
-import Connes.Amplify.Table
 import Connes.Amplify.Labels
+import Connes.Amplify.Table
+import LeanMipstar.ParRep.Pow
 
 /-! Finite table realization of paper/game.tex and correl.tex, lem:correlated. Use the original
 CGame encoding and four independent bijections. No extra questions or answers. -/

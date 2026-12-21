@@ -1,4 +1,4 @@
-import Connes.GapFormal.ThreeOrigins
+import Connes.GapFormal.AddressGap
 
 /-! Dinur/paper/costprices.tex test B. The address on the decoder side
 is selected before the hidden weight index. The involution swaps the two

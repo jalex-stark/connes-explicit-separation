@@ -1,6 +1,7 @@
-import Connes.GapFormal.Exposure
+import Connes.Dinur.BridgeJoin.Game
 import Connes.Dinur.BridgeWalsh.Norm
 import Connes.GapFormal.Draw
+import Connes.GapFormal.Exposure
 
 /-! Dinur/paper/costprices.tex, eq:0628. The two displacements have
 orthogonal exterior components. Only the overlap contributes to the cross term. -/

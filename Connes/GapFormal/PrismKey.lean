@@ -1,4 +1,5 @@
 import Connes.GapFormal.PrismDelete
+import Connes.GapFormal.RecordResult
 
 /-! Dinur/paper/costreuse.tex. Scale weights by 208. The required
 diagonal in each block is 32 times its number of deletions, so the

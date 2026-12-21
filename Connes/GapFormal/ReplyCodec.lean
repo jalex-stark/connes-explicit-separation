@@ -1,4 +1,4 @@
-import Connes.GapFormal.FromRecovery
+import Connes.GapFormal.SecantWidths
 
 /-! Dinur/paper/costpacked.tex, costreuse.tex and costscaleprice.tex.
 Alphabets of a single trial. No role for the trial mixture, slot number

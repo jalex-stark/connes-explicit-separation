@@ -1,4 +1,5 @@
 import Connes.GapFormal.AnchorGap
+import Connes.GapFormal.ThreeOrigins
 
 /-! Dinur/paper/costprices.tex, tests P,J,I,A,C,B. All oriented
 pairs come from one address law and the same conditional line draws (sec:prices). -/

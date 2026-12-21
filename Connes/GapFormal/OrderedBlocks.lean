@@ -1,4 +1,4 @@
-import Connes.GapFormal.RootBudget
+import Connes.GapFormal.TraceOrder
 
 /-! Dinur/paper/costcoherent.tex eq:coherent. Polar coordinates for
 arbitrary rectangular matrices. Use a contraction, so no padding or

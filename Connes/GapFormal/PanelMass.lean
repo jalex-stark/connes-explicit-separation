@@ -1,4 +1,5 @@
 import Connes.GapFormal.PassCollapse
+import Connes.GapFormal.TileBound
 
 /-! sec:packed. Fields read from the two players' fine answers. -/
 noncomputable section

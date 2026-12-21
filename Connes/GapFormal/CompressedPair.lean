@@ -1,3 +1,4 @@
+import Connes.GapFormal.AveragePrice
 import Connes.GapFormal.GroveEstimate
 
 /-! Dinur/paper/costgrove.tex, opposite mean. A completed square

@@ -1,4 +1,4 @@
-import Connes.GapFormal.AllComparisons
+import Connes.GapFormal.AddressDrift
 
 /-! Dinur/paper/costdirect.tex eq:dualtest. Use a common dilation
 for all decoder measurements. Extend each original observable with

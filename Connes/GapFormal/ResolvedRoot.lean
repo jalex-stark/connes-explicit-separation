@@ -1,4 +1,5 @@
 import Connes.GapFormal.TiledCost
+import Connes.GapFormal.Tuned
 
 /-! Dinur/paper/costpacked.tex eq:packedprice, costcoherent.tex
 eq:shortprefix and costdirect.tex eq:Efull. Retain the joint

@@ -1,6 +1,6 @@
-import Connes.GapFormal.Penalty
-import Connes.Dinur.BridgePVM.Refine
 import Connes.Dinur.BridgeHybrid.Group
+import Connes.Dinur.BridgeLift.Spectral
+import Connes.Dinur.BridgePVM.Refine
 
 /-! Dinur/paper/costexpose.tex, the common map. A left inverse on the support
 is enough. No positivity away from zero is assumed (sec:expose). -/

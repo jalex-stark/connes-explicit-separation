@@ -1,4 +1,5 @@
 import Connes.GapFormal.ReplyCodec
+import Connes.GapFormal.SamplerDetection
 
 /-! Dinur/paper/costprices.tex and costreuse.tex. Keep all compatible
 equalities at a visible pair, including all intersection points of two

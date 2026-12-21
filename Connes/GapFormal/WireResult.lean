@@ -1,4 +1,5 @@
 import Connes.GapFormal.ChallengeLaw
+import Connes.GapFormal.FromRecovery
 import Connes.GapFormal.SyncSwap
 
 /-! Dinur/paper/costprices.tex. Simultaneous equalities are a single

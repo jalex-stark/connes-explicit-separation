@@ -1,4 +1,6 @@
 import Connes.GapFormal.ChargeActive
+import Connes.GapFormal.EnergyPrice
+import Connes.GapFormal.GroveRecovery
 
 /-! Dinur/paper/costscaleprice.tex. Combine the two active
 alternatives with weights .883 and .117 before applying the feedback (sec:scaleprice). -/

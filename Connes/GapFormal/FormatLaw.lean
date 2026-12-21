@@ -1,6 +1,7 @@
 import Connes.Dinur.SecantPacking
-import Connes.GapFormal.Menu
 import Connes.GapFormal.InspectionCap
+import Connes.GapFormal.Menu
+import Connes.GapFormal.Tables
 
 /-! Dinur/paper/costrest.tex eq:inspect. The posterior of an active
 trial is defined on visible pairs, with zero on null pairs. The square

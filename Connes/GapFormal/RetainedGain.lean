@@ -1,4 +1,4 @@
-import Connes.GapFormal.TraceResult
+import Connes.GapFormal.ChargeActive
 
 /-! Dinur/paper/costrest.tex, costreuse.tex eq:returnscalar, and
 costscaleprice.tex. Polynomial lower comparison for the averaged cutoff. -/

@@ -1,4 +1,5 @@
 import Connes.GapFormal.FlowStart
+import Connes.GapFormal.StaticResult
 
 /-! costreuse.tex eq:returncost. The two reserve functions share
 one Lipschitz budget and one pointwise square. -/

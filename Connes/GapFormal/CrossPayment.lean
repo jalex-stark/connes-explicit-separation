@@ -1,3 +1,4 @@
+import Connes.GapFormal.Menu
 import Connes.GapFormal.ThreeEvents
 import Connes.GapFormal.TwoBudgets
 

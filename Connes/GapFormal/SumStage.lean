@@ -1,4 +1,4 @@
-import Connes.GapFormal.RimNumber
+import Connes.GapFormal.CurveCov
 
 /-! Dinur/paper/costtranscript.tex sec:sums. Individual degree
 via polynomial representatives of univariate restrictions. -/

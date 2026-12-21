@@ -1,5 +1,5 @@
-import Connes.GapFormal.MeanLeakage
 import Mathlib.Algebra.QuadraticDiscriminant
+import Connes.GapFormal.GroveActive
 
 /-! Dinur/paper/costenergy.tex eq:wordtransfer. Repeated mean
 sandwiching, including the empty word. -/

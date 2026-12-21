@@ -1,4 +1,4 @@
-import Connes.GapFormal.GroveRecovery
+import Connes.GapFormal.GroveActive
 
 /-! Dinur/paper/costgrove.tex, costenergy.tex eq:resenergy.
 Compress on Bob before taking Alice's partial trace. -/

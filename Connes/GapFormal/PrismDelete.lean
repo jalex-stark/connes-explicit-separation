@@ -1,4 +1,3 @@
-import Connes.GapFormal.RecordResult
 import Mathlib.Tactic.NormNum.Prime
 import Mathlib.GroupTheory.OrderOfElement
 

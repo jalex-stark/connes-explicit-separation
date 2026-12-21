@@ -1,4 +1,3 @@
-import Connes.GapFormal.MenuResult
 import Connes.GapFormal.ApplyMotion
 
 /-! Dinur/paper/costreuse.tex sec:reuse. Three disjoint events use

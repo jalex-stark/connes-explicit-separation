@@ -1,5 +1,6 @@
+import Connes.GapFormal.Conditional
 import Connes.GapFormal.Lens
-import Connes.GapFormal.Branch
+import Connes.GapFormal.Penalty
 
 /-! Dinur/paper/costexpose.tex, eq:expbudget. Extract the actual image
 component using a dual variable that need not be invertible. -/

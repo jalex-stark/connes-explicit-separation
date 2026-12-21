@@ -1,4 +1,5 @@
 import Connes.GapFormal.CurveCov
+import Connes.GapFormal.LocalRecovery
 
 /-! Dinur/paper/costprices.tex and costreuse.tex. Keep the unrestricted
 slope, including zero. Conditional on any specified distinct slots the

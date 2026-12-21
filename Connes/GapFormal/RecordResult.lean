@@ -1,6 +1,7 @@
-import Connes.GapFormal.RankOneDegree
 import Mathlib.Algebra.Order.Rearrangement
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Connes.GapFormal.RankOneDegree
+import Connes.GapFormal.SourceResult
 
 /-! Dinur/paper/costdirections.tex. Extract top homogeneous parts
 by evaluating on x_i t^(i²). Keep a degree bound even when a top

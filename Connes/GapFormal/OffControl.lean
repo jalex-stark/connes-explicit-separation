@@ -1,4 +1,6 @@
+import Connes.Dinur.BridgeWalsh.Cell
 import Connes.GapFormal.OrderedBlocks
+import Connes.GapFormal.RootBudget
 
 /-! Dinur/paper/costpacked.tex, averaging over a challenge and a
 hash index. Different inputs can collide only if both tests agree (sec:packed). -/

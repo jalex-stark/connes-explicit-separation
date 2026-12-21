@@ -1,5 +1,5 @@
-import Connes.GapFormal.SourceResult
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import Connes.GapFormal.SumStage
 
 /-! Dinur/paper/costdirections.tex eq:capacity and costterminal.tex.
 Count admissible exponent vectors by fixing the first exponent. -/
