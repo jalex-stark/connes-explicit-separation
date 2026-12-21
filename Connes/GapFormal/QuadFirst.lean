@@ -33,11 +33,13 @@ omit [DecidableEq F] in
 theorem mirrors : Mirrors (powered d d (Fin 16) G).V :=
   mirrored G perfect (word (M:=Fin 16) d) (word (M:=Fin 16) d)
 
-/-- The stronger first power bound leaves almost all of the published .999 margin
-(sec:intermediate). -/
-theorem first (q : Fintype.card F = 2^18) :
-    (powered d d (Fin 16) G).qValue ≤ 1/200000 := by
+/-- The first quadratic power needs only the .999 rejection margin used
+in the recovery argument (sec:intermediate). -/
+theorem margin (q : Fintype.card F = 2^18) :
+    (powered d d (Fin 16) G).qValue ≤ 1-999/1000 := by
   have ht : G.total ≠ 0 := by rw [total]; norm_num
+  obtain ⟨f,g,e⟩ := summary
+  have cmp : Comparison G := ⟨Label,inferInstance,f,g,e⟩
   refine quadratic (M:=Fin 16) d d free cmp ht gap (by positivity)
     (r:=99/100) (by norm_num) (by norm_num) (by norm_num) ?_
   rw [q,Fintype.card_fin]

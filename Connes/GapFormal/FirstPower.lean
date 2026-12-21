@@ -44,13 +44,6 @@ abbrev Record (F : Type) := Seed.Domain F → Fin 4
 def original [DecidableEq F] := powered (address e) (address e) (Fin 16) Seed.G
 
 omit [CharP F 2] in
-/-- The first powered game has finite value at most one in two hundred thousand
-(sec:intermediate). -/
-theorem loss [DecidableEq F] (q : Fintype.card F = 2^18) :
-    (original e).qValue ≤ 1/200000 :=
-  Seed.first _ q
-
-omit [CharP F 2] in
 /-- Preserve the commuting witness data in the powered game (sec:intermediate). -/
 theorem perfect [DecidableEq F] : Mirrors (original e).V := Seed.mirrors _
 

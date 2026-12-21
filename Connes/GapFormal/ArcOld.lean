@@ -52,7 +52,7 @@ theorem old_gap (q : Fintype.card F = 2^18) :
     rw [free_total]
     norm_num
   have h := common_loss (original e) ht (δ:=999/1000)
-    ((First.loss e q).trans (by norm_num))
+    (Power.Seed.margin (First.address e) q)
     (fun x => group (P x) (recover r e)) (fun y => group (Q y) (recover r e)) u
   simpa only [GapFormal.loss,pair_avg,event_group,outdated,old] using h
 
