@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Fletch
+import Deprecated.Connes.Phase3Small.FletchBase
 import Deprecated.Connes.Phase3Small.Feather
 
 /-! Declarations formerly in `Connes.Phase3Small.Fletch` that no main theorem uses. -/

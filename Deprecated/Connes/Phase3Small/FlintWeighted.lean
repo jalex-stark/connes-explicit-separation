@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FlintWeighted
+import Deprecated.Connes.Phase3Small.FlintWeightedBase
 import Deprecated.Connes.Phase3Small.FlintClosed
 import Deprecated.Connes.Phase3Small.Basis
 

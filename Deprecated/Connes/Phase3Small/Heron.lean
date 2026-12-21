@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Heron
+import Deprecated.Connes.Phase3Small.HeronBase
 import Deprecated.Connes.Phase3Small.TiltBound
 import Deprecated.Connes.Phase3Small.IvyCheck
 import Deprecated.Connes.Phase3Small.HeronPayload

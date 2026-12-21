@@ -1,4 +1,4 @@
-import Connes.PinScore.Weighted
+import Deprecated.Connes.PinScore.WeightedBase
 import Deprecated.Connes.BinaryScore.Penalty
 import Deprecated.Connes.EventScore.Setup
 

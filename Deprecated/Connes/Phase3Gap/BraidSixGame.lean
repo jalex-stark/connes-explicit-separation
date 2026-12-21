@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BraidSixGame
+import Deprecated.Connes.Phase3Gap.BraidSixGameBase
 import Deprecated.Connes.Phase3Gap.BundleSound
 import Deprecated.Connes.Phase3Gap.TightForces
 import Deprecated.Connes.CarryGames

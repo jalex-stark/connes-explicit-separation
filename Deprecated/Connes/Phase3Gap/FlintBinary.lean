@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.FlintBinary
+import Deprecated.Connes.Phase3Gap.FlintBinaryBase
 import Deprecated.Connes.Phase3Wing.Nacre
 import Deprecated.Connes.PinScore.Honest
 import Deprecated.Connes.EchoClip

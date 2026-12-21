@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BranchBits
+import Deprecated.Connes.Phase3Gap.BranchBits
 import Deprecated.Connes.Phase3Gap.PointForce
 import Deprecated.Connes.Phase3Small.Feather
 

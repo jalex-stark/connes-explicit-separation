@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.Binary
+import Deprecated.Connes.Phase3Gap.BinaryBase
 import Deprecated.Connes.Phase3Gap.NewForce
 import Deprecated.Connes.Phase3Wing.TrussStripe
 import Deprecated.Connes.Phase3Wing.CleanReturn

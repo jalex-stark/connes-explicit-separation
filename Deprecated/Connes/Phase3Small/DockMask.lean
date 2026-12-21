@@ -1,4 +1,4 @@
-import Connes.Phase3Small.DockMask
+import Deprecated.Connes.Phase3Small.DockMaskBase
 import Deprecated.Connes.Phase3Small.DockAlgebra
 
 /-! Declarations formerly in `Connes.Phase3Small.DockMask` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FinchPayload
+import Deprecated.Connes.Phase3Small.FinchPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

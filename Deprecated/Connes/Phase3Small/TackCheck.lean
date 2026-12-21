@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TackCheck
+import Deprecated.Connes.Phase3Small.TackCheckBase
 import Deprecated.Connes.Phase3Small.DockRead
 
 /-! Declarations formerly in `Connes.Phase3Small.TackCheck` that no main theorem uses. -/

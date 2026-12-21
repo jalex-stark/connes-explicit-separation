@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.PilotBundle
+import Deprecated.Connes.Phase3Gap.PilotBundleBase
 import Deprecated.Connes.Phase3Wing.HeddleBundle
 import Deprecated.Connes.Phase3Wing.RayTransport
 

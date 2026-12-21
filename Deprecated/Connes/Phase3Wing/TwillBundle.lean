@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.TwillBundle
+import Deprecated.Connes.Phase3Wing.TwillBundleBase
 import Deprecated.Connes.Phase3Gap.BranchLayer
 
 /-! Declarations formerly in `Connes.Phase3Wing.TwillBundle` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.HeronPayload
+import Deprecated.Connes.Phase3Small.HeronPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

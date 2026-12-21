@@ -1,4 +1,4 @@
-import Connes.ClipCount
+import Deprecated.Connes.ClipCountBase
 import Deprecated.Connes.WireGame
 
 /-! Declarations formerly in `Connes.ClipCount` that no main theorem uses. -/

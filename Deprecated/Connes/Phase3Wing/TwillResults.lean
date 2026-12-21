@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.TwillResults
+import Deprecated.Connes.Phase3Wing.TwillResultsBase
 import Deprecated.Connes.Phase3Wing.TwillRouted
 import Deprecated.Connes.Phase3Wing.VeinBound
 import Deprecated.Connes.Phase3Wing.TwillMix

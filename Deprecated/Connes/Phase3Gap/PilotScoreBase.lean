@@ -1,0 +1,95 @@
+import Deprecated.Connes.Phase3Gap.PointScoreBase
+import Connes.Phase3Gap.PilotTransport
+
+namespace MIPStar.Connes.Phase3Weft
+open Square Weft Crown AltPort Finset Phase3Gap Tradeoff
+noncomputable section
+variable {n m l t d k r w : ℕ} {C : ℝ} {s : Layout n l t} {c : Board n m}
+set_option maxRecDepth 16384
+set_option maxHeartbeats 5000000
+
+theorem fixed_exact_original (read : Phase3Wing.Ray.Excludes c C r) (hC : 0 < C)
+    (cost : 4*C^2*c.samples.length ≤ 2^w) : c.game.qValue ≤ 1 - tiny (2*r+w) := by
+  rw [← c.spec_game]
+  apply c.spec.played.qValue_le (sub_nonneg.mpr (tiny_one _))
+  intro ι κ _ _ _ _ S
+  by_contra! h
+  obtain ⟨d,k,_,_,T,P,Q,ht,hP,hQ,e⟩ := Dilate.rectangular S
+  let θ := tiny r/(2*C)
+  have hθ : 0 < θ := by unfold θ; have := tiny_pos r; positivity
+  apply read (η:=2*θ) (Y:=T) _ ht
+  · unfold θ
+    exact le_of_eq (by field_simp)
+  refine ⟨fun x => ⟨P x,hP x⟩,fun y => ⟨Q y,hQ y⟩,by positivity,?_⟩
+  intro x y hxy a b mask _ good
+  rw [mul_div_cancel_left₀ _ (by norm_num)]
+  apply restricted _ hθ.le _ _ _ good
+  have chosen : (x,y) ∈ c.spec.pairs := (c.sampled x y).mpr hxy
+  have paid := (Energy.charged c.spec S.corr_isProb chosen).trans
+    (mul_le_mul_of_nonneg_left (sub_le_comm.mp h.le) (by positivity))
+  have spent : missProb c.spec.played S.corr (c.spec.x x) (c.spec.y y) ≤ θ^2 := by
+    simpa only [one_mul] using
+      scale_charge (A:=1) (B:=1) (N:=c.samples.length) (w:=w) (r:=r)
+      hC (by norm_num) (by simpa only [one_mul] using cost) paid
+  unfold Energy.Budget
+  apply le_trans _ spent
+  refine le_of_eq (sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_)
+  simp only [FiniteSpec.win,chosen,true_and]
+  rw [show c.spec.test x y i j = c.check x y i j from rfl]
+  split
+  · rfl
+  · exact e x y i j
+
+theorem fixed_exact_moved (g : s.Valid c) (read : Phase3Wing.Ray.Excludes c C r) (hC : 0 < C)
+    (pos : 0 < (s.board c).samples.length)
+    (cost : 32*C^2*(s.board c).samples.length ≤ 3*2^w) :
+    (s.board c).game.qValue ≤ 1 - tiny (2*r+w) := by
+  apply (s.board c).played.qValue_le (sub_nonneg.mpr (tiny_one _))
+  intro ι κ _ _ _ _ S
+  by_contra! h
+  obtain ⟨d,k,_,_,T,P,Q,ht,hP,hQ,e⟩ := Dilate.rectangular S
+  let j := unrestricted (s.board c) (fun x => ⟨P x,hP x⟩) (fun y => ⟨Q y,hQ y⟩) T
+  have hr : Realizes j S.corr := e
+  let θ := tiny r/(2*C)
+  have hθ : 0 < θ := by unfold θ; have := tiny_pos r; positivity
+  have limit : 8*bill (s.board c) S.corr ≤ 3*θ^2 := by
+    apply scale_charge (w:=w) (N:=(s.board c).samples.length) hC (by norm_num)
+    · linarith only [cost]
+    · rw [bill_eq S.corr_isProb pos]
+      exact mul_le_mul_of_nonneg_left (sub_le_comm.mp h.le) (by positivity)
+  obtain ⟨_,_,_,v,⟨q⟩⟩ := paid_recover g S.corr_isProb hr ht hθ.le limit
+  apply read q v
+  unfold θ
+  exact le_of_eq (by field_simp)
+
+theorem fixed_original_at {N : ℕ} (mass : c.samples.length = N) (co : c.game.coValue = 1)
+    (read : Phase3Wing.Ray.Excludes c C r) (hC : 0 < C)
+    (cost : 4*C^2*N ≤ 2^w) :
+    Result c.game n m N (2*r+w) :=
+  original_result mass co (fixed_exact_original read hC (by rw [mass]; exact cost) )
+
+theorem fixed_moved_at {N : ℕ} (g : s.Valid c) (mass : (s.board c).samples.length = N)
+    (perf : Weft.Perfect (s.board c)) (read : Phase3Wing.Ray.Excludes c C r) (hC : 0 < C) (pos : 0 < N)
+    (cost : 32*C^2*N ≤ 3*2^w) :
+    Result (s.board c).game l (m+t) N (2*r+w) :=
+  moved_result mass pos perf
+    (fixed_exact_moved g read hC (by rw [mass]; exact pos) (by rw [mass]; exact cost) )
+
+theorem fixed_fold_at (read : Phase3Wing.Ray.Excludes Fold65.table C r) (hC : 0 < C)
+    (h : 4*C^2*238 ≤ 2^w) :
+    Result Fold65.table.game 65 45 238 (2*r+w) :=
+  fixed_original_at Fold65.mass Fold65.commuting read hC (by norm_num; exact h)
+
+theorem fixed_braid_at (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hC : 0 < C)
+    (h : 4*C^2*165 ≤ 2^w) :
+    Result Braid.Frame.table.game 51 31 165 (2*r+w) :=
+  fixed_original_at Braid.Frame.mass Braid.Frame.commuting read hC (by norm_num; exact h)
+
+theorem fixed_equal_at (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hC : 0 < C)
+    (h : 32*C^2*164 ≤ 3*2^w) :
+    Result Weft.Equal.board.game 41 41 164 (2*r+w) :=
+  fixed_moved_at Weft.Equal.valid equal_count Weft.Equal.perfect read hC (by decide)
+    (by norm_num; exact h)
+
+end
+end MIPStar.Connes.Phase3Weft

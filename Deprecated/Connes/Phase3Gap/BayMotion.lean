@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BayMotion
+import Deprecated.Connes.Phase3Gap.BayMotionBase
 import Deprecated.Connes.Phase3Small.Fletch
 import Deprecated.Connes.Phase3Gap.PointForce
 import Deprecated.Connes.Phase3Gap.Bridge

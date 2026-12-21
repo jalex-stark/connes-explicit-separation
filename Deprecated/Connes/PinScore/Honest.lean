@@ -1,4 +1,4 @@
-import Connes.PinScore.Read
+import Deprecated.Connes.PinScore.Read
 import Deprecated.Connes.PinScore.Loss
 import Deprecated.Connes.PinScore.Reduce
 

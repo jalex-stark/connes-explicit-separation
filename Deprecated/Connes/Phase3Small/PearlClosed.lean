@@ -1,4 +1,4 @@
-import Connes.Phase3Small.PearlClosed
+import Deprecated.Connes.Phase3Small.PearlClosedBase
 import Deprecated.Connes.Phase3Small.Pearl
 import Deprecated.Connes.CarryGames
 

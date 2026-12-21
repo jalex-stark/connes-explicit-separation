@@ -1,4 +1,4 @@
-import Connes.Phase3Small.SprigTurn
+import Deprecated.Connes.Phase3Small.SprigTurnBase
 import Deprecated.Connes.Phase3Small.TackRead
 
 /-! Declarations formerly in `Connes.Phase3Small.SprigTurn` that no main theorem uses. -/

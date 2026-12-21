@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.HeddleBundle
+import Deprecated.Connes.Phase3Wing.HeddleBundleBase
 import Deprecated.Connes.Phase3Wing.HeddleScore
 import Deprecated.Connes.Phase3Wing.TwillBundle
 

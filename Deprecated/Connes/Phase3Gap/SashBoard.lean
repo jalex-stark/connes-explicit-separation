@@ -1,5 +1,5 @@
-import Connes.Phase3Gap.BranchCodec
-import Connes.Phase3Gap.BranchBits
+import Deprecated.Connes.Phase3Gap.BranchCodec
+import Deprecated.Connes.Phase3Gap.BranchBits
 import Deprecated.Connes.Phase3Small.Fletch
 import Deprecated.Connes.Phase3Gap.PointForce
 import Deprecated.Connes.Phase3Gap.Bridge

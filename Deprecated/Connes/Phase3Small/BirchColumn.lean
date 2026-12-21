@@ -1,4 +1,4 @@
-import Connes.Phase3Small.BirchColumn
+import Deprecated.Connes.Phase3Small.BirchColumnBase
 import Deprecated.Connes.Phase3Small.BirchMeasure
 
 /-! Declarations formerly in `Connes.Phase3Small.BirchColumn` that no main theorem uses. -/

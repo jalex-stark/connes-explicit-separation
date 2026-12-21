@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.SunOffer
+import Deprecated.Connes.Phase3Gap.SunOfferBase
 import Deprecated.Connes.Phase3Gap.DeskGame
 import Deprecated.Connes.Phase3Small.SpurBound
 import Deprecated.Connes.Phase3Wing.GlazeOffer

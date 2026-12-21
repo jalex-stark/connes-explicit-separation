@@ -1,4 +1,4 @@
-import Connes.Twine.ShortCheck
+import Deprecated.Connes.Twine.ShortCheckBase
 import Deprecated.Connes.Twine.ShortData
 
 /-! Declarations formerly in `Connes.Twine.ShortCheck` that no main theorem uses. -/

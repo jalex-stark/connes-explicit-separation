@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.IrisCheck
+import Deprecated.Connes.Phase3Wing.IrisCheckBase
 import Deprecated.Connes.Phase3Wing.CleanGuide
 import Deprecated.Connes.Twine.Pins
 

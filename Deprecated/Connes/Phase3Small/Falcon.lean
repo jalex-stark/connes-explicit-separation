@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Falcon
+import Deprecated.Connes.Phase3Small.FalconBase
 import Deprecated.Connes.Phase3Small.SpurBound
 import Deprecated.Connes.Phase3Small.IvyCheck
 import Deprecated.Connes.Phase3Small.FalconPayload

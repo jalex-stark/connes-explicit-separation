@@ -1,4 +1,4 @@
-import Connes.Phase3Small.KestrelPayload
+import Deprecated.Connes.Phase3Small.KestrelPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

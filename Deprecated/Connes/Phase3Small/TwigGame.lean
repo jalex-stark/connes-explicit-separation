@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TwigLoss
+import Deprecated.Connes.Phase3Small.TwigLoss
 import Deprecated.Connes.Phase3Small.BirchGame
 import Deprecated.Connes.Phase3Small.BirchClip
 

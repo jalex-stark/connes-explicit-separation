@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.HarpCheck
+import Deprecated.Connes.Phase3Wing.HarpCheckBase
 import Deprecated.Connes.Phase3Wing.CleanGuide
 import Deprecated.Connes.Twine.Pins
 

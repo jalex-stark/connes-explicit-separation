@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.PilotScore
+import Deprecated.Connes.Phase3Gap.PilotScoreBase
 import Deprecated.Connes.Phase3Gap.PointScore
 import Deprecated.Connes.Phase3Wing.RayTransport
 

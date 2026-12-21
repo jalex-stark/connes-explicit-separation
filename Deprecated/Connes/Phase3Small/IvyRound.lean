@@ -1,4 +1,4 @@
-import Connes.Phase3Small.IvyRound
+import Deprecated.Connes.Phase3Small.IvyRoundBase
 import Deprecated.Connes.Phase3Small.TiltRead
 import Deprecated.Connes.Phase3Small.FeatherRead
 import Deprecated.Connes.Phase3Small.Fletch

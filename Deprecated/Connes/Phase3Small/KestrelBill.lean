@@ -1,4 +1,4 @@
-import Connes.Phase3Small.KestrelBill
+import Deprecated.Connes.Phase3Small.KestrelBillBase
 import Deprecated.Connes.Phase3Small.Stem
 import Deprecated.Connes.Phase3Small.KestrelPayload
 

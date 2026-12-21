@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TillerMirror
+import Deprecated.Connes.Phase3Small.TillerMirrorBase
 import Deprecated.Connes.Phase3Small.TillerYield
 
 /-! Declarations formerly in `Connes.Phase3Small.TillerMirror` that no main theorem uses. -/

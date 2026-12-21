@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FeatherPins
+import Deprecated.Connes.Phase3Small.FeatherPinsBase
 import Deprecated.Connes.Phase3Small.Feather
 
 /-! Declarations formerly in `Connes.Phase3Small.FeatherPins` that no main theorem uses. -/

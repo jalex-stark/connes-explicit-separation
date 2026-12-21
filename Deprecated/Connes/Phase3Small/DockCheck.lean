@@ -1,4 +1,4 @@
-import Connes.Phase3Small.DockCheck
+import Deprecated.Connes.Phase3Small.DockCheckBase
 import Deprecated.Connes.Phase3Small.DockMask
 
 /-! Declarations formerly in `Connes.Phase3Small.DockCheck` that no main theorem uses. -/

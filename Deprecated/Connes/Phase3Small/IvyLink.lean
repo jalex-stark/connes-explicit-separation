@@ -1,4 +1,4 @@
-import Connes.Phase3Small.IvyLink
+import Deprecated.Connes.Phase3Small.IvyLinkBase
 import Deprecated.Connes.Phase3Small.IvyRound
 
 /-! Declarations formerly in `Connes.Phase3Small.IvyLink` that no main theorem uses. -/

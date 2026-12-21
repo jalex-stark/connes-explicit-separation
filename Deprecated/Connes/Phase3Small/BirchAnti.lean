@@ -1,4 +1,4 @@
-import Connes.Phase3Small.BirchAnti
+import Deprecated.Connes.Phase3Small.BirchAntiBase
 import Deprecated.Connes.Phase3Small.BirchPaths
 import Deprecated.Connes.Phase3Small.SpurBound
 

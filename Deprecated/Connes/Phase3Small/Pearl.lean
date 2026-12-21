@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Pearl
+import Deprecated.Connes.Phase3Small.PearlBase
 import Deprecated.Connes.Phase3Small.Sharp
 import Deprecated.Connes.Phase3Small.PearlPayload
 

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.SweepPrice
+import Deprecated.Connes.Phase3Small.SweepPrice
 import Deprecated.Connes.Phase3Small.Fletch
 
 /-! Exchange the two corners using any unitary partner of the first

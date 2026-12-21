@@ -1,4 +1,4 @@
-import Connes.PinScore.Book
+import Deprecated.Connes.PinScore.BookBase
 import Deprecated.Connes.PinScore.Pack
 import Deprecated.Connes.BinaryScore.Mass
 

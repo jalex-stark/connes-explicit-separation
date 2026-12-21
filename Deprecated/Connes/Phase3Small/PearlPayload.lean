@@ -1,4 +1,4 @@
-import Connes.Phase3Small.PearlPayload
+import Deprecated.Connes.Phase3Small.PearlPayloadBase
 import Deprecated.Connes.BlockBias.Read
 import Deprecated.Connes.Sail.Pulse
 

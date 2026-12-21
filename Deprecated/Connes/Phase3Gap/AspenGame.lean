@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.AspenGame
+import Deprecated.Connes.Phase3Gap.AspenGameBase
 import Deprecated.Connes.Phase3Gap.Radius
 import Deprecated.Connes.Phase3Obstruction.QuadResult
 import Deprecated.Connes.Phase3Gap.Slim

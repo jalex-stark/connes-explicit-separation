@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Stem
+import Deprecated.Connes.Phase3Small.StemBase
 import Deprecated.Connes.Phase3Small.SprigTurn
 import Deprecated.Connes.Phase3Small.MastLoss
 

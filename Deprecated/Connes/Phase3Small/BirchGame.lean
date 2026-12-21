@@ -1,4 +1,4 @@
-import Connes.Phase3Small.BirchGame
+import Deprecated.Connes.Phase3Small.BirchGameBase
 import Deprecated.Connes.Phase3Small.BirchLoss
 
 /-! Declarations formerly in `Connes.Phase3Small.BirchGame` that no main theorem uses. -/

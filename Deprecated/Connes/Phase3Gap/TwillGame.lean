@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.TwillGame
+import Deprecated.Connes.Phase3Gap.TwillGameBase
 import Deprecated.Connes.Phase3Gap.BayRecover
 import Deprecated.Connes.Phase3Gap.BaySlim
 

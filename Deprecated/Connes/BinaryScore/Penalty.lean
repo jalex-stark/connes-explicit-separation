@@ -1,4 +1,4 @@
-import Connes.BinaryScore.Penalty
+import Deprecated.Connes.BinaryScore.PenaltyBase
 import Deprecated.Connes.BinaryScore.Geometry
 import Deprecated.Connes.BinaryScore.Score
 

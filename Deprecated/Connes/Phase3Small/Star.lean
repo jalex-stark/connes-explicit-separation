@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Star
+import Deprecated.Connes.Phase3Small.StarBase
 import Deprecated.Connes.Phase3Small.StarPayload
 import Deprecated.Connes.Phase3Small.Basis
 

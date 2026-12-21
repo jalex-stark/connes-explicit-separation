@@ -1,4 +1,4 @@
-import Connes.EventScore.Setup
+import Deprecated.Connes.EventScore.SetupBase
 import Deprecated.Connes.BinaryScore.Score
 
 /-! Declarations formerly in `Connes.EventScore.Setup` that no main theorem uses. -/

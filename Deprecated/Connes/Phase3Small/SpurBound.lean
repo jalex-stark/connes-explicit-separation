@@ -1,4 +1,4 @@
-import Connes.Phase3Small.SpurBound
+import Deprecated.Connes.Phase3Small.SpurBoundBase
 import Deprecated.Connes.Phase3Small.BeamBound
 
 /-! Declarations formerly in `Connes.Phase3Small.SpurBound` that no main theorem uses. -/

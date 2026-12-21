@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.TwillMix
+import Deprecated.Connes.Phase3Wing.TwillMixBase
 import Deprecated.Connes.Phase3Gap.Bridge
 import Deprecated.Connes.Phase3Small.Capture
 

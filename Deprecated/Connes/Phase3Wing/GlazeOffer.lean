@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.GlazeOffer
+import Deprecated.Connes.Phase3Wing.GlazeOfferBase
 import Deprecated.Connes.Phase3Gap.PointTransport
 import Deprecated.Connes.Phase3Small.TiltBound
 

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Wren
+import Deprecated.Connes.Phase3Small.Wren
 import Deprecated.Connes.Phase3Small.SpurRead
 import Deprecated.Connes.Phase3Small.SpurBound
 import Deprecated.Connes.Phase3Small.WrenPayload

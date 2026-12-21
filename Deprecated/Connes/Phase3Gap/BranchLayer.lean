@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BranchLayer
+import Deprecated.Connes.Phase3Gap.BranchLayerBase
 import Deprecated.Connes.Phase3Gap.PointBundle
 
 /-! Declarations formerly in `Connes.Phase3Gap.BranchLayer` that no main theorem uses. -/

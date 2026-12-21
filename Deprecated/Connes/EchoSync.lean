@@ -1,4 +1,4 @@
-import Connes.EchoSync
+import Deprecated.Connes.EchoSyncBase
 import Deprecated.Connes.Taper.LineCheck
 import Deprecated.Connes.Twine.ShortCheck
 import Deprecated.Connes.EchoClip

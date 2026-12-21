@@ -1,4 +1,4 @@
-import Connes.Phase3Small.StemGame
+import Deprecated.Connes.Phase3Small.StemGameBase
 import Deprecated.Connes.Phase3Small.Stem
 
 /-! Declarations formerly in `Connes.Phase3Small.StemGame` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.WovenGame
+import Deprecated.Connes.Phase3Gap.WovenGameBase
 import Deprecated.Connes.Phase3Gap.BundleSound
 import Deprecated.Connes.Phase3Gap.TightForces
 import Deprecated.Connes.CarryGames

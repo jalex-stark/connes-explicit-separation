@@ -1,4 +1,4 @@
-import Connes.PinScore.Reduce
+import Deprecated.Connes.PinScore.ReduceBase
 import Deprecated.Connes.PinScore.Setup
 import Deprecated.Connes.PinScore.Reverse
 import Deprecated.Connes.SyncScore.Setup

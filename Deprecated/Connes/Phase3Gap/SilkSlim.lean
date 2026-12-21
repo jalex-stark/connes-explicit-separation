@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.SilkSlim
+import Deprecated.Connes.Phase3Gap.SilkSlimBase
 import Deprecated.Connes.Phase3Gap.PineGame
 import Deprecated.Connes.Phase3Gap.ElmGame
 import Deprecated.Connes.Phase3Gap.OakGame

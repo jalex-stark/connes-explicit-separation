@@ -1,5 +1,5 @@
 import Deprecated.Connes.Phase3Small.Birch
-import Connes.Phase3Small.Harbor
+import Deprecated.Connes.Phase3Small.Harbor
 import Deprecated.Connes.Phase3Small.TiltRead
 import Deprecated.Connes.Phase3Small.FeatherRead
 import Deprecated.Connes.Phase3Small.Fletch

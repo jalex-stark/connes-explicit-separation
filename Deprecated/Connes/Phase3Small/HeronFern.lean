@@ -1,4 +1,4 @@
-import Connes.Phase3Small.HeronFern
+import Deprecated.Connes.Phase3Small.HeronFernBase
 import Deprecated.Connes.Phase3Small.Heron
 import Deprecated.Connes.Phase3Gap.PointForce
 import Deprecated.Connes.Phase3Gap.Bridge

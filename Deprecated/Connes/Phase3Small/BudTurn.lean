@@ -1,4 +1,4 @@
-import Connes.Phase3Small.BudTurn
+import Deprecated.Connes.Phase3Small.BudTurnBase
 import Deprecated.Connes.Phase3Small.SprigTurn
 
 /-! Declarations formerly in `Connes.Phase3Small.BudTurn` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.JetGame
+import Deprecated.Connes.Phase3Gap.JetGameBase
 import Deprecated.Connes.Phase3Gap.Skiff
 import Deprecated.Connes.Phase3Wing.TwillBundle
 import Deprecated.Connes.Phase3Gap.WovenGame

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Canopy
+import Deprecated.Connes.Phase3Small.CanopyBase
 import Deprecated.Connes.Phase3Small.BudTurn
 import Deprecated.Connes.Phase3Small.MastLoss
 

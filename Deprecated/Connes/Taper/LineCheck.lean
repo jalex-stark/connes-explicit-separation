@@ -1,4 +1,4 @@
-import Connes.Taper.LineCheck
+import Deprecated.Connes.Taper.LineCheckBase
 import Deprecated.Connes.Taper.LineData
 
 /-! Declarations formerly in `Connes.Taper.LineCheck` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.SilkBundle
+import Deprecated.Connes.Phase3Gap.SilkBundleBase
 import Deprecated.Connes.Phase3Wing.HeddleBundle
 import Deprecated.Connes.Phase3Gap.FourGame
 import Deprecated.Connes.Phase3Gap.HexGame

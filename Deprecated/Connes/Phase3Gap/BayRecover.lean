@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BayRecover
+import Deprecated.Connes.Phase3Gap.BayRecoverBase
 import Deprecated.Connes.Phase3Gap.BayTurn
 
 /-! Declarations formerly in `Connes.Phase3Gap.BayRecover` that no main theorem uses. -/

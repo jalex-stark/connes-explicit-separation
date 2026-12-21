@@ -1,4 +1,4 @@
-import Connes.Phase3Small.PloverPayload
+import Deprecated.Connes.Phase3Small.PloverPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

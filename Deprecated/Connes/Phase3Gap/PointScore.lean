@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.PointScore
+import Deprecated.Connes.Phase3Gap.PointScoreBase
 import Deprecated.Connes.Phase3Gap.PointTransport
 import Deprecated.Connes.Phase3Weft.Specialize
 

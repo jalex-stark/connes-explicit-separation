@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Mast
+import Deprecated.Connes.Phase3Small.MastBase
 import Deprecated.Connes.Phase3Small.DockRead
 
 /-! Declarations formerly in `Connes.Phase3Small.Mast` that no main theorem uses. -/

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.StarClosed
+import Deprecated.Connes.Phase3Small.StarClosedBase
 import Deprecated.Connes.Phase3Small.Star
 import Deprecated.Connes.CarryGames
 

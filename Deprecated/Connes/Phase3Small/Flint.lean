@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Flint
+import Deprecated.Connes.Phase3Small.FlintBase
 import Deprecated.Connes.Phase3Small.Sharp
 import Deprecated.Connes.Phase3Small.FlintPayload
 

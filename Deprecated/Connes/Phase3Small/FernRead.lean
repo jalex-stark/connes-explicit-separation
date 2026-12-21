@@ -1,0 +1,101 @@
+import Deprecated.Connes.Phase3Small.FernCost
+
+namespace MIPStar.Connes.Phase3Small.Fern
+open Square Matrix Finset Weft AltPort
+open Win (sign)
+open Mux (Meter)
+open Drift (ban mask mask_true group zero)
+open Tide (plain pick part_tag part_sign change_order)
+open Harbor (Rates hit alice bob unchanged)
+open Loft (LayoutOK face_axis)
+noncomputable section
+variable {n m l t d k : ℕ} {w : Mask} {τ : Bool} {r : w.p.Centers}
+    {s : Relay l (m+t)} {u : Layout n l t} {c : Board n m}
+    {Z : Fin t → Seed m t} {L : ℕ}
+    {T : Rect d k} {δ : ℝ}
+    (D : Rates (w:=w) τ r (s.board (u.board c)) T δ)
+    (h : LayoutOK (w:=w) s u c) (ready : Ready (w:=w) τ r s u c Z L)
+    (valid : u.Valid c)
+
+open Phase3Weft
+include ready valid
+theorem moved_axis (i : Fin t) (y : Fin m) :
+    let z := u.moved i
+    loss (alice D) z.first z.last T (bob D (Fin.castAdd t y)) (c.check z.old y) ≤ ((L:ℝ)*δ)^2 := by
+  dsimp only
+  obtain ⟨o,e,p,z,touched⟩ := valid.rows i
+  by_cases bad : ∃ a b, c.check (u.moved i).old y a b = false
+  · obtain ⟨a,b,w⟩ := bad
+    have t₂ := comm_price D i (Z i) (ready.2 i).1
+    rcases touched _ _ (active o w) with q|q
+    · exact face_axis D y o p q (ready.2 i).2.1 w e t₂
+    · rw [loss_comm]
+      apply face_axis D y o z q (ready.2 i).2.2 w e.symm
+      rw [← size_neg]
+      simpa only [Phase3Weft.comm,delta,neg_sub,size] using t₂
+  · have yes (a b : I) : c.check (u.moved i).old y a b = true :=
+      by cases e' : c.check (u.moved i).old y a b with
+         | true => rfl
+         | false => exact False.elim (bad ⟨a,b,e'⟩)
+    simp only [loss,yes,if_true,sum_const_zero]
+    exact sq_nonneg _
+
+end
+end MIPStar.Connes.Phase3Small.Fern
+
+namespace MIPStar.Connes.Phase3Small.Fern
+open Square Matrix Finset Weft AltPort
+open Win (sign)
+open Mux (Meter)
+open Drift (ban mask mask_true group zero)
+open Tide (plain pick part_tag part_sign change_order)
+open Harbor (Rates hit alice bob unchanged)
+open Loft (LayoutOK face_axis)
+noncomputable section
+variable {n m l t d k : ℕ} {w : Mask} {τ : Bool} {r : w.p.Centers}
+    {s : Relay l (m+t)} {u : Layout n l t} {c : Board n m}
+    {Z : Fin t → Seed m t} {L : ℕ}
+    {T : Rect d k} {δ : ℝ}
+    (D : Rates (w:=w) τ r (s.board (u.board c)) T δ)
+    (h : LayoutOK (w:=w) s u c) (ready : Ready (w:=w) τ r s u c Z L)
+    (valid : u.Valid c)
+
+open Phase3Weft
+include h ready valid
+theorem price_axis (x : Fin l ⊕ Fin t) (witness : u.restore (u.source x) = x) (y : Fin m) (v : y ∈ c.choices (u.source x)) :
+    (∑ a, ∑ b, if c.check (u.source x) y a b then 0 else
+      entry u (alice D) x a T (((bob D) (Fin.castAdd t y)).P b))
+        ≤ ((L:ℝ)*δ)^2 := by
+  cases x with
+  | inr i => exact moved_axis D ready valid i y
+  | inl x =>
+    refine le_trans ?_ (unchanged D x _ (of_decide_eq_true (List.all_eq_true.mp (h x witness) y v)) (of_decide_eq_true (List.all_eq_true.mp (ready.1 x witness) y v)))
+    refine le_of_eq (sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_)
+    rw [u.compare c _ _ v]
+    simp only [Layout.source, Sum.elim_inl]
+    split
+    · rfl
+    · let Z := size ((D.a (s.p.x x)).P a*T*(D.b (s.p.y (Fin.castAdd t y))).P b)
+      change (Z^2+Z^2)/2 = Z^2
+      ring
+
+include D in
+theorem restore_axis (ht : size T = 1) :
+    ∃ (D' K : ℕ) (Y : Rect D' K), size Y = 1 ∧ Nonempty (Attempt c Y (2*(L:ℝ)*δ)) := by
+  let q := unrestricted (u.board c) (alice D) (bob D) T
+  obtain ⟨d',k',_,_,Y,P,Q,e,hp,hq,hr⟩ := Dilate.rectangular (balanced valid q ht)
+  have pos := D.nonneg
+  refine ⟨d',k',Y,e,⟨⟨fun x => ⟨P x,hp x⟩,fun y => ⟨Q y,hq y⟩,by positivity,?_⟩⟩⟩
+  intro x y hxy a b mask _ good
+  rw [show 2*(L:ℝ)*δ/2 = (L:ℝ)*δ by ring]
+  apply Square.restricted _ (by positivity) a b mask good
+  have z := price_axis D h ready valid (u.restore x) (by rw [valid.covers]) y (by rw [valid.covers]; exact hxy)
+  rw [valid.covers] at z
+  apply le_trans _ z
+  refine le_of_eq (sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_)
+  split
+  · rfl
+  · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
+
+end
+end MIPStar.Connes.Phase3Small.Fern

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.Dock
+import Deprecated.Connes.Phase3Small.DockBase
 import Deprecated.Connes.Phase3Small.IvyLink
 import Deprecated.Connes.Phase3Gap.PointForce
 import Deprecated.Connes.Phase3Gap.Bridge

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.MurrePayload
+import Deprecated.Connes.Phase3Small.MurrePayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

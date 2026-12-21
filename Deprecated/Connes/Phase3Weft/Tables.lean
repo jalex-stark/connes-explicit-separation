@@ -1,4 +1,4 @@
-import Connes.Phase3Weft.Tables
+import Deprecated.Connes.Phase3Weft.TablesBase
 import Deprecated.Connes.Phase3Weft.Scoring
 import Deprecated.Connes.Phase3Weft.Prices
 

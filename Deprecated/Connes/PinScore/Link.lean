@@ -1,4 +1,4 @@
-import Connes.PinScore.Operators
+import Deprecated.Connes.PinScore.Operators
 import Deprecated.Connes.PinScore.Pack
 import Deprecated.Connes.PinScore.Recovery
 

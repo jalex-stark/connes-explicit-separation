@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.FiveSound
+import Deprecated.Connes.Phase3Gap.FiveSoundBase
 import Deprecated.Connes.Phase3Gap.Payload
 
 /-! Declarations formerly in `Connes.Phase3Gap.FiveSound` that no main theorem uses. -/

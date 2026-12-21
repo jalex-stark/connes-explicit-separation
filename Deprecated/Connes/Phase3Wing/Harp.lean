@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.Harp
+import Deprecated.Connes.Phase3Wing.HarpBase
 import Deprecated.Connes.Phase3Gap.NewForce
 import Deprecated.Connes.Phase3Wing.TrussStripe
 import Deprecated.Connes.Phase3Wing.CleanReturn

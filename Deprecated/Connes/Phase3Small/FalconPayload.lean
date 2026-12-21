@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FalconPayload
+import Deprecated.Connes.Phase3Small.FalconPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

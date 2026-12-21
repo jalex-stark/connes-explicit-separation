@@ -1,4 +1,4 @@
-import Connes.Phase3Small.PearlWeighted
+import Deprecated.Connes.Phase3Small.PearlWeightedBase
 import Deprecated.Connes.Phase3Small.PearlClosed
 import Deprecated.Connes.Phase3Small.Basis
 

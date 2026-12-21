@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BaySlim
+import Deprecated.Connes.Phase3Gap.BaySlimBase
 import Deprecated.Connes.Phase3Gap.PointSlim
 
 /-! Declarations formerly in `Connes.Phase3Gap.BaySlim` that no main theorem uses. -/

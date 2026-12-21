@@ -1,5 +1,5 @@
 import Deprecated.Connes.Phase3Small.TillerMeasure
-import Connes.Phase3Small.MoorFirst
+import Deprecated.Connes.Phase3Small.MoorFirst
 import Deprecated.Connes.Phase3Small.SailAnti
 import Deprecated.Connes.Phase3Small.Oar
 

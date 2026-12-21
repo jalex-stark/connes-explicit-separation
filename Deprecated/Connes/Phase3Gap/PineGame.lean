@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.PineGame
+import Deprecated.Connes.Phase3Gap.PineGameBase
 import Deprecated.Connes.Phase3Gap.Radius
 import Deprecated.Connes.Phase3Obstruction.QuadResult
 import Deprecated.Connes.Phase3Gap.Slim

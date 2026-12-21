@@ -1,4 +1,4 @@
-import Connes.PinScore.Board
+import Deprecated.Connes.PinScore.BoardBase
 import Deprecated.Connes.PinScore.Setup
 
 /-! Declarations formerly in `Connes.PinScore.Board` that no main theorem uses. -/

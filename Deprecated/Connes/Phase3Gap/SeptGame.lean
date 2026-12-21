@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.SeptGame
+import Deprecated.Connes.Phase3Gap.SeptGameBase
 import Deprecated.Connes.Phase3Gap.BundleSound
 import Deprecated.Connes.Phase3Gap.TightForces
 import Deprecated.Connes.CarryGames

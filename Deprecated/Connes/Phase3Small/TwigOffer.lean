@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TwigOffer
+import Deprecated.Connes.Phase3Small.TwigOfferBase
 import Deprecated.Connes.Phase3Small.TwigGame
 import Deprecated.Connes.Phase3Small.CanopyGame
 

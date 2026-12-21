@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.FiveGame
+import Deprecated.Connes.Phase3Gap.FiveGameBase
 import Deprecated.Connes.Phase3Gap.FiveSound
 import Deprecated.Connes.Phase3Gap.TightForces
 import Deprecated.Connes.CarryGames

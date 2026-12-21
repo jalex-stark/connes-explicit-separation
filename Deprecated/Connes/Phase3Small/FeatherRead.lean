@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FeatherRead
+import Deprecated.Connes.Phase3Small.FeatherReadBase
 import Deprecated.Connes.Phase3Small.FeatherOld
 
 /-! Declarations formerly in `Connes.Phase3Small.FeatherRead` that no main theorem uses. -/

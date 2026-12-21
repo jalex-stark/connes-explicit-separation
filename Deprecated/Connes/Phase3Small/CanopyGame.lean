@@ -1,4 +1,4 @@
-import Connes.Phase3Small.CanopyGame
+import Deprecated.Connes.Phase3Small.CanopyGameBase
 import Deprecated.Connes.Phase3Small.Canopy
 
 /-! Declarations formerly in `Connes.Phase3Small.CanopyGame` that no main theorem uses. -/

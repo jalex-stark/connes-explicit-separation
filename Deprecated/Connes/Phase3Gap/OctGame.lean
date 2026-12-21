@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.OctGame
+import Deprecated.Connes.Phase3Gap.OctGameBase
 import Deprecated.Connes.Phase3Gap.BundleSound
 import Deprecated.Connes.Phase3Gap.TightForces
 import Deprecated.Connes.CarryGames

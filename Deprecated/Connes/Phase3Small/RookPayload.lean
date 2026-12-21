@@ -1,4 +1,4 @@
-import Connes.Phase3Small.RookPayload
+import Deprecated.Connes.Phase3Small.RookPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

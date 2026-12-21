@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.BayGame
+import Deprecated.Connes.Phase3Gap.BayGameBase
 import Deprecated.Connes.Phase3Gap.BayRecover
 import Deprecated.Connes.Phase3Gap.LoomGame
 

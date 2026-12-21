@@ -1,4 +1,4 @@
-import Connes.Phase3Wing.TwillSlim
+import Deprecated.Connes.Phase3Wing.TwillSlimBase
 import Deprecated.Connes.Phase3Gap.Slim
 import Deprecated.Connes.Phase3Gap.PointPayload
 

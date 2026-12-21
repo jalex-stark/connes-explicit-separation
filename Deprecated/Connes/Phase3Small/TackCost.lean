@@ -1,4 +1,4 @@
-import Connes.Phase3Small.TackCost
+import Deprecated.Connes.Phase3Small.TackCostBase
 import Deprecated.Connes.Phase3Small.TackCheck
 
 /-! Declarations formerly in `Connes.Phase3Small.TackCost` that no main theorem uses. -/

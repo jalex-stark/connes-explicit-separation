@@ -1,4 +1,4 @@
-import Connes.Phase3Small.KiteSharpClosed
+import Deprecated.Connes.Phase3Small.KiteSharpClosedBase
 import Deprecated.Connes.Phase3Small.TiltRead
 import Deprecated.Connes.Phase3Small.FeatherRead
 import Deprecated.Connes.Phase3Small.Fletch

@@ -1,4 +1,4 @@
-import Connes.Phase3Small.GullPayload
+import Deprecated.Connes.Phase3Small.GullPayloadBase
 import Deprecated.Connes.SquarePrecision
 import Deprecated.Connes.Sync.Raw
 import Deprecated.Connes.TritAnswer

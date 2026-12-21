@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.SpurGame
+import Deprecated.Connes.Phase3Gap.SpurGameBase
 import Deprecated.Connes.Phase3Wing.TwillBundle
 import Deprecated.Connes.Phase3Gap.WovenGame
 import Deprecated.Connes.Phase3Gap.Skiff

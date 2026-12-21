@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.Skiff
+import Deprecated.Connes.Phase3Gap.SkiffBase
 import Deprecated.Connes.Phase3Gap.BayRecover
 
 /-! Declarations formerly in `Connes.Phase3Gap.Skiff` that no main theorem uses. -/

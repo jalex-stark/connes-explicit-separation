@@ -1,4 +1,4 @@
-import Connes.Phase3Small.FlintClosed
+import Deprecated.Connes.Phase3Small.FlintClosedBase
 import Deprecated.Connes.Phase3Small.Flint
 import Deprecated.Connes.CarryGames
 

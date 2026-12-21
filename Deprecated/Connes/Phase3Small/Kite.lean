@@ -1,0 +1,295 @@
+import Deprecated.Connes.Phase3Small.SpurBoundBase
+import Deprecated.Connes.Phase3Small.FeatherCheckBase
+import Deprecated.Connes.Phase3Small.KitePayloadBase
+
+/-! Placement and encoding data generated from Kite.json by feather_gen.py.
+All links are checked against the actual Lean board. -/
+namespace MIPStar.Connes.Phase3Small.Kite
+open Square
+open Duo (Site site number)
+open Double (Roles Reply atSlot code Plan)
+set_option maxHeartbeats 8000000
+set_option maxRecDepth 16384
+
+def rows : List J :=
+  [1,0,1,1,1,2,2,0,2,0,0,0]
+
+def cols : List J :=
+  [0,2,0,2,1,0,2,1,1,2,1,0]
+
+def xs : List ℕ :=
+  [9,2,6]
+
+def ys : List ℕ :=
+  [11,10,3]
+
+def axesA : List (J × J) :=
+  [(1,2),(2,2),(0,1),(2,2),(2,2),(0,1),(0,2),(1,2),(1,2),(0,2),(2,2),(1,2)]
+
+def axesB : List (J × J) :=
+  [(2,2),(0,0),(1,2),(0,1),(1,2),(2,2),(1,1),(0,2),(0,1),(1,1),(1,0),(0,1)]
+
+def cell : List (ℕ × ℕ) :=
+  [(9,11),(7,8),(9,3),(2,11),(2,10),(3,3),(6,11),(8,4),(8,3)]
+
+def rowPaths : List (ℕ × ℕ) :=
+  [(2,4),(3,9),(7,1),(7,1),(2,11),(2,10),(3,9),(3,9),
+    (3,6),(3,6),(6,11),(8,7),(6,11),(8,3),(11,10),(9,3),
+    (8,10),(8,3),(9,11),(9,3),(7,1),(7,1),(11,10),(7,1)]
+
+def colPaths : List (ℕ × ℕ) :=
+  [(5,11),(5,11),(7,3),(7,3),(2,11),(5,11),(9,3),(3,3),
+    (2,10),(8,4),(5,11),(5,11),(3,3),(3,3),(7,8),(8,4),
+    (9,8),(0,4),(3,3),(3,3),(2,10),(7,8),(9,11),(2,11)]
+
+def leftList : List (Option (Fin 40)) :=
+  [some 31,some 22,some 10,none,some 17,some 39,some 9,some 19,
+    some 30,some 0,some 1,some 0,some 38,some 11,some 13,some 33,
+    some 12,some 34,some 5,some 36,some 6,some 26,some 16,none,
+    some 2,some 0,some 32,some 23,some 3,some 24,some 20,some 0,
+    some 7,some 37,some 0,some 0,some 8,some 27,some 29,some 14,
+    some 28,some 18,some 4,some 35,some 21,none,some 15,some 25]
+
+def rightList : List (Option (Fin 42 ⊕ Fin 40)) :=
+  [none,some (.inl 5),some (.inl 24),some (.inl 33),some (.inl 18),
+    some (.inl 36),none,some (.inl 31),some (.inl 20),some (.inl 10),
+    some (.inl 4),some (.inl 15),some (.inl 30),some (.inl 1),some (.inr 0),
+    some (.inl 23),some (.inl 2),some (.inl 17),some (.inl 16),some (.inl 7),
+    some (.inl 3),some (.inl 8),some (.inl 13),some (.inl 19),some (.inl 35),
+    some (.inl 40),some (.inl 37),some (.inl 14),some (.inl 39),some (.inl 34),
+    some (.inl 6),some (.inl 26),some (.inl 41),none,some (.inl 21),
+    some (.inl 29),none,some (.inl 38),none,some (.inl 27),
+    some (.inl 28),some (.inl 22),some (.inl 12),some (.inl 25),some (.inl 32),
+    some (.inl 11),some (.inl 9),some (.inl 0)]
+
+def first : List ℕ :=
+  [11,10,24,28,42,18,20,32,36,6,2,13,16,14,39,46,22,4,41,7,
+    30,44,1,27,29,47,21,37,40,38,8,0,26,15,17,43,19,33,12,5]
+
+def last : List ℕ :=
+  [47,13,16,20,10,1,30,19,21,46,9,45,42,22,27,11,18,17,4,23,8,
+    34,41,15,2,43,31,39,40,35,12,7,44,3,29,24,5,26,37,28,25,32]
+
+def copies : List ℕ :=
+  [11,9,34,9,9,35,35,11,11,9,11,11,35,9,25,11,25,11,25,11,
+    9,31,11,34,34,11,34,34,34,31,11,11,11,11,11,11,11,11,11,11,
+    11,11]
+
+def handoff : List ℕ :=
+  [47,17,43,19,19,14,14,19,21,19,9,45,
+    14,17,17,11,17,17,17,23,17,43,41,43,
+    43,43,43,43,43,43,12,0,0,0,0,0,
+    0,0,0,0,0,0]
+
+def pairs : List (J × J × Bool) :=
+  [(0,0,false),(1,0,true),(2,0,false),(0,0,false),(0,0,false),(0,0,false),
+    (0,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false),
+    (0,0,false),(1,0,true),(1,0,true),(1,0,false),(1,0,true),(1,0,false),
+    (1,0,true),(1,0,false),(1,0,true),(2,0,false),(2,0,false),(2,0,false),
+    (2,0,false),(2,0,false),(2,0,false),(2,0,false),(2,0,false),(2,0,false),
+    (2,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false),
+    (0,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false),(0,0,false)]
+
+def reportA : List I :=
+  [0,1,2,3,0,1,2,3,0,1,2,3,0,0,0,0,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,0,0,0,
+    0,1,2,3,0,1,0,1,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,1,0,0,1,2,3,0,1,2,3,0,1,1,0,0,0,2,2,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,0,0,0,0,1,2,3,0,1,2,3]
+
+def reportB : List I :=
+  [0,0,0,0,0,1,2,3,0,1,2,3,0,1,2,0,0,1,2,3,0,0,2,3,
+    0,0,0,0,0,1,2,0,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,0,2,2,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,0,2,3,0,0,2,3,0,1,2,0,0,1,2,3,0,1,0,3,0,0,2,3,
+    0,1,2,3,0,1,2,3,0,1,0,3,0,0,0,0,0,1,2,3,0,1,2,3,
+    0,0,0,0,0,0,2,3,0,0,0,0,0,1,2,3,0,1,2,3,0,1,2,3,
+    0,0,2,3,0,1,2,3,0,1,2,0,0,1,2,3,0,1,2,3,0,1,2,3]
+
+def readOld : List (Fin 31 × J) :=
+  [(8,1),(0,1),(14,1),(2,1),(18,1),(2,1),(14,1),(15,1),
+    (0,1),(15,1),(28,1)]
+
+def readA : List Reply :=
+  [(0,0,0),(0,0,1),(0,0,2),(0,0,3),(0,1,0),(0,1,1),(0,1,2),(0,1,3),(0,2,0),
+    (0,2,1),(0,2,2),(0,2,3),(0,3,0),(1,0,0),(1,0,1),(1,0,2),(1,0,3),(1,1,0),
+    (1,1,1),(1,1,2),(1,1,3),(2,0,0),(2,0,1),(2,0,2),(2,0,3),(2,1,0),(2,1,1),
+    (2,1,2),(2,1,3),(2,2,0),(2,2,1),(2,2,2),(2,2,3),(2,3,0),(2,3,1),(2,3,2),
+    (2,3,3),(3,0,0),(3,0,1),(3,0,2),(3,0,3),(3,1,0),(3,1,1),(3,1,2),(3,1,3),
+    (3,2,0),(3,2,1),(3,2,2),(3,2,3),(0,0,0),(0,0,1),(0,0,2),(0,0,3),(0,1,0),
+    (0,1,1),(0,1,2),(0,1,3),(1,0,0),(1,0,1),(1,0,2),(1,0,3),(1,1,0),(1,1,1),
+    (1,1,2),(1,1,3),(1,2,0),(1,2,1),(1,2,2),(1,2,3),(1,3,0),(2,0,0),(2,0,1),
+    (2,0,2),(2,0,3),(2,1,0),(2,1,1),(2,2,0),(2,2,1),(2,2,2),(2,2,3),(2,3,0),
+    (2,3,1),(2,3,2),(2,3,3),(3,0,0),(3,0,1),(3,0,2),(3,0,3),(3,1,0),(3,1,1),
+    (3,1,2),(3,1,3),(3,2,0),(3,2,1),(3,2,2),(3,2,3),(3,3,0),(3,3,1),(0,0,0),
+    (0,0,1),(0,0,2),(0,0,3),(0,1,0),(0,1,1),(0,1,2),(0,1,3),(0,2,0),(0,2,1),
+    (0,3,0),(0,3,2),(1,0,0),(1,0,1),(1,0,2),(1,0,3),(1,1,0),(1,1,1),(1,1,2),
+    (1,1,3),(1,2,0),(1,2,1),(1,2,2),(1,2,3),(1,3,0),(1,3,1),(1,3,2),(1,3,3),
+    (2,0,0),(2,0,1),(2,0,2),(2,0,3),(2,1,0),(2,1,1),(2,1,2),(2,1,3),(3,0,0),
+    (3,0,1),(3,0,2),(3,0,3),(3,1,0),(3,2,0),(3,2,1),(3,2,2),(3,2,3),(3,3,0),
+    (3,3,1),(3,3,2),(3,3,3)]
+
+def readB : List Reply :=
+  [(0,0,0),(0,0,1),(0,0,2),(0,1,0),(0,1,1),(0,1,2),(0,1,3),(0,2,0),(0,2,1),
+    (0,2,2),(0,2,3),(1,0,0),(1,0,1),(1,0,2),(1,0,3),(1,2,0),(1,3,0),(1,3,1),
+    (1,3,2),(2,0,0),(2,0,1),(2,0,2),(2,0,3),(2,1,0),(2,1,1),(2,1,2),(2,1,3),
+    (2,2,0),(2,2,1),(2,2,2),(2,2,3),(2,3,0),(2,3,1),(2,3,2),(2,3,3),(3,0,0),
+    (3,0,1),(3,0,2),(3,0,3),(3,1,0),(3,1,1),(3,1,2),(3,1,3),(3,2,0),(3,2,2),
+    (3,3,0),(3,3,1),(3,3,2),(3,3,3),(0,0,0),(0,0,1),(0,0,2),(0,0,3),(0,1,0),
+    (0,1,1),(0,1,2),(0,1,3),(0,2,0),(0,2,1),(0,2,2),(0,2,3),(0,3,0),(0,3,1),
+    (0,3,2),(0,3,3),(1,0,0),(1,0,1),(1,0,2),(1,0,3),(1,1,0),(1,1,1),(1,1,2),
+    (1,1,3),(2,0,1),(2,0,2),(2,0,3),(2,1,0),(2,1,1),(2,1,2),(2,1,3),(3,0,0),
+    (3,0,1),(3,0,3),(3,1,0),(3,1,2),(3,1,3),(3,2,0),(3,2,1),(3,2,2),(3,2,3),
+    (3,3,0),(3,3,1),(3,3,2),(3,3,3),(0,0,0),(0,0,0),(0,0,0),(0,0,0),(0,0,0),
+    (0,0,1),(0,0,3),(0,1,0),(0,2,0),(0,2,1),(0,2,2),(0,2,3),(0,3,0),(0,3,1),
+    (0,3,2),(0,3,3),(1,0,0),(1,1,0),(1,1,1),(1,1,2),(1,1,3),(2,0,0),(2,0,1),
+    (2,0,2),(2,0,3),(2,1,0),(2,1,1),(2,1,2),(2,1,3),(2,2,0),(2,2,2),(2,2,3),
+    (2,3,0),(2,3,1),(2,3,2),(2,3,3),(3,0,0),(3,0,1),(3,0,2),(3,1,0),(3,1,1),
+    (3,1,2),(3,1,3),(3,2,0),(3,2,1),(3,2,2),(3,2,3),(3,3,0),(3,3,1),(3,3,2),
+    (3,3,3),(0,0,0),(0,0,0)]
+
+def indexA : List (Fin 49) :=
+  [0,1,2,3,4,5,6,7,8,9,10,11,12,12,12,12,13,14,15,16,17,18,19,20,
+    17,18,19,20,13,14,15,16,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,
+    37,38,39,40,41,42,43,44,45,46,47,48,37,38,39,40,0,1,2,3,4,5,6,7,
+    4,5,6,7,0,1,2,3,8,9,10,11,12,13,14,15,16,17,18,19,20,20,20,20,
+    21,22,23,24,25,26,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,
+    43,44,45,46,47,48,48,47,0,1,2,3,4,5,6,7,8,9,9,8,10,10,11,11,
+    12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,
+    32,33,34,35,28,29,30,31,36,37,38,39,40,40,40,40,41,42,43,44,45,46,47,48]
+
+def indexB : List (Fin 49) :=
+  [0,0,0,0,3,4,5,6,7,8,9,10,0,1,2,0,11,12,13,14,11,11,13,14,
+    15,15,15,15,16,17,18,16,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,
+    35,36,37,38,39,40,41,42,43,43,44,44,45,46,47,48,0,1,2,3,4,5,6,7,
+    8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,20,21,22,23,16,17,18,19,
+    24,24,25,26,27,27,29,30,26,24,25,26,27,28,29,30,31,32,31,33,34,34,35,36,
+    37,38,39,40,41,42,43,44,0,1,0,2,3,3,3,3,4,5,6,7,8,9,10,11,
+    12,12,12,12,13,13,15,16,12,12,12,12,13,14,15,16,17,18,19,20,21,22,23,24,
+    25,25,26,27,28,29,30,31,32,33,34,32,35,36,37,38,39,40,41,42,43,44,45,46]
+
+def frame : Frame where
+  w := ⟨fun u => rows.getD (number u) 0,fun v => cols.getD (number v) 0⟩
+  a u := axesA.getD (number u) (0,0)
+  b v := axesB.getD (number v) (0,0)
+
+def x (i : J) := site (xs.getD i.val 0)
+def y (j : J) := site (ys.getD j.val 0)
+
+def route (u v : Site) (z : ℕ × ℕ) :=
+  decide (frame.bridge u v (site z.1) (site z.2))
+
+theorem path_of {u v : Site} {z : ℕ × ℕ} (h : route u v z = true) : frame.path u v :=
+  ⟨site z.1,site z.2,of_decide_eq_true h⟩
+
+theorem center : ∀ i j : J, route (x i) (y j) (cell.getD (3*i.val+j.val) (0,0)) =
+    true := by decide +kernel
+
+theorem across : ∀ (i : J) (a : I),
+    route (i,a) (y (frame.a (i,a)).1) (rowPaths.getD (2*number (i,a)) (0,0)) = true ∧
+    route (i,a) (y (frame.a (i,a)).2) (rowPaths.getD (2*number (i,a)+1) (0,0)) = true :=
+  by decide +kernel
+
+theorem back : ∀ (j : J) (b : I),
+    route (x (frame.b (j,b)).1) (j,b) (colPaths.getD (2*number (j,b)) (0,0)) = true ∧
+    route (x (frame.b (j,b)).2) (j,b) (colPaths.getD (2*number (j,b)+1) (0,0)) = true :=
+  by decide +kernel
+
+def centers : frame.Centers where
+  x := x
+  y := y
+  rx := by decide
+  cy := by decide
+  cells i j := path_of (center i j)
+  first u := ⟨path_of (across u.1 u.2).1,path_of (across u.1 u.2).2⟩
+  last v := ⟨path_of (back v.1 v.2).1,path_of (back v.1 v.2).2⟩
+
+def classesA : List Label :=
+  [(false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(false,true),(false,false),(false,false),(false,true),(true,false),(true,true),
+    (false,false),(false,true),(true,false),(false,false),(false,false),(false,true),(false,true),(false,false),(false,false),(false,true),(true,false),(true,true),
+    (false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true),
+    (false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(false,true),(false,false),(false,false),(false,true),(true,false),(true,true)]
+
+def classesB : List Label :=
+  [(false,false),(false,true),(true,false),(false,false),(false,false),(false,false),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true),
+    (false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(false,true),(false,false),
+    (false,false),(false,true),(false,false),(false,true),(false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true),
+    (false,false),(false,true),(false,false),(false,true),(false,false),(false,true),(true,false),(true,true),(false,false),(false,true),(true,false),(true,true)]
+
+def extraA : List (J × ℕ × ℕ × ℕ) :=
+  [(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,2,2,11),(0,0,0,0),(0,0,0,0),
+    (0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0)]
+
+def extraB : List (J × ℕ × ℕ × ℕ) :=
+  [(0,9,11,9),(1,0,9,3),(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0),
+    (0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0),(0,0,0,0)]
+
+def mask : Mask where
+  p := frame
+  left u i := classesA.getD (4*number u+i.val) (false,false)
+  right v i := classesB.getD (4*number v+i.val) (false,false)
+  broadA := by decide +kernel
+  broadB := by decide +kernel
+
+theorem paths : Spur.Paths mask centers := by
+  have a : ∀ (i : J) (b l : I), let t := extraA.getD (number (i,b)) (0,0,0,0);
+    Spur.enter mask centers (i,b) l t.1 (site t.2.1) (site t.2.2.1) (site t.2.2.2) := by decide +kernel
+  have b : ∀ (j : J) (c l : I), let t := extraB.getD (number (j,c)) (0,0,0,0);
+    Spur.exit mask centers (j,c) l t.1 (site t.2.1) (site t.2.2.1) (site t.2.2.2) := by decide +kernel
+  exact ⟨fun u i => ⟨_,_,_,_,a u.1 u.2 i⟩,fun v i => ⟨_,_,_,_,b v.1 v.2 i⟩⟩
+
+theorem fits : Beam.Fits centers := by decide +kernel
+
+def p : Plan 40 42 where
+  left u := leftList.getD (code u) none
+  right v := rightList.getD (code v) none
+  x i := atSlot (first.getD i.val 0)
+  y j := atSlot (last.getD j.val 0)
+  pass i j := atSlot (if i = 0 then copies.getD j.val 0 else first.getD i.val 0)
+  mirror _ := atSlot 0
+
+def sheet : Relay 40 42 where
+  p := p
+  left u i := reportA.getD (4*code u+i.val) 0
+  right v i := reportB.getD (4*code v+i.val) 0
+  via _ j := atSlot (handoff.getD j.val 0)
+  row i j := if i=0 ∧ p.pass i j ≠ p.x i then
+    Shard.clip (some (pairs.getD j.val (0,0,false)).1) else id
+  col _ j b :=
+    let t := pairs.getD j.val (0,0,false)
+    if Win.sign b t.2.1 != t.2.2 then 1 else 0
+
+def old (i : Fin 11) := readOld.getD i.val (0,0)
+
+def pos (x : J) (a : Reply) : ℕ :=
+  64*x.val + 16*a.1.val + 4*a.2.1.val + a.2.2.val
+
+def enc : Relay.Code 49 49 where
+  a x i := readA.getD (49*x.val+i.val) (0,0,0)
+  b y j := readB.getD (49*y.val+j.val) (0,0,0)
+  encA x a := indexA.getD (pos x a) 0
+  encB y b := indexB.getD (pos y b) 0
+
+theorem layout : Feather.LayoutOK (w:=mask) sheet KitePayload.plan Braid.Frame.table :=
+  by decide +kernel
+
+theorem left_ok : Relay.Code.leftOK mask sheet enc := by decide +kernel
+theorem right_ok : Relay.Code.rightOK mask sheet enc := by decide +kernel
+
+/-- The explicit three-question game with compressed inner reports. -/
+def small := Relay.Code.game mask sheet enc KitePayload.board
+
+theorem wins : small.coValue = 1 := by
+  obtain ⟨G,_,⟨v⟩⟩ := Braid.solution
+  have h := Double.transfer KitePayload.valid v.base.nontrivial v.base.involution
+    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
+  exact Relay.Code.co left_ok right_ok v.base.nontrivial v.base.central h
+
+theorem uniform (x y : Square.J) : small.toGame.w x y = 1 :=
+  Relay.Code.weight mask sheet enc KitePayload.board x y
+
+end MIPStar.Connes.Phase3Small.Kite

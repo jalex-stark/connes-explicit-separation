@@ -1,4 +1,4 @@
-import Connes.Phase3Gap.LoomGame
+import Deprecated.Connes.Phase3Gap.LoomGameBase
 import Deprecated.Connes.Phase3Gap.WovenGame
 import Deprecated.Connes.Phase3Gap.BranchLayer
 import Deprecated.Connes.Phase3Gap.BranchRecover
