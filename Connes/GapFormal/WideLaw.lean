@@ -1,6 +1,5 @@
 import Connes.GapFormal.WideLegal
 import Connes.GapFormal.RawSides
-import Connes.GapFormal.CorrectLegal
 
 /-! costrank.tex. Scalar losses for raw affine-line laws. -/
 noncomputable section

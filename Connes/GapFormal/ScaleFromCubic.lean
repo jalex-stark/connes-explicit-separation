@@ -1,4 +1,4 @@
-import Connes.GapFormal.CorrectLegal
+import Connes.GapFormal.WidePairs
 
 /-! costscaleprice.tex, sec:scaleprice. All soundness steps after the cubic source. -/
 noncomputable section
