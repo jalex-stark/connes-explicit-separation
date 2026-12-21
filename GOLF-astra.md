@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,126 |
-| Local lines | 306,916 | 265,114 |
-| Local bytes | 13,830,602 | 11,754,425 |
+| Local lines | 306,916 | 264,800 |
+| Local bytes | 13,830,602 | 11,740,064 |
 | GapFormal modules | 1,349 | 245 |
-| GapFormal lines | 101,301 | 70,810 |
-| GapFormal bytes | 4,487,811 | 2,957,880 |
+| GapFormal lines | 101,301 | 70,496 |
+| GapFormal bytes | 4,487,811 | 2,943,519 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -352,3 +352,23 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   drafts stay in scratch until all uses have been checked.
 * The fresh baseline and the integrated build continue. The latter has
   passed the streamlined ramp proof, both block estimates and FlowStationary.
+
+### Checkpoint at 01:44 UTC
+
+* `89f5807` eliminates the second stopped-potential proof. The scalar
+  return is proved at the larger multiplier and weakened by monotonicity.
+  The two local tests then instantiate one compact maximum and transfer
+  argument. This removes 262 lines across five files. Joint test
+  `1220-04c5` passed in scratch, including both applications. Profiled
+  trace return 0.26 s after spelling out the spectral arguments. Rewriting
+  the coefficients explicitly also avoids a 36.6 s type conversion in
+  an intermediate draft. Minor naming cleanup awaits the next build.
+* `24effa0` resolves an ambiguity between HS.wrong and Leakage.wrong
+  flagged by `1220-d377`. RawFloor now passes alone (`1220-a785`).
+  `705e7e1` shares the stacked variance and completed-square estimates
+  for the two active cutoffs. The ordinary variant passed in scratch,
+  with the raw application due in the next integrated run.
+* Partial dependency survey `1220-427f` covers 179 of 245 working
+  modules. It identifies 41 likely unused helpers. Refresh after the
+  integrated run to retain elaboration dependencies in the last modules.
+  Working union 2,126 modules, 264,800 lines and 11,740,064 bytes.
