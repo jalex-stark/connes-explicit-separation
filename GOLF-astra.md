@@ -15,12 +15,12 @@ point are counted in the full closure.
 
 | Measure | Base | Working result |
 | --- | ---: | ---: |
-| Local modules | 3,358 | pending |
-| Local lines | 306,916 | pending |
-| Local bytes | 13,830,602 | pending |
-| GapFormal modules | 1,349 | pending |
-| GapFormal lines | 101,301 | pending |
-| GapFormal bytes | 4,487,811 | pending |
+| Local modules | 3,358 | 3,109 |
+| Local lines | 306,916 | 281,658 |
+| Local bytes | 13,830,602 | 12,503,631 |
+| GapFormal modules | 1,349 | 1,225 |
+| GapFormal lines | 101,301 | 87,067 |
+| GapFormal bytes | 4,487,811 | 3,696,103 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -176,3 +176,40 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   import chains. Next, use the kernel dependencies together with Lean's
   source references to separate independent arguments, then group files
   within those arguments. The original build continues under load.
+
+### Checkpoint at 00:42 UTC
+
+* The coordinated inspection, schedules, sharp product and correlation
+  rebuild `1220-aafc` passed all targets including InspectionCap.
+* `294b635` drops ten duplicate applications of the final packing theorem
+  and inlines its one remaining use at scale_price_bytes. `58ad58f` removes
+  the weak list-existence results implied by the exact prism list counts.
+  `94893e1` removes the older separate table delivery, a frame specialization
+  and unused quadratic mean corollaries.
+* The standalone profiler run `1220-7e39` identified two searches for
+  nonempty prompts in ReadGeometry and LocalRecovery that hit the typeclass
+  heartbeat limit under profiling. Both original files passed in the
+  baseline build. `e570bd0` supplies an explicit witness from the line
+  constructor. The isolated ReadGeometry profile now succeeds (`1220-b379`).
+* `211d517` replaces commuting-value attainment with a maximum on the
+  closure of the finite probability tables. This suffices by continuity of
+  both payoffs and Cartesian products. No realization of a limit as a
+  commuting strategy is asserted. Derive mirror powers from independent
+  products. Isolated combined test `1220-58ff` passed Games, Average,
+  FactorsGame, Mirrors and LawMixture. The closure loses 9 upstream modules,
+  including the anchoring and NPA imports.
+* `032cd8e` uses the original Ticket bound of 2⁻²⁷⁶ on its 12,221 pairs.
+  A strategy for the padded 128 × 128 game restricts to all these pairs,
+  so at least a 2⁻²⁷⁷ gap survives. The quadratic power then meets exactly
+  the 999/1000 rejection margin used in Arc.old_gap. This removes a
+  stronger intermediate estimate of 1/200000 for the finite value, not
+  required by any advertised theorem. The restriction argument and its
+  numeric certificate passed in isolation (`1220-4f66`). Full integration
+  with Ticket and the field construction is pending. This drops 105 local
+  modules from the import union including the separate 270-bit proof.
+* The earlier AgyTicket edit is now outside the union. Keep its source
+  available to Dinur.SignalTicket and test them separately. The global
+  inventory has 123 orphans at this checkpoint. Their removal involves
+  modules outside astra's scope. Include a list or nonredundant roots at
+  handoff. The working column above counts the current union, before the
+  next round of import pruning and file grouping.
