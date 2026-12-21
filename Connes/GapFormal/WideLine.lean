@@ -1,12 +1,12 @@
 import Connes.GapFormal.PlaneRectangle
 
-/-! costdirections.tex. Integer parameters of the asymmetric locator for degree 14 (sec:directions). -/
+/-! costdirections.tex. Plane contraction from the asymmetric locator (sec:directions). -/
 noncomputable section
 
 namespace MIPStar.GapFormal.ScalePrice.Plane
 open Wire Finset Polynomial Polynomial.Bivariate
 open scoped Classical Polynomial
-set_option maxHeartbeats 650000
+set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 
 variable {F : Type} [Field F] {a b d m n : ℕ}
@@ -17,44 +17,49 @@ variable [Fintype F]
 local notation "μ" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
-section
+/-- The two direction tests have a common field and locator size. Only the degree,
+discrepancy threshold and lower bound on half the relative distance change. -/
+structure Limits (d : ℕ) (cap ell : ℝ) : Prop where
+  margins : Margin 262144 116654 249036 d
+  relative : 2*ell ≤ 1 - (d:ℝ)/2^18
+  rows : 116654/2^18 ≤ ell
+  cells : 2*cap * 262144^2 ≤ (116654+1)*(249036+1)
+  ellipse : cap+cap^2 < ell^2
 
-/-- Discrepancy threshold for the plane contraction. -/
+/-- Discrepancy threshold for the degree 14 direction test. -/
 def cutoff : ℝ := 207/1000
-/-- Chosen lower bound on half the polynomial relative distance. -/
-def ell : ℝ := 4999/10000
 
-/-- The plane threshold is positive. -/
-lemma cutoff_pos : 0 < cutoff := by norm_num [cutoff]
-/-- Verify the quadratic separation of the two threshold parameters. -/
-lemma ellipse : cutoff+cutoff^2 < ell^2 := by norm_num [cutoff,ell]
+lemma limits : Limits 14 cutoff (4999/10000) := by
+  constructor
+  · constructor <;> norm_num
+  all_goals norm_num [cutoff]
 
-/-- Check the asymmetric dimension margins at the chosen degree and field size. -/
-lemma margins : Margin 262144 116654 249036 14 := by constructor <;> norm_num
+variable {cap ell : ℝ}
 
+section
 variable (q : Fintype.card F = 2^18)
 include q
 
 omit [Field F] in
 /-- The field size gives the required relative distance. -/
-lemma relative : 2*ell ≤ sep F 14 := by norm_num [sep,ell,q]
+lemma relative (L : Limits d cap ell) : 2*ell ≤ sep F d := by
+  simpa only [sep,q,Nat.cast_pow,Nat.cast_ofNat] using L.relative
 
 /-- The low-discrepancy case leaves enough locator coefficients. -/
-lemma enough {r c : F → F[X]}
-    (h : gap (cells r) (rev (cells c)) < 2*cutoff) :
+lemma enough (L : Limits d cap ell) {r c : F → F[X]}
+    (h : gap (cells r) (rev (cells c)) < 2*cap) :
     #(bad r c) < (116654+1)*(249036+1) := by
   rw [bad_rate,q] at h
-  have t : (#(bad r c):ℝ) < (116654+1)*(249036+1) := by
-    norm_num [cutoff] at h
-    linarith only [h]
+  norm_num at h
+  have t : (#(bad r c):ℝ) < (116654+1)*(249036+1) := by linarith only [h,L.cells]
   exact_mod_cast t
 
 /-- Bound the exceptional rate on the shorter side of the locator. -/
-lemma short_side {r s : F → F[X]} (h : #(exceptional r s) ≤ 116654) : rate r s ≤ ell := by
+lemma short_side (L : Limits d cap ell) {r s : F → F[X]}
+    (h : #(exceptional r s) ≤ 116654) : rate r s ≤ ell := by
   rw [rate_eq,q]
-  have i : (#(exceptional r s):ℝ) ≤ 116654 := by exact_mod_cast h
-  norm_num [ell]
-  linarith only [i]
+  exact le_trans (div_le_div_of_nonneg_right (by exact_mod_cast h : (#(exceptional r s):ℝ) ≤ 116654)
+    (by positivity)) (by simpa only [Nat.cast_pow,Nat.cast_ofNat] using L.rows)
 
 end
 
@@ -62,27 +67,27 @@ end
 section
 
 /-- Bound the sum of the two rates from the rectangle inequality. -/
-lemma rate_bound {x y : ℝ} (h : 2*ell*(x+y)-2*(x*y) ≤ 2*cutoff) (k : y ≤ ell) :
-    x+y ≤ 2*(ell-cutoff) := by
+lemma rate_bound (L : Limits d cap ell) {x y : ℝ} (h : 2*ell*(x+y)-2*(x*y) ≤ 2*cap) (k : y ≤ ell) :
+    x+y ≤ 2*(ell-cap) := by
   have p : x < ell := by
     by_contra! z
-    linarith only [h,ellipse,sq_nonneg cutoff,mul_nonneg
+    linarith only [h,L.ellipse,sq_nonneg cap,mul_nonneg
       (sub_nonneg.mpr z) (sub_nonneg.mpr k)]
   by_contra! z
   have i : 0 ≤ ell-(x+y)/2 := by linarith only [k,p]
-  have j : ell-(x+y)/2 ≤ cutoff := by linarith only [z]
-  linarith only [h,ellipse,sq_nonneg (x-y),pow_le_pow_left₀ i j 2]
+  have j : ell-(x+y)/2 ≤ cap := by linarith only [z]
+  linarith only [h,L.ellipse,sq_nonneg (x-y),pow_le_pow_left₀ i j 2]
 
 variable {r s c t : F → F[X]} (q : Fintype.card F = 2^18)
 include q
 
 /-- Control both lists of exceptional slices simultaneously. -/
-lemma sum_small (hr : Bounds 14 r) (hc : Bounds 14 c)
-    (hs : Bounds 14 s) (ht : Bounds 14 t) (e : ∀ x y, cells s x y = cells t y x)
-    (h : gap (cells r) (rev (cells c)) < 2*cutoff) (j : #(exceptional c t) ≤ 116654) :
-    rate r s + rate c t ≤ 2*(ell-cutoff) := by
-  refine rate_bound ?_ (short_side q j)
-  have i := mul_le_mul_of_nonneg_right (relative q) (add_nonneg (rate_nn r s) (rate_nn c t))
+lemma sum_small (L : Limits d cap ell) (hr : Bounds d r) (hc : Bounds d c)
+    (hs : Bounds d s) (ht : Bounds d t) (e : ∀ x y, cells s x y = cells t y x)
+    (h : gap (cells r) (rev (cells c)) < 2*cap) (j : #(exceptional c t) ≤ 116654) :
+    rate r s + rate c t ≤ 2*(ell-cap) := by
+  refine rate_bound L ?_ (short_side q L j)
+  have i := mul_le_mul_of_nonneg_right (relative q L) (add_nonneg (rate_nn r s) (rate_nn c t))
   linarith only [i,separated _ _ hr hs,separated _ _ hc ht,rectangle (r:=r) (c:=c) e,h]
 
 end
@@ -132,21 +137,21 @@ section
 variable {f : Grid F} {r c s t : F → F[X]}
 
 /-- On each incorrect row the transverse approximation must pay a minimum cost. -/
-lemma slice_error (q : Fintype.card F = 2^18) (hr : Bounds 14 r)
-    (h : Nearest 14 f (cells r))
-    (hs : Bounds 14 s) (e : cells s = rev (cells t)) {y : F} (z : r y ≠ s y) :
+lemma slice_error (L : Limits d cap ell) (q : Fintype.card F = 2^18) (hr : Bounds d r)
+    (h : Nearest d f (cells r))
+    (hs : Bounds d s) (e : cells s = rev (cells t)) {y : F} (z : r y ≠ s y) :
     ell-rate c t ≤ cost f (rev (cells c)) y := by
-  have k : sep F 14 ≤ cost (cells r) (cells s) y := far (hr y) (hs y) z
+  have k : sep F d ≤ cost (cells r) (cells s) y := far (hr y) (hs y) z
   have a := cost_tri (cells r) f (cells s) y
   rw [cost_symm (cells r) f] at a
   have b := cost_tri f (rev (cells c)) (cells s) y
   have j := h.le _ (fits_cells hs) y
   rw [e] at k a b j
-  linarith only [k,a,b,j,cross_cost c t y,relative q]
+  linarith only [k,a,b,j,cross_cost c t y,relative q L]
 
 /-- Use squared deviations of row costs to pay for exceptional rows. -/
-theorem charge (q : Fintype.card F = 2^18) (hr : Bounds 14 r) (h : Nearest 14 f (cells r))
-    (hs : Bounds 14 s) (e : cells s = rev (cells t)) (u v : ℝ) (p : 0 ≤ v) :
+theorem charge (L : Limits d cap ell) (q : Fintype.card F = 2^18) (hr : Bounds d r) (h : Nearest d f (cells r))
+    (hs : Bounds d s) (e : cells s = rev (cells t)) (u v : ℝ) (p : 0 ≤ v) :
     rate r s * (2*v*(ell-rate c t-u)-v^2) ≤ dev f (rev (cells c)) u := by
   rw [rate,← Draw.scale']
   apply (μ).mono
@@ -154,7 +159,7 @@ theorem charge (q : Fintype.card F = 2^18) (hr : Bounds 14 r) (h : Nearest 14 f 
   by_cases z : r y = s y
   · rw [show cuts r s y = 0 from if_pos z,zero_mul]; exact sq_nonneg _
   rw [show cuts r s y = 1 from if_neg z,one_mul]
-  linarith only [mul_le_mul_of_nonneg_left (slice_error (c:=c) q hr h hs e z) p,
+  linarith only [mul_le_mul_of_nonneg_left (slice_error (c:=c) L q hr h hs e z) p,
     sq_nonneg (cost f (rev (cells c)) y-u-v)]
 
 end
@@ -164,8 +169,8 @@ section
 variable {x y a₁ b₁ u v t : ℝ}
 
 /-- Combine the two orientation bounds under the small-rate condition (sec:directions). -/
-lemma balance (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t) (i : 0 ≤ x)
-    (j : 0 ≤ y) (g : x+y ≤ 2*(ell-cutoff))
+lemma balance (p : 0 ≤ t) (k : u ≤ cap-t) (l : v ≤ cap-t) (i : 0 ≤ x)
+    (j : 0 ≤ y) (g : x+y ≤ 2*(ell-cap))
     (e : x*(2*t*(ell-y-u)-t^2) ≤ a₁) (f : y*(2*t*(ell-x-v)-t^2) ≤ b₁) :
     (x+y)*t^2 ≤ a₁+b₁ := by
   have m := mul_nonneg (mul_nonneg p (add_nonneg i j)) (sub_nonneg.mpr g)
@@ -174,8 +179,8 @@ lemma balance (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t) (i : 0 ≤
     mul_nonneg (mul_nonneg j p) (sub_nonneg.mpr l)]
 
 /-- Cover both possible unit errors in the large-discrepancy case (sec:directions). -/
-lemma large (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t)
-    (i : (x-u)^2 ≤ a₁) (j : (y-v)^2 ≤ b₁) (h : 2*cutoff ≤ x+y) :
+lemma large (p : 0 ≤ t) (k : u ≤ cap-t) (l : v ≤ cap-t)
+    (i : (x-u)^2 ≤ a₁) (j : (y-v)^2 ≤ b₁) (h : 2*cap ≤ x+y) :
     2*t^2 ≤ a₁+b₁ := by
   have e : 2*t ≤ x-u+(y-v) := by linarith only [k,l,h]
   linarith only [i,j,sq_nonneg (x-u-(y-v)),pow_le_pow_left₀
@@ -187,19 +192,19 @@ end
 variable {f g k H J : Grid F} {t u v : ℝ}
 
 /-- Bound the cost of correcting the opposite approximation by its exceptional rate. -/
-lemma cost_of_correct {c r s : F → F[X]} (h : Nearest 14 (rev (cells c)) H)
-    (hs : Bounds 14 s) (e : cells s = rev (cells r)) :
+lemma cost_of_correct {c r s : F → F[X]} (h : Nearest d (rev (cells c)) H)
+    (hs : Bounds d s) (e : cells s = rev (cells r)) :
     gap (rev (cells c)) H ≤ rate c r := by
   have i := h.mean (fits_cells hs)
   rw [e,gap_rev] at i
   exact i.trans (gap_rate c r)
 
 /-- Control both second corrections on a plane by first-step squared deviations. -/
-theorem contract (q : Fintype.card F = 2^18) (g₁ : Nearest 14 f g)
-    (k₁ : Nearest 14 (rev f) k) (g₂ : Nearest 14 (rev k) H)
-    (k₂ : Nearest 14 (rev g) J) (p : 0 ≤ t) (i : u ≤ cutoff-t) (j : v ≤ cutoff-t) :
+theorem contract (L : Limits d cap ell) (q : Fintype.card F = 2^18) (g₁ : Nearest d f g)
+    (k₁ : Nearest d (rev f) k) (g₂ : Nearest d (rev k) H)
+    (k₂ : Nearest d (rev g) J) (p : 0 ≤ t) (i : u ≤ cap-t) (j : v ≤ cap-t) :
     (gap (rev k) H+gap (rev g) J)*t^2 ≤ dev f (rev k) u+dev (rev f) (rev g) v := by
-  rcases le_or_gt (2*cutoff) (gap g (rev k)) with z|z
+  rcases le_or_gt (2*cap) (gap g (rev k)) with z|z
   · refine le_trans (mul_le_mul_of_nonneg_right (show gap (rev k) H+gap (rev g) J ≤ 2 by
       linarith only [gap_cap (rev k) H,gap_cap (rev g) J]) (sq_nonneg _)) ?_
     apply large p i j (dev_mean f (rev k) u) (dev_mean (rev f) (rev g) v)
@@ -208,11 +213,11 @@ theorem contract (q : Fintype.card F = 2^18) (g₁ : Nearest 14 f g)
   obtain ⟨r,hr,rfl⟩ := represent g₁.fits
   obtain ⟨c,hc,rfl⟩ := represent k₁.fits
   obtain ⟨a,b,ha,hb,e,_,y⟩ := asymmetric hr hc
-    (by rw [q]; exact margins) (enough q z)
+    (by rw [q]; exact L.margins) (enough q L z)
   have l : cells a = rev (cells b) := funext fun x => funext fun z => e x z
   have w : cells b = rev (cells a) := congrArg rev l.symm
-  have m := balance p i j (rate_nn r a) (rate_nn c b) (sum_small q hr hc ha hb e z y)
-    (charge q hr g₁ ha l u t p) (charge q hc k₁ hb w v t p)
+  have m := balance p i j (rate_nn r a) (rate_nn c b) (sum_small q L hr hc ha hb e z y)
+    (charge L q hr g₁ ha l u t p) (charge L q hc k₁ hb w v t p)
   rw [add_comm (rate r a)] at m
   exact (mul_le_mul_of_nonneg_right (add_le_add (cost_of_correct g₂ ha l)
     (cost_of_correct k₂ hb w)) (sq_nonneg _)).trans m
@@ -232,169 +237,14 @@ local notation "Par" => (Draw.uniform F)
 local notation "δ₀" => Grove.Decode.miss
 
 namespace Two
-open Plane Polynomial Polynomial.Bivariate
-open scoped Polynomial
-local notation "μ" => (Draw.uniform F)
 
-section
-
-/-- Threshold for the degree 459 plane contraction. -/
+/-- Discrepancy threshold for the degree 459 direction test. -/
 def cutoff : ℝ := 206/1000
-/-- Lower bound on half the raw polynomial separation. -/
-def ell : ℝ := 499/1000
 
-/-- The raw threshold is positive. -/
-lemma cutoff_pos : 0 < cutoff := by norm_num [cutoff]
-/-- Verify the separation inequality at the raw threshold. -/
-lemma ellipse : cutoff+cutoff^2 < ell^2 := by norm_num [cutoff,ell]
-
-/-- Check the locator dimensions for degree 459. -/
-lemma margins : Margin 262144 116654 249036 459 := by constructor <;> norm_num
-
-section
-variable (q : Fintype.card F = 2^18)
-include q
-
-omit [Field F] in
-/-- The degree and field size give the required relative distance. -/
-lemma relative : 2*ell ≤ sep F 459 := by norm_num [sep,ell,q]
-
-/-- The raw small-error case fits the locator dimensions. -/
-lemma enough {r c : F → F[X]}
-    (h : gap (cells r) (rev (cells c)) < 2*cutoff) :
-    #(bad r c) < (116654+1)*(249036+1) := by
-  rw [bad_rate,q] at h
-  have t : (#(bad r c):ℝ) < (116654+1)*(249036+1) := by
-    norm_num [cutoff] at h
-    linarith only [h]
-  exact_mod_cast t
-
-/-- Bound the exceptional fraction for the shorter locator dimension. -/
-lemma short_side {r s : F → F[X]} (h : #(exceptional r s) ≤ 116654) : rate r s ≤ ell := by
-  rw [rate_eq,q]
-  have i : (#(exceptional r s):ℝ) ≤ 116654 := by exact_mod_cast h
-  norm_num [ell]
-  linarith only [i]
-
-end
-
-/-- Combine the scalar exceptional rate inequalities. -/
-lemma rate_bound {x y : ℝ} (h : 2*ell*(x+y)-2*(x*y) ≤ 2*cutoff) (k : y ≤ ell) :
-    x+y ≤ 2*(ell-cutoff) := by
-  have p : x < ell := by
-    by_contra! z
-    linarith only [h,ellipse,sq_nonneg cutoff,mul_nonneg
-      (sub_nonneg.mpr z) (sub_nonneg.mpr k)]
-  by_contra! z
-  have i : 0 ≤ ell-(x+y)/2 := by linarith only [k,p]
-  have j : ell-(x+y)/2 ≤ cutoff := by linarith only [z]
-  linarith only [h,ellipse,sq_nonneg (x-y),pow_le_pow_left₀ i j 2]
-
-variable {r s c t : F → F[X]} (q : Fintype.card F = 2^18)
-include q
-
-/-- Bound the sum of exceptional fractions for both orientations. -/
-lemma sum_small (hr : Bounds 459 r) (hc : Bounds 459 c)
-    (hs : Bounds 459 s) (ht : Bounds 459 t) (e : ∀ x y, cells s x y = cells t y x)
-    (h : gap (cells r) (rev (cells c)) < 2*cutoff) (j : #(exceptional c t) ≤ 116654) :
-    rate r s + rate c t ≤ 2*(ell-cutoff) := by
-  refine rate_bound ?_ (short_side q j)
-  have i := mul_le_mul_of_nonneg_right (relative q) (add_nonneg (rate_nn r s) (rate_nn c t))
-  linarith only [i,separated _ _ hr hs,separated _ _ hc ht,rectangle (r:=r) (c:=c) e,h]
-
-end
-
-/-! costdirections.tex eq:contract. Paired contraction for the first-game grid. -/
-
-section
-variable {f : Grid F} {r c s t : F → F[X]}
-
-/-- A wrong raw row forces a transverse error. -/
-lemma slice_error (q : Fintype.card F = 2^18) (hr : Bounds 459 r)
-    (h : Nearest 459 f (cells r))
-    (hs : Bounds 459 s) (e : cells s = rev (cells t)) {y : F} (z : r y ≠ s y) :
-    ell-rate c t ≤ cost f (rev (cells c)) y := by
-  have k : sep F 459 ≤ cost (cells r) (cells s) y := far (hr y) (hs y) z
-  have a := cost_tri (cells r) f (cells s) y
-  rw [cost_symm (cells r) f] at a
-  have b := cost_tri f (rev (cells c)) (cells s) y
-  have j := h.le _ (fits_cells hs) y
-  rw [e] at k a b j
-  linarith only [k,a,b,j,cross_cost c t y,relative q]
-
-/-- Charge exceptional raw rows to squared deviations. -/
-theorem charge (q : Fintype.card F = 2^18) (hr : Bounds 459 r) (h : Nearest 459 f (cells r))
-    (hs : Bounds 459 s) (e : cells s = rev (cells t)) (u v : ℝ) (p : 0 ≤ v) :
-    rate r s * (2*v*(ell-rate c t-u)-v^2) ≤ dev f (rev (cells c)) u := by
-  rw [rate,← Draw.scale']
-  apply (μ).mono
-  intro y
-  by_cases z : r y = s y
-  · rw [show cuts r s y = 0 from if_pos z,zero_mul]; exact sq_nonneg _
-  rw [show cuts r s y = 1 from if_neg z,one_mul]
-  linarith only [mul_le_mul_of_nonneg_left (slice_error (c:=c) q hr h hs e z) p,
-    sq_nonneg (cost f (rev (cells c)) y-u-v)]
-
-end
-
-section
-variable {x y a₁ b₁ u v t : ℝ}
-
-/-- Combine both orientation costs at the raw separation. -/
-lemma balance (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t) (i : 0 ≤ x)
-    (j : 0 ≤ y) (g : x+y ≤ 2*(ell-cutoff))
-    (e : x*(2*t*(ell-y-u)-t^2) ≤ a₁) (f : y*(2*t*(ell-x-v)-t^2) ≤ b₁) :
-    (x+y)*t^2 ≤ a₁+b₁ := by
-  have m := mul_nonneg (mul_nonneg p (add_nonneg i j)) (sub_nonneg.mpr g)
-  linarith only [m,e,f,mul_nonneg p (sq_nonneg (x-y)),
-    mul_nonneg (mul_nonneg i p) (sub_nonneg.mpr k),
-    mul_nonneg (mul_nonneg j p) (sub_nonneg.mpr l)]
-
-/-- Cover both unit errors when grid discrepancy is large. -/
-lemma large (p : 0 ≤ t) (k : u ≤ cutoff-t) (l : v ≤ cutoff-t)
-    (i : (x-u)^2 ≤ a₁) (j : (y-v)^2 ≤ b₁) (h : 2*cutoff ≤ x+y) :
-    2*t^2 ≤ a₁+b₁ := by
-  have e : 2*t ≤ x-u+(y-v) := by linarith only [k,l,h]
-  linarith only [i,j,sq_nonneg (x-u-(y-v)),pow_le_pow_left₀
-    (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) p) e 2]
-
-end
-
-section
-variable {f g k H J : Grid F} {t u v : ℝ}
-
-/-- Estimate the nearest correction using the exceptional fraction. -/
-lemma cost_of_correct {c r s : F → F[X]} (h : Nearest 459 (rev (cells c)) H)
-    (hs : Bounds 459 s) (e : cells s = rev (cells r)) :
-    gap (rev (cells c)) H ≤ rate c r := by
-  have i := h.mean (fits_cells hs)
-  rw [e,gap_rev] at i
-  exact i.trans (gap_rate c r)
-
-/-- Obtain the plane contraction with the degree 459 margins. -/
-theorem contract (q : Fintype.card F = 2^18) (g₁ : Nearest 459 f g)
-    (k₁ : Nearest 459 (rev f) k) (g₂ : Nearest 459 (rev k) H)
-    (k₂ : Nearest 459 (rev g) J) (p : 0 ≤ t) (i : u ≤ cutoff-t) (j : v ≤ cutoff-t) :
-    (gap (rev k) H+gap (rev g) J)*t^2 ≤ dev f (rev k) u+dev (rev f) (rev g) v := by
-  rcases le_or_gt (2*cutoff) (gap g (rev k)) with z|z
-  · refine le_trans (mul_le_mul_of_nonneg_right (show gap (rev k) H+gap (rev g) J ≤ 2 by
-      linarith only [gap_cap (rev k) H,gap_cap (rev g) J]) (sq_nonneg _)) ?_
-    apply large p i j (dev_mean f (rev k) u) (dev_mean (rev f) (rev g) v)
-    rw [gap_rev,gap_symm f g,add_comm]
-    exact z.trans (gap_tri g f _)
-  obtain ⟨r,hr,rfl⟩ := represent g₁.fits
-  obtain ⟨c,hc,rfl⟩ := represent k₁.fits
-  obtain ⟨a,b,ha,hb,e,_,y⟩ := asymmetric hr hc
-    (by rw [q]; exact margins) (enough q z)
-  have l : cells a = rev (cells b) := funext fun x => funext fun z => e x z
-  have w : cells b = rev (cells a) := congrArg rev l.symm
-  have m := balance p i j (rate_nn r a) (rate_nn c b) (sum_small q hr hc ha hb e z y)
-    (charge q hr g₁ ha l u t p) (charge q hc k₁ hb w v t p)
-  rw [add_comm (rate r a)] at m
-  exact (mul_le_mul_of_nonneg_right (add_le_add (cost_of_correct g₂ ha l)
-    (cost_of_correct k₂ hb w)) (sq_nonneg _)).trans m
-
-end
+lemma limits : Plane.Limits 459 cutoff (499/1000) := by
+  constructor
+  · constructor <;> norm_num
+  all_goals norm_num [cutoff]
 
 end Two
 

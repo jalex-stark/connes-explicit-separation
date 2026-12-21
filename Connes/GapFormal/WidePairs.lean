@@ -523,7 +523,7 @@ lemma plane (q : Fintype.card F = 2^18) (x : V F) {t : ℝ} (p : 0 ≤ t)
     Plane.gap (view (improve f s) x r s) (view (improve (improve f s) r) x r s))*t^2 ≤
       Plane.dev (view f x s r) (view (improve f r) x s r) (err f r) +
       Plane.dev (view f x r s) (view (improve f s) x r s) (err f s) := by
-  have k := Two.contract q (nearest f x s r) (column f x s r)
+  have k := Plane.contract Two.limits q (nearest f x s r) (column f x s r)
     (column (improve f r) x r s) (column (improve f s) x s r) p u v
   simp only [swapped] at k
   exact k
