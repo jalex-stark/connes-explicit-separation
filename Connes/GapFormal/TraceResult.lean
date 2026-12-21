@@ -121,11 +121,10 @@ lemma mean_paid {a b c d e f g h : ℝ} (p : Paid a b c d) (q : Paid e f g h) :
   unfold Paid at *
   linarith only [p,q]
 
-end Grove
-namespace Grove
-open HS Channel Wire Leakage Decoder
-variable {A F ι κ : Type} [Fintype A] [Fintype F] [Fintype ι] [Fintype κ]
-  [DecidableEq ι] [DecidableEq κ]
+end
+
+section
+open Decoder
 variable (v : ι × κ → ℂ)
 open Curve Real
 

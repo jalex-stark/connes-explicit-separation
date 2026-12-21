@@ -235,12 +235,10 @@ lemma base_sq : base v n * base v n = residual v n := by
 lemma base_mass : tr (base v n * base v n) = pair v 1 n.W := by
   rw [base_sq,residual_mass]
 
-end Grove
-namespace Grove
-open HS Channel Wire Leakage Decoder Real Curve
-variable {A F ι κ : Type} [Fintype A] [Fintype F] [Fintype ι] [Fintype κ]
-  [DecidableEq ι] [DecidableEq κ]
-variable (v : ι × κ → ℂ)
+end
+
+section
+open Curve Real
 
 variable [Field F] [DecidableEq F] {c : Chart F} {e : Geometry F} {f : A → Point F → F}
   (d : Design c e f) (M : Instruments F ι) (N : Instruments F κ)
