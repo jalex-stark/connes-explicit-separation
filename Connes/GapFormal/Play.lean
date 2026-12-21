@@ -39,6 +39,39 @@ section
 variable {O P K : Type} [Fintype O] [Fintype P] [Fintype K] [DecidableEq K]
   [DecidableEq A] [DecidableEq B]
 
+/-- Pair an answer table with a real payoff function (eq:inspect). -/
+private def applyPay (k : A → B → ℝ) (f : A → B → ℝ) := ∑ a, ∑ b, k a b*f a b
+
+omit [DecidableEq A] [DecidableEq B] in
+/-- Interchange the payoff evaluation and a finite sum (eq:inspect). -/
+private lemma through {D : Type} [Fintype D] (k : A → B → ℝ) (f : D → A → B → ℝ) :
+    applyPay k (fun a b => ∑ d, f d a b) = ∑ d, applyPay k (f d) := by
+  simp only [applyPay,Finset.mul_sum]
+  conv_rhs => rw [sum_comm]
+  exact sum_congr rfl fun _ _ => sum_comm
+
+/-- The payoff of an enabled point mass is its weight times the selected entry (eq:inspect). -/
+private lemma atom (k : A → B → ℝ) (p : Prop) [Decidable p] (u : A) (v : B) (h : ℝ) :
+    applyPay k (fun a b => if p ∧ u=a ∧ v=b then h else 0) = if p then k u v*h else 0 := by
+  by_cases hp : p
+  · simp [applyPay,hp,ite_and]
+  · simp [applyPay,hp]
+
+omit [Fintype X] [Fintype Y] [DecidableEq ι] [DecidableEq κ] in
+/-- Sum over a shared label to select exactly the pairs passing the comparison (eq:inspect). -/
+theorem regroup (ψ : ι × κ → ℂ) (E : O → Op ι) (F : P → Op κ)
+    (s : O → K) (t : P → K) (f : O → A) (g : P → B) (k : A → B → ℝ) :
+    (∑ c, ∑ a, ∑ b, k a b * pair ψ
+      (BridgeJoin.group E (fun u => (s u,f u)) (c,a))
+      (BridgeJoin.group F (fun v => (t v,g v)) (c,b))) =
+    ∑ u, ∑ v, if s u = t v then k (f u) (g v)*pair ψ (E u) (F v) else 0 := by
+  let r c a b := pair ψ (BridgeJoin.group E (fun u => (s u,f u)) (c,a))
+    (BridgeJoin.group F (fun v => (t v,g v)) (c,b))
+  change (∑ c, applyPay k (r c)) = _
+  rw [← through]
+  simp only [r,BridgeJoin.group_answers,through,atom]
+
+
 omit [Fintype X] [Fintype Y] [DecidableEq ι] [DecidableEq κ] in
 /-- Group the full outcome by its matched label and by the answer at the fresh coordinate
 (thm:rate). -/
@@ -49,21 +82,8 @@ lemma reject_group (ψ : ι × κ → ℂ) (E : O → Op ι) (F : P → Op κ)
         (group F (fun v => (t v, g v)) (k,b))) =
     ∑ u, ∑ v, if s u = t v then
       (if V (f u) (g v) then 0 else pair ψ (E u) (F v)) else 0 := by
-  let r k a b := pair ψ (group E (fun u => (s u, f u)) (k,a))
-    (group F (fun v => (t v, g v)) (k,b))
-  let bad := fun a b => !(V a b)
-  have he (k : K) : (∑ a, ∑ b, if V a b then 0 else r k a b) = mass (r k) bad := by
-    refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_
-    unfold bad
-    cases V a b <;> rfl
-  change (∑ k, ∑ a, ∑ b, if V a b then 0 else r k a b) = _
-  simp_rw [he]
-  rw [← mass_sum]
-  unfold r
-  simp only [group_answers, mass_sum, mass_atom]
-  refine sum_congr rfl fun u _ => sum_congr rfl fun v _ => ?_
-  unfold bad
-  cases V (f u) (g v) <;> simp
+  simpa only [ite_mul,zero_mul,one_mul] using
+    regroup ψ E F s t f g (fun a b => if V a b then 0 else 1)
 
 end
 

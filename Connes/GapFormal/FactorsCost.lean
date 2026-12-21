@@ -1,5 +1,6 @@
 import Connes.GapFormal.FactorsSample
-import Connes.GapFormal.Flags
+import Connes.GapFormal.Branch
+import Connes.Dinur.BridgeJoin.Side
 
 /-! PRODUCT_CODE.md §2, power.tex lem:expose. Use the gap of this coordinate alone. -/
 noncomputable section
@@ -345,12 +346,12 @@ lemma marginal_l (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1)
   rw [← expect_sum G (fun z k => pair ψ (M k z) 1)]
   simp_rw [← pair_sum_l, hM, pair_one, hψ, expect_const G ht]
 
-/-- Bound the potential with entropy on the left by the scalar entropy term and zero. -/
+/-- Bound the potential with entropy on the left by the tangent at p and zero. -/
 lemma potential_left (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1)
     (mp : ∀ k z, 0 ≤ M k z) (np : ∀ k z, 0 ≤ N k z)
     (hM : ∀ z, ∑ k, M k z = 1) (hN : ∀ z, ∑ k, N k z = 1)
-    {p : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = p) :
-    (∑ k, joint G ψ (fun z => entropy (M k z)) (N k)) ∈ Set.Icc (p * Real.log p) 0 := by
+    {p m : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = m) :
+    (∑ k, joint G ψ (fun z => entropy (M k z)) (N k)) ∈ Set.Icc ((Real.log p+1)*m-p) 0 := by
   constructor
   · have h (k : K) :
         (Real.log p + 1) * joint G ψ (M k) (N k) - p * joint G ψ (fun _ => 1) (N k) ≤
@@ -375,12 +376,12 @@ lemma potential_left (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1
     intro z
     exact (pair_le_l ψ (entropy_nonpos (mp k z) (h z)) (np k z)).trans_eq (by simp [pair])
 
-/-- Bound the potential with entropy on the right by the scalar entropy term and zero. -/
+/-- Bound the potential with entropy on the right by the tangent at p and zero. -/
 lemma potential_right (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1)
     (mp : ∀ k z, 0 ≤ M k z) (np : ∀ k z, 0 ≤ N k z)
     (hM : ∀ z, ∑ k, M k z = 1) (hN : ∀ z, ∑ k, N k z = 1)
-    {p : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = p) :
-    (∑ k, joint G ψ (M k) (fun z => entropy (N k z))) ∈ Set.Icc (p * Real.log p) 0 := by
+    {p m : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = m) :
+    (∑ k, joint G ψ (M k) (fun z => entropy (N k z))) ∈ Set.Icc ((Real.log p+1)*m-p) 0 := by
   constructor
   · have h (k : K) :
         (Real.log p + 1) * joint G ψ (M k) (N k) - p * joint G ψ (M k) (fun _ => 1) ≤
@@ -405,12 +406,12 @@ lemma potential_right (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 
     intro z
     exact (pair_le_r ψ (mp k z) (entropy_nonpos (np k z) (h z))).trans_eq (by simp [pair])
 
-/-- All matched potential differences lie between p log p and its negative. -/
+/-- All matched potential differences lie between the tangent at p and its negative. -/
 theorem potential_bounds (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1)
     (mp : ∀ k z, 0 ≤ M k z) (np : ∀ k z, 0 ≤ N k z)
     (hM : ∀ z, ∑ k, M k z = 1) (hN : ∀ z, ∑ k, N k z = 1)
-    {p : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = p) :
-    (∑ k, potential G ψ (M k) (N k)) ∈ Set.Icc (p * Real.log p) (-(p * Real.log p)) := by
+    {p m : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = m) :
+    (∑ k, potential G ψ (M k) (N k)) ∈ Set.Icc ((Real.log p+1)*m-p) (-((Real.log p+1)*m-p)) := by
   obtain ⟨h₁,h₂⟩ := potential_left G ψ M N ht hψ mp np hM hN hp hmass
   obtain ⟨h₃,h₄⟩ := potential_right G ψ M N ht hψ mp np hM hN hp hmass
   unfold potential
@@ -431,14 +432,16 @@ variable {ι κ K : Type} [∀ i, Fintype (X i)] [∀ i, Fintype (Y i)]
   [∀ i, Nonempty (X i)] [∀ i, Nonempty (Y i)] {G : ∀ i, Game (X i) (Y i) (A i) (B i)}
   (ψ : ι × κ → ℂ) (M : K → Sample X Y → Op ι) (N : K → Sample X Y → Op κ)
 
-/-- The two endpoint entropy contributions share the same match probability. -/
+/-- Both endpoint entropy contributions use the same match probability m.
+The tangent point p need not equal m, so the bound also applies to masks of
+mass zero (costrest.tex, eq:inspect). -/
 theorem flag_budget (ht : ∀ i, (G i).total ≠ 0) (hψ : BridgeJoin.sq ψ = 1) (l : List (Fin n))
     (hL : ∀ i ∈ l, ∀ k, LeftAt i (M k)) (hR : ∀ i ∈ l, ∀ k, RightAt i (N k))
     (mp : ∀ k z, 0 ≤ M k z) (np : ∀ k z, 0 ≤ N k z)
     (hM : ∀ z, ∑ k, M k z = 1) (hN : ∀ z, ∑ k, N k z = 1)
-    {p : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = p) :
+    {p m : ℝ} (hp : 0 < p) (hmass : ∑ k, joint G ψ (M k) (N k) = m) :
     (∑ k, (potential G ψ (M k) (lastFlag G l (N k)) -
-      potential G ψ (firstFlag G l (M k)) (N k))) ≤ 2 * p * (-Real.log p) := by
+      potential G ψ (firstFlag G l (M k)) (N k))) ≤ 2*(p-(Real.log p+1)*m) := by
   have hl := potential_bounds G ψ (fun k => firstFlag G l (M k)) N ht hψ
     (fun k => first_pos G l (mp k)) np
     (fun z => (first_sum G l M hM z).trans (congrFun (first_one G l) z)) hN hp
@@ -474,7 +477,7 @@ theorem matching_exposure (ht : ∀ i, (G i).total ≠ 0) (hq : ∀ i, (G i).qVa
   rw [← Finset.mul_sum,sum_sub_distrib,← Finset.mul_sum,hmass,
     ← Finset.mul_sum,sum_comm (s := univ) (t := l.toFinset),← Finset.mul_sum] at h
   exact h.trans (mul_le_mul_of_nonneg_left
-    (flag_budget ψ M N ht hψ l hL hR mp np hM hN hp hmass) ha.le)
+    ((flag_budget ψ M N ht hψ l hL hR mp np hM hN hp hmass).trans_eq (by ring)) ha.le)
 
 end
 
