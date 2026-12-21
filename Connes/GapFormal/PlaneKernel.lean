@@ -355,7 +355,9 @@ lemma relation_dx (c : IsRelPrime P J) {U V : F[X][Y]}
     exact dvd_neg.mpr ⟨U,mul_comm _ _⟩)
   obtain ⟨A,rfl⟩ := k
   have z := mul_ne_zero_iff.mp v
-  exact (Nat.le_add_right _ _).trans_eq (dx_product z.1 z.2).symm
+  unfold dx
+  rw [map_mul,natDegree_mul (swapped z.1) (swapped z.2)]
+  exact Nat.le_add_right _ _
 
 /-- Zero effective width bounds both first degrees (prop:collision). -/
 lemma width_zero (h : width P J d = 0) : dx P = 0 ∧ dx J ≤ d := by
