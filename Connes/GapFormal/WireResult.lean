@@ -40,23 +40,5 @@ theorem result_trial (n : Sizes X Y F)
     (e.rational d hd hl hb) c (by rw [hk]; exact e.profile_law d)
     (e.compares _) (e.perfect d b S q read h) (e.visible _ hc) u
 
-/-- No cost or inspection premise remains at the terminal game. The operator premise is confined
-to local polynomial recovery (sec:scaleprice). -/
-theorem result (n : Sizes X Y F)
-    (hd : FiniteOdds d.anchors.sample)
-    (hl : ∀ z, FiniteOdds (e.lines z)) (hb : FiniteOdds e.batches)
-    (hp : Coupled e.usual e.usual e.together W.s₀)
-    (hj : Coupled e.usual e.batches e.packed W.sj)
-    (hr : HS.Collision (Draw.uniform F) e.eval W.rootError)
-    (ht : HS.Collision (Draw.uniform Index) e.hash W.collision)
-    {Z D : Type} [Fintype D] (S : Synchronous Z D)
-    (q : Site X Y → Z) (read : Site X Y → D → L)
-    (h : Accurate d S q read)
-    (u : (e.sampler d).Recovers (e.claims d b) (e.pointTest d b)) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (result_trial e d b n hd hl hb hp hj hr ht S q read h u)
-
 end Protocol
 end MIPStar.GapFormal.ScalePrice.Wire

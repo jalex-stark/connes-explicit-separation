@@ -24,12 +24,4 @@ theorem Slot.precise {X D : Type} [Fintype X] [Fintype D]
     Discrete.mapped_game _ _ _ _ (Discrete.power G s.discrete _)
   exact (encode_values _ hd).2.trans_le (capped_bound G c c s.left s.right tails h)
 
-/-- Package the sec:scaleprice trial as a finite table and count the four messages. -/
-theorem HasTrial.pack (h : HasTrial) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 := by
-  obtain ⟨X,D,_,_,G,c,_,s,u⟩ := h
-  exact ⟨s.game,s.packed u⟩
-
 end MIPStar.GapFormal.ScalePrice

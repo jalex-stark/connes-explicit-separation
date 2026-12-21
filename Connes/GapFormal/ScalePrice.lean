@@ -37,8 +37,9 @@ any padding (sec:scaleprice). -/
 theorem scale_price_bytes :
     ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
       C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  scale_price_trial.pack
+      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 := by
+  obtain ⟨X,D,_,_,G,c,_,s,u⟩ := scale_price_trial
+  exact ⟨s.game,s.packed u⟩
 
 /-- Scale Price, sec:scaleprice. Total communication is the sum of the four
 independently rounded binary logarithms of the finite message cardinalities. -/

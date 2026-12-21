@@ -37,12 +37,5 @@ theorem finish_trial (n : Sizes X Y F) (cp : Capacity s E p) (h : b.Recovers s) 
     (report_collision n.field) hr S q l hq
     (e.recovers d v (g.recover s E p m hm b r h))
 
-/-- Cap the trial from `finish_trial` and count all four messages in sec:scaleprice. -/
-theorem finish (n : Sizes X Y F) (cp : Capacity s E p) (h : b.Recovers s) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (finish_trial g s E p b n cp h)
-
 end Source
 end MIPStar.GapFormal.ScalePrice.Codes

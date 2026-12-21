@@ -74,15 +74,5 @@ theorem from_recovery_trial (o : a.Rational) (code : Codec widths X D)
   Menu.from_estimates_trial ha.menu_valid o.odds code w cmp mir seen (fun i => (fees i).price)
     (a.estimates c p h hs ha hi hx u)
 
-/-- Cap the trial from `from_recovery_trial` and count all four messages in sec:scaleprice. -/
-theorem from_recovery (o : a.Rational) (code : Codec widths X D)
-    (w : a.menu.Profile code.kind) (cmp : Comparison (a.menu.physical V))
-    (mir : Mirrors V) (seen : Visible (a.menu.physical V) code code)
-    (u : a.Recovers c p) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (from_recovery_trial a c p h hs ha hi hx o code w cmp mir seen u)
-
 end Sampler
 end MIPStar.GapFormal.ScalePrice

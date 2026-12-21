@@ -40,12 +40,4 @@ theorem from_trace_trial (n : Sizes X Y F) (h : LocalTrace s) :
   obtain ⟨b,k,hk⟩ := Hash.exists_bundle n.field
   exact from_source_trial g n s b (recovery s b n.field (trace_price s n.field h b k hk))
 
-include g in
-/-- Cap the trial from `from_trace_trial` and count all four messages in sec:scaleprice. -/
-theorem from_trace (n : Sizes X Y F) (h : LocalTrace s) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (from_trace_trial s g n h)
-
 end MIPStar.GapFormal.ScalePrice.Codes

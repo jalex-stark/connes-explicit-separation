@@ -26,13 +26,4 @@ theorem from_source_trial (n : Sizes X Y F) (s : Fin 18 ↪ F) (b : Bundle F)
   obtain ⟨p,hp⟩ := capacity s E n.field
   exact g.finish_trial s E p b n hp h
 
-include g in
-/-- Cap the trial from `from_source_trial` and count all four messages in sec:scaleprice. -/
-theorem from_source (n : Sizes X Y F) (s : Fin 18 ↪ F) (b : Bundle F)
-    (h : b.Recovers s) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (from_source_trial g n s b h)
-
 end MIPStar.GapFormal.ScalePrice.Codes

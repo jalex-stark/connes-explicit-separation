@@ -35,12 +35,4 @@ theorem from_collision_trial (n : Sizes X Y F) (h : Decode.Collision F) :
     (show Fintype.card (Fin 18) ≤ Fintype.card F by rw [n.field]; norm_num)
   exact from_score_trial s g n (collision_score s h)
 
-include g in
-/-- Cap the trial from `from_collision_trial` and count all four messages in sec:scaleprice. -/
-theorem from_collision (n : Sizes X Y F) (h : Decode.Collision F) :
-    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  HasTrial.pack (from_collision_trial g n h)
-
 end MIPStar.GapFormal.ScalePrice.Codes
