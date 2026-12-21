@@ -1,4 +1,4 @@
-import Connes.GapFormal.HarmonicPrice
+import Connes.GapFormal.RawAverage
 
 /-! costscaleprice.tex. Reduction to sorted scoring and construction of the cubic source. -/
 noncomputable section
