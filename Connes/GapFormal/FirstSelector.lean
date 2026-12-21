@@ -148,10 +148,6 @@ lemma prod_all [Fintype I] (v : I → F → F) (h : ∀ i, Degree n (v i)) :
     Degree (Fintype.card I*n) (fun t => ∏ i, v i t) := by
   simpa only [card_univ] using finite_product v h univ
 
-/-- Uniform bound on the degree in each separate coordinate. -/
-def Individual (n : ℕ) (f : Wide.V F → F) : Prop :=
-  ∀ j : Fin 153, ∀ z : Wide.V F, Degree n (fun t => f (Function.update z j t))
-
 /-- A single-coordinate update is affine in its replacement value. -/
 lemma smUpdate (x : Wide.V F) (i j : Fin 153) :
     Degree 1 (fun t => Function.update x i t j) := by

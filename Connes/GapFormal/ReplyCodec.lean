@@ -36,7 +36,7 @@ abbrev Site (X Y : Type) := X ⊕ Y
 /-- Orientation, both addresses and the discrepancy weight index. -/
 abbrev Pair (X Y : Type) := Bool × X × Y × Weight
 /-- Coordinates of a continuation preceding the selected stage. -/
-abbrev Past (F : Type) (j : Fin 18) := Fin j.val → F
+abbrev Past (F : Type) {m : ℕ} (j : Fin m) := Fin j.val → F
 /-- A stage number and its dependent prefix. -/
 abbrev Short (F : Type) := Σ j : Fin 18, Past F j
 
@@ -98,7 +98,7 @@ def kind : Prompt X Y F → Format
   | .inr (.inr (.inr z)) => stage z.2.1
 
 /-- Restrict a continuation point to the coordinates preceding a stage. -/
-def past (j : Fin 18) (u : Point F) : Past F j := fun i => u ⟨i.val,lt_trans i.isLt j.isLt⟩
+def past {m : ℕ} (j : Fin m) (u : Fin m → F) : Past F j := fun i => u ⟨i.val,lt_trans i.isLt j.isLt⟩
 
 /-- Splice a fixed past with a fresh challenge suffix and hash index. -/
 def join (j : Fin 18) (u : Point F) (z : Packet F) : Packet F :=
