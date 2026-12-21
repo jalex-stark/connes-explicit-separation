@@ -80,48 +80,4 @@ lemma joint_eraseR [Nonempty Y] (ht : G.total ≠ 0) (h : LeftAt i M)
   funext x y
   exact sum_congr rfl fun b _ => by rw [h z x y b]
 
-/-- One rejected cell of a fresh comparison, with effects indexed by its answers (lem:expose). -/
-def miss (i : Fin n) (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ) :=
-  expect G fun z => ∑ a, ∑ b, if G.V (z i).1 (z i).2 a b then 0 else pair ψ (e a z) (f b z)
-
-/-- Erasing a different left coordinate preserves the chosen test loss (lem:expose). -/
-lemma miss_eraseL [Nonempty X] (ht : G.total ≠ 0) (hne : j ≠ i)
-    (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ) (h : ∀ b, RightAt j (f b)) :
-    miss G ψ i (fun a => eraseL G j (e a)) f = miss G ψ i e f := by
-  simp only [miss, expect_sum]
-  refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_
-  let N' := fun z : Sample n X Y => if G.V (z i).1 (z i).2 a b then 0 else f b z
-  have hn : RightAt j N' := by
-    intro z x x' y
-    simp only [N', update_of_ne hne.symm, h b z x x' y]
-  have he (M' : Sample n X Y → Op ι) :
-      joint G ψ M' N' = expect G (fun z =>
-        if G.V (z i).1 (z i).2 a b then 0 else pair ψ (M' z) (f b z)) := by
-    unfold joint
-    apply congrArg (expect G)
-    funext z
-    unfold N'
-    split <;> simp [pair]
-  rw [← he, ← he, joint_eraseL G ψ ht _ hn]
-
-/-- Erasing a different right coordinate preserves the chosen test loss (lem:expose). -/
-lemma miss_eraseR [Nonempty Y] (ht : G.total ≠ 0) (hne : j ≠ i)
-    (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ) (h : ∀ a, LeftAt j (e a)) :
-    miss G ψ i e (fun b => eraseR G j (f b)) = miss G ψ i e f := by
-  simp only [miss, expect_sum]
-  refine sum_congr rfl fun a _ => sum_congr rfl fun b _ => ?_
-  let M' := fun z : Sample n X Y => if G.V (z i).1 (z i).2 a b then 0 else e a z
-  have hm : LeftAt j M' := by
-    intro z x y y'
-    simp only [M', update_of_ne hne.symm, h a z x y y']
-  have he (N' : Sample n X Y → Op κ) :
-      joint G ψ M' N' = expect G (fun z =>
-        if G.V (z i).1 (z i).2 a b then 0 else pair ψ (e a z) (N' z)) := by
-    unfold joint
-    apply congrArg (expect G)
-    funext z
-    unfold M'
-    split <;> simp [pair]
-  rw [← he, ← he, joint_eraseR G ψ ht hm]
-
 end MIPStar.GapFormal

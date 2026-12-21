@@ -1,3 +1,4 @@
+import Connes.GapFormal.Erase
 import Connes.GapFormal.Play
 
 /-! Dinur/paper/power.tex, thm:rate. The summary of a tested set is a tuple of
@@ -13,13 +14,6 @@ variable {n : ℕ} {X Y A B ι κ K C : Type}
 /-- Tuple of comparison labels of the tested positions (thm:rate). -/
 def tag (T : Finset (Fin n)) (s : X → Y → A → C) (z : Sample n X Y) (u : Fin n → A) :
     ↥T → C := fun i => s (z i).1 (z i).2 (u i)
-
-/-- A fresh coordinate update leaves the tested label tuple unchanged (thm:rate). -/
-lemma tag_update (T : Finset (Fin n)) (s : X → Y → A → C) {i} (hi : i ∉ T)
-    (z : Sample n X Y) (x : X) (y : Y) : tag T s (update z i (x,y)) = tag T s z := by
-  funext u j
-  have hj : j.val ≠ i := fun h => hi (h ▸ j.property)
-  simp only [tag, update_of_ne hj]
 
 /-- The two label tuples agree exactly when all selected tests pass (thm:rate). -/
 lemma tag_match (G : Game X Y A B) (T : Finset (Fin n)) (s : X → Y → A → C)
@@ -87,37 +81,5 @@ lemma bob_at (i : Fin n) : RightAt i (bob S) := by
   by_cases h : j = i
   · subst j; simp
   · simp [h]
-
-variable [Fintype K] [DecidableEq K] (T : Finset (Fin n))
-  (s : Sample n X Y → (Fin n → A) → K) (t : Sample n X Y → (Fin n → B) → K)
-
-/-- The mass in the entropy argument is precisely the probability of winning T (thm:rate). -/
-lemma joint_survive (h : ∀ z u v, s z u = t z v ↔ AllAt G T z u v) :
-    ∑ k, joint G S.ψ (coarse (alice S) s k) (coarse (bob S) t k) = survive G S T := by
-  unfold joint survive coarse
-  rw [← expect_sum G (fun z k => pair S.ψ (group (alice S z).E (s z) k)
-    (group (bob S z).E (t z) k))]
-  simp only [group_match, h]
-  rfl
-
-/-- The rejected mass is the difference of the two nested success probabilities (thm:rate). -/
-lemma miss_survive [DecidableEq A] [DecidableEq B]
-    (h : ∀ z u v, s z u = t z v ↔ AllAt G T z u v) (i : Fin n) :
-    (∑ k, miss G S.ψ i (part (alice S) s k i) (part (bob S) t k i)) =
-      survive G S T - survive G S (insert i T) := by
-  unfold miss survive
-  rw [← expect_sum G (fun z k => ∑ a, ∑ b, if G.V (z i).1 (z i).2 a b then 0 else
-    pair S.ψ (part (alice S) s k i a z) (part (bob S) t k i b z)), ← expect_sub]
-  apply congrArg (expect G)
-  funext z
-  unfold part
-  rw [reject_group S.ψ _ _ _ _ (fun u : Fin n → A => u i) (fun v : Fin n → B => v i),
-    ← sum_sub_distrib]
-  refine sum_congr rfl fun u _ => ?_
-  rw [← sum_sub_distrib]
-  refine sum_congr rfl fun v _ => ?_
-  simp only [all_insert, h]
-  by_cases hv : AllAt G T z u v <;> cases hg : G.V (z i).1 (z i).2 (u i) (v i) <;>
-    simp [hv, alice, bob, QStrategy.corr, pair]
 
 end MIPStar.GapFormal

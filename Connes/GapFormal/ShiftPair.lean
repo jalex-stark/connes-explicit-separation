@@ -1,4 +1,4 @@
-import Connes.GapFormal.FlagBounds
+import Connes.GapFormal.Endpoints
 
 /-! Dinur/paper/costexpose.tex, eq:nu. During a transition only the current
 coordinate carries the change of law. It survives erasures at all other indices. -/

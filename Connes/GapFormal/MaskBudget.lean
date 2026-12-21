@@ -1,4 +1,4 @@
-import Connes.GapFormal.FlagBounds
+import Connes.GapFormal.Endpoints
 
 /-! Dinur/paper/costrest.tex eq:inspect. Apply the entropy tangent at
 the single global passing mass before averaging any masks. The affine

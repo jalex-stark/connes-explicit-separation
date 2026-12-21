@@ -1,4 +1,4 @@
-import Connes.GapFormal.FlagBounds
+import Connes.GapFormal.Samples
 import Connes.Dinur.BridgeJoin.Predicate
 
 /-! Dinur/paper/power.tex, thm:rate. A repeated strategy has a joint answer on the
@@ -21,13 +21,6 @@ def AllAt (G : Game X Y A B) (T : Finset (Fin n)) (z : Sample n X Y)
     (u : Fin n → A) (v : Fin n → B) : Prop :=
   ∀ i ∈ T, G.V (z i).1 (z i).2 (u i) (v i) = true
 
-/-- Inserting one test requires both its acceptance and survival on the old set (thm:rate). -/
-lemma all_insert (G : Game X Y A B) (T : Finset (Fin n)) (z : Sample n X Y)
-    (u : Fin n → A) (v : Fin n → B) (i : Fin n) :
-    AllAt G (insert i T) z u v ↔
-      G.V (z i).1 (z i).2 (u i) (v i) = true ∧ AllAt G T z u v := by
-  simp only [AllAt, Finset.forall_mem_insert]
-
 variable [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
   [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
   (G : Game X Y A B) (S : Play n X Y A B ι κ)
@@ -37,29 +30,10 @@ def survive (T : Finset (Fin n)) : ℝ :=
   expect G fun z => ∑ u, ∑ v, if AllAt G T z u v then
     S.corr (fun i => (z i).1) (fun i => (z i).2) u v else 0
 
-/-- The empty family of tests accepts with probability one (thm:rate). -/
-theorem survive_empty (ht : G.total ≠ 0) : survive G S ∅ = 1 := by
-  simp only [survive, AllAt, notMem_empty, IsEmpty.forall_iff, implies_true, if_true,
-    S.corr_isProb.sum_eq_one, expect_const G ht]
-
 /-- Survival on all positions is the actual repeated-game score (thm:rate). -/
 theorem survive_all : survive G S univ = (G.pow n).winProb S.corr := by
   rw [survive, expect_split, Game.winProb]
   simp only [AllAt, Finset.mem_univ, forall_const, Game.pow, decide_eq_true_eq]
-
-/-- Adding tests can only reduce survival (thm:rate). -/
-theorem survive_mono : Antitone (survive G S) := by
-  intro T U h
-  apply expect_mono
-  intro z
-  refine sum_le_sum fun u _ => sum_le_sum fun v _ => ?_
-  by_cases hu : AllAt G U z u v
-  · have ht : AllAt G T z u v := fun j hj => hu j (h hj)
-    rw [if_pos hu, if_pos ht]
-  rw [if_neg hu]
-  split
-  · exact S.corr_isProb.nonneg _ _ _ _
-  · exact le_rfl
 
 section
 variable {O P K : Type} [Fintype O] [Fintype P] [Fintype K] [DecidableEq K]

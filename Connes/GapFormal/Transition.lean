@@ -64,44 +64,4 @@ lemma potential_step (ht : G.total ≠ 0) (hL : LeftAt i M) (hR : RightAt i N) :
     leftCost, rightCost, expect_add, expect_sub]
   ring
 
-omit [DecidableEq ι] [DecidableEq κ] [Nonempty X] [Nonempty Y] in
-/-- Average the row and column pairing to recover the original joint mass (lem:expose). -/
-lemma joint_rows (ht : G.total ≠ 0) (hL : LeftAt i M) (hR : RightAt i N) :
-    expect G (fun z => avg G (fun x y => pair ψ (row i M z x) (col i N z y))) = joint G ψ M N := by
-  simpa only [hL.row_eq, hR.col_eq, joint] using
-    resample G ht i (fun z => pair ψ (M z) (N z))
-
-omit [DecidableEq ι] [DecidableEq κ] [Nonempty X] [Nonempty Y] in
-/-- Average the fresh loss at one coordinate to recover its full sample loss (lem:expose). -/
-lemma miss_rows (ht : G.total ≠ 0) (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ)
-    (he : ∀ a, LeftAt i (e a)) (hf : ∀ b, RightAt i (f b)) :
-    expect G (fun z => fresh G ψ (fun x a => row i (e a) z x) (fun y b => col i (f b) z y)) =
-      miss G ψ i e f := by
-  unfold miss
-  rw [← resample G ht i (fun z => ∑ a, ∑ b, if G.V (z i).1 (z i).2 a b then 0
-    else pair ψ (e a z) (f b z))]
-  simp only [fresh, update_self, (he _).row_eq, (hf _).col_eq]
-
-variable [Nonempty A] [Nonempty B]
-
-/-- One tested summary and one untested coordinate. No conditioning on success occurs
-(lem:expose). -/
-theorem transition {ρ δ a : ℝ} (ht : G.total ≠ 0)
-    (hq : G.qValue ≤ 1 - δ) (hd : 0 ≤ δ) (mc : Correlation G ρ)
-    (hr : 0 ≤ ρ) (hu : ρ < 1) (ha : 0 < a) (hb : a ≤ 1)
-    (hL : LeftAt i M) (hR : RightAt i N)
-    (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ)
-    (he : ∀ a, LeftAt i (e a)) (hf : ∀ b, RightAt i (f b))
-    (ep : ∀ a z, 0 ≤ e a z) (fp : ∀ b z, 0 ≤ f b z)
-    (et : ∀ z, ∑ a, e a z = M z) (ft : ∀ z, ∑ b, f b z = N z) :
-    (1-ρ) * (a*(1-a)*δ * joint G ψ M N - (1-a)*miss G ψ i e f) ≤
-      a * (potential G ψ M (eraseR G i N) - potential G ψ (eraseL G i M) N) := by
-  have step := expect_mono G fun z : Sample n X Y =>
-    branch_bound ht hq hd mc hr hu ha hb ψ (row i M z) (col i N z)
-      (fun x a => row i (e a) z x) (fun y b => col i (f b) z y)
-      (fun _ _ => ep _ _) (fun _ _ => fp _ _) (fun _ => et _) (fun _ => ft _)
-  rw [expect_scale, expect_sub, expect_scale, expect_scale, expect_scale,
-    potential_step ψ ht hL hR, joint_rows ψ ht hL hR, miss_rows ψ ht e f he hf] at step
-  exact step
-
 end MIPStar.GapFormal

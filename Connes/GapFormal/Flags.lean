@@ -127,17 +127,4 @@ lemma joint_last [Nonempty Y] (ht : G.total ≠ 0) (l : List (Fin n))
     exact (ih (fun j hj => h j (List.mem_cons_of_mem _ hj)) (eraseR G i N)).trans
       (joint_eraseR G ψ ht (h i (List.mem_cons_self ..)) N)
 
-/-- The first flag preserves the loss at a position outside the list (lem:expose). -/
-lemma miss_first [Nonempty X] (ht : G.total ≠ 0) (l : List (Fin n)) (hi : i ∉ l)
-    (e : A → Sample n X Y → Op ι) (f : B → Sample n X Y → Op κ)
-    (h : ∀ j ∈ l, ∀ b, RightAt j (f b)) :
-    miss G ψ i (fun a => firstFlag G l (e a)) f = miss G ψ i e f := by
-  induction l with
-  | nil => rfl
-  | cons j l ih =>
-    simp only [List.mem_cons, not_or] at hi
-    exact (miss_eraseL G ψ ht (Ne.symm hi.1) (fun a => firstFlag G l (e a)) f
-      (h j (List.mem_cons_self ..))).trans
-      (ih hi.2 fun k hk => h k (List.mem_cons_of_mem _ hk))
-
 end MIPStar.GapFormal
