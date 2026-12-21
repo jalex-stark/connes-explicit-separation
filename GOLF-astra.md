@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,123 |
-| Local lines | 306,916 | 263,222 |
-| Local bytes | 13,830,602 | 11,673,795 |
+| Local lines | 306,916 | 263,224 |
+| Local bytes | 13,830,602 | 11,673,827 |
 | GapFormal modules | 1,349 | 242 |
-| GapFormal lines | 101,301 | 68,918 |
-| GapFormal bytes | 4,487,811 | 2,877,250 |
+| GapFormal lines | 101,301 | 68,920 |
+| GapFormal bytes | 4,487,811 | 2,877,282 |
 | Fresh Lake build, both entries | 3h 29m 30s | pending |
 
 ## Work log
@@ -481,3 +481,28 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   (`1220-eca8`), and a common sorted-rank argument for both decoder
   geometries (`1220-d5ce`). The latter allows an explicit slack in the
   averaged signed inequality to accommodate both collision rates.
+
+### Checkpoint at 03:06 UTC
+
+* `ec389f7` fixes a dependency exposed by testing the polynomial kernel
+  using Mathlib alone. The swap proof had referred to a removed helper.
+  Now it applies natDegree_mul directly. The isolated Mathlib test and
+  the integrated plane modules pass. Dinur.SignalTicket also passed in a
+  separate clone, rebuilding the compact AgyTicket from source with the
+  baseline upstream caches (`1220-2c7f`).
+* In the trial run `1220-a375` the common rank proof with the shared
+  moment and grid arguments passed in 35.45 s, importing only LocalLines
+  and Mathlib. The small projection proof of expose_eq passed in 1.18 s
+  including a timing marker. Two issues in the new common measurement
+  proof were then fixed. Both the chart and raw tests passed in
+  `1220-2058`. These jobs tested multiple variants and did not pass as a
+  whole. The tests of the late Ticket specialization passed in
+  `1220-dd93` and the motion and zero-count tests passed in `1220-eca8`.
+* With Elab.async off and identical timing markers, two local Module
+  instances for Board and Query lowered retired instructions for the
+  EncodingBlocks process from 319.3 to 286.3 billion. Seven local
+  instances performed similarly. The SlotPower numerical iterate alone
+  took 10.5 s of type checking. Testing the recurrence separately.
+* The running build has reached QuadSecond. The above experiments are
+  staged in private scratch pending full integration. The table counts
+  only committed Lean changes.
