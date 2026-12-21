@@ -66,10 +66,7 @@ lemma address_mix (g : Site X Y → ℝ) :
 theorem profile_law : (e.sampler d).menu.Profile kind := by
   intro s i
   let v := fun j : Format => if j = i then (1:ℝ) else 0
-  have m : ∀ p : Draw (Prompt X Y F), push p.w kind i = p.E (fun x => v (kind x)) := by
-    intro p
-    simpa [v,Draw.E] using (push_expect p.w kind v)
-  rw [m]
+  change ((e.sampler d).menu.side s).E (fun x => v (kind x)) = _
   cases s
   · simp only [sampler,Sampler.menu,Sampler.loc,localTests,Draw.bind_E,Draw.map_E,line,kind,
       Draw.const]

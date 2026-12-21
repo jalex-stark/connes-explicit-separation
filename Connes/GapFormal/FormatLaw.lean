@@ -39,24 +39,15 @@ variable (m : Menu X) (f : X → Format)
 
 /-- The only remaining format checks are conditional on each of four single-prompt laws
 (sec:scaleprice). -/
-def Profile : Prop := ∀ s i, push (m.side s).w f i = profile s i
+def Profile : Prop := ∀ s i, (m.side s).E (fun x => if f x = i then 1 else 0) = profile s i
 
 variable {m f} (h : m.Profile f)
 include h
 
-/-- Express the format profile as expectations of equality indicators (sec:scaleprice). -/
-lemma Profile.indicator (s : Style) (i : Format) :
-    (m.side s).E (fun x => if f x = i then 1 else 0) = profile s i := by
-  have e := push_expect (m.side s).w f (fun j => if j = i then 1 else 0)
-  unfold Draw.E
-  rw [← e]
-  simp
-  exact h s i
-
 /-- A correct format profile implies support on the indicated style (sec:scaleprice). -/
 theorem Profile.typed : m.Typed (fun x => style (f x)) := by
   intro s x hx
-  have e := h.indicator s (f x)
+  have e := h s (f x)
   by_contra ne
   rw [profile,if_neg ne] at e
   have hpos : 0 < (m.side s).E (fun y => if f y = f x then 1 else 0) := by
@@ -75,12 +66,13 @@ include v
 theorem Profile.both :
     push (fun z : X × X => (m.physical V).μ z.1 z.2) (fun z => f z.1) = marginal ∧
     push (fun z : X × X => (m.physical V).μ z.1 z.2) (fun z => f z.2) = marginal := by
+  unfold Profile at h
   constructor <;> funext i
   · have e := m.left v 1 (fun x => if f x = i then 1 else 0)
-    simp only [h.indicator,physical_width] at e
+    simp only [h,physical_width] at e
     simpa only [push,physical,m.pair,W.total,div_one,integrate,mul_ite,mul_one,mul_zero] using e
   · have e := m.right v 1 (fun x => if f x = i then 1 else 0)
-    simp only [h.indicator,physical_width] at e
+    simp only [h,physical_width] at e
     simpa only [push,physical,m.pair,W.total,div_one,integrate,mul_ite,mul_one,mul_zero] using e
 
 end Menu
