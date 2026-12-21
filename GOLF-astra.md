@@ -15,12 +15,12 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 
 | Measure | Base | Working result |
 | --- | ---: | ---: |
-| Local modules | 3,358 | 2,131 |
-| Local lines | 306,916 | 267,010 |
-| Local bytes | 13,830,602 | 11,840,893 |
-| GapFormal modules | 1,349 | 247 |
-| GapFormal lines | 101,301 | 72,419 |
-| GapFormal bytes | 4,487,811 | 3,033,365 |
+| Local modules | 3,358 | 2,126 |
+| Local lines | 306,916 | 265,581 |
+| Local bytes | 13,830,602 | 11,774,701 |
+| GapFormal modules | 1,349 | 245 |
+| GapFormal lines | 101,301 | 71,277 |
+| GapFormal bytes | 4,487,811 | 2,978,156 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -269,3 +269,22 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
 | `3ae49fa` | 37 → 4 | Group wiring templates by their output operations |
 | `f355710` | 41 → 4 | Co-locate references, binary encodings and source production |
 | `b03923d` | 6 → 2 | Combine finite menu odds, tables and the trial bridge |
+
+### Checkpoint at 01:04 UTC
+
+* `fa7a177` evaluates the packed menu’s test matrix once in the weighted
+  payment proof. Removed six hand-expanded column identities. The isolated
+  old and new proofs passed in `1220-b75e` (8.87 s and 6.65 s wall time
+  including imports). A separate rejected variant using simp directly on
+  the pattern match hit the recursion limit. The chosen version uses dsimp.
+* `1f8424e` uses the existing one-sided trace bound Ramp.integrate on the
+  continuous difference between score and static cost. This avoids a second
+  proof via polynomial approximation, the piecewise penalty potential and
+  a secant calculation. Removed 1,059 lines net from GapFormal, plus three
+  upstream imports from the closure. The isolated downstream RampReduction
+  passed against RampDigest (`1220-8b99`).
+* Current union 2,126 modules, 265,581 lines and 11,774,701 bytes. The
+  12 source statements, scale_price_trial and the five displayed GapFormal
+  definitions match the original verbatim, as do the examples in Headlines.
+  Both checks, README, PORT and Game/Defs are byte identical. Baseline
+  `1220-26de` and the integrated early chapters `1220-8673` still running.
