@@ -1,3 +1,4 @@
+import Connes.GapFormal.SecantWidths
 import Connes.GapFormal.FormatLaw
 
 /-! Dinur/paper/costscaleprice.tex. The 38-bit batch tag and fair

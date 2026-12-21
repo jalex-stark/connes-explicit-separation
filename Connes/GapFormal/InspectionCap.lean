@@ -1,12 +1,12 @@
 import Connes.GapFormal.InspectedTrial
-import Connes.GapFormal.SecantWidths
+import Connes.Dinur.SecantTransfer
 
 /-! Dinur/paper/costscaleprice.tex sec:scaleprice. The three rows now
 operate on the same actual law. Keep the sharp rational bound until
 after the supremum, then pay the packing tails once. -/
 noncomputable section
 namespace MIPStar.GapFormal.ScalePrice
-open Signal Connes.Dinur SecantRun
+open Connes.Dinur SecantRun
 set_option maxHeartbeats 1200000
 
 /-- The three cut rows have admissible skip parameters and nonnegative charge multipliers
@@ -17,7 +17,6 @@ lemma rowSigns (i : Fin 3) :
 
 variable {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
   [Nonempty X] [Nonempty Y] {G : Game X Y A B} {a : Active X Y}
-  {c : Codec widths X A} {e : Codec widths Y B}
 
 /-- No hypothesis about counts or success probabilities. Only the three single-trial inequalities
 under their remaining question laws are needed (sec:scaleprice). -/
@@ -33,14 +32,5 @@ theorem scaled_power (ht : G.total ≠ 0) (hc : Comparison G)
     obtain ⟨hq,hu,hp⟩ := rowSigns i
     exact (d i).test ht hc (by decide) hq hu hp S lo
   · exact (le_of_not_ge lo).trans (by norm_num)
-
-/-- Scale Price cap, with conditional games at the three inspection rates (sec:scaleprice). -/
-theorem Slot.from_inspections (s : Slot G c e)
-    (d : ∀ i, Inspected G a (cuts i) (rates i) (prices i)) :
-    let C := s.game
-    C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
-      C.nX ≤ 2^2060303 ∧ C.nY ≤ 2^2060303 ∧ C.nA ≤ 2^1268503 ∧ C.nB ≤ 2^1268503 ∧
-      messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202 :=
-  s.packed (scaled_power s.nz s.comparison d)
 
 end MIPStar.GapFormal.ScalePrice
