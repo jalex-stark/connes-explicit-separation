@@ -7,7 +7,6 @@ For each ordered triple (i,j,k) of distinct roots use (A,B,C) = (Xij,Xjk,Xik).
 For C the three compatible outer roots in E4 are A, B, C. The mixed action
 on C uses precisely A and B as the two factors. -/
 namespace MIPStar.ConnesRel
-open ConnesCircuit
 
 /-- Root pairs in lexicographic order. -/
 inductive Pair where

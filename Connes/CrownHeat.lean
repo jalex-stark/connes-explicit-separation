@@ -1,5 +1,13 @@
 import Connes.CrownTwirlBound
 import Connes.RootSOS.HeatBridge
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.Floor.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 import GaoYuZhi.Interface
 
 /-! FINITE2 (3). The same finite heat lemma applies to the five cyclic averages

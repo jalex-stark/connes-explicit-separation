@@ -1,3 +1,5 @@
+import Mathlib.Algebra.BigOperators.Group.List.Basic
+import Mathlib.Tactic.Group
 import Mathlib.Algebra.Group.End
 import Mathlib.Tactic.IntervalCases
 
@@ -5,7 +7,6 @@ import Mathlib.Tactic.IntervalCases
 No table produced outside Lean is trusted by this implication. -/
 namespace MIPStar.ConnesRel
 
-open ConnesCircuit
 variable {G : Type*} [Group G] {l : ℕ → G} {j a b : G} {u v w : List ℕ}
 
 /-- Group commutator convention used throughout the paper. -/

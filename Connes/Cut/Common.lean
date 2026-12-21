@@ -1,4 +1,6 @@
 import Connes.CrownCycle
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Data.Fintype.BigOperators
 import GaoYuZhi.Interface
 
 /-! SQUARES §4, a common cut with a single budget including all names and rows.

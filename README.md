@@ -85,9 +85,9 @@ The names in this section have prefix `MIPStar.Connes.`. Read the [definitions o
 
 * [Double.First.closed](Connes/DoubleGames.lean#L29) proves [Duo.Result](Connes/DuoComplete.lean#L35) for `Double.First.small` with answer sizes 61 and 58 and exponent 590. This includes validity, the dimensions, nine weights, the two value statements, strict separation and minimality of both question counts. [Double.First.uniform](Connes/DoubleGames.lean#L35) proves that each question pair has weight one. [Hinge.Flux.no](Connes/HingeFlux.lean) supplies the matrix obstruction at tolerance 2⁻²⁰⁶. [Binary.necessary](Connes/Binary/Main.lean) proves the lower bounds on question counts.
 * [Clip57.separation](Connes/Clip57.lean) proves the value statements for the companion game. `Clip57.sizes` proves the dimensions and **at most** 424 weights. Executing the definition gives 424 weights summing to 424 and 1,546 winning tuples. An AI reviewer audited this theorem and the definitions it uses before the third-party code was reduced. The original 865-module audit log was not retained. The [earlier build](logs/fresh-clone-build.log) and [check](logs/fresh-clone-check.log) document a subsequent reduced, companion-only build.
-* The [Appendix B proofs](Connes/Tradeoff) use [Skew.no](Connes/SkewSwing.lean) at tolerance 2⁻¹⁹⁶. There is also a stronger bound at the same game definitions, using [Carry.no](Connes/CarryGames.lean) at 2⁻¹⁹². See [Carry.paper](Connes/CarryGames.lean) for the main game and [CarryTrade](Connes/CarryTrade.lean) for the other seven.
+* The [Appendix B proofs](Connes/Tradeoff) use [Skew.no](Connes/SkewSwing.lean) at tolerance 2⁻¹⁹⁶. An intermediate bound at the same game definitions, using [Carry.no](Deprecated/Connes/CarryGames.lean) at 2⁻¹⁹², is superseded by `Phase3Gap.Fjord` and now lives in [Deprecated](Deprecated/README.md), outside the default build: see [Carry.paper](Deprecated/Connes/CarryGames.lean) for the main game and [CarryTrade](Deprecated/Connes/CarryTrade.lean) for the other seven.
 
-Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. "Carry" is `Carry.*` in [CarryGames.lean](Connes/CarryGames.lean) / [CarryTrade.lean](Connes/CarryTrade.lean); "July" is `Phase3Gap/July.lean` (Astra); "Agy" is `AgyGap/Wave1.lean`, with `AgyGap/AgyDouble.lean` for the main game (a Gemini-based agent, "agy"). Theorem names have the prefix `MIPStar.Connes.`. Only the paper exponents have prose proofs.
+Each row gives commuting value one and finite-dimensional value at most **1 − 2⁻ᵇ**. The first exponent is the one in the paper. "Carry" is `Carry.*` in [CarryGames.lean](Deprecated/Connes/CarryGames.lean) / [CarryTrade.lean](Deprecated/Connes/CarryTrade.lean) (built only by `lake build Deprecated`); "July" is `Phase3Gap/July.lean` (Astra); "Agy" is `AgyGap/Wave1.lean`, with `AgyGap/AgyDouble.lean` for the main game (a Gemini-based agent, "agy"). Theorem names have the prefix `MIPStar.Connes.`. Only the paper exponents have prose proofs.
 
 | Questions | Answers | Paper b | Carry b | July b | Agy b | Paper theorem |
 |---|---|---:|---:|---:|---:|---|
@@ -155,14 +155,15 @@ lake env lean -j1 -s 65536 --run tools/analysis/Replay.lean
 python3 -B tools/analysis/compare_matrixkit.py
 ```
 
-The first command inspects the imports and the saved reports. The second [replays](logs/phase3-replay.log) the declarations reachable from the 24 theorems through Lean's kernel in a fresh environment that imports only Mathlib. The third [compares](logs/phase3-matrixkit.log) 307 printed signatures and the four module export sets with their pre-replacement versions. That comparison needs the Git history including `a25633d`. See [the verification notes](tools/analysis/README.md) for the scope of the checks.
+The first command inspects the imports and the saved reports. The second replays the declarations reachable from its root theorems through Lean's kernel (15 roots now; the [saved log](logs/phase3-replay.log) is of the earlier 24, which included the nine `Carry` results since moved to `Deprecated/`) in a fresh environment that imports only Mathlib. The third [compares](logs/phase3-matrixkit.log) 307 printed signatures and the four module export sets with their pre-replacement versions. That comparison needs the Git history including `a25633d`. See [the verification notes](tools/analysis/README.md) for the scope of the checks.
 
 ## Contents
 
 | Path | Contents |
 |---|---|
 | [paper](paper) | [Markdown](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). The TeX was compiled locally with Tectonic. Author fields remain placeholders. |
-| [Connes](Connes) | 4,320 modules including the main game, companion game, all seven Appendix B games, the lower bounds and the GapFormal port. |
+| [Connes](Connes) | 3,899 modules including the main game, companion game, all seven Appendix B games, the lower bounds and the GapFormal port. |
+| [Deprecated](Deprecated/README.md) | 421 modules moved out of `Connes` because no advertised theorem uses them (among them the superseded `Carry` bounds), and 650 files with the unused declarations cut from modules that stay. Not part of `lake build`; built by `lake build Deprecated`. |
 | [LeanMipstar](LeanMipstar) | 21 modules with game definitions, the finite-dimensional and commuting models, and supporting lemmas. |
 | [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 ported analysis modules, 11 MatrixKit modules and the single interface module. See the attribution and unresolved licensing issue there. |
 | [Support](Support/README.md) | 15 elementary matrix and finite-combinatorics modules that import only Mathlib and one another. |

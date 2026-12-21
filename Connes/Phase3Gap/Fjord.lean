@@ -48,7 +48,7 @@ import Connes.Phase3Gap.PointLoom
 import Connes.Phase3Gap.EstuaryReader
 import Connes.Phase3Gap.PointForce
 import Connes.Phase3Wing.Halves
-import Connes.Phase3Gap.SpokeReader
+import Connes.Phase3Gap.SpokePrice
 import Connes.Phase3Obstruction.HaloPick
 import Connes.Phase3Obstruction.RayFinish
 import Connes.Phase3Obstruction.CometTotal

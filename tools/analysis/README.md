@@ -12,7 +12,8 @@ connected to the 89-module port, including new lemmas in
 Mathlib imports and instance arguments. For the additional games, the
 working development's type and proof dependencies were used to retain
 the required modules and omit declarations unrelated to the game roots.
-[CarryTrade](../../Connes/CarryTrade.lean) imports the seven layouts.
+[CarryTrade](../../Deprecated/Connes/CarryTrade.lean) imported the seven layouts; it has since
+moved to [`Deprecated/`](../../Deprecated/README.md), and the check files import the layouts directly.
 Some elementary parts of MatrixKit have since been reproved in
 [`Support/`](../../Support/README.md). The release needs no working-tree
 files, old extraction scripts or private project cache.
@@ -26,7 +27,9 @@ files, old extraction scripts or private project cache.
   evaluated table dimensions in the release records.
 * [Replay.lean](Replay.lean) loads the local object files as data and
   selects the kernel constants used in the types and bodies starting
-  from the 24 advertised results, including constructors of inductives.
+  from the advertised results, including constructors of inductives
+  (15 roots now; the saved log covers 24, the nine `Carry` results having
+  since moved to `Deprecated/`).
   It rejects project axioms, unsafe and partial declarations and opaque
   definitions in that closure. Lean's `Environment.replay'` checks the
   selected declarations in a kernel initialized with Mathlib. The tool

@@ -1,4 +1,4 @@
-import Deprecated.Connes.Phase3Gap.SpokeReader
+import Connes.Phase3Gap.SpokeReader
 
 /-! Prices of the two readers with positions charged individually. -/
 namespace MIPStar.Connes.Phase3Gap.SpokePrice

@@ -72,5 +72,12 @@ theorem saberRows {s : Layout 50 l t} (g : s.Valid Saber.table) :
     Forces (s.board Saber.table) 11 :=
   Phase3Weft.forces (a:=25) g (by decide) first
 
+theorem saberBase : Forces Single13x8.baseBoard 10 := by
+  intro d k r T ε u ht he
+  apply first (Six.attempt (Six.source (c:=Saber.table) u)) ht
+  have p : 2^23*ε ≤ tiny r :=
+    (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
+  linarith only [p]
+
 end
 end MIPStar.Connes.Phase3Gap.SpokeReader

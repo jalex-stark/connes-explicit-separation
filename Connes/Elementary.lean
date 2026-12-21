@@ -1,4 +1,5 @@
 import Connes.RelSpec
+import Mathlib.Tactic.MkIffOfInductiveProp
 import Mathlib.Algebra.Group.Hom.End
 import Mathlib.Algebra.Group.Prod
 import Mathlib.Tactic.Abel

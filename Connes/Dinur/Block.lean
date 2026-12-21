@@ -1,3 +1,10 @@
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-! Independent integer and scalar check of the 256-block calculation.

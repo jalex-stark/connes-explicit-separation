@@ -12,25 +12,7 @@ import Connes.SaberEdges
 import Connes.BlockBias.SaberRead
 import Connes.BlockBias.SaberPeriod
 import Connes.Phase3Gap.Sectors
-import Connes.Phase3Gap.TightTurn
-import Connes.Weft.Equal
-import Connes.Fold65Edges
-import Connes.CrownLetters
-import Connes.CarryShift
-import Connes.Accel.Walk
-import Connes.HingeExtract
-import Connes.HingeGames
-import Connes.ATCutMass.Channel
-import Connes.ATCutMassFit.SixBudget
-import Connes.SkewSwing
-import Connes.DoubleGames
-import Connes.Tradeoff.Shard55
-import Connes.Tradeoff.Single10
-import Connes.Tradeoff.Single11
-import Connes.Tradeoff.Single13x8
-import Connes.Tradeoff.Single14x8
-import Connes.Tradeoff.Single17x12
-import Connes.Tradeoff.SingleWing
+import Connes.Phase3Gap.NewForce
 import Connes.Phase3Obstruction.Short
 import Connes.Phase3Obstruction.Rate
 import Connes.Phase3Obstruction.Pump
@@ -39,7 +21,14 @@ import Connes.Phase3Obstruction.Start
 import Connes.Phase3Obstruction.Stage
 import Connes.Phase3Obstruction.Distance
 import Connes.Phase3Obstruction.Quad
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
 import Connes.SkewHeat
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.Tradeoff.Single11
 
 /-! Redistribute the Single11 payload by the color and outcome of
 each slot, using at most 2 live slots for Alice and 2 for Bob. -/

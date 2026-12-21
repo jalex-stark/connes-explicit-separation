@@ -1,26 +1,5 @@
 import Connes.Phase3Gap.PointTransport
-import Connes.Phase3Gap.Six
-import Connes.Phase3Gap.TightTurn
-import Connes.SaberSeal
-import Connes.Weft.Equal
-import Connes.FocusWitness
-import Connes.Fold65Edges
-import Connes.CrownLetters
-import Connes.CarryShift
-import Connes.Accel.Walk
-import Connes.HingeExtract
-import Connes.HingeGames
-import Connes.ATCutMass.Channel
-import Connes.ATCutMassFit.SixBudget
-import Connes.SkewSwing
-import Connes.DoubleGames
-import Connes.Tradeoff.Shard55
-import Connes.Tradeoff.Single10
-import Connes.Tradeoff.Single11
-import Connes.Tradeoff.Single13x8
-import Connes.Tradeoff.Single14x8
-import Connes.Tradeoff.Single17x12
-import Connes.Tradeoff.SingleWing
+import Connes.Phase3Gap.NewForce
 import Connes.Phase3Weft.Recover
 
 /-! The ordered rows and the unmoved rows have different costs.

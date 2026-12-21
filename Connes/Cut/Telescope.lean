@@ -1,4 +1,6 @@
 import Connes.CrownCycle
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Data.Fintype.BigOperators
 import GaoYuZhi.Interface
 import Mathlib.Tactic.Abel
 

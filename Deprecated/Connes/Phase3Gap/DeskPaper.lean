@@ -1,5 +1,5 @@
 import Deprecated.Connes.Phase3Gap.DeskGame
-import Deprecated.Connes.Phase3Gap.RushReader
+import Connes.Phase3Gap.RushReader
 
 /-! Apply the exact pricing while keeping the original game table. -/
 namespace MIPStar.Connes.Phase3Gap.DPrice.BoardD
