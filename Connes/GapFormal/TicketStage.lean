@@ -156,7 +156,7 @@ theorem ticket_stage :
   choose f g hfg using h
   let T : Trial (Fin 121) (Fin 101) (Fin 4) (Fin 4) (Fin 2 × Bool) :=
     ⟨f, g, fun _ _ _ _ => true⟩
-  have ht := MIPStar.Connes.Amplify.nonzero_of_perfect (A:=Fin 4) (B:=Fin 4)
+  have ht := nonzero_of_perfect (A:=Fin 4) (B:=Fin 4)
     spec.game.toGame co_one
   exact ⟨p,q,T,hfg,fun _ _ _ _ => rfl,
     first (X:=Fin 121) (Y:=Fin 101) (A:=Fin 4) (B:=Fin 4) spec.game.toGame ht q_bound p q T hfg⟩

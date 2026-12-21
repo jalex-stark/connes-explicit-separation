@@ -16,6 +16,6 @@ theorem correlated_product {h : ℕ} {X Y A B : Fin (2*h) → Type}
     (Independent.game G).coValue = 1 ∧
     (Independent.game G).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/(3*(1+2/(1-ρ))))) :=
   ⟨Independent.perfect G hc,Independent.sound G cmp mc hr hr' hd hq
-    (fun i => Connes.Amplify.nonzero_of_perfect (G i) (hc i)) hh⟩
+    (fun i => nonzero_of_perfect (G i) (hc i)) hh⟩
 
 end MIPStar.GapFormal

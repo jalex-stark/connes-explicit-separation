@@ -1,4 +1,4 @@
-import Connes.GapFormal.Games
+import Connes.GapFormal.FactorsGame
 import Connes.Dinur.BridgeJoin.PowerGame
 
 /-! Dinur/paper/game.tex and paper/hybrid.tex. Use a common list of questions
@@ -9,13 +9,13 @@ namespace MIPStar.GapFormal
 
 section
 open scoped InnerProductSpace ComplexOrder Classical
-open Finset Tsirelson
+open Finset
 set_option maxHeartbeats 1000000
 
 /-- The fine answer agrees with its mirror on the shared state. -/
 structure Synchronous (Z D : Type) [Fintype D] where
   corr : Corr Z Z D D
-  qc_mem : corr ∈ qc Z Z D D
+  qc_mem : corr ∈ plays Z Z D D
   agree : ∀ z a b, corr z z a b ≠ 0 → a = b
 
 /-- The fine alphabet may include unused coordinates. Local readouts recover the two answer
@@ -103,10 +103,8 @@ appear at the same position on both sides. -/
 def Synchronous.pow (S : Synchronous Z D) (n : ℕ) :
     Synchronous (Fin n → Z) (Fin n → D) where
   corr := Game.prodCorr S.corr n
-  qc_mem := by
-    obtain ⟨H',_,_,_,T,h⟩ := S.qc_mem
-    rw [← h]
-    exact Connes.Amplify.qc_power T n
+  qc_mem := Independent.product (n:=n) (X:=fun _ => Z) (Y:=fun _ => Z)
+    (A:=fun _ => D) (B:=fun _ => D) (fun _ => S.corr) (fun _ => S.qc_mem)
   agree z a b h := by
     funext i
     apply S.agree (z i)

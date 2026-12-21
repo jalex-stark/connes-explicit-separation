@@ -1,4 +1,5 @@
 import Connes.GapFormal.Games
+import Connes.Amplify.Product
 
 /-! PRODUCT_CODE.md §2. Independent coordinates with distinct finite alphabets. -/
 noncomputable section
@@ -61,7 +62,7 @@ lemma chance (p : ∀ i, Corr (X i) (Y i) (A i) (B i)) :
 end
 
 section
-open Spatial SchmidtSlice Tsirelson Connes.Amplify
+open Spatial SchmidtSlice Connes.Amplify
 open scoped InnerProductSpace ComplexOrder
 
 /-! PRODUCT_CODE.md §2. Tensor the head strategy with the strategy on the remaining factors. -/
@@ -119,8 +120,8 @@ variable [∀ i, Fintype (A i)] [∀ i, Fintype (B i)]
 /-- Tensor products of arbitrary commuting witnesses realize the product law (PRODUCT_CODE.md
 §2). -/
 theorem product (p : ∀ i, Corr (X i) (Y i) (A i) (B i))
-    (h : ∀ i, p i ∈ qc (X i) (Y i) (A i) (B i)) :
-    corr p ∈ qc (∀ i, X i) (∀ i, Y i) (∀ i, A i) (∀ i, B i) := by
+    (h : ∀ i, p i ∈ plays (X i) (Y i) (A i) (B i)) :
+    corr p ∈ plays (∀ i, X i) (∀ i, Y i) (∀ i, A i) (∀ i, B i) := by
   induction n with
   | zero =>
     refine ⟨ℂ,inferInstance,inferInstance,inferInstance,empty,?_⟩
@@ -143,7 +144,6 @@ end
 
 /-! PRODUCT_CODE.md §2. Commuting value for independent, unlike factors. -/
 section
-open Tsirelson
 
 variable (G : ∀ i, Game (X i) (Y i) (A i) (B i))
 variable [∀ i, Fintype (X i)] [∀ i, Fintype (Y i)]
@@ -153,14 +153,18 @@ variable [∀ i, Nonempty (A i)] [∀ i, Nonempty (B i)]
 /-- Perfect commuting value is preserved without any finite-dimensional witness (PRODUCT_CODE.md
 §2). -/
 theorem perfect (h : ∀ i, (G i).coValue = 1) : (game G).coValue = 1 := by
-  have w (i : Fin n) : ∃ p ∈ qc (X i) (Y i) (A i) (B i), (G i).winProb p = 1 := by
-    obtain ⟨H,_,_,_,S,k⟩ := (G i).coValue_attained
-    exact ⟨S.corr,⟨H,inferInstance,inferInstance,inferInstance,S,rfl⟩,k.trans (h i)⟩
-  choose p k e using w
-  obtain ⟨H,_,_,_,S,r⟩ := product p k
+  choose p k u e using fun i => perfect_limit (G i) (h i)
+  have hp : p ∈ closure (Set.pi Set.univ fun i => plays (X i) (Y i) (A i) (B i)) := by
+    rw [closure_pi_set]
+    exact fun i _ => k i
+  have hc : Continuous (corr (X:=X) (Y:=Y) (A:=A) (B:=B)) := by
+    unfold corr
+    fun_prop
+  have d : corr p ∈ closure (plays (∀ i, X i) (∀ i, Y i) (∀ i, A i) (∀ i, B i)) := by
+    refine closure_minimal ?_ (isClosed_closure.preimage hc) hp
+    exact fun z hz => subset_closure (product z fun i => hz i (Set.mem_univ i))
   apply le_antisymm (game G).coValue_le_one
-  have t := (game G).le_coValue S
-  simpa only [r,chance,e,prod_const_one] using t
+  simpa only [chance,e,prod_const_one] using win_limit (game G) d
 
 end
 

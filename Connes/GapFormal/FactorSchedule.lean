@@ -21,7 +21,7 @@ theorem certified_product {n a b : ℕ} {X Y A B : Fin n → Type}
     (hb : 0 < b) (hg : 2/(1-ρ) ≤ (a:ℝ)/b) (hn : 0 < n)
     (cert : ∀ x d, Rate.Bounds a b n x d → Monotone x → x 0 = 0 → (M:ℝ) ≤ x 1 → g ≤ x n) :
     (game G).coValue = 1 ∧ (game G).qValue ≤ Real.exp (-(δ*g/1000000)) := by
-  have ht := fun i => Connes.Amplify.nonzero_of_perfect (G i) (hc i)
+  have ht := fun i => nonzero_of_perfect (G i) (hc i)
   refine ⟨perfect G hc,Game.qValue_le _ (Real.exp_pos _).le ?_⟩
   intro ι κ _ _ _ _ S
   rw [← chances_all]

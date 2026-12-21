@@ -192,15 +192,15 @@ theorem weighted_finite {δ : ℝ} (ht : G.total ≠ 0) (hq : G.qValue ≤ 1-δ)
 /-- Perfect play remains perfect on the joint support and wins automatically elsewhere. -/
 theorem weighted_perfect [Nonempty A] [Nonempty B] (hc : G.coValue = 1) :
     (weighted G r).coValue = 1 := by
-  obtain ⟨H,_,_,_,S,k⟩ := G.coValue_attained
-  have ht := Connes.Amplify.nonzero_of_perfect G hc
-  have e (x : X) (y : Y) : score (half G) S.corr x y = 1 := by
+  obtain ⟨p,hp,u,k⟩ := perfect_limit G hc
+  have ht := nonzero_of_perfect G hc
+  have e (x : X) (y : Y) : score (half G) p x y = 1 := by
     by_cases h : G.μ x y = 0
-    · simpa only [score,half,if_pos h,if_true] using S.corr_isProb.sum_eq_one x y
-    · exact (same G x y h).trans (supported G ht S.corr_isProb (k.trans hc) h)
-  refine le_antisymm (weighted G r).coValue_le_one (le_trans ?_ ((weighted G r).le_coValue S))
-  change 1 ≤ avg (weighted G r) (score (half G) S.corr)
-  rw [show score (half G) S.corr = fun _ _ => 1 from funext fun x => funext (e x)]
+    · simpa only [score,half,if_pos h,if_true] using u.sum_eq_one x y
+    · exact (same G x y h).trans (supported G ht u k h)
+  refine le_antisymm (weighted G r).coValue_le_one (le_trans ?_ (win_limit (weighted G r) hp))
+  change 1 ≤ avg (weighted G r) (score (half G) p)
+  rw [show score (half G) p = fun _ _ => 1 from funext fun x => funext (e x)]
   exact (avg_const _ ((weighted_total G r ht).trans_ne one_ne_zero) _).ge
 
 /-- The four hypotheses for independent repetition after changing the law. -/
@@ -208,7 +208,7 @@ theorem bounds [Nonempty A] [Nonempty B] {δ : ℝ}
     (cmp : Comparison G) (hq : G.qValue ≤ 1-δ) (hc : G.coValue = 1) :
     Comparison (weighted G r) ∧ Correlation (weighted G r) r.val ∧
     (weighted G r).qValue ≤ 1-r.val*δ ∧ (weighted G r).coValue = 1 := by
-  have ht := Connes.Amplify.nonzero_of_perfect G hc
+  have ht := nonzero_of_perfect G hc
   have c := weighted_correlation G r (unit G) ht
   rw [mul_one] at c
   exact ⟨compare G cmp,c,weighted_finite G r ht hq,weighted_perfect G r hc⟩
