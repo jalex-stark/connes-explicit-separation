@@ -1,6 +1,6 @@
 import Connes.GapFormal.Lens
 import Connes.GapFormal.ImageCost
-import Connes.GapFormal.Refine
+import Connes.GapFormal.Conditional
 
 /-! Dinur/paper/costexpose.tex, lem:exposed. Simultaneous realizations
 of all one-sided effects, their conditional means, and all prices. -/

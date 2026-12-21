@@ -1,4 +1,4 @@
-import Connes.GapFormal.Quadrature
+import Connes.GapFormal.Entropy
 
 /-! Dinur/paper/costexpose.tex, lem:exposed. Scalar weight for the projected
 difference after compactifying the resolvent parameter. The endpoint b = 0

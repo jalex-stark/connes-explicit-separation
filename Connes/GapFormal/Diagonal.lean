@@ -1,5 +1,4 @@
 import Connes.GapFormal.Penalty
-import Connes.GapFormal.Remainder
 
 /-! Dinur/paper/costexpose.tex, lem:exposed. The diagonal factors of the
 weighted square completion in an eigenbasis of the fresh effect. -/

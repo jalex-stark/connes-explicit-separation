@@ -1,5 +1,5 @@
-import Connes.GapFormal.Refine
-import Connes.GapFormal.Transfer
+import Connes.GapFormal.Conditional
+import Connes.GapFormal.Variance
 
 /-! Dinur/paper/power.tex, lem:expose. The one-coordinate inequality at a fixed common
 flag and a fixed matched summary. Both local measurements can act on all coordinates. -/
