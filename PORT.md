@@ -11,9 +11,12 @@ and `Quot.sound`. The game and value definitions are the release's
 [CheckLowerBd.lean](CheckLowerBd.lean) checks the seven statements against explicit
 types. The [build and check log](logs/port-lower.log) starts with no project
 artifacts. The five-question certificate is included as Lean data in
-[FiveData](Connes/LowerBd/FiveData.lean) and
-[FiveTrees](Connes/LowerBd/FiveTrees.lean). The kernel checks the integer identities
-during the build.
+[FiveData](Connes/LowerBd/FiveData.lean), which imports nothing. The kernel checks
+its integer identities during the build
+([FiveCert0](Connes/LowerBd/FiveCert0.lean), [FiveCert1](Connes/LowerBd/FiveCert1.lean),
+[FiveCert](Connes/LowerBd/FiveCert.lean)). All proofs are in
+[Bits.lean](Connes/LowerBd/Bits.lean). The log is of the earlier 28-module layout
+of the same statements.
 
 ```sh
 lake build Connes.LowerBd.Bits
@@ -23,7 +26,7 @@ lake env lean -j1 -s 65536 CheckLowerBd.lean
 The following signatures are in `namespace MIPStar.LowerBd`.
 The hypothesis `C.qValue < 1` allows an arbitrarily small positive gap.
 
-[Ternary.lean](Connes/LowerBd/Ternary.lean) gives the following bounds for small question and answer alphabets.
+[Bits.lean](Connes/LowerBd/Bits.lean) gives the following bounds for small question and answer alphabets.
 
 ```lean
 theorem three_needs_four (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
@@ -33,7 +36,7 @@ theorem small_answers_questions (C : CGame) (hc : C.coValue = 1) (hq : C.qValue 
     (ha : C.nA ≤ 3) (hb : C.nB ≤ 3) : 4 ≤ C.nX ∧ 4 ≤ C.nY
 ```
 
-[Five.lean](Connes/LowerBd/Five.lean) treats binary answers on either side.
+The same file treats binary answers on either side.
 
 ```lean
 theorem binary_needs_six (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
@@ -84,21 +87,23 @@ lake build Connes.GapFormal.Questions
 lake env lean -j1 -s 65536 CheckQuestions.lean
 ```
 
-The proof uses the public tensor construction and game definitions.
-[Amplify.Power](Connes/Amplify/Power.lean) adds the product-correlation identities
-to [Amplify.Product](Connes/Amplify/Product.lean). The new
-[compactness proof](LeanMipstar/NPA/Correlations.lean) gives attainment of the
-commuting value. [ParRep.Pow](LeanMipstar/ParRep/Pow.lean) defines independent
-repetition. These support the same theorem names in `MIPStar` and
-`MIPStar.Connes` as the development proofs.
+The proof uses the public tensor construction
+([Amplify.Product](Connes/Amplify/Product.lean)) and game definitions.
+[ParRep.Pow](LeanMipstar/ParRep/Pow.lean) defines independent repetition. The
+proofs no longer use attainment of the commuting value: they take a maximum over
+the closure of the finite probability tables instead. The product-correlation
+identities ([Amplify.Power](Deprecated/Connes/Amplify/Power.lean)) and the
+[compactness proof](LeanMipstar/NPA/Correlations.lean) of attainment are therefore
+outside the default build. `lake build Deprecated` builds both.
 
 ## Total communication and repetition
 
 [CheckGapFormal.lean](CheckGapFormal.lean) prints the theorem types, definitions
 and axioms. [Headlines.lean](Connes/GapFormal/Headlines.lean) checks the main
-signatures in a single environment. The [build and check log](logs/port-gapformal.log)
-covers all 1,349 modules of `Connes.GapFormal`, including the 66 used for
-`questions31`, and their local dependencies.
+signatures in a single environment. `Connes.GapFormal` now has 242 modules, 17 of them used for `questions31`. The
+[build and check log](logs/port-gapformal.log) is of the earlier layout of the
+same statements (1,349 modules, 66 for `questions31`) and their local dependencies.
+See the README for the log of the current tree.
 
 ```sh
 lake build Connes.GapFormal.Headlines

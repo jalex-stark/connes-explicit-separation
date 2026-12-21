@@ -1,0 +1,1150 @@
+commit f8442088f0daa30fd82e56ffb4e92739c37acddc
+Check.lean exit 0 seconds 21
+CheckTradeoff.lean exit 0 seconds 64
+CheckFrontier.lean exit 0 seconds 553
+CheckLowerBd.lean exit 0 seconds 15
+CheckQuestions.lean exit 0 seconds 8
+CheckGapFormal.lean exit 0 seconds 29
+double_check.py exit 0
+check_tree.py exit 0
+lake build --no-build Connes exit 0
+
+===== lake env lean -j1 -s 65536 Check.lean =====
+'MIPStar.Connes.Clip57.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.commuting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Clip57.sizes' depends on axioms: [propext, Quot.sound]
+'MIPStar.Connes.Double.First.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Double.First.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Hinge.Flux.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Binary.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Clip57.separation : MIPStar.Connes.Clip57.game.coValue = 1 ∧
+  MIPStar.Connes.Clip57.game.qValue ≤ 1 - (1 / 2) ^ 1235 ∧ MIPStar.Connes.Clip57.game.qValue < 1
+MIPStar.Connes.Double.First.closed : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 590
+Connes.Double.First.uniform : ∀ (x y : Connes.Square.J), Connes.Double.First.small.toGame.w x y = 1
+Connes.Hinge.Flux.no : ¬Connes.Crown.Witness (Connes.Crown.tiny 206)
+Connes.Binary.necessary : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 3 ≤ C.nX ∧ 3 ≤ C.nY ∧ 2 ≤ C.nA ∧ 2 ≤ C.nB ∧ (3 ≤ C.nA ∨ 3 ≤ C.nB)
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+def MIPStar.CGame.IsValid : CGame → Prop :=
+fun C => 0 < C.toGame.total ∧ 0 < C.nA ∧ 0 < C.nB
+def MIPStar.CGame.toGame : (C : CGame) → Game (Fin C.nX) (Fin C.nY) (Fin C.nA) (Fin C.nB) :=
+fun C => { w := fun x y => ↑(C.weight ↑x ↑y), w_nonneg := ⋯, V := fun x y a b => decide ((↑x, ↑y, ↑a, ↑b) ∈ C.wins) }
+def MIPStar.Game.μ.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} → {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → Game X Y A B → X → Y → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] G x y => G.w x y / G.total
+def MIPStar.Game.winProb.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → Corr X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G p =>
+  ∑ x, ∑ y, G.μ x y * ∑ a, ∑ b, if G.V x y a b = true then p x y a b else 0
+def MIPStar.CGame.qValue : CGame → ℝ :=
+fun C => C.toGame.qValue
+def MIPStar.CGame.coValue : CGame → ℝ :=
+fun C => C.toGame.coValue
+def MIPStar.Game.qValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ ιA ιB x x_1 x_2 x_3 S, G.winProb S.corr = v}
+def MIPStar.Game.coValue.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} → {B : Type u_4} → [Fintype X] → [Fintype Y] → [Fintype A] → [Fintype B] → Game X Y A B → ℝ :=
+fun {X} {Y} {A} {B} [Fintype X] [Fintype Y] [Fintype A] [Fintype B] G =>
+  sSup {v | ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ S, G.winProb S.corr = v}
+Connes.Clip57.game : CGame
+(150, 86, 3, 2)
+(424, 424, 1546)
+true
+Connes.Double.First.small : CGame
+(3, 3, 61, 58)
+(9, 9, 6735)
+true
+[(0, 0, 1), (0, 1, 1), (0, 2, 1), (1, 0, 1), (1, 1, 1), (1, 2, 1), (2, 0, 1), (2, 1, 1), (2, 2, 1)]
+Game D matches data/double_table.txt byte for byte.
+
+===== lake env lean -j1 -s 65536 CheckTradeoff.lean =====
+def MIPStar.Connes.Duo.Result : CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+structure MIPStar.Connes.Tradeoff.Single.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.Single.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.Single.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.Single.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.Single.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.Single.Result.nB : G.nB = 16
+  MIPStar.Connes.Tradeoff.Single.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.Single.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.Single.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.Single.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.Single.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 16) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : Single.Result G QA QB b
+structure MIPStar.Connes.Tradeoff.SingleRect.Result (G : CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nB : G.nB = 8
+  MIPStar.Connes.Tradeoff.SingleRect.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.SingleRect.Result.q : G.qValue ≤ 1 - Crown.tiny b
+  MIPStar.Connes.Tradeoff.SingleRect.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.mk {G : CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 8) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - Crown.tiny b) (strict : G.qValue < 1) : SingleRect.Result G QA QB b
+def MIPStar.Connes.Crown.tiny : ℕ → ℝ :=
+fun n => (1 / 2) ^ n
+Skew.no : ¬Crown.Witness (Crown.tiny 196)
+'MIPStar.Connes.Skew.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+Shard55.closed : Duo.Result Shard55.small 58 55 620
+'MIPStar.Connes.Tradeoff.Shard55.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single10.closed : Single.Result Single10.game 10 10 591
+'MIPStar.Connes.Tradeoff.Single10.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single11.closed : Single.Result Single11.game 11 11 541
+'MIPStar.Connes.Tradeoff.Single11.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single13x8.closed : Single.Result Single13x8.game 13 8 579
+'MIPStar.Connes.Tradeoff.Single13x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single14x8.closed : Single.Result Single14x8.game 14 8 529
+'MIPStar.Connes.Tradeoff.Single14x8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single17x12.closed : Single.Result Single17x12.game 17 12 492
+'MIPStar.Connes.Tradeoff.Single17x12.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+SingleWing.closed : SingleRect.Result SingleWing.game 13 16 796
+'MIPStar.Connes.Tradeoff.SingleWing.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+((3, 3, 58, 55), 9, 9, 6163, true)
+((10, 10, 16, 16), 100, 100, 11632, true)
+((11, 11, 16, 16), 121, 121, 14264, true)
+((13, 8, 16, 16), 104, 104, 12080, true)
+((14, 8, 16, 16), 112, 112, 13064, true)
+((17, 12, 16, 16), 204, 204, 24368, true)
+((13, 16, 16, 8), 208, 208, 12786, true)
+
+===== lake env lean -j1 -s 65536 CheckFrontier.lean =====
+'MIPStar.Connes.Phase3Gap.Fjord.gull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.wren' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.finch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.tern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.kite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.murre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.auk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.falcon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.heron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.pipit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.rook' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.saber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.trade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.foil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.knot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.bend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.cord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.reed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.flint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.pearl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.lark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.wing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.nest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.woven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.loom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.bay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.twill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.kestrel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.drake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.spur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.merlin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.cygnet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quayfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quaysix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quayseven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quayeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.quaynine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.dockeleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.docktwelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.dockfourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.docksixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.dockeighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.docktwentyfour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.dockthirtytwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.twine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.taper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.harp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.binaryBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.binaryNarrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.skiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.sloop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plumGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.irisRoute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.iris' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.nacre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.hex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.sept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.oct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.braidfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.braidsix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.braidseven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.braidnine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.pine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.elm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.oak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.aspen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.ash' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.maple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.cedar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.fir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.spruce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainBraid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainSaber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fjord.plainRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Half.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Foil.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Knot.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Bend.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Cord.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Reed.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Flint.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Pearl.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Star.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Lark.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Quill.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Gull.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Wren.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Finch.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Tern.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Kite.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Plover.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Murre.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Auk.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Falcon.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Heron.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Pipit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Rook.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Kestrel.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Merlin.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Cygnet.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Skiff.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Small.Sloop.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Four.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Five.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Hex.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Sept.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Oct.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Woven.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Loom.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Bay.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Jet.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Spur.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Drake.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.QuayFive.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.QuaySix.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.QuaySeven.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.QuayEight.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.QuayNine.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockEleven.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockTwelve.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockFourteen.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockSixteen.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockEighteen.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockTwentyFour.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.DockThirtyTwo.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Twill.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.BraidFive.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.BraidSix.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.BraidSeven.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.BraidNine.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Pine.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Elm.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Oak.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Aspen.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Ash.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Maple.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Cedar.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Fir.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Gap.Spruce.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Wing.Nest.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.Connes.Phase3Wing.PlumGrid.unit_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+MIPStar.Connes.Phase3Gap.Fjord.gull : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Gull.small 50 49 303
+MIPStar.Connes.Phase3Gap.Fjord.wren : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Wren.small 50 48 303
+MIPStar.Connes.Phase3Gap.Fjord.finch : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Finch.small 50 47 303
+MIPStar.Connes.Phase3Gap.Fjord.tern : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Tern.small 50 46 303
+MIPStar.Connes.Phase3Gap.Fjord.kite : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Kite.small 49 49 305
+MIPStar.Connes.Phase3Gap.Fjord.plover : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Plover.small 49 48 305
+MIPStar.Connes.Phase3Gap.Fjord.murre : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Murre.small 50 45 305
+MIPStar.Connes.Phase3Gap.Fjord.auk : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Auk.small 48 48 305
+MIPStar.Connes.Phase3Gap.Fjord.falcon : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Falcon.small 47 46 308
+MIPStar.Connes.Phase3Gap.Fjord.heron : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Heron.small 46 45 309
+MIPStar.Connes.Phase3Gap.Fjord.pipit : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Pipit.small 45 45 308
+MIPStar.Connes.Phase3Gap.Fjord.rook : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Rook.small 45 44 308
+MIPStar.Connes.Phase3Gap.Fjord.paper : MIPStar.Connes.Duo.Result MIPStar.Connes.Double.First.small 61 58 302
+MIPStar.Connes.Phase3Gap.Fjord.balanced : MIPStar.Connes.Duo.Result MIPStar.Connes.Shard.Borrow.small 58 58 338
+MIPStar.Connes.Phase3Gap.Fjord.saber : MIPStar.Connes.Duo.Result MIPStar.Connes.Shard.SaberCase.small 58 55 346
+MIPStar.Connes.Phase3Gap.Fjord.trade : MIPStar.Connes.Duo.Result MIPStar.Connes.Tradeoff.Shard55.small 58 55 346
+MIPStar.Connes.Phase3Gap.Fjord.half : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Half.small 57 55 346
+MIPStar.Connes.Phase3Gap.Fjord.foil : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Foil.small 57 53 347
+MIPStar.Connes.Phase3Gap.Fjord.knot : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Knot.small 56 56 338
+MIPStar.Connes.Phase3Gap.Fjord.bend : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Bend.small 52 55 346
+MIPStar.Connes.Phase3Gap.Fjord.cord : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Cord.small 54 55 339
+MIPStar.Connes.Phase3Gap.Fjord.reed : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Reed.small 54 53 339
+MIPStar.Connes.Phase3Gap.Fjord.flint : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Flint.small 51 53 339
+MIPStar.Connes.Phase3Gap.Fjord.pearl : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Pearl.small 50 53 347
+MIPStar.Connes.Phase3Gap.Fjord.star : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Star.small 52 52 339
+MIPStar.Connes.Phase3Gap.Fjord.lark : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Lark.small 50 51 303
+MIPStar.Connes.Phase3Gap.Fjord.quill : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Quill.small 50 50 303
+MIPStar.Connes.Phase3Gap.Fjord.ten : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single10.game 10 10
+  317
+MIPStar.Connes.Phase3Gap.Fjord.eleven : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single11.game 11
+  11 294
+MIPStar.Connes.Phase3Gap.Fjord.thirteen : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single13x8.game
+  13 8 317
+MIPStar.Connes.Phase3Gap.Fjord.fourteen : MIPStar.Connes.Tradeoff.Single.Result MIPStar.Connes.Tradeoff.Single14x8.game
+  14 8 294
+MIPStar.Connes.Phase3Gap.Fjord.seventeen : MIPStar.Connes.Tradeoff.Single.Result
+  MIPStar.Connes.Tradeoff.Single17x12.game 17 12 290
+MIPStar.Connes.Phase3Gap.Fjord.wing : MIPStar.Connes.Tradeoff.SingleRect.Result MIPStar.Connes.Tradeoff.SingleWing.game
+  13 16 355
+MIPStar.Connes.Phase3Gap.Fjord.rectangle : MIPStar.Connes.Phase3Wing.RectResult MIPStar.Connes.BlockWing.Span.smaller
+  342
+MIPStar.Connes.Phase3Gap.Fjord.nest : MIPStar.Connes.Phase3Wing.Nest.Result MIPStar.Connes.Phase3Wing.Nest.game 370
+MIPStar.Connes.Phase3Gap.Fjord.five : MIPStar.Connes.Phase3Gap.Five.Result MIPStar.Connes.Phase3Gap.Five.small 339
+MIPStar.Connes.Phase3Gap.Fjord.four : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Four.small 4 4 46
+  46 330
+MIPStar.Connes.Phase3Gap.Fjord.woven : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Woven.small 4 4
+  43 43 330
+MIPStar.Connes.Phase3Gap.Fjord.loom : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Loom.small 4 4 43
+  41 340
+MIPStar.Connes.Phase3Gap.Fjord.bay : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Bay.small 4 4 41 41
+  342
+MIPStar.Connes.Phase3Gap.Fjord.twill : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Twill.small 10 10
+  15 15 327
+MIPStar.Connes.Phase3Gap.Fjord.kestrel : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Kestrel.small 44 44 310
+MIPStar.Connes.Phase3Gap.Fjord.jet : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Jet.small 4 4 40 40
+  344
+MIPStar.Connes.Phase3Gap.Fjord.drake : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Drake.small 4 4
+  40 39 344
+MIPStar.Connes.Phase3Gap.Fjord.spur : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Spur.small 4 4 39
+  39 344
+MIPStar.Connes.Phase3Gap.Fjord.merlin : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Merlin.small 44 43 310
+MIPStar.Connes.Phase3Gap.Fjord.cygnet : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Cygnet.small 43 43 335
+MIPStar.Connes.Phase3Gap.Fjord.quayfive : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.QuayFive.small
+  5 5 31 31 345
+MIPStar.Connes.Phase3Gap.Fjord.quaysix : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.QuaySix.small 6
+  6 28 28 346
+MIPStar.Connes.Phase3Gap.Fjord.quayseven : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.QuaySeven.small 7 7 25 25 346
+MIPStar.Connes.Phase3Gap.Fjord.quayeight : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.QuayEight.small 8 8 23 23 346
+MIPStar.Connes.Phase3Gap.Fjord.quaynine : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.QuayNine.small
+  9 9 22 22 347
+MIPStar.Connes.Phase3Gap.Fjord.dockeleven : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockEleven.small 11 11 14 14 329
+MIPStar.Connes.Phase3Gap.Fjord.docktwelve : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockTwelve.small 12 12 13 13 330
+MIPStar.Connes.Phase3Gap.Fjord.dockfourteen : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockFourteen.small 14 14 12 12 330
+MIPStar.Connes.Phase3Gap.Fjord.docksixteen : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockSixteen.small 16 16 11 11 330
+MIPStar.Connes.Phase3Gap.Fjord.dockeighteen : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockEighteen.small 18 18 10 10 331
+MIPStar.Connes.Phase3Gap.Fjord.docktwentyfour : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockTwentyFour.small 24 24 9 9 332
+MIPStar.Connes.Phase3Gap.Fjord.dockthirtytwo : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.DockThirtyTwo.small 32 32 8 8 332
+MIPStar.Connes.Phase3Gap.Fjord.twine : MIPStar.Connes.Phase3Wing.Lace.Result MIPStar.Connes.Twine.Short.game 99 266 965
+  339
+MIPStar.Connes.Phase3Gap.Fjord.taper : MIPStar.Connes.Phase3Wing.Lace.Result MIPStar.Connes.Taper.Line.game 98 263 954
+  342
+MIPStar.Connes.Phase3Gap.Fjord.harp : MIPStar.Connes.Phase3Wing.Harp.Result MIPStar.Connes.Phase3Wing.Harp.game 98 60
+  262 950 342
+MIPStar.Connes.Phase3Gap.Fjord.binaryBalanced : MIPStar.Connes.Phase3Gap.Binary.Result
+  MIPStar.Connes.Phase3Wing.Loom.balanced 110 110 349
+MIPStar.Connes.Phase3Gap.Fjord.binaryNarrow : MIPStar.Connes.Phase3Gap.Binary.Result MIPStar.Connes.Phase3Wing.Loom.thin
+  61 159 349
+MIPStar.Connes.Phase3Gap.Fjord.skiff : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Skiff.small 42 43 423
+MIPStar.Connes.Phase3Gap.Fjord.sloop : MIPStar.Connes.Duo.Result MIPStar.Connes.Phase3Small.Sloop.small 42 43 339
+MIPStar.Connes.Phase3Gap.Fjord.plum : MIPStar.Connes.Phase3Wing.Plum.Result MIPStar.Connes.Phase3Wing.Plum.smaller 342
+MIPStar.Connes.Phase3Gap.Fjord.plumGrid : MIPStar.Connes.Phase3Wing.PlumGrid.Result
+  MIPStar.Connes.Phase3Wing.PlumGrid.game 370
+MIPStar.Connes.Phase3Gap.Fjord.irisRoute : MIPStar.Connes.Tradeoff.SingleRect.Result
+  MIPStar.Connes.Phase3Wing.IrisRoute.game 13 15 355
+MIPStar.Connes.Phase3Gap.Fjord.iris : MIPStar.Connes.Phase3Wing.Iris.Result MIPStar.Connes.Phase3Wing.Iris.smaller 342
+MIPStar.Connes.Phase3Gap.Fjord.nacre : MIPStar.Connes.Phase3Wing.Harp.Result MIPStar.Connes.Phase3Wing.Nacre.game 97 60
+  260 943 342
+MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced : MIPStar.Connes.Phase3Gap.FlintBinary.Result
+  MIPStar.Connes.Phase3Wing.Silica.balanced 108 109 349
+MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow : MIPStar.Connes.Phase3Gap.FlintBinary.Result
+  MIPStar.Connes.Phase3Wing.Silica.thin 60 157 349
+MIPStar.Connes.Phase3Gap.Fjord.hex : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Hex.small 6 6 31 31
+  331
+MIPStar.Connes.Phase3Gap.Fjord.sept : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Sept.small 7 7 28
+  28 332
+MIPStar.Connes.Phase3Gap.Fjord.oct : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Oct.small 8 8 25 25
+  332
+MIPStar.Connes.Phase3Gap.Fjord.braidfive : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.BraidFive.small 5 5 40 40 308
+MIPStar.Connes.Phase3Gap.Fjord.braidsix : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.BraidSix.small
+  6 6 31 31 309
+MIPStar.Connes.Phase3Gap.Fjord.braidseven : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.BraidSeven.small 7 7 28 28 309
+MIPStar.Connes.Phase3Gap.Fjord.braidnine : MIPStar.Connes.Phase3Gap.Bundle.Result
+  MIPStar.Connes.Phase3Gap.BraidNine.small 9 9 25 25 310
+MIPStar.Connes.Phase3Gap.Fjord.pine : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Pine.small 14 14
+  13 13 295
+MIPStar.Connes.Phase3Gap.Fjord.elm : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Elm.small 20 20 10
+  10 319
+MIPStar.Connes.Phase3Gap.Fjord.oak : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Oak.small 40 40 7 7
+  321
+MIPStar.Connes.Phase3Gap.Fjord.aspen : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Aspen.small 22 22
+  10 10 296
+MIPStar.Connes.Phase3Gap.Fjord.ash : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Ash.small 42 41 7 7
+  298
+MIPStar.Connes.Phase3Gap.Fjord.maple : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Maple.small 23 16
+  13 13 291
+MIPStar.Connes.Phase3Gap.Fjord.cedar : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Cedar.small 34 23
+  10 10 292
+MIPStar.Connes.Phase3Gap.Fjord.fir : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Fir.small 67 45 7 7
+  294
+MIPStar.Connes.Phase3Gap.Fjord.spruce : MIPStar.Connes.Phase3Gap.Bundle.Result MIPStar.Connes.Phase3Gap.Spruce.small 18
+  11 13 13 295
+MIPStar.Connes.Phase3Gap.Fjord.plainFold : MIPStar.Connes.Phase3Weft.Result MIPStar.Connes.Fold65.table.game 65 45 238
+  272
+MIPStar.Connes.Phase3Gap.Fjord.plainBraid : MIPStar.Connes.Phase3Weft.Result MIPStar.Connes.Braid.Frame.table.game 51 31
+  165 276
+MIPStar.Connes.Phase3Gap.Fjord.plainSaber : MIPStar.Connes.Phase3Weft.Result MIPStar.Connes.Saber.table.game 50 29 158
+  299
+MIPStar.Connes.Phase3Gap.Fjord.plainEqual : MIPStar.Connes.Phase3Weft.Result MIPStar.Connes.Weft.Equal.board.game 41 41
+  164 278
+MIPStar.Connes.Phase3Gap.Fjord.plainLeft : MIPStar.Connes.Phase3Weft.Result
+  MIPStar.Connes.Tradeoff.Saber39x40.board.game 39 40 157 301
+MIPStar.Connes.Phase3Gap.Fjord.plainRight : MIPStar.Connes.Phase3Weft.Result MIPStar.Connes.Saber.Balance.board.game 40
+  39 157 301
+MIPStar.Connes.Phase3Small.Half.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Half.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Foil.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Foil.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Knot.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Knot.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Bend.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Bend.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Cord.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Cord.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Reed.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Reed.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Flint.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Flint.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Pearl.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Pearl.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Star.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Star.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Lark.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Lark.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Quill.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Quill.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Gull.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Gull.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Wren.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Wren.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Finch.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Finch.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Tern.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Tern.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Kite.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Kite.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Plover.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Plover.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Murre.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Murre.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Auk.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Auk.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Falcon.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Falcon.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Heron.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Heron.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Pipit.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Pipit.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Rook.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Rook.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Kestrel.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Kestrel.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Merlin.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Merlin.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Cygnet.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Cygnet.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Skiff.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Skiff.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Small.Sloop.uniform : ∀ (x y : MIPStar.Connes.Square.J),
+  MIPStar.Connes.Phase3Small.Sloop.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Four.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Four.Q),
+  MIPStar.Connes.Phase3Gap.Four.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Five.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Five.Q),
+  MIPStar.Connes.Phase3Gap.Five.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Hex.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Hex.Q),
+  MIPStar.Connes.Phase3Gap.Hex.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Sept.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Sept.Q),
+  MIPStar.Connes.Phase3Gap.Sept.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Oct.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Oct.Q),
+  MIPStar.Connes.Phase3Gap.Oct.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Woven.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Woven.Q),
+  MIPStar.Connes.Phase3Gap.Woven.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Loom.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.Woven.Q),
+  MIPStar.Connes.Phase3Gap.Loom.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Bay.unit_weights : ∀ (x y : Fin 4), MIPStar.Connes.Phase3Gap.Bay.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Jet.unit_weights : ∀ (x y : Fin 4), MIPStar.Connes.Phase3Gap.Jet.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Spur.unit_weights : ∀ (x y : Fin 4), MIPStar.Connes.Phase3Gap.Spur.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Drake.unit_weights : ∀ (x y : Fin 4), MIPStar.Connes.Phase3Gap.Drake.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.QuayFive.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.QuayFive.Q),
+  MIPStar.Connes.Phase3Gap.QuayFive.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.QuaySix.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.QuaySix.Q),
+  MIPStar.Connes.Phase3Gap.QuaySix.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.QuaySeven.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.QuaySeven.Q),
+  MIPStar.Connes.Phase3Gap.QuaySeven.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.QuayEight.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.QuayEight.Q),
+  MIPStar.Connes.Phase3Gap.QuayEight.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.QuayNine.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.QuayNine.Q),
+  MIPStar.Connes.Phase3Gap.QuayNine.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockEleven.unit_weights : ∀ (x y : Fin 11),
+  MIPStar.Connes.Phase3Gap.DockEleven.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockTwelve.unit_weights : ∀ (x y : Fin 12),
+  MIPStar.Connes.Phase3Gap.DockTwelve.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockFourteen.unit_weights : ∀ (x y : Fin 14),
+  MIPStar.Connes.Phase3Gap.DockFourteen.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockSixteen.unit_weights : ∀ (x y : Fin 16),
+  MIPStar.Connes.Phase3Gap.DockSixteen.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockEighteen.unit_weights : ∀ (x y : Fin 18),
+  MIPStar.Connes.Phase3Gap.DockEighteen.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockTwentyFour.unit_weights : ∀ (x y : Fin 24),
+  MIPStar.Connes.Phase3Gap.DockTwentyFour.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.DockThirtyTwo.unit_weights : ∀ (x y : Fin 32),
+  MIPStar.Connes.Phase3Gap.DockThirtyTwo.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Twill.unit_weights : ∀ (x y : Fin 10), MIPStar.Connes.Phase3Gap.Twill.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.BraidFive.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.BraidFive.Q),
+  MIPStar.Connes.Phase3Gap.BraidFive.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.BraidSix.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.BraidSix.Q),
+  MIPStar.Connes.Phase3Gap.BraidSix.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.BraidSeven.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.BraidSeven.Q),
+  MIPStar.Connes.Phase3Gap.BraidSeven.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.BraidNine.unit_weights : ∀ (x y : MIPStar.Connes.Phase3Gap.BraidNine.Q),
+  MIPStar.Connes.Phase3Gap.BraidNine.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Pine.unit_weights : ∀ (x y : Fin 14), MIPStar.Connes.Phase3Gap.Pine.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Elm.unit_weights : ∀ (x y : Fin 20), MIPStar.Connes.Phase3Gap.Elm.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Oak.unit_weights : ∀ (x y : Fin 40), MIPStar.Connes.Phase3Gap.Oak.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Aspen.unit_weights : ∀ (x y : Fin 22), MIPStar.Connes.Phase3Gap.Aspen.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Ash.unit_weights : ∀ (x : Fin 42) (y : Fin 41),
+  MIPStar.Connes.Phase3Gap.Ash.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Maple.unit_weights : ∀ (x : Fin 23) (y : Fin 16),
+  MIPStar.Connes.Phase3Gap.Maple.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Cedar.unit_weights : ∀ (x : Fin 34) (y : Fin 23),
+  MIPStar.Connes.Phase3Gap.Cedar.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Fir.unit_weights : ∀ (x : Fin 67) (y : Fin 45),
+  MIPStar.Connes.Phase3Gap.Fir.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Gap.Spruce.unit_weights : ∀ (x : Fin 18) (y : Fin 11),
+  MIPStar.Connes.Phase3Gap.Spruce.small.toGame.w x y = 1
+MIPStar.Connes.Phase3Wing.Nest.unit_weights : ∀ (i j : MIPStar.Connes.Square.I),
+  MIPStar.Connes.Phase3Wing.Nest.game.toGame.w i j = 1
+MIPStar.Connes.Phase3Wing.PlumGrid.unit_weights : ∀ (i j : MIPStar.Connes.Square.I),
+  MIPStar.Connes.Phase3Wing.PlumGrid.game.toGame.w i j = 1
+def MIPStar.Connes.Duo.Result : MIPStar.CGame → ℕ → ℕ → ℕ → Prop :=
+fun A x y p =>
+  A.IsValid ∧
+    A.nX = 3 ∧
+      A.nY = 3 ∧
+        A.nA = x ∧
+          A.nB = y ∧
+            A.weights.length = 9 ∧
+              A.coValue = 1 ∧
+                A.qValue ≤ 1 - (1 / 2) ^ p ∧
+                  A.qValue < 1 ∧ ∀ (D : MIPStar.CGame), D.coValue = 1 → D.qValue < 1 → A.nX ≤ D.nX ∧ A.nY ≤ D.nY
+structure MIPStar.Connes.Phase3Gap.Five.Result (a : MIPStar.CGame) (b : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Gap.Five.Result.valid : a.IsValid
+  MIPStar.Connes.Phase3Gap.Five.Result.nX : a.nX = 5
+  MIPStar.Connes.Phase3Gap.Five.Result.nY : a.nY = 5
+  MIPStar.Connes.Phase3Gap.Five.Result.nA : a.nA = 34
+  MIPStar.Connes.Phase3Gap.Five.Result.nB : a.nB = 34
+  MIPStar.Connes.Phase3Gap.Five.Result.weights : a.weights.length = 25
+  MIPStar.Connes.Phase3Gap.Five.Result.co : a.coValue = 1
+  MIPStar.Connes.Phase3Gap.Five.Result.q : a.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Phase3Gap.Five.Result.strict : a.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Gap.Five.Result.mk {a : MIPStar.CGame} {b : ℕ} (valid : a.IsValid) (nX : a.nX = 5)
+    (nY : a.nY = 5) (nA : a.nA = 34) (nB : a.nB = 34) (weights : a.weights.length = 25) (co : a.coValue = 1)
+    (q : a.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : a.qValue < 1) : MIPStar.Connes.Phase3Gap.Five.Result a b
+structure MIPStar.Connes.Phase3Gap.Bundle.Result (u : MIPStar.CGame) (q r l t i : ℕ) : Prop
+number of parameters: 6
+fields:
+  MIPStar.Connes.Phase3Gap.Bundle.Result.valid : u.IsValid
+  MIPStar.Connes.Phase3Gap.Bundle.Result.nX : u.nX = q
+  MIPStar.Connes.Phase3Gap.Bundle.Result.nY : u.nY = r
+  MIPStar.Connes.Phase3Gap.Bundle.Result.nA : u.nA = l
+  MIPStar.Connes.Phase3Gap.Bundle.Result.nB : u.nB = t
+  MIPStar.Connes.Phase3Gap.Bundle.Result.weights : u.weights.length = q * r
+  MIPStar.Connes.Phase3Gap.Bundle.Result.co : u.coValue = 1
+  MIPStar.Connes.Phase3Gap.Bundle.Result.finite : u.qValue ≤ 1 - MIPStar.Connes.Crown.tiny i
+  MIPStar.Connes.Phase3Gap.Bundle.Result.strict : u.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Gap.Bundle.Result.mk {u : MIPStar.CGame} {q r l t i : ℕ} (valid : u.IsValid) (nX : u.nX = q)
+    (nY : u.nY = r) (nA : u.nA = l) (nB : u.nB = t) (weights : u.weights.length = q * r) (co : u.coValue = 1)
+    (finite : u.qValue ≤ 1 - MIPStar.Connes.Crown.tiny i) (strict : u.qValue < 1) :
+    MIPStar.Connes.Phase3Gap.Bundle.Result u q r l t i
+structure MIPStar.Connes.Tradeoff.Single.Result (G : MIPStar.CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.Single.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.Single.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.Single.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.Single.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.Single.Result.nB : G.nB = 16
+  MIPStar.Connes.Tradeoff.Single.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.Single.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.Single.Result.q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Tradeoff.Single.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.Single.Result.mk {G : MIPStar.CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 16) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : G.qValue < 1) :
+    MIPStar.Connes.Tradeoff.Single.Result G QA QB b
+structure MIPStar.Connes.Tradeoff.SingleRect.Result (G : MIPStar.CGame) (QA QB b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.valid : G.IsValid
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nX : G.nX = QA
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nY : G.nY = QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nA : G.nA = 16
+  MIPStar.Connes.Tradeoff.SingleRect.Result.nB : G.nB = 8
+  MIPStar.Connes.Tradeoff.SingleRect.Result.weights : G.weights.length = QA * QB
+  MIPStar.Connes.Tradeoff.SingleRect.Result.co : G.coValue = 1
+  MIPStar.Connes.Tradeoff.SingleRect.Result.q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Tradeoff.SingleRect.Result.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Tradeoff.SingleRect.Result.mk {G : MIPStar.CGame} {QA QB b : ℕ} (valid : G.IsValid) (nX : G.nX = QA)
+    (nY : G.nY = QB) (nA : G.nA = 16) (nB : G.nB = 8) (weights : G.weights.length = QA * QB) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : G.qValue < 1) :
+    MIPStar.Connes.Tradeoff.SingleRect.Result G QA QB b
+structure MIPStar.Connes.Phase3Weft.Result (g : MIPStar.CGame) (x y weights p : ℕ) : Prop
+number of parameters: 5
+fields:
+  MIPStar.Connes.Phase3Weft.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Weft.Result.nX : g.nX = x
+  MIPStar.Connes.Phase3Weft.Result.nY : g.nY = y
+  MIPStar.Connes.Phase3Weft.Result.nA : g.nA = 4
+  MIPStar.Connes.Phase3Weft.Result.nB : g.nB = 4
+  MIPStar.Connes.Phase3Weft.Result.weights : g.weights.length = weights
+  MIPStar.Connes.Phase3Weft.Result.unitWeights : ∀ e ∈ g.weights, e.2.2 = 1
+  MIPStar.Connes.Phase3Weft.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Weft.Result.q : g.qValue ≤ 1 - (1 / 2) ^ p
+  MIPStar.Connes.Phase3Weft.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Weft.Result.mk {g : MIPStar.CGame} {x y weights p : ℕ} (valid : g.IsValid) (nX : g.nX = x)
+    (nY : g.nY = y) (nA : g.nA = 4) (nB : g.nB = 4) :
+    g.weights.length = weights →
+      ∀ (unitWeights : ∀ e ∈ g.weights, e.2.2 = 1) (co : g.coValue = 1) (q : g.qValue ≤ 1 - (1 / 2) ^ p)
+        (strict : g.qValue < 1), MIPStar.Connes.Phase3Weft.Result g x y weights p
+structure MIPStar.Connes.Phase3Wing.RectResult (G : MIPStar.CGame) (p : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Wing.RectResult.valid : G.IsValid
+  MIPStar.Connes.Phase3Wing.RectResult.nX : G.nX = 49
+  MIPStar.Connes.Phase3Wing.RectResult.nY : G.nY = 61
+  MIPStar.Connes.Phase3Wing.RectResult.nA : G.nA = 4
+  MIPStar.Connes.Phase3Wing.RectResult.nB : G.nB = 2
+  MIPStar.Connes.Phase3Wing.RectResult.weights : G.weights.length = 185
+  MIPStar.Connes.Phase3Wing.RectResult.co : G.coValue = 1
+  MIPStar.Connes.Phase3Wing.RectResult.q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p
+  MIPStar.Connes.Phase3Wing.RectResult.strict : G.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.RectResult.mk {G : MIPStar.CGame} {p : ℕ} (valid : G.IsValid) (nX : G.nX = 49)
+    (nY : G.nY = 61) (nA : G.nA = 4) (nB : G.nB = 2) (weights : G.weights.length = 185) (co : G.coValue = 1)
+    (q : G.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p) (strict : G.qValue < 1) : MIPStar.Connes.Phase3Wing.RectResult G p
+structure MIPStar.Connes.Phase3Wing.Plum.Result (g : MIPStar.CGame) (b : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Wing.Plum.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.Plum.Result.nX : g.nX = 49
+  MIPStar.Connes.Phase3Wing.Plum.Result.nY : g.nY = 60
+  MIPStar.Connes.Phase3Wing.Plum.Result.nA : g.nA = 4
+  MIPStar.Connes.Phase3Wing.Plum.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Wing.Plum.Result.weights : g.weights.length = 183
+  MIPStar.Connes.Phase3Wing.Plum.Result.unit : ∀ v ∈ g.weights, v.2.2 = 1
+  MIPStar.Connes.Phase3Wing.Plum.Result.wins : g.wins.length = 942
+  MIPStar.Connes.Phase3Wing.Plum.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.Plum.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Phase3Wing.Plum.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.Plum.Result.mk {g : MIPStar.CGame} {b : ℕ} (valid : g.IsValid) (nX : g.nX = 49)
+    (nY : g.nY = 60) (nA : g.nA = 4) (nB : g.nB = 2) (weights : g.weights.length = 183)
+    (unit : ∀ v ∈ g.weights, v.2.2 = 1) (wins : g.wins.length = 942) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.Plum.Result g b
+structure MIPStar.Connes.Phase3Wing.PlumGrid.Result (g : MIPStar.CGame) (p : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.nX : g.nX = 4
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.nY : g.nY = 4
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.nA : g.nA = 54
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.nB : g.nB = 31
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.weights : g.weights.length = 16
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.PlumGrid.Result.mk {g : MIPStar.CGame} {p : ℕ} (valid : g.IsValid) (nX : g.nX = 4)
+    (nY : g.nY = 4) (nA : g.nA = 54) (nB : g.nB = 31) (weights : g.weights.length = 16) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.PlumGrid.Result g p
+structure MIPStar.Connes.Phase3Wing.Iris.Result (g : MIPStar.CGame) (b : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Wing.Iris.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.Iris.Result.nX : g.nX = 49
+  MIPStar.Connes.Phase3Wing.Iris.Result.nY : g.nY = 60
+  MIPStar.Connes.Phase3Wing.Iris.Result.nA : g.nA = 4
+  MIPStar.Connes.Phase3Wing.Iris.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Wing.Iris.Result.weights : g.weights.length = 184
+  MIPStar.Connes.Phase3Wing.Iris.Result.unit : ∀ v ∈ g.weights, v.2.2 = 1
+  MIPStar.Connes.Phase3Wing.Iris.Result.wins : g.wins.length = 948
+  MIPStar.Connes.Phase3Wing.Iris.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.Iris.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Phase3Wing.Iris.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.Iris.Result.mk {g : MIPStar.CGame} {b : ℕ} (valid : g.IsValid) (nX : g.nX = 49)
+    (nY : g.nY = 60) (nA : g.nA = 4) (nB : g.nB = 2) (weights : g.weights.length = 184)
+    (unit : ∀ v ∈ g.weights, v.2.2 = 1) (wins : g.wins.length = 948) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny b) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.Iris.Result g b
+structure MIPStar.Connes.Phase3Wing.Harp.Result (g : MIPStar.CGame) (x y n w p : ℕ) : Prop
+number of parameters: 6
+fields:
+  MIPStar.Connes.Phase3Wing.Harp.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.Harp.Result.nX : g.nX = x
+  MIPStar.Connes.Phase3Wing.Harp.Result.nY : g.nY = y
+  MIPStar.Connes.Phase3Wing.Harp.Result.nA : g.nA = 3
+  MIPStar.Connes.Phase3Wing.Harp.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Wing.Harp.Result.weights : g.weights.length = n
+  MIPStar.Connes.Phase3Wing.Harp.Result.unit_weights : ∀ v ∈ g.weights, v.2.2 = 1
+  MIPStar.Connes.Phase3Wing.Harp.Result.wins : g.wins.length = w
+  MIPStar.Connes.Phase3Wing.Harp.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.Harp.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p
+  MIPStar.Connes.Phase3Wing.Harp.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.Harp.Result.mk {g : MIPStar.CGame} {x y n w p : ℕ} (valid : g.IsValid) (nX : g.nX = x)
+    (nY : g.nY = y) (nA : g.nA = 3) (nB : g.nB = 2) (weights : g.weights.length = n)
+    (unit_weights : ∀ v ∈ g.weights, v.2.2 = 1) (wins : g.wins.length = w) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.Harp.Result g x y n w p
+structure MIPStar.Connes.Phase3Wing.Lace.Result (g : MIPStar.CGame) (x n w p : ℕ) : Prop
+number of parameters: 5
+fields:
+  MIPStar.Connes.Phase3Wing.Lace.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.Lace.Result.nX : g.nX = x
+  MIPStar.Connes.Phase3Wing.Lace.Result.nY : g.nY = 61
+  MIPStar.Connes.Phase3Wing.Lace.Result.nA : g.nA = 3
+  MIPStar.Connes.Phase3Wing.Lace.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Wing.Lace.Result.weights : g.weights.length = n
+  MIPStar.Connes.Phase3Wing.Lace.Result.unit_weights : ∀ v ∈ g.weights, v.2.2 = 1
+  MIPStar.Connes.Phase3Wing.Lace.Result.wins : g.wins.length = w
+  MIPStar.Connes.Phase3Wing.Lace.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.Lace.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p
+  MIPStar.Connes.Phase3Wing.Lace.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.Lace.Result.mk {g : MIPStar.CGame} {x n w p : ℕ} (valid : g.IsValid) (nX : g.nX = x)
+    (nY : g.nY = 61) (nA : g.nA = 3) (nB : g.nB = 2) (weights : g.weights.length = n)
+    (unit_weights : ∀ v ∈ g.weights, v.2.2 = 1) (wins : g.wins.length = w) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.Lace.Result g x n w p
+structure MIPStar.Connes.Phase3Gap.FlintBinary.Result (g : MIPStar.CGame) (x y b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.nX : g.nX = x
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.nY : g.nY = y
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.nA : g.nA = 2
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.weights : g.weights.length = x * y
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.co : g.coValue = 3059 / 3222
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.finite : g.qValue ≤ g.coValue - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.strict : g.qValue < g.coValue
+constructor:
+  MIPStar.Connes.Phase3Gap.FlintBinary.Result.mk {g : MIPStar.CGame} {x y b : ℕ} (valid : g.IsValid) (nX : g.nX = x)
+    (nY : g.nY = y) (nA : g.nA = 2) (nB : g.nB = 2) (weights : g.weights.length = x * y) (co : g.coValue = 3059 / 3222)
+    (finite : g.qValue ≤ g.coValue - MIPStar.Connes.Crown.tiny b) (strict : g.qValue < g.coValue) :
+    MIPStar.Connes.Phase3Gap.FlintBinary.Result g x y b
+structure MIPStar.Connes.Phase3Gap.Binary.Result (g : MIPStar.CGame) (x y b : ℕ) : Prop
+number of parameters: 4
+fields:
+  MIPStar.Connes.Phase3Gap.Binary.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Gap.Binary.Result.nX : g.nX = x
+  MIPStar.Connes.Phase3Gap.Binary.Result.nY : g.nY = y
+  MIPStar.Connes.Phase3Gap.Binary.Result.nA : g.nA = 2
+  MIPStar.Connes.Phase3Gap.Binary.Result.nB : g.nB = 2
+  MIPStar.Connes.Phase3Gap.Binary.Result.weights : g.weights.length = x * y
+  MIPStar.Connes.Phase3Gap.Binary.Result.co : g.coValue = 3097 / 3262
+  MIPStar.Connes.Phase3Gap.Binary.Result.finite : g.qValue ≤ g.coValue - MIPStar.Connes.Crown.tiny b
+  MIPStar.Connes.Phase3Gap.Binary.Result.strict : g.qValue < g.coValue
+constructor:
+  MIPStar.Connes.Phase3Gap.Binary.Result.mk {g : MIPStar.CGame} {x y b : ℕ} (valid : g.IsValid) (nX : g.nX = x)
+    (nY : g.nY = y) (nA : g.nA = 2) (nB : g.nB = 2) (weights : g.weights.length = x * y) (co : g.coValue = 3097 / 3262)
+    (finite : g.qValue ≤ g.coValue - MIPStar.Connes.Crown.tiny b) (strict : g.qValue < g.coValue) :
+    MIPStar.Connes.Phase3Gap.Binary.Result g x y b
+structure MIPStar.Connes.Phase3Wing.Nest.Result (g : MIPStar.CGame) (p : ℕ) : Prop
+number of parameters: 2
+fields:
+  MIPStar.Connes.Phase3Wing.Nest.Result.valid : g.IsValid
+  MIPStar.Connes.Phase3Wing.Nest.Result.nX : g.nX = 4
+  MIPStar.Connes.Phase3Wing.Nest.Result.nY : g.nY = 4
+  MIPStar.Connes.Phase3Wing.Nest.Result.nA : g.nA = 55
+  MIPStar.Connes.Phase3Wing.Nest.Result.nB : g.nB = 32
+  MIPStar.Connes.Phase3Wing.Nest.Result.weights : g.weights.length = 16
+  MIPStar.Connes.Phase3Wing.Nest.Result.co : g.coValue = 1
+  MIPStar.Connes.Phase3Wing.Nest.Result.finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p
+  MIPStar.Connes.Phase3Wing.Nest.Result.strict : g.qValue < 1
+constructor:
+  MIPStar.Connes.Phase3Wing.Nest.Result.mk {g : MIPStar.CGame} {p : ℕ} (valid : g.IsValid) (nX : g.nX = 4)
+    (nY : g.nY = 4) (nA : g.nA = 55) (nB : g.nB = 32) (weights : g.weights.length = 16) (co : g.coValue = 1)
+    (finite : g.qValue ≤ 1 - MIPStar.Connes.Crown.tiny p) (strict : g.qValue < 1) :
+    MIPStar.Connes.Phase3Wing.Nest.Result g p
+Matched Half.txt, G partial 3 3 57 55, 9 weights and 6294 wins.
+Matched Foil.txt, G Foil 3 3 57 53, 9 weights and 6504 wins.
+Matched Knot.txt, G Knot 3 3 56 56, 9 weights and 6462 wins.
+Matched Bend.txt, G Bend 3 3 52 55, 9 weights and 6505 wins.
+Matched Cord.txt, G Cord 3 3 54 55, 9 weights and 6574 wins.
+Matched Reed.txt, G Reed 3 3 54 53, 9 weights and 6343 wins.
+Matched Flint.txt, G Flint 3 3 51 53, 9 weights and 6283 wins.
+Matched Pearl.txt, G Pearl 3 3 50 53, 9 weights and 6068 wins.
+Matched Star.txt, G Star 3 3 52 52, 9 weights and 6484 wins.
+Matched Lark.txt, G Lark 3 3 50 51, 9 weights and 6111 wins.
+Matched Quill.txt, G Quill 3 3 50 50, 9 weights and 6163 wins.
+Matched Gull.txt, G Gull 3 3 50 49, 9 weights and 6069 wins.
+Matched Wren.txt, G Wren 3 3 50 48, 9 weights and 5952 wins.
+Matched Finch.txt, G Finch 3 3 50 47, 9 weights and 5789 wins.
+Matched Tern.txt, G Tern 3 3 50 46, 9 weights and 5675 wins.
+Matched Kite.txt, G Kite 3 3 49 49, 9 weights and 5852 wins.
+Matched Plover.txt, G Plover 3 3 49 48, 9 weights and 5695 wins.
+Matched Murre.txt, G Murre 3 3 50 45, 9 weights and 5588 wins.
+Matched Auk.txt, G Auk 3 3 48 48, 9 weights and 5586 wins.
+Matched Falcon.txt, G Falcon 3 3 47 46, 9 weights and 5324 wins.
+Matched Heron.txt, G Heron 3 3 46 45, 9 weights and 5132 wins.
+Matched Pipit.txt, G Pipit 3 3 45 45, 9 weights and 5002 wins.
+Matched Rook.txt, G Rook 3 3 45 44, 9 weights and 4884 wins.
+Matched Kestrel.txt, G Kestrel 3 3 44 44, 9 weights and 4764 wins.
+Matched Merlin.txt, G Merlin 3 3 44 43, 9 weights and 4661 wins.
+Matched Cygnet.txt, G Cygnet 3 3 43 43, 9 weights and 4572 wins.
+Matched Skiff.txt, G Skiff 3 3 42 43, 9 weights and 4471 wins.
+Matched Sloop.txt, G Sloop 3 3 42 43, 9 weights and 4454 wins.
+Matched Four.txt, G Four 4 4 46 46, 16 weights and 7639 wins.
+Matched Five.txt, G Five 5 5 34 34, 25 weights and 8692 wins.
+Matched Hex.txt, G Hex 6 6 31 31, 36 weights and 11501 wins.
+Matched Sept.txt, G Sept 7 7 28 28, 49 weights and 13069 wins.
+Matched Oct.txt, G Oct 8 8 25 25, 64 weights and 14173 wins.
+Matched Woven.txt, G Woven 4 4 43 43, 16 weights and 6918 wins.
+Matched Loom.txt, G Loom 4 4 43 41, 16 weights and 6643 wins.
+Matched Bay.txt, G Bay 4 4 41 41, 16 weights and 6399 wins.
+Matched Jet.txt, G Jet 4 4 40 40, 16 weights and 6103 wins.
+Matched Spur.txt, G Spur 4 4 39 39, 16 weights and 5799 wins.
+Matched Drake.txt, G Drake 4 4 40 39, 16 weights and 5974 wins.
+Matched QuayFive.txt, G QuayFive 5 5 31 31, 25 weights and 7336 wins.
+Matched QuaySix.txt, G QuaySix 6 6 28 28, 36 weights and 9490 wins.
+Matched QuaySeven.txt, G QuaySeven 7 7 25 25, 49 weights and 10725 wins.
+Matched QuayEight.txt, G QuayEight 8 8 23 23, 64 weights and 12016 wins.
+Matched QuayNine.txt, G QuayNine 9 9 22 22, 81 weights and 14074 wins.
+Matched DockEleven.txt, G DockEleven 11 11 14 14, 121 weights and 10930 wins.
+Matched DockTwelve.txt, G DockTwelve 12 12 13 13, 144 weights and 11272 wins.
+Matched DockFourteen.txt, G DockFourteen 14 14 12 12, 196 weights and 13156 wins.
+Matched DockSixteen.txt, G DockSixteen 16 16 11 11, 256 weights and 14674 wins.
+Matched DockEighteen.txt, G DockEighteen 18 18 10 10, 324 weights and 15492 wins.
+Matched DockTwentyFour.txt, G DockTwentyFour 24 24 9 9, 576 weights and 23690 wins.
+Matched DockThirtyTwo.txt, G DockThirtyTwo 32 32 8 8, 1024 weights and 32392 wins.
+Matched Twill.txt, G Twill 10 10 15 15, 100 weights and 10213 wins.
+Matched BraidFive.txt, G BraidFive 5 5 40 40, 25 weights and 10147 wins.
+Matched BraidSix.txt, G BraidSix 6 6 31 31, 36 weights and 11378 wins.
+Matched BraidSeven.txt, G BraidSeven 7 7 28 28, 49 weights and 13089 wins.
+Matched BraidNine.txt, G BraidNine 9 9 25 25, 81 weights and 18314 wins.
+Matched Pine.txt, G Pine 14 14 13 13, 196 weights and 15338 wins.
+Matched Elm.txt, G Elm 20 20 10 10, 400 weights and 18832 wins.
+Matched Oak.txt, G Oak 40 40 7 7, 1600 weights and 38032 wins.
+Matched Aspen.txt, G Aspen 22 22 10 10, 484 weights and 23030 wins.
+Matched Ash.txt, G Ash 42 41 7 7, 1722 weights and 40965 wins.
+Matched Maple.txt, G Maple 23 16 13 13, 368 weights and 29397 wins.
+Matched Cedar.txt, G Cedar 34 23 10 10, 782 weights and 37374 wins.
+Matched Fir.txt, G Fir 67 45 7 7, 3015 weights and 72128 wins.
+Matched Spruce.txt, G Spruce 18 11 13 13, 198 weights and 15468 wins.
+Matched Nest.txt, G nest 4 4 55 32, 16 weights and 6493 wins.
+Matched PlumGrid.txt, G plumgrid 4 4 54 31, 16 weights and 6157 wins.
+Matched First.txt, G First 3 3 61 58, 9 weights and 6735 wins.
+Matched Borrow.txt, G Borrow 3 3 58 58, 9 weights and 6474 wins.
+Matched SaberCase.txt, G SaberCase 3 3 58 55, 9 weights and 6132 wins.
+Matched Shard55.txt, G Shard55 3 3 58 55, 9 weights and 6163 wins.
+Matched Single10.txt, G Single10 10 10 16 16, 100 weights and 11632 wins.
+Matched Single11.txt, G Single11 11 11 16 16, 121 weights and 14264 wins.
+Matched Single13x8.txt, G Single13x8 13 8 16 16, 104 weights and 12080 wins.
+Matched Single14x8.txt, G Single14x8 14 8 16 16, 112 weights and 13064 wins.
+Matched Single17x12.txt, G Single17x12 17 12 16 16, 204 weights and 24368 wins.
+Matched SingleWing.txt, G SingleWing 13 16 16 8, 208 weights and 12786 wins.
+Matched Span.txt, G Span 49 61 4 2, 185 weights and 954 wins.
+Matched Fold65.txt, G Fold65 65 45 4 4, 238 weights and 2264 wins.
+Matched Braid.txt, G Braid 51 31 4 4, 165 weights and 1504 wins.
+Matched Saber.txt, G Saber 50 29 4 4, 158 weights and 1440 wins.
+Matched Equal.txt, G Equal 41 41 4 4, 164 weights and 1488 wins.
+Matched SaberLeft.txt, G SaberLeft 39 40 4 4, 157 weights and 1424 wins.
+Matched SaberRight.txt, G SaberRight 40 39 4 4, 157 weights and 1424 wins.
+Matched IrisRoute.txt, G irisroute 13 15 16 8, 195 weights and 11956 wins.
+Matched Plum.txt, G plum 49 60 4 2, 183 weights and 942 wins.
+Matched Iris.txt, G iris 49 60 4 2, 184 weights and 948 wins.
+Matched Nacre.txt, G nacre 97 60 3 2, 260 weights and 943 wins.
+Matched SilicaBalanced.txt, G silicabalanced 108 109 2 2, 11772 weights and 35262 wins.
+Matched SilicaThin.txt, G silicathin 60 157 2 2, 9420 weights and 25854 wins.
+Matched Harp.txt, G harp 98 60 3 2, 262 weights and 950 wins.
+Matched Twine.txt, G twine 99 61 3 2, 266 weights and 965 wins.
+Matched Taper.txt, G taper 98 61 3 2, 263 weights and 954 wins.
+Matched LoomBalanced.txt, G loombalanced 110 110 2 2, 12100 weights and 36255 wins.
+Matched LoomThin.txt, G loomthin 61 159 2 2, 9699 weights and 26651 wins.
+
+===== lake env lean -j1 -s 65536 CheckLowerBd.lean =====
+LowerBd.three_needs_four : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)
+LowerBd.binary_needs_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nA ≤ 2 → 6 ≤ C.nX) ∧ (C.nB ≤ 2 → 6 ≤ C.nY)
+LowerBd.three_two_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 2 → 4 ≤ C.nX ∧ 6 ≤ C.nY
+LowerBd.small_answers_questions : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 3 → 4 ≤ C.nX ∧ 4 ≤ C.nY
+LowerBd.total_size : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → 144 ≤ C.nX * C.nY * C.nA * C.nB
+LowerBd.total_bits : ∀ (C : CGame),
+  C.coValue = 1 →
+    C.qValue < 1 → Real.logb 2 144 ≤ Real.logb 2 ↑C.nX + Real.logb 2 ↑C.nY + Real.logb 2 ↑C.nA + Real.logb 2 ↑C.nB
+LowerBd.fixed_bits : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 8 ≤ Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+'MIPStar.LowerBd.three_needs_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.binary_needs_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.three_two_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.small_answers_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== lake env lean -j1 -s 65536 CheckQuestions.lean =====
+MIPStar.GapFormal.questions31 : ∃ C,
+  C.nX = 2 ^ 31 ∧
+    C.nY = 2 ^ 31 ∧ (∀ (x : Fin C.nX) (y : Fin C.nY), C.toGame.w x y = 1) ∧ C.coValue = 1 ∧ C.qValue ≤ 495 / 1000
+'MIPStar.GapFormal.questions31' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== lake env lean -j1 -s 65536 CheckGapFormal.lean =====
+MIPStar.GapFormal.scale_price : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧ C.nA ≤ 2 ^ 1268503 ∧ C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612
+MIPStar.GapFormal.scale_price_bytes : ∃ C,
+  C.coValue = 1 ∧
+    C.qValue < 499978 / 1000000 ∧
+      C.qValue < 1 / 2 ∧
+        C.nX ≤ 2 ^ 2060303 ∧
+          C.nY ≤ 2 ^ 2060303 ∧
+            C.nA ≤ 2 ^ 1268503 ∧
+              C.nB ≤ 2 ^ 1268503 ∧ MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+@MIPStar.GapFormal.correlated_power : ∀ {X Y A B : Type} [inst : Fintype X] [inst_1 : Fintype Y] [inst_2 : Fintype A]
+  [inst_3 : Fintype B] [Nonempty A] [Nonempty B] (G : MIPStar.Game X Y A B) {ρ δ : ℝ} {h : ℕ},
+  MIPStar.GapFormal.Comparison G →
+    MIPStar.GapFormal.Correlation G ρ →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            G.qValue ≤ 1 - δ →
+              G.coValue = 1 →
+                0 < h →
+                  (G.pow (2 * h)).coValue = 1 ∧
+                    (G.pow (2 * h)).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+def MIPStar.GapFormal.messageBits : MIPStar.CGame → ℕ :=
+fun C => Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+def MIPStar.GapFormal.messageBytes : MIPStar.CGame → ℕ :=
+fun C => (Nat.clog 2 C.nX + 7) / 8 + (Nat.clog 2 C.nY + 7) / 8 + (Nat.clog 2 C.nA + 7) / 8 + (Nat.clog 2 C.nB + 7) / 8
+def MIPStar.GapFormal.Comparison : {X Y A B : Type} → MIPStar.Game X Y A B → Prop :=
+fun {X Y A B} G => ∃ C x f g, ∀ (x : X) (y : Y) (a : A) (b : B), G.V x y a b = Bool.true ↔ f x y a = g x y b
+def MIPStar.GapFormal.avg : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → (X → Y → ℝ) → ℝ :=
+fun {X Y A B} [Fintype X] [Fintype Y] G v => ∑ x, ∑ y, G.μ x y * v x y
+def MIPStar.GapFormal.Correlation : {X Y A B : Type} → [Fintype X] → [Fintype Y] → MIPStar.Game X Y A B → ℝ → Prop :=
+fun {X Y A B} [Fintype X] [Fintype Y] G ρ =>
+  ∀ (f : X → ℝ) (g : Y → ℝ),
+    (MIPStar.GapFormal.avg G fun x x_1 => f x) = 0 →
+      (MIPStar.GapFormal.avg G fun x y => g y) = 0 →
+        |MIPStar.GapFormal.avg G fun x y => f x * g y| ≤
+          ρ * √(MIPStar.GapFormal.avg G fun x x_1 => f x ^ 2) * √(MIPStar.GapFormal.avg G fun x y => g y ^ 2)
+def MIPStar.Game.pow.{u_1, u_2, u_3, u_4} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} → MIPStar.Game X Y A B → (n : ℕ) → MIPStar.Game (Fin n → X) (Fin n → Y) (Fin n → A) (Fin n → B) :=
+fun {X} {Y} {A} {B} G n =>
+  { w := fun x y => ∏ i, G.w (x i) (y i), w_nonneg := ⋯,
+    V := fun x y a b => Decidable.decide (∀ (i : Fin n), G.V (x i) (y i) (a i) (b i) = Bool.true) }
+MIPStar.GapFormal.scale_price_trials : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    have C := s.packet 4048 2060302 1268503;
+    (G.pow 4048).qValue ≤ 4992542905 / 9998852543 ∧
+      C.coValue = 1 ∧
+        C.qValue ≤ 4992542905 / 9998852543 + 4 * Real.exp (-(87 / 10)) ∧
+          C.qValue < 499978 / 1000000 ∧
+            C.qValue < 1 / 2 ∧
+              C.nX ≤ 2 ^ 2060303 ∧
+                C.nY ≤ 2 ^ 2060303 ∧
+                  C.nA ≤ 2 ^ 1268503 ∧
+                    C.nB ≤ 2 ^ 1268503 ∧
+                      MIPStar.GapFormal.messageBits C ≤ 6657612 ∧ MIPStar.GapFormal.messageBytes C ≤ 832202
+MIPStar.GapFormal.scale_price_flagged : ∃ X D x x_1 G c,
+  ∃ (s : MIPStar.GapFormal.ScalePrice.Slot G c c),
+    let C := s.packet 4048 2060302 1268503;
+    C.coValue = 1 ∧
+      C.qValue < 499978 / 1000000 ∧
+        C.qValue < 1 / 2 ∧
+          MIPStar.GapFormal.messageBits C ≤ 6657612 ∧
+            MIPStar.GapFormal.messageBytes C ≤ 832202 ∧
+              C.nX = C.nY ∧
+                C.nX ≤ 2 ^ 2060302 + 1 ∧
+                  C.nA = 2 ^ 1268503 ∧
+                    C.nB = 2 ^ 1268503 ∧
+                      ∃ E,
+                        E ((Fintype.equivFin (c.Packet 4048 2060302)) Option.none) = (Bool.true, fun x => Bool.false) ∧
+                          ∀ (x_2 : Fin 4048 → X),
+                            (E ((Fintype.equivFin (c.Packet 4048 2060302)) (c.send 2060302 x_2))).1 = Bool.true ↔
+                              2060302 < ∑ i, MIPStar.GapFormal.ScalePrice.widths.ask (c.kind (x_2 i))
+MIPStar.GapFormal.messageBits_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBits C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin x → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin y → Bool) ∧ Nonempty (Fin C.nA ↪ Fin a → Bool) ∧ Nonempty (Fin C.nB ↪ Fin b → Bool)
+MIPStar.GapFormal.messageBytes_le_iff : ∀ (C : MIPStar.CGame) (budget : ℕ),
+  MIPStar.GapFormal.messageBytes C ≤ budget ↔
+    ∃ x y a b,
+      x + y + a + b ≤ budget ∧
+        Nonempty (Fin C.nX ↪ Fin (8 * x) → Bool) ∧
+          Nonempty (Fin C.nY ↪ Fin (8 * y) → Bool) ∧
+            Nonempty (Fin C.nA ↪ Fin (8 * a) → Bool) ∧ Nonempty (Fin C.nB ↪ Fin (8 * b) → Bool)
+@MIPStar.GapFormal.correlated_product : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type}
+  [inst : (i : Fin (2 * h)) → Fintype (X i)] [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)]
+  [inst_2 : (i : Fin (2 * h)) → Fintype (A i)] [inst_3 : (i : Fin (2 * h)) → Fintype (B i)]
+  [∀ (i : Fin (2 * h)), Nonempty (A i)] [∀ (i : Fin (2 * h)), Nonempty (B i)]
+  (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {ρ δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Correlation (G i) ρ) →
+      0 ≤ ρ →
+        ρ < 1 →
+          0 ≤ δ →
+            (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+              (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+                0 < h →
+                  (MIPStar.GapFormal.Independent.game G).coValue = 1 ∧
+                    (MIPStar.GapFormal.Independent.game G).qValue ≤ Real.exp (-(2 * ↑h * δ / (3 * (1 + 2 / (1 - ρ)))))
+@MIPStar.GapFormal.product_code : ∀ {h : ℕ} {X Y A B : Fin (2 * h) → Type} [inst : (i : Fin (2 * h)) → Fintype (X i)]
+  [inst_1 : (i : Fin (2 * h)) → Fintype (Y i)] [inst_2 : (i : Fin (2 * h)) → Fintype (A i)]
+  [inst_3 : (i : Fin (2 * h)) → Fintype (B i)] [∀ (i : Fin (2 * h)), Nonempty (A i)]
+  [∀ (i : Fin (2 * h)), Nonempty (B i)] (G : (i : Fin (2 * h)) → MIPStar.Game (X i) (Y i) (A i) (B i)) {δ : ℝ},
+  (∀ (i : Fin (2 * h)), MIPStar.GapFormal.Comparison (G i)) →
+    0 ≤ δ →
+      (∀ (i : Fin (2 * h)), (G i).qValue ≤ 1 - δ) →
+        (∀ (i : Fin (2 * h)), (G i).coValue = 1) →
+          0 < h →
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).coValue = 1 ∧
+              (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.half (G i)).qValue ≤
+                Real.exp (-(2 * ↑h * δ / 30))
+MIPStar.GapFormal.ticket_product_start : (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game
+        (2 ^ 281)).coValue =
+    1 ∧
+  (MIPStar.GapFormal.powerTable MIPStar.Connes.Dinur.Ticket.spec.game (2 ^ 281)).qValue ≤ 1 / 80
+@MIPStar.GapFormal.product_code_sharp : ∀ {X Y A B : Fin 15000 → Type} [inst : (i : Fin 15000) → Fintype (X i)]
+  [inst_1 : (i : Fin 15000) → Fintype (Y i)] [inst_2 : (i : Fin 15000) → Fintype (A i)]
+  [inst_3 : (i : Fin 15000) → Fintype (B i)] [∀ (i : Fin 15000), Nonempty (A i)] [∀ (i : Fin 15000), Nonempty (B i)]
+  (G : (i : Fin 15000) → MIPStar.Game (X i) (Y i) (A i) (B i)),
+  (∀ (i : Fin 15000), MIPStar.GapFormal.Comparison (G i)) →
+    (∀ (i : Fin 15000), (G i).qValue ≤ 1 - 79 / 80 / 1024) →
+      (∀ (i : Fin 15000), (G i).coValue = 1) →
+        (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).coValue = 1 ∧
+          (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue ≤
+              Real.exp (-(704 / 1000)) ∧
+            (MIPStar.GapFormal.Independent.game fun i => MIPStar.GapFormal.Law.threeFifths (G i)).qValue < 1 / 2
+'MIPStar.GapFormal.scale_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.scale_price_flagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBits_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.messageBytes_le_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.correlated_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+===== python3 -B data/double_check.py =====
+0 0 770
+0 1 733
+0 2 746
+1 0 729
+1 1 773
+1 2 741
+2 0 740
+2 1 750
+2 2 753
+6735 exact wins on 31842 entries
+0984df7b0dbae398576e4ea7f5f4bfaaf98c06100f53bd5ba2d37ecf33178e47
+
+===== python3 -B tools/analysis/check_tree.py --logs logs =====
+Connes.Clip57 imports 544 local modules including itself
+Connes.DoubleGames imports 985 local modules including itself
+Connes.Tradeoff.Shard55 imports 1105 local modules including itself
+Connes.Tradeoff.Single10 imports 1095 local modules including itself
+Connes.Tradeoff.Single11 imports 1064 local modules including itself
+Connes.Tradeoff.Single13x8 imports 1094 local modules including itself
+Connes.Tradeoff.Single14x8 imports 1064 local modules including itself
+Connes.Tradeoff.Single17x12 imports 1072 local modules including itself
+Connes.Tradeoff.SingleWing imports 1138 local modules including itself
+Connes.Phase3Gap.Fjord imports 2336 local modules including itself
+Connes.LowerBd.Bits imports 7 local modules including itself
+Connes.GapFormal.Questions imports 1631 local modules including itself
+Connes.GapFormal.Headlines imports 1867 local modules including itself
+Deprecated holds 1166 modules; 7 modules outside it are imported only from there
+Included modules 2803 Connes 2673, LeanMipstar 14, GaoYuZhi 101, Support 15
+The only direct import from the port into the game library is GaoYuZhi.Interface.
+All 24 axiom reports, both endpoints and seven Appendix B table reports checked.
+
+===== lake build --no-build Connes =====
+All targets up-to-date (10829 jobs).

@@ -1,0 +1,1878 @@
+commit f8442088f0daa30fd82e56ffb4e92739c37acddc
+start 2026-12-21T05:47:37Z
+✔ [7764/8372] Built Deprecated.Connes.SevenSpec (1.8s)
+⚠ [8065/8372] Replayed GaoYuZhi.MatrixKit.Markov
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:112:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.lazyHilbertAverage_nonneg`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Markov.lean:210:79: unused variable `hT1`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8078/8372] Replayed GaoYuZhi.MatrixKit.Spectral
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:411:60: unused variable `hX`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Spectral.lean:882:5: unused variable `hA`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8079/8372] Replayed GaoYuZhi.MatrixKit.Polar
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:35:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_isHermitian`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:39:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixSelfAdjointDilation_sub`:
+  [Fintype ι]
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:43:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrix_fromBlocks_diagonal_nonneg`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.rectHSNorm_fromBlocks_sq`:
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:76:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_nonneg`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:82:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_mul_self`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:208:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectPolar_mul_support`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:290:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_of_initial_projection`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:310:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_unitary_right_intertwine`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:511:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixProjection_compression_gram`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:525:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.matrixRectAbs_ge_gram_of_gram_le_one`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:44: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, m̵u̵l̵_̵o̵n̵e̵,̵ ̵Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/Polar.lean:661:53: This simp argument is unused:
+  Matrix.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  simp only [sub_mul, mul_sub, one_mul, mul_one,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8083/8372] Replayed GaoYuZhi.MatrixProjectionImprovementStep
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:72: This simp argument is unused:
+  rectHSNorm
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, r̵e̵c̵t̵H̵S̵N̵o̵r̵m̵,̵ ̵matrixTraceReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixProjectionImprovementStep.lean:29:84: This simp argument is unused:
+  matrixTraceReal
+
+Hint: Omit it from the simp argument list.
+  simp [matrixCoordinateEnergy, hsNorm, rectHSNorm,̵ ̵m̵a̵t̵r̵i̵x̵T̵r̵a̵c̵e̵R̵e̵a̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8130/8372] Replayed GaoYuZhi.MatrixKit.BimoduleUnits
+warning: third_party/gao-yu-zhi/GaoYuZhi/MatrixKit/BimoduleUnits.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.MatrixKit.symmetric_eigenbasis_norm_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8185/8372] Replayed Connes.Twins.Product
+warning: Connes/Twins/Product.lean:38:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Twins.hs_right`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8195/8378] Built Deprecated.Connes.CrownSpec (1.0s)
+⚠ [8200/8378] Replayed LeanMipstar.Game.Basic
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8201/8378] Built Deprecated.Connes.RootSOS.Costs (2.1s)
+⚠ [8204/8386] Replayed LeanMipstar.QInfo.Helstrom
+warning: LeanMipstar/QInfo/Helstrom.lean:31:22: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+✔ [8208/8386] Built Deprecated.Connes.CrownGrid (2.4s)
+✔ [8215/8469] Built Deprecated.Connes.RootSOS.HeatSpec (2.7s)
+✔ [8252/8469] Built Deprecated.Connes.DriftFlow (2.8s)
+✔ [8343/8498] Built Deprecated.Connes.Twins.Amp (3.1s)
+✔ [8372/8633] Built Deprecated.Connes.Stack.Edit (3.4s)
+⚠ [8482/8633] Replayed Connes.Remedy.Median
+warning: Connes/Remedy/Median.lean:20:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Remedy.median`:
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8503/8634] Built Deprecated.Connes.RootSOS.Unsigned (1.9s)
+✔ [8505/8634] Built Deprecated.Connes.Stack.Interface (2.9s)
+✔ [8507/8640] Built Deprecated.Connes.RootSOS.HeatScalar (2.5s)
+✔ [8508/8640] Built Deprecated.Connes.Weighted.Endpoints (2.1s)
+✔ [8509/8702] Built Deprecated.Connes.Stack.Cutoff (3.3s)
+✔ [8510/8702] Built Deprecated.Connes.ResetMain (2.7s)
+✔ [8564/8705] Built Deprecated.Connes.Stack.Prune (2.0s)
+✔ [8565/8705] Built Deprecated.Connes.RootCover.Half (4.1s)
+✔ [8570/8705] Built Deprecated.Connes.Circuit (10s)
+✔ [8572/8714] Built Deprecated.Connes.Round (6.3s)
+✔ [8573/8714] Built Deprecated.Connes.RootSOS.HeatParams (2.7s)
+✔ [8574/8714] Built Deprecated.Connes.Twins.Rows (3.5s)
+✔ [8576/8714] Built Deprecated.Connes.Twins.Change (2.9s)
+✔ [8577/8714] Built Deprecated.Connes.Permit.Linear (2.8s)
+✔ [8579/8721] Built Deprecated.Connes.RelKernel (2.1s)
+✔ [8582/8721] Built Deprecated.Connes.Stack.Final (3.2s)
+✔ [8584/8725] Built Deprecated.Connes.RootCover.Variance (3.7s)
+✔ [8587/8790] Built Deprecated.Connes.Twins.Blocks (3.5s)
+⚠ [8624/8790] Replayed Connes.EnergyPick
+warning: Connes/EnergyPick.lean:34:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8625/8790] Replayed Connes.FocusBits
+warning: Connes/FocusBits.lean:46:40: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [bit,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8631/8790] Replayed Connes.MuxBlocks
+warning: Connes/MuxBlocks.lean:57:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.Family.conj`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxBlocks.lean:98:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.compress_rotation`:
+  [Fintype α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8634/8813] Built Deprecated.Connes.RootSOS.HeatEstimate (3.8s)
+✔ [8650/8818] Built Deprecated.Connes.Permit.Allowance (4.1s)
+✔ [8653/8836] Built Deprecated.Connes.Twins.Normalize (2.9s)
+✔ [8654/8836] Built Deprecated.Connes.HalfStack.Stage (2.6s)
+✔ [8655/8836] Built Deprecated.Connes.SquarePair (5.7s)
+✔ [8666/8836] Built Deprecated.Connes.AltStatement (5.7s)
+✔ [8668/8836] Built Deprecated.Connes.FaceTest.Distance (2.9s)
+✔ [8669/8836] Built Deprecated.Connes.UnitBill.Double (3.6s)
+✔ [8671/8903] Built Deprecated.Connes.HalfStack.Dimension (3.3s)
+✔ [8718/8907] Built Deprecated.Connes.MuxMeasure (6.3s)
+✔ [8721/8909] Built Deprecated.Connes.SquareBoard (5.3s)
+✔ [8725/8909] Built Deprecated.Connes.UnitBill.Payment (3.2s)
+✔ [8726/8909] Built Deprecated.Connes.Block.Expectation (5.2s)
+✔ [8727/8909] Built Deprecated.Connes.NineAlice (5.9s)
+✔ [8730/8913] Built Deprecated.Connes.BinaryScore.Interface (4.4s)
+✔ [8731/8913] Built Deprecated.Connes.AltMarkov (5.9s)
+✔ [8732/8915] Built Deprecated.Connes.UnitBill.Launch (3.5s)
+✔ [8734/8915] Built Deprecated.Connes.MuxFourier (4.9s)
+✔ [8736/8915] Built Deprecated.Connes.SquareExchange (5.4s)
+✔ [8737/8919] Built Deprecated.Connes.TritLabels (5.6s)
+✔ [8738/8919] Built Deprecated.Connes.SquareGame (5.4s)
+✔ [8740/8919] Built Deprecated.Connes.NineReturn (4.9s)
+✔ [8741/8919] Built Deprecated.Connes.Block.Resolution (4.8s)
+✔ [8742/8919] Built Deprecated.Connes.RootSOS.Interface (4.7s)
+✔ [8743/8919] Built Deprecated.Connes.BinaryScore.Score (4.0s)
+✔ [8745/8919] Built Deprecated.Connes.CrownMetric (5.0s)
+✔ [8746/8923] Built Deprecated.Connes.TritGame (5.3s)
+✔ [8747/8923] Built Deprecated.Connes.SquarePath (5.4s)
+✔ [8749/8925] Built Deprecated.Connes.Sync.Mirror (4.9s)
+✔ [8750/8925] Built Deprecated.Connes.Sync.Four (5.1s)
+✔ [8751/8925] Built Deprecated.Connes.NineBob (5.4s)
+✔ [8752/8925] Built Deprecated.Connes.Block.Corners (5.0s)
+✔ [8753/8925] Built Deprecated.Connes.NineGate (7.1s)
+✔ [8754/8925] Built Deprecated.Connes.RootSOS.HS (5.2s)
+✔ [8755/8927] Built Deprecated.Connes.EventScore.Setup (5.4s)
+✔ [8758/8927] Built Deprecated.Connes.RelActors (25s)
+✔ [8759/8927] Built Deprecated.Connes.TritAnswer (4.0s)
+✔ [8760/8927] Built Deprecated.Connes.TritChoice (5.2s)
+✔ [8762/8927] Built Deprecated.Connes.CrownCycle (7.4s)
+✔ [8764/8928] Built Deprecated.Connes.TritViews (5.1s)
+✔ [8766/8928] Built Deprecated.Connes.WireLabels (5.5s)
+✔ [8767/8933] Built Deprecated.Connes.Block.Stationary (5.4s)
+✔ [8768/8933] Built Deprecated.Connes.TritMass (5.6s)
+✔ [8770/8933] Built Deprecated.Connes.WideStripe (5.5s)
+✔ [8771/8937] Built Deprecated.Connes.RootSOS.Conjugate (5.8s)
+✔ [8775/8940] Built Deprecated.Connes.TritTest (5.2s)
+✔ [8778/8940] Built Deprecated.Connes.Cut.Count (5.7s)
+✔ [8780/8974] Built Deprecated.Connes.WireWin (5.5s)
+✔ [8781/8974] Built Deprecated.Connes.Sync.Raw (5.6s)
+✔ [8809/8974] Built Deprecated.Connes.WireGame (5.5s)
+✔ [8813/8977] Built Deprecated.Connes.CrownInputs (6.9s)
+✔ [8814/8977] Built Deprecated.Connes.RootSOS.Gap (5.8s)
+✔ [8816/8977] Built Deprecated.Connes.RelOrbit (9.8s)
+✔ [8818/8980] Built Deprecated.Connes.TritFibre (5.1s)
+✔ [8820/9107] Built Deprecated.Connes.Cut.Telescope (5.2s)
+✔ [8896/9107] Built Deprecated.Connes.RelSpec (2.2s)
+✔ [8899/9107] Built Deprecated.Connes.Direct.Signed (5.5s)
+✔ [8900/9112] Built Deprecated.Connes.Cut.Common (6.0s)
+✔ [8903/9114] Built Deprecated.Connes.Pack.Layout (5.8s)
+✔ [8908/9114] Built Deprecated.Connes.WirePerfect (6.3s)
+✔ [8913/9114] Built Deprecated.Connes.Transport (1.8s)
+✔ [8914/9114] Built Deprecated.Connes.RootSOS.HeatBridge (5.8s)
+✔ [8915/9114] Built Deprecated.Connes.CrownAverage (6.5s)
+✔ [8916/9114] Built Deprecated.Connes.EchoGroup (4.0s)
+✔ [8917/9120] Built Deprecated.Connes.Elementary (1.9s)
+✔ [8918/9120] Built Deprecated.Connes.SyncScore.Setup (4.8s)
+✔ [8919/9120] Built Deprecated.Connes.Cut.Round (5.6s)
+✔ [8921/9123] Built Deprecated.Connes.Pack.Game (5.5s)
+✔ [8922/9125] Built Deprecated.Connes.ThinRepeat.Quantum (5.8s)
+✔ [8923/9125] Built Deprecated.Connes.ShearSharp.Final (5.4s)
+✔ [8924/9125] Built Deprecated.Connes.EchoCopies (5.9s)
+✔ [8927/9128] Built Deprecated.Connes.Shift (2.3s)
+✔ [8931/9130] Built Deprecated.Connes.RootSOS.Heat (5.5s)
+✔ [8933/9130] Built Deprecated.Connes.EchoRules (5.1s)
+⚠ [8938/9130] Built Deprecated.Connes.CrownQuadratic (5.9s)
+warning: Deprecated/Connes/CrownQuadratic.lean:26:8: automatically included section variable(s) unused in theorem `_private.Deprecated.Connes.CrownQuadratic.0.MIPStar.Connes.Crown.pointwise`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Deprecated/Connes/CrownQuadratic.lean:68:13: This simp argument is unused:
+  lift19
+
+Hint: Omit it from the simp argument list.
+  simp only [l̵i̵f̵t̵1̵9̵,̵ ̵act_dot] at sqs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8939/9195] Built Deprecated.Connes.SyncScore.Strong (4.8s)
+⚠ [9000/9195] Replayed Connes.MuxNaimark
+warning: Connes/MuxNaimark.lean:22:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.J_iso`:
+  [DecidableEq α]
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Connes/MuxNaimark.lean:25:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.stack`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9002/9195] Replayed Connes.MuxMain
+warning: Connes/MuxMain.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Mux.gram`:
+  [Inhabited α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Inhabited α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9003/9196] Built Deprecated.Connes.ShearModel (2.4s)
+✔ [9004/9207] Built Deprecated.Connes.FoldBack.Plain (3.2s)
+✔ [9016/9207] Built Deprecated.Connes.Pack.Blend (5.2s)
+✔ [9017/9343] Built Deprecated.Connes.Cut.Program (5.6s)
+✔ [9018/9343] Built Deprecated.Connes.ThinRepeat.Commuting (5.3s)
+✔ [9132/9367] Built Deprecated.Connes.EchoClip (5.4s)
+✔ [9154/9368] Built Deprecated.Connes.CrownFive (5.5s)
+✔ [9157/9379] Built Deprecated.Connes.MuxMain (4.9s)
+✔ [9164/9379] Built Deprecated.Connes.Wide.Schedule (2.8s)
+✔ [9167/9395] Built Deprecated.Connes.ShortLine.Residual (3.2s)
+✔ [9176/9400] Built Deprecated.Connes.Binary.Main (4.9s)
+✔ [9183/9403] Built Deprecated.Connes.TallGap.Control (2.9s)
+✔ [9185/9403] Built Deprecated.Connes.Toggle (6.0s)
+✔ [9188/9447] Built Deprecated.Connes.Pack.Vectors (5.2s)
+✔ [9227/9447] Built Deprecated.Connes.TightCharge.Allowance (2.7s)
+✔ [9228/9447] Built Deprecated.Connes.CommonCut.Route (2.9s)
+✔ [9230/9784] Built Deprecated.Connes.FreshGap.Retrieval (2.9s)
+⚠ [9410/9784] Replayed Connes.Phase3Gap.Layer
+warning: Connes/Phase3Gap/Layer.lean:118:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Gap.Errors.preimage`:
+  [DecidableEq A]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9505/10184] Built Deprecated.Connes.TallGap.Amount (2.9s)
+⚠ [9653/10184] Replayed Connes.Phase3Small.Sweep
+warning: Connes/Phase3Small/Sweep.lean:43:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9681/10184] Replayed Connes.Phase3Small.FernDual
+warning: Connes/Phase3Small/FernDual.lean:35:8: This simp argument is unused:
+  Matrix.mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [X, ̲A, ̲C, ̲Clip.reflect, ̲Matrix.sub_mul, ̲Matrix.mul_sub, ̲Matrix.one_mul,
+          Matrix.mul_o̵n̵e̵,̵M̵at̵r̵i̵x̵.̵m̵u̵l̵_̵a̵dd, ̲Matrix.add_mul, ̲Matrix.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9683/10184] Replayed Connes.Phase3Small.FernCheck
+warning: Connes/Phase3Small/FernCheck.lean:33:12: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9723/10189] Built Deprecated.Connes.CrownEnergy (5.2s)
+✔ [9726/10549] Built Deprecated.Connes.Spin (3.0s)
+✔ [9727/10549] Built Deprecated.Connes.BroadClip.Leak (2.9s)
+⚠ [9742/10549] Replayed Connes.Phase3Obstruction.Heat31
+warning: Connes/Phase3Obstruction/Heat31.lean:21:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.ninePairing`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9784/10549] Replayed Connes.Phase3Obstruction.CreditEntries
+warning: Connes/Phase3Obstruction/CreditEntries.lean:23:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Credit.ordPos`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9815/10549] Replayed Connes.Phase3Obstruction.TangentSum
+warning: Connes/Phase3Obstruction/TangentSum.lean:19:5: unused variable `hv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9850/10549] Replayed Connes.Phase3Obstruction.FareTravel
+warning: Connes/Phase3Obstruction/FareTravel.lean:18:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.powers`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9878/10549] Replayed Connes.Phase3Obstruction.BriskInvoice
+warning: Connes/Phase3Obstruction/BriskInvoice.lean:19:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Brisk.sumEq`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9882/10549] Replayed Connes.Phase3Obstruction.FarePrice
+warning: Connes/Phase3Obstruction/FarePrice.lean:36:15: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9890/10549] Replayed Connes.Phase3Obstruction.FareInvoice
+warning: Connes/Phase3Obstruction/FareInvoice.lean:14:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fare.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9940/10619] Built Deprecated.Connes.CommonCut.Geometry (2.8s)
+✔ [9941/10619] Built Deprecated.Connes.ProbeWindow.Repair (3.3s)
+✔ [9943/10622] Built Deprecated.Connes.Cove57Edges (5.2s)
+✔ [9946/10624] Built Deprecated.Connes.CrownModel (1.7s)
+✔ [9949/10624] Built Deprecated.Connes.Fold65Paths (5.3s)
+✔ [9950/10626] Built Deprecated.Connes.CommonCut.Reserve (3.6s)
+✔ [9951/10626] Built Deprecated.Connes.CommonCut.Excess (4.0s)
+✔ [9952/10626] Built Deprecated.Connes.CrownCompare (5.7s)
+✔ [9953/10626] Built Deprecated.Connes.PinScore.Setup (5.3s)
+✔ [9956/10626] Built Deprecated.Connes.Cove57Hits (5.3s)
+✔ [9957/10626] Built Deprecated.Connes.Phase3Obstruction.ScaleTable (7.8s)
+✔ [9958/10626] Built Deprecated.Connes.Cove57Perfect (4.7s)
+✔ [9959/10626] Built Deprecated.Connes.Phase3Gap.Cyclic (6.0s)
+✔ [9960/10630] Built Deprecated.Connes.Sail.Lift (5.9s)
+✔ [9962/10630] Built Deprecated.Connes.Fold65Hits (5.0s)
+✔ [9963/10632] Built Deprecated.Connes.Narrow.Program (6.4s)
+✔ [9964/10634] Built Deprecated.Connes.CrownWeak (5.0s)
+✔ [9966/10634] Built Deprecated.Connes.PinScore.Count (4.8s)
+✔ [9968/10634] Built Deprecated.Connes.Arch.Program (6.7s)
+✔ [9969/10634] Built Deprecated.Connes.Phase3Obstruction.ScaleSigns (2.2s)
+✔ [9970/10634] Built Deprecated.Connes.PinScore.Board (4.9s)
+✔ [9971/10634] Built Deprecated.Connes.BinaryScore.Mass (5.4s)
+✔ [9972/10634] Built Deprecated.Connes.Cove57Links (4.8s)
+✔ [9975/10634] Built Deprecated.Connes.Sail.Pulse (5.4s)
+✔ [9976/10638] Built Deprecated.Connes.Fold65Links (5.2s)
+✔ [9977/10638] Built Deprecated.Connes.Weighted.Relations (5.5s)
+✔ [9978/10638] Built Deprecated.Connes.CrownHeat (5.7s)
+✔ [9979/10640] Built Deprecated.Connes.FiveSharp.WeightedPowers (5.5s)
+✔ [9981/10644] Built Deprecated.Connes.FiveSharp.Final (5.3s)
+✔ [9982/10644] Built Deprecated.Connes.Phase3Obstruction.ScaleTransport (2.0s)
+✔ [9984/10644] Built Deprecated.Connes.SixGap.Powers (5.0s)
+✔ [9985/10644] Built Deprecated.Connes.BinaryScore.Geometry (5.1s)
+✔ [9986/10646] Built Deprecated.Connes.PinScore.Reverse (5.6s)
+✔ [9987/10646] Built Deprecated.Connes.PinScore.Pack (5.6s)
+✔ [9989/10646] Built Deprecated.Connes.Twine.FramePerfect (5.7s)
+✔ [9990/10646] Built Deprecated.Connes.CrownDirichlet (6.2s)
+✔ [9991/10646] Built Deprecated.Connes.Weighted.Moves (6.2s)
+✔ [9994/10646] Built Deprecated.Connes.Weighted.Tests (4.0s)
+✔ [9995/10649] Built Deprecated.Connes.CrownClosest (6.2s)
+✔ [9996/10649] Built Deprecated.Connes.SkewLamps (5.7s)
+✔ [9997/10652] Built Deprecated.Connes.SixGap.Final (5.5s)
+✔ [9998/10652] Built Deprecated.Connes.Phase3Obstruction.ScaleGap (6.1s)
+✔ [10000/10652] Built Deprecated.Connes.BinaryScore.Penalty (6.1s)
+✔ [10001/10655] Built Deprecated.Connes.CrownPolar (6.3s)
+✔ [10002/10655] Built Deprecated.Connes.PinScore.Book (6.8s)
+⚠ [10005/10655] Replayed LeanMipstar.Game.Projective
+warning: LeanMipstar/Game/Projective.lean:56:0: automatically included section variable(s) unused in theorem `MIPStar.Naimark.diag_conjTranspose`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Projective.lean:65:0: automatically included section variable(s) unused in theorem `MIPStar.Naimark.sum_diag`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Projective.lean:82:4: `Matrix.posSemidef_iff_eq_conjTranspose_mul_self` has been deprecated: Use `CStarAlgebra.nonneg_iff_eq_star_mul_self` instead
+
+Note: The updated constant has a different type:
+  ∀ {A : Type u_1} [inst : PartialOrder A] [inst_1 : NonUnitalRing A] [inst_2 : TopologicalSpace A]
+    [inst_3 : StarRing A] [inst_4 : Module ℝ A] [inst_5 : SMulCommClass ℝ A A] [inst_6 : IsScalarTower ℝ A A]
+    [StarOrderedRing A] [NonUnitalContinuousFunctionalCalculus ℝ A IsSelfAdjoint] [NonnegSpectrumClass ℝ A]
+    [IsTopologicalRing A] [T2Space A] {a : A}, 0 ≤ a ↔ ∃ b, a = star b * b
+instead of
+  ∀ {𝕜 : Type u_1} {n : Type u_2} [inst : RCLike 𝕜] [inst_1 : Fintype n] {A : Matrix n n 𝕜},
+    A.PosSemidef ↔ ∃ B, A = Bᴴ * B
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.posSemidef_iff_eq_conjTranspose_mul_self` to `CStarAlgebra.nonneg_iff_eq_star_mul_self x`).
+warning: LeanMipstar/Game/Projective.lean:75:0: automatically included section variable(s) unused in theorem `MIPStar.Naimark.exists_dilation_of`:
+  [Fintype X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Projective.lean:112:83: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [U, fromBlocks_multiply, Matrix.zero_mul, Matrix.mul_zero, zero_add, a̵d̵d̵_̵z̵e̵r̵o̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵hWW,
+  ̲  ̲ ̲ ̲ ̲ ̲Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, Matrix.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10006/10655] Built Deprecated.Connes.CarryShift (7.1s)
+✔ [10009/10661] Built Deprecated.Connes.CrownSmooth (5.8s)
+✔ [10010/10661] Built Deprecated.Connes.Weighted.Lamps (6.5s)
+✔ [10011/10661] Built Deprecated.Connes.Weighted.Shears (6.1s)
+✔ [10014/10661] Built Deprecated.Connes.CrownScale (5.3s)
+✔ [10016/10819] Built Deprecated.Connes.PinScore.Weighted (5.2s)
+✔ [10149/10822] Built Deprecated.Connes.PinScore.Cross (5.7s)
+✔ [10151/10822] Built Deprecated.Connes.CarryWalk (5.8s)
+✔ [10152/10994] Built Deprecated.Connes.PinScore.Reduce (5.6s)
+✔ [10277/11007] Built Deprecated.Connes.CrownReady (6.0s)
+✔ [10280/11007] Built Deprecated.Connes.Weighted.Walk (6.3s)
+✔ [10281/11007] Built Deprecated.Connes.CrownBlockStep (6.1s)
+✔ [10282/11017] Built Deprecated.Connes.Phase3Small.Birch (5.7s)
+✔ [10285/11017] Built Deprecated.Connes.PinScore.Core (5.7s)
+✔ [10286/11020] Built Deprecated.Connes.PinScore.Projection (5.2s)
+✔ [10291/11046] Built Deprecated.Connes.Win.Projective (5.3s)
+✔ [10308/11048] Built Deprecated.Connes.Restack.Final (5.5s)
+✔ [10312/11054] Built Deprecated.Connes.Move.Interface (5.5s)
+✔ [10313/11057] Built Deprecated.Connes.Phase3Gap.ThinPeriod (31s)
+⚠ [10314/11057] Replayed LeanMipstar.ParRep.Pow
+warning: LeanMipstar/ParRep/Pow.lean:37:41: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [10315/11057] Built Deprecated.Connes.CrownTuned (6.1s)
+✔ [10316/11057] Built Deprecated.Connes.CrownSpare (5.8s)
+✔ [10317/11057] Built Deprecated.Connes.PinScore.Recovery (5.5s)
+✔ [10318/11057] Built Deprecated.Connes.Weighted.Source (6.5s)
+✔ [10319/11057] Built LeanMipstar.NPA.Algebra (5.5s)
+✔ [10320/11058] Built Deprecated.Connes.Cove57Size (6.2s)
+✔ [10321/11065] Built Deprecated.Connes.Move.Pad (5.6s)
+✔ [10322/11065] Built Deprecated.Connes.WordPush.Mix (5.5s)
+✔ [10323/11065] Built Deprecated.Connes.Weighted.Dyadic (5.3s)
+✔ [10324/11065] Built Deprecated.Connes.CrownIterate (5.9s)
+✔ [10325/11065] Built Deprecated.Connes.CrownRapid (5.5s)
+✔ [10327/11065] Built LeanMipstar.ParRep.Anchor (7.1s)
+✔ [10328/11065] Built Deprecated.Connes.CrownFixed (5.2s)
+✔ [10330/11073] Built Deprecated.Connes.CrownRelative (5.3s)
+✔ [10331/11073] Built Deprecated.Connes.PinScore.Link (5.0s)
+✔ [10336/11155] Built Deprecated.Connes.CarryShear (6.4s)
+⚠ [10353/11155] Replayed Connes.Phase3Small.SailExposed
+warning: Connes/Phase3Small/SailExposed.lean:37:31: This simp argument is unused:
+  size_neg
+
+Hint: Omit it from the simp argument list.
+  simp [pm,̵s̵i̵z̵e̵_̵n̵e̵g̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10390/11155] Built Deprecated.Connes.Move.Scale (5.7s)
+✔ [10391/11155] Built Deprecated.Connes.Move.Regular (6.7s)
+⚠ [10392/11445] Built LeanMipstar.NPA.Sound (7.5s)
+warning: LeanMipstar/NPA/Sound.lean:53:18: This simp argument is unused:
+  Alg.star_zero
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵A̵l̵g̵.̵s̵t̵a̵r̵_̵z̵e̵r̵o̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanMipstar/NPA/Sound.lean:81:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: LeanMipstar/NPA/Sound.lean:90:16: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  simp [expect,̵ ̵i̵n̵n̵e̵r̵_̵a̵d̵d̵_̵r̵i̵g̵h̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanMipstar/NPA/Sound.lean:94:16: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  simp [expect,̵ ̵i̵n̵n̵e̵r̵_̵s̵u̵b̵_̵r̵i̵g̵h̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [10393/11445] Built LeanMipstar.NPA.Archimedean (7.9s)
+warning: LeanMipstar/NPA/Archimedean.lean:171:6: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [star_mul, mul_sub, sub_mul, smul_sub, mul_smul_comm, smul_mul_assoc, mul_one,
+        o̵n̵e̵_̵m̵u̵l̵,̵ ̵smul_smul, Complex.ofReal_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10421/11445] Built Deprecated.Connes.Weighted.HeatPath (5.6s)
+⚠ [10424/11445] Built Deprecated.Connes.CrownReach (5.4s)
+warning: Deprecated/Connes/CrownReach.lean:42:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Crown.positive_ready`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [10425/11445] Built Deprecated.Connes.CrownEdit (5.9s)
+✔ [10427/11445] Built Deprecated.Connes.Dinur.CountMesh (2.9s)
+✔ [10428/11445] Built Deprecated.Connes.ClipCount (4.0s)
+✔ [10430/11445] Built Deprecated.Connes.Move.Locate (5.9s)
+✔ [10431/11445] Built Deprecated.Connes.Lines.Interface (5.2s)
+✔ [10433/11445] Built Deprecated.Connes.Accel.Base (5.4s)
+✔ [10434/11445] Built Deprecated.Connes.Weighted.Pointwise (5.7s)
+✔ [10436/11445] Built Deprecated.Connes.SixChannel (5.4s)
+⚠ [10437/11445] Built LeanMipstar.NPA.Separation (7.8s)
+warning: LeanMipstar/NPA/Separation.lean:20:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.star_of_mem_sos`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/NPA/Separation.lean:33:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.real_smul_eq`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/NPA/Separation.lean:52:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.sa_skew_decomp`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [10438/11456] Built Deprecated.Connes.CrownReverse (5.5s)
+✔ [10440/11458] Built Deprecated.Connes.Lines.Mixing (5.3s)
+✔ [10441/11458] Built Deprecated.Connes.Dinur.BeamRun (9.0s)
+✔ [10442/11458] Built Deprecated.Connes.Lines.Test (6.2s)
+✔ [10445/11458] Built Deprecated.Connes.Relax.Domain (4.9s)
+✔ [10446/11458] Built Deprecated.Connes.Lines.Tests (5.5s)
+✔ [10448/11458] Built Deprecated.Connes.Dinur.BeamCheck (3.0s)
+✔ [10450/11458] Built Deprecated.Connes.Accel.Six (5.1s)
+✔ [10451/11458] Built Deprecated.Connes.Weighted.Local (5.4s)
+✔ [10454/11460] Built Deprecated.Connes.Move.Widen (5.8s)
+✔ [10455/11460] Built Deprecated.Connes.CrownFinish (6.1s)
+⚠ [10456/11465] Built LeanMipstar.NPA.GNS (7.2s)
+warning: LeanMipstar/NPA/GNS.lean:267:22: This simp argument is unused:
+  strategy_corr
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵s̵t̵r̵a̵t̵e̵g̵y̵_̵c̵o̵r̵r̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [10459/11465] Built Deprecated.Connes.Lines.Eigen (5.3s)
+✔ [10460/11465] Built Deprecated.Connes.Lines.Witness (5.7s)
+✔ [10461/11465] Built Deprecated.Connes.Dinur.BeamLimitBase (4.5s)
+✔ [10462/11465] Built Deprecated.Connes.Relax.Pad (4.9s)
+✔ [10463/11465] Built Deprecated.Connes.CascadeBudget (4.9s)
+✔ [10466/11465] Built Deprecated.Connes.Weighted.Rotation (5.4s)
+✔ [10467/11465] Built Deprecated.Connes.Weighted.Channels (4.6s)
+✔ [10468/11465] Built Deprecated.Connes.Move.Main (5.3s)
+✔ [10469/11470] Built Deprecated.Connes.CrownWitness (5.6s)
+✔ [10473/11470] Built Deprecated.Connes.Dinur.BeamTransferBase (4.8s)
+✔ [10474/11470] Built Deprecated.Connes.CrownPad (6.9s)
+✔ [10475/11470] Built Deprecated.Connes.Lines.Pool (5.6s)
+✔ [10476/11470] Built LeanMipstar.NPA.Correlations (6.3s)
+✔ [10477/11470] Built Deprecated.Connes.SixReturn.Generic (6.7s)
+✔ [10478/11470] Built Deprecated.Connes.Relax.Locate (4.8s)
+✔ [10479/11473] Built Deprecated.Connes.CascadeCombine (4.9s)
+✔ [10484/11473] Built Deprecated.Connes.Weighted.Propagate (5.5s)
+✔ [10485/11473] Built Deprecated.Connes.Ease.Pad (6.3s)
+✔ [10486/11473] Built Deprecated.Connes.ATCutPad.Pad (6.4s)
+✔ [10487/11473] Built Deprecated.Connes.DuoRules (6.2s)
+✔ [10488/11473] Built Deprecated.Connes.Weighted.Travel (7.1s)
+✔ [10489/11473] Built Deprecated.Connes.WeftGame (6.4s)
+✔ [10494/11473] Built Deprecated.Connes.SquareExtract (6.1s)
+✔ [10495/11473] Built Deprecated.Connes.Lines.Matching (5.1s)
+✔ [10500/11473] Built Deprecated.Connes.SixReturn.Pad (5.0s)
+✔ [10501/11474] Built Deprecated.Connes.Amplify.Power (6.6s)
+✔ [10502/11480] Built Deprecated.Connes.SixReturn.Reverse (6.9s)
+✔ [10503/11480] Built Deprecated.Connes.DuoEncode (6.4s)
+✔ [10508/11482] Built Deprecated.Connes.CascadeRun (6.8s)
+✔ [10509/11482] Built Deprecated.Connes.ShardRules (6.4s)
+✔ [10510/11482] Built Deprecated.Connes.DuoData (6.3s)
+✔ [10514/11482] Built Deprecated.Connes.Weighted.Itinerary (6.4s)
+✔ [10517/11482] Built Deprecated.Connes.Dinur.BridgeHybrid.Consistent (3.3s)
+✔ [10518/11482] Built Deprecated.Connes.Dinur.BridgePath.Path (3.3s)
+✔ [10521/11482] Built Deprecated.Connes.Phase3Gap.Walk (7.2s)
+✔ [10523/11482] Built Deprecated.Connes.SquareQuantum (6.1s)
+✔ [10524/11482] Built Deprecated.Connes.Amplify.LowerBase (6.1s)
+✔ [10526/11483] Built Deprecated.Connes.Lines.Bands (6.4s)
+✔ [10529/11483] Built Deprecated.Connes.Dinur.BridgeJoin.Stack (2.5s)
+✔ [10530/11484] Built Deprecated.Connes.SixReturn.Main (6.8s)
+✔ [10531/11484] Built Deprecated.Connes.CascadeIterate (5.6s)
+✔ [10536/11487] Built Deprecated.Connes.Dinur.BridgePath.Geometry (2.3s)
+✔ [10537/11487] Built Deprecated.Connes.SaberTiles (4.9s)
+✔ [10538/11487] Built Deprecated.Connes.Dinur.BridgeHybrid.Closed (2.6s)
+✔ [10539/11487] Built Deprecated.Connes.Weighted.Bundle (5.6s)
+✔ [10543/11487] Built Deprecated.Connes.SquareThreshold (5.6s)
+✔ [10544/11487] Built Deprecated.Connes.Amplify.Lower (5.4s)
+✔ [10545/11487] Built Deprecated.Connes.Dinur.BridgePath.Extension (2.7s)
+✔ [10547/11487] Built Deprecated.Connes.ThermalStep (5.6s)
+✔ [10551/11487] Built Deprecated.Connes.Lines.Algebra (6.1s)
+✔ [10552/11496] Built Deprecated.Connes.Ease.Shift (6.5s)
+✔ [10553/11496] Built Deprecated.Connes.ATCutPad.Shift (6.9s)
+✔ [10556/11496] Built Deprecated.Connes.Relax.Shift (6.6s)
+✔ [10558/11496] Built Deprecated.Connes.Dinur.BridgeWalsh.Code (2.5s)
+✔ [10560/11496] Built Deprecated.Connes.Accel.Cost (5.8s)
+✔ [10561/11496] Built Deprecated.Connes.Weighted.Select (6.0s)
+✔ [10564/11496] Built Deprecated.Connes.Weighted.Block (6.1s)
+✔ [10567/11496] Built Deprecated.Connes.SquarePrecision (5.8s)
+✔ [10568/11496] Built Deprecated.Connes.ThermalDistance (5.8s)
+✔ [10569/11496] Built Deprecated.Connes.Lines.Main (5.1s)
+✔ [10570/11496] Built Deprecated.Connes.Ease.Main (4.9s)
+✔ [10573/11496] Built Deprecated.Connes.TerminalProfile (6.2s)
+✔ [10574/11496] Built Deprecated.Connes.Accel.SharpCharge (6.4s)
+✔ [10575/11496] Built Deprecated.Connes.Weighted.Weight (6.5s)
+✔ [10576/11496] Built Deprecated.Connes.Accel.Bound (6.7s)
+✔ [10577/11496] Built Deprecated.Connes.Accel.WeightedStep (7.1s)
+✔ [10578/11496] Built Deprecated.Connes.Weighted.Timing (6.8s)
+✔ [10579/11496] Built Deprecated.Connes.Phase3Small.Outer (5.9s)
+✔ [10580/11496] Built Deprecated.Connes.Weighted.Drain (6.2s)
+✔ [10581/11496] Built Deprecated.Connes.ShardGame (5.2s)
+✔ [10582/11496] Built Deprecated.Connes.Phase3Small.FlintPayload (5.0s)
+✔ [10583/11496] Built Deprecated.Connes.Phase3Small.RookPayload (6.1s)
+✔ [10584/11496] Built Deprecated.Connes.Phase3Small.StarPayload (6.3s)
+✔ [10585/11496] Built Deprecated.Connes.Phase3Small.KestrelPayload (6.4s)
+✔ [10586/11496] Built Deprecated.Connes.Phase3Small.PipitPayload (6.4s)
+✔ [10587/11496] Built Deprecated.Connes.Phase3Small.FinchPayload (5.8s)
+✔ [10588/11496] Built Deprecated.Connes.Phase3Small.TernPayload (5.0s)
+✔ [10589/11496] Built Deprecated.Connes.Phase3Small.WrenPayload (4.7s)
+✔ [10590/11496] Built Deprecated.Connes.Phase3Small.GullPayload (5.1s)
+✔ [10591/11496] Built Deprecated.Connes.Phase3Small.FalconPayload (5.7s)
+✔ [10592/11496] Built Deprecated.Connes.Phase3Small.HeronPayload (5.7s)
+✔ [10593/11496] Built Deprecated.Connes.Phase3Small.MurrePayload (6.2s)
+✔ [10594/11496] Built Deprecated.Connes.Phase3Small.AukPayload (6.2s)
+✔ [10595/11496] Built Deprecated.Connes.Phase3Small.KitePayload (5.0s)
+✔ [10596/11496] Built Deprecated.Connes.Phase3Small.PloverPayload (6.0s)
+✔ [10597/11503] Built Deprecated.Connes.Phase3Small.QuillPayload (4.6s)
+✔ [10600/11503] Built Deprecated.Connes.Phase3Gap.Parity (5.5s)
+✔ [10601/11503] Built Deprecated.Connes.Phase3Small.LarkPayload (5.5s)
+✔ [10602/11504] Built Deprecated.Connes.Phase3Gap.Triple (9.6s)
+✔ [10603/11504] Built Deprecated.Connes.EnergyBlocks (5.8s)
+✔ [10604/11504] Built Deprecated.Connes.WirePlay (5.8s)
+✔ [10605/11504] Built Deprecated.Connes.Refine.Reconstruct (5.7s)
+✔ [10606/11507] Built Deprecated.Connes.ThermalReady (6.2s)
+✔ [10609/11510] Built Deprecated.Connes.TerminalRegular (5.4s)
+✔ [10610/11510] Built Deprecated.Connes.TerminalWindow (6.0s)
+✔ [10611/11510] Built Deprecated.Connes.Weighted.Precision (5.9s)
+✔ [10612/11510] Built Deprecated.Connes.Accel.Phase (6.1s)
+✔ [10613/11510] Built Deprecated.Connes.Weighted.Phase (6.2s)
+✔ [10614/11510] Built Deprecated.Connes.Weighted.ShortBlock (6.2s)
+✔ [10615/11510] Built Deprecated.Connes.Phase3Small.Projection (6.3s)
+✔ [10620/11510] Built Deprecated.Connes.EnergyPick (5.8s)
+✔ [10621/11514] Built Deprecated.Connes.ClipMeet (5.3s)
+✔ [10622/11514] Built Deprecated.Connes.WireSound (5.3s)
+✔ [10623/11514] Built Deprecated.Connes.FineCut.Reconstruct (5.1s)
+✔ [10624/11514] Built Deprecated.Connes.HighStart.Path (5.8s)
+✔ [10625/11514] Built Deprecated.Connes.ThermalPotential (5.9s)
+✔ [10626/11518] Built Deprecated.Connes.JointTest.Select (6.1s)
+✔ [10629/11518] Built Deprecated.Connes.Weighted.Transit (5.0s)
+✔ [10630/11518] Built Deprecated.Connes.Dinur.BridgeClosed.Scalar (2.0s)
+✔ [10632/11518] Built Deprecated.Connes.Weighted.Seed (5.4s)
+✔ [10633/11518] Built Deprecated.Connes.Phase3Small.CompleteClass (5.7s)
+✔ [10634/11518] Built Deprecated.Connes.TerminalLink (9.1s)
+✔ [10635/11518] Built Deprecated.Connes.Accel.Seed (5.1s)
+✔ [10636/11518] Built Deprecated.Connes.Dinur.Sampling (2.6s)
+✔ [10637/11518] Built Deprecated.Connes.Weighted.Repeat (5.3s)
+✔ [10638/11518] Built Deprecated.Connes.FocusCorner (4.9s)
+✔ [10639/11518] Built Deprecated.Connes.Dinur.LumenRun (11s)
+✔ [10640/11518] Built Deprecated.Connes.Cross.Calc (5.3s)
+✔ [10644/11518] Built Deprecated.Connes.Wire57 (5.3s)
+✔ [10646/11518] Built Deprecated.Connes.Dinur.BeamLimit (3.1s)
+✔ [10647/11518] Built Deprecated.Connes.BlockBias.Read (5.5s)
+✔ [10648/11522] Built Deprecated.Connes.SlopeCut.Path (5.5s)
+✔ [10649/11522] Built Deprecated.Connes.Dinur.Doubling (4.3s)
+✔ [10650/11522] Built Deprecated.Connes.HeatSeries (5.5s)
+✔ [10651/11522] Built Deprecated.Connes.Dinur.BridgeJoin.Charge (2.5s)
+✔ [10652/11522] Built Deprecated.Connes.JointTest.Seed (5.6s)
+✔ [10655/11522] Built Deprecated.Connes.Weighted.Advance (5.5s)
+✔ [10656/11522] Built Deprecated.Connes.Phase3Small.Delivery (6.1s)
+✔ [10657/11522] Built Deprecated.Connes.TerminalData (6.6s)
+✔ [10658/11522] Built Deprecated.Connes.FocusPair (6.2s)
+✔ [10659/11522] Built Deprecated.Connes.Weighted.Final (6.3s)
+✔ [10660/11525] Built Deprecated.Connes.Cross.Registers (5.0s)
+✔ [10661/11525] Built Deprecated.Connes.Prism.Orthogonal (6.1s)
+✔ [10663/11525] Built Deprecated.Connes.Phase3Gap.Sectors (5.4s)
+✔ [10666/11525] Built Deprecated.Connes.SaberBorrow (5.2s)
+✔ [10667/11525] Built Deprecated.Connes.Phase3Small.PearlPayload (5.6s)
+✔ [10668/11525] Built Deprecated.Connes.HeatMove (5.5s)
+✔ [10669/11525] Built Deprecated.Connes.Accel.Advance (4.8s)
+✔ [10670/11525] Built Deprecated.Connes.Weighted.AdaptiveCorner (4.8s)
+✔ [10671/11525] Built Deprecated.Connes.Phase3Gap.Prices (9.0s)
+✔ [10672/11525] Built Deprecated.Connes.Phase3Gap.Seven (9.0s)
+✔ [10673/11525] Built Deprecated.Connes.Phase3Small.Sound (5.3s)
+✔ [10676/11525] Built Deprecated.Connes.TerminalNormalize (4.8s)
+✔ [10677/11525] Built Deprecated.Connes.ATCutMassFit.SixCover (10s)
+✔ [10680/11525] Built Deprecated.Connes.FocusPaths (4.7s)
+✔ [10681/11525] Built Deprecated.Connes.SixGate (4.8s)
+✔ [10682/11525] Built Deprecated.Connes.Dinur.Rates (19s)
+✔ [10683/11525] Built Deprecated.Connes.Prism.Polynomial (6.2s)
+✔ [10684/11525] Built Deprecated.Connes.Cross.Fixed (6.4s)
+✔ [10685/11525] Built Deprecated.Connes.SaberSmall (5.9s)
+✔ [10686/11530] Built Deprecated.Connes.SkewHeat (5.1s)
+✔ [10687/11530] Built Deprecated.Connes.Phase3Obstruction.ScaleRows (6.8s)
+✔ [10691/11530] Built Deprecated.Connes.Accel.Recurrence (5.1s)
+⚠ [10692/11530] Built Deprecated.Connes.Phase3Obstruction.Distance (5.9s)
+warning: Deprecated/Connes/Phase3Obstruction/Distance.lean:30:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.radiusEstimate`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [10693/11532] Built Deprecated.Connes.Phase3Gap.Recenter (9.5s)
+✔ [10695/11534] Built Deprecated.Connes.Accel.Project (6.1s)
+⚠ [10696/11534] Replayed Connes.Phase3Obstruction.DawnSum
+warning: Connes/Phase3Obstruction/DawnSum.lean:19:5: unused variable `np`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [10698/11534] Built Deprecated.Connes.Phase3Gap.Sheet (6.1s)
+✔ [10699/11534] Built Deprecated.Connes.Dinur.BridgeFiber.Uniform (2.6s)
+✔ [10701/11540] Built Deprecated.Connes.Phase3Gap.Six (6.7s)
+✔ [10706/11540] Built Deprecated.Connes.Direct.Parameters (5.9s)
+✔ [10707/11540] Built Deprecated.Connes.Phase3Small.Coding (5.0s)
+✔ [10711/11540] Built Deprecated.Connes.FocusRays (5.6s)
+✔ [10713/11540] Built Deprecated.Connes.Cross.Transport (5.3s)
+✔ [10715/11540] Built Deprecated.Connes.Dinur.BridgeFiber.Affine (2.0s)
+✔ [10716/11540] Built Deprecated.Connes.Dinur.CutoffSlopeBase (2.3s)
+✔ [10717/11540] Built Deprecated.Connes.Dinur.BridgePath.Tests (2.7s)
+✔ [10718/11540] Built Deprecated.Connes.Accel.Extract (5.7s)
+✔ [10719/11540] Built Deprecated.Connes.Dinur.BridgeJoin.Game (5.6s)
+⚠ [10720/11540] Built Deprecated.Connes.Phase3Obstruction.SixSteps (6.6s)
+warning: Deprecated/Connes/Phase3Obstruction/SixSteps.lean:66:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.sixPairing`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [10721/11540] Built Deprecated.Connes.Spare.Channel (4.9s)
+✔ [10722/11544] Built Deprecated.Connes.Phase3Obstruction.QuadGain (8.7s)
+✔ [10725/11544] Built Deprecated.Connes.Phase3Gap.Chord (8.0s)
+✔ [10726/11544] Built Deprecated.Connes.Direct.Test (5.4s)
+✔ [10727/11544] Built Deprecated.Connes.Direct.Move (5.8s)
+✔ [10728/11544] Built Deprecated.Connes.Phase3Small.Original (5.4s)
+✔ [10729/11544] Built Deprecated.Connes.Phase3Small.Half (6.5s)
+✔ [10732/11544] Built Deprecated.Connes.Dinur.CutoffSlope (1.8s)
+✔ [10734/11544] Built Deprecated.Connes.Phase3Small.Foil (6.9s)
+✔ [10735/11544] Built Deprecated.Connes.Phase3Small.Snap (5.3s)
+✔ [10736/11544] Built Deprecated.Connes.FocusLinks (5.6s)
+✔ [10737/11544] Built Deprecated.Connes.Cross.Edges (5.5s)
+✔ [10738/11544] Built Deprecated.Connes.Dinur.BridgeClosed.Matching (4.9s)
+✔ [10739/11544] Built Deprecated.Connes.Accel.Sharp (5.4s)
+✔ [10740/11544] Built Deprecated.Connes.Phase3Obstruction.Minor (6.0s)
+✔ [10742/11546] Built Deprecated.Connes.Phase3Gap.Minor (6.4s)
+✔ [10745/11546] Built Deprecated.Connes.Dinur.BridgeFiber.Domination (2.5s)
+✔ [10746/11546] Built Deprecated.Connes.WordPush.Correct (6.3s)
+✔ [10747/11546] Built Deprecated.Connes.Phase3Gap.SharpWalk (8.7s)
+✔ [10748/11546] Built Deprecated.Connes.Direct.Regular (5.5s)
+✔ [10749/11546] Built Deprecated.Connes.Phase3Small.Corners (4.7s)
+✔ [10750/11546] Built Deprecated.Connes.Phase3Wing.Profile (12s)
+✔ [10751/11551] Built Deprecated.Connes.Phase3Small.Oar (4.6s)
+✔ [10756/11553] Built Deprecated.Connes.FocusWitness (5.2s)
+✔ [10757/11553] Built Deprecated.Connes.Cross.Level (5.1s)
+✔ [10758/11553] Built Deprecated.Connes.Dinur.BridgeFiber.Plan (3.1s)
+✔ [10759/11553] Built Deprecated.Connes.SixBalanced (5.2s)
+✔ [10760/11553] Built Deprecated.Connes.Orbit.Gradient (5.2s)
+✔ [10762/11553] Built Deprecated.Connes.CarryCharge (6.3s)
+✔ [10763/11553] Built Deprecated.Connes.Phase3Small.BirchPaths (9.1s)
+✔ [10766/11553] Built Deprecated.Connes.LiftCut.Support (5.1s)
+✔ [10767/11553] Built Deprecated.Connes.LiftCut.Embed (4.7s)
+✔ [10768/11553] Built Deprecated.Connes.Dinur.BridgePath.Labels (2.5s)
+✔ [10769/11553] Built Deprecated.Connes.Dinur.Subspace (2.6s)
+✔ [10770/11553] Built Deprecated.Connes.Phase3Small.Polar (6.3s)
+✔ [10771/11553] Built Deprecated.Connes.Phase3Gap.Rise (4.9s)
+✔ [10772/11553] Built Deprecated.Connes.Phase3Gap.Spin (5.1s)
+✔ [10773/11553] Built Deprecated.Connes.Phase3Gap.FastFoldPaths (5.2s)
+✔ [10774/11553] Built Deprecated.Connes.FocusBoard (4.9s)
+✔ [10775/11553] Built Deprecated.Connes.Phase3Gap.LaneStart (4.6s)
+✔ [10777/11561] Built Deprecated.Connes.Cross.Sound (4.8s)
+✔ [10778/11561] Built Deprecated.Connes.Phase3Wing.FlowPaths (17s)
+✔ [10779/11561] Built Deprecated.Connes.Dinur.BridgeFiber.Bits (2.7s)
+✔ [10780/11561] Built Deprecated.Connes.Phase3Gap.FlowSaberPaths (15s)
+✔ [10781/11561] Built Deprecated.Connes.Phase3Gap.FlowBraidPaths (16s)
+✔ [10784/11561] Built Deprecated.Connes.Dinur.BridgeFiber.Selected (2.4s)
+✔ [10785/11561] Built Deprecated.Connes.Twine.Pins (4.8s)
+✔ [10786/11561] Built Deprecated.Connes.Inset.Estimate (4.6s)
+✔ [10787/11561] Built Deprecated.Connes.Phase3Small.Flow (4.9s)
+✔ [10788/11561] Built Deprecated.Connes.LiftCut.Locate (5.3s)
+✔ [10789/11561] Built Deprecated.Connes.Dinur.Inspection (2.6s)
+✔ [10790/11561] Built Deprecated.Connes.Phase3Gap.SpinSteps (5.3s)
+✔ [10791/11561] Built Deprecated.Connes.Phase3Gap.FastFoldHits (4.8s)
+✔ [10792/11561] Built Deprecated.Connes.Phase3Weft.Scoring (4.9s)
+✔ [10794/11561] Built Deprecated.Connes.FocusFold65Paths (22s)
+✔ [10795/11561] Built Deprecated.Connes.Dinur.LumenCheck (3.0s)
+✔ [10796/11561] Built Deprecated.Connes.Prism.Layer (5.0s)
+✔ [10797/11561] Built Deprecated.Connes.Dinur.CutoffSecant (2.6s)
+✔ [10798/11561] Built Deprecated.Connes.Phase3Gap.LaneSaberPaths (8.9s)
+✔ [10801/11561] Built Deprecated.Connes.Phase3Wing.FlowHits (6.8s)
+✔ [10802/11561] Built Deprecated.Connes.Phase3Gap.FlowSaberHits (6.6s)
+✔ [10803/11561] Built Deprecated.Connes.Twine.ShortData (4.5s)
+✔ [10804/11561] Built Deprecated.Connes.Phase3Gap.FlowBraidHits (6.6s)
+✔ [10805/11561] Built Deprecated.Connes.Phase3Gap.LaneBraidPaths (14s)
+✔ [10806/11561] Built Deprecated.Connes.ATCutPad.Main (5.3s)
+✔ [10807/11561] Built Deprecated.Connes.SignWalk.Main (5.1s)
+✔ [10808/11561] Built Deprecated.Connes.QuickMatch.Pooled (5.6s)
+✔ [10809/11563] Built Deprecated.Connes.RaceMatch.Mixing (5.3s)
+✔ [10810/11563] Built Deprecated.Connes.Phase3Small.FastLift (5.9s)
+✔ [10811/11563] Built Deprecated.Connes.Phase3Gap.FastFoldLinks (5.0s)
+✔ [10814/11563] Built Deprecated.Connes.Dinur.CutoffPenaltyBase (3.8s)
+✔ [10815/11563] Built Deprecated.Connes.Dinur.LumenLimitBase (4.6s)
+✔ [10816/11563] Built Deprecated.Connes.FocusFold65Hits (7.6s)
+✔ [10817/11563] Built Deprecated.Connes.Prism.Advance (5.2s)
+✔ [10818/11563] Built Deprecated.Connes.Phase3Gap.LaneSaberHits (5.7s)
+✔ [10819/11563] Built Deprecated.Connes.PinScore.Accumulate (5.8s)
+✔ [10820/11563] Built Deprecated.Connes.Twine.ShortCheck (6.2s)
+✔ [10821/11563] Built Deprecated.Connes.Phase3Gap.ThinFlags (77s)
+✔ [10822/11563] Built Deprecated.Connes.Phase3Gap.ThinVector (78s)
+✔ [10823/11563] Built Deprecated.Connes.ShortPole.Polar (5.0s)
+✔ [10824/11563] Built Deprecated.Connes.ATCutTwirl.Main (5.3s)
+✔ [10825/11563] Built Deprecated.Connes.Phase3Gap.LaneBraidHits (5.7s)
+✔ [10828/11563] Built Deprecated.Connes.CapPrice.Pooled (5.4s)
+✔ [10830/11563] Built Deprecated.Connes.Phase3Gap.FlowSaberLinks (13s)
+✔ [10831/11563] Built Deprecated.Connes.Phase3Wing.FlowLinks (14s)
+✔ [10832/11563] Built Deprecated.Connes.Dinur.BridgePath.Binary (2.8s)
+✔ [10833/11563] Built Deprecated.Connes.Dinur.LumenLimit (3.1s)
+✔ [10834/11563] Built Deprecated.Connes.Phase3Small.Capture (5.8s)
+✔ [10835/11563] Built Deprecated.Connes.Phase3Gap.FlowBraidLinks (13s)
+✔ [10836/11563] Built Deprecated.Connes.Phase3Gap.FoldTerms (6.5s)
+✔ [10837/11563] Built Deprecated.Connes.BlockWing.Stage (5.6s)
+✔ [10839/11569] Built Deprecated.Connes.Prism.Path (5.7s)
+✔ [10841/11569] Built Deprecated.Connes.Phase3Gap.LaneSaberLinks (7.2s)
+✔ [10842/11569] Built Deprecated.Connes.PinScore.Finite (5.7s)
+✔ [10843/11569] Built Deprecated.Connes.Phase3Gap.Dual (5.8s)
+✔ [10844/11569] Built Deprecated.Connes.ShortLine.Matrix (5.4s)
+✔ [10845/11569] Built Deprecated.Connes.Dinur.BridgePath.Family (2.4s)
+✔ [10846/11569] Built Deprecated.Connes.Phase3Gap.LaneBraidLinks (7.0s)
+✔ [10847/11569] Built Deprecated.Connes.Phase3Gap.ThinSaber (7.3s)
+✔ [10848/11569] Built Deprecated.Connes.Phase3Small.ExactLoss (5.2s)
+✔ [10851/11571] Built Deprecated.Connes.Phase3Gap.TightTurn (5.4s)
+✔ [10852/11571] Built Deprecated.Connes.Phase3Wing.FareTwine (7.6s)
+✔ [10853/11574] Built Deprecated.Connes.Phase3Small.Rich (5.2s)
+✔ [10854/11574] Built Deprecated.Connes.Phase3Gap.RiseFlags (82s)
+✔ [10857/11574] Built Deprecated.Connes.Prism.Sound (5.3s)
+✔ [10859/11576] Built Deprecated.Connes.FocusFold65Links (18s)
+✔ [10860/11576] Built Deprecated.Connes.Phase3Gap.ThinBraid (7.3s)
+✔ [10861/11576] Built Deprecated.Connes.ShortBand.Interface (4.9s)
+✔ [10862/11576] Built Deprecated.Connes.PinScore.Loss (5.8s)
+✔ [10863/11578] Built Deprecated.Connes.Phase3Gap.LaneSaber (7.0s)
+⚠ [10865/11578] Replayed Connes.Phase3Gap.ChiselScale
+warning: Connes/Phase3Gap/ChiselScale.lean:40:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [10867/11578] Built Deprecated.Connes.Phase3Gap.TightForces (5.7s)
+✔ [10868/11578] Built Deprecated.Connes.Phase3Gap.LaneBraid (7.5s)
+✔ [10869/11578] Built Deprecated.Connes.Phase3Gap.RiseTurn (6.3s)
+✔ [10870/11578] Built Deprecated.Connes.Phase3Small.Sharp (5.3s)
+✔ [10872/11578] Built Deprecated.Connes.Phase3Small.Schedule (5.4s)
+✔ [10873/11580] Built Deprecated.Connes.BlockWing.SpanCheck (5.7s)
+✔ [10874/11580] Built Deprecated.Connes.Phase3Wing.Port (5.1s)
+✔ [10875/11580] Built Deprecated.Connes.Phase3Gap.Layer (5.1s)
+✔ [10878/11580] Built Deprecated.Connes.Taper.Sound (5.0s)
+✔ [10879/11580] Built Deprecated.Connes.Phase3Wing.Backwards (11s)
+✔ [10881/11580] Built Deprecated.Connes.ShortBand.Mass (5.3s)
+✔ [10882/11580] Built Deprecated.Connes.PinScore.Honest (5.5s)
+✔ [10883/11580] Built Deprecated.Connes.Phase3Gap.Estuary (5.5s)
+✔ [10884/11580] Built Deprecated.Connes.FocusFold65Cycles (7.8s)
+✔ [10885/11580] Built Deprecated.Connes.Phase3Weft.Strong (4.9s)
+✔ [10886/11580] Built Deprecated.Connes.Phase3Gap.RillBraid (5.4s)
+✔ [10887/11580] Built Deprecated.Connes.Phase3Small.Flint (5.3s)
+✔ [10889/11583] Built Deprecated.Connes.Phase3Small.Reed (6.5s)
+✔ [10890/11583] Built Deprecated.Connes.Phase3Small.Bend (6.6s)
+✔ [10891/11583] Built Deprecated.Connes.Phase3Small.Pearl (6.7s)
+✔ [10892/11583] Built Deprecated.Connes.Phase3Small.Knot (6.3s)
+✔ [10893/11583] Built Deprecated.Connes.Phase3Small.Cord (6.6s)
+✔ [10895/11583] Built Deprecated.Connes.Phase3Small.Basis (5.1s)
+✔ [10896/11583] Built Deprecated.Connes.Phase3Wing.Sector (5.2s)
+✔ [10897/11583] Built Deprecated.Connes.Dinur.DirectCost (2.7s)
+✔ [10898/11588] Built Deprecated.Connes.Phase3Wing.Layer (5.2s)
+✔ [10901/11590] Built Deprecated.Connes.Phase3Gap.Payload (6.2s)
+✔ [10902/11590] Built Deprecated.Connes.Phase3Gap.Bridge (6.2s)
+✔ [10903/11590] Built Deprecated.Connes.Dinur.BridgeHybrid.Bound (2.6s)
+✔ [10904/11590] Built Deprecated.Connes.Taper.LineData (5.7s)
+✔ [10905/11590] Built Deprecated.Connes.ShortBand.Global (5.6s)
+✔ [10906/11590] Built Deprecated.Connes.Phase3Weft.Exact (5.0s)
+✔ [10907/11590] Built Deprecated.Connes.Phase3Small.Star (4.5s)
+✔ [10908/11590] Built Deprecated.Connes.Phase3Small.Relay (6.5s)
+✔ [10909/11590] Built Deprecated.Connes.Phase3Small.Sector (6.7s)
+⚠ [10910/11590] Built Deprecated.Connes.Phase3Small.SwitchRow (6.7s)
+warning: Deprecated/Connes/Phase3Small/SwitchRow.lean:22:13: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Deprecated/Connes/Phase3Small/SwitchRow.lean:22:33: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Deprecated/Connes/Phase3Small/SwitchRow.lean:23:8: unused variable `i`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Deprecated/Connes/Phase3Small/SwitchRow.lean:23:10: unused variable `j`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [10913/11590] Built Deprecated.Connes.Phase3Wing.Compression (6.5s)
+✔ [10914/11590] Built Deprecated.Connes.Phase3Wing.Pivot (6.6s)
+✔ [10917/11590] Built Deprecated.Connes.Phase3Wing.Plate (6.4s)
+✔ [10918/11590] Built Deprecated.Connes.Phase3Wing.Reading (6.3s)
+✔ [10919/11590] Built Deprecated.Connes.Dinur.BeamTransfer (2.4s)
+✔ [10920/11590] Built Deprecated.Connes.Dinur.Block (2.5s)
+✔ [10921/11590] Built Deprecated.Connes.Phase3Wing.TrussPalette (5.6s)
+✔ [10922/11590] Built Deprecated.Connes.Phase3Wing.Rung (5.8s)
+✔ [10923/11590] Built Deprecated.Connes.Phase3Wing.TwillMix (5.1s)
+✔ [10924/11590] Built Deprecated.Connes.Phase3Gap.FiveSound (5.6s)
+✔ [10925/11590] Built Deprecated.Connes.Taper.LineCheck (5.8s)
+✔ [10926/11590] Built Deprecated.Connes.Phase3Gap.BundleSound (5.0s)
+✔ [10927/11590] Built Deprecated.Connes.ATCutMassFit.SixBudget (6.7s)
+✔ [10928/11590] Built Deprecated.Connes.PullFit.FourBudget (5.1s)
+✔ [10929/11590] Built Deprecated.Connes.FluxFit.Final (5.4s)
+✔ [10932/11598] Built Deprecated.Connes.ATCutSwing.Smoother (5.2s)
+✔ [10934/11598] Built Deprecated.Connes.Phase3Small.RelayResult (5.6s)
+✔ [10935/11598] Built Deprecated.Connes.Dinur.SecantTransfer (2.8s)
+✔ [10936/11598] Built Deprecated.Connes.Phase3Small.OrbitPeak (5.5s)
+✔ [10937/11598] Built Deprecated.Connes.Phase3Small.PeakLift (5.6s)
+✔ [10938/11598] Built Deprecated.Connes.Dinur.Power (2.6s)
+✔ [10939/11598] Built Deprecated.Connes.Phase3Small.Switched (5.5s)
+✔ [10940/11598] Built Deprecated.Connes.Phase3Wing.Skip (5.5s)
+✔ [10941/11598] Built Deprecated.Connes.Phase3Wing.Block (5.1s)
+✔ [10942/11598] Built Deprecated.Connes.Phase3Wing.Cycled (5.4s)
+✔ [10944/11598] Built Deprecated.Connes.EchoSync (5.2s)
+✔ [10945/11598] Built Deprecated.Connes.Phase3Gap.Slim (5.9s)
+✔ [10947/11598] Built Deprecated.Connes.Phase3Wing.EarlyPass (6.4s)
+✔ [10948/11598] Built Deprecated.Connes.Dinur.CutoffPenalty (2.1s)
+✔ [10949/11598] Built Deprecated.Connes.ATCutMassFit.Final (5.6s)
+✔ [10950/11598] Built Deprecated.Connes.CarryCut (5.7s)
+✔ [10951/11598] Built Deprecated.Connes.SkewSwing (5.3s)
+✔ [10952/11598] Built Deprecated.Connes.Dinur.SecantPacking (2.3s)
+✔ [10953/11598] Built Deprecated.Connes.Dinur.Slots (6.6s)
+✔ [10954/11598] Built Deprecated.Connes.Phase3Small.Quill (5.3s)
+✔ [10957/11598] Built Deprecated.Connes.Phase3Small.Lark (5.2s)
+✔ [10958/11598] Built Deprecated.Connes.Phase3Small.GrainRelay (5.5s)
+✔ [10959/11598] Built Deprecated.Connes.Phase3Small.Shifted (5.2s)
+✔ [10960/11598] Built Deprecated.Connes.Phase3Wing.Guide (5.5s)
+✔ [10961/11598] Built Deprecated.Connes.Phase3Wing.NestSound (5.0s)
+✔ [10962/11598] Built Deprecated.Connes.Phase3Wing.Lever (5.7s)
+✔ [10965/11598] Built Deprecated.Connes.ATCutMassFit.Smoother (5.4s)
+✔ [10966/11598] Built Deprecated.Connes.Phase3Obstruction.Start (5.0s)
+✔ [10967/11598] Built Deprecated.Connes.Phase3Wing.Second (11s)
+✔ [10968/11598] Built Deprecated.Connes.Phase3Wing.Routed (5.4s)
+✔ [10969/11598] Built Deprecated.Connes.Phase3Wing.TwillRouted (5.3s)
+✔ [10970/11598] Built Deprecated.Connes.Phase3Small.GrainLinks (4.9s)
+✔ [10972/11598] Built Deprecated.Connes.Dinur.BridgeWalsh.Bilateral (2.7s)
+✔ [10973/11598] Built Deprecated.Connes.Phase3Wing.Shortcut (5.1s)
+✔ [10974/11598] Built Deprecated.Connes.Phase3Wing.Directions (13s)
+✔ [10975/11598] Built Deprecated.Connes.Phase3Wing.Settle (5.3s)
+✔ [10976/11598] Built Deprecated.Connes.Phase3Wing.CleanAngle (5.4s)
+✔ [10977/11598] Built Deprecated.Connes.Phase3Wing.Crossing (5.5s)
+✔ [10978/11598] Built Deprecated.Connes.CarryGames (4.9s)
+✔ [10979/11598] Built Deprecated.Connes.Phase3Obstruction.TwinSigns (6.0s)
+✔ [10980/11598] Built Deprecated.Connes.Phase3Obstruction.Panel (5.8s)
+✔ [10981/11598] Built Deprecated.Connes.Phase3Obstruction.LocalRadius (6.1s)
+✔ [10982/11598] Built Deprecated.Connes.Phase3Obstruction.Mass58Cover (9.8s)
+✔ [10983/11598] Built Deprecated.Connes.Phase3Obstruction.Mass61Cover (10s)
+✔ [10984/11598] Built Deprecated.Connes.Phase3Obstruction.Mass67Cover (10s)
+✔ [10986/11598] Built Deprecated.Connes.Phase3Obstruction.Signs (6.6s)
+✔ [10987/11598] Built Deprecated.Connes.Phase3Obstruction.FourSmoothing (12s)
+⚠ [10988/11598] Built Deprecated.Connes.Phase3Obstruction.Chain (6.8s)
+warning: Deprecated/Connes/Phase3Obstruction/Chain.lean:19:59: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [10989/11598] Built Deprecated.Connes.Phase3Obstruction.Middle (7.1s)
+warning: Deprecated/Connes/Phase3Obstruction/Middle.lean:58:8: automatically included section variable(s) unused in theorem `_private.Deprecated.Connes.Phase3Obstruction.Middle.0.MIPStar.Connes.Phase3Obstruction.scoreThree`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [10990/11598] Built Deprecated.Connes.Phase3Wing.Scores (6.4s)
+✔ [10991/11598] Built Deprecated.Connes.Phase3Small.GrainGauge (6.4s)
+✔ [10992/11598] Built Deprecated.Connes.Phase3Wing.CleanTriple (6.4s)
+✔ [10993/11598] Built Deprecated.Connes.Phase3Wing.Relay (5.1s)
+✔ [10994/11598] Built Deprecated.Connes.Phase3Small.LarkClosed (4.9s)
+✔ [10995/11598] Built Deprecated.Connes.Phase3Small.QuillClosed (5.8s)
+✔ [10996/11598] Built Deprecated.Connes.Phase3Gap.FourGame (5.9s)
+✔ [10997/11598] Built Deprecated.Connes.Phase3Gap.HexGame (6.1s)
+✔ [10998/11598] Built Deprecated.Connes.Phase3Gap.SeptGame (5.9s)
+✔ [10999/11598] Built Deprecated.Connes.Phase3Gap.OctGame (5.8s)
+✔ [11000/11598] Built Deprecated.Connes.Phase3Gap.BraidFiveGame (5.4s)
+✔ [11001/11598] Built Deprecated.Connes.Phase3Gap.BraidSixGame (5.2s)
+✔ [11002/11598] Built Deprecated.Connes.Phase3Wing.Flags (98s)
+✔ [11003/11598] Built Deprecated.Connes.Phase3Gap.BraidSevenGame (5.6s)
+✔ [11004/11598] Built Deprecated.Connes.Phase3Gap.BraidNineGame (5.9s)
+✔ [11005/11598] Built Deprecated.Connes.Phase3Gap.WovenGame (6.1s)
+✔ [11006/11598] Built Deprecated.Connes.Phase3Gap.FiveGame (6.1s)
+✔ [11007/11598] Built Deprecated.Connes.Phase3Small.StarClosed (6.0s)
+✔ [11008/11598] Built Deprecated.Connes.Phase3Small.CordClosed (5.7s)
+✔ [11009/11598] Built Deprecated.Connes.Phase3Small.KnotClosed (5.4s)
+✔ [11010/11598] Built Deprecated.Connes.Phase3Small.PearlClosed (4.0s)
+✔ [11011/11598] Built Deprecated.Connes.Phase3Small.BendClosed (5.3s)
+✔ [11012/11598] Built Deprecated.Connes.Phase3Small.ReedClosed (5.9s)
+✔ [11013/11598] Built Deprecated.Connes.Phase3Small.FlintClosed (6.4s)
+✔ [11014/11598] Built Deprecated.Connes.Phase3Small.FoilClosed (6.3s)
+✔ [11015/11598] Built Deprecated.Connes.Phase3Small.HalfClosed (6.3s)
+✔ [11017/11598] Built Deprecated.Connes.CarryTrade (5.9s)
+✔ [11018/11598] Built Deprecated.Connes.Phase3Obstruction.TwinBudget (6.5s)
+✔ [11019/11598] Built Deprecated.Connes.Phase3Obstruction.Thin (6.0s)
+✔ [11020/11598] Built Deprecated.Connes.Phase3Obstruction.Mass58Budget (6.8s)
+✔ [11021/11598] Built Deprecated.Connes.Phase3Obstruction.Mass67Budget (6.6s)
+✔ [11022/11598] Built Deprecated.Connes.Phase3Obstruction.Heat34 (6.3s)
+✔ [11023/11598] Built Deprecated.Connes.Phase3Obstruction.Arcs (7.4s)
+✔ [11024/11598] Built Deprecated.Connes.Phase3Obstruction.ThreeSigns (7.8s)
+✔ [11025/11598] Built Deprecated.Connes.Phase3Obstruction.Stage (6.4s)
+✔ [11026/11598] Built Deprecated.Connes.Phase3Obstruction.Mass61Budget (7.9s)
+✔ [11027/11598] Built Deprecated.Connes.Phase3Obstruction.Window (6.7s)
+✔ [11028/11598] Built Deprecated.Connes.Phase3Wing.Fused (4.9s)
+✔ [11029/11598] Built Deprecated.Connes.Phase3Wing.LanternPrepare (5.1s)
+✔ [11031/11598] Built Deprecated.Connes.Phase3Gap.DeskRates (6.5s)
+✔ [11032/11598] Built Deprecated.Connes.Phase3Small.Coast (6.4s)
+✔ [11033/11598] Built Deprecated.Connes.Phase3Small.GrainReady (6.8s)
+✔ [11034/11598] Built Deprecated.Connes.Phase3Wing.RelayPivot (6.8s)
+✔ [11035/11598] Built Deprecated.Connes.Phase3Wing.CleanGuide (6.9s)
+✔ [11036/11598] Built Deprecated.Connes.Phase3Small.FlintWeighted (6.3s)
+✔ [11037/11598] Built Deprecated.Connes.Phase3Small.AlternateReady (6.5s)
+✔ [11038/11598] Built Deprecated.Connes.Phase3Small.PearlWeighted (5.4s)
+✔ [11039/11598] Built Deprecated.Connes.Phase3Small.WeightedResults (5.0s)
+✔ [11040/11598] Built Deprecated.Connes.Phase3Gap.NewForce (7.0s)
+✔ [11041/11598] Built Deprecated.Connes.Phase3Obstruction.Flex (7.2s)
+✔ [11042/11598] Built Deprecated.Connes.Phase3Obstruction.TwinReturn (7.9s)
+✔ [11044/11598] Built Deprecated.Connes.Phase3Obstruction.Ends (6.9s)
+✔ [11045/11598] Built Deprecated.Connes.Phase3Obstruction.Heat33 (7.6s)
+✔ [11046/11598] Built Deprecated.Connes.Phase3Obstruction.Fund (8.4s)
+✔ [11047/11598] Built Deprecated.Connes.Phase3Obstruction.Shade (5.5s)
+✔ [11048/11598] Built Deprecated.Connes.Phase3Wing.Transfer (5.5s)
+✔ [11049/11598] Built Deprecated.Connes.Phase3Small.CoastReport (6.2s)
+✔ [11050/11598] Built Deprecated.Connes.Phase3Wing.LanternTurn (6.2s)
+✔ [11051/11598] Built Deprecated.Connes.Phase3Wing.NacreCheck (6.1s)
+✔ [11052/11598] Built Deprecated.Connes.Phase3Wing.PlumCheck (6.5s)
+✔ [11053/11598] Built Deprecated.Connes.Phase3Wing.IrisCheck (6.6s)
+✔ [11054/11598] Built Deprecated.Connes.Phase3Wing.HarpCheck (5.1s)
+✔ [11055/11598] Built Deprecated.Connes.Phase3Wing.CleanPath (4.7s)
+✔ [11057/11598] Built Deprecated.Connes.Phase3Small.Alternate (6.3s)
+✔ [11058/11598] Built Deprecated.Connes.Phase3Obstruction.TwinMain (6.4s)
+✔ [11059/11598] Built Deprecated.Connes.Phase3Gap.Radius (6.8s)
+✔ [11060/11598] Built Deprecated.Connes.Phase3Wing.Priced (6.9s)
+✔ [11061/11598] Built Deprecated.Connes.Phase3Obstruction.Flexible (6.8s)
+⚠ [11062/11598] Built Deprecated.Connes.Phase3Obstruction.Transport (6.6s)
+warning: Deprecated/Connes/Phase3Obstruction/Transport.lean:67:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.jointDisp`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11063/11598] Built Deprecated.Connes.Phase3Wing.Starts (10s)
+⚠ [11064/11598] Built Deprecated.Connes.Phase3Obstruction.Pump (5.0s)
+warning: Deprecated/Connes/Phase3Obstruction/Pump.lean:44:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Funds.here`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11065/11598] Built Deprecated.Connes.Phase3Wing.CleanFinish (6.3s)
+ℹ [11067/11598] Built Deprecated.CheckCarry (29s)
+info: Deprecated/CheckCarry.lean:13:0: Carry.no : ¬Crown.Witness (Crown.tiny 192)
+info: Deprecated/CheckCarry.lean:14:0: 'MIPStar.Connes.Carry.no' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:15:0: Carry.paper : Duo.Result Double.First.small 61 58 562
+info: Deprecated/CheckCarry.lean:16:0: 'MIPStar.Connes.Carry.paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:17:0: Carry.other : Duo.Result Shard55.small 58 55 612
+info: Deprecated/CheckCarry.lean:18:0: 'MIPStar.Connes.Carry.other' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:19:0: Carry.ten : Single.Result Single10.game 10 10 583
+info: Deprecated/CheckCarry.lean:20:0: 'MIPStar.Connes.Carry.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:21:0: Carry.eleven : Single.Result Single11.game 11 11 533
+info: Deprecated/CheckCarry.lean:22:0: 'MIPStar.Connes.Carry.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:23:0: Carry.thirteen : Single.Result Single13x8.game 13 8 571
+info: Deprecated/CheckCarry.lean:24:0: 'MIPStar.Connes.Carry.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:25:0: Carry.fourteen : Single.Result Single14x8.game 14 8 521
+info: Deprecated/CheckCarry.lean:26:0: 'MIPStar.Connes.Carry.fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:27:0: Carry.seventeen : Single.Result Single17x12.game 17 12 484
+info: Deprecated/CheckCarry.lean:28:0: 'MIPStar.Connes.Carry.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Deprecated/CheckCarry.lean:29:0: Carry.singleWing : SingleRect.Result SingleWing.game 13 16 788
+info: Deprecated/CheckCarry.lean:30:0: 'MIPStar.Connes.Carry.singleWing' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [11068/11598] Built Deprecated.Connes.Phase3Obstruction.Cost (7.2s)
+warning: Deprecated/Connes/Phase3Obstruction/Cost.lean:44:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.billCoeffs`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11069/11598] Built Deprecated.Connes.Phase3Wing.LanternBudget (5.5s)
+✔ [11070/11598] Built Deprecated.Connes.Phase3Small.CoastLocal (4.0s)
+⚠ [11071/11598] Built Deprecated.Connes.Phase3Obstruction.Short (9.3s)
+warning: Deprecated/Connes/Phase3Obstruction/Short.lean:83:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.shortDisp`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Deprecated/Connes/Phase3Obstruction/Short.lean:97:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.threeDisp`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11072/11598] Built Deprecated.Connes.Phase3Wing.Finish (7.9s)
+✔ [11074/11598] Built Deprecated.Connes.Phase3Wing.IrisRouteData (4.9s)
+✔ [11075/11598] Built Deprecated.Connes.Phase3Wing.CleanReturn (5.7s)
+✔ [11076/11598] Built Deprecated.Connes.Phase3Weft.Prices (6.0s)
+✔ [11077/11598] Built Deprecated.Connes.Phase3Obstruction.FlexLines (7.2s)
+✔ [11078/11598] Built Deprecated.Connes.Phase3Wing.TrussStripe (7.0s)
+⚠ [11080/11598] Built Deprecated.Connes.Phase3Obstruction.Fleet (7.6s)
+warning: Deprecated/Connes/Phase3Obstruction/Fleet.lean:80:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Fleet.begin`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11081/11598] Built Deprecated.Connes.Phase3Obstruction.Light (7.5s)
+✔ [11082/11598] Built Deprecated.Connes.Phase3Obstruction.Rate (6.2s)
+✔ [11083/11598] Built Deprecated.Connes.Phase3Wing.LanternLimits (4.9s)
+✔ [11085/11598] Built Deprecated.Connes.Phase3Obstruction.Travel (9.4s)
+✔ [11086/11598] Built Deprecated.Connes.Phase3Small.CoastRates (5.2s)
+✔ [11088/11598] Built Deprecated.Connes.Phase3Wing.Deferred (5.3s)
+✔ [11089/11598] Built Deprecated.Connes.Phase3Weft.Tables (5.4s)
+✔ [11090/11598] Built Deprecated.Connes.Phase3Gap.Binary (5.6s)
+✔ [11092/11598] Built Deprecated.Connes.Phase3Wing.Harp (5.8s)
+✔ [11093/11598] Built Deprecated.Connes.Phase3Obstruction.Plain (6.1s)
+✔ [11094/11598] Built Deprecated.Connes.Phase3Obstruction.FlexGap (7.4s)
+⚠ [11095/11598] Built Deprecated.Connes.Phase3Obstruction.TunedCost (6.2s)
+warning: Deprecated/Connes/Phase3Obstruction/TunedCost.lean:11:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.invoiceRate`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11097/11598] Built Deprecated.Connes.Phase3Obstruction.CompactSeries (5.8s)
+✔ [11098/11598] Built Deprecated.Connes.Phase3Obstruction.Pace (5.9s)
+✔ [11100/11598] Built Deprecated.Connes.Phase3Obstruction.Axes (5.7s)
+✔ [11101/11598] Built Deprecated.Connes.Phase3Small.CoastCost (5.4s)
+✔ [11103/11598] Built Deprecated.Connes.Phase3Small.CoastDeliver (5.2s)
+✔ [11104/11598] Built Deprecated.Connes.Phase3Wing.NestResult (5.9s)
+✔ [11105/11598] Built Deprecated.Connes.Phase3Weft.Specialize (5.0s)
+✔ [11106/11598] Built Deprecated.Connes.Phase3Wing.Nacre (5.9s)
+✔ [11108/11598] Built Deprecated.Connes.Phase3Obstruction.AngleMean (6.0s)
+⚠ [11109/11598] Built Deprecated.Connes.Phase3Obstruction.FleetRate (6.2s)
+warning: Deprecated/Connes/Phase3Obstruction/FleetRate.lean:13:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.fleetInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11110/11598] Built Deprecated.Connes.Phase3Obstruction.GainInputs (6.2s)
+⚠ [11112/11598] Built Deprecated.Connes.Phase3Obstruction.Rapid (6.5s)
+warning: Deprecated/Connes/Phase3Obstruction/Rapid.lean:35:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Pulse.reduce`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Deprecated/Connes/Phase3Obstruction/Rapid.lean:61:60: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Deprecated/Connes/Phase3Obstruction/Rapid.lean:66:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.trail`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11113/11598] Built Deprecated.Connes.Phase3Small.TideBasics (5.2s)
+✔ [11114/11598] Built Deprecated.Connes.Phase3Obstruction.NineGain (8.5s)
+✔ [11115/11598] Built Deprecated.Connes.Phase3Wing.VeinBound (5.1s)
+✔ [11117/11598] Built Deprecated.Connes.Phase3Weft.RadiusCosts (5.3s)
+✔ [11118/11598] Built Deprecated.Connes.Phase3Gap.FlintBinary (5.0s)
+✔ [11119/11598] Built Deprecated.Connes.Phase3Small.CoastReady (9.8s)
+✔ [11120/11598] Built Deprecated.Connes.Phase3Obstruction.CrossPrice (5.8s)
+✔ [11146/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedResidual (6.3s)
+✔ [11147/11598] Built Deprecated.Connes.Phase3Obstruction.Meter (6.1s)
+✔ [11151/11598] Built Deprecated.Connes.Phase3Obstruction.Tuned (6.5s)
+⚠ [11152/11598] Built Deprecated.Connes.Phase3Obstruction.Cruise (7.0s)
+warning: Deprecated/Connes/Phase3Obstruction/Cruise.lean:19:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.GainInputs.midpoint`:
+  c
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit c in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11153/11598] Built Deprecated.Connes.Phase3Small.TidePins (5.4s)
+✔ [11154/11598] Built Deprecated.Connes.Phase3Obstruction.Heat31 (6.3s)
+✔ [11155/11598] Built Deprecated.Connes.Phase3Wing.TwillResults (5.1s)
+✔ [11156/11598] Built Deprecated.Connes.Phase3Obstruction.Levels (5.5s)
+✔ [11157/11598] Built Deprecated.Connes.Phase3Obstruction.QuadResult (5.9s)
+✔ [11158/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedPair (6.8s)
+✔ [11159/11598] Built Deprecated.Connes.Phase3Obstruction.Forecast (5.9s)
+✔ [11160/11598] Built Deprecated.Connes.Phase3Small.TideMove (5.4s)
+✔ [11161/11598] Built Deprecated.Connes.Phase3Small.TideReady (7.2s)
+✔ [11162/11598] Built Deprecated.Connes.Phase3Obstruction.Split (7.9s)
+✔ [11163/11598] Built Deprecated.Connes.Phase3Gap.FirGame (5.5s)
+✔ [11164/11598] Built Deprecated.Connes.Phase3Gap.PineGame (5.6s)
+✔ [11165/11598] Built Deprecated.Connes.Phase3Gap.AshGame (5.4s)
+✔ [11166/11598] Built Deprecated.Connes.Phase3Obstruction.Quotas (6.7s)
+✔ [11167/11598] Built Deprecated.Connes.Phase3Gap.ElmGame (5.4s)
+✔ [11168/11598] Built Deprecated.Connes.Phase3Gap.OakGame (4.9s)
+✔ [11169/11598] Built Deprecated.Connes.Phase3Gap.AspenGame (5.1s)
+✔ [11170/11598] Built Deprecated.Connes.Phase3Gap.CedarGame (6.3s)
+✔ [11171/11598] Built Deprecated.Connes.Phase3Gap.SpruceGame (6.2s)
+✔ [11172/11598] Built Deprecated.Connes.Phase3Gap.MapleGame (6.2s)
+✔ [11173/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedGap (7.6s)
+⚠ [11174/11598] Built Deprecated.Connes.Phase3Obstruction.Rally (7.5s)
+warning: Deprecated/Connes/Phase3Obstruction/Rally.lean:48:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Voyage.reduce`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Deprecated/Connes/Phase3Obstruction/Rally.lean:74:59: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Deprecated/Connes/Phase3Obstruction/Rally.lean:79:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.trackSteps`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11175/11598] Built Deprecated.Connes.Phase3Obstruction.Metered (7.1s)
+✔ [11176/11598] Built Deprecated.Connes.Phase3Small.TideRead (4.9s)
+✔ [11177/11598] Built Deprecated.Connes.Phase3Obstruction.QuotaRate (5.0s)
+✔ [11178/11598] Built Deprecated.Connes.Phase3Obstruction.Heat30 (6.6s)
+✔ [11179/11598] Built Deprecated.Connes.Phase3Small.TideBound (5.1s)
+✔ [11180/11598] Built Deprecated.Connes.Phase3Obstruction.RallyEnd (5.6s)
+✔ [11181/11598] Built Deprecated.Connes.Phase3Obstruction.ShortShears (6.4s)
+✔ [11182/11598] Built Deprecated.Connes.Phase3Obstruction.TwinHeat (6.3s)
+✔ [11183/11598] Built Deprecated.Connes.Phase3Small.TideGames (5.6s)
+✔ [11184/11598] Built Deprecated.Connes.Phase3Obstruction.Dusk (6.6s)
+✔ [11185/11598] Built Deprecated.Connes.Phase3Obstruction.TwinSix (7.2s)
+✔ [11186/11598] Built Deprecated.Connes.Phase3Obstruction.TwinFour (7.5s)
+✔ [11187/11598] Built Deprecated.Connes.Phase3Obstruction.CenterOrbit (7.7s)
+✔ [11188/11598] Built Deprecated.Connes.Phase3Obstruction.SolarTable (40s)
+⚠ [11189/11598] Built Deprecated.Connes.Phase3Obstruction.Caravan (6.9s)
+warning: Deprecated/Connes/Phase3Obstruction/Caravan.lean:88:62: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11190/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedGain (9.3s)
+✔ [11191/11598] Built Deprecated.Connes.Phase3Small.DriftCuts (11s)
+✔ [11192/11598] Built Deprecated.Connes.Phase3Obstruction.SolarCounts (6.2s)
+✔ [11193/11598] Built Deprecated.Connes.Phase3Obstruction.SteepLinks (6.9s)
+✔ [11194/11598] Built Deprecated.Connes.Phase3Obstruction.Timed (6.5s)
+✔ [11195/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedHeat (5.6s)
+✔ [11196/11598] Built Deprecated.Connes.Phase3Small.DriftOuter (5.7s)
+✔ [11197/11598] Built Deprecated.Connes.Phase3Small.DriftPart (5.8s)
+✔ [11198/11598] Built Deprecated.Connes.Phase3Obstruction.SolarLength (5.8s)
+✔ [11199/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedTwin (6.1s)
+⚠ [11200/11598] Built Deprecated.Connes.Phase3Obstruction.PlainRate (6.6s)
+warning: Deprecated/Connes/Phase3Obstruction/PlainRate.lean:15:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11201/11598] Built Deprecated.Connes.Phase3Obstruction.SteepPair (7.1s)
+✔ [11202/11598] Built Deprecated.Connes.Phase3Small.DriftBlend (5.0s)
+✔ [11203/11598] Built Deprecated.Connes.Phase3Obstruction.SolarMean (5.1s)
+✔ [11204/11598] Built Deprecated.Connes.Phase3Obstruction.OrientedMain (5.2s)
+✔ [11205/11598] Built Deprecated.Connes.Phase3Small.DriftRead (5.1s)
+✔ [11206/11598] Built Deprecated.Connes.Phase3Obstruction.AngleSum (5.9s)
+✔ [11207/11598] Built Deprecated.Connes.Phase3Obstruction.SteepGap (6.3s)
+✔ [11208/11598] Built Deprecated.Connes.Phase3Obstruction.SolarGap (6.7s)
+✔ [11209/11598] Built Deprecated.Connes.Phase3Obstruction.SteepBound (5.3s)
+✔ [11210/11598] Built Deprecated.Connes.Phase3Obstruction.LocalAngle (6.2s)
+✔ [11211/11598] Built Deprecated.Connes.Phase3Gap.DeskRead (7.4s)
+✔ [11212/11598] Built Deprecated.Connes.Phase3Obstruction.SolarCompare (5.4s)
+✔ [11213/11598] Built Deprecated.Connes.Phase3Obstruction.SteepReach (5.7s)
+✔ [11214/11598] Built Deprecated.Connes.Phase3Obstruction.Tip (5.8s)
+✔ [11215/11598] Built Deprecated.Connes.Phase3Gap.DeskBound (5.2s)
+✔ [11216/11598] Built Deprecated.Connes.Phase3Small.BeamCosting (14s)
+✔ [11217/11598] Built Deprecated.Connes.Phase3Obstruction.SolarShape (6.8s)
+✔ [11218/11598] Built Deprecated.Connes.Phase3Obstruction.LampInterface (5.5s)
+✔ [11219/11598] Built Deprecated.Connes.Phase3Obstruction.SmallBill (5.7s)
+✔ [11220/11598] Built Deprecated.Connes.Phase3Small.BeamOld (5.4s)
+✔ [11221/11598] Built Deprecated.Connes.Phase3Obstruction.SteepGain (8.3s)
+✔ [11222/11598] Built Deprecated.Connes.Phase3Gap.DeskGame (9.9s)
+✔ [11223/11598] Built Deprecated.Connes.Phase3Obstruction.SolarAveraged (5.0s)
+✔ [11224/11598] Built Deprecated.Connes.Phase3Small.BeamPart (5.3s)
+✔ [11225/11598] Built Deprecated.Connes.Phase3Obstruction.CentralFleet (7.4s)
+✔ [11226/11598] Built Deprecated.Connes.Phase3Obstruction.SteepHeat (5.6s)
+✔ [11227/11598] Built Deprecated.Connes.Phase3Gap.DeskPaper (5.1s)
+✔ [11228/11598] Built Deprecated.Connes.Phase3Obstruction.SolarBlend (5.6s)
+✔ [11229/11598] Built Deprecated.Connes.Phase3Small.BeamBlend (5.7s)
+✔ [11230/11598] Built Deprecated.Connes.Phase3Obstruction.SteepTwin (5.8s)
+✔ [11231/11598] Built Deprecated.Connes.Phase3Obstruction.CentralQuotas (7.1s)
+✔ [11232/11598] Built Deprecated.Connes.Phase3Obstruction.SolarOrder (5.0s)
+✔ [11233/11598] Built Deprecated.Connes.Phase3Small.BeamRead (5.1s)
+✔ [11234/11598] Built Deprecated.Connes.Phase3Obstruction.SteepMain (5.1s)
+✔ [11235/11598] Built Deprecated.Connes.Phase3Obstruction.CentralSchedule (6.9s)
+✔ [11236/11598] Built Deprecated.Connes.Phase3Obstruction.SolarShear (5.7s)
+✔ [11237/11598] Built Deprecated.Connes.Phase3Small.BeamBound (5.5s)
+✔ [11238/11598] Built Deprecated.Connes.Phase3Small.SpurRead (6.2s)
+✔ [11239/11598] Built Deprecated.Connes.Phase3Obstruction.Exchange (5.7s)
+✔ [11240/11598] Built Deprecated.Connes.Phase3Obstruction.SolarLamp (5.9s)
+✔ [11241/11598] Built Deprecated.Connes.Phase3Gap.PointTransport (5.7s)
+✔ [11242/11598] Built Deprecated.Connes.Phase3Small.BeamGames (5.7s)
+✔ [11243/11598] Built Deprecated.Connes.Phase3Small.SpurBound (5.9s)
+✔ [11244/11598] Built Deprecated.Connes.Phase3Small.Feather (5.7s)
+✔ [11245/11598] Built Deprecated.Connes.Phase3Obstruction.BendPair (5.8s)
+✔ [11246/11598] Built Deprecated.Connes.Phase3Obstruction.SolarSlots (7.5s)
+✔ [11247/11598] Built Deprecated.Connes.Phase3Obstruction.PositiveFleet (8.3s)
+✔ [11248/11598] Built Deprecated.Connes.Phase3Gap.PointForce (6.5s)
+✔ [11249/11598] Built Deprecated.Connes.Phase3Gap.PointScore (6.5s)
+✔ [11250/11598] Built Deprecated.Connes.Phase3Wing.RayTransport (6.6s)
+✔ [11251/11598] Built Deprecated.Connes.Phase3Small.GullClosed (10s)
+✔ [11252/11598] Built Deprecated.Connes.Phase3Small.WrenClosed (10s)
+✔ [11253/11598] Built Deprecated.Connes.Phase3Small.TiltCompare (5.5s)
+✔ [11254/11598] Built Deprecated.Connes.Phase3Small.BirchAnti (6.0s)
+✔ [11255/11598] Built Deprecated.Connes.Phase3Small.FeatherPins (5.9s)
+✔ [11256/11598] Built Deprecated.Connes.Phase3Small.Fletch (6.0s)
+✔ [11257/11598] Built Deprecated.Connes.Phase3Obstruction.BendCharge (6.2s)
+✔ [11258/11598] Built Deprecated.Connes.Phase3Small.FinchClosed (9.3s)
+✔ [11259/11598] Built Deprecated.Connes.Phase3Obstruction.SolarReserveBase (6.1s)
+✔ [11260/11598] Built Deprecated.Connes.Phase3Gap.PointPayload (6.9s)
+✔ [11261/11598] Built Deprecated.Connes.Phase3Gap.PointBundle (7.5s)
+✔ [11262/11598] Built Deprecated.Connes.Phase3Gap.PilotScore (6.6s)
+✔ [11263/11598] Built Deprecated.Connes.Phase3Gap.PointHalf (6.9s)
+✔ [11264/11598] Built Deprecated.Connes.Phase3Obstruction.PositiveQuotas (8.4s)
+✔ [11265/11598] Built Deprecated.Connes.Phase3Gap.BranchTurn (7.2s)
+✔ [11266/11598] Built Deprecated.Connes.Phase3Small.TiltBound (6.9s)
+✔ [11267/11598] Built Deprecated.Connes.Phase3Small.FeatherCheck (4.7s)
+✔ [11268/11598] Built Deprecated.Connes.Phase3Gap.BayMotion (6.3s)
+✔ [11269/11598] Built Deprecated.Connes.Phase3Gap.SashBoard (6.7s)
+✔ [11270/11598] Built Deprecated.Connes.Phase3Wing.TwillSlim (6.8s)
+✔ [11271/11598] Built Deprecated.Connes.Phase3Gap.PointSlim (7.2s)
+✔ [11272/11598] Built Deprecated.Connes.Phase3Gap.BayPolar (7.6s)
+✔ [11273/11598] Built Deprecated.Connes.Phase3Wing.HeddlePayment (5.5s)
+✔ [11274/11598] Built Deprecated.Connes.Phase3Obstruction.SolarSplit (7.8s)
+✔ [11275/11598] Built Deprecated.Connes.Phase3Obstruction.BendAngles (8.0s)
+✔ [11276/11598] Built Deprecated.Connes.Phase3Gap.BranchLayer (5.5s)
+⚠ [11277/11598] Built Deprecated.Connes.Phase3Obstruction.PositiveMeter (7.0s)
+warning: Deprecated/Connes/Phase3Obstruction/PositiveMeter.lean:16:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Positive.GainInputs.midpoint`:
+  c
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit c in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11278/11598] Built Deprecated.Connes.Phase3Wing.GlazeOffer (6.7s)
+✔ [11279/11598] Built Deprecated.Connes.Phase3Gap.BranchRecover (7.5s)
+✔ [11280/11598] Built Deprecated.Connes.Phase3Gap.PointOffers (7.1s)
+✔ [11281/11598] Built Deprecated.Connes.Phase3Small.FeatherOld (6.9s)
+✔ [11282/11598] Built Deprecated.Connes.Phase3Gap.SashTurn (6.9s)
+✔ [11283/11598] Built Deprecated.Connes.Phase3Gap.BaySlim (5.0s)
+✔ [11284/11598] Built Deprecated.Connes.Phase3Small.TiltRead (8.3s)
+✔ [11285/11598] Built Deprecated.Connes.Phase3Gap.BayDual (5.5s)
+✔ [11286/11598] Built Deprecated.Connes.Phase3Wing.HeddleScore (6.6s)
+✔ [11287/11598] Built Deprecated.Connes.Phase3Wing.TwillBundle (6.8s)
+✔ [11288/11598] Built Deprecated.Connes.Phase3Gap.SunOffer (6.3s)
+✔ [11289/11598] Built Deprecated.Connes.Phase3Gap.LoomGame (6.0s)
+✔ [11290/11598] Built Deprecated.Connes.Phase3Obstruction.SolarTime (7.8s)
+✔ [11291/11598] Built Deprecated.Connes.Phase3Obstruction.BendGap (7.8s)
+⚠ [11292/11598] Built Deprecated.Connes.Phase3Obstruction.PositivePath (7.7s)
+warning: Deprecated/Connes/Phase3Obstruction/PositivePath.lean:86:62: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11293/11598] Built Deprecated.Connes.Phase3Small.FeatherRead (5.7s)
+✔ [11294/11598] Built Deprecated.Connes.Phase3Gap.BayTurn (6.5s)
+✔ [11295/11598] Built Deprecated.Connes.Phase3Gap.SilkSlim (6.0s)
+✔ [11296/11598] Built Deprecated.Connes.Phase3Wing.HeddleBundle (6.9s)
+✔ [11297/11598] Built Deprecated.Connes.Phase3Gap.SilkFlat (7.4s)
+✔ [11298/11598] Built Deprecated.Connes.Phase3Small.TernClosed (9.5s)
+✔ [11299/11598] Built Deprecated.Connes.Phase3Obstruction.SolarInput (7.9s)
+✔ [11300/11598] Built Deprecated.Connes.Phase3Obstruction.BendOrbit (7.8s)
+✔ [11301/11598] Built Deprecated.Connes.Phase3Obstruction.PositiveSchedule (6.9s)
+✔ [11302/11598] Built Deprecated.Connes.Phase3Small.MurreClosed (5.1s)
+✔ [11303/11598] Built Deprecated.Connes.Phase3Small.KiteSharpClosed (5.8s)
+✔ [11304/11598] Built Deprecated.Connes.Phase3Small.PloverSharpClosed (5.9s)
+✔ [11305/11598] Built Deprecated.Connes.Phase3Small.AukClosed (5.0s)
+✔ [11306/11598] Built Deprecated.Connes.Phase3Small.IvyRound (6.8s)
+✔ [11307/11598] Built Deprecated.Connes.Phase3Gap.BayRecover (6.7s)
+✔ [11308/11598] Built Deprecated.Connes.Phase3Gap.PilotBundle (5.7s)
+✔ [11309/11598] Built Deprecated.Connes.Phase3Small.BirchClip (6.9s)
+✔ [11310/11598] Built Deprecated.Connes.Phase3Gap.PointGames (5.9s)
+✔ [11311/11598] Built Deprecated.Connes.Phase3Obstruction.SolarTransport (6.2s)
+✔ [11312/11598] Built Deprecated.Connes.Phase3Gap.Skiff (5.9s)
+⚠ [11313/11598] Built Deprecated.Connes.Phase3Obstruction.PositiveRate (7.6s)
+warning: Deprecated/Connes/Phase3Obstruction/PositiveRate.lean:33:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Positive.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11314/11598] Built Deprecated.Connes.Phase3Gap.TwillGame (5.9s)
+✔ [11315/11598] Built Deprecated.Connes.Phase3Gap.BayGame (5.9s)
+✔ [11316/11598] Built Deprecated.Connes.Phase3Small.IvyLink (6.5s)
+✔ [11317/11598] Built Deprecated.Connes.Phase3Obstruction.SolarGain (5.7s)
+✔ [11318/11598] Built Deprecated.Connes.Phase3Gap.DrakeGame (6.8s)
+✔ [11319/11598] Built Deprecated.Connes.Phase3Gap.SpurGame (6.8s)
+✔ [11320/11598] Built Deprecated.Connes.Phase3Gap.JetGame (6.8s)
+✔ [11321/11598] Built Deprecated.Connes.Phase3Small.IvyCheck (6.6s)
+✔ [11322/11598] Built Deprecated.Connes.Phase3Small.Dock (6.9s)
+✔ [11323/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateFleet (7.7s)
+✔ [11324/11598] Built Deprecated.Connes.Phase3Obstruction.SolarPathBase (5.3s)
+✔ [11325/11598] Built Deprecated.Connes.Phase3Small.Falcon (5.3s)
+✔ [11326/11598] Built Deprecated.Connes.Phase3Small.Heron (5.3s)
+⚠ [11327/11598] Built Deprecated.Connes.Phase3Small.DockAlgebra (5.6s)
+warning: Deprecated/Connes/Phase3Small/DockAlgebra.lean:33:5: unused variable `hp`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11328/11598] Built Deprecated.Connes.Phase3Obstruction.SolarInvoiceBase (4.8s)
+✔ [11329/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateQuotas (7.4s)
+✔ [11330/11598] Built Deprecated.Connes.Phase3Small.FalconFern (5.6s)
+✔ [11331/11598] Built Deprecated.Connes.Phase3Small.HeronFern (5.5s)
+✔ [11332/11598] Built Deprecated.Connes.Phase3Small.DockMask (5.3s)
+✔ [11333/11598] Built Deprecated.Connes.Phase3Obstruction.SundialRefined (5.2s)
+✔ [11334/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateMove (5.1s)
+✔ [11335/11598] Built Deprecated.Connes.Phase3Gap.PilotDesk (5.1s)
+✔ [11336/11598] Built Deprecated.Connes.Phase3Small.DockCheck (4.8s)
+✔ [11337/11598] Built Deprecated.Connes.Phase3Obstruction.SundialMain (6.2s)
+⚠ [11338/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateMeter (6.5s)
+warning: Deprecated/Connes/Phase3Obstruction/AggregateMeter.lean:16:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Aggregate.GainInputs.midpoint`:
+  c
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit c in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11339/11598] Built Deprecated.Connes.Phase3Small.DockDelivery (5.1s)
+✔ [11340/11598] Built Deprecated.Connes.Phase3Obstruction.SundialAngles (5.5s)
+✔ [11341/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateGain (5.2s)
+✔ [11342/11598] Built Deprecated.Connes.Phase3Small.DockLoss (4.9s)
+✔ [11343/11598] Built Deprecated.Connes.Phase3Obstruction.SundialSum (5.5s)
+⚠ [11344/11598] Built Deprecated.Connes.Phase3Obstruction.AggregatePath (5.0s)
+warning: Deprecated/Connes/Phase3Obstruction/AggregatePath.lean:86:62: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11345/11598] Built Deprecated.Connes.Phase3Small.DockRead (5.2s)
+✔ [11346/11598] Built Deprecated.Connes.Phase3Obstruction.SundialModels (4.9s)
+✔ [11347/11598] Built Deprecated.Connes.Phase3Small.BirchMeasure (5.5s)
+✔ [11348/11598] Built Deprecated.Connes.Phase3Small.TackCheck (5.4s)
+✔ [11349/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateSchedule (6.5s)
+✔ [11350/11598] Built Deprecated.Connes.Phase3Small.Mast (5.8s)
+✔ [11351/11598] Built Deprecated.Connes.Phase3Obstruction.SundialLamp (5.1s)
+✔ [11352/11598] Built Deprecated.Connes.Phase3Small.TackCost (5.8s)
+✔ [11353/11598] Built Deprecated.Connes.Phase3Small.BirchColumn (6.0s)
+✔ [11354/11598] Built Deprecated.Connes.Phase3Small.MastDelivery (6.0s)
+⚠ [11355/11598] Built Deprecated.Connes.Phase3Obstruction.AggregateRate (7.3s)
+warning: Deprecated/Connes/Phase3Obstruction/AggregateRate.lean:15:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Aggregate.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11356/11598] Built Deprecated.Connes.Phase3Obstruction.SundialMoves (5.4s)
+✔ [11357/11598] Built Deprecated.Connes.Phase3Small.TackRead (5.7s)
+✔ [11358/11598] Built Deprecated.Connes.Phase3Small.MastLoss (5.4s)
+✔ [11359/11598] Built Deprecated.Connes.Phase3Small.BirchLoss (6.6s)
+✔ [11360/11598] Built Deprecated.Connes.Phase3Obstruction.CreditEntries (5.8s)
+✔ [11361/11598] Built Deprecated.Connes.Phase3Obstruction.SundialCost (5.0s)
+✔ [11362/11598] Built Deprecated.Connes.Phase3Small.SprigTurn (4.7s)
+✔ [11363/11598] Built Deprecated.Connes.Phase3Small.BirchGame (5.1s)
+✔ [11364/11598] Built Deprecated.Connes.Phase3Obstruction.CreditInputs (5.0s)
+✔ [11365/11598] Built Deprecated.Connes.Phase3Obstruction.SundialShift (5.7s)
+⚠ [11366/11598] Built Deprecated.Connes.Phase3Obstruction.CreditReserve (6.0s)
+warning: Deprecated/Connes/Phase3Obstruction/CreditReserve.lean:65:31: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [11367/11598] Built Deprecated.Connes.Phase3Small.Stem (5.3s)
+✔ [11368/11598] Built Deprecated.Connes.Phase3Small.BudTurn (5.4s)
+✔ [11369/11598] Built Deprecated.Connes.Phase3Small.TwigGame (5.0s)
+✔ [11370/11598] Built Deprecated.Connes.Phase3Small.TillerMeasure (6.4s)
+✔ [11371/11598] Built Deprecated.Connes.Phase3Obstruction.SundialGap (5.0s)
+✔ [11372/11598] Built Deprecated.Connes.Phase3Obstruction.CreditPath (6.4s)
+✔ [11373/11598] Built Deprecated.Connes.Phase3Small.StemGame (5.6s)
+✔ [11374/11598] Built Deprecated.Connes.Phase3Obstruction.CreditRate (7.3s)
+✔ [11375/11598] Built Deprecated.Connes.Phase3Small.Canopy (4.7s)
+✔ [11376/11598] Built Deprecated.Connes.Phase3Obstruction.SundialBlocks (5.4s)
+✔ [11377/11598] Built Deprecated.Connes.Phase3Small.CanopyGame (4.9s)
+✔ [11378/11598] Built Deprecated.Connes.Phase3Obstruction.CreditSchedule (6.2s)
+✔ [11379/11598] Built Deprecated.Connes.Phase3Obstruction.SundialInput (5.3s)
+✔ [11380/11598] Built Deprecated.Connes.Phase3Small.TwigOffer (4.9s)
+✔ [11381/11598] Built Deprecated.Connes.Phase3Obstruction.CreditPick (5.3s)
+✔ [11382/11598] Built Deprecated.Connes.Phase3Obstruction.SundialStart (5.4s)
+✔ [11383/11598] Built Deprecated.Connes.Phase3Small.SailAnti (4.0s)
+✔ [11384/11598] Built Deprecated.Connes.Phase3Obstruction.SharpPace (5.5s)
+✔ [11385/11598] Built Deprecated.Connes.Phase3Obstruction.SundialTravel (5.2s)
+✔ [11386/11598] Built Deprecated.Connes.Phase3Small.TillerYield (5.4s)
+✔ [11387/11598] Built Deprecated.Connes.Phase3Obstruction.SharpMove (5.7s)
+✔ [11388/11598] Built Deprecated.Connes.Phase3Obstruction.BriskShear (6.3s)
+✔ [11389/11598] Built Deprecated.Connes.Phase3Obstruction.SundialJoint (5.9s)
+✔ [11390/11598] Built Deprecated.Connes.Phase3Small.TillerMirror (5.3s)
+✔ [11391/11598] Built Deprecated.Connes.Phase3Obstruction.BriskMove (5.2s)
+⚠ [11392/11598] Built Deprecated.Connes.Phase3Obstruction.SharpMeter (6.6s)
+warning: Deprecated/Connes/Phase3Obstruction/SharpMeter.lean:27:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Sharp.GainInputs.midpoint`:
+  c
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit c in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11393/11598] Built Deprecated.Connes.Phase3Small.TillerDiag (5.0s)
+✔ [11394/11598] Built Deprecated.Connes.Phase3Obstruction.SundialGain (7.8s)
+✔ [11395/11598] Built Deprecated.Connes.Phase3Obstruction.SharpGain (5.2s)
+⚠ [11396/11598] Built Deprecated.Connes.Phase3Obstruction.BriskMeter (6.5s)
+warning: Deprecated/Connes/Phase3Obstruction/BriskMeter.lean:27:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Brisk.GainInputs.midpoint`:
+  c
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit c in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11397/11598] Built Deprecated.Connes.Phase3Obstruction.SundialTape (4.9s)
+✔ [11398/11598] Built Deprecated.Connes.Phase3Small.KestrelBill (45s)
+✔ [11399/11598] Built Deprecated.Connes.Phase3Obstruction.SharpInputs (5.5s)
+✔ [11400/11598] Built Deprecated.Connes.Phase3Obstruction.BriskGain (5.4s)
+✔ [11401/11598] Built Deprecated.Connes.Phase3Obstruction.SundialSweep (5.5s)
+✔ [11402/11598] Built Deprecated.Connes.Phase3Obstruction.SundialDistance (5.0s)
+✔ [11403/11598] Built Deprecated.Connes.Phase3Gap.PilotRay (5.0s)
+✔ [11404/11598] Built Deprecated.Connes.Phase3Obstruction.SharpPath (5.3s)
+✔ [11405/11598] Built Deprecated.Connes.Phase3Obstruction.SundialPotential (5.0s)
+✔ [11406/11598] Built Deprecated.Connes.Phase3Obstruction.SharpSchedule (5.3s)
+✔ [11407/11598] Built Deprecated.Connes.Phase3Obstruction.SundialChannel (5.0s)
+✔ [11408/11598] Built Deprecated.Connes.Phase3Obstruction.ReserveSplit (5.2s)
+✔ [11409/11598] Built Deprecated.Connes.Phase3Obstruction.SundialMirror (6.2s)
+✔ [11410/11598] Built Deprecated.Connes.Phase3Obstruction.ReserveShade (5.9s)
+✔ [11411/11598] Built Deprecated.Connes.Phase3Obstruction.SundialEarly (5.2s)
+✔ [11412/11598] Built Deprecated.Connes.Phase3Obstruction.ModelArcs (4.0s)
+✔ [11413/11598] Built Deprecated.Connes.Phase3Obstruction.SundialReady (5.2s)
+⚠ [11414/11598] Built Deprecated.Connes.Phase3Obstruction.ModelInvoice (6.3s)
+warning: Deprecated/Connes/Phase3Obstruction/ModelInvoice.lean:16:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Model.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11415/11598] Built Deprecated.Connes.Phase3Obstruction.SundialSix (4.8s)
+✔ [11416/11598] Built Deprecated.Connes.Phase3Obstruction.ModelBill (6.1s)
+✔ [11417/11598] Built Deprecated.Connes.Phase3Obstruction.LumenReserve (7.8s)
+✔ [11418/11598] Built Deprecated.Connes.Phase3Obstruction.ModelPick (4.0s)
+✔ [11419/11598] Built Deprecated.Connes.Phase3Gap.SilkBundle (169s)
+✔ [11420/11598] Built Deprecated.Connes.Phase3Obstruction.LumenShadeBase (5.2s)
+⚠ [11421/11598] Built Deprecated.Connes.Phase3Obstruction.BriskReserve (6.2s)
+warning: Deprecated/Connes/Phase3Obstruction/BriskReserve.lean:33:31: unused variable `ha`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [11422/11598] Built Deprecated.Connes.Phase3Obstruction.BriskInvoice (6.2s)
+warning: Deprecated/Connes/Phase3Obstruction/BriskInvoice.lean:17:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Brisk.plainInvoice`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11423/11598] Built Deprecated.Connes.Phase3Obstruction.LumenAverage (5.1s)
+✔ [11424/11598] Built Deprecated.Connes.Phase3Obstruction.BriskInputs (5.5s)
+✔ [11425/11598] Built Deprecated.Connes.Phase3Obstruction.BriskBill (6.0s)
+✔ [11426/11598] Built Deprecated.Connes.Phase3Obstruction.LumenCut (5.1s)
+✔ [11427/11598] Built Deprecated.Connes.Phase3Obstruction.BriskPath (5.5s)
+✔ [11428/11598] Built Deprecated.Connes.Phase3Obstruction.LumenArea (5.4s)
+✔ [11429/11598] Built Deprecated.Connes.Phase3Obstruction.BriskShade (6.2s)
+✔ [11430/11598] Built Deprecated.Connes.Phase3Obstruction.LumenTerminalBase (5.1s)
+✔ [11431/11598] Built Deprecated.Connes.Phase3Obstruction.BriskPick (5.7s)
+✔ [11432/11598] Built Deprecated.Connes.Phase3Obstruction.CapeDensity (5.0s)
+✔ [11433/11598] Built Deprecated.Connes.Phase3Obstruction.Closing (5.0s)
+✔ [11434/11598] Built Deprecated.Connes.Phase3Obstruction.LumenWords (6.6s)
+✔ [11435/11598] Built Deprecated.Connes.Phase3Obstruction.LensWords (5.7s)
+⚠ [11436/11598] Built Deprecated.Connes.Phase3Obstruction.CapeCut (5.9s)
+warning: Deprecated/Connes/Phase3Obstruction/CapeCut.lean:47:17: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [̵P̵i̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵,̵m̵u̵l̵_̵a̵d̵d̵,̵←̵m̵u̵l̵_̵a̵s̵s̵o̵c̵]̵[̲m̲u̲l̲_̲a̲d̲d̲,̲ ̲←̲ ̲m̲u̲l̲_̲a̲s̲s̲o̲c̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [11437/11598] Built Deprecated.Connes.Phase3Obstruction.FareBill (6.3s)
+✔ [11438/11598] Built Deprecated.Connes.Phase3Obstruction.CapeTransfer (5.5s)
+✔ [11439/11598] Built Deprecated.Connes.Phase3Obstruction.FarePick (5.3s)
+✔ [11440/11598] Built Deprecated.Connes.Phase3Obstruction.LensLong (6.3s)
+✔ [11441/11598] Built Deprecated.Connes.Phase3Obstruction.LumenStrong (12s)
+✔ [11442/11598] Built Deprecated.Connes.Phase3Obstruction.CapeShade (6.1s)
+✔ [11443/11598] Built Deprecated.Connes.Phase3Obstruction.LensStrong (5.9s)
+✔ [11444/11598] Built Deprecated.Connes.Phase3Obstruction.LumenCorner (5.0s)
+✔ [11445/11598] Built Deprecated.Connes.Phase3Obstruction.LensCorner (5.0s)
+✔ [11446/11598] Built Deprecated.Connes.Phase3Obstruction.SpurMeter (6.2s)
+✔ [11447/11598] Built Deprecated.Connes.Phase3Obstruction.LumenFinish (5.2s)
+✔ [11448/11598] Built Deprecated.Connes.Phase3Obstruction.LensFinish (5.5s)
+✔ [11449/11598] Built Deprecated.Connes.Phase3Obstruction.SpurGain (5.3s)
+✔ [11450/11598] Built Deprecated.Connes.Phase3Obstruction.ArcMoment (5.7s)
+✔ [11451/11598] Built Deprecated.Connes.Phase3Obstruction.SpurPath (6.0s)
+✔ [11452/11598] Built Deprecated.Connes.Phase3Obstruction.JoinInput (5.9s)
+✔ [11453/11598] Built Deprecated.Connes.Phase3Obstruction.ArcTransfer (5.6s)
+✔ [11454/11598] Built Deprecated.Connes.Phase3Obstruction.TangentLamp (4.6s)
+✔ [11455/11598] Built Deprecated.Connes.Phase3Obstruction.ArcPanels (5.2s)
+✔ [11456/11598] Built Deprecated.Connes.Phase3Obstruction.TangentLength (5.3s)
+✔ [11457/11598] Built Deprecated.Connes.Phase3Obstruction.ArcRate (4.0s)
+✔ [11458/11598] Built Deprecated.Connes.Phase3Obstruction.TangentGain (4.8s)
+✔ [11459/11598] Built Deprecated.Connes.Phase3Obstruction.ArcInvoice (5.5s)
+✔ [11460/11598] Built Deprecated.Connes.Phase3Obstruction.TangentReach (5.5s)
+✔ [11461/11598] Built Deprecated.Connes.Phase3Obstruction.ArcExtra (5.3s)
+✔ [11462/11598] Built Deprecated.Connes.Phase3Obstruction.TangentPath (5.2s)
+✔ [11463/11598] Built Deprecated.Connes.Phase3Obstruction.ArcBill (5.3s)
+✔ [11464/11598] Built Deprecated.Connes.Phase3Obstruction.TangentShade (5.6s)
+✔ [11465/11598] Built Deprecated.Connes.Phase3Obstruction.ArcStart (5.4s)
+✔ [11466/11598] Built Deprecated.Connes.Phase3Obstruction.FareTravel (5.4s)
+✔ [11467/11598] Built Deprecated.Connes.Phase3Obstruction.ScaleBound (5.0s)
+✔ [11468/11598] Built Deprecated.Connes.Phase3Obstruction.ArcTestBase (4.0s)
+✔ [11469/11598] Built Deprecated.Connes.Phase3Obstruction.FareReach (6.0s)
+✔ [11470/11598] Built Deprecated.Connes.Phase3Obstruction.ScaleReach (6.4s)
+✔ [11471/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianShape (5.9s)
+✔ [11472/11598] Built Deprecated.Connes.Phase3Obstruction.HaloAverage (5.1s)
+✔ [11473/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianSites (5.2s)
+✔ [11474/11598] Built Deprecated.Connes.Phase3Obstruction.ScaleGain (8.0s)
+✔ [11475/11598] Built Deprecated.Connes.Phase3Obstruction.HaloArea (5.3s)
+✔ [11476/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianError (5.5s)
+✔ [11477/11598] Built Deprecated.Connes.Phase3Obstruction.ScaleHeat (5.6s)
+✔ [11478/11598] Built Deprecated.Connes.Phase3Obstruction.HaloProjection (5.1s)
+✔ [11479/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianPair (5.5s)
+✔ [11480/11598] Built Deprecated.Connes.Phase3Obstruction.ScaleTwin (5.6s)
+✔ [11481/11598] Built Deprecated.Connes.Phase3Obstruction.HaloWords (6.0s)
+✔ [11482/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianTrio (5.3s)
+✔ [11483/11598] Built Deprecated.Connes.Phase3Obstruction.MercuryHeat (7.5s)
+✔ [11484/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianTravel (5.3s)
+✔ [11485/11598] Built Deprecated.Connes.Phase3Obstruction.HaloStrong (8.0s)
+✔ [11486/11598] Built Deprecated.Connes.Phase3Obstruction.MercurySmooth (5.5s)
+✔ [11487/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianBound (5.3s)
+✔ [11488/11598] Built Deprecated.Connes.Phase3Obstruction.HaloCorner (5.1s)
+✔ [11489/11598] Built Deprecated.Connes.Phase3Obstruction.MercuryMain (4.8s)
+✔ [11490/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianAdvance (5.8s)
+✔ [11491/11598] Built Deprecated.Connes.Phase3Obstruction.HaloScalar (5.0s)
+✔ [11492/11598] Built Deprecated.Connes.Phase3Obstruction.MercurySix (5.6s)
+✔ [11493/11598] Built Deprecated.Connes.Phase3Obstruction.CometMoves (6.0s)
+✔ [11494/11598] Built Deprecated.Connes.Phase3Obstruction.CometLamp (5.0s)
+✔ [11495/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianPath (5.0s)
+✔ [11496/11598] Built Deprecated.Connes.Phase3Obstruction.HaloTerminal (7.2s)
+✔ [11497/11598] Built Deprecated.Connes.Phase3Obstruction.CometJoint (5.2s)
+✔ [11498/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianShade (5.9s)
+✔ [11499/11598] Built Deprecated.Connes.Phase3Obstruction.CometCost (4.0s)
+✔ [11500/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianScalar (4.8s)
+✔ [11501/11598] Built Deprecated.Connes.Phase3Obstruction.CometCross (5.0s)
+✔ [11502/11598] Built Deprecated.Connes.Phase3Obstruction.CometTotal (5.2s)
+✔ [11503/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianTerminal (11s)
+✔ [11504/11598] Built Deprecated.Connes.Phase3Obstruction.CometGain (5.1s)
+✔ [11505/11598] Built Deprecated.Connes.Phase3Obstruction.MeridianResult (4.7s)
+✔ [11506/11598] Built Deprecated.Connes.Phase3Obstruction.CometHeat (5.3s)
+✔ [11507/11598] Built Deprecated.Connes.AgyGap.AgyTicket (6.2s)
+✔ [11508/11598] Built Deprecated.Connes.Phase3Obstruction.CometTwin (4.7s)
+✔ [11509/11598] Built Deprecated.Connes.Dinur.SignalTicket (4.0s)
+✔ [11510/11598] Built Deprecated.Connes.Phase3Obstruction.CometWarm (6.9s)
+✔ [11511/11598] Built Deprecated.Connes.Phase3Obstruction.CometSix (4.5s)
+✔ [11512/11598] Built Deprecated.Connes.Phase3Obstruction.RayBounds (4.2s)
+✔ [11513/11598] Built Deprecated.Connes.Phase3Obstruction.RayMoves (4.7s)
+✔ [11514/11598] Built Deprecated.Connes.Phase3Obstruction.RayCost (5.0s)
+✔ [11515/11598] Built Deprecated.Connes.Phase3Obstruction.RayTotal (5.3s)
+✔ [11516/11598] Built Deprecated.Connes.Phase3Obstruction.RayHeat (4.7s)
+✔ [11517/11598] Built Deprecated.Connes.Phase3Obstruction.RaySix (6.0s)
+✔ [11518/11598] Built Deprecated.Connes.Phase3Obstruction.RayResult (4.7s)
+✔ [11519/11598] Built Deprecated.Connes.Phase3Obstruction.LedgerInvoice (5.0s)
+✔ [11520/11598] Built Deprecated.Connes.Phase3Obstruction.LedgerBill (6.0s)
+✔ [11521/11598] Built Deprecated.Connes.Phase3Obstruction.LedgerPick (4.6s)
+✔ [11522/11598] Built Deprecated.Connes.Phase3Obstruction.LedgerResult (4.4s)
+⚠ [11523/11598] Built Deprecated.Connes.Phase3Gap.Pilot (5.0s)
+warning: Deprecated/Connes/Phase3Gap/Pilot.lean:28:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [11524/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasSection (6.2s)
+✔ [11525/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasWalk (5.3s)
+✔ [11526/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasTransfer (4.9s)
+✔ [11527/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasAverage (5.0s)
+✔ [11528/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasMoments (4.5s)
+✔ [11529/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasPanel (4.8s)
+✔ [11530/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasRate (5.1s)
+✔ [11531/11598] Built Deprecated.Connes.Phase3Obstruction.CompassTransfer (5.1s)
+✔ [11532/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasInvoice (5.9s)
+✔ [11533/11598] Built Deprecated.Connes.Phase3Obstruction.CompassCost (4.0s)
+✔ [11534/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasBill (5.9s)
+✔ [11535/11598] Built Deprecated.Connes.Phase3Obstruction.CompassMoments (4.7s)
+✔ [11536/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasPick (4.9s)
+✔ [11537/11598] Built Deprecated.Connes.Phase3Obstruction.FlintShift (5.3s)
+✔ [11538/11598] Built Deprecated.Connes.Phase3Obstruction.CompassPanel (5.8s)
+✔ [11539/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasResult (4.9s)
+✔ [11540/11598] Built Deprecated.Connes.Phase3Obstruction.CompassRate (5.2s)
+✔ [11541/11598] Built Deprecated.Connes.Phase3Obstruction.AtlasTest (7.2s)
+✔ [11542/11598] Built Deprecated.Connes.Phase3Obstruction.CompassInvoice (5.8s)
+✔ [11543/11598] Built Deprecated.Connes.Phase3Obstruction.CompassBill (5.3s)
+✔ [11544/11598] Built Deprecated.Connes.Phase3Obstruction.CompassPick (4.6s)
+✔ [11545/11598] Built Deprecated.Connes.Phase3Obstruction.BeaconResult (4.6s)
+✔ [11546/11598] Built Deprecated.Connes.Phase3Obstruction.NorthResult (4.5s)
+✔ [11547/11598] Built Deprecated.Connes.Phase3Obstruction.ZephyrTest (6.0s)
+✔ [11548/11598] Built Deprecated.Connes.Phase3Obstruction.DawnSlots (6.8s)
+✔ [11549/11598] Built Deprecated.Connes.Phase3Obstruction.DawnReserve (5.7s)
+✔ [11550/11598] Built Deprecated.Connes.Phase3Obstruction.DawnSplit (5.2s)
+✔ [11551/11598] Built Deprecated.Connes.Phase3Obstruction.DawnTime (4.8s)
+✔ [11552/11598] Built Deprecated.Connes.Phase3Obstruction.DawnInput (5.3s)
+✔ [11553/11598] Built Deprecated.Connes.Phase3Obstruction.DawnLength (5.4s)
+✔ [11554/11598] Built Deprecated.Connes.Phase3Obstruction.DawnGain (4.8s)
+✔ [11555/11598] Built Deprecated.Connes.Phase3Obstruction.DawnTravel (5.7s)
+✔ [11556/11598] Built Deprecated.Connes.Phase3Obstruction.DawnAdvance (5.1s)
+✔ [11557/11598] Built Deprecated.Connes.Phase3Obstruction.DawnPath (5.2s)
+✔ [11558/11598] Built Deprecated.Connes.Phase3Obstruction.DawnShade (5.9s)
+✔ [11559/11598] Built Deprecated.Connes.Phase3Obstruction.DawnTerminal (6.7s)
+⚠ [11560/11598] Built Deprecated.Connes.Phase3Obstruction.DawnInvoice (5.4s)
+warning: Deprecated/Connes/Phase3Obstruction/DawnInvoice.lean:23:0: automatically included section variable(s) unused in theorem `MIPStar.Connes.Phase3Obstruction.Dawn.Invoice.sumEq`:
+  [NeZero d]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero d] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [11561/11598] Built Deprecated.Connes.Phase3Obstruction.DawnBill (5.5s)
+✔ [11562/11598] Built Deprecated.Connes.Phase3Obstruction.DawnResult (4.5s)
+✔ [11563/11598] Built Deprecated.Connes.Phase3Obstruction.DuneResult (4.5s)
+✔ [11564/11598] Built Deprecated.Connes.Phase3Obstruction.EmberSix (7.2s)
+✔ [11565/11598] Built Deprecated.Connes.Phase3Obstruction.EmberResult (4.6s)
+✔ [11566/11598] Built Deprecated.Connes.Phase3Obstruction.BirchDistance (4.4s)
+✔ [11567/11598] Built Deprecated.Connes.Phase3Obstruction.SolarReserve (5.1s)
+✔ [11568/11598] Built Deprecated.Connes.Phase3Obstruction.SolarTravel (5.6s)
+✔ [11569/11598] Built Deprecated.Connes.Phase3Obstruction.SolarBound (4.7s)
+✔ [11570/11598] Built Deprecated.Connes.Phase3Obstruction.SolarAdvance (5.1s)
+✔ [11571/11598] Built Deprecated.Connes.Phase3Obstruction.SolarPath (5.1s)
+✔ [11572/11598] Built Deprecated.Connes.Phase3Obstruction.SolarShade (6.0s)
+✔ [11573/11598] Built Deprecated.Connes.Phase3Obstruction.SolarAverage (4.7s)
+✔ [11574/11598] Built Deprecated.Connes.Phase3Obstruction.SolarArea (4.8s)
+✔ [11575/11598] Built Deprecated.Connes.Phase3Obstruction.SolarScalar (4.6s)
+✔ [11576/11598] Built Deprecated.Connes.Phase3Obstruction.SolarTerminal (6.8s)
+✔ [11577/11598] Built Deprecated.Connes.Phase3Obstruction.SolarInvoice (5.2s)
+✔ [11578/11598] Built Deprecated.Connes.Phase3Obstruction.SolarBill (5.5s)
+✔ [11579/11598] Built Deprecated.Connes.Phase3Obstruction.SolarResult (4.5s)
+✔ [11580/11598] Built Deprecated.Connes.Phase3Obstruction.SundialStrong (6.3s)
+✔ [11581/11598] Built Deprecated.Connes.Phase3Obstruction.SundialCorner (4.7s)
+✔ [11582/11598] Built Deprecated.Connes.Phase3Obstruction.SundialFinish (4.6s)
+✔ [11583/11598] Built Deprecated.Connes.Phase3Obstruction.SundialCut (4.7s)
+✔ [11584/11598] Built Deprecated.Connes.Phase3Obstruction.SundialArea (5.2s)
+✔ [11585/11598] Built Deprecated.Connes.Phase3Obstruction.SundialScalar (4.8s)
+✔ [11586/11598] Built Deprecated.Connes.Phase3Obstruction.SundialTerminal (6.8s)
+✔ [11587/11598] Built Deprecated.Connes.Phase3Obstruction.SundialResult (4.5s)
+✔ [11588/11598] Built Deprecated.Connes.Phase3Obstruction.SundialTest (8.4s)
+✔ [11589/11598] Built Deprecated.Connes.Phase3Obstruction.LumenPath (5.1s)
+✔ [11590/11598] Built Deprecated.Connes.Phase3Obstruction.LumenShade (5.5s)
+✔ [11591/11598] Built Deprecated.Connes.Phase3Obstruction.LumenBill (4.0s)
+✔ [11592/11598] Built Deprecated.Connes.Phase3Obstruction.LumenScalar (4.9s)
+✔ [11593/11598] Built Deprecated.Connes.Phase3Obstruction.LumenTerminal (10s)
+✔ [11594/11598] Built Deprecated.Connes.Phase3Obstruction.LumenResult (4.6s)
+✔ [11595/11598] Built Deprecated.Connes.Phase3Obstruction.LumenTest (9.7s)
+✔ [11596/11598] Built Deprecated.Connes.Phase3Obstruction.ArcResult (4.5s)
+✔ [11597/11598] Built Deprecated.Connes.Phase3Obstruction.ArcTest (10s)
+Build completed successfully (11598 jobs).
+end 2026-12-21T06:12:54Z wall_seconds 1517 exit 0
