@@ -151,7 +151,7 @@ theorem moved :
   simp only [Player.gram_E,actual_bad] at a
   simp only [Player.gram_U,m.sumT] at b
   have p := Player.primary_pos (S₂)
-  refine pack_two (move_nn ..) (move_nn ..) (pair_nn v m.good_pos p)
+  refine stacked tipEdge_nn (move_nn ..) (move_nn ..) (pair_nn v m.good_pos p)
     (pair_nn v m.P_pos p) (by positivity) ?_ ?_ (retained_pair v M N m)
   · exact a.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_right (sqrt_nonneg _)) tipEdge_nn))
@@ -161,7 +161,7 @@ include d
 /-- Obtain the raw active estimate in one orientation. -/
 theorem one_active :
     √loss ≤ √(work v M N m) + tip*fullD := by
-  refine act_root (bad_pos ..) (pair_nn v m.N_pos (Player.primary_pos _))
+  refine square_active err_pos tipEdge_nn (bad_pos ..) (pair_nn v m.N_pos (Player.primary_pos _))
     (by positivity) (gap_nn v M N) ?_
   linarith only [all_active v M N d m,moved v M N d m]
 

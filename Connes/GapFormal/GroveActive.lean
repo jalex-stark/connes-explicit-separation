@@ -228,13 +228,12 @@ lemma root_split {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
   nlinarith only [sq_sqrt ha,sq_sqrt hb,sq_nonneg (√a-√b)]
 
 /-- Charge the two variation bounds together to the retained weight. -/
-lemma stacked {x y a b n D : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+lemma stacked {δ : ℝ} (e : 0 ≤ δ) {x y a b n D : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hd : 0 ≤ D)
-    (ex : √x ≤ (1+ratio)*√a+edge*D) (ey : √y ≤ (1+ratio)*√b+edge*D)
+    (ex : √x ≤ (1+ratio)*√a+δ*D) (ey : √y ≤ (1+ratio)*√b+δ*D)
     (hu : 51/100*(b/2+a) ≤ n) :
-    x+y/2 ≤ (√(2*n)+√(3/2)*edge*D)^2 := by
+    x+y/2 ≤ (√(2*n)+√(3/2)*δ*D)^2 := by
   have r := ratio_nn
-  have e := edge_nn
   have a' := (sq_sqrt hx).ge.trans (pow_le_pow_left₀ (sqrt_nonneg _) ex 2)
   have b' := (sq_sqrt hy).ge.trans (pow_le_pow_left₀ (sqrt_nonneg _) ey 2)
   have p : (1+ratio)*√(a+b/2) ≤ √(2*n) := by
@@ -256,21 +255,19 @@ lemma stacked {x y a b n D : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
 square in L−hD before averaging the two orientations. -/
 
 /-- Solve the active quadratic bound by completing a square. -/
-lemma square_active {l n D g : ℝ} (p : 0 ≤ l) (a : 0 ≤ n) (b : 0 ≤ D) (c : 0 ≤ g)
-    (e : l ≤ g+(√(2*n)+√(3/2)*edge*D)^2+2*h*√l*D) :
-    √l ≤ √(g + 2*n) + cutoffB*D := by
-  let t := √(h^2+3/2*edge^2)
-  have ep := edge_nn
-  have hp := h_pos
+lemma square_active {τ δ : ℝ} (hp : 0 < τ) (ep : 0 ≤ δ)
+    {l n D g : ℝ} (p : 0 ≤ l) (a : 0 ≤ n) (b : 0 ≤ D) (c : 0 ≤ g)
+    (e : l ≤ g+(√(2*n)+√(3/2)*δ*D)^2+2*τ*√l*D) :
+    √l ≤ √(g + 2*n) + (τ + √(τ^2 + 3/2*δ^2))*D := by
+  let t := √(τ^2+3/2*δ^2)
   have ht : 0 ≤ t := sqrt_nonneg _
-  have y : √(3/2)*edge ≤ t := by
+  have y : √(3/2)*δ ≤ t := by
     apply le_sqrt_of_sq_le
     rw [mul_pow,sq_sqrt (by norm_num)]
     exact le_add_of_nonneg_left (sq_nonneg _)
   have f := mul_le_mul (sqrt_le_sqrt (le_add_of_nonneg_left c : 2*n ≤ g+2*n)) y
     (by positivity) (sqrt_nonneg _)
-  suffices r : √l - h*D ≤ √(g+2*n)+t*D by
-    unfold cutoffB
+  suffices r : √l - τ*D ≤ √(g+2*n)+t*D by
     unfold t at r
     linarith only [r]
   apply le_of_sq_le_sq _ (by positivity)
@@ -365,7 +362,7 @@ theorem moved [CharP F 2] (q : Fintype.card F = 2^18) :
   simp only [Player.gram_E,actual_bad] at a
   simp only [Player.gram_U,m.sumT] at b
   have p := Player.primary_pos (S₂)
-  refine stacked (move_nn ..) (move_nn ..) (pair_nn v m.good_pos p)
+  refine stacked edge_nn (move_nn ..) (move_nn ..) (pair_nn v m.good_pos p)
     (pair_nn v m.P_pos p) (by positivity) ?_ ?_ (retained_pair v M N m)
   · exact a.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left
       (le_add_of_nonneg_right (sqrt_nonneg _)) edge_nn))
@@ -465,7 +462,7 @@ include q d
 /-- Active estimate for one orientation. -/
 theorem one_active :
     √loss ≤ √(work v M N m) + cutoffB*fullD := by
-  refine square_active (bad_pos ..) (pair_nn v m.N_pos (Player.primary_pos _))
+  refine square_active h_pos edge_nn (bad_pos ..) (pair_nn v m.N_pos (Player.primary_pos _))
     (by positivity) (gap_nn v M N) ?_
   linarith only [all_active v d M N m,moved v d M N m q]
 
