@@ -103,3 +103,24 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
   3,913,998 bytes. The public statements and the axiom checks are intact.
 * Testing a replacement of both remaining Bernstein coefficient tables by
   one determinant proof. The fresh baseline is still running.
+
+### Checkpoint at 00:02 UTC on 21 December
+
+* `b47bdf3` replaces both displaced-center coefficient tables with three
+  boundary checks for a concave quadratic at fixed sum. Shares the interpolation
+  argument with the midpoint proof. Net reduction of 714 lines. Profile
+  `1220-2262` measured 0.4 s for the factorization and 1.2 s for the common
+  price proof. Targeted build `1220-6095` passed Midpoint and Secants.
+* `4bbfea2` and `e27d5f6` remove unused independent product and survival
+  lemmas, replace the layer-entropy import of Readout by Entropy and combine
+  19 related modules into six. The grouped build restored the needed monotonicity
+  lemma and made BridgeJoin.Pair explicit. Run `1220-8b2e` passed the product
+  targets, Correlated and Schedules. Run `1220-1d2d` passed TrialBound and TiltRate.
+* `3a854a4` removes 2,680 intermediate axiom prints. Every one of the twelve
+  public checks remains in Headlines, as well as the original Check scripts.
+  The working tree now reaches 3,285 modules, 292,875 lines, 13,049,119 bytes.
+  GapFormal contributes 1,287 modules, 88,956 lines and 3,800,677 bytes.
+* Next, derive the Bernstein coefficients for the scale and fee comparisons
+  inside Lean by clearing a positive denominator and normalizing. Then group
+  related proofs by topic and prune unnecessary serial imports. Both are
+  subject to a clean build and comparison of the public check output.
