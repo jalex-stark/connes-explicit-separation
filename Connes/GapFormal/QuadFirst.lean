@@ -72,19 +72,22 @@ private def iy : Fin 101 ↪ Fin 128 := Fin.castLEEmb (by decide)
 /-- Input game at the exact alphabet sizes used in the circuit. -/
 def G := pad ix iy Ticket.spec.game.toGame
 
+private def leftQ : Fin 128 → Fin 121 := Function.invFun ix
+private def rightQ : Fin 128 → Fin 101 := Function.invFun iy
+
 /-- The original mirrors answer each padded question as its old question. -/
 theorem perfect : Mirrors G.V := by
   obtain ⟨Z,D,_,S,l,r,f,g,k⟩ := ticket_mirrors
-  exact ⟨Z,D,_,S,l ∘ Function.invFun ix,r ∘ Function.invFun iy,
-    f ∘ Function.invFun ix,g ∘ Function.invFun iy,fun _ _ => k _ _⟩
+  exact ⟨Z,D,_,S,l ∘ leftQ,r ∘ rightQ,
+    f ∘ leftQ,g ∘ rightQ,fun _ _ => k _ _⟩
 
 /-- The old comparison alphabet suffices on the padded pairs. -/
 theorem summary :
     ∃ f g : Fin 128 → Fin 128 → Fin 4 → Label,
       ∀ x y a b, G.V x y a b = true ↔ f x y a = g x y b := by
   choose f g e using Ticket.ticket_summary.2.2
-  exact ⟨fun x y => f (Function.invFun ix x) (Function.invFun iy y),
-    fun x y => g (Function.invFun ix x) (Function.invFun iy y),fun _ _ => e _ _⟩
+  exact ⟨fun x y => f (leftQ x) (rightQ y),
+    fun x y => g (leftQ x) (rightQ y),fun _ _ => e _ _⟩
 
 /-- A 277-bit gap suffices before taking the quadratic power. -/
 theorem gap : G.qValue ≤ 1 - (1/2:ℝ)^277 :=
