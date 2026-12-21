@@ -16,11 +16,11 @@ AgyGap modules. The current one no longer imports the extra seven-bit proof.
 | Measure | Base | Working result |
 | --- | ---: | ---: |
 | Local modules | 3,358 | 2,123 |
-| Local lines | 306,916 | 263,277 |
-| Local bytes | 13,830,602 | 11,676,170 |
+| Local lines | 306,916 | 263,222 |
+| Local bytes | 13,830,602 | 11,673,795 |
 | GapFormal modules | 1,349 | 242 |
-| GapFormal lines | 101,301 | 68,973 |
-| GapFormal bytes | 4,487,811 | 2,879,625 |
+| GapFormal lines | 101,301 | 68,918 |
+| GapFormal bytes | 4,487,811 | 2,877,250 |
 | Fresh Lake build, both entries | pending | pending |
 
 ## Work log
@@ -428,3 +428,18 @@ Pending. Checks will include both complete printed outputs and an axiom audit.
 * The next full incremental build is `1220-2bdf`. Further work includes
   pruning imports from the refreshed graph and testing the last few
   slow modules before the clean clone run.
+
+### Checkpoint at 02:23 UTC
+
+* `e759d17` completes the cut in ApplyMotion and TwoBudgets. Two private
+  calculations and an unused Rate structure depended on obsolete motion
+  estimates. Both files have rebuilt in `1220-2bdf`.
+* A separate audit of module imports suggests shortening the longest
+  GapFormal path to about 109 files before consolidation. I have a draft
+  partition into 122 files and am checking which groupings would delay
+  independent work. The current source still has 242 files.
+* The profile with full tactic traces for PacketLayout exceeded the 3 GB
+  request (`1220-7476`). A lighter profiler is queued (`1220-a0b8`).
+  Pending proofs include one common incidence-to-recovery argument for
+  both decoders and an average of the plane bound over translations.
+  The unedited baseline has reached 11,305 of 11,383 targets.
