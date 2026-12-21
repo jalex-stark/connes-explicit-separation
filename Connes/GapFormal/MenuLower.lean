@@ -381,95 +381,12 @@ lemma unused (m : Projectors A ι) (n : Projectors B κ) :
     event v m n (fun _ _ => false) = 0 := by simp [event]
 
 omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for the first row. -/
-lemma column0 : columns (fee T S G P v M N) .one =
-    32*event v (M .one) (N .one) (Panel.test11 T S) +
-    49*event v (M .one) (N .two) (Tile.disagree T.spin T.seed) +
-    48*event v (M .one) (N (.three ())) (Tile.disagree (fun a => Tile.fuse (word T S a)) T.seed) +
-    66*event v (M .one) (N .ask) (fun a b => Panel.testD S b a) := by
-  change 32*event v (M .one) (N .one) (Panel.test11 T S) +
-    49*event v (M .one) (N .two) (Tile.disagree T.spin T.seed) +
-    48*event v (M .one) (N (.three ())) (Tile.disagree (fun a => Tile.fuse (word T S a)) T.seed) +
-    66*event v (M .one) (N .ask) (fun a b => Panel.testD S b a) +
-    28*event v (M .one) (N .mirror) (fun _ _ => false) +
-    11*(∑ j : Fin 3, event v (M .one) (N (.ref j)) (fun _ _ => false)) = _
-  simp only [unused,sum_const_zero,mul_zero,add_zero]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for the second row. -/
-lemma column1 : columns (fee T S G P v M N) .two =
-    32*event v (M .two) (N .one) (Tile.disagree S.seed S.spin) +
-    48*event v (M .two) (N (.three ())) (Tile.disagree (fun a => Tile.fuse (word T S a)) S.spin) +
-    11*(∑ i, event v (M .two) (N (.ref i)) (Panel.testX T i)) := by
-  change 32*event v (M .two) (N .one) (Tile.disagree S.seed S.spin) +
-    49*event v (M .two) (N .two) (fun _ _ => false) +
-    48*event v (M .two) (N (.three ())) (Tile.disagree (fun a => Tile.fuse (word T S a)) S.spin) +
-    66*event v (M .two) (N .ask) (fun _ _ => false) +
-    28*event v (M .two) (N .mirror) (fun _ _ => false) +
-    11*(∑ i, event v (M .two) (N (.ref i)) (Panel.testX T i)) = _
-  simp only [unused,mul_zero,add_zero]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for a labeled third row. -/
-lemma column2 (i : Label) : columns (fee T S G P v M N) (.three i) =
-    32*event v (M (.three i)) (N .one) (Tile.disagree S.seed (Tile.col G P (word S T) i)) +
-    49*event v (M (.three i)) (N .two) (Tile.disagree T.spin (Tile.col G P (word S T) i)) +
-    48*event v (M (.three i)) (N (.three ()))
-      (Tile.disagree (fun a => Tile.fuse (word T S a)) (Tile.last G P (word S T) i)) := by
-  change 32*event v (M (.three i)) (N .one) (Tile.disagree S.seed (Tile.col G P (word S T) i)) +
-    49*event v (M (.three i)) (N .two) (Tile.disagree T.spin (Tile.col G P (word S T) i)) +
-    48*event v (M (.three i)) (N (.three ()))
-      (Tile.disagree (fun a => Tile.fuse (word T S a)) (Tile.last G P (word S T) i)) +
-    66*event v (M (.three i)) (N .ask) (fun _ _ => false) +
-    28*event v (M (.three i)) (N .mirror) (fun _ _ => false) +
-    11*(∑ j : Fin 3, event v (M (.three i)) (N (.ref j)) (fun _ _ => false)) = _
-  simp only [unused,sum_const_zero,mul_zero,add_zero]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for the joint question. -/
-lemma column3 : columns (fee T S G P v M N) .ask =
-    32*event v (M .ask) (N .one) (Panel.testD T) +
-    28*event v (M .ask) (N .mirror) (Panel.testM T) +
-    11*(∑ i, event v (M .ask) (N (.ref i)) (Panel.testJ T i)) := by
-  change 32*event v (M .ask) (N .one) (Panel.testD T) +
-    49*event v (M .ask) (N .two) (fun _ _ => false) +
-    48*event v (M .ask) (N (.three ())) (fun _ _ => false) +
-    66*event v (M .ask) (N .ask) (fun _ _ => false) +
-    28*event v (M .ask) (N .mirror) (Panel.testM T) +
-    11*(∑ i, event v (M .ask) (N (.ref i)) (Panel.testJ T i)) = _
-  simp only [unused,mul_zero,add_zero]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for the mirror question. -/
-lemma column4 : columns (fee T S G P v M N) .mirror =
-    66*event v (M .mirror) (N .ask) (fun a b => Panel.testM S b a) := by
-  change 32*event v (M .mirror) (N .one) (fun _ _ => false) +
-    49*event v (M .mirror) (N .two) (fun _ _ => false) +
-    48*event v (M .mirror) (N (.three ())) (fun _ _ => false) +
-    66*event v (M .mirror) (N .ask) (fun a b => Panel.testM S b a) +
-    28*event v (M .mirror) (N .mirror) (fun _ _ => false) +
-    11*(∑ j : Fin 3, event v (M .mirror) (N (.ref j)) (fun _ _ => false)) = _
-  simp only [unused,sum_const_zero,mul_zero,add_zero,zero_add]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
-/-- Collect column contributions for a reference question. -/
-lemma column5 (i : Fin 3) : columns (fee T S G P v M N) (.ref i) =
-    49*event v (M (.ref i)) (N .two) (fun a b => Panel.testX S i b a) +
-    66*event v (M (.ref i)) (N .ask) (fun a b => Panel.testJ S i b a) := by
-  change 32*event v (M (.ref i)) (N .one) (fun _ _ => false) +
-    49*event v (M (.ref i)) (N .two) (fun a b => Panel.testX S i b a) +
-    48*event v (M (.ref i)) (N (.three ())) (fun _ _ => false) +
-    66*event v (M (.ref i)) (N .ask) (fun a b => Panel.testJ S i b a) +
-    28*event v (M (.ref i)) (N .mirror) (fun _ _ => false) +
-    11*(∑ j : Fin 3, event v (M (.ref i)) (N (.ref j)) (fun _ _ => false)) = _
-  simp only [unused,sum_const_zero,mul_zero,add_zero,zero_add]
-
-omit [Fintype Q] [Fintype W] [Fintype I] [Fintype O] [Fintype C] in
 /-- The weighted role sum equals four copies of the panel mass. -/
 lemma collect :
     ordered (fee T S G P v M N) = 4*due T S G P v M N := by
   rw [pay_rows]
-  simp only [column0,column1,column2,column3,column4,column5,
+  dsimp only [columns,fee,bad]
+  simp only [unused,sum_const_zero,mul_zero,add_zero,zero_add,
     Draw.add,Draw.scale,sum_add_distrib,← mul_sum]
   simp only [due,Panel.mass,Panel.squareMass,Panel.amountA,Panel.amountB,Panel.score,
     Panel.localA,Panel.localB,Panel.Charges.due,Panel.normal,Panel.inverse,
