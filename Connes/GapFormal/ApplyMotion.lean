@@ -24,19 +24,6 @@ lemma ip_young (a b : ι → ℂ) (s : ℝ) :
   rw [sq_sub,sq_scale,ip_smul_r] at h
   linarith only [h]
 
-/-- Bound the error in the cross term after shifting both vectors. -/
-private lemma shifted_cross {a b r w : ι → ℂ} {V : ℝ} (hs : 0 < s)
-    (he : N₂ a+N₂ b ≤ V) (hd : N₂ r+N₂ w ≤ s^2*V) :
-    2*ip a b ≤ 2*ip (a-r) (b-w)+(2+s)*s*V := by
-  have h := sq_nonnegative (r+w)
-  rw [sq_plus] at h
-  have k := ip_young w a s
-  rw [ip_sym w a] at k
-  rw [ip_sub_l,ip_sub_r,ip_sub_r]
-  apply le_of_mul_le_mul_left _ hs
-  linarith only [k,ip_young r b s,mul_nonneg hs.le h,hd,
-    mul_le_mul_of_nonneg_left hd hs.le,mul_le_mul_of_nonneg_left he (sq_nonneg s)]
-
 /-- Bound the correlated pairing above by the independent pairing plus variance costs. -/
 lemma Coupled.ip_upper (h : Coupled p q μ s) (f : X → ι → ℂ) (g : Y → ι → ℂ) :
     2*μ.E (fun z => ip (f z.1) (g z.2)) ≤
@@ -52,8 +39,6 @@ lemma Coupled.ip_lower (h : Coupled p q μ s) (f : X → ι → ℂ) (g : Y → 
   have he := h.corr f g zero_lt_one
   rw [inv_one,one_mul,one_mul] at he
   linarith only [he,neg_le_abs (μ.E (fun z => ip (f z.1) (g z.2))-ip (p.mean f) (q.mean g))]
-
-variable [DecidableEq ι] (L : Family p ι) (R : Family q ι)
 
 end
 
@@ -301,7 +286,7 @@ estimates over the conditional distribution using the same center. -/
 set_option maxHeartbeats 1100000
 
 variable {X Y ι : Type} [Fintype X] [Fintype Y] [Fintype ι] [DecidableEq ι]
-  {p : Draw X} {q : Draw Y} {s t k c : ℝ}
+  {p : Draw X} {q : Draw Y}
   (L : Family p ι) (R : Family q ι) (μ : Draw (X × Y)) (Z : X → Y → ι → ℂ)
 
 /-- Full charge at the given coupling. -/
@@ -313,32 +298,6 @@ def dIn := μ.E fun z => inside L R z.1 z.2 (Z z.1 z.2)
 /-- The weighted norm used to transfer a losing event. -/
 def bill (t : ℝ) (C : ι → ℂ) :=
   μ.E fun z => weight t (joint L R z.1 z.2) (Z z.1 z.2-C)
-
-variable {L R μ Z} {a b C : ι → ℂ}
-
-namespace Opposite
-variable (h : Opposite L R) (w : Coupled p q μ s)
-    (hz : ∀ x y, joint L R x y *ᵥ Z x y = Z x y)
-include h w hz
-
-end Opposite
-
-/-- Collect displacement and information terms at the stated scalar coefficients. -/
-private lemma collect {u v D I B : ℝ}
-    (hs : 0 < s) (hu : s ≤ 1/32) (ht : 1 ≤ t) (hk : 0 ≤ k) (hkt : k ≤ t) (hc : 0 ≤ c)
-    (ha : B ≤ k*D+(t-k)*I + (t*(3+s)+3/2)*s*v+(9*k/4)*s*u)
-    (hb : v ≤ (1+c)*u) (hd : (1-s)*u ≤ 2*D) (hn : 0 ≤ u) :
-    B ≤ H t k c s*D+(t-k)*I := by
-  have ht' : 0 ≤ t := by linarith
-  have he : t*(3+s)+3/2+9*k/4 ≤ 7*t := by
-    linarith only [ht,hkt,mul_le_mul_of_nonneg_left hu ht']
-  have h₁ := mul_le_mul_of_nonneg_left hb (show 0 ≤ (t*(3+s)+3/2)*s by positivity)
-  have h₂ := mul_le_mul_of_nonneg_right he (show 0 ≤ s*(1+c)*u by positivity)
-  have h₃ : 7*t*(s*(1+c)*u) ≤ 14*(1+c)*t*s/(1-s)*D := by
-    rw [div_mul_eq_mul_div,le_div_iff₀ (by linarith : 0 < 1-s)]
-    linarith only [mul_le_mul_of_nonneg_left hd (show 0 ≤ 7*t*s*(1+c) by positivity)]
-  unfold H
-  linarith only [ha,h₁,h₂,h₃,show 0 ≤ k*c*s*u by positivity]
 
 end
 

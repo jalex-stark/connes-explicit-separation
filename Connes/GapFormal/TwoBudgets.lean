@@ -88,7 +88,7 @@ price. Return to the actual charged binary verifier on the chosen center. -/
 open scoped ComplexOrder
 set_option maxHeartbeats 1300000
 
-variable {J : Type} {price : J → Penalty} {x y T s t k c : ℝ}
+variable {J : Type} {price : J → Penalty} {x y T : ℝ}
 
 /-- One of the requested image prices covers the two costs. The weights of the two displacements
 may be rounded upwards independently. -/
@@ -102,21 +102,7 @@ lemma Funds.use {d i D : ℝ} (h : Funds price x y T) (b : Cost price d i D) (hd
   exact (add_le_add_left (mul_le_mul_of_nonneg_right hx hd) _).trans
     ((b.joint j y hy hf).trans (mul_le_mul_of_nonneg_right ht (hd.trans b.full)))
 
-/-- Facts needed for the price of a conditional law with correlation s. -/
-structure Rate (price : J → Penalty) (t k c s T : ℝ) : Prop where
-  sPos : 0 < s
-  sSmall : s ≤ 1/32
-  tPos : 1 < t
-  kPos : 0 ≤ k
-  kLe : k ≤ t
-  cPos : 0 ≤ c
-  scalar : Scalar t k c
-  cost : Funds price (H t k c s) (t-k) T
-
-variable {X Y A B ι κ : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
-  [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] [Nonempty X] [Nonempty Y]
-  {G : Game X Y A B} (S : Exposure G price ι κ)
-  {p : Draw X} {q : Draw Y} {μ : Draw (X × Y)}
+variable {X Y : Type} [Fintype X] [Fintype Y]
 
 /-- A convenient curried expectation under a joint draw. -/
 def E₂ (μ : Draw (X × Y)) (f : X → Y → ℝ) := μ.E fun z => f z.1 z.2
