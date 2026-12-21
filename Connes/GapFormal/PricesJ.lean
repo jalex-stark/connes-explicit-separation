@@ -1,4 +1,4 @@
-import Connes.GapFormal.JointPenalty
+import Connes.GapFormal.OriginalLeak
 
 /-! Dinur/paper/costrest.tex sec:inspect and costscaleprice.tex
 sec:scaleprice. Parameters inherited by the final batch calculation. -/
