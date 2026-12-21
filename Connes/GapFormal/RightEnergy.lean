@@ -1,4 +1,4 @@
-import Connes.GapFormal.PolarCosts
+import Connes.GapFormal.OrderedBlocks
 
 /-! Dinur/paper/costflow.tex eq:rightenergy. A lower bound on the
 energy with an arbitrary Hermitian action on the other side. The

@@ -1,5 +1,4 @@
 import Connes.GapFormal.FrameCost
-import Connes.GapFormal.QuadraticMean
 
 /-! Dinur/paper/costdirect.tex eq:Efull. Charge the two changes
 of state and apply the uniform-stage coefficient. -/

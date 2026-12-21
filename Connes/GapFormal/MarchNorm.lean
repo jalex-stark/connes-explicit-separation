@@ -1,5 +1,4 @@
 import Connes.GapFormal.MarchSpec
-import Connes.GapFormal.MeanRoots
 
 /-! costshift.tex. Quadratic charges and mixed counting and uniform averages. -/
 noncomputable section

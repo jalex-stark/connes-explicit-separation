@@ -1,5 +1,4 @@
-import Connes.GapFormal.DualTest
-import Connes.GapFormal.QuadraticMean
+import Connes.GapFormal.RootBudget
 
 /-! Dinur/paper/costdirect.tex, the three-term comparison between
 two successes and the change of vector in the endpoint comparison. -/
