@@ -32,7 +32,7 @@ Also in this repo: `GapFormal.correlated_power` ([Correlated.lean](Connes/GapFor
 
 ## Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](logs/lowerbd-fresh-clone.log)); both logs are of the original 28-module layout, and the current 5-module layout was rebuilt as described under [Rebuilding](#rebuilding); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Lean, **in this repo** ([Connes/LowerBd](Connes/LowerBd), statements in [PORT.md](docs/PORT.md), checked by [CheckLowerBd.lean](CheckLowerBd.lean); [build log](logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](logs/lowerbd-fresh-clone.log)); both logs are of the original 28-module layout, and the current 5-module layout was rebuilt as described under [Rebuilding](#rebuilding); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
 
 | Theorem | Statement |
 |---|---|
@@ -184,7 +184,7 @@ Since revision `4685e96` the default build has shrunk from 4,457 modules (463,97
 * [Connes/LowerBd](Connes/LowerBd) went from 28 modules and 6,952 lines to 5 and 1,904, with a smaller five-question certificate;
 * [Connes/GapFormal](Connes/GapFormal) went from 1,349 modules and 101,301 lines to 242 and 68,920.
 
-[GOLF.md](GOLF.md) has the details and what was removed.
+[docs/GOLF.md](docs/GOLF.md) has the details and what was removed.
 
 ## Contents
 
@@ -200,14 +200,14 @@ Since revision `4685e96` the default build has shrunk from 4,457 modules (463,97
 | [unbuilt](unbuilt/README.md) | Seven historical source excerpts on side results. These lie outside the build. |
 | [notes](notes) | Derivation notes and the original draft. Some links refer to the original working layout. |
 | [tools](tools) | Reproduction and analysis scripts, including the original companion extraction method. |
-| [REVIEW.md](REVIEW.md) | Review history, remaining doubts and a release supplement. |
-| [PALOMAR.md](PALOMAR.md), [SUBMISSION.md](SUBMISSION.md) | Historical planning notes. Preparation for the registry uses a separate Lean 4.35 branch. Nothing was submitted. |
+| [REVIEW.md](docs/REVIEW.md) | Review history, remaining doubts and a release supplement. |
+| [PALOMAR.md](docs/PALOMAR.md), [SUBMISSION.md](docs/SUBMISSION.md) | Historical planning notes. Preparation for the registry uses a separate Lean 4.35 branch. Nothing was submitted. |
 
 ## Known gaps
 
 Human review is still needed to check the match between the paper, the model and the formal statements. The exact gap proofs rely on quantitative lemmas supplied in Lean. The prose argument for a qualitative gap quotes Alekseev, Liu and Thom. The formal side results in `unbuilt/` and the prose-only arguments in the paper do not have the same verification as the game proofs.
 
-The upstream formalization has no licence file at the pinned commit. The reduced port and the other code using that work need further review, including a comparison of the port with upstream. The original review also records an unresolved finite-quotient sanity check. See [REVIEW.md](REVIEW.md).
+The upstream formalization has no licence file at the pinned commit. The reduced port and the other code using that work need further review, including a comparison of the port with upstream. The original review also records an unresolved finite-quotient sanity check. See [REVIEW.md](docs/REVIEW.md).
 
 ## Licence
 

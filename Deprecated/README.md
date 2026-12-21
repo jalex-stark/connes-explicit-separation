@@ -15,9 +15,9 @@ theorem names are unchanged.
 A declaration stays in `Connes/` if one of the following uses it, directly or through other
 declarations, in its statement or proof, or names it in source:
 
-* a theorem or definition printed by a `Check*.lean` file, stated in `PORT.md` or checked in
+* a theorem or definition printed by a `Check*.lean` file, stated in `docs/PORT.md` or checked in
   `Connes/GapFormal/Headlines.lean`;
-* a name cited in `README.md`, `paper/PAPER.md`, `REVIEW.md` or the notes on the tools;
+* a name cited in `README.md`, `paper/PAPER.md`, `docs/REVIEW.md` or the notes on the tools;
 * any declaration in `Connes/GapFormal` or `Connes/LowerBd` (and, when the split was made, in
   those folders as they then were, and in `Connes/AgyGap`).
 
@@ -37,5 +37,5 @@ The files that use the `module` keyword (117, mostly the reduced companion-game 
 Outside `Connes/GapFormal`, `Connes/AgyGap` and `Connes/LowerBd` nothing was deleted: a
 declaration of the earlier tree is either still in `Connes/` or in the file of the same path
 here (or its `Base` companion). Those three folders were rewritten in place instead, and
-helper lemmas that their shorter proofs no longer need were removed. [GOLF.md](../GOLF.md)
+helper lemmas that their shorter proofs no longer need were removed. [docs/GOLF.md](../docs/GOLF.md)
 lists what.

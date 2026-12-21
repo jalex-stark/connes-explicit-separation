@@ -917,7 +917,7 @@ Also in this repo: `GapFormal.correlated_power` ([Correlated.lean](../Connes/Gap
 
 ### Lower bounds
 
-Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](../logs/lowerbd-fresh-clone.log)); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
+Lean, **in this repo** ([Connes/LowerBd](../Connes/LowerBd), statements in [PORT.md](../docs/PORT.md), checked by [CheckLowerBd.lean](../CheckLowerBd.lean); [build log](../logs/port-lower.log), and rebuilt from a fresh clone of the lower-bound commit ebeab5e on 2026-12-20, ([log](../logs/lowerbd-fresh-clone.log)); the development-tree versions were also independently rebuilt 2026-12-20 (log not in this repo), standard axioms only). Each holds for every game `C` with `C.coValue = 1` and `C.qValue < 1` (any positive gap), with questions `nX, nY` and answers `nA, nB`:
 
 | Theorem | Statement |
 |---|---|

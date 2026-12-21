@@ -4,18 +4,18 @@ All files below belong to the existing Lake libraries. The default `Connes` targ
 builds their proofs. The check files at the repository root print the statements
 and axiom sets. Each theorem listed here uses exactly `propext`, `Classical.choice`
 and `Quot.sound`. The game and value definitions are the release's
-[LeanMipstar.Game.Defs](LeanMipstar/Game/Defs.lean).
+[LeanMipstar.Game.Defs](../LeanMipstar/Game/Defs.lean).
 
 ## Lower bounds
 
-[CheckLowerBd.lean](CheckLowerBd.lean) checks the seven statements against explicit
-types. The [build and check log](logs/port-lower.log) starts with no project
+[CheckLowerBd.lean](../CheckLowerBd.lean) checks the seven statements against explicit
+types. The [build and check log](../logs/port-lower.log) starts with no project
 artifacts. The five-question certificate is included as Lean data in
-[FiveData](Connes/LowerBd/FiveData.lean), which imports nothing. The kernel checks
+[FiveData](../Connes/LowerBd/FiveData.lean), which imports nothing. The kernel checks
 its integer identities during the build
-([FiveCert0](Connes/LowerBd/FiveCert0.lean), [FiveCert1](Connes/LowerBd/FiveCert1.lean),
-[FiveCert](Connes/LowerBd/FiveCert.lean)). All proofs are in
-[Bits.lean](Connes/LowerBd/Bits.lean). The log is of the earlier 28-module layout
+([FiveCert0](../Connes/LowerBd/FiveCert0.lean), [FiveCert1](../Connes/LowerBd/FiveCert1.lean),
+[FiveCert](../Connes/LowerBd/FiveCert.lean)). All proofs are in
+[Bits.lean](../Connes/LowerBd/Bits.lean). The log is of the earlier 28-module layout
 of the same statements.
 
 ```sh
@@ -26,7 +26,7 @@ lake env lean -j1 -s 65536 CheckLowerBd.lean
 The following signatures are in `namespace MIPStar.LowerBd`.
 The hypothesis `C.qValue < 1` allows an arbitrarily small positive gap.
 
-[Bits.lean](Connes/LowerBd/Bits.lean) gives the following bounds for small question and answer alphabets.
+[Bits.lean](../Connes/LowerBd/Bits.lean) gives the following bounds for small question and answer alphabets.
 
 ```lean
 theorem three_needs_four (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
@@ -46,7 +46,7 @@ theorem three_two_six (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)
     (ha : C.nA ≤ 3) (hb : C.nB ≤ 2) : 4 ≤ C.nX ∧ 6 ≤ C.nY
 ```
 
-[Bits.lean](Connes/LowerBd/Bits.lean) distinguishes the product of alphabet sizes,
+[Bits.lean](../Connes/LowerBd/Bits.lean) distinguishes the product of alphabet sizes,
 the sum of real logarithms, and the sum of four separately rounded binary widths.
 
 ```lean
@@ -63,7 +63,7 @@ theorem fixed_bits (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
 
 ## Independent uniform questions
 
-[Questions.lean](Connes/GapFormal/Questions.lean) closes the two intermediate
+[Questions.lean](../Connes/GapFormal/Questions.lean) closes the two intermediate
 stages at 66 and 59 bits and constructs the final table. Both question alphabets
 have size `2^31`. Every question pair has weight one, so normalizing the
 weights gives the independent uniform law. The game uses the Boolean predicate
@@ -79,8 +79,8 @@ theorem questions31 :
 end MIPStar.GapFormal
 ```
 
-[CheckQuestions.lean](CheckQuestions.lean) checks the type and axioms.
-See the [build and check log](logs/port-questions.log).
+[CheckQuestions.lean](../CheckQuestions.lean) checks the type and axioms.
+See the [build and check log](../logs/port-questions.log).
 
 ```sh
 lake build Connes.GapFormal.Questions
@@ -88,20 +88,20 @@ lake env lean -j1 -s 65536 CheckQuestions.lean
 ```
 
 The proof uses the public tensor construction
-([Amplify.Product](Connes/Amplify/Product.lean)) and game definitions.
-[ParRep.Pow](LeanMipstar/ParRep/Pow.lean) defines independent repetition. The
+([Amplify.Product](../Connes/Amplify/Product.lean)) and game definitions.
+[ParRep.Pow](../LeanMipstar/ParRep/Pow.lean) defines independent repetition. The
 proofs no longer use attainment of the commuting value: they take a maximum over
 the closure of the finite probability tables instead. The product-correlation
-identities ([Amplify.Power](Deprecated/Connes/Amplify/Power.lean)) and the
-[compactness proof](LeanMipstar/NPA/Correlations.lean) of attainment are therefore
+identities ([Amplify.Power](../Deprecated/Connes/Amplify/Power.lean)) and the
+[compactness proof](../LeanMipstar/NPA/Correlations.lean) of attainment are therefore
 outside the default build. `lake build Deprecated` builds both.
 
 ## Total communication and repetition
 
-[CheckGapFormal.lean](CheckGapFormal.lean) prints the theorem types, definitions
-and axioms. [Headlines.lean](Connes/GapFormal/Headlines.lean) checks the main
+[CheckGapFormal.lean](../CheckGapFormal.lean) prints the theorem types, definitions
+and axioms. [Headlines.lean](../Connes/GapFormal/Headlines.lean) checks the main
 signatures in a single environment. `Connes.GapFormal` now has 242 modules, 17 of them used for `questions31`. The
-[build and check log](logs/port-gapformal.log) is of the earlier layout of the
+[build and check log](../logs/port-gapformal.log) is of the earlier layout of the
 same statements (1,349 modules, 66 for `questions31`) and their local dependencies.
 See the README for the log of the current tree.
 
@@ -112,7 +112,7 @@ lake env lean -j1 -s 65536 CheckGapFormal.lean
 
 ### Scale Price
 
-[ScalePrice.lean](Connes/GapFormal/ScalePrice.lean) constructs a single finite
+[ScalePrice.lean](../Connes/GapFormal/ScalePrice.lean) constructs a single finite
 game with commuting value 1 and finite-dimensional value strictly below 0.499978.
 The signatures in this section are in `namespace MIPStar.GapFormal`.
 
@@ -128,7 +128,7 @@ theorem scale_price_bytes :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
 ```
 
-[MessageBits.lean](Connes/GapFormal/MessageBits.lean) charges each of the four
+[MessageBits.lean](../Connes/GapFormal/MessageBits.lean) charges each of the four
 transmissions its own least fixed binary width, `Nat.clog 2 n` for an alphabet
 of size `n`. For the byte bound each width is rounded up separately to whole
 bytes. The question caps include the overflow flags.
@@ -140,10 +140,10 @@ bytes. The question caps include the overflow flags.
 | **Total per play** | **6,657,612** | **832,202** |
 
 These are worst-case lengths. The accounting charges only transmitted indices.
-[BinaryMessages.lean](Connes/GapFormal/BinaryMessages.lean) characterizes both
+[BinaryMessages.lean](../Connes/GapFormal/BinaryMessages.lean) characterizes both
 costs by the existence of injective fixed-length encodings. The
-[packet layout](Connes/GapFormal/PacketLayout.lean) exhibits the overflow bit.
-The following stronger statement in [ScalePrice.lean](Connes/GapFormal/ScalePrice.lean)
+[packet layout](../Connes/GapFormal/PacketLayout.lean) exhibits the overflow bit.
+The following stronger statement in [ScalePrice.lean](../Connes/GapFormal/ScalePrice.lean)
 records the 4,048 trials, the bound before the cap and the four tail terms.
 
 ```lean
@@ -161,11 +161,11 @@ theorem scale_price_trials :
 
 ### Correlated repetition
 
-[Correlated.lean](Connes/GapFormal/Correlated.lean) proves a conditional theorem
-for arbitrary comparison games. [Games.lean](Connes/GapFormal/Games.lean)
+[Correlated.lean](../Connes/GapFormal/Correlated.lean) proves a conditional theorem
+for arbitrary comparison games. [Games.lean](../Connes/GapFormal/Games.lean)
 defines `Comparison` by equality of finite labels and `Correlation` by a bound
 on the correlation of centered real functions of the two questions.
-[`Game.pow`](LeanMipstar/ParRep/Pow.lean) takes independent copies of the
+[`Game.pow`](../LeanMipstar/ParRep/Pow.lean) takes independent copies of the
 question pair and requires success on every coordinate.
 
 ```lean
@@ -185,7 +185,7 @@ theorem correlated_power (G : Game X Y A B) {ρ δ : ℝ} {h : ℕ}
 
 The same build log and three axioms apply to the following statements.
 
-[PacketLayout.lean](Connes/GapFormal/PacketLayout.lean)
+[PacketLayout.lean](../Connes/GapFormal/PacketLayout.lean)
 
 ```lean
 theorem scale_price_flagged :
@@ -203,7 +203,7 @@ theorem scale_price_flagged :
           2060302 < ∑ i, ScalePrice.widths.ask (c.kind (x i))
 ```
 
-[BinaryMessages.lean](Connes/GapFormal/BinaryMessages.lean)
+[BinaryMessages.lean](../Connes/GapFormal/BinaryMessages.lean)
 
 ```lean
 theorem messageBits_le_iff (C : CGame) (budget : ℕ) :
@@ -219,7 +219,7 @@ theorem messageBytes_le_iff (C : CGame) (budget : ℕ) :
         Nonempty (Fin C.nA ↪ (Fin (8*a) → Bool)) ∧ Nonempty (Fin C.nB ↪ (Fin (8*b) → Bool))
 ```
 
-[CorrelatedProduct.lean](Connes/GapFormal/CorrelatedProduct.lean)
+[CorrelatedProduct.lean](../Connes/GapFormal/CorrelatedProduct.lean)
 
 ```lean
 theorem correlated_product {h : ℕ} {X Y A B : Fin (2*h) → Type}
@@ -234,7 +234,7 @@ theorem correlated_product {h : ℕ} {X Y A B : Fin (2*h) → Type}
     (Independent.game G).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/(3*(1+2/(1-ρ)))))
 ```
 
-[ProductCode.lean](Connes/GapFormal/ProductCode.lean)
+[ProductCode.lean](../Connes/GapFormal/ProductCode.lean)
 
 ```lean
 theorem product_code {h : ℕ} {X Y A B : Fin (2*h) → Type}
@@ -248,7 +248,7 @@ theorem product_code {h : ℕ} {X Y A B : Fin (2*h) → Type}
     (Independent.game (fun i => Law.half (G i))).qValue ≤ Real.exp (-(2*(h:ℝ)*δ/30))
 ```
 
-[TicketBlock.lean](Connes/GapFormal/TicketBlock.lean)
+[TicketBlock.lean](../Connes/GapFormal/TicketBlock.lean)
 
 ```lean
 theorem ticket_product_start :
@@ -256,7 +256,7 @@ theorem ticket_product_start :
     (powerTable Connes.Dinur.Ticket.spec.game (2^281)).qValue ≤ 1/80
 ```
 
-[ProductSharp.lean](Connes/GapFormal/ProductSharp.lean)
+[ProductSharp.lean](../Connes/GapFormal/ProductSharp.lean)
 
 ```lean
 theorem product_code_sharp {X Y A B : Fin 15000 → Type}

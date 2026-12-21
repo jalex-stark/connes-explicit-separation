@@ -52,7 +52,7 @@ Scope: everything outside `Connes/GapFormal`, `Connes/AgyGap` and `Connes/LowerB
 * Left untouched: the 117 `Connes` files that use Lean's `module` keyword, `LeanMipstar`,
   `Support`, `third_party`.
 
-Nothing in this scope was deleted. [Deprecated/README.md](Deprecated/README.md) says what is
+Nothing in this scope was deleted. [Deprecated/README.md](../Deprecated/README.md) says what is
 there and what supersedes it.
 
 ### `Connes/LowerBd`: 28 modules to 5
@@ -119,8 +119,8 @@ documentation and logs only), after `lake exe cache get`, with `LEAN_NUM_THREADS
 | `data/double_check.py`, `tools/analysis/check_tree.py --logs logs` | pass | | |
 | `lake build Deprecated` | "Build completed successfully (11598 jobs)"; prints the nine `Carry` statements with the standard axioms | 25 min 17 s | 9.1 GB |
 
-Logs: [build](logs/golf-fresh-build.log), [checks](logs/golf-fresh-checks.log),
-[Deprecated](logs/golf-fresh-deprecated.log).
+Logs: [build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log),
+[Deprecated](../logs/golf-fresh-deprecated.log).
 
 Statements: the output of `Check.lean`, `CheckLowerBd.lean`, `CheckQuestions.lean` and
 `CheckGapFormal.lean` is, character for character, the block that the same file printed in
