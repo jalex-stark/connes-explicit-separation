@@ -27,7 +27,6 @@ theorem transfer (b : Paid.Saved B n j q a y X)
   rw [id,Real.sq_sqrt (pos B Q)]
   exact he.trans (add_le_add_left (mul_le_mul_of_nonneg_right hz (sq_nonneg _)) _)
 
-#print axioms transfer
 end MIPStar.Connes.Phase3Obstruction.Solar.Wind
 
 namespace MIPStar.Connes.Phase3Obstruction.Solar.Wind
@@ -53,7 +52,6 @@ theorem lift (h : Paid.State B n P Q r k (32*e) q l) :
   refine ⟨by positivity,?_⟩
   push_cast at t ⊢
   linarith only [(Prism.bound B Q).2,(Real.sqrt_le_iff.mp t).2,sq_nonneg ((e:ℝ)*v)]
-
 
 end MIPStar.Connes.Phase3Obstruction.Solar.Wind
 
@@ -144,5 +142,4 @@ theorem shade (h : State B n P Q r k e q (l+1))
         mul_le_mul_of_nonneg_left (xy.trans hy) (Nat.cast_nonneg (α:=ℝ) b)]
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms shade
 end MIPStar.Connes.Phase3Obstruction.Solar.Wind

@@ -70,5 +70,4 @@ theorem shearLocal (B : Base d) (hp : 0 ≤ X) (hu : X ≤ 1) :
   change _ ≤ _ + 612^2 * (1/2 * toll B.shears X)
   linarith only [shear_mean B.shears hp hu]
 
-#print axioms shearLocal
 end MIPStar.Connes.Phase3Obstruction.Spur

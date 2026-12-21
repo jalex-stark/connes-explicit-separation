@@ -54,7 +54,6 @@ theorem exact_pair (u v : Slot) (h : w.usable u v) :
     (bitB (w.p.w.col v.1) (w.p.w.row u.1)) u.2 v.2 h.1.2 h.2 path
   exact (x.trans (replace t r z u.1 v.1 u.2 v.2)).mono (by linarith)
 
-#print axioms exact_pair
 theorem local_bound {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]
     (u v : Slot) (h : w.usable u v) (f : I → A) (g : I → B) (a : A) (b : B)
     (bad : ∀ i j, f i = a → g j = b → c u v i j = false) :
@@ -68,6 +67,5 @@ theorem local_bound {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [Decida
   have m := raw t u v h f g a b bad
   linarith only [m]
 
-#print axioms local_bound
 end
 end MIPStar.Connes.Phase3Small.Mask

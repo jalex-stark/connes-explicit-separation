@@ -13,7 +13,6 @@ variable {d : ℕ} [NeZero d] {P : CMatrix d} [NeZero P.rank]
   {F : Matrix (Fin d) (Fin P.rank) ℂ} {B : Base d} {U : Six P.rank}
   {α β γ i j r s : ℝ}
 
-
 theorem commutator {x z : UnitaryMatrix d} {y w : UnitaryMatrix P.rank} {k l : ℝ}
     (a : Match P F x y i k) (b : Match P F z w j l) (hr : 0 ≤ r)
     (hm : (i+j)^2 ≤ 13/20*r^2) (hk : k+l ≤ 3/20*r^2)
@@ -50,5 +49,4 @@ theorem assembled (rot : Match P F B.r U.r α (α^2)) (t : Match P F B.t U.t β 
   · exact commutator (b.ck c) c hr (by linarith only [zy.1]) (by linarith only [zy.2]) (g.all 11)
   · exact commutator (b.ck c) b hr (by linarith only [yz.1]) (by linarith only [yz.2]) (g.all 12)
 
-#print axioms assembled
 end MIPStar.Connes.Phase3Obstruction.Sundial

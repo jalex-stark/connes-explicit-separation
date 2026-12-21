@@ -60,7 +60,6 @@ theorem focused_at (s : Attempt c T ε) (p : Focused c C) (hc : 64/31*C ≤ 2^b)
     exact (mul_le_mul_of_nonneg_left hε (by positivity)).trans
       ((tiny_mul (k:=0) (by omega)).trans (tiny_one 0))
 
-#print axioms focused_at
 end
 
 end

@@ -48,6 +48,4 @@ theorem after {q : ℝ} {Y : CMatrix d} (h : Real.sqrt (cost U Y) ≤ 15*q) :
 
 end Series
 
-#print axioms Series.upper
-#print axioms Series.after
 end MIPStar.Connes.Heat

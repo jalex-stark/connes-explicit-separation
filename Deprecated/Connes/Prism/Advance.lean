@@ -63,6 +63,5 @@ theorem advance (v : valid s f = true) (b : Feed s f T X Q η)
     exact ⟨P,p,i.mono (by linarith)⟩
   exact copied v e c r y (by omega)
 
-#print axioms advance
 end
 end MIPStar.Connes.Prism

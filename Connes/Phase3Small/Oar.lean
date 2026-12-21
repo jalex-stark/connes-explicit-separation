@@ -16,5 +16,4 @@ def second : Gates := fun x =>
 
 theorem frame : Frame first := by decide
 
-#print axioms frame
 end MIPStar.Connes.Phase3Small.Oar

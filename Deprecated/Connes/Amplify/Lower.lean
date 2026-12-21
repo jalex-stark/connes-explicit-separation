@@ -34,5 +34,4 @@ theorem anchored_perfect (G : Game X Y A B) (hg : G.coValue = 1)
   rw [Game.winProb_anchor G α ht T.corr_isProb,show Game.restrictCorr T.corr = S.corr from rfl,h,hg]
   ring
 
-#print axioms anchored_perfect
 end MIPStar.Connes.Amplify

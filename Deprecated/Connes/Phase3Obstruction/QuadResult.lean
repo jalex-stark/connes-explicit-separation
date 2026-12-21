@@ -52,5 +52,4 @@ theorem no167 : ¬ Witness (tiny 167) := by
   obtain ⟨_,_,_,hI⟩ := endTuned (m:=93) (by decide) (by decide) h4 hp hz (by norm_num [tiny])
   exact denial93 hI
 
-#print axioms no167
 end MIPStar.Connes.Phase3Obstruction

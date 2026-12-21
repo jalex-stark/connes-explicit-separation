@@ -61,6 +61,4 @@ theorem cut_le (g : Gates) (f : Frame g) (x : Fin 51) (y : Fin 31)
   have w : keep g x (table.color y) = true := e
   exact ⟨r,(passage g x y r (by simp [spare,w])).2⟩
 
-#print axioms passage
-#print axioms cut_le
 end MIPStar.Connes.Phase3Small.Crew

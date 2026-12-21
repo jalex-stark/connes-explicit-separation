@@ -59,6 +59,4 @@ theorem cube (h : Four a r t y) : Commute (y^3) a ∧ Commute (y^3) r := by
   rw [split_r h.1] at f
   exact ⟨e,f⟩
 
-#print axioms cube
-
 end MIPStar.ConnesCrown

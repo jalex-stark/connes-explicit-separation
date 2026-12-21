@@ -54,5 +54,4 @@ theorem earlyFive (hr : r ≤ 63) (g : Control B δ (r+12)) (u₁ : Bound B.powe
     rw [show (32:ℝ) = 2^5 by norm_num]
     exact tiny_mul (by omega)
 
-#print axioms earlyFive
 end MIPStar.Connes.Phase3Obstruction.Comet

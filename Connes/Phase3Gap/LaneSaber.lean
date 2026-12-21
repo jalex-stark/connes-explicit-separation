@@ -73,7 +73,5 @@ theorem walk27 : Crest.Bound s.Z ε 632
     (by decide)
   exact e
 
-#print axioms mirror_all
-
 end
 end MIPStar.Connes.Phase3Gap.LaneSaber

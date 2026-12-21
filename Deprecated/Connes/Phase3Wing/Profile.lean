@@ -247,6 +247,5 @@ theorem pair {X : Fin 48 → U d} (p : 0 ≤ η) (h : Large (Bound Z η) X (-1))
     simp only [Arch.move,pulse_inv,pulse_mul]
     exact twoOne (a:=91) (b:=79) p (by decide) h.c78 h.c79
 
-#print axioms pair
 end
 end MIPStar.Connes.Phase3Wing.Profile

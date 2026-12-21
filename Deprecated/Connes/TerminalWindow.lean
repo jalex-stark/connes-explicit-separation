@@ -68,7 +68,5 @@ def basicWindow : Window :=
 theorem basic_valid : basicWindow.Valid := by
   constructor <;> norm_num [Window.steps_cast,basicWindow,Window.delta,Window.rho,tiny]
 
-#print axioms basic_valid
-#print axioms Window.Valid.decay
 end
 end MIPStar.Connes.Terminal

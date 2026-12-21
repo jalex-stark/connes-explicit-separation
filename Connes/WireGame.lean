@@ -55,6 +55,4 @@ theorem has_box (x : Fin n) (y : Fin m) (p : K) (e : y ∈ c.choices x) :
   exact List.mem_flatMap.mpr ⟨(x,y),(c.sampled x y).mpr e,
     List.mem_map.mpr ⟨p,by simp,rfl⟩⟩
 
-#print axioms has_box
-
 end MIPStar.Connes.Wire

@@ -38,5 +38,4 @@ theorem movement :
     Real.sq_sqrt (pos B Z),mul_nonneg (Real.sqrt_nonneg (energy B Z)) p]
 
 end
-#print axioms movement
 end MIPStar.Connes.Phase3Obstruction.Meridian.Energy

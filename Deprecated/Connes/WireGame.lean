@@ -48,7 +48,4 @@ theorem mass : (spec c s).pairs.length ≤ n*6 + m*2 + c.samples.length*2 := by
     intro xy
     simp
 
-#print axioms pos
-#print axioms mass
-
 end MIPStar.Connes.Wire

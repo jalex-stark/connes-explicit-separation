@@ -259,9 +259,6 @@ theorem shortRate {X d : ℕ → ℝ} (steps : Bounds 256 49 4920 X d)
     (mono : Monotone X) (start : (M:ℝ) ≤ X 1) : 387612877 ≤ X 4920 := by
   exact_mod_cast run steps mono (by decide) (i:=1) (by decide) le_rfl start shortCheck
 
-#print axioms shortCheck
-#print axioms shortRate
-
 def fullRoots : List ℕ := [
     37406,51924,62885,72003,79944,87049,93520,99491,105053,110273,115203,119880,
     124336,128597,132683,136611,140397,144054,147590,151018,154343,157575,160718,163780,
@@ -537,7 +534,5 @@ theorem fullRate {X d : ℕ → ℝ} (steps : Bounds 128 15 6100 X d)
     (mono : Monotone X) (start : (M:ℝ) ≤ X 1) : 341924848 ≤ X 6100 := by
   exact_mod_cast run steps mono (by decide) (i:=1) (by decide) le_rfl start fullCheck
 
-#print axioms fullCheck
-#print axioms fullRate
 end
 end MIPStar.Connes.Dinur.Rate

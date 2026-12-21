@@ -50,5 +50,4 @@ theorem retained (v : U) : H.proj x y v ≠ Four.O ↔ C.left v ≠ 0 := by
   exact C.combine_injective.ne_iff.symm
 
 end Plane
-#print axioms Plane.mem_range_iff
 end MIPStar.Connes.Dinur.BridgePath

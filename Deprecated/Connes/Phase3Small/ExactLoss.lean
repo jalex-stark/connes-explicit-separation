@@ -54,7 +54,5 @@ theorem capture (hc : corr.IsProb) (hs : 1 - (played w c f g).winProb corr ≤ t
   intro a b hv
   exact of_decide_eq_true (Bool.and_eq_true _ _ |>.mp hv).1
 
-#print axioms limit
-#print axioms capture
 end
 end MIPStar.Connes.Phase3Small.Sharp

@@ -32,7 +32,6 @@ theorem commute (f g : α → I) (u v : Bits) :
   rw [Matrix.mul_assoc,Matrix.mul_assoc,obs_at,obs_at,Matrix.mul_smul,Matrix.mul_smul,
     obs_at,obs_at,smul_smul,smul_smul,mul_comm]
 
-#print axioms commute
 end Meter
 end
 end MIPStar.Connes.Mux

@@ -27,5 +27,4 @@ theorem scalar (hv : v ≤ a) (hx : x ≤ a) (hy : y ≤ a) (hp : 0 ≤ y) (ha :
     mul_le_mul_of_nonneg_left hx (show 0 ≤ (z:ℝ)*q*a by positivity),
     mul_le_mul_of_nonneg_right w (sq_nonneg a)]
 
-#print axioms scalar
 end MIPStar.Connes.Phase3Obstruction.Solar.Wind

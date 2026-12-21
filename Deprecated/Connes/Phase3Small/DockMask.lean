@@ -24,6 +24,5 @@ theorem expense (P R : Obs d) (Q : Obs k) (V : I → I → Bool)
     exact pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (pay P Q V i β e f b) 2
   · linarith only [sq_nonneg δ]
 
-#print axioms expense
 end
 end MIPStar.Connes.Phase3Small.Dock

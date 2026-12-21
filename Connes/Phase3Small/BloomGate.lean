@@ -112,7 +112,5 @@ theorem pass (z : Tested (w:=w) τ r s u c j) :
     rw [Matrix.mul_assoc,Matrix.mul_assoc (part (plain (D.a _)) _ _)] at e
     exact (e.trans (cut D _ _ _ _ k)).mono (by linarith only [mul_le_mul_of_nonneg_right B p,mul_le_mul_of_nonneg_right C p,mul_le_mul_of_nonneg_right K p])
 
-#print axioms cut
-#print axioms pass
 end
 end MIPStar.Connes.Phase3Small.Bloom

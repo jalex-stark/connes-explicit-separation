@@ -24,6 +24,5 @@ theorem sound (z : Excludes s f a) (hw : (rules s).length ≤ 2^j) :
     (sub_nonneg.mpr ((spec s).played.winProb_le_one S.corr_isProb)) (by positivity)
   exact_mod_cast (Rule.mass (Equiv.refl _) (Equiv.refl _) (rules s)).trans hw
 
-#print axioms sound
 end
 end MIPStar.Connes.Taper

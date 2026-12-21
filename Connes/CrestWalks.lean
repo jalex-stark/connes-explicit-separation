@@ -164,8 +164,5 @@ theorem converted {c : Board n l} (q : Readable c C) (p : 0 ≤ C) : CanRead c (
   rw [Bound,Nat.cast_ofNat] at e
   rwa [← mul_assoc,show (1024:ℝ)*4 = 4096 by norm_num]
 
-#print axioms recover
-#print axioms converted
-
 end
 end MIPStar.Connes.Crest

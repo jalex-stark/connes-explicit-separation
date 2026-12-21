@@ -16,5 +16,4 @@ def early (y : Fin 61) : Lens 98 :=
 
 theorem early_valid : valid scheme early = true := by decide
 
-#print axioms early_valid
 end MIPStar.Connes.Phase3Wing

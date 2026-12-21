@@ -102,6 +102,4 @@ theorem closed : Result game 11 11 541 := by
   rw [show 2 * 196 + 149 = 541 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Single11

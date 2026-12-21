@@ -55,8 +55,5 @@ theorem reverse (c : Q.I → ℝ) :
 
 end SignedBound
 
-#print axioms SignedBound.gradient
-#print axioms SignedBound.reverse
-
 end
 end MIPStar.Connes.Block

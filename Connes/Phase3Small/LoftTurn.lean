@@ -42,7 +42,5 @@ theorem selected (P : Obs d) (j : J) (b : Bool) :
   rw [Weft.expand,Finset.sum_filter]
   simp [select,Meter.post,Meter.bunch,Tide.meter]
 
-#print axioms turn
-#print axioms selected
 end
 end MIPStar.Connes.Phase3Small.Loft

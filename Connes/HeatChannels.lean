@@ -64,7 +64,4 @@ theorem five (g : Control B δ (r+31)) (hn : n = 2^14) : Paired B.H (tiny r) := 
 theorem both (g : Control B δ (r+31)) : Paired B.H (tiny r) ∧ Paired B.G (tiny r) :=
   ⟨five g rfl,all_nine g rfl⟩
 
-#print axioms all_nine
-#print axioms five
-#print axioms both
 end MIPStar.Connes.Heat

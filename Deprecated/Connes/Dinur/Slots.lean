@@ -39,8 +39,4 @@ theorem chain {a b c d : ℝ} (h : d ≤ a+b+c) (h0 : 0 ≤ d) :
   nlinarith only [mul_nonneg (sub_nonneg.mpr h) (show 0 ≤ a+b+c+d by linarith),
     sq_nonneg (a-b),sq_nonneg (b-c),sq_nonneg (c-a)]
 
-#print axioms colors_correct
-#print axioms decode_box
-#print axioms fold_sizes
-#print axioms chain
 end MIPStar.Connes.Dinur

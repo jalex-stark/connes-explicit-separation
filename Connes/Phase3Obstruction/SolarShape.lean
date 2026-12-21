@@ -30,5 +30,4 @@ theorem moved (h : s^2 = a^2+b^2+c^2+m^2+e^2) (hp : 0 ≤ s) (hq : 0 ≤ q) :
     exact le_of_mul_le_mul_right t w
   linarith only [columns h,mul_le_mul_of_nonneg_right v hq,sq_nonneg q]
 
-#print axioms moved
 end MIPStar.Connes.Phase3Obstruction.Solar

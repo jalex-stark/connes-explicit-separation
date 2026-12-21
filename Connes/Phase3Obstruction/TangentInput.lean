@@ -64,5 +64,4 @@ theorem step (h : Brisk.first B n Z + Brisk.last B n (Weighted.block B n Z) + (b
       (ht.trans hr) ((y.hs Z).trans (hx.trans (by linarith))) (y.pos hp)
       (y.le_one hu) (Tangent.lampCostGap B) l₂).close
 
-#print axioms step
 end MIPStar.Connes.Phase3Obstruction.Tangent

@@ -41,7 +41,5 @@ theorem fiveMean (b : Form E) (X : E) (R : Fin 5 → E) (δ : ℝ)
   simp only [b.add, b.add'] at all ⊢
   linarith only [all,s,b.pos (R 0),b.pos (R 1),b.pos (R 2),b.pos (R 3),b.pos (R 4),np 0,np 1,np 2,np 3,np 4,sq_nonneg δ]
 
-#print axioms fiveMean
-
 end
 end MIPStar.Connes.Phase3Obstruction.Sundial

@@ -22,5 +22,4 @@ theorem passage (x : Fin 51) (y : Fin 31) (h : y ∈ Braid.Frame.table.choices x
   · intro a b
     simp [page,Board.check,f]
 
-#print axioms passage
 end MIPStar.Connes.Phase3Small.Birch

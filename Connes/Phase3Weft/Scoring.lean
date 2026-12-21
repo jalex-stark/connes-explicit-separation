@@ -56,8 +56,5 @@ theorem moved_result (mass : u.samples.length = w) (pos : 0 < w) (perf : Weft.Pe
     obtain ⟨z,_,rfl⟩ := List.mem_map.mp h
     rfl
 
-#print axioms moved_co
-#print axioms original_result
-#print axioms moved_result
 end
 end MIPStar.Connes.Phase3Weft

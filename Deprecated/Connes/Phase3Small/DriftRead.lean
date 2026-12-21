@@ -26,6 +26,5 @@ theorem restores (h : s.Valid w (u.board c)) (ready : Tide.Ready (w:=w) r s u c)
   · rfl
   · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
 
-#print axioms restores
 end
 end MIPStar.Connes.Phase3Small.Drift

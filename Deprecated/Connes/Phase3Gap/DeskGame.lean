@@ -18,5 +18,4 @@ set_option maxHeartbeats 7000000
 theorem price : DPrice.Supports (w:=mask) centers sheet Weft.Equal.plan Braid.Frame.table :=
   by decide +kernel
 
-#print axioms price
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD

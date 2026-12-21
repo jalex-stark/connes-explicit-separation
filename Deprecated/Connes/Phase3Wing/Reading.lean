@@ -40,6 +40,5 @@ theorem twine : Reading Twine.Frame.table 37 := by
       unfold Twine.factor Twine.Frame.limit; push_cast; ring]
     exact (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
 
-#print axioms twine
 end
 end MIPStar.Connes.Phase3Wing

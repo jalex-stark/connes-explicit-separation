@@ -87,9 +87,5 @@ theorem centered {a b q : Ω → ℝ} {α : ℝ} (hα : 0 < α)
       ha,hb,hp,div_self hα.ne']
   ring
 
-#print axioms expand
-#print axioms exact_pairwise
-#print axioms sparse_pairwise
-#print axioms centered
 end
 end MIPStar.Connes.Dinur.Sampling

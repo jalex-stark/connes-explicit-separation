@@ -49,7 +49,4 @@ theorem thin_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   rw [level,factor] at v
   exact finish (PinSide.sizes scheme freeColumn) v
 
-#print axioms slice_of
-#print axioms balanced_of
-#print axioms thin_of
 end MIPStar.Connes.Phase3Wing.Loom

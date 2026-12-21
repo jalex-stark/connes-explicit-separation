@@ -51,6 +51,4 @@ theorem rigid98 : Rigidity (tiny 98) := by
   intro n hn A a
   exact base34 a (by decide) le_rfl
 
-#print axioms denial94
-#print axioms rigid98
 end MIPStar.Connes.Phase3Obstruction

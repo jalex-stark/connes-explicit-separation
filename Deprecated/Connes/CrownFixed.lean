@@ -40,7 +40,5 @@ theorem Base.Inputs.fixed {d : ℕ} [NeZero d] {B : Base d}
   · rw [error_val, tiny_pow]
     exact tiny_mul (by decide)
 
-#print axioms Base.Inputs.fixed
-
 end
 end MIPStar.Connes.Crown

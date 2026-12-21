@@ -84,8 +84,5 @@ theorem approximate {h : ℕ} [NeZero h] {W : Fin h → UnitaryMatrix m}
     P.E P.projection hne P.orthogonal (P.markov_pow_bimodule total)
     (mixing P hne total (by norm_num [total,steps])) S hm hbds
 
-#print axioms build
-#print axioms approximate
-
 end
 end MIPStar.Connes.Lines

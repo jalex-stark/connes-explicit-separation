@@ -29,5 +29,4 @@ def board := plan.board Saber.table
 
 theorem valid : plan.Valid Saber.table := ⟨by decide +kernel, by decide +kernel⟩
 
-#print axioms valid
 end MIPStar.Connes.Phase3Gap.ShiftedBoard

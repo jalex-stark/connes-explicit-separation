@@ -30,6 +30,4 @@ theorem threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
     game.qValue ≤ 1 - Crown.tiny (Wire.bits r 11 10) :=
   Wire.sound usable canRead (by norm_num) (weight_bound.trans (by decide)) h
 
-#print axioms sizes
-
 end MIPStar.Connes.Wire57

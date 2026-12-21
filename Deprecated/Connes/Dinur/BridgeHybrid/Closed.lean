@@ -38,6 +38,4 @@ theorem consistent_win (W : X → Y → U → V → Bool)
 
 end Closed
 
-#print axioms Closed.consistent_win
-
 end MIPStar.Connes.Dinur.BridgeHybrid

@@ -84,7 +84,4 @@ theorem stable [Fintype I] [Fintype J] [Fintype L] [Fintype R] [DecidableEq I] [
 
 end Trial
 
-#print axioms Trial.tags
-#print axioms Trial.tags_of_win
-#print axioms Trial.stable
 end MIPStar.Connes.Dinur.BridgeJoin

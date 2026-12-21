@@ -57,6 +57,4 @@ theorem by_box {c : Board n m} {o : Origin n m w} {x : Fin n} {y : Fin m} {j : J
   have v := List.all_eq_true.mp (List.all_eq_true.mp e.2 a (by simp)) r (by simp)
   exact ⟨e.1,by simpa only [h,Bool.or_false,Bool.not_eq_true'] using v⟩
 
-#print axioms occurrence
-
 end MIPStar.Connes.Clip

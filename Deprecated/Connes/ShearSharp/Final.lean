@@ -24,7 +24,4 @@ theorem shear_weak_gap_low (U : Fin 6 → UnitaryMatrix d) {δ : ℝ}
     FiniteMatrixWeakGap U (1/256) ((2^9 * δ)^2) :=
   shear_weak_gap_of_params U he h _ (1/16) _ (by norm_num) (by norm_num)
 
-#print axioms shear_weak_gap_high
-#print axioms shear_weak_gap_low
-
 end MIPStar.Connes.ShearSharp

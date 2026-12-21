@@ -74,8 +74,4 @@ theorem disintegrate_flags (baseA : H → I → I → ℝ) (baseB : G → J → 
       rw [hz f i j ha' hb']
     _ = _ := by simp_rw [fixed_indices baseA baseB ha hb z, mul_sum]
 
-#print axioms fair_prod
-#print axioms split_product
-#print axioms disintegrate_flags
-
 end MIPStar.Connes.Dinur.BridgeFiber

@@ -125,8 +125,6 @@ theorem Quotas.after (h : Quotas B n k q X) (hp : 0 ≤ X) (hk : 1 ≤ k) :
   rw [pow_one] at t
   exact nodeOrders ((sound_block B n).pos hp) t
 
-#print axioms quotasOutlay
-#print axioms Quotas.after
 end
 
 end MIPStar.Connes.Phase3Obstruction.Positive

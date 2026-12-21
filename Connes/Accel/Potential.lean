@@ -82,7 +82,5 @@ theorem pot_rotate (u : UnitaryMatrix d) (D X : CMatrix d) :
     simpa only [U,Fin.sum_univ_one,Nat.cast_one,mul_one] using (cost_sum U D).symm
   linarith only [t,a,cost_step U X,q]
 
-#print axioms pot_heat
-#print axioms pot_rotate
 end
 end MIPStar.Connes.Accel

@@ -54,7 +54,5 @@ theorem signed (hp : Direct.Admissible p₀) (t : Inputs H G β)
   exact ⟨Z,hz,(hs_le_iff.mp (h.trans (by
     linarith only [h',hv.symm.action xn,hd,he,a.energy x.val hx xn,hr]))).1⟩
 
-#print axioms signed
-
 end
 end MIPStar.Connes.Phase3Obstruction.Twin

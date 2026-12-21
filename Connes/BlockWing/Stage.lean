@@ -63,6 +63,5 @@ theorem freed (v : valid s f = true) (e : Layer s f n T X Q δ)
   unfold radius
   linarith only [j,u,e.nonneg]
 
-#print axioms freed
 end
 end MIPStar.Connes.BlockWing

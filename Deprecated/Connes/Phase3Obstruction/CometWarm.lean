@@ -80,6 +80,4 @@ theorem warmSix {B : Six d} (g : B.Strong δ) (lo : 57 ≤ r) (up : r ≤ 63) (h
     exact SixGap.averaged g hx ht hu hv
   exact prepare ctrl v₁ u₁ (sixBridges g) (by linarith only [y]) (by omega) (by omega) rfl
 
-#print axioms warmSix
-#print axioms warmBase
 end MIPStar.Connes.Phase3Obstruction.Comet

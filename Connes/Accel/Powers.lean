@@ -96,7 +96,5 @@ theorem inverse_powers (n i j k : F) :
   exact ⟨a.mono (by linarith only [p.pos, disp_digit p.dx n]),
     b.mono (by linarith only [p.pos, disp_digit p.dy n])⟩
 
-#print axioms powers
-#print axioms inverse_powers
 end Section
 end MIPStar.Connes.Accel

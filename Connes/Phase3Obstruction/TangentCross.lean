@@ -56,6 +56,5 @@ theorem cross (x y : UnitaryMatrix d) (hp : 0 ≤ X) (hu : X ≤ 1) :
   exact (pow_le_pow_left₀ (hsNorm_nonneg _) v 2).trans (by
     linarith only [Positive.drift (ck x y) hp hu])
 
-#print axioms cross
 end
 end MIPStar.Connes.Phase3Obstruction.Tangent

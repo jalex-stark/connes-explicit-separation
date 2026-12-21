@@ -86,8 +86,5 @@ theorem pad_dist_sq [NeZero d] (u v : UnitaryMatrix d) :
   rw [unitaryDist,unitaryDist,← rectHSNorm_eq_hsNorm,renorm_sq (d := d),pad_rect]
   rfl
 
-#print axioms pad
-#print axioms pad_dist_sq
-
 end
 end MIPStar.Connes.Move

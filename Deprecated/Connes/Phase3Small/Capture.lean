@@ -44,6 +44,5 @@ namespace Packet
 variable (s : Packet w c T δ)
 
 end Packet
-#print axioms capture
 end
 end MIPStar.Connes.Phase3Small

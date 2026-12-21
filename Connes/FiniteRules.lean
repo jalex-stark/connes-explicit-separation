@@ -80,8 +80,5 @@ theorem perfect (S : CoStrategy X Y I J H) (u : X → I → Fin a) (v : Y → J 
   obtain ⟨r,t,rfl,rfl,k⟩ := some_failure f g L e
   exact h r t i j k
 
-#print axioms perfect
-#print axioms fails
-
 end Rule
 end MIPStar.Connes

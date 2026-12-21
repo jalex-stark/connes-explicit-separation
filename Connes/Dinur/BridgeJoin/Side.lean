@@ -145,7 +145,4 @@ theorem effects_le : ∀ t, S.effects t ≤ 1
 
 end Side
 
-#print axioms Side.covariance
-#print axioms Side.cond_mean
-#print axioms Side.part_sum
 end MIPStar.Connes.Dinur.BridgeJoin

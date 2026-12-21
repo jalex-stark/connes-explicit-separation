@@ -37,6 +37,5 @@ theorem released (v : valid s f = true) (e : Layer s f n T X Q δ)
   unfold radius
   linarith only [j,u,e.nonneg]
 
-#print axioms released
 end
 end MIPStar.Connes.Prism

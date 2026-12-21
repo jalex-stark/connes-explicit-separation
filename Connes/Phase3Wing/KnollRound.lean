@@ -97,6 +97,5 @@ theorem combine (i : Bool) (a0 : IsStarProjection B)
   exact (sq_le_sq₀ (rectHSNorm_nonneg _ _) (by positivity : 0 ≤ c/2)).mp
     (by linarith only [z,bill])
 
-#print axioms combine
 end
 end MIPStar.Connes.Phase3Wing.Knoll

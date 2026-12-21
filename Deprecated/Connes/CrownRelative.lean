@@ -55,8 +55,5 @@ theorem relative_of_heat (B : Base d) (X : CMatrix d) {s : ℝ} (hs : 0 ≤ s)
   exact ⟨f, B.relative X hs hn f
     (k.1.trans (by linarith only [hs, Real.sqrt_nonneg (cost B.G X)])) a hO (hP a)⟩
 
-#print axioms relative
-#print axioms relative_of_heat
-
 end
 end MIPStar.Connes.Crown.Base

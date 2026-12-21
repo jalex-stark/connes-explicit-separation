@@ -20,5 +20,4 @@ theorem base_weak {B : Base d} (g : B.Inputs δ) :
   exact gap B.H B.powers (Base.markov_powers B) g.orders h
     (flat_end (a := B.a) (b := B.b) g.cycle g.cd)
 
-#print axioms base_weak
 end MIPStar.Connes.Skew

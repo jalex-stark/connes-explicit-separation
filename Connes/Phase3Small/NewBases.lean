@@ -86,7 +86,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Knot
 
 namespace Bend
@@ -161,7 +160,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Bend
 
 namespace Half
@@ -236,7 +234,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Half
 
 namespace Foil
@@ -311,7 +308,6 @@ def spec : Basis source .seven where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Foil
 
 namespace Cord
@@ -386,7 +382,6 @@ def spec : Basis source .seven where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Cord
 
 namespace Reed
@@ -461,7 +456,6 @@ def spec : Basis source .seven where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Reed
 
 end MIPStar.Connes.Phase3Small.Choices

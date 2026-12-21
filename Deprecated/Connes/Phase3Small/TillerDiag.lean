@@ -58,7 +58,5 @@ theorem high4 {i : I} (e : High i) :
   simp only [← Matrix.mul_assoc,(fromHigh s e).1,(fromHigh s e).2,Matrix.zero_mul,zero_add] at u
   exact u
 
-#print axioms connect
-#print axioms low4
 end
 end MIPStar.Connes.Phase3Small.Tiller

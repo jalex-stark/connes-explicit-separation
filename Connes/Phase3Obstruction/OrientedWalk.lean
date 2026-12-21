@@ -96,7 +96,5 @@ theorem commuting (p : Clean δ a b) (h : Near δ (ck a b) 1) (u : Near (2*δ) x
     unfold flatY
     linarith only [w]
 
-#print axioms chart
-#print axioms commuting
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

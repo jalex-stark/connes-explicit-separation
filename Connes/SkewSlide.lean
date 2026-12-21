@@ -59,5 +59,4 @@ theorem slides (p : Clean δ x y) (n : ℕ) :
       Near.swap (Near.swap h.second.inv_first).inv_first⟩
   · exact Or.inr ⟨Near.swap (Near.swap h).inv_first,by simpa only [inv_one] using h.inv⟩
 
-#print axioms slides
 end MIPStar.Connes.Skew

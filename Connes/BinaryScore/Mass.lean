@@ -32,5 +32,4 @@ theorem cost_eq (G : Game X Y A B) (p : Corr X Y A B) (hp : p.IsProb) (ht : G.to
 
 variable (G : Game X Y A B) (e : Bool ≃ B)
 
-#print axioms cost_eq
 end MIPStar.Connes.BinaryScore

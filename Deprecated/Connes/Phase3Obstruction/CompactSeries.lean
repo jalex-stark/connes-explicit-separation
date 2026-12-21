@@ -57,6 +57,4 @@ theorem compactReach (g : Control B δ s) (hn : n = 2^14)
     cost_pos B.G X,sq_nonneg (tiny s),Real.sq_sqrt (cost_pos B.G X),
     mul_nonneg (Real.sqrt_nonneg (cost B.G X)) hp.le]
 
-#print axioms compactReach
-#print axioms compactDistance
 end MIPStar.Connes.Phase3Obstruction

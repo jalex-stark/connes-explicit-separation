@@ -125,11 +125,4 @@ theorem heat_uniform (U : Fin h → UnitaryMatrix d) {lam ε β : ℝ}
   exact ⟨a.trans (add_le_add (mul_le_mul_of_nonneg_right
     (by norm_num) (Real.sqrt_nonneg _)) le_rfl), b⟩
 
-#print axioms heat_path
-#print axioms heat_distance
-#print axioms heat_distance_sharp
-#print axioms heat_tuned
-#print axioms heat_uniform_sharp
-#print axioms heat_uniform
-
 end MIPStar.Connes.RootSOS

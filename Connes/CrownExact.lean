@@ -60,6 +60,4 @@ theorem exact_rows (g : Four a r t y)
     change ad d l * l = j * (l * ad d l) at h
     rw [ck,h,mul_inv_cancel_right]
 
-#print axioms exact_rows
-
 end MIPStar.Connes.Crown

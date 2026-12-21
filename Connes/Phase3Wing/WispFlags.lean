@@ -1745,6 +1745,5 @@ theorem flags {d k : ℕ} {η : ℝ} {Z : Rect d k}
   derive X (weightedBook m he) (-1) (Bound Z η) (fun _ _ => Iff.rfl)
     (fun _ _ => Iff.rfl) h
 
-#print axioms flags
 end
 end MIPStar.Connes.Phase3Wing.WispFlags

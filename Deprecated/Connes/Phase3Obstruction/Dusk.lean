@@ -91,5 +91,4 @@ theorem Rally.shade (h : Rally B n P Q r k e q (l+1))
       exact t
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms Rally.shade
 end MIPStar.Connes.Phase3Obstruction

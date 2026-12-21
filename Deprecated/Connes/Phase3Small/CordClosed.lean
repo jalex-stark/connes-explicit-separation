@@ -10,5 +10,4 @@ namespace MIPStar.Connes.Phase3Small.Cord
 /-- The closed game statement with question minimality. -/
 theorem closed : Duo.Result small 54 55 530 := at_threshold (r:=192) Carry.no
 
-#print axioms closed
 end MIPStar.Connes.Phase3Small.Cord

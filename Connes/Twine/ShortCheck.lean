@@ -44,10 +44,4 @@ theorem commuting : game.coValue = 1 := by
   exact Clip.perfect honest Pins.valid t.base.nontrivial t.base.involution t.base.central
     (magic t) (fits t)
 
-#print axioms supplied
-#print axioms permits
-#print axioms enough
-#print axioms honest
-#print axioms commuting
-
 end MIPStar.Connes.Twine.Short

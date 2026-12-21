@@ -98,5 +98,4 @@ theorem freq_w [Nonempty J] (f : U → Bool) :
   simpa only [freq, w, mul_ite, mul_zero, mul_one] using h
 
 end Geometry
-#print axioms Geometry.twist_parity
 end MIPStar.Connes.Dinur.BridgePath

@@ -80,6 +80,5 @@ theorem overlap (p : IsStarProjection P) (r : IsStarProjection R)
   apply le_of_sq_le_sq _ (by positivity)
   nlinarith only [b₁,b₂,b₃,s₁,s₂,s₃,s₄,s₅,j,sq_nonneg (size W-a)]
 
-#print axioms overlap
 end
 end MIPStar.Connes.Prism

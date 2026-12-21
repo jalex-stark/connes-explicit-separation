@@ -43,9 +43,5 @@ theorem prod4 (e : 0 ≤ η) (a : s.Letter η x i j f U₁)
   rw [ray_chain,ray_chain,ray_chain,ray_cycle] at m
   exact m.mono (by linarith)
 
-#print axioms Hit.letter
-#print axioms prod3
-#print axioms prod4
-
 end
 end MIPStar.Connes.Square.Trial

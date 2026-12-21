@@ -32,7 +32,5 @@ theorem hs_contraction (x : M d) (hx : ‖x‖ ≤ 1) : hs x ≤ 1 := by
     rw [hs, Real.sqrt_le_iff, one_pow]
     exact ⟨by norm_num, ht⟩
 
-#print axioms signed_of_unsigned
-
 end
 end MIPStar.Connes.RootSOS

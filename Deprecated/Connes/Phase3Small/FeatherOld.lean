@@ -65,7 +65,5 @@ theorem unchanged (x : Fin l) (y : Fin (m+t)) (h : s.covers w (u.board c) x y) (
   · rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
     exact le_of_eq (by ring)
 
-#print axioms unchanged
-
 end
 end MIPStar.Connes.Phase3Small.Feather

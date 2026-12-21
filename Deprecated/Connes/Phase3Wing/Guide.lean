@@ -62,6 +62,5 @@ theorem play (h : Verified g s) (e : Extra g s' η) (b : 640*δ ≤ η)
   intro r q i j v'
   exact (hp r.x).bad n (clash v q v')
 
-#print axioms play
 end
 end MIPStar.Connes.Phase3Wing

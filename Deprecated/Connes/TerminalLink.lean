@@ -45,7 +45,5 @@ theorem distance [NeZero m] (hs : Normal p w o v)
   apply (add_le_add hq ((triangle Y (heat S.W w.total Y) _).trans (add_le_add ht hu))).trans
   linarith only [l.distance]
 
-#print axioms thermal_link
-#print axioms distance
 end
 end MIPStar.Connes.Terminal

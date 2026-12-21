@@ -52,6 +52,4 @@ theorem power (a : Match P F x y (9/8*r) ((9/8*r)^2)) (p : 0 ≤ r)
   push_cast
   linarith only [sq_nonneg r]
 
-#print axioms exceptional
-#print axioms power
 end MIPStar.Connes.Phase3Obstruction.Halo

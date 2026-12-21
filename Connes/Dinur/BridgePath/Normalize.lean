@@ -77,5 +77,4 @@ theorem Geometry.normalized_paths (G : Geometry ν D H V)
   exact ⟨sq_normalize (hx.symm ▸ hp), normalize_bound hp hq (Source.beta_lt_one J hd) bounds.1,
     normalize_bound hp hq (Source.beta_lt_one J hd) bounds.2⟩
 
-#print axioms Geometry.normalized_paths
 end MIPStar.Connes.Dinur.BridgePath

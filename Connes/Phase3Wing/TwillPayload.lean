@@ -62,7 +62,6 @@ def payload (s : Errors ((grid p c v).pass r) (p.board c) P Q T δ)
     apply (mul_le_mul_of_nonneg_left f (by norm_num : (0 : ℝ) ≤ 32)).trans
     linarith only [h]
 
-#print axioms payload
 end Echo
 end
 end MIPStar.Connes.Phase3Wing.Twill

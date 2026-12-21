@@ -281,6 +281,4 @@ def small : CGame := game shape plan Saber39x40.board
 
 theorem unit_weights (x y : Q) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-#print axioms valid
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Gap.Oct

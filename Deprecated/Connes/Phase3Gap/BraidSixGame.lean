@@ -26,6 +26,4 @@ theorem at_threshold {i z : ℕ} (f : Weft.Forces Weft.Equal.board z) (h : ¬ Wi
 theorem closed : Result small 6 6 31 31 528 :=
   at_threshold (i:=192) (z:=31) (Tight.braid Weft.Equal.valid) Carry.no
 
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.BraidSix

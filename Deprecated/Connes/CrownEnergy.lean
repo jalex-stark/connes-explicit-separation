@@ -25,8 +25,6 @@ theorem Inputs.power_gap [NeZero d] (h : B.Inputs δ) (hd : 81920*(512*δ) ≤ 1
     (0 : ℝ) < 10)] at g
   linarith only [g,h.pos]
 
-#print axioms Inputs.power_gap
-
 end Base
 
 end

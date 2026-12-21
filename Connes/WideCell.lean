@@ -63,6 +63,5 @@ theorem cell (x : J) (hx : x ≠ 0) (j : J) (i : I) :
   rw [smul_smul,pm_sq,one_smul] at t
   exact t.mono (by linarith)
 
-#print axioms cell
 end
 end MIPStar.Connes.Wide

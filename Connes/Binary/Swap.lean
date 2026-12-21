@@ -85,8 +85,5 @@ theorem swap_co_le (G : Game X Y A B) : G.coValue ≤ (swap G).coValue := by
   rw [← swap_score]
   exact Game.le_coValue _ _
 
-#print axioms swap_c_le
-#print axioms swap_co_le
-
 end
 end MIPStar.Connes.Binary

@@ -58,8 +58,6 @@ theorem loses (x : Fin n) {h j : J} (u : key c x ≠ h) (v : live c x h = true)
   exact z.bound.trans ((add_le_add (small4 (a 0 0) (a 0 1) (a 1 0) (a 1 1))
     le_rfl).trans (by linarith))
 
-#print axioms loses
-
 end Play
 end
 end MIPStar.Connes.Wire

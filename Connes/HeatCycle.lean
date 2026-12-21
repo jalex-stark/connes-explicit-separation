@@ -66,6 +66,5 @@ theorem crossing (i : Fin 4) :
   exact mixed (disp_pos _ _) (length_pos _ _ _) (add_nonneg (length_pos _ _ _) (length_pos _ _ _))
     (Real.sqrt_nonneg _) (tiny_pos s).le (polar _) (g.start hn Z hz i) b (g.other_length hn Z hz i)
 
-#print axioms crossing
 end Control
 end MIPStar.Connes.Heat

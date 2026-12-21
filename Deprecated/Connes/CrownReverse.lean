@@ -55,9 +55,5 @@ theorem Regular.reverse [NeZero d] (a : Regular B.H A) (b : Regular B.G D)
   refine ⟨Y,hY,hy,(triangle _ _ Y).trans ((add_le_add u l).trans ?_)⟩
   linarith only [z]
 
-#print axioms Regular.forward
-#print axioms Regular.test
-#print axioms Regular.reverse
-
 end
 end MIPStar.Connes.Crown

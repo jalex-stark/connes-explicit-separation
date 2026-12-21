@@ -52,6 +52,4 @@ theorem exceptional (a : Match P F B.r U.r α (α^2)) (b : Match P F B.t U.t β 
   linarith only [t,u,h,sq_nonneg r,sq_nonneg α,sq_nonneg β,sq_nonneg γ,sq_nonneg i,sq_nonneg j,
     sq_nonneg (r - (2*β+(2*α+γ)))]
 
-#print axioms nested
-#print axioms exceptional
 end MIPStar.Connes.Phase3Obstruction.Lens

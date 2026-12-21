@@ -58,6 +58,4 @@ theorem warm (g : Ray.Regular B δ) (hd : 2048*δ ≤ tiny s) (v₁ : Shift B.sh
   apply (Heat.move B.powers n (B.half n X) X).trans
   linarith only [a,m,hp]
 
-#print axioms reach
-#print axioms warm
 end MIPStar.Connes.Phase3Obstruction.Ember

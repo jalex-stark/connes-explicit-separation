@@ -51,7 +51,5 @@ theorem magic (r : J) {p : K} (h : OnSide i j r p) :
   intro a b v _
   simpa [colsign] using beq_iff_eq.mp v
 
-#print axioms near
-#print axioms magic
 end
 end MIPStar.Connes.Phase3Gap.Quick

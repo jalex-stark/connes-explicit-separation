@@ -74,6 +74,4 @@ theorem endStage (h : Stage B n P Q r 0 e q l) (hp : 0 < hsNorm P)
     unfold Weighted.budget
     linarith only [mul_le_mul_of_nonneg_right hq ha]
 
-#print axioms beginStage
-#print axioms endStage
 end MIPStar.Connes.Phase3Obstruction

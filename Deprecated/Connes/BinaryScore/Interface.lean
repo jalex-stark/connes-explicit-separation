@@ -16,5 +16,4 @@ def Mirror {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
     (∀ x y a b, G.w x y ≠ 0 → G.V x y a b = false → S.corr x (.inl y) a b = 0) ∧
     ∀ x i a b, decide (a = i) ≠ e.symm b → S.corr x (.inr (x,i)) a b = 0
 
-#print axioms Mirror
 end MIPStar.Connes.BinaryScore

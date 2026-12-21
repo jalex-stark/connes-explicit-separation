@@ -48,5 +48,4 @@ theorem middle (U : Fin h → UnitaryMatrix d) (hp : IsStarProjection P) (hx : 0
       (by rw [div_le_iff₀ (by norm_num : (0:ℝ) < 2/3-1/3)]
           linarith only [mul_nonneg hr.1 (hr.1.trans hs)])
 
-#print axioms middle
 end MIPStar.Connes.Weighted

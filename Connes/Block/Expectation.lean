@@ -130,8 +130,5 @@ theorem E_contract {x : M d} (hx : ‖x‖ ≤ 1) : ‖E A x‖ ≤ 1 := by
   rwa [← star_eq_conjTranspose, CStarRing.norm_star_mul_self, ← sq,
     sq_le_one_iff₀ (norm_nonneg _)] at h'
 
-#print axioms E_best
-#print axioms E_contract
-
 end
 end MIPStar.Connes.Block

@@ -14,5 +14,4 @@ theorem unit_weights : ∀ v ∈ game.weights, v.2.2 = 1 := Lace.unit_weights sc
 
 variable {r d k : ℕ} {T : Rect d k} {δ : ℝ} {Q : Clip.Bits 60 k} {X : Fin 97 → Square.Obs d}
 
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Wing.Nacre

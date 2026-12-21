@@ -20,7 +20,5 @@ theorem joint {p q : Obs d} (h : Meet T p A B δ) (g : Meet T q (1-A) B δ)
   have t := ((face_proj p 0).isSelfAdjoint.add (face_proj q 0).isSelfAdjoint).isHermitian
   exact ⟨_,matrixHalfProjection_isStarProjection _,(round_mirror t v e).mono (by linarith)⟩
 
-#print axioms joint
-
 end
 end MIPStar.Connes.Clip

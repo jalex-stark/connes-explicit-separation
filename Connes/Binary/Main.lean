@@ -96,11 +96,5 @@ theorem necessary (C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1) :
   have hb : ¬ (C.nA ≤ 2 ∧ C.nB ≤ 2) := fun h => hn (binary_perfect C h.1 h.2 hc)
   omega
 
-#print axioms binary_gap
-#print axioms questions_left
-#print axioms questions_right
-#print axioms binary_perfect
-#print axioms necessary
-
 end
 end MIPStar.Connes.Binary

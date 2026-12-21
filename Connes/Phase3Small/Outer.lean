@@ -37,7 +37,6 @@ def magic : Magic T (32*δ) where
     intro u v t w
     simp [check,Duo.edge,t,w,h]
 
-#print axioms magic
 end Raw
 end
 end MIPStar.Connes.Phase3Small

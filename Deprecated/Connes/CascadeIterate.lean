@@ -45,6 +45,5 @@ theorem ready [NeZero d] (hr : r ≤ 3800) (hqr : q = tiny (r+43)) :
 
 end Active
 
-#print axioms Active.ready
 end
 end MIPStar.Connes.Cascade

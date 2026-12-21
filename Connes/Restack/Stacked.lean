@@ -54,7 +54,4 @@ theorem exists_pruned (C : OverlapCover U n) :
   obtain ⟨R, _⟩ := prune_column C B
   exact ⟨m, R.dim_nonzero, ⟨R⟩⟩
 
-#print axioms prune_column
-#print axioms exists_pruned
-
 end MIPStar.Connes.Restack

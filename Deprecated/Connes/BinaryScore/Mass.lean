@@ -43,6 +43,4 @@ theorem total (ha : Fintype.card A = 3) : (verifier G e).total = 57*G.total := b
   simp only [Finset.mul_sum]
   exact Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => by ring
 
-#print axioms mass
-#print axioms total
 end MIPStar.Connes.BinaryScore

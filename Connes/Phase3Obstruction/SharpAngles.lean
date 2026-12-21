@@ -42,6 +42,5 @@ theorem three (T : Base d) (i j : Fin 5) (hp : 0 ≤ X) (hu : X ≤ 1) :
   · linarith only [l,r,w,u,e,h,k]
   · linarith only [l,r,w,t,b,e,h,k]
 
-#print axioms three
 end
 end MIPStar.Connes.Phase3Obstruction.Sharp

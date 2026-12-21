@@ -94,11 +94,5 @@ theorem markov_balanced (u : Fin h → unitary (M d)) (x y : M d) :
     star_trivial, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, Finset.sum_mul,
     Finset.mul_sum, tr_add, tr_smul, tr_sum, symm_balanced]
 
-#print axioms energy_le
-#print axioms energy_eq
-#print axioms markov_range
-#print axioms markov_trace
-#print axioms markov_balanced
-
 end
 end MIPStar.ConnesALT

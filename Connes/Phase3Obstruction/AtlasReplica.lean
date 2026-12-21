@@ -78,6 +78,5 @@ theorem reps (w : Ledger.Motion B D x y) (f : Fine B D p) :
     rfl
   · exact ⟨B.y,_,_,ab w f,w.y.trans (by unfold span;linarith only [q,u]),.refl _ _,rfl⟩
 
-#print axioms reps
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

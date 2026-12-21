@@ -55,7 +55,4 @@ theorem force {r : Check l w} (hr : r ∈ rules s) {a : J} {b : K}
   rw [← corr_dot,← h]
   fin_cases b <;> simp [opp] at e ⊢ <;> rw [e]
 
-#print axioms forbidden
-#print axioms exclude
-#print axioms force
 end MIPStar.Connes.PinScore

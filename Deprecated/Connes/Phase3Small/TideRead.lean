@@ -57,7 +57,5 @@ theorem recover (ht : size T = 1) :
   · rw [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
     exact le_of_eq (by ring)
 
-#print axioms lift
-#print axioms recover
 end
 end MIPStar.Connes.Phase3Small.Tide

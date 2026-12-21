@@ -69,7 +69,5 @@ theorem reader : Reading Frame.table 24 := by
     (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
   linarith only [s.pos,e]
 
-#print axioms sharp
-#print axioms reader
 end
 end MIPStar.Connes.Phase3Wing.Priced

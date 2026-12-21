@@ -53,6 +53,5 @@ def Links.core (s : Links m g P Q T θ) (h : ∀ i j, m (g.x i) (g.y j)) :
     rw [g.rx,g.cy] at e
     exact e
 
-#print axioms Links.hop
 end
 end MIPStar.Connes.Phase3Gap

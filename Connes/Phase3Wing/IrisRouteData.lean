@@ -59,5 +59,4 @@ theorem layout : plan.Valid Iris.scheme :=
 
 def game : CGame := plan.cgame Iris.scheme
 
-#print axioms layout
 end MIPStar.Connes.Phase3Wing.IrisRoute

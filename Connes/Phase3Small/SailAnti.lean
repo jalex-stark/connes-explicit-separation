@@ -91,8 +91,5 @@ theorem anti_path (s : Attempt page T ε) :
       Matrix.mul_add, neg_add]
   exact r.mono (by linarith)
 
-#print axioms anti_path
-#print axioms paired
-#print axioms alert
 end
 end MIPStar.Connes.Phase3Small.Sail

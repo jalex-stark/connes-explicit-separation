@@ -16,7 +16,5 @@ theorem multipliers :
     base ≤ 11408147520283425429/7436082106162846040/0.98 := by
   norm_num [base]
 
-#print axioms multipliers
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

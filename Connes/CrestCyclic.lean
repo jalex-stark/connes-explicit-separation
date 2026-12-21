@@ -73,9 +73,5 @@ theorem order_a : Bound Z η 2728
     (X 17 ^ 9 * X 17 ^ 9) * X 17 ^ 3 = X 17 ^ 19 * X 17 ^ 19 * X 17 ^ 19 by group] at u
   exact (u.trans w.symm).trans h.c9
 
-#print axioms lamp_r
-#print axioms order_a
-#print axioms rotation_a
-
 end
 end MIPStar.Connes.Crest

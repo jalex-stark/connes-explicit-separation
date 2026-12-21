@@ -70,7 +70,5 @@ theorem recover_pin (c : g.Branch p q r)
   unfold Law
   exact law.mono (by linarith only [hd,hw,price_five e hd])
 
-#print axioms recover_pin
-
 end
 end MIPStar.Connes.Twine

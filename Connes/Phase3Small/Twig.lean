@@ -36,6 +36,4 @@ theorem middle (x : Fin 51) (y : Fin 31) (h : y ∈ Birch.page.choices x) (v : x
   · intro a b
     simp [page,Birch.page,Board.check,v]
 
-#print axioms passage
-#print axioms middle
 end MIPStar.Connes.Phase3Small.Twig

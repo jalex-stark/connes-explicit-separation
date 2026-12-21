@@ -88,7 +88,5 @@ theorem rebuild {l₁ : ℕ} {s' : Scheme u w} (h : Route s f n a) (e : complete
   rw [price_width,← mul_assoc,← pow_add]
   exact tiny_mul (by omega)
 
-#print axioms advance
-#print axioms rebuild
 end
 end MIPStar.Connes.Phase3Wing

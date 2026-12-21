@@ -68,8 +68,5 @@ theorem miss_zero (hc : ∀ g : G, j*g = g*j) (m : Fin 3) (z : Fin 2 → G)
   rw [sum_edge]
   simp [alice,lo,hi]
 
-#print axioms edge_zero
-#print axioms miss_zero
-
 end
 end MIPStar.Connes.Win

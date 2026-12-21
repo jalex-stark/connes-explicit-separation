@@ -439,8 +439,5 @@ theorem small : Inputs (Crest.Bound s.Z ε) (letters s) (-1) := by
   · exact walk29 s
   · exact walk30 s
 
-#print axioms mirror_all
-#print axioms small
-
 end
 end MIPStar.Connes.Phase3Gap.RushBraid

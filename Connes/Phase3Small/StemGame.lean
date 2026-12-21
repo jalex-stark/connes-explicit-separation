@@ -60,7 +60,5 @@ theorem cheap (i : Fin t) (e : Ordinary (w:=w) τ r s u c d Z i) :
   · exact Leaf.comm_price D _ _ _ v
   · exact Fern.comm_price D _ _ v
 
-#print axioms corr
-#print axioms cheap
 end
 end MIPStar.Connes.Phase3Small.Stem

@@ -53,5 +53,4 @@ theorem total (g : Control B δ s) (l : Scale.Shift B.shears (tiny s))
   rw [m]
   linarith only [k,a 0,a 1,a 2,a 3,sq_nonneg (tiny s)]
 
-#print axioms total
 end MIPStar.Connes.Phase3Obstruction.Comet

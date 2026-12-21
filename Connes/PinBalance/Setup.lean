@@ -48,7 +48,4 @@ theorem total : (verifier s e left).total = (sizeWeight s : ℝ) := by
   have h := list_count (list s e left) (fun _ _ => (1:ℝ))
   simpa [Game.total,verifier,times,List.map_const',list_length] using h
 
-#print axioms verifier
-#print axioms list_length
-#print axioms total
 end MIPStar.Connes.PinBalance

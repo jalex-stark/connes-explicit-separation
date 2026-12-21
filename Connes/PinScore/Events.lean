@@ -56,8 +56,4 @@ theorem whole (i : Fin l) : branch S i 0 + (branch S i 1 + branch S i 2) = S.ψ 
   rw [Fin.sum_univ_succ,Fin.sum_univ_two] at h
   exact h
 
-#print axioms sum_prob
-#print axioms pin_self
-#print axioms branches
-#print axioms whole
 end MIPStar.Connes.PinScore

@@ -47,6 +47,5 @@ theorem collect (h : cert.Rows) :
   rw [sum_comm]
   exact sum_congr rfl fun i _ => sum_comm
 
-#print axioms collect
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

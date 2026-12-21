@@ -58,5 +58,4 @@ theorem seed_of_weight (T : Matrix (Fin d) (Fin k) ℂ)
   · apply le_trans _ (tiny_mul (m:=15) (n:=m+159) (by omega))
     linarith only [hθ,hle]
 
-#print axioms seed_of_weight
 end MIPStar.Connes.Accel

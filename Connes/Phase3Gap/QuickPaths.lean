@@ -87,8 +87,5 @@ theorem hit (u : s.Cross a y i j) (e : c.Edge x y i j f) (p : a+cost i+cost j â‰
   rw [Nat.cast_add,Nat.cast_add] at w
   linarith only [w]
 
-#print axioms first
-#print axioms joint
-#print axioms hit
 end
 end MIPStar.Connes.Phase3Gap.Quick

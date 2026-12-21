@@ -36,5 +36,4 @@ theorem base (B : Base d) (X : CMatrix d) :
   exact joint (cost_pos _ _) (cost_pos _ _) (cost_pos _ _) (cost_pos _ _)
     (B.split_cost X) p (B.shears_le X)
 
-#print axioms base
 end MIPStar.Connes.Cascade

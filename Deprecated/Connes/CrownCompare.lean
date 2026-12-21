@@ -37,7 +37,5 @@ theorem weighted_distance :
     exact ⟨by positivity, by linarith only [g,c,h,u,t]⟩
   linarith only [hp,ht,hr,Real.sqrt_nonneg (cost B.G X)]
 
-#print axioms weighted_distance
-
 end
 end MIPStar.Connes.Crown.Base

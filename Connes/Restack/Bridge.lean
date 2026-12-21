@@ -67,8 +67,4 @@ theorem compress_root [NeZero h] (R : Pruned C m) {Z : Full n d} (hz : ‖Z‖ �
   unfold compress
   linarith only [ht, liftJ_root R]
 
-#print axioms compress_distance
-#print axioms embed_root
-#print axioms compress_root
-
 end MIPStar.Connes.Restack

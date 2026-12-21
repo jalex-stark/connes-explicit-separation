@@ -13,8 +13,6 @@ theorem profile :
     Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,charge,mean,flatMean,
     flatBase,axis,first,second,arm,link,span,commute,order,fromA,fromB,step,bend,toll]
 
-#print axioms profile
-
 theorem older :
     let t := tiny 126/709
     Fits (4056*t) (123*t) (117*t) (1291*t)
@@ -22,7 +20,5 @@ theorem older :
   norm_num [Fits,totalRate,fullRate,extra,baseRate,Fare.shearRate,rateTip,
     Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,charge,mean,flatMean,
     flatBase,axis,first,second,arm,link,span,commute,order,fromA,fromB,step,bend,toll]
-
-#print axioms older
 
 end MIPStar.Connes.Phase3Obstruction.Atlas

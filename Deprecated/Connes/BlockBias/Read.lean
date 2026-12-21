@@ -35,7 +35,5 @@ theorem precise (hp : Reading c C) (hc : C ≤ 2^b) (hw : c.samples.length ≤ 2
   rw [Board.total]
   exact_mod_cast hw
 
-#print axioms precise
-
 end
 end MIPStar.Connes.BlockBias

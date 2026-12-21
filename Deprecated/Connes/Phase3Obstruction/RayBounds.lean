@@ -15,5 +15,4 @@ theorem Regular.lamp [NeZero d] (g : Regular B δ) : Steep.Bound B.powers (2^11*
   Bend.gapMean B.H B.powers (SixGap.markov_powers B) g.orders g.bridges
     (Oriented.targets (a := B.a) (b := B.b) g.cyc g.cd g.oc)
 
-#print axioms Regular.lamp
 end MIPStar.Connes.Phase3Obstruction.Ray

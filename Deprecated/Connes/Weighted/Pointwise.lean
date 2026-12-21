@@ -47,6 +47,4 @@ theorem shear_pointwise (U : Fin 6 → UnitaryMatrix d)
   unfold AtGap
   linarith only [ht, hy, hE, mul_nonneg he (Real.sqrt_nonneg (matrixCoordinateEnergy U X))]
 
-#print axioms shear_pointwise
-
 end MIPStar.Connes.Weighted

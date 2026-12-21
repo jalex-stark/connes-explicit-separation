@@ -78,8 +78,5 @@ theorem full {R : M d} (Q : Obs k) (t : Bool) (p : 0 ≤ h)
   rw [v, Matrix.mul_one] at z
   exact z
 
-#print axioms combine
-#print axioms gate
-#print axioms full
 end
 end MIPStar.Connes.Phase3Small.Tiller

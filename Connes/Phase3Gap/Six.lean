@@ -47,6 +47,5 @@ theorem normalize {u : Fin 27 → U d} {v : Fin 27 → U k}
     rw [Matrix.sub_mul]
     exact ((w i).scale a).mono l
 
-#print axioms mass
 end
 end MIPStar.Connes.Phase3Gap.Six

@@ -75,7 +75,5 @@ theorem complete (r : ℕ) {Y : Matrix (Fin m) (Fin n) ℂ}
     hp.isIdempotentElem.eq,he.isIdempotentElem.eq]
   linarith only [ht]
 
-#print axioms complete
-
 end
 end MIPStar.Connes.Move

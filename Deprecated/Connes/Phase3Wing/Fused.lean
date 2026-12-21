@@ -21,8 +21,4 @@ theorem routed_of (h : ¬ Witness (tiny r)) :
   rw [show 2*r+272 = (r+123+9)*2+8 by omega]
   exact routed_from (obstruction h) (by omega)
 
-#print axioms route
-#print axioms obstruction
-#print axioms original_of
-#print axioms routed_of
 end MIPStar.Connes.Phase3Wing.Fused

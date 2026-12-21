@@ -89,5 +89,4 @@ theorem payMultiple (hn : n = 20200) (hm : m ≤ 126) (J : Charge d)
   exact payPace hn hm J hJ (mul_nonneg (by linarith) ha)
     (hx.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ha hc) (by norm_num))) hp hu h hf
 
-#print axioms payMultiple
 end MIPStar.Connes.Phase3Obstruction.Dune.Shear

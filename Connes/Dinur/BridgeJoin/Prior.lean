@@ -112,7 +112,4 @@ theorem play_joint (prior : Prior H G) (stable : Stable H G r s α β)
   · intro f i j hi hj
     simp only [stable.same f i j hi hj, stable.see f i j hi hj]
 
-#print axioms play_match
-#print axioms play_joint
-#print axioms expect_price
 end MIPStar.Connes.Dinur.BridgeJoin

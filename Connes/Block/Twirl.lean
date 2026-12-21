@@ -73,7 +73,5 @@ theorem twirl_eq (x : M d) :
 
 end Frame
 
-#print axioms Frame.twirl_eq
-
 end
 end MIPStar.Connes.Block

@@ -112,7 +112,5 @@ theorem edge_observe_axis (p : U d) (aa : a*a = 1) (c : Slide T α t a false)
     sub_neg_eq_add,sub_neg_eq_add,Twine.radd] at l
   exact doubled l (by linarith)
 
-#print axioms edge_observe
-#print axioms edge_opposite
 end
 end MIPStar.Connes.Phase3Wing.Nacre

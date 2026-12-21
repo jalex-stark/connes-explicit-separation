@@ -38,5 +38,4 @@ def board : Play 38 41 := plan.board Saber.table
 
 theorem valid : plan.Valid Saber.table := ⟨by decide,by decide⟩
 
-#print axioms valid
 end MIPStar.Connes.Phase3Small.PearlPayload

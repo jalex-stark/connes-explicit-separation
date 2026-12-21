@@ -81,8 +81,4 @@ theorem exclude (q : Heat.Denial 104) : ¬ Witness (tiny 192) := by
   obtain ⟨_,_,_,l⟩ := finish h1 hp hz
   exact q l
 
-#print axioms start
-#print axioms recuts
-#print axioms finish
-#print axioms exclude
 end MIPStar.Connes.Carry

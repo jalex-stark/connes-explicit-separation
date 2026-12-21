@@ -12,6 +12,4 @@ theorem format : Dock.Format PipitPayload.plan Braid.Frame.table aim :=
 theorem checked : Active (w:=mask) true centers sheet PipitPayload.plan
     Braid.Frame.table aim oldAgain 384000 := by decide +kernel
 
-#print axioms format
-#print axioms checked
 end MIPStar.Connes.Phase3Wing.Knoll.Pipit

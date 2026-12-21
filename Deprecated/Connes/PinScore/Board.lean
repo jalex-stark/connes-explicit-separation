@@ -48,8 +48,4 @@ noncomputable def twin : Game (Slot l w) (Slot l w) Bit Bit where
   w_nonneg _ _ := add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   V := test s
 
-#print axioms tickets_length
-#print axioms count
-#print axioms one
-#print axioms twin
 end MIPStar.Connes.PinScore

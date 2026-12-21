@@ -76,7 +76,6 @@ theorem shade (h : State B n P Q r k e q (l+1))
         mul_le_mul_of_nonneg_left (xy.trans hy) (Nat.cast_nonneg (α:=ℝ) b)]
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms shade
 theorem finish {m : ℕ} (lo : 21 ≤ m) (hi : m ≤ 104) (h : State B n P Q r 0 e q l) (hp : 0 < hsNorm P)
     (hn : 1 ≤ q) (hz : disp B.z P ≤ budget 23 (hsNorm P))
     (hh : 24 ≤ l ∧ 6*e*tiny r ≤ 1023/1024*(tiny m/24) ∧ 3*q*tiny r ≤ tiny 111) :
@@ -123,5 +122,4 @@ theorem finish {m : ℕ} (lo : 21 ≤ m) (hi : m ≤ 104) (h : State B n P Q r 0
     unfold Weighted.budget
     linarith only [mul_le_mul_of_nonneg_right hq ha, mul_nonneg (tiny_pos 111).le ha]
 
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction.Brisk

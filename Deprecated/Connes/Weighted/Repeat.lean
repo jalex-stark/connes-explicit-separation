@@ -70,6 +70,4 @@ theorem Start.corner [NeZero d] (h : Start B P) : ∃ Q, Corner B Q := by
       (sub_nonneg.mp q.proj.one_sub_nonneg)
     exact WeightedNear.mono (ht.target j) (hc (by decide))
 
-#print axioms Start.four
-#print axioms Start.corner
 end MIPStar.Connes.Weighted

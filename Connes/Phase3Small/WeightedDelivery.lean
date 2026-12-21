@@ -37,7 +37,6 @@ def weighted : Rich p c l.state (τ.ratio*δ) where
     intro t
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j t)).trans hj))
 
-#print axioms weighted
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

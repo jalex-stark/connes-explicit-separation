@@ -100,9 +100,4 @@ theorem unit_cross (hval : G.qValue ≤ v) (hv : v ≤ 1) (ψ : ι × κ → ℂ
 
 end Matches
 
-#print axioms Matches.ofHalves
-#print axioms Matches.uniformBound
-#print axioms Matches.loss12
-#print axioms Matches.cross
-#print axioms Matches.unit_cross
 end MIPStar.Connes.Dinur.BridgeClosed

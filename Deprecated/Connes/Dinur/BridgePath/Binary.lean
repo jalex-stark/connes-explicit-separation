@@ -36,6 +36,4 @@ theorem character_card (m : ℕ) : Nat.card (Character (Bits m)) = 2^m := by
     bits_card]
 
 end Decode
-#print axioms Twist.read
-#print axioms character_card
 end MIPStar.Connes.Dinur.BridgePath

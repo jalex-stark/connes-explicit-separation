@@ -74,8 +74,6 @@ def gauge (f : Fits r τ) : Gauge (s.square r) (τ.shift * δ) (τ.select * δ) 
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right h s.pos]
 
-#print axioms Tier.rate_ok
-#print axioms gauge
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

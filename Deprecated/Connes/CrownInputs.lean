@@ -131,9 +131,5 @@ theorem no_program [NeZero d] {δ : ℝ} (h : Rigidity δ)
   have u := rows_of_program hp
   exact u.final he (h _ (u.inputs hδ))
 
-#print axioms Rows.inputs
-#print axioms Rows.final
-#print axioms no_program
-
 end
 end MIPStar.Connes.Crown

@@ -42,5 +42,4 @@ theorem score_path [NeZero r] (hn : n = 2^21) (hm : m ≤ 2000)
     rw [← budget_double (m+60)]
     exact le_of_eq (by ring)
 
-#print axioms score_path
 end MIPStar.Connes.Accel

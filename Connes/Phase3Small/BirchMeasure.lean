@@ -75,7 +75,5 @@ theorem inactive (P : Obs d) (C : U d) (a : I) (e : sign a 1 = false)
   rw [reread,e,if_neg (by decide), ← Tack.diagonal,flip0,flip1,e,Bool.not_false]
   simpa only [Matrix.mul_assoc] using q
 
-#print axioms total
-#print axioms inactive
 end
 end MIPStar.Connes.Phase3Small.Birch

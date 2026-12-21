@@ -69,7 +69,5 @@ theorem solo (g : Registers T Q δ) (p : Pin w) : Ready g ⟨p,[]⟩ := by
   · rw [trit_act]
     exact g.agree p
 
-#print axioms add_test
-#print axioms triple
 end
 end MIPStar.Connes.Phase3Wing.Refine

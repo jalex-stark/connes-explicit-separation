@@ -21,6 +21,5 @@ theorem braidBase : Forces Single14x8.baseBoard 6 := by
     (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
   linarith only [p]
 
-#print axioms braidBase
 end
 end MIPStar.Connes.Phase3Gap.RushReader

@@ -42,6 +42,5 @@ theorem to_alice (a : I) :
   rw [← e]
   exact round_left _ _ q
 
-#print axioms to_alice
 end
 end MIPStar.Connes.Nine

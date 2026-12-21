@@ -77,7 +77,5 @@ theorem rung (v : valid s f = true) (c : Early s f) (ev : Actual s T X Q δ)
   obtain ⟨P,r,x⟩ := Balance.activate k b h (yes_proj (Q y)) u
   exact ⟨P,r,x.mono (by linarith)⟩
 
-#print axioms magic_anti
-#print axioms rung
 end
 end MIPStar.Connes.Phase3Wing.Balance

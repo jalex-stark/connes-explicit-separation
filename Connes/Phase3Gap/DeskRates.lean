@@ -57,8 +57,6 @@ theorem move_right (v : Slot) :
     exact from_right q hd r f v.1 v.2
   exact (Mask.move_right t r z v.1 v.2).mono (by push_cast; linarith)
 
-#print axioms move_left
-#print axioms move_right
 end
 end MIPStar.Connes.Phase3Gap.DPrice
 
@@ -102,7 +100,6 @@ theorem local_bound {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [Decida
   have m := Mask.raw t u v h f g a b bad
   linarith only [m]
 
-#print axioms local_bound
 end
 end MIPStar.Connes.Phase3Gap.DPrice
 

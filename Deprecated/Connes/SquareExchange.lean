@@ -22,8 +22,6 @@ theorem combine (h : s.frame.diag i j (s.B y) ≤ a) (g : s.frame.diag j i (s.B 
     s.Exchange (4*ε+(a+a)) y i j :=
   fun _ _ r => (s.pair r).exchange r.ne h g
 
-#print axioms combine
-
 end Trial
 end
 end MIPStar.Connes.Square

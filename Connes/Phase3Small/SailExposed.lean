@@ -73,8 +73,5 @@ theorem lower (safe : Twig.Safe s) :
     Square.Close (10*ε) (P s*((F s).val*lo s)) (P s*(lo s*(s.B 26).val)) :=
   branch s safe 26 0 (by decide) (i:=0) (j:=2) (by decide) (by decide) (by decide)
 
-#print axioms tested
-#print axioms exposed
-#print axioms lower
 end
 end MIPStar.Connes.Phase3Small.Sail

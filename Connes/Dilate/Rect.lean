@@ -43,8 +43,5 @@ theorem rect_normalized [DecidableEq ι] [DecidableEq κ] (A : Matrix μ ι ℂ)
   rw [hA,hB,one_kronecker_one,one_mulVec,hψ,Complex.one_re] at h
   exact (sq_eq_one_iff.mp h).resolve_right (by linarith only [rectHSNorm_nonneg 1 (A*rect ψ*Bᵀ)])
 
-#print axioms rect_probability
-#print axioms rect_normalized
-
 end
 end MIPStar.Connes.Dilate

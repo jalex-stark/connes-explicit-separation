@@ -34,7 +34,4 @@ theorem saberCost : ExactReading Saber.table 95136768000000 := by
   push_cast
   linarith only [q,s.pos]
 
-#print axioms folded
-#print axioms braided
-#print axioms saberCost
 end MIPStar.Connes.Phase3Weft.RadiusCosts

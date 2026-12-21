@@ -32,6 +32,4 @@ theorem adaptive_rounds
     ∃ R, Stage B (2^21) P R 0 (m+9) (m+69) (m/2+12) :=
   rounds h rfl hm le_rfl le_rfl (by omega) (by norm_num; omega)
 
-#print axioms rounds
-#print axioms adaptive_rounds
 end MIPStar.Connes.Accel

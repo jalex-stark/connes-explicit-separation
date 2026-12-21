@@ -96,6 +96,4 @@ theorem Source.regularize [Fintype J] (D : Source J U) (size : 3 ≤ Fintype.car
   intro j hj
   exact mem_filter.mpr ⟨mem_univ _, (h j).2 f hf (mem_filter.mp hj).2⟩
 
-#print axioms Twist.complete
-#print axioms Source.regularize
 end MIPStar.Connes.Dinur.BridgePath

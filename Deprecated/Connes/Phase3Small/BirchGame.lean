@@ -20,6 +20,5 @@ theorem rebuild (s : Attempt page T ε) (p : Safe s) (ht : size T = 1) :
   rw [h]
   exact cost s x y a b p w z
 
-#print axioms rebuild
 end
 end MIPStar.Connes.Phase3Small.Birch

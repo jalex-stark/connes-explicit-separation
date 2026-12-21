@@ -48,6 +48,4 @@ theorem Strong.pull (h : Strong G e) (D : Game U V C B)
     refine Eq.trans ?_ (s (l x))
     exact Fintype.sum_equiv f _ _ fun a => rfl
 
-#print axioms Strong.model
-#print axioms Strong.pull
 end MIPStar.Connes.SyncScore

@@ -18,7 +18,5 @@ theorem doubling {ε : ℝ} (h : 0 ≤ ε) :
   apply Doubling.double _ h
   linarith only [Real.log_two_lt_d9]
 
-#print axioms doubling
-
 end
 end MIPStar.Connes.Dinur.Block

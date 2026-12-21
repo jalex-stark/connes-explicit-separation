@@ -33,5 +33,4 @@ theorem weak_close (ok : Compatible c R S) [NeZero n] [NeZero m] {G : Type} [Gro
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms weak_close
 end MIPStar.Connes.Phase3Gap.Slim

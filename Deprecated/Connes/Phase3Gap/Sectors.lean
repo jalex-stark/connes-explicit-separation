@@ -86,6 +86,5 @@ theorem cut (h : 0 ≤ η) (n : 31/64 ≤ size T)
       have k := t.neg
       rwa [neg_neg] at k
 
-#print axioms cut
 end
 end MIPStar.Connes.Phase3Gap.Sectors

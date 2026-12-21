@@ -110,6 +110,4 @@ theorem projection_bound {B J : Op ι} (hs : Bᴴ = B) (hb : Small B 1)
     rw [ip_smul_r, h, ← hd2, pow_two, ← mul_assoc, inv_mul_cancel₀ hd.ne', one_mul]
   exact hpair.symm.le.trans (unit_tilt hs hb hv hv1 x η hx hbx)
 
-#print axioms unit_tilt
-#print axioms projection_bound
 end MIPStar.Connes.Dinur.BridgeWalsh

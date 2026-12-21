@@ -221,7 +221,4 @@ theorem walk_cost (w : Word) (code n : ℕ) :
     exact (D.tri _ _ _).trans
       (add_le_add (move_cost u D hc _ _) (ih (code >>> 13)))
 
-#print axioms walk_cost
-#print axioms unsigned_charged
-
 end MIPStar.Connes.RootSOS

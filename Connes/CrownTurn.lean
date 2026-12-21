@@ -129,9 +129,4 @@ theorem probe_change : ¬ protectedCol (ad t0⁻¹ (ad r0 c0) probe19) := by
   rw [zero_add, trn_apply, sub_self] at e
   exact (by decide : (1 : ZMod 19) ≠ 0) (show (1 : ZMod 19) = 0 from e)
 
-#print axioms pace_a
-#print axioms pace_b
-#print axioms keep_pace
-#print axioms probe_change
-
 end MIPStar.ConnesCrown

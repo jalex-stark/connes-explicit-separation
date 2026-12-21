@@ -24,5 +24,4 @@ theorem routed_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   rw [show 2*r+106 = (r+42+7)*2+8 by omega]
   exact routed_from (Vein.obstruction h) (by omega)
 
-#print axioms routed_of
 end MIPStar.Connes.Phase3Wing.Twill

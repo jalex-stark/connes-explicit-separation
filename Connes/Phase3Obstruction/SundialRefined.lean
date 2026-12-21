@@ -32,5 +32,4 @@ theorem Refined.pad [NeZero d] (g : Refined B δ) : Refined (padded B) δ := by
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
       map_inv,map_ck,map_one] using pad_near g.bb
 
-#print axioms Refined.pad
 end MIPStar.Connes.Phase3Obstruction.Sundial

@@ -76,6 +76,5 @@ theorem pairMean (hd : 0 ≤ δ) :
     unfold off at h
     linarith only [l,r,w,v,h,sq_nonneg δ]
 
-#print axioms pairMean
 end
 end MIPStar.Connes.Phase3Obstruction

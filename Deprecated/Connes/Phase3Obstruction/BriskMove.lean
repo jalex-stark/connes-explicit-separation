@@ -36,5 +36,4 @@ theorem movedForm (hn : n = 50000) (hp : 0 ≤ Y) (hu : Y ≤ 1) (B : Base d) (i
     sq_nonneg (hsNorm (heat B.powers (j+1) X -
       matrixLazyMarkov B.powers (heat B.powers (j+1) X)))]
 
-#print axioms movedForm
 end MIPStar.Connes.Phase3Obstruction.Brisk

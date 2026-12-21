@@ -83,5 +83,4 @@ theorem inputs (hr : 0 ≤ r) (hs : r ≤ s) : U.Inputs (64*r) (64*s) := by
 
 end Coupled
 
-#print axioms Coupled.inputs
 end MIPStar.Connes.Weighted

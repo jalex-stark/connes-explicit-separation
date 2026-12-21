@@ -31,6 +31,5 @@ theorem start_of_weight (T : Matrix (Fin d) (Fin k) ℂ)
   exact (show 2048 * (12*θ) ≤ 2^15 * θ by linarith only [hθ]).trans
     ((mul_le_mul_of_nonneg_left hle (by positivity)).trans (tiny_mul (by decide)))
 
-#print axioms start_of_weight
 end
 end MIPStar.Connes.Weighted

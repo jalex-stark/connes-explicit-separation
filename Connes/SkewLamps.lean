@@ -16,5 +16,4 @@ theorem six_weak {B : Six d} (g : B.Strong δ) :
   exact gap B.H B.powers (SixGap.markov_powers B) (SixGap.orders g) h
     (flat_end (a := B.a) (b := B.b) g.cycle g.cd)
 
-#print axioms six_weak
 end MIPStar.Connes.Skew

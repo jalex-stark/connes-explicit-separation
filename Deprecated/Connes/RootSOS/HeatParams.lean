@@ -68,6 +68,4 @@ theorem heatSteps_energy (hlam : 1/512 ≤ lam) (hβ : 0 < β)
     _ ≤ (1 / (2^20:ℝ)^4) * β^4 := mul_le_mul_of_nonneg_right c (by positivity)
     _ = heatError β ^ 2 := by unfold heatError; ring
 
-#print axioms heatSteps_distance
-#print axioms heatSteps_energy
 end MIPStar.Connes.RootSOS

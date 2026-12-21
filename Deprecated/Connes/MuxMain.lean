@@ -53,7 +53,5 @@ theorem «convert» (S : QStrategy A B α α ι κ) :
     rw [asFin_mul,asFin_mul,asFin_norm]
     exact corr S x y a b (hp x) (hq y) (he x a) (hf y b)
 
-#print axioms «convert»
-
 end
 end MIPStar.Connes.Mux

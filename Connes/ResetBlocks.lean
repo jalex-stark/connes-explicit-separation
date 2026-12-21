@@ -103,8 +103,6 @@ theorem detect (i : Fin n) (X : CMatrix m) (x : 0 ≤ X)
     (fun t => hsNorm (br ((S.mix i).V t * CFC.sqrt (D i)) X)^2) _
     ((S.mix i).detect (S.proj i) (S.pos i) (S.small i) x u r)
 
-#print axioms detect
-#print axioms cost
 end System
 end
 end MIPStar.Connes.Reset

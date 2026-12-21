@@ -85,6 +85,5 @@ theorem Motion.pathBound (u : Motion B D x y) (n : ℕ) :
   linarith only [mul_le_mul_of_nonneg_left (powerCost u) h,
     mul_le_mul_of_nonneg_left (shearCost u) h,pow_le_pow_left₀ (disp_pos _ _) u.r 2]
 
-#print axioms Motion.pathBound
 end
 end MIPStar.Connes.Phase3Obstruction.Ledger

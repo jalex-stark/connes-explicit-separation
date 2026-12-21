@@ -18,5 +18,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
   rw [show 2*r+146 = Sharp.bits r 34 by unfold Sharp.bits Sharp.budget; omega]
   exact Sharp.code centers layout FlintPayload.forces h wins
 
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Flint

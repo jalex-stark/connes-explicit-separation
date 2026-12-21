@@ -40,5 +40,4 @@ theorem oneSided [NeZero d] [NeZero h] (x : UnitaryMatrix d) :
   change (metric d).dot X Q - (metric d).dot Y Q ≤ _ at l
   linarith only [l,m,f]
 
-#print axioms oneSided
 end MIPStar.Connes.Phase3Obstruction

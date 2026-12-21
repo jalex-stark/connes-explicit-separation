@@ -51,6 +51,4 @@ theorem ledger (hs : Ready s) (he : Free s e) :
   rw [d,b,labels,List.map_map,List.map_map]
   exact gather s e left p _ (move_sum s e left p hs he)
 
-#print axioms gather
-#print axioms ledger
 end MIPStar.Connes.PinBalance

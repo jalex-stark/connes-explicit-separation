@@ -25,6 +25,4 @@ theorem quill : Checked (w:=Quill.mask) Quill.centers Quill.sheet
     QuillPayload.plan Braid.Frame.table := by decide +kernel
 theorem lark : Checked (w:=Lark.mask) Lark.centers Lark.sheet
     LarkPayload.plan Braid.Frame.table := by decide +kernel
-#print axioms quill
-#print axioms lark
 end MIPStar.Connes.Phase3Small.Beam

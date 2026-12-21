@@ -72,7 +72,4 @@ theorem matrix_incidence [Finite V] [Fintype Y] [Fintype W]
   exact ⟨column f e, (column_post T f e).symm⟩
 
 end incidence
-#print axioms nonzero_column
-#print axioms post_onto
-#print axioms matrix_incidence
 end MIPStar.Connes.Dinur.BridgeFourier

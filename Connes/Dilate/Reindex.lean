@@ -48,9 +48,5 @@ theorem Family.toFin (h : Family P) : PVM (fun a => asFin (P a)) := by
     change ∑ a, F (P a) = 1
     rw [← map_sum,h.total,map_one]
 
-#print axioms asFin_norm
-#print axioms Family.flip
-#print axioms Family.toFin
-
 end
 end MIPStar.Connes.Dilate

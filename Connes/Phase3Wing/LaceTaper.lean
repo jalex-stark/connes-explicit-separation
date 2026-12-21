@@ -27,6 +27,4 @@ theorem point_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   Lace.close (s:=scheme) exact_size commuting (Lace.sound (C:=4291000000000)
     (by norm_num) (by rw [count]; norm_num) recoverPoint h)
 
-#print axioms recoverPoint
-#print axioms point_of
 end MIPStar.Connes.Phase3Wing.Lace.Line

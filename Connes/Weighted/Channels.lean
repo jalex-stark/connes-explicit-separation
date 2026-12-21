@@ -82,7 +82,5 @@ theorem track_zero (B : Base d) (n : ℕ) (X : CMatrix d) :
   change (matrixLazyMarkov B.shears ^ 0) X = X
   rw [pow_zero, Module.End.one_apply]
 
-#print axioms sound_block
-#print axioms sound_track
 end
 end MIPStar.Connes.Weighted

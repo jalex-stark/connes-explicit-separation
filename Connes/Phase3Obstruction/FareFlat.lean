@@ -105,6 +105,5 @@ theorem flatPanel (u : Raw B D ε) (r : Rate D X L) (a b : Fin 5)
   rw [Oriented.arcSq]
   linarith only [sq_nonneg ε]
 
-#print axioms flatPanel
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

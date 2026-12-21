@@ -67,6 +67,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
   rw [show 2*r+196 = Sharp.bits r 59 by unfold Sharp.bits Sharp.budget; omega]
   exact Sharp.code centers layout BendPayload.forces h wins
 
-#print axioms centers
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Bend

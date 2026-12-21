@@ -56,6 +56,4 @@ theorem moved (h : Passed X (8*q) (propagation B)) (hx : IsSelfAdjoint X) (hq : 
   change cost B.powers Y ≤ _
   linarith only [B.powers_le Y,p,sq_nonneg q]
 
-#print axioms spin
-#print axioms moved
 end MIPStar.Connes.Hinge

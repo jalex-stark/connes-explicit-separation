@@ -103,7 +103,5 @@ theorem braidRows {s : Layout 51 l t} (g : s.Valid Frame.table) :
     Forces (s.board Frame.table) 7 :=
   Phase3Weft.forces (a:=21) g (by decide) first
 
-#print axioms sharp
-#print axioms braidRows
 end
 end MIPStar.Connes.Phase3Gap.RushReader

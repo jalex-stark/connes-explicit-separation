@@ -40,6 +40,5 @@ theorem diagonal (hj : j ≠ 1) (hc : ∀ r : G, j*r = r*j) (x : Fin l) (a b : I
     S.alice x a (S.bob (.inr x) b S.ψ) = 0 :=
   Sync.copies c z v hj hc (o x).left a b t
 
-#print axioms diagonal
 end
 end MIPStar.Connes.Echo

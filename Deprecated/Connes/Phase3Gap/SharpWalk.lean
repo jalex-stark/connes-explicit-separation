@@ -160,6 +160,5 @@ theorem walk {θ : ℝ} (m : ∀ i, Moves Z θ 1 (X i) (Y i))
     rw [word40,sign40]
     exact h.c32.weaken (by decide) p
 
-#print axioms walk
 end
 end MIPStar.Connes.Phase3Gap.SharpWalk

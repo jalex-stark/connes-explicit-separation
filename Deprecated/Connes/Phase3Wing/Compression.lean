@@ -53,6 +53,5 @@ variable {d k l w : ℕ} {T : Rect d k} {δ a : ℝ} {Q : Clip.Bits w k} {g : Re
 
 variable {schema : Scheme l w} {f : Plan l w} {Z : Fin l → Obs d} {n m : ℕ}
 
-#print axioms anti
 end
 end MIPStar.Connes.Phase3Wing.Balance

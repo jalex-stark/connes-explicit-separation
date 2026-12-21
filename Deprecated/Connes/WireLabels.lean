@@ -28,6 +28,4 @@ theorem keep (k : J) (p : K) (j : J) (i : I) :
   · have t := (answer_slot k p i _).mp (slot_idx _ e).symm
     simp [row_ok,e,t]
 
-#print axioms keep
-
 end MIPStar.Connes.Wire

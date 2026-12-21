@@ -64,9 +64,6 @@ theorem decay (j : ℕ) (X : CMatrix d) (hx : matrixOpNorm X ≤ 1) :
     rw [chain_last,Nat.mul_succ,tiny_plus,show tiny 8 = 1/256 by norm_num [tiny]]
     linarith only [m,w,p.pos]
 
-#print axioms distance
-#print axioms decay
-
 end Improvement
 end
 end MIPStar.Connes.Crown

@@ -21,5 +21,4 @@ theorem point_at {r b : ℕ} {C : ℝ}
           (deliver (Crew.start Deck.frame (Harbor.tilt D) (point_support _) checked SkiffPayload.clipped fine ht))))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Small.Skiff

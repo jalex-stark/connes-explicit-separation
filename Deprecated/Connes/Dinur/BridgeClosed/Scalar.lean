@@ -19,5 +19,4 @@ theorem score_of_price {C : ℝ} (hs : s ≤ P) (hp : 0 ≤ P) (hq : P ≤ 1) (h
   score_bound hs hp hq hv fun hp' =>
     (h hp').trans (mul_le_mul_of_nonneg_right hC (Real.sqrt_nonneg _))
 
-#print axioms score_of_price
 end MIPStar.Connes.Dinur.BridgeClosed

@@ -44,7 +44,4 @@ theorem faithful (i j : I) (u : ReplyA) (v : ReplyB) :
   rw [test,visible,Equiv.symm_apply_apply]
   cases e : left ((i,a),b) <;> simp [Grid.check,payload,digit,e]
 
-#print axioms unit_weights
-#print axioms weights
-#print axioms faithful
 end MIPStar.Connes.Phase3Wing.Nest

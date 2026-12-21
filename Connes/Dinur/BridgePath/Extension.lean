@@ -85,6 +85,4 @@ theorem uniform_paths (hd : D.Good d) (pass : Agrees (G.sample C) T)
     exact pow_le_pow_left₀ (rms_nonneg _ _) h.2 2
 
 end Geometry
-#print axioms Board.extension
-#print axioms Geometry.uniform_paths
 end MIPStar.Connes.Dinur.BridgePath

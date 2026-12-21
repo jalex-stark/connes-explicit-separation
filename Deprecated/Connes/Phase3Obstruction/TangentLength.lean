@@ -65,5 +65,4 @@ theorem lengths :
   linarith only [v]
 
 end Metered
-#print axioms Metered.lengths
 end MIPStar.Connes.Phase3Obstruction.Tangent

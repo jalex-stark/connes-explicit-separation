@@ -99,7 +99,5 @@ theorem near {X : Obs d} (h : Meet T X A B δ) (u : IsStarProjection A)
     abel]
   exact (size_sub_le _ _).trans ((add_le_add i j).trans (by linarith only))
 
-#print axioms turn
-#print axioms near
 end
 end MIPStar.Connes.Phase3Wing.Graft

@@ -35,6 +35,4 @@ theorem by_tag (ha : Effect A) (hb : Effect B) (hr : Effect R) (C T : H →L[ℂ
   rw [← map_sub] at h
   linarith only [h,hb.shrink (A ψ - R ψ),consistency ha hr ψ]
 
-#print axioms triangle
-#print axioms by_tag
 end MIPStar.Connes.PinSide

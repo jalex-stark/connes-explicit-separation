@@ -8,5 +8,4 @@ set_option maxRecDepth 32768
 theorem checked : Loft.Ready (w:=mask) false centers sheet AukPayload.plan Braid.Frame.table old 115000 :=
   by decide +kernel
 
-#print axioms checked
 end MIPStar.Connes.Phase3Small.Auk

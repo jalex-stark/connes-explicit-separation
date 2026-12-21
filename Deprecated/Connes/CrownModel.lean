@@ -20,7 +20,5 @@ theorem three_model :
     ∃ s t y : Ambient, Three s t y ∧ mark (s^3) (s^19) t y ^ 2 = J :=
   (signed J).mp ⟨_,_,_,_,realization,odd⟩
 
-#print axioms three_model
-
 end
 end MIPStar.ConnesCrown

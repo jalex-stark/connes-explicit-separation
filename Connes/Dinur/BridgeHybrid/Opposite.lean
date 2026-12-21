@@ -69,8 +69,4 @@ theorem copy_le (v : ι × κ → ℂ) (P : Projectors A ι) (Q : Projectors B �
   apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
   exact Real.sqrt_le_sqrt (event_mono v P Q fun a b hd => h a b (of_decide_eq_true hd))
 
-#print axioms opposite_sq
-#print axioms opposite
-#print axioms copy_le
-
 end MIPStar.Connes.Dinur.BridgeHybrid

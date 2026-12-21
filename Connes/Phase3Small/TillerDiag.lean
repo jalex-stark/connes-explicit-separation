@@ -55,6 +55,5 @@ theorem reach13 : Step (408*ε) (s.frame.atC 1) (s.frame.atC 3) (Moor.path s) (s
 theorem reach31 : Step (408*ε) (s.frame.atC 3) (s.frame.atC 1) (Moor.path s) (s.B 25) :=
   (Square.Close.trans (Moor.back s) (high25 s safe (i:=1) (.inl rfl)).symm).mono (by linarith)
 
-#print axioms reach31
 end
 end MIPStar.Connes.Phase3Small.Tiller

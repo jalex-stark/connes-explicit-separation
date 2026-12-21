@@ -54,8 +54,6 @@ theorem send (u v : Site) (h : edge u v)
     linarith only [y]
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by unfold drift; linarith only [hδ])
 
-#print axioms send
-
 variable (p : Meter Bool d) (q : Meter Bool k)
 
 /-- A pair of rejected off-diagonal blocks of size at most δ suffices. -/
@@ -84,8 +82,6 @@ theorem relay (u v : Site) (h : edge u v) (a : Bool) (hδ : 0 ≤ δ)
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by
     unfold drift; linarith only [hδ])
 
-#print axioms relay
 end Transfer
-#print axioms transfer_exists
 end
 end MIPStar.Connes.Phase3Small.Orbit

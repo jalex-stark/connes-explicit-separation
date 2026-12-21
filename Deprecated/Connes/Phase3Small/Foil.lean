@@ -67,6 +67,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
   rw [show 2*r+228 = Double.bits r 59 by unfold Double.bits Double.budget; omega]
   exact Code.close centers layout Saber.Balance.forces h wins
 
-#print axioms centers
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Foil

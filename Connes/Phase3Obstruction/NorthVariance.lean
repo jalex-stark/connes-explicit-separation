@@ -74,7 +74,5 @@ theorem axisMean (n : F) :
   unfold c
   ring
 
-#print axioms costMean
-#print axioms axisMean
 end
 end MIPStar.Connes.Phase3Obstruction.North

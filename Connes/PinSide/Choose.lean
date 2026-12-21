@@ -57,7 +57,4 @@ theorem use_tag (i : Fin l) :
     (delegate S g).toCo.alice (row i) 0 = S.toCo.alice (yes (g i)) (g i).2 := by
   simp [QStrategy.toCo,delegate,row,orient]
 
-#print axioms choice
-#print axioms delegated
-#print axioms use_tag
 end MIPStar.Connes.PinSide

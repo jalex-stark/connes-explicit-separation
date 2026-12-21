@@ -84,7 +84,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Borrow
 
 namespace First
@@ -159,7 +158,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end First
 
 namespace SaberCase
@@ -234,7 +232,6 @@ def spec : Basis source .eight where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end SaberCase
 
 end MIPStar.Connes.Phase3Small.Choices

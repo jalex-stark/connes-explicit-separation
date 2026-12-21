@@ -20,6 +20,5 @@ theorem doubled (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (h : 0 ≤
   obtain ⟨S,t,_,hi,hj⟩ := whole m h p b
   exact ⟨S,t,hi,hj⟩
 
-#print axioms doubled
 end
 end MIPStar.Connes.Phase3Gap.Spin

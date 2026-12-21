@@ -79,5 +79,4 @@ theorem axisGain (c : Cycle B n q Z) (h : Passed Z (8*q) (targetTest B))
   dsimp only [Y] at t
   linarith only [t,a,u,sq_nonneg q,mul_nonneg (Real.sqrt_nonneg (cost B.G Z)) c.pos]
 
-#print axioms axisGain
 end MIPStar.Connes.Phase3Obstruction

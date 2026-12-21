@@ -78,8 +78,5 @@ theorem score_lamp [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) :
   rw [Gap,mul_pow,Real.sq_sqrt (score_pos B hp),score_eval]
   linarith only [lamp_gap B hp hu,lamp_pos B hp,toll_pos B.shears hp,extras_pos B hp]
 
-#print axioms score_le
-#print axioms score_shear
-#print axioms score_lamp
 end
 end MIPStar.Connes.Accel

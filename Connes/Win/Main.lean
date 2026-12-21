@@ -64,9 +64,5 @@ theorem perfect : Statement := by
   have h0 := forbidden_zero j hj hc _ _ _ _ _ (hm y) a b h
   simp only [CoStrategy.corr,strategy,h0,inner_zero_right,Complex.zero_re]
 
-#print axioms forbidden_zero
-#print axioms strategy
-#print axioms perfect
-
 end
 end MIPStar.Connes.Win

@@ -81,6 +81,4 @@ theorem recutThird (h : Account B n k r X) (hy : P ≤ (3:ℝ) • X)
     rw [← Complex.coe_smul,map_smul,Complex.coe_smul] at m
     exact scoreThree B m
 
-#print axioms recutThird
-#print axioms cutThird
 end MIPStar.Connes.Phase3Obstruction

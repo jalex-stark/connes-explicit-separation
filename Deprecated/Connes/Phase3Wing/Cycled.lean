@@ -34,6 +34,5 @@ theorem cycled (m : ∀ i, Moves Z η (FareTwine.fee i) (X i) (Y i)) (p : 0 ≤ 
     simp only [Cyclic.Lift,Narrow.tripleX,if_neg h,Narrow.still,Cyclic.State]
     exact Panels.threeStep (a:=20000) (b:=20000) (c:=20000) p (by decide) g g g
 
-#print axioms cycled
 end
 end MIPStar.Connes.Phase3Wing

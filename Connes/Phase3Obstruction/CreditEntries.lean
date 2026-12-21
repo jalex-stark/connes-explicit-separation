@@ -41,6 +41,5 @@ theorem readChecks (hp : 0 ≤ X) (hu : X ≤ 1) (hq : 0 ≤ q) (h : localChecks
     apply extras_bound B hp hu hq
     linarith only [h,ordPos B hp]
 
-#print axioms readChecks
 end
 end MIPStar.Connes.Phase3Obstruction.Credit

@@ -53,7 +53,5 @@ theorem lift_eigen (n : ℕ) {X : CMatrix m} {a : ℝ} (ha : 0 < a)
     obtain ⟨b,hb,he,hm⟩ := ih (Real.sqrt_pos.mpr ha) (root_step W ha hs)
     exact ⟨b,hb,he,by rw [pow_succ,pow_mul,← hm,Real.sq_sqrt ha.le]⟩
 
-#print axioms lift_eigen
-
 end
 end MIPStar.Connes.Lines

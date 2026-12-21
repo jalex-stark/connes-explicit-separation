@@ -39,6 +39,5 @@ theorem special (tests : Tests (w:=w) τ r s u c a) (format : Format u c a)
     rw [asObs_part,Matrix.mul_assoc T]
     exact q
 
-#print axioms special
 end
 end MIPStar.Connes.Phase3Small.Dock

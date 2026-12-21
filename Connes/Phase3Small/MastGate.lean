@@ -56,8 +56,5 @@ theorem gate (x : Fin l) (y : Fin m) (i j : J) (p : Bool) (n : ℕ)
     have t := e.2.1 i j z hi.2 hj.1
     simp [hi.1,hj.2] at t
 
-#print axioms gate
-#print axioms cross
-#print axioms slice
 end
 end MIPStar.Connes.Phase3Small.Mast

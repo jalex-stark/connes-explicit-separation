@@ -75,9 +75,5 @@ theorem zero_row (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l)
     · apply gate_signs
       simpa using g
 
-#print axioms exactPlay
-#print axioms identify
-#print axioms zero_row
-
 end
 end MIPStar.Connes.Wire

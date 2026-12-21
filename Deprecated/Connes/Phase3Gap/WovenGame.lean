@@ -26,6 +26,4 @@ theorem at_threshold {i z : ℕ} (f : Weft.Forces ShiftedBoard.board z) (h : ¬ 
 theorem closed : Result small 4 4 43 43 576 :=
   at_threshold (i:=192) (z:=56) (Tight.saber ShiftedBoard.valid) Carry.no
 
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Woven

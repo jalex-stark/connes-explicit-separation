@@ -108,10 +108,5 @@ theorem reverse_local {v : M d} (hv : Preserves Q v) (k : Q.I) (c : ℝ) :
   conv_rhs => lhs; rhs; rw [hr, ← hl]
   exact h
 
-#print axioms marginalL
-#print axioms marginalR
-#print axioms gradient_local
-#print axioms reverse_local
-
 end
 end MIPStar.Connes.Block

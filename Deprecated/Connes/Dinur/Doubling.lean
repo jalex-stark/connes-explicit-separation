@@ -74,10 +74,5 @@ theorem double {a ε : ℝ} (ha : 4*log 2 ≤ a) (hε : 0 ≤ ε) :
       nlinarith only [mul_le_mul_of_nonneg_right ha hε,h,l]
     exact (min_le_right _ _).trans (by linarith only [g,e2])
 
-#print axioms sums
-#print axioms costs
-#print axioms weighted
-#print axioms constants
-#print axioms double
 end
 end MIPStar.Connes.Dinur.Doubling

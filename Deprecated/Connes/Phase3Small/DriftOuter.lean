@@ -40,6 +40,5 @@ theorem unchanged (x : Fin l) (y : Fin t) (e : y ∈ o.choices x) :
         nsmul_eq_mul,Nat.cast_ofNat]
       linarith only [sq_nonneg δ]
 
-#print axioms unchanged
 end
 end MIPStar.Connes.Phase3Small.Drift

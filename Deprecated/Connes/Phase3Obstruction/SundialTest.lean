@@ -12,7 +12,6 @@ theorem common :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms common
 end MIPStar.Connes.Phase3Obstruction.Sundial
 
 namespace MIPStar.Connes.Phase3Obstruction
@@ -30,8 +29,6 @@ theorem no120 : ¬ Witness (tiny 120) := by
   letI := Weighted.rows_ne ht
   exact raw120 (rawPrecise T u v (tiny_pos _).le h g) (weight_self T) (weight_unit T ht)
 
-#print axioms raw120
-#print axioms no120
 end MIPStar.Connes.Phase3Obstruction
 
 namespace MIPStar.Connes.Phase3Obstruction.Sundial
@@ -45,8 +42,6 @@ theorem profile :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms profile
-
 theorem older :
     let t := tiny 123/98
     Fits (4056*t) (123*t) (117*t) (1291*t)
@@ -55,8 +50,6 @@ theorem older :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms older
-
 theorem checkedValley :
     let t := tiny 123/64
     Fits (2578*t) (102*t) (923/10*t) (109198/100*t)
@@ -64,7 +57,5 @@ theorem checkedValley :
   norm_num [Fits,Solar.Invoice.totalRate,Solar.Invoice.fullRate,North.extra,Solar.Invoice.baseRate,Fare.shearRate,Atlas.rateTip,
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms checkedValley
 
 end MIPStar.Connes.Phase3Obstruction.Sundial

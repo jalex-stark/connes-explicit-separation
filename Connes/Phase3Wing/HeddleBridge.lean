@@ -77,6 +77,5 @@ theorem bridge
     (by linarith only [Twill.flat_price u.pos,bound])
     (by linarith only [Twill.flat_price u.pos,bound,s.pos])
 
-#print axioms bridge
 end
 end MIPStar.Connes.Phase3Wing.Heddle

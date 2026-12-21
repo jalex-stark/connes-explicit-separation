@@ -76,7 +76,5 @@ theorem main_term (j : J) (b : I) :
   have p := (on_band ok j b).symm
   exact (p.add ((p.right _).pm _)).mono (by linarith)
 
-#print axioms disjoint
-#print axioms main_term
 end
 end MIPStar.Connes.Phase3Wing.Lantern

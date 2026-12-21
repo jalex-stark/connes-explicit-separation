@@ -163,7 +163,5 @@ theorem full {X : Fin 24 → U d} (p : 0 ≤ η)
       h.c35 h.c35 h.c35
 end
 
-#print axioms half
-#print axioms full
 end
 end MIPStar.Connes.Phase3Gap.Spoke

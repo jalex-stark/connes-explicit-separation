@@ -90,6 +90,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ) (g : Registers T Q (
   · exact Line.triple (a:=0) (b:=23) (c:=60) ev n 67 true false
       ((m.last true false).mono (by linarith only [n])) rfl (by decide) (by decide)
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Lace.Line

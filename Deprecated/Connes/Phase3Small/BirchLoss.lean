@@ -87,7 +87,5 @@ theorem cost (p : Safe s) (h : y ∈ table.choices x) (z : table.check x y a b =
       exact l x y t
     exact (p x y h a b z (.inl r)).trans (by linarith only [s.pos])
 
-#print axioms transfer
-#print axioms cost
 end
 end MIPStar.Connes.Phase3Small.Birch

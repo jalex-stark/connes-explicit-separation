@@ -28,5 +28,4 @@ theorem one_side (hu : Effect U) (hv : Effect V) (hp : Effect P)
   rw [eq] at h
   linarith only [l,r,h]
 
-#print axioms one_side
 end MIPStar.Connes.PinScore

@@ -12,5 +12,4 @@ theorem wins : small.coValue = 1 := by
     (Saber.magic v) (Saber.fits v)
   exact co (w:=w) left_size right_size v.base.nontrivial v.base.central h
 
-#print axioms wins
 end MIPStar.Connes.Shard.SaberCase

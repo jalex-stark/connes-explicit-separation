@@ -142,11 +142,5 @@ theorem rate {h : ℕ} {X d : ℕ → ℝ} (hpos : 0 < h)
     35868365 ≤ X (256*h) :=
   run steps mono hpos (i:=0) (by simp) (by simp [init]) root_check
 
-#print axioms root_check
-#print axioms rate
-
-#print axioms single
-#print axioms jump
-#print axioms run
 end
 end MIPStar.Connes.Dinur.Block

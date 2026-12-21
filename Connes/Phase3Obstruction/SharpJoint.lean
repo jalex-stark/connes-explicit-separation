@@ -73,7 +73,5 @@ theorem secondTicket (hp : 0 ≤ X) (hu : X ≤ 1) :
   exact lineJoint (B.H b) (section19 (B.H a) (B.H b) i j k)
     (fun n => section19 (B.H a) (B.H b) i (j+n) k) hp hu
 
-#print axioms firstTicket
-#print axioms secondTicket
 end
 end MIPStar.Connes.Phase3Obstruction.Sharp

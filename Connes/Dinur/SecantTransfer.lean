@@ -110,9 +110,5 @@ theorem uncapped {p : ℕ → ℝ} (counts : Counts 4048 p)
     checked tr bound.1 bound.2 right (by norm_num)
   linarith only [h]
 
-#print axioms checked
-#print axioms bound
-#print axioms right
-#print axioms uncapped
 end
 end MIPStar.Connes.Dinur.SecantRun

@@ -9,6 +9,4 @@ set_option maxRecDepth 65536
 theorem bay : safe LoomBoard.plan Saber.table Bay.rules LoomBoard.partner := by decide +kernel
 theorem twill : safe TwillBoard.plan Saber.table Twill.rules TwillBoard.partner := by decide +kernel
 
-#print axioms bay
-#print axioms twill
 end MIPStar.Connes.Phase3Gap.Blend

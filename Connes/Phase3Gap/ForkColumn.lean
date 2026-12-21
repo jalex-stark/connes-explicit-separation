@@ -104,7 +104,5 @@ theorem budget {i j : J} (l r : J) (e : i ≠ j) (V : M k) (w : I → Bool)
     rw [Fintype.sum_bool] at q
     linarith only [q,b true,b false,sq_nonneg (ε/32),sq_nonneg (size (comm P R l r T * V))]
 
-#print axioms total
-#print axioms budget
 end
 end MIPStar.Connes.Phase3Gap.Fork

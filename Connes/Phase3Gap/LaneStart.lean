@@ -104,9 +104,5 @@ theorem continueRep {p : ℕ} (h : s.Rep ε t y i j V) (u : s.Hit (a*ε) x y i j
   push_cast
   linarith
 
-#print axioms compare
-#print axioms first
-#print axioms forward
-#print axioms continueRep
 end
 end MIPStar.Connes.Phase3Gap.Lane

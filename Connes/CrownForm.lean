@@ -104,6 +104,4 @@ theorem pair_gap (p : b.Projection P) (q : b.Projection Q) (z : b.Projection Z)
 
 end Form
 
-#print axioms Form.pair_gap
-
 end MIPStar.Connes.Crown

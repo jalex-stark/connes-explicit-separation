@@ -48,6 +48,4 @@ theorem central (a : Match P F x y α k) (b : Match P F z w β l)
   rw [show β+α = α+β by ring]
   linarith only [v,hs,mul_le_mul_of_nonneg_right h hr,sq_nonneg r]
 
-#print axioms nested
-#print axioms central
 end MIPStar.Connes.Phase3Obstruction.Halo

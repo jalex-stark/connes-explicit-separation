@@ -999,7 +999,5 @@ theorem fits : table.Fits s.base.j (labels s) (points s) := by
   · exact fit48 s
   · exact fit49 s
 
-#print axioms fits
-
 end
 end MIPStar.Connes.Saber

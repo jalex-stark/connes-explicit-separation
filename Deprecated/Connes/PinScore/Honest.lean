@@ -55,6 +55,4 @@ theorem attainable (hr : Ready s) (hm : Model (spec s).played (bits rfl)) :
   rw [k]
   simp [List.map_const']
 
-#print axioms exact_charge
-#print axioms attainable
 end MIPStar.Connes.PinScore

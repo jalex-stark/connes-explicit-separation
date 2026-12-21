@@ -65,9 +65,5 @@ theorem q_bound (hp : CanRead c C) (hc : C ≤ 2^b) (hw : c.samples.length ≤ 2
   obtain ⟨d,k,T,ht,⟨s⟩⟩ := trial_of_loss S hw (sub_le_comm.mp h.le)
   exact no_trial hp hc g ht s
 
-#print axioms one_event
-#print axioms trial_of_loss
-#print axioms q_bound
-
 end
 end MIPStar.Connes.Square.Board

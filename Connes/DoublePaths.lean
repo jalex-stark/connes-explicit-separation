@@ -66,7 +66,6 @@ theorem along (u v : Site) (h : path w u v) (b : Bool) :
   rw [e] at t
   exact ((x.trans y.symm).trans t).mono (by linarith)
 
-#print axioms along
 end Middle
 end
 end MIPStar.Connes.Double

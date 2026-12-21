@@ -78,6 +78,4 @@ theorem address_value (u : ∀ y j, c.col y = some j → ∀ p, z y p = 1) (h : 
   · exact (same_value u h a).symm
   · exact (same_value u h b).symm
 
-#print axioms address_value
-
 end MIPStar.Connes.Wire

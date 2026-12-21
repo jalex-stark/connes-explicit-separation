@@ -29,7 +29,5 @@ theorem fit [NeZero d] {e : CMatrix m} (he : IsStarProjection e)
   have hs := (Nat.le_div_iff_mul_le (by positivity : 0 < 2^43)).mpr hl
   omega
 
-#print axioms fit
-
 end
 end MIPStar.Connes.Relax

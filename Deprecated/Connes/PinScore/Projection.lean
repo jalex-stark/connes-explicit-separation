@@ -37,6 +37,4 @@ theorem other (hu : Effect U) (uid : U * U = U) (x y : H) :
     ContinuousLinearMap.one_apply,hid,sub_self,sub_zero,norm_sub_rev] at h
   exact h
 
-#print axioms active
-#print axioms other
 end MIPStar.Connes.PinScore

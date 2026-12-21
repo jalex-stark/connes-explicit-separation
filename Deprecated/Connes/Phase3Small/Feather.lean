@@ -56,8 +56,5 @@ theorem turn (p : IsStarProjection P) (q : IsStarProjection Q)
   apply le_trans (Square.size_sub_le _ _)
   linarith only [z,t]
 
-#print axioms corner
-#print axioms reverse
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Small.Feather

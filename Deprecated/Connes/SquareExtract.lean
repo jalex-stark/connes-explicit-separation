@@ -29,7 +29,5 @@ theorem no_trial {t b : ℕ} (p : CanRead c C) (hc : C ≤ 2^b)
   apply tiny_mul
   omega
 
-#print axioms no_trial
-
 end
 end MIPStar.Connes.Square

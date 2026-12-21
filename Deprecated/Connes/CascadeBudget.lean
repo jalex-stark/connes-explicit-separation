@@ -22,5 +22,4 @@ theorem six (B : Weighted.Six d) (X : CMatrix d) :
   exact joint (cost_pos _ _) (cost_pos _ _) (cost_pos _ _) (cost_pos _ _)
     (SixGap.split_cost B X) p (SixGap.shears_le B X)
 
-#print axioms six
 end MIPStar.Connes.Cascade

@@ -147,6 +147,4 @@ theorem rows_of_program {X : Fin 27 → UnitaryMatrix d} (h : Program ε X) :
     rw [one_mul, ← formula] at g
     exact g
 
-#print axioms rows_of_program
-
 end MIPStar.Connes.Crown

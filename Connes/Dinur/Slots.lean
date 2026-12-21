@@ -26,6 +26,4 @@ theorem physical_partition : ∀ j a p,
     (gray a = (ends j p).1 ∨ gray a = (ends j p).2) ↔ corner j a = p := by
   decide +kernel
 
-#print axioms gate_count
-#print axioms physical_partition
 end MIPStar.Connes.Dinur

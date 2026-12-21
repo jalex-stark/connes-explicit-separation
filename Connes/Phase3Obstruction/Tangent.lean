@@ -29,6 +29,5 @@ theorem pair (x y r s : E) {g h p z : ℝ}
     b.flip s x,b.flip r y,b.flip s y,b.flip s r] at a c f u v t m ⊢
   linarith only [a,c,f,u,v,t,m]
 
-#print axioms pair
 end
 end MIPStar.Connes.Phase3Obstruction.Tangent

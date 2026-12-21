@@ -102,5 +102,4 @@ theorem cutNarrow (U : Fin h → UnitaryMatrix d) (hp : IsStarProjection P) (hx 
       (by rw [div_le_iff₀ (by norm_num : (0:ℝ) < 2/3-1/3)]
           linarith only)
 
-#print axioms cutNarrow
 end MIPStar.Connes.Phase3Obstruction

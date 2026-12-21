@@ -100,6 +100,4 @@ theorem closed : Result game 13 16 796 := by
   rw [show (Prism.cost 196 30 8 84 + 15) * 2 + 8 = 796 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.SingleWing

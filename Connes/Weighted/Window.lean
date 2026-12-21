@@ -87,7 +87,5 @@ theorem window_coarea (c x y : ι → ℝ) (hc : ∀ i, 0 ≤ c i) {M : ℝ}
     (sum_nonneg fun i _ => mul_nonneg (hw i) (sq_nonneg _))
     ((sum_nonneg fun i _ => hw i).trans hm))
 
-#print axioms gate_mass
-#print axioms window_coarea
 end
 end MIPStar.Connes.Weighted

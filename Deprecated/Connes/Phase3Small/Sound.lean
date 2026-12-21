@@ -73,7 +73,6 @@ theorem recover (x : Fin n) (y : Fin m) (e : y ∈ c.choices x) (a b : I)
   exact q
 
 end
-#print axioms recover
 open Crown
 open Double (Readout bits budget lift_exists)
 open Frame (played)
@@ -119,6 +118,5 @@ theorem sound (z : w.Centers) (a : Valid s w c) (x : Readout l) (y : Readout t)
     (c:=s.board c) (f:=x) (g:=y) S.corr_isProb (sub_le_comm.mp e.le) hr
   exact h (extract v ht z a f)
 
-#print axioms sound
 end
 end MIPStar.Connes.Phase3Small

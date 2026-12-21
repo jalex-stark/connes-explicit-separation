@@ -36,7 +36,5 @@ theorem hit_ok (u v : Slot) (hd : 0 ≤ δ) :
   push_cast
   linarith only [hd]
 
-#print axioms agree_ok
-#print axioms hit_ok
 end
 end MIPStar.Connes.Phase3Small.Coast

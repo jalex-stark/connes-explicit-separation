@@ -63,7 +63,5 @@ theorem from_right (v : Site) (b : I) :
   have y := pair (Meter.proj _ _) (Meter.proj _ _) h' k'
   exact (y.symm.trans x).mono (by unfold right; push_cast; linarith)
 
-#print axioms from_left
-#print axioms from_right
 end
 end MIPStar.Connes.Phase3Small.Coast

@@ -108,6 +108,5 @@ theorem fairBill {θ : ℝ} (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (n k : �
   unfold v at m
   linarith only [m]
 
-#print axioms fairBill
 end
 end MIPStar.Connes.Phase3Obstruction

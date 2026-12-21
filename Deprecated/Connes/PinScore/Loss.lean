@@ -50,8 +50,4 @@ theorem twin_finite (hs : Ready s) (ha : Active s) {δ : ℝ}
   rw [twin_cost,← swapQ_corr,two_mul]
   exact add_le_add (finite_bound S s hs ha hq) (finite_bound _ s hs ha hq)
 
-#print axioms twin_cost
-#print axioms co_bound
-#print axioms twin_co
-#print axioms twin_finite
 end MIPStar.Connes.PinScore

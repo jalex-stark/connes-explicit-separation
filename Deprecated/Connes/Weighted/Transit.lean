@@ -72,5 +72,4 @@ theorem Paid.phase (h : Paid B n 384 (budget (m+143) a) X)
   rw [Nat.cast_ofNat] at v
   exact (le_add_of_nonneg_right (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).trans v
 
-#print axioms Paid.phase
 end MIPStar.Connes.Weighted

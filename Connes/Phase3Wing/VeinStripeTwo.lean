@@ -368,5 +368,4 @@ theorem second : Charges scheme find 1 := by
   · exact a40t0
   · exact a32t23.mono (by push_cast; linarith only [g.nonneg])
 
-#print axioms second
 end MIPStar.Connes.Phase3Wing.Vein

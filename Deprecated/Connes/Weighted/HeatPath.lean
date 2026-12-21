@@ -91,8 +91,5 @@ theorem path_budget (U : Fin h → UnitaryMatrix d) (X : CMatrix d)
       (budget_scale (k := 10821) (m := 9) ha2 (by norm_num) (by decide))).trans_eq
       (budget_double 10820 _)
 
-#print axioms heat_path
-#print axioms path_budget
-
 end
 end MIPStar.Connes.Weighted

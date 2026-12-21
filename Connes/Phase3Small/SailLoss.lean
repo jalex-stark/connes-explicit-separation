@@ -101,7 +101,5 @@ theorem cost (p : Safe s) (h : y ∈ table.choices x) (z : table.check x y a b =
       exact l x y t
     exact Twig.cost s x y a b p h z (.inl r)
 
-#print axioms transfer
-#print axioms cost
 end
 end MIPStar.Connes.Phase3Small.Sail

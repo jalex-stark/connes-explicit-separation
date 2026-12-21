@@ -15,5 +15,4 @@ set_option maxHeartbeats 8000000
 
 theorem count : (Clip.rules scheme).length = 261 := by decide
 
-#print axioms count
 end MIPStar.Connes.Phase3Wing.Plum

@@ -93,6 +93,4 @@ theorem heatSquared
     (show cost U X - 106*(4/5*tiny s)^2 ≤ 1 by linarith only [m,sq_nonneg (tiny s)])
   linarith only [cumulative g X hx n,a,e,sq_nonneg (tiny s)]
 
-#print axioms shortSquared
-#print axioms heatSquared
 end MIPStar.Connes.Phase3Obstruction.Flint

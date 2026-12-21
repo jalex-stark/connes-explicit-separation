@@ -41,6 +41,5 @@ theorem bridged {n : Mask X Y}
   exact r.trans (add_le_add (s.preimage x.1 y.1 x.2 y.2 e.1 f z a b bad) le_rfl
     |>.trans (add_comm δ (8*(3*θ))).le)
 
-#print axioms bridged
 end
 end MIPStar.Connes.Phase3Gap

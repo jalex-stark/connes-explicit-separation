@@ -45,7 +45,4 @@ theorem positive (hb : Effect B) (hc : Effect C) (ht : Effect T)
   linarith only [h,plus ((1-B) (T ψ)) (B ψ-C ψ),joint hb.neg ht (compatible' bt) ψ,
     consistency hb hc ψ]
 
-
-#print axioms negative
-#print axioms positive
 end MIPStar.Connes.PinSide

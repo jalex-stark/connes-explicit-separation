@@ -46,7 +46,5 @@ theorem bridge (nδ : 0 ≤ δ) (h : Raw T Q X s δ) (e : supplied s f = true)
   intro r q i j v
   exact (hp r.x).bad (by positivity) (clash g q v)
 
-#print axioms bridge
-
 end
 end MIPStar.Connes.Clip

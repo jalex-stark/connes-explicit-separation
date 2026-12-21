@@ -34,6 +34,5 @@ theorem point_close [NeZero l] [NeZero t] [NeZero a] [NeZero b] [NeZero n] [NeZe
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms point_close
 end
 end MIPStar.Connes.Phase3Wing.Twill.Bundle

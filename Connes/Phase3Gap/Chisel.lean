@@ -136,9 +136,5 @@ theorem fine (f : Claims q B (Rate D δ)) : Atlas.Fine B D (prices q δ) :=
    f.nb,
    f.cd⟩
 
-#print axioms broad
-#print axioms narrow
-#print axioms uniform
-#print axioms fine
 end
 end MIPStar.Connes.Phase3Gap.Chisel

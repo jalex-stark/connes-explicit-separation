@@ -44,6 +44,5 @@ theorem direction (d : ∀ j, Q (F.addr j) = Q' (G.addr j))
   rw [Cross.Fixed,← st]
   exact ((w.trans (h j)).trans (F.on_corner x e)).mono (by linarith only)
 
-#print axioms direction
 end
 end MIPStar.Connes.Phase3Wing.Foil

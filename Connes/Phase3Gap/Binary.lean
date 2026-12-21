@@ -36,7 +36,4 @@ theorem narrow (h : ¬ Point.Witness (tiny r)) :
     Result Phase3Wing.Loom.thin 61 159 (2*r+99) :=
   roundDown (thin_of h)
 
-#print axioms roundDown
-#print axioms balanced
-#print axioms narrow
 end MIPStar.Connes.Phase3Gap.Binary

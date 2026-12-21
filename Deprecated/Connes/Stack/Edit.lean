@@ -28,6 +28,4 @@ theorem double_edit_energy [NeZero h] (U : Fin h → UnitaryMatrix d)
   rw [repeat_energy] at ht
   linarith only [he, ht]
 
-#print axioms double_edit_energy
-
 end MIPStar.Connes.Stack

@@ -58,8 +58,5 @@ theorem Recovered.locate [NeZero m] {U : Fin (h+h) → UnitaryMatrix d}
   obtain ⟨e,he,hep,hq,ht⟩ := round D d (matrixPartialIsometry_final_projection hy) ha
   exact ⟨e,he,hep,hq.trans (by linarith only [hab]),ht.trans (by linarith only [hab])⟩
 
-#print axioms fit
-#print axioms Recovered.locate
-
 end
 end MIPStar.Connes.Move

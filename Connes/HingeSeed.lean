@@ -38,8 +38,6 @@ theorem ledger_seed {ε : ℝ} (h : Accel.Raw B D ε)
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms ledger_seed
-
 theorem project_schedule {n g : ℕ} {P Q : CMatrix d}
     (h : Schedule B n P Q 0 (m+9) (m+45) (m/2+12))
     (hp : 0 < hsNorm P) (hz : disp B.z P ≤ budget (m/2+40) (hsNorm P))
@@ -71,5 +69,4 @@ theorem project_schedule {n g : ℕ} {P Q : CMatrix d}
       ((budget_scale (k:=m+42) (m:=3) ha (by norm_num) (by omega)).trans
         (change_scale hb hd (by omega)))
 
-#print axioms project_schedule
 end MIPStar.Connes.Hinge

@@ -84,7 +84,5 @@ theorem move (u : Weft.Trial (Bay.play c s) T ε) {v : Fin m}
   have z := combined (part_proj _ _ _) (both _ _) (both _ _) h.symm (pair u a) (pair u b)
   exact ⟨_,z.mono (by linarith)⟩
 
-#print axioms mask
-#print axioms move
 end
 end MIPStar.Connes.Phase3Gap.Fork

@@ -104,9 +104,4 @@ theorem prefix_conditioned_total [Fintype V] [DecidableEq Y] [Fintype (V →ₗ[
 
 end Prefix
 
-#print axioms seed_domination_of_lower
-#print axioms prefix_shift_total
-#print axioms prefix_seed_total
-#print axioms prefix_conditioned_total
-
 end MIPStar.Connes.Dinur.BridgeFiber

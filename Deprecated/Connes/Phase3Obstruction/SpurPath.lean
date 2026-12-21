@@ -80,5 +80,4 @@ theorem stages (xs : List ℕ) (hi : xs.length ≤ k) (ok : Spur.runs k q e z xs
         d',g.movement,he,mul_le_mul_of_nonneg_left hj (Nat.cast_nonneg (α:=ℝ) x),
         mul_le_mul_of_nonneg_left (p₃.trans hj) (Nat.cast_nonneg (α:=ℝ) (level (k+1)*q))]
 
-#print axioms stages
 end MIPStar.Connes.Phase3Obstruction.Spur

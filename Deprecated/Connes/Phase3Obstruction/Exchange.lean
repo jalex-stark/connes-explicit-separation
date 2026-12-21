@@ -57,7 +57,5 @@ theorem shearBound (u : Raw B D ε) (h : Combo D X L) : shearPrice B X ≤ shear
   mul_le_mul_of_nonneg_left (toll_le B.shears (fun p => h.1 (Central.endpointsTight u p)))
     (by norm_num : (0:ℝ) ≤ 1/2)
 
-#print axioms panelRate
-#print axioms shearBound
 end
 end MIPStar.Connes.Phase3Obstruction.Central.Exchange

@@ -185,7 +185,6 @@ theorem route (x j : J) (a b : I) (h : sign a j = colsign b j x) :
     have z : 0 ≤ A+B+2*C := by linarith only [zG.a,zG.b,zG.c]
     linarith only [mul_le_mul_of_nonneg_right factor_small z])
 
-#print axioms route
 end Moves
 
 end

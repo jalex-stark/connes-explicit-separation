@@ -82,7 +82,4 @@ theorem weight_pos (x : Fin n) (y : Fin m) :
     0 < c.played.w x y ↔ y ∈ c.choices x := by
   rw [weight,Nat.cast_pos,List.count_pos_iff,c.sampled]
 
-#print axioms win_iff
-#print axioms total
-
 end MIPStar.Connes.Square.Board

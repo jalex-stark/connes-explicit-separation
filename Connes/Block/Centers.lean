@@ -66,8 +66,5 @@ theorem centered : ∃ c : Q.I → ℝ, ∀ k, ip (Q.p k) (H W (c k)) = 0 := by
   choose c hc using h
   exact ⟨c,hc⟩
 
-#print axioms second_moment
-#print axioms centered
-
 end
 end MIPStar.Connes.Block

@@ -80,7 +80,5 @@ theorem control (X : Rect d k) (f : Bits)
   · simp only [r,h,Bool.false_eq_true,if_false,← Matrix.mul_assoc,split]
   · simp [r,h]
 
-#print axioms full
-#print axioms control
 end
 end MIPStar.Connes.Phase3Small.Tack

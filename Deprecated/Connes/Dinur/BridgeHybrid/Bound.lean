@@ -54,7 +54,4 @@ variable {X Y : Type} {p : ℝ} {α : X → ℝ} {β : Y → ℝ} {m : X → Y �
 
 end Extracted
 
-#print axioms board_cap
-#print axioms consistent_normalized
-
 end MIPStar.Connes.Dinur.BridgeHybrid

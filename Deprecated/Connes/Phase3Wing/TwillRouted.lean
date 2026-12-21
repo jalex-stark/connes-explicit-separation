@@ -62,6 +62,5 @@ theorem bound [NeZero QA] [NeZero QB] {a u : ℕ}
     (r:=a+7) (by omega) hm P' Q' hr ht
   exact reject v fb he hn
 
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Wing.Twill.Route

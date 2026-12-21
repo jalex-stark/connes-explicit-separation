@@ -68,6 +68,5 @@ theorem parallel (v : valid s f = true) (c : StepTest s f 0 r)
     exact ⟨P,p,s.mono (mul_le_mul_of_nonneg_left u' (by norm_num))⟩
   exact local_copy v e raw d y (by omega)
 
-#print axioms parallel
 end
 end MIPStar.Connes.Phase3Wing

@@ -80,5 +80,4 @@ theorem payPace {m : ℕ} {a : ℝ} (hn : n = 150000) (hm : m ≤ 165) (J : Char
   rw [budget_sq,show tiny 332 * (2*a)^2 = 2^2 * budget 332 (a^2) by rw [Weighted.budget]; ring]
   exact budget_shift (sq_nonneg _) (by omega)
 
-#print axioms payPace
 end MIPStar.Connes.Phase3Obstruction

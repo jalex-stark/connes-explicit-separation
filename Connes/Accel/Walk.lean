@@ -85,6 +85,4 @@ theorem endpoint_errors (p : Site) :
     linarith only [h.pos,mul_le_mul_of_nonneg_right hu (by
       linarith only [h.pos] : 0 ≤ 2^21*ε)])
 
-#print axioms endpoint_errors
-
 end MIPStar.Connes.Accel.Raw

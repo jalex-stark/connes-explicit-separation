@@ -51,7 +51,4 @@ theorem subgroup_normalization (h : Normalization H) : Normalization G := by
   apply hf
   simpa only [Function.comp_apply, cm, MulAut.conj_apply, map_mul, map_one, map_inv] using a
 
-#print axioms presentation_map
-#print axioms subgroup_normalization
-
 end MIPStar.ConnesRel

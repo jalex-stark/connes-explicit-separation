@@ -42,6 +42,4 @@ theorem win (h : RowsOnly G f) {p : Corr X Y A B} {q : Corr Z Y A B}
 
 end RowsOnly
 
-#print axioms RowsOnly.total
-#print axioms RowsOnly.win
 end MIPStar.Connes.PinScore

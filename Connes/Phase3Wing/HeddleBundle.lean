@@ -102,7 +102,5 @@ theorem point_close
   by_contra z
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid z).symm.trans hco)
 
-#print axioms weak_extract
-#print axioms point_close
 end
 end MIPStar.Connes.Phase3Wing.Heddle.Bundle

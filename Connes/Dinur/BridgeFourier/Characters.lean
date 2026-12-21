@@ -99,6 +99,4 @@ def linearProbe [Fintype V] [Fintype W] [Fintype (Dual K V)] [Fintype (Dual K W)
   char _ _ := rfl
 end phase
 
-#print axioms walsh
-#print axioms linearProbe
 end MIPStar.Connes.Dinur.BridgeFourier

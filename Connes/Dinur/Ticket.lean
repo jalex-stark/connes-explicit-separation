@@ -99,7 +99,4 @@ theorem patch_ok (t : T) (y : Fin 45) (h : col t = table.color y)
       exact Or.inr rfl
     · simp [hy]
 
-#print axioms recover
-#print axioms weight
-#print axioms patch_ok
 end MIPStar.Connes.Dinur.Ticket

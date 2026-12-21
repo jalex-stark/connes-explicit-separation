@@ -142,9 +142,6 @@ theorem Quotas.moved (h : Quotas B n k q X) (hp : 0 ≤ X) (hk : 1 ≤ k) :
   unfold Y at e l r s
   linarith only [a,e,l,r,s]
 
-#print axioms Quotas.moved
-#print axioms quotasOutlay
-#print axioms Quotas.after
 end
 
 end MIPStar.Connes.Phase3Obstruction.Aggregate

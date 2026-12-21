@@ -79,7 +79,6 @@ def spec : Basis source .seven where
   centers := centers
   fits := by decide +kernel
 
-#print axioms spec
 end Pearl
 
 end MIPStar.Connes.Phase3Small.Choices
@@ -99,5 +98,4 @@ theorem weighted_of {r b : ℕ} (f : Weft.Forces PearlPayload.board b)
   exact e ▸ Weighted.code (e:=enc) (s:=sheet) (o:=PearlPayload.board)
     (b:=b) (r:=r) basis layout f h wins
 
-#print axioms basis
 end MIPStar.Connes.Phase3Small.Pearl

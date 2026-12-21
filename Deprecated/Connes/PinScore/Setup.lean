@@ -18,5 +18,4 @@ variable (s : Scheme l w)
 
 def mass := (touched s).length + 28 * (draws s).length
 
-#print axioms mass
 end MIPStar.Connes.PinScore

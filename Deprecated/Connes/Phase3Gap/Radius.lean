@@ -68,9 +68,5 @@ theorem braidBase : Forces Single14x8.baseBoard 12 := by
     (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
   linarith only [p]
 
-#print axioms braidRows
-#print axioms saberRows
-#print axioms braidBase
-#print axioms saberBase
 end
 end MIPStar.Connes.Phase3Gap.Radius

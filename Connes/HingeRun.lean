@@ -65,6 +65,4 @@ theorem Account.run (h : Account B n k (budget m a) Z)
   exact (h.shift (i:=i) (j:=1) (by omega)).cycle hn hm le_rfl ha
     (b.pos hp) (b.le_one hu) ((b.hs Z).trans hx)
 
-#print axioms Run.travel
-#print axioms Account.run
 end MIPStar.Connes.Hinge

@@ -41,6 +41,5 @@ def first (r : Transfer (s.gauge w)) : Aligned p c r.state (127*δ) where
     rintro ⟨l,y,h₁,h₂,h₃,_⟩
     exact e (ha.symm.trans ((h.2.1 l _ h₁).symm.trans (h₃.trans ((h.2.2 y _ h₂).trans ht))))
 
-#print axioms first
 end
 end MIPStar.Connes.Phase3Small.Packet

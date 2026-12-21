@@ -59,7 +59,5 @@ theorem unsign (x y : Bool)
   exact t
 end
 
-#print axioms complete_raw
-#print axioms settle
 end
 end MIPStar.Connes.Phase3Wing.Refine

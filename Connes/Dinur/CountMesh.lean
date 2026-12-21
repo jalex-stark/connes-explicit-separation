@@ -77,9 +77,5 @@ theorem tail {N S j f k u : ℕ} (a : Near N S j f u) (peak : N ≤ f*j)
     mul_le_mul_of_nonneg_left a.2 (show (0:ℝ) ≤ (f:ℝ)*W by positivity),
     mul_nonneg (show (0:ℝ) ≤ (C:ℝ)*S by positivity) (avoid_nonneg N j k)]
 
-#print axioms advance
-#print axioms lower
-#print axioms after_peak
-#print axioms tail
 end
 end MIPStar.Connes.Dinur.CountLaw

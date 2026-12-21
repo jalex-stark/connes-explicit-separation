@@ -280,6 +280,5 @@ theorem anchors_bounds {X : Fin 98 → Obs d} {z : Fin 60}
   · exact a37t1.mono (by simp (config := {decide := true}) [price]; linarith only [g.nonneg])
   · exact a18t1.mono (by simp (config := {decide := true}) [price]; linarith only [g.nonneg])
 
-#print axioms anchors_bounds
 end
 end MIPStar.Connes.Phase3Wing.Plum

@@ -41,7 +41,5 @@ theorem change_order {i j : J} (pos : 0 ≤ ε)
   exact (add_le_add ((move R Q j q _).trans (mirror p pos u))
     ((move P Q i p _).trans (mirror q pos v))).trans (le_of_eq (by ring))
 
-#print axioms mirror
-#print axioms change_order
 end
 end MIPStar.Connes.Phase3Gap.Tight

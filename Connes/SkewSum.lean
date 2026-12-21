@@ -37,5 +37,4 @@ theorem five (b : Form E) (X : E) (R : Fin 5 → E) (δ : ℝ)
   simp only [b.add, b.add'] at all ⊢
   linarith only [all,s,np 0,np 1,np 2,np 3,np 4,sq_nonneg δ]
 
-#print axioms five
 end MIPStar.Connes.Skew

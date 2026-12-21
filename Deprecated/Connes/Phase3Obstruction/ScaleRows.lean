@@ -72,7 +72,4 @@ theorem other {S : Six d} (g : S.Strong δ) :
   rw [show S.shears = A.shears by rfl]
   exact first a
 
-#print axioms oriented
-#print axioms first
-#print axioms other
 end MIPStar.Connes.Phase3Obstruction.Scale

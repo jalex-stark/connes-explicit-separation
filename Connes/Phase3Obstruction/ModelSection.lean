@@ -94,7 +94,5 @@ theorem shift_y (i j k : F) :
   apply (e.trans t).mono
   linarith only [mul_le_mul_of_nonneg_right (Residue.val_bound k) p.pos, p.dc_digit k, p.pos]
 
-#print axioms shuffle
-#print axioms shift_y
 end Section
 end MIPStar.Connes.Phase3Obstruction.Model

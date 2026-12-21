@@ -88,9 +88,5 @@ theorem normalized {T : Rect d k} (h : size T = 1) : star (vec T) ⬝ᵥ vec T =
       ← Complex.ofReal_pow,
       Complex.ofReal_im,Complex.one_im,Finset.sum_const_zero]
 
-#print axioms normalized
-#print axioms right_sequence
-#print axioms gram
-
 end
 end MIPStar.Connes.Trit

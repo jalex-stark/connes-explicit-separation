@@ -36,7 +36,5 @@ theorem lamp [NeZero d] (g : Regular B δ) : Steep.Bound B.powers (640*δ) := by
     abs_of_pos (by norm_num : (0 : ℝ) < 10)] at u
   linarith only [u,sq_nonneg δ]
 
-#print axioms lamp
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

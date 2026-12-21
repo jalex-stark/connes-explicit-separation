@@ -35,11 +35,4 @@ theorem seventeen : Single.Result Single17x12.game 17 12 484 := Single17x12.at_t
 theorem singleWing : SingleRect.Result SingleWing.game 13 16 788 :=
   SingleWing.at_threshold (r:=192) no
 
-#print axioms other
-#print axioms ten
-#print axioms eleven
-#print axioms thirteen
-#print axioms fourteen
-#print axioms seventeen
-#print axioms singleWing
 end MIPStar.Connes.Carry

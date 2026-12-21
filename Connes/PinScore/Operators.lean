@@ -52,10 +52,4 @@ theorem no (x y : Slot l w) :
   rw [Fin.sum_univ_two] at h
   exact h
 
-#print axioms complements
-#print axioms left_fx
-#print axioms right_fx
-#print axioms observation
-#print axioms penalty
-#print axioms no
 end MIPStar.Connes.PinScore

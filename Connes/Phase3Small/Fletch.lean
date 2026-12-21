@@ -20,6 +20,5 @@ theorem flip (s : IsStarProjection S) (r : IsStarProjection R) (b : IsStarProjec
     s.isSelfAdjoint.isHermitian.eq,b.isSelfAdjoint.isHermitian.eq]
   exact w.symm
 
-#print axioms flip
 end
 end MIPStar.Connes.Phase3Small.Fletch

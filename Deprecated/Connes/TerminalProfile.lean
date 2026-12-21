@@ -26,6 +26,5 @@ theorem thermal_valid : thermal.Valid := by
   constructor <;> norm_num [thermal,Profile.rounding,Profile.price,Profile.forward,
     Profile.nested,Profile.test,Profile.reverse,Crown.tiny]
 
-#print axioms thermal_valid
 end
 end MIPStar.Connes.Terminal

@@ -132,7 +132,5 @@ theorem Near.exchange (p : Near g i j x s) (h : i ≠ j)
   exact (add_le_add (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) u 2)
     (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) v 2)).trans price
 
-#print axioms Near.exchange
-#print axioms Near.infer_diag
 end
 end MIPStar.Connes.Phase3Gap.Quick

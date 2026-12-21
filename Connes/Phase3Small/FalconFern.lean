@@ -22,5 +22,4 @@ set_option maxRecDepth 32768
 theorem checked : Fern.Ready (w:=mask) false centers sheet FalconPayload.plan Braid.Frame.table oldAgain 324000 :=
   by decide +kernel
 
-#print axioms checked
 end MIPStar.Connes.Phase3Small.FalconFern

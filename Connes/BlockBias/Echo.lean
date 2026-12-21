@@ -58,8 +58,5 @@ theorem unbias (h : size T = 1) (e : AtVec T a x 1 ∨ AtVec T a x (-1)) :
   have i := echo_vec h e e
   rwa [link_cancel] at i
 
-#print axioms unbias
-#print axioms marked
-
 end
 end MIPStar.Connes.BlockBias

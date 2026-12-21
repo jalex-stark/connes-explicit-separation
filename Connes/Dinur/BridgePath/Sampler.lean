@@ -141,6 +141,4 @@ def geometry : Geometry C.law D H U where
   law := C.sample_eq
 
 end Charts
-#print axioms Charts.sample_eq
-#print axioms Charts.geometry
 end MIPStar.Connes.Dinur.BridgePath

@@ -58,5 +58,4 @@ theorem jointTotal (a : Ray.Regular B δ) (hd : 1024*δ ≤ q)
   rw [p]
   linarith only [c,r 0,r 1,r 2,r 3]
 
-#print axioms jointTotal
 end MIPStar.Connes.Phase3Obstruction.Sundial

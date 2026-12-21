@@ -148,7 +148,4 @@ theorem restrict {d k : ℕ} {T : Rect d k} {δ : ℝ}
   intro e l' hu hz
   simpa only [wrap,Axis.active_slot,Bool.true_and,if_true,Axis.number_slot] using bad e l' hu hz
 
-#print axioms faithful
-#print axioms perfect
-#print axioms restrict
 end MIPStar.Connes.Phase3Gap.Bundle

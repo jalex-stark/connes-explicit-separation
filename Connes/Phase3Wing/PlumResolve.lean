@@ -91,6 +91,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ)
   · exact shared_pair g n f 0
   · exact shared_pair g n f 1
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Plum

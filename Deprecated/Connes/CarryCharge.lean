@@ -69,8 +69,6 @@ theorem target : Passed D (1524000*ε) (targetTest B) := by
 theorem tested : Tested B D (1524000*ε) :=
   ⟨endpoint_errors h,shiftTestBound h,turn h,propagated h,target h⟩
 
-#print axioms tested
-
 omit h in
 /-- Weighted observations over all 45 cycles consume at most 74 squared-error bits. -/
 theorem price [NeZero d] {θ : ℝ} (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) :
@@ -82,5 +80,4 @@ theorem price [NeZero d] {θ : ℝ} (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) 
   rw [Nat.cast_pow,Nat.cast_ofNat,Nat.cast_ofNat]
   linarith only [t,sq_nonneg θ]
 
-#print axioms price
 end MIPStar.Connes.Carry

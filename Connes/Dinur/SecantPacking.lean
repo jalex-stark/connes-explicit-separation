@@ -66,9 +66,6 @@ theorem questions_cost :
     overflow 4048 marginal questions 2060302 ≤ exp (-(87/10)) := by
   apply questions_law.tail (s := 454454587/1000000000000) <;> norm_num [Packing.poly]
 
-#print axioms questions_law
-#print axioms questions_cost
-
 theorem answers_law : Law marginal answers (299848241/1000000) (19654949013/500000) 727 := by
   refine ⟨pos, mass, ?_, ?_, ?_⟩
   · rw [allFormats]
@@ -83,9 +80,6 @@ theorem answers_law : Law marginal answers (299848241/1000000) (19654949013/5000
 theorem answers_cost :
     overflow 4048 marginal answers 1268503 ≤ exp (-(87/10)) := by
   apply answers_law.tail (s := 76590831/250000000000) <;> norm_num [Packing.poly]
-
-#print axioms answers_law
-#print axioms answers_cost
 
 end
 end MIPStar.Connes.Dinur.SecantRun

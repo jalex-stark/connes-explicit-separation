@@ -46,5 +46,4 @@ theorem distance (g : Regular B δ) (hd : 2048*δ ≤ tiny s) (v₁ : Shift B.sh
     unfold Y at a b c
     linarith only [a,b,c,ih,pathFee g hd v₁ u₁ hn X hx]
 
-#print axioms distance
 end MIPStar.Connes.Phase3Obstruction.Birch

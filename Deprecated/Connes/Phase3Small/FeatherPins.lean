@@ -67,8 +67,5 @@ theorem comm_price (i : Fin t) (e : Valid (w:=w) s u c z i) :
   push_cast
   exact le_of_eq (by ring)
 
-#print axioms same
-#print axioms branch
-#print axioms comm_price
 end
 end MIPStar.Connes.Phase3Small.Feather

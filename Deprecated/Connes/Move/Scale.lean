@@ -51,7 +51,5 @@ theorem Recovered.scale {W : Fin (h+h) → UnitaryMatrix m}
   · intro X hx hn
     exact (Real.sqrt_le_sqrt (shrink_energy W W X)).trans (H.energy X hx hn)
 
-#print axioms Recovered.scale
-
 end
 end MIPStar.Connes.Move

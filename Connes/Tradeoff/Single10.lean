@@ -101,6 +101,4 @@ theorem closed : Result game 10 10 591 := by
   rw [show 2 * 196 + 199 = 591 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Single10

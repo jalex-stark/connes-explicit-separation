@@ -22,6 +22,5 @@ theorem with_packing {p : ℕ → ℝ} {s : ℝ} (counts : Counts 4048 p)
   apply from_trials counts tr
   linarith only [compare, questions_cost, answers_cost]
 
-#print axioms with_packing
 end
 end MIPStar.Connes.Dinur.SecantRun

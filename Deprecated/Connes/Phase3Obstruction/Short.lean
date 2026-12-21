@@ -156,5 +156,4 @@ theorem projectShort (hp : IsStarProjection P) (hpos : 0 < hsNorm P)
     ⟨hp,hFi,hFf,ht,ha,hb,hc.mono hu,hrot.mono hx,hτ.mono hy,hz'⟩
   exact ⟨P.rank,inferInstance,U,inputsShort h hrot hτ hc hpair htriple hr hs⟩
 
-#print axioms projectShort
 end MIPStar.Connes.Phase3Obstruction

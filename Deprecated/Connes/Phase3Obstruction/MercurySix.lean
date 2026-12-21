@@ -18,5 +18,4 @@ theorem denial82 : Heat.Denial 82 := by
   exact Mercury.impossible Mass62.provide Mass57.provide mercurySixFit h q s j.ready k.ready w
     (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass57.test,Mass57.tuned]) le_rfl
 
-#print axioms denial82
 end MIPStar.Connes.Phase3Obstruction

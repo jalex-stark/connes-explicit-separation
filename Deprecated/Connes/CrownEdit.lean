@@ -67,8 +67,5 @@ theorem Regular.edit [NeZero d] (b : Regular B.G D) :
   rw [show (12:ℝ)*tol = 2*(6*tol) by ring]
   exact Near.of_sq (by linarith only [tol_pos]) (m i)
 
-#print axioms Regular.nested
-#print axioms Regular.edit
-
 end
 end MIPStar.Connes.Crown

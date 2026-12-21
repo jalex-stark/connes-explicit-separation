@@ -90,5 +90,4 @@ theorem twinBoth (g : Control B (9/2*δ) (r+12)) (v₁ : Scale.Shift B.shears (t
     Paired B.H (tiny (r+5)) ∧ Paired B.G (tiny r) ∧ Paired B.H (tiny r) :=
   ⟨Comet.earlyFive hr g u₁ rfl,paired g v₁ u₁ gv hd₁ rfl hr,Comet.five g rfl⟩
 
-#print axioms twinBoth
 end MIPStar.Connes.Phase3Obstruction.Ray

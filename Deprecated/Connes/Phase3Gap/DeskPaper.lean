@@ -18,5 +18,4 @@ theorem paper_of {r b : ℕ} {C : ℝ}
     (fun D ht => DPrice.Read.restore_axis D valid price Weft.Equal.valid ht)
     _ _ read hc hb h
 
-#print axioms paper_of
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD

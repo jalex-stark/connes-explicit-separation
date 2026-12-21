@@ -113,5 +113,4 @@ theorem five (g : Control B δ (r+13)) (hn : n = 2^14) : Paired B.H (tiny r) := 
     rw [show (32:ℝ) = 2^5 by norm_num]
     exact tiny_mul (by omega)
 
-#print axioms paired
 end MIPStar.Connes.Phase3Obstruction.Scale

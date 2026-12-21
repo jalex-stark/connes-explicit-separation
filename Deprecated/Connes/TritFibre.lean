@@ -66,8 +66,5 @@ theorem branches (h : covered c = true) (x : Fin n) :
     ← Matrix.mul_add T,pick_sum,Matrix.mul_one] at a
   exact a.mono (by linarith)
 
-#print axioms aligned
-#print axioms branches
-
 end
 end MIPStar.Connes.Trit.Probe

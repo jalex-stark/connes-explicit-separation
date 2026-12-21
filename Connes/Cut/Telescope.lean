@@ -58,7 +58,5 @@ variable {F : Matrix (Fin d) (Fin n) ℂ} {u : Fin 27 → UnitaryMatrix d}
 def residual (x : Fin 27 → UnitaryMatrix d) (i : Fin 41) : CMatrix d :=
   (Crown.read x (words i)).val - (Crown.target (-1 : UnitaryMatrix d) i).val
 
-#print axioms Cross.inv
-
 end
 end MIPStar.Connes.Cut

@@ -82,7 +82,5 @@ theorem pair_cost [NeZero m] (hx : matrixOpNorm X ≤ 1) :
   exact add_le_add (g (realPart H) ((realPart.norm_le H).trans h))
     (g (imaginaryPart H) ((imaginaryPart.norm_le H).trans h))
 
-#print axioms pair_lower
-#print axioms pair_cost
 end
 end MIPStar.Connes.Reset

@@ -97,11 +97,6 @@ theorem test (v : Regular G D) (e : ∀ j, Near (2 * scale a b p) (G j)⁻¹ (V 
   obtain ⟨Y,hY,_,m⟩ := v.to_alg hn hd
   exact ⟨Y,hY,(hs_le_iff.mp (m.trans (by linarith only [c.bounds.1,c.positive]))).1⟩
 
-#print axioms nested
-#print axioms edit
-#print axioms forward
-#print axioms test
-
 end Control
 end
 end MIPStar.Connes.SixReturn

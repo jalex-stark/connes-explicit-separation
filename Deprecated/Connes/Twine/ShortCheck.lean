@@ -22,7 +22,4 @@ theorem sizes :
   refine ⟨rfl,rfl,rfl,rfl,(Clip.spec scheme).mass.le.trans ?_⟩
   exact (Rule.mass _ _ _).trans count.le
 
-#print axioms more_supplied
-#print axioms sizes
-
 end MIPStar.Connes.Twine.Short

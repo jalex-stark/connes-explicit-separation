@@ -37,6 +37,5 @@ theorem provide : ATCutPad.Provides test 61 := by
   obtain ⟨A,hA⟩ := ATCutPad.from_stacked valid column legitimate C g.ready le_rfl
   exact ⟨A,ATCutPad.relabel hA rfl rfl rfl⟩
 
-#print axioms provide
 end
 end MIPStar.Connes.Phase3Obstruction.Mass61

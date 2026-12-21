@@ -34,5 +34,4 @@ theorem gain (c : Tangent.Metered B n q a b u Z) (hr : length B.powers n (mid B 
   dsimp only [Y] at t
   linarith only [t,a,u,w,sq_nonneg q]
 
-#print axioms gain
 end MIPStar.Connes.Phase3Obstruction.Fare

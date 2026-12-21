@@ -44,7 +44,5 @@ theorem ad_coefficient_norm (x : M d) (a b : unitary (M d)) :
   refine (mul_le_mul_of_nonneg_left (ad_coefficient y hy a b) (sq_nonneg _)).trans_eq ?_
   ring
 
-#print axioms ad_coefficient
-
 end
 end MIPStar.Connes.RootSOS

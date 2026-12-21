@@ -53,7 +53,4 @@ theorem cost_one (hs : Ready s) : cost (one s) p = ((draws s).map (charge s p)).
   rw [labels,List.map_map] at h
   exact (congrArg (· + _) h).trans (combine _ _ _ (sum_pack s p hs))
 
-#print axioms total_one
-#print axioms total_twin
-#print axioms cost_one
 end MIPStar.Connes.PinScore

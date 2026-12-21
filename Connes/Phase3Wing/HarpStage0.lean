@@ -46,5 +46,4 @@ theorem seed : Balance.Early scheme find := by
   apply a ((scheme i).key.1,(scheme j).key.1)
   simpa using m
 
-#print axioms seed
 end MIPStar.Connes.Phase3Wing.Harp

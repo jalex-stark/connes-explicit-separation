@@ -114,6 +114,4 @@ lemma incidence_prod [Nonempty Ω] [Nonempty Ω'] (q : Ω' → Probe A' B') {δ 
 end tensor
 end Probe
 
-#print axioms Probe.contract
-#print axioms Probe.incidence_prod
 end MIPStar.Connes.Dinur.BridgeFourier

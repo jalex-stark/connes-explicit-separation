@@ -53,6 +53,4 @@ theorem threshold_coverage (T : Matrix (Fin m) (Fin d) ℂ) {b : ℝ}
   exact step_loss (spectrum_nonneg_of_nonneg (matrixRectAbs_nonneg T)
     (hA.eigenvalues_mem_spectrum_real i)) hu
 
-#print axioms threshold_coverage
-
 end MIPStar.Connes.Stack

@@ -43,8 +43,5 @@ theorem not_bad_diag (i : Fin P.n) : ¬ Bad P i i := by
   · linarith only [hb,hv,delta_pos]
   · linarith only [ha,(le_abs_self _).trans (hv.trans (small_mixing P hne))]
 
-#print axioms mixing
-#print axioms not_bad_diag
-
 end
 end MIPStar.Connes.Lines

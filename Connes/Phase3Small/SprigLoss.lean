@@ -77,7 +77,5 @@ theorem paired (P W : Obs d) (i j : J) (V : I → I → Bool)
   rw [sum_comm]
   linarith only [z,w,sq_nonneg δ]
 
-#print axioms basic
-#print axioms paired
 end
 end MIPStar.Connes.Phase3Small.Sprig

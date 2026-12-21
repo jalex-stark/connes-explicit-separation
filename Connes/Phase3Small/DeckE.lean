@@ -35,7 +35,5 @@ theorem stage : Stage fifth done 579 := by
   rcases h x e with rfl
   · exact ⟨2,row10 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DeckE

@@ -40,7 +40,5 @@ theorem total [NeZero l] (s : Scheme l w) : (Clip.game s).toGame.total ≠ 0 := 
   rw [FiniteSpec.total]
   exact ne_of_gt (Nat.cast_pos.mpr (Clip.positive s))
 
-#print axioms mirrored
-#print axioms total
 end
 end MIPStar.Connes.Echo

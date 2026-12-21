@@ -85,6 +85,5 @@ theorem paid (w : Single p s c)
     rw [s.sent] at e0
     exact ok a b e0
 
-#print axioms paid
 end
 end MIPStar.Connes.Phase3Wing.Heddle

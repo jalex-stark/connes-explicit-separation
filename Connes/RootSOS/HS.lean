@@ -109,8 +109,5 @@ theorem q_contract_right (x : M d) (hx : ‖x‖ ≤ 1) (y : M d) :
   rw [← q_adj, conjTranspose_mul, ← q_adj y]
   exact q_contract_left xᴴ h yᴴ
 
-#print axioms hs_cs
-#print axioms q_contract_right
-
 end
 end MIPStar.Connes.RootSOS

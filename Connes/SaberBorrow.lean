@@ -36,7 +36,4 @@ theorem layout : sheet.Valid w Saber.Balance.board :=
 theorem left_size : sheet.fits 58 := by decide +kernel
 theorem right_size : Double.fits sheet.p.right 55 := by decide +kernel
 
-#print axioms layout
-#print axioms left_size
-#print axioms right_size
 end MIPStar.Connes.Shard.SaberCase

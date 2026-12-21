@@ -176,8 +176,4 @@ theorem wins : small.coValue = 1 := by
     v.base.central (Saber.magic v) (Saber.fits v)
   exact Code.co left_ok right_ok v.base.nontrivial v.base.central h
 
-#print axioms layout
-#print axioms left_ok
-#print axioms right_ok
-#print axioms wins
 end MIPStar.Connes.Phase3Small.Half

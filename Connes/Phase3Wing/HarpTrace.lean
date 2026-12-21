@@ -537,6 +537,5 @@ theorem trace (g : Registers T (standin Q find 0 0) δ)
   · exact Foil.arc a55t2 (same _ (by decide)) (same _ (by decide)) (by linarith only [g.nonneg])
   · exact Foil.arc a37t2 (same _ (by decide)) (same _ (by decide)) (by linarith only [g.nonneg])
 
-#print axioms trace
 end
 end MIPStar.Connes.Phase3Wing.Harp

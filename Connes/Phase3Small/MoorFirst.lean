@@ -85,6 +85,5 @@ theorem first_stage : Moor.Stage first remain 797 := by
   · apply OarA.stage s x
     simpa [remain,t] using e
 
-#print axioms first_stage
 end
 end MIPStar.Connes.Phase3Small.Moor

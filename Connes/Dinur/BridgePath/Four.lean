@@ -63,7 +63,4 @@ theorem sum_nz (f : Four → ℝ) :
 
 end Four
 
-#print axioms Four.symmetric
-#print axioms Four.twist_solve
-#print axioms Four.solve_twist
 end MIPStar.Connes.Dinur.BridgePath

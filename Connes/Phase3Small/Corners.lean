@@ -55,7 +55,5 @@ theorem shift_step (i j : I) :
   rw [g.B_move,F,Obs.shift_move]
   exact g.relay 1 (by decide) m j
 
-#print axioms relay
-#print axioms shift_step
 end
 end MIPStar.Connes.Phase3Small.Snap

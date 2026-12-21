@@ -81,7 +81,5 @@ theorem costMean (n j : F) :
   simp only [e,avg_add,avg_mul,avg_const,centered,mul_zero,add_zero]
   exact add_le_add le_rfl (delta2 n j)
 
-#print axioms copyBounds
-#print axioms costMean
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

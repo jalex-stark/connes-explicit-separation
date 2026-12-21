@@ -468,7 +468,5 @@ theorem small : Inputs (Crest.Bound s.Z ε) (letters s) (-1) := by
   · exact arc29 s
   · exact arc30 s
 
-#print axioms small
-
 end
 end MIPStar.Connes.Phase3Gap.RillBraid

@@ -121,6 +121,4 @@ theorem shear_four : (s .r12 * (s .r21)⁻¹ * s .r12)^4 = 1 := by
     ext <;> abel_nf
   simpa only [s, map_mul, map_pow, map_inv, map_one] using congrArg rho h
 
-#print axioms conj_sh
-
 end MIPStar.ConnesModel

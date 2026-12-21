@@ -62,6 +62,5 @@ theorem double (x : J) (hx : x ≠ 0) (j : J) (a b : I)
   rw [two_smul,Matrix.mul_assoc,Matrix.mul_assoc (target g x a) T]
   exact (w.trans p).mono (by linarith)
 
-#print axioms double
 end
 end MIPStar.Connes.Wide

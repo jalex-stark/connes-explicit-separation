@@ -116,7 +116,5 @@ theorem Funds.recut (h : Funds B n k q X) (hy : Y ≤ (3:ℝ) • X) (hv : 3*q^2
   rw [map_sub,map_smul,smul_eq_mul] at e
   exact (sub_nonneg.mp e).trans ((mul_le_mul_of_nonneg_left (h i hi j) (by norm_num)).trans hv)
 
-#print axioms fundsOfGross
-#print axioms Funds.recut
 end
 end MIPStar.Connes.Phase3Obstruction

@@ -420,7 +420,5 @@ theorem small : Braid.Rows (Crest.Bound s.Z (charge ε) 16) (letters s) (-1) := 
   · exact walk29 s
   · exact walk30 s
 
-#print axioms small
-
 end
 end MIPStar.Connes.Phase3Gap.ThinBraid

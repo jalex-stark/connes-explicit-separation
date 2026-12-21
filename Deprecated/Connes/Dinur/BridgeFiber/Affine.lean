@@ -32,6 +32,4 @@ theorem affine_variance [DecidableEq V] (H : V →ₗ[K] Y) (x : V) (C : W →�
         mix (uniformOn (fiber H x)) E * mix (uniformOn (fiber H x)) E) :=
   variance (design_affine H x C onto b large) E pos le
 
-#print axioms affine_variance
-
 end MIPStar.Connes.Dinur.BridgeFiber

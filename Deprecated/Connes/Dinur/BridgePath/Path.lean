@@ -26,5 +26,4 @@ theorem segment {P : ℝ} (hc : Caps ν M T)
   rw [← chordPrice_scale]
   exact both_paths hc h
 
-#print axioms segment
 end MIPStar.Connes.Dinur.BridgePath

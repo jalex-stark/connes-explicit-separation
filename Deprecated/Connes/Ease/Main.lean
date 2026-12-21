@@ -41,7 +41,5 @@ theorem four {B : Base d} (g : B.Inputs δ) (hd : δ ≤ tiny 42)
   rw [(Four.pad_mark B).1,(Four.pad_mark B).2] at t
   exact unpad t
 
-#print axioms four
-
 end
 end MIPStar.Connes.Ease

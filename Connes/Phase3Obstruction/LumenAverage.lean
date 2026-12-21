@@ -40,5 +40,4 @@ theorem lamp {u v : ℝ} (h : Real.sqrt (cost B.H X) ≤ 71/10*u)
   apply Real.sqrt_le_iff.mpr
   exact ⟨by positivity,by linarith only [t,i,m,(Real.sqrt_le_iff.mp h).2,joint,sq_nonneg (71*u-100*v),sq_nonneg u,sq_nonneg v]⟩
 
-#print axioms lamp
 end MIPStar.Connes.Phase3Obstruction.Lumen.Wind

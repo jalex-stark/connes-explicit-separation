@@ -42,8 +42,4 @@ theorem pair_pin (k t : Pin w) :
   rw [corr_dot,agree (reduce S) (synchronized S hs)]
   rfl
 
-#print axioms diagonal
-#print axioms unmarked
-#print axioms conditioned
-#print axioms pair_pin
 end MIPStar.Connes.PinScore

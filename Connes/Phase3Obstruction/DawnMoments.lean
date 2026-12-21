@@ -73,6 +73,5 @@ theorem square (n : F) :
   simp only [e]
   exact walkSquare _ (by omega)
 
-#print axioms square
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

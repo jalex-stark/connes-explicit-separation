@@ -40,5 +40,4 @@ theorem ledger_phase (h : Ledger B n 512 (budget (m+60) a) X)
     linarith only [h₁,hr,b,budget_nonneg i ha,budget_nonneg (m+61) ha,
       Real.sqrt_nonneg (cost B.G ((Weighted.block B n ^ 512) X))]
 
-#print axioms ledger_phase
 end MIPStar.Connes.Accel

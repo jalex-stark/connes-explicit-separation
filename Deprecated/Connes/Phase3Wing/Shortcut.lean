@@ -37,6 +37,5 @@ theorem retained_forbids
     rw [pow_add _ 12,mul_assoc]
     exact mul_le_mul_of_nonneg_right (by norm_num) (by positivity)
 
-#print axioms retained_forbids
 end
 end MIPStar.Connes.Phase3Wing

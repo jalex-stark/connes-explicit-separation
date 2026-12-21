@@ -81,7 +81,4 @@ def mass (m : ℕ) : ℝ := m*(21*(m:ℝ)+10)
 
 end
 
-#print axioms predicate
-#print axioms verifier
-#print axioms penalty
 end MIPStar.Connes.EventScore

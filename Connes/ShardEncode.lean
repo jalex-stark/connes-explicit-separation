@@ -58,5 +58,4 @@ theorem visible (h : s.fits l) (x : J) (i b z : I) :
   simp only [recv,send,e,Nat.add_sub_cancel_left]
   simp only [unpack,save,f,Nat.add_sub_cancel_left,g,showAt]
 
-#print axioms visible
 end MIPStar.Connes.Shard.Sheet

@@ -75,11 +75,7 @@ theorem send (u v : Site) (h : edge u v)
     linarith only [y]
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by linarith only [hδ,g.pos])
 
-#print axioms send
-
 end FastLift
-
-#print axioms pick_obs
 
 end
 end MIPStar.Connes.Phase3Small

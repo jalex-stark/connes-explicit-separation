@@ -89,9 +89,5 @@ theorem round_law {A B C : Mat I} {U V W : unitary (Mat I)}
   rw [q_symm (U.val * V.val) (A * B)] at h
   linarith only [h, round_prod ha hb, q_split (A * B) C W.val, hc.second]
 
-#print axioms polar
-#print axioms round_prod
-#print axioms round_law
-
 end
 end MIPStar.ConnesRound

@@ -57,6 +57,5 @@ theorem reject (b : Keys t δ) (x : Fin n) {h j : J} (u : key c x ≠ h) (v : li
     simp only [cost,d,false_and,if_false,Nat.cast_one]
     linarith only [a,n]
 
-#print axioms tally
 end
 end MIPStar.Connes.Phase3Wing.Refine

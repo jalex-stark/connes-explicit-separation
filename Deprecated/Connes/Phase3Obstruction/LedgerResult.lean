@@ -68,5 +68,4 @@ theorem raw {d : ℕ} [NeZero d] {B : Base d} {D : CMatrix d} {ε s x y : ℝ}
   obtain ⟨_,_,_,hI⟩ := Ray.finish (m:=81) (by decide) hp hz (by norm_num [tiny]) hQ hn he ht
   exact Ray.impossible hI.1 hI.2
 
-#print axioms raw
 end MIPStar.Connes.Phase3Obstruction.Ledger

@@ -36,6 +36,5 @@ theorem link_line (u v : UnitaryMatrix d) (w : F → UnitaryMatrix d)
   rw [loss_mean, ← mean_difference]
   exact link_avg fun n => link_step (u ^ n.val) v (w n) (h n)
 
-#print axioms link_line
 end
 end MIPStar.Connes.Skew

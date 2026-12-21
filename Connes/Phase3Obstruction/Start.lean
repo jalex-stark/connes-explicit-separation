@@ -61,5 +61,4 @@ theorem jointPick (h : IsHermitian D) (hd : hsNorm D = 1)
     exact (div_le_iff₀ (sq_pos_of_pos hq)).mp
       (show c s ≤ hsNorm (S s)^2 by linarith only [hs,pb])
 
-#print axioms jointPick
 end MIPStar.Connes.Phase3Obstruction

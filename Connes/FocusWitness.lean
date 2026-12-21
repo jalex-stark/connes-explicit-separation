@@ -31,7 +31,6 @@ theorem origin_large (ht : size T = 1) (hε : 2048*ε ≤ 1) :
     31/64 ≤ size (g.atC 0) := by
   linarith only [g.concentrated ht,hε]
 
-#print axioms origin_large
 end Sharp
 
 section

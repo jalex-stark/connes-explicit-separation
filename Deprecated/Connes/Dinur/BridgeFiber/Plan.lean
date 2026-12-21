@@ -65,7 +65,4 @@ theorem seed_le (f : F) (s : Seed K V W) :
 
 end Plan
 
-#print axioms disintegrate
-#print axioms Plan.raw_total
-
 end MIPStar.Connes.Dinur.BridgeFiber

@@ -50,5 +50,4 @@ theorem shadeCut (U : Fin h → UnitaryMatrix d) (hp : IsStarProjection P) (hx :
   · rw [cost_egy,mul_comm]
     exact (le_div_iff₀ hA).mp he
 
-#print axioms shadeCut
 end MIPStar.Connes.Phase3Obstruction

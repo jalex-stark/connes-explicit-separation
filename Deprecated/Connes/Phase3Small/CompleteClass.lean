@@ -59,8 +59,6 @@ theorem complete (u v : Slot) (h : p.usable u v) :
     linarith only [k])
   exact (t.trans (s.replace r u.1 v.1 u.2 v.2)).mono (by linarith)
 
-#print axioms concentrate
-#print axioms complete
 end Middle
 end
 end MIPStar.Connes.Phase3Small

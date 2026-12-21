@@ -50,7 +50,4 @@ theorem score_bound (hs : s ≤ P) (hp : 0 ≤ P) (hq : P ≤ 1) (hv : v < 1)
   rw [Real.sq_sqrt (mul_nonneg hv'.le hp), mul_pow, Real.sq_sqrt (sub_nonneg.mpr hq)] at h2
   exact (le_div_iff₀ hden).mpr (by linarith only [h2])
 
-#print axioms cube_charge
-#print axioms charge_of_cross
-#print axioms score_bound
 end MIPStar.Connes.Dinur.BridgeClosed

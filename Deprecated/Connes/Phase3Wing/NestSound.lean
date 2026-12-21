@@ -82,8 +82,5 @@ theorem bound (ha : 6 ≤ a) (fb : Refutes scheme a) :
     (r:=a+19) (w:=4) (by omega) hm P' R' hc ht
   exact extract ha fb hu he
 
-#print axioms reject
-#print axioms extract
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Wing.Nest

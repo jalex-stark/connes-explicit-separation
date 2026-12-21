@@ -78,5 +78,4 @@ theorem Stage.advance (h : Stage B n P Q r k e q (l+1))
       exact m
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms Stage.advance
 end MIPStar.Connes.Phase3Obstruction

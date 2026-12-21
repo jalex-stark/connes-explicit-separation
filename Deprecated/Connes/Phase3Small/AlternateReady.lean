@@ -20,8 +20,6 @@ theorem SwitchRow.enough_cells {p : Frame} (r : p.Centers)
 
 theorem Quill.ready : SwitchRow.Fits Quill.centers :=
   SwitchRow.enough_cells _ (by decide +kernel)
-#print axioms Quill.ready
 theorem Lark.ready : SwitchRow.Fits Lark.centers :=
   SwitchRow.enough_cells _ (by decide +kernel)
-#print axioms Lark.ready
 end MIPStar.Connes.Phase3Small

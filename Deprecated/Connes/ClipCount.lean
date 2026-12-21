@@ -51,7 +51,4 @@ theorem single (h : distinct s = true) {r : Check l w} (hr : r ∈ rules s) :
       rwa [eq]
     · rfl
 
-#print axioms weight_count
-#print axioms single
-
 end MIPStar.Connes.Clip

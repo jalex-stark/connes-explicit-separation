@@ -65,7 +65,5 @@ theorem code {e : Code l t} (z : w.p.Centers) (paths : w.Paths z) (fit : Fits z 
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms extract
-#print axioms code
 end
 end MIPStar.Connes.Phase3Small.Mask

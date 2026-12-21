@@ -77,6 +77,5 @@ theorem exists_trace_dual (Φ : CMatrix d →CP CMatrix d) (hu : Φ 1 = 1)
       rw [← pairing]
       exact normalizedTrace_mul_nonneg X (Φ Y) hx (map_nonneg Φ hy)
 
-#print axioms exists_trace_dual
 end
 end MIPStar.Connes.TraceDual

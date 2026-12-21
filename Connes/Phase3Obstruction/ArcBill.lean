@@ -59,6 +59,5 @@ theorem partialBill (ha : 1 ≤ a) (u : Raw B D ε) (v : Shear B D s) (w : Motio
   have A := le_trans (le_add_of_nonneg_right (mul_nonneg (levelBase k).1 (lastPos B n hp))) a
   exact A
 
-#print axioms partialBill
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

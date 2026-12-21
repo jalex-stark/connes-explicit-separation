@@ -29,7 +29,6 @@ theorem later (g : Metered B n (↑(level (k+1)*q)*t) a b c Z)
     linarith only [mul_le_mul_of_nonneg_right l ht, mul_nonneg (Nat.cast_nonneg (α:=ℝ) (level k*q)) ht,
       mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg (α:=ℝ) (level k*q))])
 
-#print axioms later
 end MIPStar.Connes.Phase3Obstruction.Solar.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Solar.Wind

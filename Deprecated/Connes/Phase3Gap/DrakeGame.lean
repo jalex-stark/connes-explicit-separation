@@ -20,6 +20,4 @@ theorem base {C : ℝ} {z : ℕ} (h : Point.Reading Saber.table C) (e : 37*C ≤
     Point.Forces original z :=
   Fork.forces DrakeBoard.valid DrakeBoard.ready accepted ok h e
 
-#print axioms accepted
-#print axioms base
 end MIPStar.Connes.Phase3Gap.Drake

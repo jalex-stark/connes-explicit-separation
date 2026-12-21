@@ -43,8 +43,5 @@ theorem ticket4 (e : 0 ≤ ε) (u : Match s.Z ε a A (s.ray x i j f))
   have eq := ((((u.mul v).mul g).mul j').bound e q)
   rwa [ray_chain,ray_chain,ray_chain,ray_cycle] at eq
 
-#print axioms ticket3
-#print axioms ticket4
-
 end
 end MIPStar.Connes.Square.Attempt

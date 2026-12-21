@@ -21,6 +21,4 @@ theorem at_threshold (h : ¬ Witness (tiny r)) : Result game (2*r+204) := by
   rw [show 2*r+204 = (r+81+19)*2+4 by omega]
   exact close (by omega) (Deferred.obstruction h)
 
-#print axioms close
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Wing.Nest

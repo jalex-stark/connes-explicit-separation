@@ -36,7 +36,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Four
 
 namespace Hex
@@ -59,7 +58,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Hex
 
 namespace Sept
@@ -82,7 +80,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Sept
 
 namespace Oct
@@ -105,7 +102,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Oct
 
 namespace BraidFive
@@ -176,7 +172,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     ShiftedBoard.valid once read pc hb h
 
-#print axioms direct
 end Woven
 
 end MIPStar.Connes.Phase3Gap

@@ -19,7 +19,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore D layout Beam.quill QuillPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Quill
 
 namespace Lark
@@ -35,7 +34,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore D layout Beam.lark LarkPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Lark
 namespace Gull
 theorem point_of {r b : ℕ} {C : ℝ}
@@ -49,7 +47,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore_axis D layout checked GullPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Gull
 namespace Wren
 theorem point_of {r b : ℕ} {C : ℝ}
@@ -63,7 +60,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore_axis D layout checked WrenPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Wren
 namespace Finch
 theorem point_of {r b : ℕ} {C : ℝ}
@@ -77,7 +73,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore_axis D layout checked FinchPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Finch
 namespace Tern
 theorem point_of {r b : ℕ} {C : ℝ}
@@ -91,7 +86,6 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Tilted.Read.restore_axis D layout checked TernPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms point_of
 end Tern
 end MIPStar.Connes.Phase3Small
 
@@ -113,5 +107,4 @@ theorem point_of {r b : ℕ} {C : ℝ}
     (fun D ht => DPrice.Read.restore_axis D valid price Weft.Equal.valid ht))
     _ _ read hc hb h
 
-#print axioms point_of
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD

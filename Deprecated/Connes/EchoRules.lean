@@ -25,5 +25,4 @@ theorem mirror (L : List (Entry n m a))
   change g r.y j = v at c
   exact h r a i j (by rw [b,c,k])
 
-#print axioms mirror
 end MIPStar.Connes.Echo

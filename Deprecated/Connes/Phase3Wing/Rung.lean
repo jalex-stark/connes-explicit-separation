@@ -65,7 +65,5 @@ theorem anti_first {i j : Fin w} {g : Registers T Q δ} {Q' : Clip.Bits w k}
   exact (((Square.Close.trans l (Square.Close.symm e)).trans m).trans
     (Square.Close.trans f (Square.Close.symm r)).neg).mono (by linarith)
 
-#print axioms rung
-#print axioms anti_first
 end
 end MIPStar.Connes.Phase3Wing

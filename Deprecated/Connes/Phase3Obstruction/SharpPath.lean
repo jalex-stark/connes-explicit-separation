@@ -73,5 +73,4 @@ theorem stages (xs : List ℕ) (hi : xs.length ≤ k) (ok : runs k q e z xs = tr
         mul_le_mul_of_nonneg_left (hy.trans hv) (Nat.cast_nonneg (α:=ℝ) e),
         mul_le_mul_of_nonneg_left (ty.trans hv) (Nat.cast_nonneg (α:=ℝ) (level (k+1)*q))]
 
-#print axioms stages
 end MIPStar.Connes.Phase3Obstruction.Sharp

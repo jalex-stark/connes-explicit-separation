@@ -36,6 +36,5 @@ theorem pair (x y r s : E) {g h p q u v : ℝ}
     b.flip s x,b.flip r y,b.flip s y,b.flip s r] at a c f j k t m' n' ⊢
   linarith only [a,c,f,j,k,t,m',n']
 
-#print axioms pair
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn

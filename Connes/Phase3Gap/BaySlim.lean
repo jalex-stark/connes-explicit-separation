@@ -64,5 +64,4 @@ variable {o p c} [NeZero q] [NeZero r]
 
 variable [NeZero l] [NeZero t]
 
-#print axioms weak_perfect
 end MIPStar.Connes.Phase3Gap.Slim

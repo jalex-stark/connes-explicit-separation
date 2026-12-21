@@ -44,6 +44,5 @@ theorem row (x : Fin n) (y : Fin m) (e : y ∈ o.choices x)
   rw [pick]
   exact a₁
 
-#print axioms row
 end
 end MIPStar.Connes.Phase3Small.Tide

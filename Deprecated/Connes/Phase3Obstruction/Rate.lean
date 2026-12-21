@@ -68,8 +68,5 @@ theorem tipBound (u : Raw B D ε) (h : Rate D X L) : 1/64 * extras B X ≤ tipRa
   unfold tipRate
   linarith only [m]
 
-#print axioms lampBound
-#print axioms shearBound
-#print axioms tipBound
 end
 end MIPStar.Connes.Phase3Obstruction

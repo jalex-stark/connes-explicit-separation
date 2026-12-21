@@ -52,7 +52,5 @@ theorem double_frame (offer : DoubleOffer w (s.board o) c a₀) (scale : a₀*(7
   obtain ⟨_,_,_,hz,⟨u⟩⟩ := double_lift (s:=s) (o:=o) D offer scale ht (by linarith only [g])
   exact read u hz (Tide.scale r hc).le
 
-#print axioms double_lift
-#print axioms double_frame
 end
 end MIPStar.Connes.Phase3Wing.Ray

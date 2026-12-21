@@ -94,6 +94,4 @@ theorem tested : Tested B D (10500000*ε) :=
   ⟨fun i => (h.endpoint_errors i).mono (by linarith only [h.pos]),
     h.shift,h.turn,h.propagated,h.target⟩
 
-#print axioms tested
-
 end MIPStar.Connes.Accel.Raw

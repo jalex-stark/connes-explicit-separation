@@ -47,9 +47,6 @@ theorem cb : AtVec T (13*ε) (g.u 1 0*g.u 0 1) (-(g.u 0 1*g.u 1 0)) :=
 theorem da : AtVec T (13*ε) (g.u 1 1*g.u 0 0) (-(g.u 0 0*g.u 1 1)) :=
   g.crossed (Or.inr ⟨rfl,rfl⟩)
 
-#print axioms cb
-#print axioms da
-
 end Magic
 end
 end MIPStar.Connes.Square

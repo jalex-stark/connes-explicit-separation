@@ -21,7 +21,4 @@ theorem shade_null : ∀ c p b, shade c p b = 2 ↔ side c b ≠ p := by decide
 
 variable {n m : ℕ}
 
-#print axioms answer_slot
-#print axioms shade_null
-
 end MIPStar.Connes.Trit

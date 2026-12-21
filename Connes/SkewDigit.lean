@@ -52,6 +52,4 @@ theorem shift_y (i j k : F) :
   apply (e.trans t).mono
   linarith only [mul_le_mul_of_nonneg_right (val_bound k) p.ox.pos]
 
-#print axioms shift_x
-#print axioms shift_y
 end MIPStar.Connes.Skew

@@ -74,6 +74,5 @@ theorem applied (x : Fin l ⊕ Fin t) (y : Fin m) (a : I) (g : Bits)
     exact (u.compare c _ _ v a j).trans (bad _ hj)
   | inr i => exact moved D h ready valid _ _ _ _ bad
 
-#print axioms applied
 end
 end MIPStar.Connes.Phase3Small.Tide

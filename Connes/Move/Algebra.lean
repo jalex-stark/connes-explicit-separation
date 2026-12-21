@@ -46,9 +46,5 @@ theorem push_mem {hd : Z * Zᴴ ∈ D} {x : CMatrix n} (hx : x ∈ moved hd) :
   have h := D.mul_mem (D.mul_mem hd hy) hd
   exact D.add_mem (by simpa only [Matrix.mul_assoc] using h) (D.smul_mem hd a)
 
-#print axioms moved
-#print axioms pull_mem
-#print axioms push_mem
-
 end
 end MIPStar.Connes.Move

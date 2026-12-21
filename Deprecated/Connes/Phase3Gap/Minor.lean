@@ -43,7 +43,5 @@ theorem saber (h : BlockBias.Saber.Full (Bound Z η 1) X (-1)) :
   have u := both (fun i => moves (m i)) ⟨h.c3.weaken (by decide) p,h.c7.weaken (by decide) p,h.c8.weaken (by decide) p,h.c9.weaken (by decide) p,h.c10.weaken (by decide) p⟩ p
   exact triple (by positivity) (double (by positivity) u.1 u.2)
 
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Minor

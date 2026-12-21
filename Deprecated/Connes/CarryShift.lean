@@ -99,6 +99,4 @@ theorem shift (i j k : F) :
   linarith only [mul_le_mul_of_nonneg_right (Residue.val_bound k) p.pos,
     p.dc_digit (k-j), disp_digit p.dy j, p.pos]
 
-#print axioms backwards
-#print axioms shift
 end MIPStar.Connes.Carry

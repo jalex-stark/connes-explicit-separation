@@ -177,8 +177,4 @@ theorem last : shape.right.Safe plan.right := by unfold Codec.Safe; decide +kern
 def small : CGame := game shape plan Single17x12.baseBoard
 theorem unit_weights (x : Fin 67) (y : Fin 45) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-#print axioms layout
-#print axioms first
-#print axioms last
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Gap.Fir

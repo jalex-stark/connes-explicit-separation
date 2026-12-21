@@ -86,5 +86,4 @@ theorem raw {d : ℕ} [NeZero d] {B : Base d} {D : CMatrix d} {ε s x y β : ℝ
   obtain ⟨_,_,_,hI⟩ := finish (m:=77) (by decide) hp hz (by norm_num [tiny]) hQ hn he ht
   exact Sundial.impossible hI.1 hI.2
 
-#print axioms raw
 end MIPStar.Connes.Phase3Obstruction.Lumen

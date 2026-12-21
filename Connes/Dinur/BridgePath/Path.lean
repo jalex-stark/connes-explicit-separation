@@ -56,6 +56,4 @@ theorem both_paths (hc : Caps ν M T) (h : Costs S x y T a e₂ e₃ m₂ m₃) 
     S.swap.sampled ν (fun z => (M z).swap) x ≤ chordPrice a e₂ e₃ m₂ m₃ :=
   ⟨sampled_path hc h, sampled_path hc.swap h.swap⟩
 
-#print axioms sampled_path
-#print axioms both_paths
 end MIPStar.Connes.Dinur.BridgePath

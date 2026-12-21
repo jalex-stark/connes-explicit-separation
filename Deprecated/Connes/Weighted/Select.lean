@@ -37,5 +37,4 @@ theorem Basic.select [NeZero d] (h : Basic B D ε) (hD : IsSelfAdjoint D)
   exact (cost_sup _ _ (fun i => hv (some i))).trans
     (half_le_self (budget_nonneg _ hpos.le))
 
-#print axioms Basic.select
 end MIPStar.Connes.Weighted

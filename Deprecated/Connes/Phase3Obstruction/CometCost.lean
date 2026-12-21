@@ -43,5 +43,4 @@ theorem joint_cost (a : Series B.H B.powers δ) (g : Moves B δ) (p : Bridges B 
   linarith only [e,k X,k (joint B X),r,sum_term a hx hd t,sum_term a hx hd u,sum_term a hx hd v,
     he,pow_le_pow_left₀ (show 0 ≤ 2048*δ by positivity) hd 2,sq_nonneg q]
 
-#print axioms joint_cost
 end MIPStar.Connes.Phase3Obstruction.Comet

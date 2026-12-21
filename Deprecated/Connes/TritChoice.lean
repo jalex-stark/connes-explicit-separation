@@ -81,8 +81,4 @@ theorem extend_bad {b a : I} (e : c.check x y a b = false) :
   rw [← z,t,e] at g
   contradiction
 
-#print axioms choose_box
-#print axioms Fixed.exclusive
-#print axioms extend_bad
-
 end MIPStar.Connes.Trit

@@ -47,5 +47,4 @@ theorem cross (g : Control B δ s) (u₁ : Bound B.powers (tiny (s+1))) (hn : n 
   linarith only [k,t,y,pow_le_pow_left₀ (disp_pos _ _) u 2,sq_nonneg (tiny s),
     mul_le_mul_of_nonneg_right hl (sq_nonneg (tiny s))]
 
-#print axioms cross
 end MIPStar.Connes.Phase3Obstruction.Steep

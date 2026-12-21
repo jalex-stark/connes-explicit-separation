@@ -109,7 +109,6 @@ theorem site (x j : J) (a b : I) (h : sign a j = colsign b j x) :
     unfold farFee
     linarith only [mul_le_mul_of_nonneg_right factor_small (add_nonneg (lane_pos r j) (tip_pos r j))])
 
-#print axioms site
 end Moves
 end
 end MIPStar.Connes.Phase3Wing.Lantern

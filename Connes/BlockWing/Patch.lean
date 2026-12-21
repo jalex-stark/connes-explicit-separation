@@ -52,6 +52,5 @@ theorem collapse (g : Registers T Q δ)
   rw [neg_zero] at t
   exact (z.trans t).mono (by linarith only [price_base g.nonneg n,g.nonneg])
 
-#print axioms collapse
 end
 end MIPStar.Connes.BlockWing

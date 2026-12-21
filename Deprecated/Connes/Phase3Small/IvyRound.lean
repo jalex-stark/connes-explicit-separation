@@ -64,7 +64,5 @@ theorem joined (p : Meter Bool d) (he : IsHermitian (B*E)) (hf : IsHermitian (C*
     p.ok.adj,q.ok.adj]
   exact r.symm
 
-#print axioms round
-#print axioms joined
 end
 end MIPStar.Connes.Phase3Small.Ivy

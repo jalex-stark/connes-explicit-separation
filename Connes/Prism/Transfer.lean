@@ -72,6 +72,5 @@ theorem anti_on_right (p q : Clip.Pin w) (n : 0 ≤ a)
   have v := weight_anti (g.left_proj p) (g.left_proj q) n (anti_flip p.2 q.2 h)
   exact (t.symm.trans v).mono (by linarith)
 
-#print axioms anti_on_right
 end
 end MIPStar.Connes.Prism

@@ -69,7 +69,4 @@ theorem six_pair (B : Weighted.Six d) (hn : n ≤ 2^14) : PotBound B.G (B.channe
   linarith only [h,SixGap.split_cost B X,SixGap.shears_le B X,cost_pos B.shears X,
     sq_nonneg (disp B.r X)]
 
-#print axioms first_pair
-#print axioms iterate_pair
-#print axioms six_pair
 end MIPStar.Connes.Heat.Bound

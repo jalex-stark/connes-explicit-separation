@@ -34,7 +34,4 @@ theorem original_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) : RectResult small
   rw [show 2*r+92 = (r+42)*2+8 by omega]
   exact original_from (obstruction h)
 
-#print axioms witness
-#print axioms obstruction
-#print axioms original_of
 end MIPStar.Connes.Phase3Wing.Vein

@@ -74,7 +74,5 @@ theorem Test.signs (h : Test T P Q V z δ) (b c : Bits) (d : Depends z b)
   have w : Q.pick (fun _ => true) = 1 := Q.eval_one
   simpa only [w,Matrix.mul_one] using h.spin b c (fun _ => true) d (fun i j u _ => a i j u)
 
-#print axioms restricted
-#print axioms Test.signs
 end
 end MIPStar.Connes.Square

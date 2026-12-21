@@ -109,6 +109,4 @@ theorem checkedTravel (xs : List ℕ) (h : budgetRuns k q e z xs = true)
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left he (by norm_num)) (by positivity)
 
-#print axioms caravanTravel
-#print axioms checkedTravel
 end MIPStar.Connes.Phase3Obstruction.Aggregate

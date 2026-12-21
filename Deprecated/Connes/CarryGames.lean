@@ -26,7 +26,4 @@ theorem paper : Duo.Result Double.First.small 61 58 562 := by
   rw [show 2*192+178 = 562 by decide] at h
   exact h
 
-#print axioms denial
-#print axioms no
-#print axioms paper
 end MIPStar.Connes.Carry

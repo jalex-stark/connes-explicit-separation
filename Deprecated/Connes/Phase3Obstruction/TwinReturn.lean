@@ -71,7 +71,5 @@ theorem marked (u : Regular p₀ H A) (v : Regular p G D) (z : UnitaryMatrix d)
   exact (disp_change _ _ Y).trans (by
     linarith only [l,e,hp.bound,mul_le_mul_of_nonneg_left hη (Direct.price_pos hp.lamps).le])
 
-#print axioms marked
-
 end
 end MIPStar.Connes.Phase3Obstruction.Twin

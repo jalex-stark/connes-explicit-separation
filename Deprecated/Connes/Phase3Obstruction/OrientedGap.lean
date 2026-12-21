@@ -89,7 +89,5 @@ theorem sixMeanWeak {B : Six d} (g : B.Strong δ) :
   exact gapMean B.H B.powers (SixGap.markov_powers B) (SixGap.orders g) h
     (targets (a := B.a) (b := B.b) g.cycle g.cd bc.oy)
 
-#print axioms baseMeanWeak
-#print axioms sixMeanWeak
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

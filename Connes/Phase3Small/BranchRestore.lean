@@ -31,7 +31,6 @@ theorem validate
     Valid s w c :=
   ⟨x,y,fun i j hj => of_decide_eq_true ((List.all_eq_true.mp (h i)) j hj)⟩
 
-#print axioms validate
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {δ : ℝ} {w : Mask}
     {c : Weft.Play n m} {s : Sheet n m}
@@ -126,7 +125,6 @@ def trial :
     have u := recover D h x y t a b z
     exact (mul_le_mul_of_nonneg_left u (show (0:ℝ) ≤ 32 by norm_num)).trans (by linarith)
 
-#print axioms trial
 end Rich
 end
 

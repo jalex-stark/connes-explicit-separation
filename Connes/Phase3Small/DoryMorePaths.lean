@@ -228,14 +228,5 @@ theorem c4_23 : s.Cross 1603 4 2 3 :=
 theorem c7_23 : s.Cross 29 7 2 3 :=
   Lane.cross (d7_23 s) (d7_32 s) (by decide) (by decide)
 
-#print axioms c18_03
-#print axioms c18_12
-#print axioms c11_23
-#print axioms c11_01
-#print axioms c16_03
-#print axioms c16_12
-#print axioms c4_01
-#print axioms c4_23
-#print axioms c7_23
 end
 end MIPStar.Connes.Phase3Small.DoryMore

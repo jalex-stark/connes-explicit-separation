@@ -55,8 +55,5 @@ theorem energy (hf : matrixMixedNorm (heat W total - matrixTraceProjection D) �
   have hl := pow_le_pow_left₀ (hsNorm_nonneg _) hu 2
   exact Real.sqrt_le_iff.mpr ⟨by positivity,by linarith only [ht,hb,hl]⟩
 
-#print axioms distance
-#print axioms energy
-
 end
 end MIPStar.Connes.Lines

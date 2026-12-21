@@ -43,5 +43,4 @@ theorem core (hu : Effect U) (hv : Effect V) (hp : Effect P)
   unfold mismatch at hm ⊢
   linarith only [hl,hr',hm,h0,joint hu hv uv ψ,joint hp hq pq ψ,total U V ψ]
 
-#print axioms core
 end MIPStar.Connes.PinScore

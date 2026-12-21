@@ -62,10 +62,6 @@ theorem original {x : Fin n} {y : Fin m} {p : K} {b : I} {a : J}
     size (face (s.row x p) a*T*s.tag y b) ≤ δ :=
   s.bad _ _ (has_original c u e) a 0 (by simp [test,mainQ,individual,e])
 
-#print axioms read
-#print axioms select
-#print axioms sum_ind
-
 end Probe
 end
 end MIPStar.Connes.Trit

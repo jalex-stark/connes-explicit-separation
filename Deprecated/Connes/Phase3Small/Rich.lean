@@ -40,7 +40,6 @@ def rich : Rich p c l.state δ where
     intro t
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j t)).trans hj))
 
-#print axioms rich
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

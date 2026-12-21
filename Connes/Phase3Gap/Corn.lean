@@ -108,8 +108,5 @@ theorem fixed (s : Attempt Fold65.table Z η) (ht : size Z = 1)
   exact block (by linarith only [x]) (by linarith only [e,q,s.pos]) g
     (claims s.pos g (gather g (cycles s)))
 
-#print axioms claims
-#print axioms block
-#print axioms fixed
 end
 end MIPStar.Connes.Phase3Gap.FastFold

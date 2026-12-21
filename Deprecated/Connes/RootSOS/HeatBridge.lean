@@ -24,6 +24,4 @@ theorem shear_estimate (U : Fin 6 → UnitaryMatrix d) {ε : ℝ}
   exact mul_le_mul_of_nonneg_right
     (by linarith only [pow_le_one₀ (norm_nonneg X) hn (n := 2)]) he
 
-#print axioms shear_estimate
-
 end MIPStar.Connes.RootSOS

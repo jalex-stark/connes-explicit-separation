@@ -36,7 +36,6 @@ def inside : Delivered p c l.state (177510*δ) where
     have m := s.raw u v h f g a b z
     linarith only [m]
 
-#print axioms inside
 end Middle
 end
 end MIPStar.Connes.Phase3Small

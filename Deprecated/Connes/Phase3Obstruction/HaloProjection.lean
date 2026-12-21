@@ -41,5 +41,4 @@ theorem project (hp : IsStarProjection P) (hx : 0 ≤ X) (hu : X ≤ 1)
     have b : Pass X (3*q) (targetTest B i) := t (.inr (.inr i))
     exact WeightedNear.mono (transfer hy hr.1 (replace b)) (by linarith only [move he])
 
-#print axioms project
 end MIPStar.Connes.Phase3Obstruction.Halo

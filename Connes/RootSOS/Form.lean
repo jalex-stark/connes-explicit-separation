@@ -94,6 +94,4 @@ theorem Rows.form_bound (h : A.Rows) (hs : A.Factor) {B : Form V} (hb : Positive
   rw [add_comm]
   exact sub_nonneg.mp hp
 
-#print axioms Rows.form_bound
-
 end MIPStar.Connes.RootSOS.Witness

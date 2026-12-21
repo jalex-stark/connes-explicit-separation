@@ -33,6 +33,5 @@ theorem shift (f : Square.Close a (p.P true*T) (T*u.P true)) :
     abel]
   exact h
 
-#print axioms asObs_part
 end
 end MIPStar.Connes.Phase3Small.Dock

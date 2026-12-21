@@ -36,7 +36,5 @@ theorem left (p : IsStarProjection P) (q : IsStarProjection Q) (r : IsStarProjec
   exact (((z₁.trans (y.rproj a)).trans z₃.symm).trans (z₂.trans (x.rproj b)).symm).mono
     (by linarith)
 
-#print axioms right
-#print axioms left
 end
 end MIPStar.Connes.Phase3Small.Fletch

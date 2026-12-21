@@ -84,7 +84,5 @@ theorem site (efficient : Efficient r) (x j : J) (a b : I)
   rw [price,if_neg e]
   exact r.moves.site _ _ _ _ h
 
-#print axioms setup
-#print axioms site
 end
 end MIPStar.Connes.Phase3Small.Beam

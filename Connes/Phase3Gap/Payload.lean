@@ -78,7 +78,5 @@ def payload (extra : ∀ i j, j ∈ c.choices i → covers p r i j) :
     apply (mul_le_mul_of_nonneg_left f (by norm_num : (0 : ℝ) ≤ 32)).trans
     linarith only [h,s.pos]
 
-#print axioms correct
-#print axioms payload
 end
 end MIPStar.Connes.Phase3Gap

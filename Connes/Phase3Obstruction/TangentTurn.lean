@@ -49,5 +49,4 @@ theorem trio (B : Base d) (h : Passed X e (rotation B)) (hx : IsSelfAdjoint X) (
     rw [show ad B.r B.v = B.t by rw [Base.v,ad_cancel]] at a
     linarith only [a,k,pv,he]
 
-#print axioms trio
 end MIPStar.Connes.Phase3Obstruction.Tangent

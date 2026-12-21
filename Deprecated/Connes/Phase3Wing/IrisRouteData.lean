@@ -13,5 +13,4 @@ set_option maxHeartbeats 7600000
 theorem unit_weights (x : Fin 13) (y : Fin 15) : game.toGame.w x y = 1 :=
   plan.cgame_weight Iris.scheme x y
 
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Wing.IrisRoute

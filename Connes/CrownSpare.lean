@@ -32,7 +32,5 @@ theorem Base.spare (B : Base d) (X : CMatrix d) :
   exact spare_aux (cost_pos _ _) (cost_pos _ _) (cost_pos _ _) (cost_pos _ _)
     (B.split_cost X) p (B.shears_le X)
 
-#print axioms Base.spare
-
 end
 end MIPStar.Connes.Crown

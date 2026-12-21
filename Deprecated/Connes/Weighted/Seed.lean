@@ -55,5 +55,4 @@ theorem seed_of_weight (T : Matrix (Fin d) (Fin k) ℂ)
     ⟨fun i => (hx i).trans (by linarith only [hθ]),read_rows (weight_self T) hx hz⟩
   exact hdec.basic.seed hθ hle (weight_self T) (weight_unit T hT)
 
-#print axioms seed_of_weight
 end MIPStar.Connes.Weighted

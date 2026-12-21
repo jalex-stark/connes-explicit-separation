@@ -21,6 +21,5 @@ theorem charge_cost (t : Tested B D e) (hd : IsSelfAdjoint D) (n k : ℕ) :
     Finset.sum_le_sum (s:=Finset.univ) fun w (_ : w ∈ (Finset.univ : Finset (Place n k))) =>
       point_cost t hd w
 
-#print axioms charge_cost
 end
 end MIPStar.Connes.Accel

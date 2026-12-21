@@ -38,5 +38,4 @@ theorem orderCost (hp : 0 ≤ X) (hu : X ≤ 1) (h : Credit.localChecks B n X �
   linarith only [t,orderTotal hp hu h,sq_nonneg q,
     show 0 ≤ ∑ i, disp (B.H i) (blend B X) ^ 2 from sum_nonneg fun _ _ => sq_nonneg _]
 
-#print axioms orderCost
 end MIPStar.Connes.Phase3Obstruction.Solar

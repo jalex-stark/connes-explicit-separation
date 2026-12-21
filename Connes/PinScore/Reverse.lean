@@ -37,5 +37,4 @@ variable {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq 
 
 variable (Q : QStrategy (Slot l w) (Slot l w) Bit Bit ι κ)
 
-#print axioms swapCo_corr
 end MIPStar.Connes.PinScore

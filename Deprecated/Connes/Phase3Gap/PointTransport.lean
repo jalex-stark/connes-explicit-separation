@@ -60,7 +60,5 @@ theorem code {e : Relay.Code N M} (offer : Offer w (s.board o) c a)
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms sound_frame
-#print axioms code
 end
 end MIPStar.Connes.Phase3Gap.Point

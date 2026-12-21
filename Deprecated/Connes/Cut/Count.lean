@@ -83,8 +83,4 @@ theorem fee_with_residual (g : Fin 27 → ℝ) (i : Fin 41) (z : ℝ) :
     (fee g (words i) + z)^2 ≤ 17/4 * ((∑ j : Slot, g j.1 ^ 2) + 4*z^2) := by
   linarith only [fee_sq g i, sq_nonneg (fee g (words i) - 16*z)]
 
-#print axioms occurrences_le
-#print axioms card_slot
-#print axioms fee_with_residual
-
 end MIPStar.Connes.Cut

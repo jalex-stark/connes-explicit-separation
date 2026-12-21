@@ -49,7 +49,6 @@ theorem fixed_close [NeZero l] [NeZero (m+t)] {G : Type} [Group G] {j : G}
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms fixed_close
 end MIPStar.Connes.Phase3Wing.Heddle.Slim
 
 namespace MIPStar.Connes.Phase3Wing.Heddle.Single
@@ -73,5 +72,4 @@ theorem fixed_close [NeZero q] [NeZero r] [NeZero l] [NeZero (m+t)] {G : Type} [
   rw [z] at u
   exact ⟨u.valid,u.nX,u.nY,u.nA,u.nB,u.weights,u.co,u.finite,u.strict⟩
 
-#print axioms fixed_close
 end MIPStar.Connes.Phase3Wing.Heddle.Single

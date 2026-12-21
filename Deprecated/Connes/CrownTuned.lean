@@ -50,7 +50,5 @@ theorem tuned_budget {lam ε : ℝ} (hl : 1/512 ≤ lam) (hp : 0 ≤ ε)
         _ ≤ _ := tiny_mul (by decide)
     exact (add_le_add a b).trans_eq (tiny_two 18280)
 
-#print axioms tuned_budget
-
 end
 end MIPStar.Connes.Crown

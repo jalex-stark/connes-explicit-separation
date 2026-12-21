@@ -52,6 +52,5 @@ theorem capture (g : Grid X Y) (V : Test (X × I) (Y × I) A B)
   obtain ⟨e,⟨u⟩⟩ := Twill.initial g V F H hv hc (pos r h) hm p q hr
   exact Twill.transport e u ht (small r h ha)
 
-#print axioms capture
 end
 end MIPStar.Connes.Phase3Wing.Heddle

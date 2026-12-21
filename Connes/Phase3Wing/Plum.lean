@@ -52,7 +52,4 @@ theorem point_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans commuting)
 
-#print axioms recoverPoint
-#print axioms obstruction
-#print axioms point_of
 end MIPStar.Connes.Phase3Wing.Plum

@@ -62,5 +62,4 @@ theorem advance {initial : Bool} (g : Step.Metered B n (u*t) a b c Z)
       ((Heat.move B.powers n (mid B n Z) Z).trans (add_le_add l le_rfl)) z,
       sq_nonneg ((u:ℝ)*h),sq_nonneg ((u:ℝ)*t),sq_nonneg ((u:ℝ)*(h-t))]
 
-#print axioms advance
 end MIPStar.Connes.Phase3Obstruction.Dune.Wind

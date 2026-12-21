@@ -61,5 +61,4 @@ theorem extensionBound (u : Fin 6 → G) (D : Cost G) {δ K : ℝ}
   simp_rw [hm] at ht
   linarith only [hp, ht]
 
-#print axioms extensionBound
 end MIPStar.Connes.Phase3Obstruction.Scale

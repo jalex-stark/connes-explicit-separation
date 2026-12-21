@@ -77,9 +77,6 @@ theorem Inputs.kept (g : B.Inputs δ) (u : Good B.powers n s) (w : δ ≤ s)
   have k := near_fixed ((hsNorm_le_matrixOpNorm X).trans hx) m l r
   exact k.trans (by linarith only [a])
 
-#print axioms near_fixed
-#print axioms Inputs.kept
-
 end Base
 end
 end MIPStar.Connes.Crown

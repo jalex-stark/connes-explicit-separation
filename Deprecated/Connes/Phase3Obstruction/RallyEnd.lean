@@ -76,6 +76,4 @@ theorem endRally {m : ℕ} (lo : 21 ≤ m) (hi : m ≤ 104) (h : Rally B n P Q r
     unfold Weighted.budget
     linarith only [mul_le_mul_of_nonneg_right hq ha, mul_nonneg (tiny_pos 111).le ha]
 
-#print axioms beginRally
-#print axioms endRally
 end MIPStar.Connes.Phase3Obstruction

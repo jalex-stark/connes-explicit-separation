@@ -10,5 +10,4 @@ namespace MIPStar.Connes.Phase3Small.Knot
 /-- The closed game statement with question minimality. -/
 theorem closed : Duo.Result small 56 56 530 := at_threshold (r:=192) Carry.no
 
-#print axioms closed
 end MIPStar.Connes.Phase3Small.Knot

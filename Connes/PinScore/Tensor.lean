@@ -57,10 +57,4 @@ theorem inactive (i : Fin l) : (decode S hS s).toCo.alice i 2 =
   rw [active_sum] at h
   exact eq_sub_of_add_eq (by rw [add_comm]; exact h)
 
-#print axioms left_id
-#print axioms right_id
-#print axioms active_zero
-#print axioms active_one
-#print axioms active_sum
-#print axioms inactive
 end MIPStar.Connes.PinScore

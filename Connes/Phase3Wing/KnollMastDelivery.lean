@@ -92,7 +92,5 @@ theorem delivery (tests : Tests (w:=w) τ r s u c a) :
     (by simpa only [slim_proj] using m)
   simpa only [Phase3Weft.comm,Phase3Weft.delta,part_code,slim_proj] using k
 
-#print axioms price
-#print axioms delivery
 end
 end MIPStar.Connes.Phase3Wing.Knoll.Mast

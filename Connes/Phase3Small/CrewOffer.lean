@@ -56,6 +56,5 @@ theorem start (ht : size T = 1) :
     have eq := (hr x y a b).trans (Canopy.corr (reduced D F) d valid ht x y a b)
     exact eq.le.trans (direct F D (fine _ _ hxy g) z (good.resolve_left (by simp [g])))
 
-#print axioms start
 end
 end MIPStar.Connes.Phase3Small.Crew

@@ -20,6 +20,5 @@ theorem high : Drives D 1000000 := by
 
 variable {d} {Z : Fin t → Seed m t}
 
-#print axioms high
 end
 end MIPStar.Connes.Phase3Small.Canopy

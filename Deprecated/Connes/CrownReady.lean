@@ -61,9 +61,6 @@ theorem ready (p : 0 < β) (q : β ≤ (2^100 : ℝ)⁻¹) (w : 2^27*δ ≤ β^1
   · unfold heatError
     linarith only [sq_nonneg β]
 
-#print axioms ready_pair
-#print axioms ready
-
 end Base.Inputs
 
 end

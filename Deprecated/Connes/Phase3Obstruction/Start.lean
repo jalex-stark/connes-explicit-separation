@@ -85,6 +85,4 @@ theorem finish {n i p l z : ℕ} {P Q : CMatrix d}
       ((budget_scale (k:=111) (m:=3) ha (by norm_num) ht).trans
         (change_scale hb hd (by decide)))
 
-#print axioms start
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction

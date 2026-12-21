@@ -38,8 +38,5 @@ theorem Gives.balanced {r : ℕ} (f : Gives r) (up : r ≤ 1919) :
 
 theorem no_balanced : ¬ Witness (tiny 568) := gives372.balanced (by decide)
 
-#print axioms gives372
-#print axioms no_balanced
-
 end
 end MIPStar.Connes.Crown

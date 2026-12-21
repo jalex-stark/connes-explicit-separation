@@ -45,9 +45,4 @@ private theorem back :
 theorem honest : Clip.honest Frame.table Pins.plan scheme witness = true :=
   Clip.together 131 front back
 
-#print axioms paired
-#print axioms good
-#print axioms honest
-#print axioms enough
-
 end MIPStar.Connes.BlockWing.Span

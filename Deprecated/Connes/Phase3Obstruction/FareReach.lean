@@ -56,5 +56,4 @@ theorem advance {initial : Bool} (g : Tangent.Metered B n (u*t) a b c Z)
       mul_nonneg (sq_nonneg (u:ℝ)) (sq_nonneg (h-t)),
       mul_nonneg (show 0 ≤ (e:ℝ)*u by positivity) (show 0 ≤ h^2+t^2 by positivity)]
 
-#print axioms advance
 end MIPStar.Connes.Phase3Obstruction.Fare

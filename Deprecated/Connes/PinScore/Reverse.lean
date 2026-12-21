@@ -41,5 +41,4 @@ theorem swapQ_corr : (swapQ Q).corr = reverse Q.corr := by
   rw [h] at k
   exact congrArg Complex.re k
 
-#print axioms swapQ_corr
 end MIPStar.Connes.PinScore

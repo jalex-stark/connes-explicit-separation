@@ -73,7 +73,5 @@ theorem four_sum (B : Six d) (X : CMatrix d) :
     sq_nonneg (disp B.b X - disp B.d1 X),
     sq_nonneg (disp B.c X + disp B.a X - (disp B.b X + disp B.d1 X))]
 
-#print axioms permutes
-#print axioms four_sum
 end Moves
 end MIPStar.Connes.Heat

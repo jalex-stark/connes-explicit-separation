@@ -85,5 +85,4 @@ theorem shift (a b : UnitaryMatrix d) (X : CMatrix d) :
     rfl
   linarith only [t,centered (metric d) f]
 
-#print axioms shift
 end MIPStar.Connes.Phase3Obstruction.Variance

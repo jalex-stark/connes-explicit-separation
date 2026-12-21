@@ -22,5 +22,4 @@ theorem displacement (n : ℕ) (X : CMatrix d) :
     (metric d).flip (heat U n X) X,metric_self,metric_self]
   linarith only [k]
 
-#print axioms displacement
 end MIPStar.Connes.Thermal

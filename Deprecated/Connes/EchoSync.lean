@@ -22,6 +22,5 @@ theorem short_model : SyncScore.Model Short.game.toGame (BinaryScore.bits rfl) :
   exact model Short.honest Pins.valid v.base.nontrivial v.base.involution v.base.central
     (Frame.magic v) (Frame.fits v) _
 
-#print axioms short_model
 end
 end MIPStar.Connes.Echo

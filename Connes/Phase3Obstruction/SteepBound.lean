@@ -88,5 +88,4 @@ theorem heatSquared
     (show cost U X - 42*tiny s^2 ≤ 1 by linarith only [m,sq_nonneg (tiny s)])
   linarith only [total g X hx n,a,e]
 
-#print axioms heatSquared
 end MIPStar.Connes.Phase3Obstruction.Steep

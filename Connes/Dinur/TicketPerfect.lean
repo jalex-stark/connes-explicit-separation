@@ -101,8 +101,5 @@ theorem co_one : spec.game.coValue = 1 := by
   have zero := vanish t x y a b h
   simp only [CoStrategy.corr,play,Equiv.symm_apply_apply,zero,inner_zero_right,Complex.zero_re]
 
-#print axioms play
-#print axioms vanish
-#print axioms co_one
 end
 end MIPStar.Connes.Dinur.Ticket

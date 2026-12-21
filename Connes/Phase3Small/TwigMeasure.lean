@@ -90,7 +90,5 @@ theorem inactive (P : Obs d) (C : U d) (a : I) (e : sign a 0 = false)
   rw [reread,e,if_neg (by decide), ← diagonal,flip2,flip0,e,Bool.not_false]
   simpa only [Matrix.mul_assoc] using q
 
-#print axioms total
-#print axioms inactive
 end
 end MIPStar.Connes.Phase3Small.Twig

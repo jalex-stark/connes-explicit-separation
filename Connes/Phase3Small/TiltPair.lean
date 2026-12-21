@@ -47,6 +47,5 @@ theorem restrict (u v : Site) (i b : I) (j : J) (a : w.p.w.col v = j)
     ← Matrix.mul_assoc _ _ ((cut (s.q v) _).P _)]
   exact Nine.two_blocks l r
 
-#print axioms restrict
 end
 end MIPStar.Connes.Phase3Small.Tilt

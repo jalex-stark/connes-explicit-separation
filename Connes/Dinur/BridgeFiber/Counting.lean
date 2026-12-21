@@ -120,8 +120,4 @@ theorem missed_functional {H : V →ₗ[K] Y} {A : V →ₗ[K] W} (bad : ¬ Full
   obtain ⟨z, hzero, hne⟩ := hn
   exact ⟨z, hne, hzero⟩
 
-#print axioms fiber_lower
-#print axioms scalarRestriction_onto
-#print axioms missed_functional
-
 end MIPStar.Connes.Dinur.BridgeFiber

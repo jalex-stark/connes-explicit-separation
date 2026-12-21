@@ -77,7 +77,5 @@ def face (u : Weft.Trial (game c s) T ε) :
     rw [swap]
     exact u.test x y (selected.mp h) a b e
 
-#print axioms good
-#print axioms compatible
 end
 end MIPStar.Connes.Phase3Gap.Skiff

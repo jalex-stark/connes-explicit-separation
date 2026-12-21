@@ -26,5 +26,4 @@ theorem denial88 : Heat.Denial 88 := by
   exact Twin.impossible ATCutMassFit.providesFour Mass58.provide twinFit h q s j.ready k.ready
     (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass58.test,Mass58.tuned]) le_rfl
 
-#print axioms denial88
 end MIPStar.Connes.Phase3Obstruction

@@ -115,8 +115,4 @@ theorem design_affine [DecidableEq V] (H : V →ₗ[K] Y) (x : V) (C : W →ₗ[
   rw [← hc]
   exact design_of_twoTransitive h (affine_twoTransitive H x C b)
 
-#print axioms affine_twoTransitive
-#print axioms card_mul_prefix
-#print axioms design_affine
-
 end MIPStar.Connes.Dinur.BridgeFiber

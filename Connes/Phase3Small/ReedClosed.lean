@@ -14,5 +14,4 @@ namespace MIPStar.Connes.Phase3Small.Reed
 theorem uniform (x y : Square.J) : small.toGame.w x y = 1 :=
   Code.weight frame sheet enc ReedPayload.board x y
 
-#print axioms uniform
 end MIPStar.Connes.Phase3Small.Reed

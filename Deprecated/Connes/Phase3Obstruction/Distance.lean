@@ -79,5 +79,4 @@ theorem distanceChain (g : Control B δ s) (hn : n = 2^14)
     rw [chain_last,Nat.cast_succ,add_mul,one_mul]
     exact (distanceCycle g hn X _ hx).trans (add_le_add ih le_rfl)
 
-#print axioms distanceChain
 end MIPStar.Connes.Phase3Obstruction

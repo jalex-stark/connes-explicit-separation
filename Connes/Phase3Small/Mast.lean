@@ -26,6 +26,5 @@ theorem part_code (j : J) (b : Bool) : part (asObs p j) j b = p.P b := by
   · simp [bit,e,p.ok.orth false true (by decide)]
   · simp [bit,e,p.ok.idem]
 
-#print axioms part_code
 end
 end MIPStar.Connes.Phase3Small.Mast

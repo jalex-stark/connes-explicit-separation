@@ -111,8 +111,5 @@ theorem second : Bound Z η 596
   convert c using 1
   group
 
-#print axioms second
-#print axioms central_e
-
 end
 end MIPStar.Connes.Phase3Gap.Chord

@@ -73,9 +73,6 @@ theorem act (b : Bool) (r : U k) (Y : Rect d k) :
     R (twist b r) Y = pm b • R r Y := by
   cases b <;> simp [twist,pm,R_neg]
 
-#print axioms mate
-#print axioms row
-#print axioms col
 end Snap
 end
 end MIPStar.Connes.Phase3Small

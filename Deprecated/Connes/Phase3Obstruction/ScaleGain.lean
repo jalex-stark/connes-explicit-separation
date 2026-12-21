@@ -79,5 +79,4 @@ theorem gain (g : Control B δ s) (v₁ : Shift B.shears (tiny s)) (u₁ : Bound
   dsimp only [Y] at q
   linarith only [q,a,u,sq_nonneg (tiny s),mul_nonneg (Nat.cast_nonneg (α:=ℝ) c) (mul_nonneg (Real.sqrt_nonneg (cost B.G X)) (tiny_pos s).le)]
 
-#print axioms gain
 end MIPStar.Connes.Phase3Obstruction.Scale

@@ -19,7 +19,4 @@ theorem rect_one : smaller.coValue = 1 := by
     t.base.central (Twine.Frame.magic t) (Twine.Frame.fits t)
   exact Z.small_perfect paired
 
-#print axioms rect_mass
-#print axioms rect_sizes
-#print axioms rect_one
 end MIPStar.Connes.BlockWing.Span

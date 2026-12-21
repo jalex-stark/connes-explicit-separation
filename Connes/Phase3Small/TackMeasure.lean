@@ -56,7 +56,5 @@ theorem unchanged (V : I → I → Bool)
     · simp only [h _ _ e,if_true]
   · exact double _ _ _ _ _ (h a)
 
-#print axioms corr
-#print axioms unchanged
 end
 end MIPStar.Connes.Phase3Small.Tack

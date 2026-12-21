@@ -87,8 +87,5 @@ theorem tested_magic (c : Board n m) (r v : J) : c.Y v ∈ c.choices (c.X r) := 
   · simp
   · fin_cases v <;> simp
 
-#print axioms Edge.tested
-#print axioms tested_magic
-
 end Board
 end MIPStar.Connes.Square

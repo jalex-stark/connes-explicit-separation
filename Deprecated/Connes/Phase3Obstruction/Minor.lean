@@ -55,5 +55,4 @@ theorem minorOrbit (hx : matrixOpNorm X ≤ 1) (i : Fin 4) :
     have v := m B.t⁻¹ _ u
     linarith only [g.back hx,minorShear g u,g.rotate v,h]
 
-#print axioms minorOrbit
 end MIPStar.Connes.Phase3Obstruction

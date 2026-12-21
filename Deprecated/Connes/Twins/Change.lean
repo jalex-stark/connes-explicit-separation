@@ -46,7 +46,4 @@ theorem edit_transfer [NeZero h] (R : Pruned C m) (X : CMatrix m) (hx : matrixOp
   · linarith only [hf, edit_root R]
   · linarith only [hb, edit_root R]
 
-#print axioms edit_root
-#print axioms edit_transfer
-
 end MIPStar.Connes.Twins

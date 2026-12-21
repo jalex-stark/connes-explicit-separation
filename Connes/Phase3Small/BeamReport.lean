@@ -54,7 +54,5 @@ theorem move_right (v : Slot) :
     exact from_right q hd r f v.1 v.2
   exact (Mask.move_right t r z v.1 v.2).mono (by push_cast; linarith)
 
-#print axioms move_left
-#print axioms move_right
 end
 end MIPStar.Connes.Phase3Small.Beam

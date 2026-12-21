@@ -43,6 +43,4 @@ theorem finite_bound (hs : Ready s) (ha : Active s) {δ : ℝ}
     ((spec s).played.le_qValue _).trans hq
   exact add_le_add_left (mul_le_mul_of_nonneg_left (by linarith only [hq']) (by positivity)) _
 
-#print axioms charge_finite
-#print axioms finite_bound
 end MIPStar.Connes.PinScore

@@ -56,10 +56,5 @@ theorem lower {u v t γ : ℝ} (hu : u ≤ 1) (gain : γ ≤ t)
     (h : t - v ≤ charge (1-u)) : γ - price*(1-u) ≤ v := by
   linarith only [gain,h,chargeBound (sub_nonneg.mpr hu)]
 
-#print axioms localBound
-#print axioms middleBound
-#print axioms chargeBound
-#print axioms lower
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

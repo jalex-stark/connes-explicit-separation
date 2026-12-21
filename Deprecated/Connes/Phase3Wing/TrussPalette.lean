@@ -70,7 +70,5 @@ theorem registers (v : valid s f = true) (a : Charges s f 0) (b : Charges s f 1)
   choose A p u using copies
   exact ⟨⟨by positivity,A,p,u⟩,of_raw _ (Clip.read_raw (ev.mono (by linarith)))⟩
 
-#print axioms mirror
-#print axioms registers
 end
 end MIPStar.Connes.Phase3Wing.Truss

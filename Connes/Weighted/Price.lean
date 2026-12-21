@@ -66,9 +66,5 @@ theorem weighted_conjugate (hx : IsSelfAdjoint X) :
     rw [star_mul, hx.star_eq, star_sub]
   rw [he, Matrix.star_eq_conjTranspose, hsNorm_conjTranspose]
 
-#print axioms price_act
-#print axioms sq_le_price
-#print axioms weighted_conjugate
-
 end
 end MIPStar.Connes.Weighted

@@ -23,7 +23,6 @@ noncomputable section
 namespace Aligned
 variable (s : Aligned p c T δ) (r : p.Centers) {τ : Tier}
 
-#print axioms always
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

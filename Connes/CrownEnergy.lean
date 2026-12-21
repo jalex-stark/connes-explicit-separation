@@ -74,8 +74,6 @@ theorem markov_powers (B : Base d) (X : CMatrix d) :
 
 variable {B : Base d} {δ : ℝ}
 
-#print axioms markov_powers
-
 end Base
 
 end

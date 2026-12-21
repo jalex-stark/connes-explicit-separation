@@ -49,7 +49,5 @@ theorem near_relative (U : Fin h → UnitaryMatrix d) (n : ℕ) (x : UnitaryMatr
     ((metric d).dot Y Q - (metric d).dot Y Y)) ≤ _ at l
   linarith only [l,m]
 
-#print axioms near_relative
-
 end
 end MIPStar.Connes.Crown

@@ -56,7 +56,5 @@ theorem step [NeZero d] (X : CMatrix d) (hs : 0 ≤ s) (hn : n ≤ 2^26)
     ⟨t 5 o.1,t 6 o.2.1,t 7 o.2.2.1,t 8 o.2.2.2⟩
   exact (cost_sup _ _ (B.extend (a.mono j) q)).trans (by unfold r; linarith only [hs,p])
 
-#print axioms step
-
 end
 end MIPStar.Connes.Weighted.Six

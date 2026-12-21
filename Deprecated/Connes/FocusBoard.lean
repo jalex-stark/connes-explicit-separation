@@ -30,6 +30,5 @@ theorem focus_score (hp : Focused c C) (hc : 64/31*C ≤ 2^b)
   exact Energy.from_table c.spec S.corr_isProb ((c.sampled x y).mpr u)
     hw (sub_le_comm.mp h.le) (e x y)
 
-#print axioms focus_score
 end
 end MIPStar.Connes.Square.Board

@@ -297,5 +297,4 @@ theorem second : Charges scheme find 1 := by
   subst b
   exact a40t0
 
-#print axioms second
 end MIPStar.Connes.Phase3Wing.Iris

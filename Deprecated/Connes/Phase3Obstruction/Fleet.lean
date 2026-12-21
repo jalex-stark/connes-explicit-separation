@@ -94,8 +94,5 @@ theorem Fleet.tip (u : Fleet B n k q X) (hq : 0 ≤ q) (hp : 0 ≤ X) (hu : X �
     linarith only [m]
   exact t
 
-#print axioms Fleet.recut
-#print axioms Fleet.begin
-#print axioms Fleet.tip
 end
 end MIPStar.Connes.Phase3Obstruction

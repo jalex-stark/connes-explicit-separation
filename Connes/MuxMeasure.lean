@@ -84,7 +84,6 @@ theorem obs_at (f : α → I) (v : I → ℂ) (a : α) :
     rw [smul_mul_assoc,bunch_mul,if_neg hi.symm,smul_zero]
   · simp
 
-#print axioms bunch_ok
 end Meter
 end
 end MIPStar.Connes.Mux

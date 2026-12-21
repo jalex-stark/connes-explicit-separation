@@ -47,7 +47,5 @@ theorem many (hs : Twins.NormalSmooth W) (A B X U V : I → CMatrix m)
       exact add_le_add (le_max_left ..) (le_max_right ..)
     _ ≤ _ := by rw [← Finset.mul_sum]; linarith only [ht]
 
-#print axioms many
-
 end
 end MIPStar.Connes.Lines

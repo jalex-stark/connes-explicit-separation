@@ -104,5 +104,4 @@ theorem section_proj (b : Four) : H.proj x y (combine C.p C.q b) = b := by
     rfl
 
 end Plane
-#print axioms Plane.exists_of_independent
 end MIPStar.Connes.Dinur.BridgePath

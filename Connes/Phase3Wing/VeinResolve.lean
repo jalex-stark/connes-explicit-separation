@@ -62,6 +62,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ)
   · exact Vein.triple ev n 68 true false endcap.2 rfl (by decide) (by decide)
   · exact Vein.solo g (28,0)
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Vein

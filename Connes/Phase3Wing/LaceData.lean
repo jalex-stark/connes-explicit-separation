@@ -14,8 +14,6 @@ open Twine.Short
 theorem direct : Refine.Direct Twine.Frame.table Twine.Pins.plan (Fin.append scheme extra) guide :=
   ⟨by decide +kernel,by decide +kernel⟩
 theorem early : directPairs 99 guide = true := by decide +kernel
-#print axioms direct
-#print axioms early
 end Short
 
 namespace Line
@@ -23,7 +21,5 @@ open Taper.Line
 theorem direct : Refine.Direct Twine.Frame.table Twine.Pins.plan (Fin.append scheme extra) guide :=
   ⟨by decide +kernel,by decide +kernel⟩
 theorem early : directPairs 98 guide = true := by decide +kernel
-#print axioms direct
-#print axioms early
 end Line
 end MIPStar.Connes.Phase3Wing.Lace

@@ -109,8 +109,5 @@ theorem penalty {v : ℝ → ℝ} {γ c : ℝ}
   · intro y hy
     exact ceilingAt (by linarith only [h,hy.1]) (right y hy) (aboveKnot hy.1.le hy.2.le hc)
 
-#print axioms aboveKnot
-#print axioms penalty
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

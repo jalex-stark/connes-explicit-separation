@@ -62,7 +62,5 @@ theorem gain : cost B.G (Weighted.block B n Z) ≤
   dsimp only [Y] at t
   linarith only [t,a,u,sq_nonneg q,mul_nonneg (Real.sqrt_nonneg (cost B.G Z)) c.pos]
 
-#print axioms shifted
-#print axioms gain
 end Cycle
 end MIPStar.Connes.Hinge

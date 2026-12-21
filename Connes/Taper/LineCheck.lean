@@ -45,10 +45,4 @@ theorem commuting : game.coValue = 1 := by
   exact Clip.perfect honest Pins.valid t.base.nontrivial t.base.involution t.base.central
     (Frame.magic t) (Frame.fits t)
 
-#print axioms count
-#print axioms good
-#print axioms honest
-#print axioms enough
-#print axioms commuting
-
 end MIPStar.Connes.Taper.Line

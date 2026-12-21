@@ -82,7 +82,5 @@ theorem split (x z : UnitaryMatrix d) :
   simp only [Matrix.mul_assoc]
 
 end Frame
-#print axioms Frame.count
-#print axioms Frame.split
 end
 end MIPStar.Connes.Phase3Obstruction.Lens

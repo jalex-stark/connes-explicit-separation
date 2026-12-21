@@ -75,7 +75,4 @@ theorem extract [DecidableEq F] [DecidableEq L] [DecidableEq R]
   rw [← pass_match, ← law]
   exact transfer (grouped H r D) (grouped G s E) μ v hv
 
-#print axioms pass_match
-#print axioms answer_fresh
-#print axioms extract
 end MIPStar.Connes.Dinur.BridgeJoin

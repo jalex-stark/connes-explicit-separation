@@ -71,8 +71,5 @@ theorem shift_y (i j k : F) :
   apply (e.trans t).mono
   linarith only [mul_le_mul_of_nonneg_right (Residue.val_bound k) p.hh,p.dc_digit k]
 
-#print axioms shuffle
-#print axioms backwards
-#print axioms shift_y
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

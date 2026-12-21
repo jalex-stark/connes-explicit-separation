@@ -27,5 +27,4 @@ theorem extract (T : Matrix (Fin d) (Fin k) ℂ)
   obtain ⟨_,h1⟩ := h0.corner
   exact h1.project_six
 
-#print axioms extract
 end MIPStar.Connes.Weighted

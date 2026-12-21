@@ -48,6 +48,5 @@ theorem collect (e : i ≠ j) (a : Micro.Paid F p i 0 7979312) (b : Micro.Paid F
     push_cast
     linarith only [sq_nonneg δ]
 
-#print axioms collect
 end
 end MIPStar.Connes.Phase3Wing.Quanta

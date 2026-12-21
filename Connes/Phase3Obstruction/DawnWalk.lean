@@ -50,6 +50,5 @@ theorem forward (n i j k : F) :
   exact (((complement p.ox n).left _).trans f).mono
     (by linarith only [disp_digit p.dx (-n),p.ox.pos,p.hv])
 
-#print axioms forward
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

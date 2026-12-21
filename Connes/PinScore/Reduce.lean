@@ -50,7 +50,4 @@ theorem reversed : reverse (reduce S).corr = (reduce S).corr := by
   funext x y a b
   exact symmetry _ (synchronized S hs) y x b a
 
-#print axioms reduce
-#print axioms synchronized
-#print axioms reversed
 end MIPStar.Connes.PinScore

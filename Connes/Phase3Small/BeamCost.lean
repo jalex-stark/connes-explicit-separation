@@ -50,7 +50,6 @@ theorem closeCostTotal (p : Peak ρ) (h : energy ρ ≤ 4*δ^2) (hd : 0 ≤ δ) 
   rw [closeCostBill] at v
   nlinarith only [v,hd,sq_nonneg δ]
 
-
 def units (u v : Site) : ℕ :=
   if Wide.lo v.1 v.2 = 0 then
     if u.1 = 0 then if u.2 = 0 then 17 else 33 else 52
@@ -67,6 +66,5 @@ theorem local_cost (p : Peak ρ) (h : energy ρ ≤ 4*δ^2) (hd : 0 ≤ δ) (u v
     simpa only [Nat.cast_ofNat] using closeCostTotal p h hd
   exact Orbit.local_cost p h hd _ _
 
-#print axioms local_cost
 end
 end MIPStar.Connes.Phase3Small.Beam

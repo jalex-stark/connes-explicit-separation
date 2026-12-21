@@ -65,6 +65,5 @@ theorem transfer (p : Chart a b x y δ c t) (hx : matrixOpNorm X ≤ 1) {g h z :
     (z:=z) (by rw [(P_proj m).residual,(Q_proj m).residual]; exact t₁) (charges p hx)
   rwa [s,e,e,e] at u
 
-#print axioms transfer
 end
 end MIPStar.Connes.Phase3Obstruction.Bend

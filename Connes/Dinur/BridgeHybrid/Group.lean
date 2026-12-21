@@ -91,8 +91,4 @@ theorem event_mono (v : ι × κ → ℂ) (P : Projectors A ι) (Q : Projectors 
     · exact pair_nn v (P.pos _) (Q.pos _)
     · exact le_rfl
 
-#print axioms group
-#print axioms event_group
-#print axioms event_mono
-
 end MIPStar.Connes.Dinur.BridgeHybrid

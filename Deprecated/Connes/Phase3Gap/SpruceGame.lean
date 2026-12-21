@@ -24,6 +24,4 @@ theorem at_threshold {i z : â„•} (f : Weft.Forces Single14x8.baseBoard z) (h : Â
 theorem closed : Bundle.Result small 18 11 13 13 424 :=
   at_threshold (i:=167) (z:=12) (Radius.braidBase) Phase3Obstruction.no167
 
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Spruce

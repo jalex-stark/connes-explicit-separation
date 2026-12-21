@@ -40,7 +40,4 @@ theorem normalize_pruned {U : Fin h → UnitaryMatrix d} {C : OverlapCover U n}
   rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
   linarith only [dimension_lower R.partial_isometry R.coverage, Nat.cast_nonneg (α := ℝ) d]
 
-#print axioms normalize
-#print axioms normalize_pruned
-
 end MIPStar.Connes.Twins

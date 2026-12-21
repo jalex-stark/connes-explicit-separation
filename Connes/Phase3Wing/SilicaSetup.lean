@@ -46,9 +46,4 @@ def slice (h : k+m=97) : CGame :=
 def balanced : CGame := slice (k:=48) (m:=49) rfl
 def thin : CGame := PinSide.compile scheme freeColumn
 
-#print axioms ready
-#print axioms active
-#print axioms free
-#print axioms level
-#print axioms factor
 end MIPStar.Connes.Phase3Wing.Silica

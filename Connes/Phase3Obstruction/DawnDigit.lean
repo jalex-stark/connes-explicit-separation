@@ -9,7 +9,6 @@ set_option maxHeartbeats 850000
 set_option maxRecDepth 12000
 variable {d : ℕ} {D : CMatrix d} {x y c u : UnitaryMatrix d} {a b v h o : ℝ}
 
-
 def slide (b v h o : ℝ) (j : F) :=
   (j.val:ℝ)*(19-j.val)*(bend b v h/2+2*step v/19) + 2*j.val*o/19
 
@@ -82,6 +81,5 @@ theorem shift (i j k : F) :
   unfold roll center
   linarith only [p.dc_digit (k-j),disp_digit p.dy j,p.hv]
 
-#print axioms shift
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

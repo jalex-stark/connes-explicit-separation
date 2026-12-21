@@ -41,5 +41,4 @@ theorem Tested.other (h : Tested B X e) (hx : IsSelfAdjoint X) (he : e ≤ s)
   · rw [Base.u, ad_cancel']; exact a1
   · rw [Base.v, ad_cancel]; exact a1
 
-#print axioms Tested.other
 end MIPStar.Connes.Weighted

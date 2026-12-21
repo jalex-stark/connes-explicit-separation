@@ -113,7 +113,4 @@ theorem weighted_cut (T : Matrix (Fin d) (Fin k) ℂ)
   have hs : Real.sqrt (2 : ℝ) ≤ 17/12 := by rw [Real.sqrt_le_iff]; norm_num
   linarith only [hθ, mul_le_mul_of_nonneg_right hle hθ, mul_le_mul_of_nonneg_right hs hθ]
 
-#print axioms low_cut
-#print axioms weighted_cut
-
 end MIPStar.Connes.Cut

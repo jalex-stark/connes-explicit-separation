@@ -52,8 +52,6 @@ theorem ray_cycle (x : Fin n) (i : I) (f : Bool) :
 
 variable {s}
 
-#print axioms ray_chain
-
 section
 variable {n m d k : ℕ} {ε a η : ℝ} {T : Rect d k} {c : Board n m}
   {x : Fin n} {y w : Fin m} {i j l r : I} {f : Bool} {V : U d}

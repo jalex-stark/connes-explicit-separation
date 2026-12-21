@@ -40,7 +40,5 @@ theorem enough (t : ℕ) (h : 0 ≤ δ) :
   unfold tolerance
   linarith only [z,le,h]
 
-#print axioms release
-#print axioms enough
 end
 end MIPStar.Connes.Phase3Wing

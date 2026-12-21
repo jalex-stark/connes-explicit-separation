@@ -12,7 +12,6 @@ theorem beam_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore D layout Beam.quill QuillPayload.valid ht)
     read (by linarith only [hc]) hb h wins
 
-#print axioms beam_of
 end Quill
 
 namespace Lark
@@ -26,6 +25,5 @@ theorem beam_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore D layout Beam.lark LarkPayload.valid ht)
     read (by linarith only [hc]) hb h wins
 
-#print axioms beam_of
 end Lark
 end MIPStar.Connes.Phase3Small

@@ -33,6 +33,5 @@ structure Result (a : CGame) (b : ℕ) : Prop where
   q : a.qValue ≤ 1 - tiny b
   strict : a.qValue < 1
 
-#print axioms restrict
 end
 end MIPStar.Connes.Phase3Gap.Five

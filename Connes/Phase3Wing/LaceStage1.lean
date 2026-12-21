@@ -219,5 +219,4 @@ theorem base16 {d k : ℕ} {T : Rect d k} {Q : Clip.Bits 61 k} {δ : ℝ}
     (Micro.raise (t:=5436704) d16x3 (by decide))
   exact a16t0.mono (by push_cast; linarith only)
 
-#print axioms base16
 end MIPStar.Connes.Phase3Wing.Lace.Line

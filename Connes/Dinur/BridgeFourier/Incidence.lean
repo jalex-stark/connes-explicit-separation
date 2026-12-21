@@ -120,6 +120,4 @@ theorem incidence [Fintype Y] [Fintype W] [Fintype (Onto K Y W)] [Nonempty (Onto
   linarith
 end Onto
 
-#print axioms Onto.transitive
-#print axioms Onto.incidence
 end MIPStar.Connes.Dinur.BridgeFourier

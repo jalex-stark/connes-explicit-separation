@@ -54,6 +54,4 @@ theorem reveals (g : paired s = true) (e : exposed s f = true)
     · exact (Rule.fails _ _ _ (extra_mem s x 0 t.1) (i := a) (j := b) v).2
     · exact (Rule.fails _ _ _ (extra_mem s x 1 t.2) (i := a) (j := b) v).2
 
-#print axioms reveals
-
 end MIPStar.Connes.Pack

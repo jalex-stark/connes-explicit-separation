@@ -79,6 +79,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ)
   · exact Iris.triple ev n 76 true true k36.2 rfl (by decide) (by decide)
   · exact Iris.triple ev n 89 false false k45.1 rfl (by decide) (by decide)
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Iris

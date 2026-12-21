@@ -89,6 +89,5 @@ theorem both :
   convert u using 1
   group
 
-#print axioms both
 end
 end MIPStar.Connes.Phase3Gap.Cyclic

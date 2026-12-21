@@ -100,6 +100,5 @@ theorem Pool.detect (F : Pool E) (e : IsStarProjection E) (d : 0 ≤ D) (h : D �
   change Fintype.card F.Ω * hsNorm Y^2 ≤ _
   linarith only [l,t]
 
-#print axioms Pool.detect
 end
 end MIPStar.Connes.Reset

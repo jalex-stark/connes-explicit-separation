@@ -72,7 +72,5 @@ theorem form_pos (n : ℕ) (X : CMatrix m) : 0 ≤ (metric m).dot X (X - heat W 
   (mul_nonneg (Nat.cast_nonneg _) (matrixCoordinateEnergy_nonneg _ _)).trans
     (form_bounds W n X).1
 
-#print axioms form_bounds
-
 end
 end MIPStar.Connes.Lines

@@ -58,6 +58,5 @@ theorem special (tests : Tests (w:=w) τ r s u c a) (format : Format u c a)
     rw [part_code,Matrix.mul_assoc T]
     exact q
 
-#print axioms special
 end
 end MIPStar.Connes.Phase3Wing.Knoll.Mast

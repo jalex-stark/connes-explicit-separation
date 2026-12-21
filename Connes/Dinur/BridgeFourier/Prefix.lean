@@ -55,6 +55,4 @@ def rawSplit [CharP K 2] (x : X) [Fintype (V →ₗ[K] Z x)] (i : V) :
     change (∑ v, P.raw x i (A,v) * f ((P.C x).comp A)) = fair _ A * f ((P.C x).comp A)
     rw [← sum_mul, raw_matrix]
 
-#print axioms raw_matrix
-#print axioms rawSplit
 end MIPStar.Connes.Dinur.BridgeFourier

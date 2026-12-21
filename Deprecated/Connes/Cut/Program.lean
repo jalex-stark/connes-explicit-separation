@@ -69,10 +69,4 @@ theorem program_of_intertwining (T : Matrix (Fin d) (Fin k) ℂ)
   exact ⟨n, hn, U, fun i => (hp i).mono
     (mul_le_mul_of_nonneg_right (by norm_num) (Real.sqrt_nonneg _))⟩
 
-#print axioms common_corner_nonneg
-#print axioms common_corner
-#print axioms program_of_intertwining_sharp
-#print axioms program_of_intertwining_64
-#print axioms program_of_intertwining
-
 end MIPStar.Connes.Cut

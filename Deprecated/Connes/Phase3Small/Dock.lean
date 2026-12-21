@@ -44,6 +44,5 @@ theorem combine (b' : Bool) (a0 : IsStarProjection B)
   simp only [Matrix.mul_assoc] at e
   exact e.mono (by ring_nf; exact le_rfl)
 
-#print axioms combine
 end
 end MIPStar.Connes.Phase3Small.Dock

@@ -89,6 +89,5 @@ theorem site (t : Route r p) (x j : J) (a b : I) (h : sign a j = colsign b j x) 
   rw [if_neg y]
   exact back
 
-#print axioms site
 end
 end MIPStar.Connes.Phase3Wing.Ray

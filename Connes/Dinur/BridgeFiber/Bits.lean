@@ -78,6 +78,4 @@ variable (hK : Fintype.card K = 2 ^ D.q)
 
 end Widths
 
-#print axioms fiber_lower_bits
-
 end MIPStar.Connes.Dinur.BridgeFiber

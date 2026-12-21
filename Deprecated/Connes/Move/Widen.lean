@@ -74,7 +74,5 @@ theorem Recovered.prepare [NeZero d] [NeZero m] [NeZero h]
     rw [matrixTraceReal_sub,trace_one] at hc
     linarith only [trace_pad d,ht.1,hc]
 
-#print axioms Recovered.prepare
-
 end
 end MIPStar.Connes.Move

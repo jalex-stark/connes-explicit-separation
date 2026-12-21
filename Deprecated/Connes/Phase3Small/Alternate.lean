@@ -15,8 +15,6 @@ theorem shifted_of {r b : ℕ} (f : Weft.Forces QuillPayload.board b)
 theorem shifted : Duo.Result small 50 50 526 :=
   pose (shifted_of (r:=192) (b:=34) QuillPayload.forces Carry.no) (by decide)
 
-#print axioms shifted_of
-#print axioms shifted
 end Quill
 
 namespace Lark
@@ -29,8 +27,6 @@ theorem shifted_of {r b : ℕ} (f : Weft.Forces LarkPayload.board b)
 theorem shifted : Duo.Result small 50 51 526 :=
   pose (shifted_of (r:=192) (b:=34) LarkPayload.forces Carry.no) (by decide)
 
-#print axioms shifted_of
-#print axioms shifted
 end Lark
 
 end MIPStar.Connes.Phase3Small

@@ -24,6 +24,4 @@ theorem partition_pos [NeZero m] {v : Fin h → UnitaryMatrix m} {c : ℝ}
   rw [sum_of_isEmpty] at ht
   exact zero_ne_one ht
 
-#print axioms partition_pos
-
 end MIPStar.Connes.Stack

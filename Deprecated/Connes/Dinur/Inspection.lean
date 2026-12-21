@@ -60,9 +60,4 @@ theorem doubling {s P C Δ : ℝ} (hs : s ≤ P) (hΔ : 0 < Δ)
   nlinarith only [r,hp,hΔ,hc,mul_nonneg (sub_nonneg.mpr hc)
     (show 0 ≤ 1-s by nlinarith only [r,hp,hΔ])]
 
-#print axioms binary_lengths
-#print axioms mixed_lengths
-#print axioms segment
-#print axioms cap
-#print axioms doubling
 end MIPStar.Connes.Dinur.Inspection

@@ -90,6 +90,5 @@ theorem netRate (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (hi : i ≤ k) (n : 
   unfold netNode Central.Exchange.shearRate rateLamp rateTip
   ring
 
-#print axioms netRate
 end
 end MIPStar.Connes.Phase3Obstruction.Brisk

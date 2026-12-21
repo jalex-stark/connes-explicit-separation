@@ -51,6 +51,4 @@ theorem attainable (hr : Ready s) (he : Free s e)
   rw [k]
   simp [List.map_const',mul_comm]
 
-#print axioms co_bound
-#print axioms attainable
 end MIPStar.Connes.PinBalance

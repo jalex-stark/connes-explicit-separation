@@ -76,9 +76,6 @@ theorem Inputs.averaged (g : B.Inputs δ) (hx : matrixOpNorm X ≤ 1)
   · rw [u, ad_cancel']; exact a1
   · rw [v, ad_cancel]; exact a1
 
-#print axioms Inputs.averaged
-#print axioms rotate_dist
-
 end Base
 end
 end MIPStar.Connes.Crown

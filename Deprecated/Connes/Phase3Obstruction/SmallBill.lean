@@ -36,6 +36,4 @@ theorem probeBudget (hi : i ≤ k) (B : Base d) (D : CMatrix d) (j : Fin 4) (t :
   change pot D X ≤ _ at u
   linarith only [u,a,b]
 
-#print axioms probeBudget
-#print axioms billSmall
 end MIPStar.Connes.Phase3Obstruction.Central

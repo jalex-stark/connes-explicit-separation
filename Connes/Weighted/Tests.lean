@@ -95,7 +95,5 @@ theorem tested_iff {B : Base d} {X : CMatrix d} {e : ℝ} :
       fun i => h (.inr (.inr (.inl i))), fun i => h (.inr (.inr (.inr (.inl i)))),
       fun i => h (.inr (.inr (.inr (.inr i))))⟩
 
-#print axioms tested_iff
-
 end
 end MIPStar.Connes.Weighted

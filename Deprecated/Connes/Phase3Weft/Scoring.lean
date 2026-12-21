@@ -57,7 +57,5 @@ theorem moved_score (force : Forces u b) (hw : u.samples.length ≤ 2^w)
   exact mul_le_mul (by exact_mod_cast hw) (sub_le_comm.mp h.le)
     (sub_nonneg.mpr ((spec u).played.winProb_le_one S.corr_isProb)) (by positivity)
 
-#print axioms original_score
-#print axioms moved_score
 end
 end MIPStar.Connes.Phase3Weft

@@ -55,5 +55,4 @@ theorem finish {m : ℕ} (lo : 21 ≤ m) (h : State B n P Q r 0 e q l) (hp : 0 <
     unfold Weighted.budget
     linarith only [mul_le_mul_of_nonneg_right hq ha]
 
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction.Closing

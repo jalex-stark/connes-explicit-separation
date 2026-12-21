@@ -367,7 +367,5 @@ theorem small : Inputs (Crest.Bound s.Z ε) (letters s) (-1) := by
   · exact walk28 s
   · exact walk29 s
 
-#print axioms small
-
 end
 end MIPStar.Connes.Phase3Gap.LaneSaber

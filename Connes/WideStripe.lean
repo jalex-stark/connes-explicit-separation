@@ -66,7 +66,5 @@ theorem band_sum (q : Obs k) (b : I) :
     cases z : sign a 1 <;> cases y : sign b 1 <;> simp [e,z,y,pm,bit] at c ⊢
   · simp [e,bit]
 
-#print axioms pair_band
-#print axioms band_sum
 end
 end MIPStar.Connes.Wide

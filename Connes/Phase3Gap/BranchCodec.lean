@@ -96,6 +96,4 @@ theorem weak_perfect (ok : Compatible c R S) [NeZero q] [NeZero r] [NeZero a] [N
     change R.corr _ _ _ _ = 0 at z
     rw [z,zero_mul]
 
-#print axioms weak_faithful
-#print axioms weak_perfect
 end MIPStar.Connes.Phase3Gap.Bundle

@@ -55,8 +55,4 @@ def checkQ (y : Fin m) (p : K) : A n m := (.inr y,p)
 def individual (y : Fin m) (b : I) : B m := .inl (y,b)
 def selector (j : J) : B m := .inr j
 
-#print axioms box_onto
-#print axioms idxA
-#print axioms idxB
-
 end MIPStar.Connes.Trit

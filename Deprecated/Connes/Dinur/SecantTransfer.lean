@@ -30,7 +30,5 @@ theorem bits :
     2*(2060303+1268503) = (6657612:ℕ) ∧
     2*((2060303+7)/8 + (1268503+7)/8) = (832202:ℕ) := by decide +kernel
 
-#print axioms from_trials
-#print axioms bits
 end
 end MIPStar.Connes.Dinur.SecantRun

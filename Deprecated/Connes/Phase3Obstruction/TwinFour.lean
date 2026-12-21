@@ -27,5 +27,4 @@ theorem rigid91 : Rigidity (tiny 91) := by
     (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass61.test,Mass61.tuned])
     (tiny_anti (by decide))
 
-#print axioms rigid91
 end MIPStar.Connes.Phase3Obstruction

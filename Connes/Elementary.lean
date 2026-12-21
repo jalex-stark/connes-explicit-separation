@@ -87,6 +87,4 @@ theorem root (o : Oriented a b c) (f g : A →+ A) :
   intro x
   cases o <;> simp [E_apply, row] <;> abel
 
-#print axioms root
-
 end MIPStar.ConnesModel

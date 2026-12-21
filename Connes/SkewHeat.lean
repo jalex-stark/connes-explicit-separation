@@ -22,5 +22,4 @@ theorem six_pair {B : Six d} (g : B.Strong δ) (up : r ≤ 77) (hd : δ ≤ tiny
     exact SixGap.averaged g hx ht hu hv
   exact Bound.both ctrl
 
-#print axioms six_pair
 end MIPStar.Connes.Skew

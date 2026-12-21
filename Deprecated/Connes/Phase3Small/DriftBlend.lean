@@ -69,7 +69,5 @@ theorem price (x : Fin l ⊕ Fin t) (y : Fin m) (v : y ∈ c.choices (u.source x
       change (Z^2+Z^2)/2 = Z^2
       ring
 
-#print axioms moved
-#print axioms price
 end
 end MIPStar.Connes.Phase3Small.Drift

@@ -25,5 +25,4 @@ def Model : Prop :=
     (∀ x i j, i ≠ j → S.corr (event x i) (event x j) true true = 0) ∧
     ∀ x, ∑ i, S.corr (event x i) (event x i) true true = 1
 
-#print axioms Model
 end MIPStar.Connes.SyncScore

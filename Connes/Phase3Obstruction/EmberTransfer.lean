@@ -37,7 +37,5 @@ theorem transfer (e₀ : Edge c x y p) (hy : Near δ (y^19) 1) (hx : matrixOpNor
     (by rw [(P_proj k).residual,(Q_proj k).residual]; exact t) (left e₀ hx) (right c hy hx)
   rwa [m,e,e,e] at t'
 
-#print axioms transfer
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

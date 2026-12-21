@@ -91,9 +91,5 @@ theorem rigid_generic {n : ℕ} (hn : 100 ≤ n) (tr : Transfer (tiny n)) :
   rw [tiny_pow]
   exact tiny_mul le_rfl
 
-#print axioms Base.Inputs.close
-#print axioms rigid_fixed
-#print axioms rigid_generic
-
 end
 end MIPStar.Connes.Crown

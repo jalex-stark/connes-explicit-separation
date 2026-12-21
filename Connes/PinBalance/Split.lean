@@ -81,6 +81,4 @@ theorem supported : Support (verifier s e (side σ)) (inclL σ) (inclR σ) := by
     rw [ht] at p
     exact p
 
-#print axioms standard
-#print axioms supported
 end MIPStar.Connes.PinBalance

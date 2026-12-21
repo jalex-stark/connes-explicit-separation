@@ -85,5 +85,4 @@ theorem orbit (g : Moves B δ) (p : Bridges B δ) (hx : matrixOpNorm X ≤ 1)
     have b := shear g u hd (by linarith only [g.back hx,hs,hd,hq]) a he
     linarith only [g.rotate v,b,hd,hq]
 
-#print axioms orbit
 end MIPStar.Connes.Phase3Obstruction.Bend

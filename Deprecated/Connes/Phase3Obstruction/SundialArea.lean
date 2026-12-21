@@ -49,8 +49,6 @@ theorem coarea (U : Fin h → UnitaryMatrix d) (hp : IsStarProjection P) (hx : 0
      min_le_right _ _⟩) (by norm_num)).trans
   linarith only [hd,hr.2,mul_le_mul_of_nonneg_left hs hr.1]
 
-
-
 open Ray (focus)
 
 theorem cut {z q : ℝ} (hp : IsStarProjection P) (hx : 0 ≤ X)
@@ -79,5 +77,4 @@ theorem cut {z q : ℝ} (hp : IsStarProjection P) (hx : 0 ≤ X)
   norm_num [area]
   linarith only [mul_nonneg hz hs₀,mul_nonneg hq hs₀]
 
-#print axioms cut
 end MIPStar.Connes.Phase3Obstruction.Sundial

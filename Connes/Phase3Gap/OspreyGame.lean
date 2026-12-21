@@ -32,7 +32,4 @@ theorem paper_at {r b : ℕ} {C : ℝ}
     (a₀:=74000) (a:=53280) (C:=C) (b:=b) (r:=r)
     offer (by norm_num) _ _ read hc small hb
 
-#print axioms accepted
-#print axioms offer
-#print axioms paper_at
 end MIPStar.Connes.Phase3Gap.Osprey

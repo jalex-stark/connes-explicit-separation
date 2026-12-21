@@ -342,6 +342,5 @@ theorem starts_bounds (g : Registers T Q δ) (h : Verified g (cut scheme find 0)
   · exact a37t1.mono (by simp (config := {decide := true}) [upper]; linarith only [g.nonneg])
   · exact a18t1.mono (by simp (config := {decide := true}) [upper]; linarith only [g.nonneg])
 
-#print axioms starts_bounds
 end
 end MIPStar.Connes.Phase3Wing.Foil

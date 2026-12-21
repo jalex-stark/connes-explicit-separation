@@ -133,6 +133,5 @@ theorem Errors.preimage (s : Errors m (g.check V) P Q T δ)
 
 open Crown
 
-#print axioms Links.snap
 end
 end MIPStar.Connes.Phase3Gap

@@ -27,6 +27,4 @@ variable [DecidableEq V]
 
 end Plan
 
-#print axioms Plan.raw_hit
-
 end MIPStar.Connes.Dinur.BridgeFiber

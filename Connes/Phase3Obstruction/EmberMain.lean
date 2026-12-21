@@ -58,8 +58,5 @@ theorem main₁ (δ : ℝ) : all (fees δ 1) ≤ 260100*δ^2 := by
   unfold Dawn.Slide.charge Dawn.Slide.mean Dawn.Slide.bend Dawn.Slide.step Dawn.Slide.toll Atlas.first Atlas.second
   linarith only [sq_nonneg δ]
 
-#print axioms arcBound
-#print axioms main₁
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

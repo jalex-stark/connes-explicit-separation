@@ -21,5 +21,4 @@ theorem failure (L : List (Entry n m a)) (x : Fin n) (y : Fin m) (u : Fin a) (v 
   intro h
   exact Bool.false_ne_true (t.symm.trans (((sheet L).win x y u v).mpr ⟨d,h⟩))
 
-#print axioms failure
 end MIPStar.Connes.Echo

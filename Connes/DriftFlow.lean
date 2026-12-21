@@ -95,9 +95,5 @@ theorem reverse :
 
 end Flow
 
-#print axioms retained
-#print axioms Flow.gradient
-#print axioms Flow.reverse
-
 end
 end MIPStar.ConnesDrift

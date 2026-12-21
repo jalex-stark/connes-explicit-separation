@@ -34,5 +34,4 @@ theorem angle (p : Residue.Close δ (2*δ) x y) (hx : matrixOpNorm X ≤ 1)
   · exact estimate (commuting w g u v) hx (flatCosts.1.trans (by norm_num))
       (flatCosts.2.trans (by norm_num)) s q
 
-#print axioms angle
 end MIPStar.Connes.Phase3Obstruction.Variance

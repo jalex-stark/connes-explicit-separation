@@ -60,8 +60,5 @@ theorem «convert» (S : QStrategy A B (Fin 4) (Fin 4) ι κ) :
 /-- The interface in Statement.lean. -/
 theorem rectangular : Statement := @«convert»
 
-#print axioms «convert»
-#print axioms rectangular
-
 end
 end MIPStar.Connes.Dilate

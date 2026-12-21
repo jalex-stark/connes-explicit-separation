@@ -39,6 +39,4 @@ theorem normalize (hr : r.Valid) [NeZero m] {W : Fin h → UnitaryMatrix m}
     linarith only [ht,mul_le_mul_of_nonneg_left hr.output hp.le,
       mul_le_mul_of_nonneg_right hd hr.outnonneg]
 
-#print axioms normalize
-
 end MIPStar.Connes.Terminal

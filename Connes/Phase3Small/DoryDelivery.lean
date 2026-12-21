@@ -15,6 +15,5 @@ theorem deliver {ε : ℝ} (h0 : Batch first ε) :
   rw [show 8*(↑(3266:ℕ)*ε) = 26128*ε by push_cast; ring] at h1
   exact finish h1
 
-#print axioms deliver
 end
 end MIPStar.Connes.Phase3Small.Dory

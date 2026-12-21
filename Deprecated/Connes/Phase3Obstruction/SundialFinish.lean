@@ -47,5 +47,4 @@ theorem finish {m : ℕ} (lo : 21 ≤ m) (hp : 0 < hsNorm P)
       (change_scale (i:=21) hb hd (by decide))
   · exact hT.mono (mul_le_mul_of_nonneg_left bound (by norm_num))
 
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction.Sundial

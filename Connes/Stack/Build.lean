@@ -108,6 +108,4 @@ theorem build (U : Fin h → UnitaryMatrix d) {Q : Fin n → CMatrix d}
     (hQ : ∀ i, IsStarProjection (Q i)) : ∃ m : ℕ, Nonempty (Column U Q m) :=
   ⟨_, build_with U hQ (Fintype.equivFin _).symm⟩
 
-#print axioms build
-
 end MIPStar.Connes.Stack

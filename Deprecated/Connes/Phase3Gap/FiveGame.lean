@@ -23,6 +23,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Witness (tiny r)) : Result small (2*r+193
 
 theorem closed : Result small 577 := at_threshold (r:=192) Carry.no
 
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Five

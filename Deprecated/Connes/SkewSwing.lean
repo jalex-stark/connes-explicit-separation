@@ -13,5 +13,4 @@ theorem base44 : BasePair (tiny 109) (tiny 65) := by
   intro d hd B h
   exact base_pair h (by decide) le_rfl
 
-#print axioms base44
 end MIPStar.Connes.Skew

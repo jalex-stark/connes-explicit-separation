@@ -53,10 +53,4 @@ theorem smallerRight_of (h : ¬ Witness (tiny r)) :
     (moved_score (u:=Saber.Balance.board) (w:=8) (saberRows Saber.Balance.valid)
       (by rw [right_count]; decide) h)
 
-#print axioms fold_of
-#print axioms braid_of
-#print axioms saber_of
-#print axioms equal_of
-#print axioms smallerLeft_of
-#print axioms smallerRight_of
 end MIPStar.Connes.Phase3Weft

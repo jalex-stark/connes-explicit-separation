@@ -38,5 +38,4 @@ theorem powers (h : Orders B q X) (hp : 0 ≤ X) (hu : X ≤ 1) (j : Option (Fin
   linarith only [t,show 0 ≤ ∑ i, disp (B.H i) Y ^ 2 from sum_nonneg fun _ _ => sq_nonneg _,
     sq_nonneg q]
 
-#print axioms powers
 end MIPStar.Connes.Phase3Obstruction.Fare

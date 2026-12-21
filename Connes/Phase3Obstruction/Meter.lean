@@ -64,6 +64,5 @@ omit [NeZero d] in
 theorem spotPos (B : Base d) (hp : 0 ≤ X) (j i) : 0 ≤ spot B j i X :=
   price_nonneg _ _ hp
 
-#print axioms Orders.powers
 end
 end MIPStar.Connes.Phase3Obstruction

@@ -51,7 +51,4 @@ theorem signed (j : G) :
   · rintro ⟨s,t,y,h,e⟩
     exact ⟨_,_,t,y,separate h,e⟩
 
-#print axioms separate
-#print axioms signed
-
 end MIPStar.ConnesCrown

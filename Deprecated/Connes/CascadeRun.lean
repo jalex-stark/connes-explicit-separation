@@ -33,5 +33,4 @@ theorem Follows.travel (h : Follows G q Z n) (hq : 0 ≤ q) :
     linarith only [a,triangle (Z 0) (Z n) (Z (n+1)),t.distance,t.linear hq,
       Real.sqrt_nonneg (cost G (Z n))]
 
-#print axioms Follows.travel
 end MIPStar.Connes.Cascade

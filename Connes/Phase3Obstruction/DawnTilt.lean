@@ -41,5 +41,4 @@ theorem grids (b : Form E) (f : Array19 E) :
   rw [r,u,s,v] at i
   exact i
 
-#print axioms grids
 end MIPStar.Connes.Phase3Obstruction.Dawn

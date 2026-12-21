@@ -27,8 +27,5 @@ theorem no_witness_dyadic {m : ℕ} (g : Rigidity (tiny m)) :
   exact (mul_le_mul_of_nonneg_right (by norm_num : (1152:ℝ) ≤ 2^11)
     (tiny_pos _).le).trans (tiny_mul le_rfl)
 
-#print axioms no_witness
-#print axioms no_witness_dyadic
-
 end
 end MIPStar.Connes.Crown

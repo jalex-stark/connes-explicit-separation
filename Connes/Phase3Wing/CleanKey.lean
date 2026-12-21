@@ -70,7 +70,5 @@ theorem slot (g : Registers T Q δ) {a b c : Pin w} (t : AtVec T η (g.u a * g.u
     (active_product (g.left_proj a) (Clip.proj Q c) (g.agree c) (g.agree a)) |>.mono
       (by linarith)
 
-#print axioms build
-#print axioms slot
 end
 end MIPStar.Connes.Phase3Wing.Refine

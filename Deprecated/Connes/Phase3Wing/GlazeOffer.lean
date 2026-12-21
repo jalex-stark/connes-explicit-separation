@@ -35,6 +35,5 @@ theorem close [NeZero N] [NeZero M] {e : Relay.Code N M} {z : w.p.Centers} {h : 
   Phase3Gap.Point.code (w:=w) (s:=s) (e:=e) (o:=u.board c)
     (offer sup layout paid valid) read (by linarith only [hc]) hb no win
 
-#print axioms close
 end
 end MIPStar.Connes.Phase3Wing.Glaze

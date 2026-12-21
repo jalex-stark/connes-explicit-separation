@@ -55,5 +55,4 @@ theorem rapid {g ρ : ℝ} (hg : 0 < g) (hp : 0 ≤ ρ) (hu : ρ ≤ 1)
       rw [min_eq_right (by omega : m ≤ n+1),Nat.succ_sub hge,Nat.cast_succ]
       linarith only [a,step,t,mul_le_mul_of_nonneg_left t (Nat.cast_nonneg (α:=ℝ) (n-m))]
 
-#print axioms rapid
 end MIPStar.Connes.Phase3Obstruction.Brisk

@@ -123,5 +123,4 @@ theorem endpointsTight (p : Site) :
     linarith only [h.pos,mul_le_mul_of_nonneg_right hu (by
       linarith only [h.pos] : 0 ≤ 11500*ε)])
 
-#print axioms endpointsTight
 end MIPStar.Connes.Phase3Obstruction.Central

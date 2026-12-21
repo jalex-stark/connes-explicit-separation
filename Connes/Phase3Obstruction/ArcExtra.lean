@@ -58,7 +58,5 @@ theorem delta (a : ℝ) (n k : ℕ) (ε s x y : ℝ) (p : Prices) (β : ℝ) :
   simp only [fullRate,baseRate,extra,rateTip,lampRate,pairRate,plainRate,shearRate,load,Nat.cast_add,Nat.cast_zero,Nat.cast_one]
   ring
 
-#print axioms extraRate
-#print axioms delta
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

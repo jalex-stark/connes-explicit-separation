@@ -81,9 +81,4 @@ theorem plan_coeff [Fintype (D.Index K →ₗ[K] D.Word K)] (x : X) :
 
 end Widths
 
-#print axioms Plan.ofBits
-#print axioms Widths.plan
-#print axioms Widths.plan_g
-#print axioms Widths.plan_coeff
-
 end MIPStar.Connes.Dinur.BridgeFiber

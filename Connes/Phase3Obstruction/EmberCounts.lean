@@ -77,5 +77,4 @@ theorem counts :
     weight 0 = 53628377224 ∧ weight 1 = 62750152872 ∧ weight 2 = 72615167496 ∧ weight 3 = 55900394592 ∧ weight 4 = 57781944952 ∧ weight 5 = 64289999216 := by
   exact countsFor weight together
 
-#print axioms counts
 end MIPStar.Connes.Phase3Obstruction.Ember

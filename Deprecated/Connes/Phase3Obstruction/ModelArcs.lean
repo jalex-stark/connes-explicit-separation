@@ -38,6 +38,5 @@ theorem arcBounds (p : Section D ε x y) (n i j k : F) :
     a.mono (by linarith only [p.pos,disp_digit p.dx n]),
     b.mono (by linarith only [p.pos,disp_digit p.dy n])⟩
 
-#print axioms arcBounds
 end
 end MIPStar.Connes.Phase3Obstruction.Model

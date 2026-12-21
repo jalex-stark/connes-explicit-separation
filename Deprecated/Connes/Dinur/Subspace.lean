@@ -110,10 +110,5 @@ theorem balanced {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E
   simp_rw [h]
   simp [sum_add_distrib]
 
-#print axioms supportCS
-#print axioms energy
-#print axioms contract
-#print axioms missed
-#print axioms balanced
 end
 end MIPStar.Connes.Dinur.Subspace

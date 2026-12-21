@@ -85,8 +85,6 @@ theorem source (e : Clip.honest c p s o = true) (g : Wire.valid c p = true)
       simp only [M,Clip.pull,exactPlay,t₀,potential,Trit.scale,view,k]
       exact shadow h2 hc u h _ _ _ _ v₀
 
-#print axioms source
-
 end
 end
 end MIPStar.Connes.Pack

@@ -43,5 +43,4 @@ theorem direct : Early scheme early := by
   apply a ((scheme i).key.1,(scheme j).key.1)
   simpa using m
 
-#print axioms direct
 end MIPStar.Connes.Phase3Wing

@@ -17,7 +17,5 @@ theorem Base.Inputs.weak [NeZero d] {δ : ℝ} {B : Base d}
   rw [← cost_egy]
   exact u.power_gap hs X hx
 
-#print axioms Base.Inputs.weak
-
 end
 end MIPStar.Connes.Crown

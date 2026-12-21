@@ -38,5 +38,4 @@ theorem bilateral_unit (hv1 : v < 1) (x : ι × κ → ℂ) (hx : BridgeJoin.sq 
   convert h using 4
   ring
 
-#print axioms bilateral_unit
 end MIPStar.Connes.Dinur.BridgeWalsh.Cell

@@ -62,7 +62,4 @@ theorem energy_blocks (U : Fin h → UnitaryMatrix d) (X : Full n d) :
 
 variable {U : Fin h → UnitaryMatrix d} {C : OverlapCover U n}
 
-#print axioms norm_blocks
-#print axioms energy_blocks
-
 end MIPStar.Connes.Twins

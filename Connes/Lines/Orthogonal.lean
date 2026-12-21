@@ -32,7 +32,5 @@ theorem orthogonal_le (A X Y : I → CMatrix m) (ha : ∀ i, IsStarProjection (A
     matrixOrthogonalRectangles_sum_hsNorm_sq _ _ ha ho hy]
   exact sum_le_sum fun i _ => pow_le_pow_left₀ (hsNorm_nonneg _) (hl i) 2
 
-#print axioms orthogonal_le
-
 end
 end MIPStar.Connes.Lines

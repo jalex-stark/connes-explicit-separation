@@ -72,8 +72,4 @@ theorem root_eq (X : Fin 27 → G) : reduce X 17 = X 1 * (X 0 ^ 6)⁻¹ := by
   change X 1*(X 0)⁻¹*(X 0)⁻¹*(X 0)⁻¹*(X 0)⁻¹*(X 0)⁻¹*(X 0)⁻¹ = _
   simp only [pow_succ,pow_zero,one_mul,mul_inv_rev,mul_assoc]
 
-#print axioms cube
-#print axioms next
-#print axioms across
-
 end MIPStar.Connes.Crest

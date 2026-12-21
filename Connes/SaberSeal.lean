@@ -23,6 +23,4 @@ theorem forces_of_reading {n m l t : ℕ} {s : Layout n l t} {c : Board n m}
   apply BlockBias.read_at q p h w
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms canRead
-#print axioms forces_of_reading
 end MIPStar.Connes.Saber

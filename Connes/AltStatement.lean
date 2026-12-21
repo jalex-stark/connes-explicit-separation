@@ -66,7 +66,5 @@ def Internality : Prop :=
 
 variable {d : ℕ → ℕ} {F : Filter ℕ}
 
-#print axioms Internality
-
 end
 end MIPStar.ConnesALT

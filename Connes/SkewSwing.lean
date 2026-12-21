@@ -17,6 +17,4 @@ theorem denial : Heat.Denial 105 := by
 
 theorem no : ¬ Witness (tiny 196) := Hinge.exclude (by decide) (by decide) denial
 
-#print axioms six44
-#print axioms no
 end MIPStar.Connes.Skew

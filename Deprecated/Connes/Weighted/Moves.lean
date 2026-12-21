@@ -55,7 +55,4 @@ theorem turn_u : Measured D (11*ε) (ad B.r B.u) B.v :=
 theorem back_v : Measured D (23*ε) (ad B.r⁻¹ B.v) B.u :=
   (cycle_rev h.cycle h.t).mono (by linarith only [h.r])
 
-#print axioms movePowers
-#print axioms moveShears
-
 end MIPStar.Connes.Weighted.Basic

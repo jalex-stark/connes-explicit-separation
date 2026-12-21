@@ -51,7 +51,6 @@ def middle : Middle w c r.state (29446*δ) where
     rw [twice,twice]
     exact s.preimage u.1 v.1 u.2 v.2 f g a b z
 
-#print axioms middle
 end Raw
 end
 end MIPStar.Connes.Double

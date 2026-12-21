@@ -78,6 +78,4 @@ theorem tested : Tested B D (2^34*ε) :=
   ⟨fun i => (h.endpoint_errors i).mono (by linarith only [h.pos]),
     h.shift,h.turn,h.propagated,h.target⟩
 
-#print axioms tested
-
 end MIPStar.Connes.Weighted.Basic

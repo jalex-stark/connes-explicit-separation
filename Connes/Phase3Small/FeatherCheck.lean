@@ -41,5 +41,4 @@ theorem direct (h : LayoutOK (w:=w) s u c) (x : Fin l) (y : Fin m)
   rw [a] at p k
   exact ⟨p,fun i j t => k _ _ _ rfl t⟩
 
-#print axioms direct
 end MIPStar.Connes.Phase3Small.Feather

@@ -108,6 +108,5 @@ theorem checked (i : Fin 9) : Admissible 5852 rates (prices i) (cuts i) := by
   · exact pay7
   · exact pay8
 
-#print axioms checked
 end
 end MIPStar.Connes.Dinur.BeamRun

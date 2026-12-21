@@ -84,8 +84,5 @@ theorem twice {P : Obs d} {g : J} {X Y : Rect d k} {a : ℝ}
   rw [← project,← project]
   exact h.add h
 
-#print axioms complete
-#print axioms opposite
-#print axioms twice
 end
 end MIPStar.Connes.Phase3Small.Dory

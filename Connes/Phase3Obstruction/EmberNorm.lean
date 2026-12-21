@@ -39,5 +39,4 @@ theorem lengthBound :
   exact t.trans (by rw [← mul_assoc,mul_comm _ (24:ℝ)]
                     exact mul_le_mul_of_nonneg_right (scalar weight counts) p)
 
-#print axioms lengthBound
 end MIPStar.Connes.Phase3Obstruction.Ember

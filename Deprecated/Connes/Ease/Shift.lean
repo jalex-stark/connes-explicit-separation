@@ -79,9 +79,6 @@ theorem pad_mark (B : Base d) :
     (padded B).g = pad d B.g ∧ (padded B).l = pad d B.l := by
   simp only [g,l,d1,c,b,z,padded,map_ad,map_pow,and_self]
 
-#print axioms inputs
-#print axioms pad_mark
-
 end Four
 
 end

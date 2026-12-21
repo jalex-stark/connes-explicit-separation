@@ -55,6 +55,4 @@ theorem pivot (i : Fin l) {t : Pin w} (ht : t ∈ (s i).tests) :
   exact add_eq_left.mpr
     (exclude S s hd (next_test s i ht) (a := 1) (b := t.2) (blocked.2.2.2.2 _))
 
-#print axioms split_key
-#print axioms pivot
 end MIPStar.Connes.PinScore

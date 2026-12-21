@@ -91,8 +91,5 @@ theorem Base.pad_mark (B : Base d) :
     B.padded.g = pad d B.g ∧ B.padded.l = pad d B.l := by
   simp only [g,l,d1,c,b,z,padded,map_ad,map_pow,and_self]
 
-#print axioms Base.Inputs.padded
-#print axioms unpad
-
 end
 end MIPStar.Connes.Crown

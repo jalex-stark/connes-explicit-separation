@@ -19,7 +19,5 @@ theorem transfer {d m h : ℕ} [NeZero d] [NeZero m] [NeZero h]
   obtain ⟨Z,hz,hd,hj,ht⟩ := prepare U hD hy hc hi
   exact ⟨_,regular (recover_scale hD) hz hd hj ht⟩
 
-#print axioms transfer
-
 end
 end MIPStar.Connes.Ease

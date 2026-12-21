@@ -73,5 +73,4 @@ theorem independent (C : Code U X) (D : Code U Y) (F : X → Y → U → U → �
   exact C.law (fun x s => ∑ t, unif t * F x (D.read t) s t)
 
 end Code
-#print axioms Code.independent
 end MIPStar.Connes.Dinur.BridgeWalsh

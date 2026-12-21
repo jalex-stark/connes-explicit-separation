@@ -24,6 +24,5 @@ theorem echo {m : Mask X Y} {V : Test X Y A B} {P : X → Meter A d} {Q : Y → 
     exact Bool.eq_false_iff.mpr (fun v => hne (hl.symm.trans ((ok l t v).trans ht)))
   exact paired _ _ _ _ s.pos (z b (!b) (by cases b <;> decide)) (z (!b) b (by cases b <;> decide))
 
-#print axioms echo
 end
 end MIPStar.Connes.Phase3Wing.Heddle

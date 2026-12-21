@@ -78,7 +78,5 @@ theorem shear_rows : RootSOS.UnsignedLaws B.shears (512*δ) := by
   · exact (l4.mono (α := 512*δ) (by linarith)).toLaws
   · exact (l5.mono (α := 512*δ) (by linarith)).toLaws
 
-#print axioms shear_rows
-
 end Base.Inputs
 end MIPStar.Connes.Crown

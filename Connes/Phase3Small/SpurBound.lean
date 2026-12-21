@@ -48,8 +48,6 @@ theorem via_move_right (v : Slot) :
     exact from_right q hd r f v.1 v.2
   exact (Spur.rejoin_right t r z v.1 v.2).mono (by push_cast; linarith)
 
-#print axioms via_move_left
-#print axioms via_move_right
 end
 
 open Square Matrix
@@ -91,7 +89,6 @@ theorem via_local_bound {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [De
   have m := Mask.raw t u v h f g a b bad
   linarith only [m]
 
-#print axioms via_local_bound
 end
 
 open Square Matrix
@@ -132,7 +129,6 @@ def via_deliver : Rates (w:=w) r c l.state δ where
     intro good
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j good)).trans hj))
 
-#print axioms via_deliver
 end
 
 open Tide (Reading positive amp enough scale)

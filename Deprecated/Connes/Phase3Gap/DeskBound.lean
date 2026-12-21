@@ -53,7 +53,5 @@ theorem sound_frame (z : w.p.Centers) (paths : w.Paths z) (u : Fits z)
     ((mul_le_mul_of_nonneg_left (sub_le_comm.mp e.le) (by norm_num)).trans (enough r hc hb)) hr
   exact h (extract v t w ht z paths u rest read hc)
 
-#print axioms extract
-#print axioms sound_frame
 end
 end MIPStar.Connes.Phase3Gap.DPrice

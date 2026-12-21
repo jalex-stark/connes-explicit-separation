@@ -44,7 +44,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Elm
 
 namespace Oak
@@ -67,7 +66,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table C)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Saber39x40.valid once read pc hb h
 
-#print axioms direct
 end Oak
 
 namespace Aspen

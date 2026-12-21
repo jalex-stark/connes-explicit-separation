@@ -38,6 +38,5 @@ theorem strong_score (g : s.Valid c) (read : Reading c b)
   rw [← mul_assoc,← pow_succ]
   exact tiny_mul (by omega)
 
-#print axioms strong_score
 end
 end MIPStar.Connes.Phase3Weft

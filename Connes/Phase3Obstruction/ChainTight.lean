@@ -68,5 +68,4 @@ theorem tightOrbit (x : UnitaryMatrix d) (X : CMatrix d) :
   rw [u,← orbitSumEq] at h
   exact h
 
-#print axioms tightOrbit
 end MIPStar.Connes.Phase3Obstruction

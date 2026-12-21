@@ -29,6 +29,4 @@ variable [Fintype Z] [DecidableEq Z]
 
 end Prefix
 
-#print axioms seed_domination
-
 end MIPStar.Connes.Dinur.BridgeFiber

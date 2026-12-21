@@ -27,7 +27,5 @@ theorem sound (h : usable c = true) (hp : CanRead c C) (hc : C ≤ 2^b)
   exact (mul_le_mul_of_nonneg_right (show (32:ℝ)*25 ≤ 2^10 by norm_num)
     (tiny_pos _).le).trans (tiny_mul (by omega))
 
-#print axioms sound
-
 end
 end MIPStar.Connes.Wire

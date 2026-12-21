@@ -69,9 +69,5 @@ theorem cross_residual (h : ∀ j, Cross F (u j) (v j) (g j)) (i : Fin 41) :
   rw [rectHSNorm_sub_comm]
   exact cross_read h (words i)
 
-#print axioms cross_read
-#print axioms target_commutes
-#print axioms cross_residual
-
 end
 end MIPStar.Connes.Cut

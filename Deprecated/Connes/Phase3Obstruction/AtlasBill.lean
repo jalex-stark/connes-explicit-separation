@@ -97,6 +97,5 @@ theorem bill (u : Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f : Fine B
     exact (not_lt_of_ge ((Brisk.reservePos B n k hp).trans A)) (mul_neg_of_pos_of_neg S H)
   exact A.trans (mul_le_mul_of_nonneg_right (levelBound (k+1)) F)
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

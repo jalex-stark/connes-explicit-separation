@@ -58,6 +58,4 @@ theorem Global.first (g : Global U (tiny (r+55))) (hr : r ≤ 3800)
     have b : 2^8 * tiny (r+55) ≤ tiny r := tiny_mul (by omega)
     exact (cost_sup L _ a).trans (by linarith only [b,tiny_pos (r+55)])
 
-#print axioms Global.estimate
-#print axioms Global.first
 end MIPStar.Connes.Accel

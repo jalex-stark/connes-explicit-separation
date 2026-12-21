@@ -60,7 +60,5 @@ theorem fees :
     show Fintype.card F = 19 by decide,nsmul_eq_mul]
   norm_num
 
-#print axioms freeWalk
-#print axioms fees
 end
 end MIPStar.Connes.Phase3Obstruction

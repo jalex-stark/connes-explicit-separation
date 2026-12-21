@@ -499,7 +499,5 @@ theorem direct : Square.Focused table 6016 := by
   · exact cycle39 s
   · exact cycle40 s
 
-#print axioms direct
-
 end
 end MIPStar.Connes.Fold65.Fine

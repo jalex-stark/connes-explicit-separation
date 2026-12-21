@@ -60,7 +60,4 @@ theorem transfer_unit_cap (hp : 0 < p) (hp' : p ≤ 1)
 
 end Extracted
 
-#print axioms transfer_consistent
-#print axioms transfer_unit_cap
-
 end MIPStar.Connes.Dinur.BridgeHybrid

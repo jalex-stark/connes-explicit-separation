@@ -28,6 +28,5 @@ theorem forbids {s' : Scheme u w} {g : Fin w → Probe (l+u)}
   exact (mul_le_mul_of_nonneg_right (show (32:ℝ)*(25*(3*640)) ≤ 2^21 by norm_num)
     (tiny_pos _).le).trans (tiny_mul (by omega))
 
-#print axioms forbids
 end
 end MIPStar.Connes.BlockWing

@@ -66,7 +66,6 @@ theorem send (s : Errors m (g.check V) P Q T δ) (ht : size T = 1)
       size T' = 1 ∧ Errors (g.pass m) V P' Q' T' ρ :=
   calibrated s t v t.hop (fun x y => v.first (g.x x) y) (z.gauge t v) ht he bound
 
-#print axioms send
 end Schedule
 end
 end MIPStar.Connes.Phase3Wing.Twill

@@ -37,5 +37,4 @@ theorem Metered.gain (c : Metered B n q a b u Z) (hr : length B.powers n (mid B 
   dsimp only [Y] at t
   linarith only [t,a,u,w,sq_nonneg q]
 
-#print axioms Metered.gain
 end MIPStar.Connes.Phase3Obstruction.Tangent

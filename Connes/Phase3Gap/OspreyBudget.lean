@@ -98,7 +98,5 @@ structure Rates (c : Test) (T : Rect d k) (δ : ℝ) where
     (∀ i j, c u v i j = true → f i = g j) → ∀ x : I,
     Square.Close ((matchCost (w:=w) r u v : ℝ)/10*δ) (((a u).post f).P x*T) (T*((b v).post g).P x)
 
-#print axioms agree_ok
-#print axioms hit_ok
 end
 end MIPStar.Connes.Phase3Gap.Osprey

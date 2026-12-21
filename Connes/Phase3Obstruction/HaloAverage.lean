@@ -44,6 +44,4 @@ theorem move [NeZero d] (h : Real.sqrt (Prism.energy B X) ≤ z) :
   apply le_of_sq_le_sq _ (by positivity)
   linarith only [u,sq_nonneg z,pow_le_pow_left₀ (disp_pos _ _) (shears h).2 2]
 
-#print axioms shears
-#print axioms move
 end MIPStar.Connes.Phase3Obstruction.Halo

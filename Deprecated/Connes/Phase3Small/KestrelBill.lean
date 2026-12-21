@@ -15,5 +15,4 @@ theorem checked : Stem.Ready (w:=mask) true centers sheet KestrelPayload.plan Br
   · decide +kernel
   · decide +kernel
 
-#print axioms checked
 end MIPStar.Connes.Phase3Small.Kestrel

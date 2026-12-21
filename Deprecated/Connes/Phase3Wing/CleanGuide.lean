@@ -75,6 +75,5 @@ theorem play (h : Verified g s) (e : ∀ i, Ready g (s' i))
     rw [d.box] at k
     exact k
 
-#print axioms play
 end
 end MIPStar.Connes.Phase3Wing.Refine

@@ -348,5 +348,4 @@ theorem packed :
     exact Finset.sum_congr rfl fun i _ => (tally_eq _ _).symm.trans (e i)
   exact t
 
-#print axioms packed
 end MIPStar.Connes.Phase3Obstruction.Ember

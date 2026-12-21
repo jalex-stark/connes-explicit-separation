@@ -12,8 +12,6 @@ noncomputable section
 variable {d k r b n m l t : ℕ} {T : Rect d k} {w : Mask} {c : Test}
     {v : Roles} {o : Weft.Play n m} {p : Plan n m} {s : Relay n m}
 
-
-
 theorem extract (v : Packet w.p (s.board o) T (amplitude .eight r b))
     (t : Strong w (s.board o) T (amplitude .eight r b) v.p v.q)
     (e : energy v.rates ≤ 4 * amplitude .eight r b ^ 2) (ht : size T = 1)
@@ -67,7 +65,5 @@ theorem code {e : Relay.Code l t} (z : w.p.Centers) (paths : w.Paths z) (fit : F
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms extract
-#print axioms code
 end
 end MIPStar.Connes.Phase3Small.SwitchRow

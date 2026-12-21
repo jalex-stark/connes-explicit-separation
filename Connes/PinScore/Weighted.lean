@@ -32,6 +32,4 @@ theorem weighted (hv : Effect V) (x y : H) : -2 * dprod x (V y) ≤
   rw [h',← hv.flip y x,dprod_swap (V y)] at h
   linarith only [h]
 
-#print axioms sand
-#print axioms weighted
 end MIPStar.Connes.PinScore

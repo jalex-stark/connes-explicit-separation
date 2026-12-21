@@ -17,5 +17,4 @@ theorem beam_of {r b : ℕ} {C : ℝ}
       (Loft.restore_axis (Harbor.steady D) layout checked AukPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms beam_of
 end MIPStar.Connes.Phase3Small.Auk

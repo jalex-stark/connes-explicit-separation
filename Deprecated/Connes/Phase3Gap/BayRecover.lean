@@ -92,8 +92,5 @@ theorem forces {b : ℕ} (g : valid c s) (f : Point.Forces c b) : Point.Forces (
   have v : 2^7*tiny (r+(b+7)) ≤ tiny (r+b) := tiny_mul (by omega)
   linarith only [he,v,u.pos]
 
-#print axioms applied
-#print axioms recover
-#print axioms forces
 end
 end MIPStar.Connes.Phase3Gap.Bay

@@ -57,7 +57,5 @@ theorem balanced_corr (g : s.Valid c) (u : Weft.Trial (s.board c) T ε)
       entry s u.P (s.restore x) a T ((u.Q (Fin.castAdd t y)).P b) :=
   half_probability _ _ _ _
 
-#print axioms half_probability
-#print axioms balanced_corr
 end
 end MIPStar.Connes.Phase3Weft

@@ -48,7 +48,5 @@ theorem rapid_heat {d h : ℕ} [NeZero d] [NeZero h] {lam a : ℝ}
   rw [← z]
   exact heat_tuned U hl hm (sq_nonneg a) hg _ r t X hx
 
-#print axioms rapid_heat
-
 end
 end MIPStar.Connes.Crown

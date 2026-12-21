@@ -88,5 +88,4 @@ theorem matching (x : X) (y : Y) : Matching (check x y) := by
       · simpa only [Matching,check,if_pos e] using same_bit boxBit boxBit
       · simpa only [Matching,check,if_neg e] using trivial_test
 
-#print axioms matching
 end MIPStar.Connes.Dinur.Ticket

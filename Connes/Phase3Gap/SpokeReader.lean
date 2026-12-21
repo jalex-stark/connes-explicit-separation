@@ -72,7 +72,5 @@ theorem saberRows {s : Layout 50 l t} (g : s.Valid Saber.table) :
     Forces (s.board Saber.table) 11 :=
   Phase3Weft.forces (a:=25) g (by decide) first
 
-#print axioms sharp
-#print axioms saberRows
 end
 end MIPStar.Connes.Phase3Gap.SpokeReader

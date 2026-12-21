@@ -23,5 +23,4 @@ theorem six_paired {B : Six d} (g : B.Strong δ) (up : r ≤ 77) (hd : δ ≤ ti
     exact SixGap.averaged g hx ht hu hv
   exact both ctrl
 
-#print axioms six_paired
 end MIPStar.Connes.Heat

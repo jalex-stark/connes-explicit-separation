@@ -11,6 +11,4 @@ theorem Quill.paid : Coast.Paid (w:=Quill.mask) Quill.centers Quill.sheet QuillP
 theorem Lark.paid : Coast.Paid (w:=Lark.mask) Lark.centers Lark.sheet LarkPayload.board 600000 :=
   Coast.certify (w:=Lark.mask) _ _ _ (by decide +kernel)
 
-#print axioms Quill.paid
-#print axioms Lark.paid
 end MIPStar.Connes.Phase3Small

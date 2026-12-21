@@ -43,6 +43,5 @@ theorem loses (b : Keys t δ) (x : Fin n) {h j : J} (u : key c x ≠ h) (v : liv
   exact z.bound.trans ((add_le_add (sum_four (a 0 0) (a 0 1) (a 1 0) (a 1 1)
     t.nonneg (tally _ _ _ _ g)) le_rfl).trans (by linarith))
 
-#print axioms loses
 end
 end MIPStar.Connes.Phase3Wing.Refine

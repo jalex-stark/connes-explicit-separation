@@ -36,6 +36,5 @@ theorem loses (b : Keys t δ) (x : Fin n) {h j : J} (u : key c x ≠ h) (v : liv
   rw [t.decode x u,← Matrix.mul_assoc]
   exact (assemble ne b.nonneg k q).trans (by linarith only)
 
-#print axioms loses
 end
 end MIPStar.Connes.Phase3Wing.Fiber

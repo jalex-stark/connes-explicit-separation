@@ -12,7 +12,6 @@ theorem common :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms common
 theorem profile :
     let t := tiny 123/57
     Fits (3092*t) (123*t) (117*t) (1291*t)
@@ -20,8 +19,6 @@ theorem profile :
   norm_num [Fits,Invoice.totalRate,Solar.Invoice.totalRate,Solar.Invoice.fullRate,North.extra,Solar.Invoice.baseRate,Fare.shearRate,Atlas.rateTip,
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms profile
 
 theorem older :
     let t := tiny 123/73
@@ -31,8 +28,6 @@ theorem older :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms older
-
 theorem checkedValley :
     let t := tiny 123/48
     Fits (2578*t) (102*t) (923/10*t) (109198/100*t)
@@ -41,8 +36,6 @@ theorem checkedValley :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms checkedValley
-
 theorem checkedCarina :
     let t := tiny 123/29
     Fits (2578*t) (102*t) (923/10*t) (109198/100*t)
@@ -50,7 +43,5 @@ theorem checkedCarina :
   norm_num [Fits,Invoice.totalRate,Solar.Invoice.totalRate,Solar.Invoice.fullRate,North.extra,Solar.Invoice.baseRate,Fare.shearRate,Atlas.rateTip,
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms checkedCarina
 
 end MIPStar.Connes.Phase3Obstruction.Lumen

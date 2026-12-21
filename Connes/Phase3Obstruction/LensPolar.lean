@@ -66,6 +66,5 @@ theorem polar (g : Frame P F) (p : 0 ≤ α) (h : disp x P ≤ α * hsNorm P) :
     rw [Matrix.mul_assoc, show y.val = V by rfl,b,matrixTraceReal_sub,Frame.mass] at c
     linarith only [c,a,e]
 
-#print axioms polar
 end
 end MIPStar.Connes.Phase3Obstruction.Lens

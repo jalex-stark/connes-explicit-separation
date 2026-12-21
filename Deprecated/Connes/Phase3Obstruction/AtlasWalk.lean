@@ -98,7 +98,6 @@ theorem walk (n : ℕ) (i j k : F) :
       one_mul, ← add_assoc, ← sub_sub]
     exact ⟨m.mono (by linarith only [p.dx]),w.mono (by linarith only [p.dy])⟩
 
-#print axioms walk
 end Section
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

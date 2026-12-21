@@ -365,5 +365,4 @@ theorem second : LocalStep scheme find 13 := by
   · exact a40t0
   · exact a32t23
 
-#print axioms second
 end MIPStar.Connes.Phase3Wing

@@ -62,6 +62,4 @@ theorem model : Presentation x s :=
   ⟨piece .o123, piece .o132, piece .o213, piece .o231, piece .o312, piece .o321,
     shear .o123, shear .o132, shear .o213, shear .o231, shear .o312, shear .o321, shear_four⟩
 
-#print axioms model
-
 end MIPStar.ConnesModel

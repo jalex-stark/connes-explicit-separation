@@ -126,6 +126,4 @@ theorem linear : Data A B C R T 1 := by
     exact mixed
   all_goals rw [one_mul, mul_one]
 
-#print axioms linear
-
 end MIPStar.ConnesSeven

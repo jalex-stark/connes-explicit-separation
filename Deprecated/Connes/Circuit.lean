@@ -2816,6 +2816,4 @@ theorem consequence (hj : ∀ g : G, j * g = g * j) (hj2 : j * j = 1)
     r49 h, r50 h, r51 h, r52 h, r53 h, r54 h, r55 h, r56 h, r57 h, r58 h, r59 h, r60 h, r61 h,
     r62 h, r63 hj hj2 h⟩
 
-#print axioms consequence
-
 end MIPStar.ConnesCircuit

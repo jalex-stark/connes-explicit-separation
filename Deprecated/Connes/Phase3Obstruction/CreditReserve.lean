@@ -103,7 +103,5 @@ theorem Saved.consume (s : Saved B n (k+1) q a h X)
     unfold C F L at e
     linarith only [b,e,congrArg (fun x : ℝ => q^2*x) w]
 
-#print axioms Saved.consume
-#print axioms Saved.transfer
 end
 end MIPStar.Connes.Phase3Obstruction.Credit

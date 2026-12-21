@@ -88,6 +88,5 @@ theorem joint (eff : Beam.Efficient l) : Joint (Beam.deliver p hd t r paths h l 
   intro u v e f g bad
   exact joint_at p hd t r h l eff u v e _ (Beam.exact_pair p hd t r paths h u v e) f g bad
 
-#print axioms joint
 end
 end MIPStar.Connes.Phase3Wing.Glaze

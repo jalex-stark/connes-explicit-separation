@@ -43,5 +43,4 @@ theorem shears (g : Regular B δ) (hx : matrixOpNorm X ≤ 1) :
       4 * 6 * cost B.shears X at l
   linarith only [h,t,z,l]
 
-#print axioms shears
 end MIPStar.Connes.Phase3Obstruction.Ember

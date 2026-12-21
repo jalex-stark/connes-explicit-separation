@@ -29,8 +29,4 @@ theorem port_markov (U : Fin h → UnitaryMatrix d) (X : CMatrix d) :
     matrixUnitaryConjugation_apply, Matrix.UnitaryGroup.inv_val, star_eq_conjTranspose,
     conjTranspose_conjTranspose]
 
-#print axioms port_hs_sq
-#print axioms port_energy
-#print axioms port_markov
-
 end MIPStar.Connes.RootSOS

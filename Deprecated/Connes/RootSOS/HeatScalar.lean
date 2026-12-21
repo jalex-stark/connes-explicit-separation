@@ -34,5 +34,4 @@ theorem heat_scalar {b b' d ε : ℝ} (hb' : 0 ≤ b') (hd : 0 ≤ d)
       nlinarith only [price, sq_nonneg (Real.sqrt ε)]
     exact sub_le_iff_le_add.mp (le_of_mul_le_mul_right h p)
 
-#print axioms heat_scalar
 end MIPStar.Connes.RootSOS

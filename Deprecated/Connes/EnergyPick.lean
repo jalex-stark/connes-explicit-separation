@@ -28,6 +28,5 @@ theorem hit (Q : Obs k) (f : I → I) (i : I) :
   rw [Obs.pick,Q.at_left]
   simp [bit]
 
-#print axioms from_table
 end
 end MIPStar.Connes.Energy

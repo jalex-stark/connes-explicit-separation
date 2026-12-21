@@ -68,5 +68,4 @@ theorem combine (hn : n ≤ 2^21) (hq : 0 ≤ q)
       exact w.relative_one hn hq he hc c f _ l p k
   exact (cost_sup _ _ t).trans_eq (by unfold e; ring)
 
-#print axioms combine
 end MIPStar.Connes.Accel

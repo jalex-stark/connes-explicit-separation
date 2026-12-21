@@ -178,6 +178,4 @@ theorem Fleet.inputs (u : Fleet B n k (budget m a) Z)
   · intro i
     exact ((u.begin h₀ hp hu) (.inr (.inr i))).mono (by linarith only [h₀])
 
-#print axioms Fleet.inputs
-
 end MIPStar.Connes.Phase3Obstruction.Central

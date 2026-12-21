@@ -46,5 +46,4 @@ theorem transfer (b : Brisk.Saved B n j q a y X)
   rw [id,Real.sq_sqrt (cost_pos _ _)]
   exact he.trans (add_le_add_left (mul_le_mul_of_nonneg_right hz (sq_nonneg _)) _)
 
-#print axioms transfer
 end MIPStar.Connes.Phase3Obstruction.Cape

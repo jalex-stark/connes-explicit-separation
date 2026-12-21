@@ -77,7 +77,5 @@ theorem Recovered.regular [NeZero h] (hD : Recovered (h := h) n W D)
   · intro X hx hn
     exact pull_energy hs hi hn (loss hz hc hn) (hD.energy _ (push_mem hx) (hs.push hn))
 
-#print axioms Recovered.regular
-
 end
 end MIPStar.Connes.Move

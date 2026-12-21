@@ -96,6 +96,5 @@ theorem recover {X : Fin 20 → U d} {Y : Fin 20 → U k} (p : 0 ≤ η)
     Final (Bound (State Z) η) (V 10) (V 0) (V 1) :=
   turn p (mirror_turn p h m)
 
-#print axioms recover
 end
 end MIPStar.Connes.Phase3Wing.Wisp

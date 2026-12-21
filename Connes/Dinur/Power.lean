@@ -89,8 +89,5 @@ theorem ticket_rate :
   norm_num
   linarith only [Real.log_two_lt_d9]
 
-#print axioms ticket_rate
-#print axioms sum_steps
-#print axioms repeated
 end
 end MIPStar.Connes.Dinur.Power

@@ -57,6 +57,5 @@ theorem recover {A : StarSubalgebra ℂ (CMatrix d)} {p : Profile} (f : 0 ≤ p.
     rw [sqrt_append U]
     exact mul_le_mul_of_nonneg_left (h.energy X hx hn) (by norm_num)
 
-#print axioms recover
 end
 end MIPStar.Connes.Phase3Obstruction.Birch

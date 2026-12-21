@@ -66,6 +66,5 @@ theorem gapLamp [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) :
   dsimp only [v,w,p] at h
   linarith only [h]
 
-#print axioms gapLamp
 end
 end MIPStar.Connes.Phase3Obstruction.Central

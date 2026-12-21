@@ -28,7 +28,5 @@ theorem simulation (t : Play c s T δ) (ht : size T = 1) (h : usable c = true) :
   apply (sq_le_sq₀ (rectHSNorm_nonneg _ _) (by positivity)).mp
   exact (g y x j i).le.trans (t.reduce ht hf x y a i j r)
 
-#print axioms simulation
-
 end
 end MIPStar.Connes.Wire

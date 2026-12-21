@@ -45,7 +45,6 @@ theorem Schedule.advance [NeZero d] (h : Schedule B n P Q (512+k) i (p+1) (l+1))
       exact budget_scale (m:=12) ha (by norm_num) (by omega)
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms Schedule.advance
 variable [NeZero d]
 
 theorem Schedule.rounds (h : Schedule B n P Q (512*k) i (m+59+k) (m/2+12+k))
@@ -71,6 +70,4 @@ theorem Schedule.all
     ∃ R, Schedule B (2^21) P R 0 (m+9) (m+59) (m/2+12) :=
   h.rounds rfl hm le_rfl le_rfl (by omega) (by norm_num; omega)
 
-#print axioms Schedule.rounds
-#print axioms Schedule.all
 end MIPStar.Connes.Accel

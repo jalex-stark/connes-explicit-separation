@@ -43,7 +43,4 @@ theorem sum_row (i : Fin l) : ((line i (s i)).map (old p)).sum =
   rw [line,List.map_cons,List.sum_cons,List.map_map]
   rfl
 
-#print axioms primary_eq
-#print axioms secondary_eq
-#print axioms sum_row
 end MIPStar.Connes.PinScore

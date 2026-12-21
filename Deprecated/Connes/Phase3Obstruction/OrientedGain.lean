@@ -73,5 +73,4 @@ theorem gain (g : Control B δ s) (u₁ : Accel.Global B.powers (tiny (s+2)))
   dsimp only [Y] at q
   linarith only [q,a,u,sq_nonneg (tiny s),mul_nonneg (Real.sqrt_nonneg (cost B.G X)) (tiny_pos s).le]
 
-#print axioms gain
 end MIPStar.Connes.Phase3Obstruction.Oriented

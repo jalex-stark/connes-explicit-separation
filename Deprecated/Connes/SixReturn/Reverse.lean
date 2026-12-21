@@ -49,8 +49,5 @@ theorem marked (u : Regular H A) (v : Regular G D)
   exact (disp_change _ _ Y).trans (by
     linarith only [l,e,c.bounds.1,c.bounds.2.1,c.positive])
 
-#print axioms reverse
-#print axioms marked
-
 end
 end MIPStar.Connes.SixReturn.Control

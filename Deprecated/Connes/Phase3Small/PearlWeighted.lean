@@ -23,5 +23,4 @@ set_option maxRecDepth 16384
 theorem weighted : Duo.Result small 50 53 577 :=
   weighted_of (b:=59) (r:=192) PearlPayload.forces Carry.no
 
-#print axioms weighted
 end MIPStar.Connes.Phase3Small.Pearl

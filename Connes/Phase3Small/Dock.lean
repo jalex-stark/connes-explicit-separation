@@ -53,6 +53,5 @@ theorem herm (b : Bool) : IsHermitian (block p u v b) := by
 theorem exchange : block p u v true = block p v u false := by
   simp only [block,Bool.not_true,Bool.not_false,add_comm]
 
-#print axioms round
 end
 end MIPStar.Connes.Phase3Small.Dock

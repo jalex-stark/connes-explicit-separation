@@ -91,8 +91,5 @@ theorem fixed_equal_at (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (h
   fixed_moved_at Weft.Equal.valid equal_count Weft.Equal.perfect read hC (by decide)
     (by norm_num; exact h)
 
-#print axioms fixed_fold_at
-#print axioms fixed_braid_at
-#print axioms fixed_equal_at
 end
 end MIPStar.Connes.Phase3Weft

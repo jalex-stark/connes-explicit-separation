@@ -17,6 +17,4 @@ theorem beam_of {r b : ℕ} {C : ℝ}
     (fun D ht => Beam.Read.restore_axis D layout checked FinchPayload.valid ht)
     read (by linarith only [hc]) hb h wins
 
-#print axioms checked
-#print axioms beam_of
 end MIPStar.Connes.Phase3Small.Finch

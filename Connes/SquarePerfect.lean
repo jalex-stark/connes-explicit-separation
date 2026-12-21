@@ -70,7 +70,5 @@ theorem co_one (hj : j ≠ 1) (hj₂ : j*j = 1) (hc : ∀ g : G, j*g = g*j)
       contradiction
   exact le_antisymm c.played.coValue_le_one (e.ge.trans (c.played.le_coValue S))
 
-#print axioms co_one
-
 end
 end MIPStar.Connes.Square.Board

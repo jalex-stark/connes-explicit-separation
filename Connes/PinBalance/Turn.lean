@@ -56,7 +56,4 @@ theorem two_hits (b : Bool) (d : Draw l w) : hit p (PinScore.label s d) +
   · rfl
   · exact add_comm _ _
 
-#print axioms moved
-#print axioms move_sum
-#print axioms two_hits
 end MIPStar.Connes.PinBalance

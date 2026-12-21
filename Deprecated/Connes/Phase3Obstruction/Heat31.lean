@@ -145,6 +145,4 @@ theorem rigid95 : Rigidity (tiny 95) := by
   intro n hn A a
   exact base31 a (by decide) le_rfl
 
-#print axioms denial91
-#print axioms rigid95
 end MIPStar.Connes.Phase3Obstruction

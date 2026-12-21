@@ -92,8 +92,5 @@ def attempt (s : Trial c T ε) : Attempt c T (17*ε/96) where
     rw [show 17*ε/96/2 = 17*ε/192 by ring]
     exact Square.restricted (budget s x y h) (by have := s.pos; positivity) a b mask hp
 
-#print axioms bound
-#print axioms budget
-#print axioms attempt
 end
 end MIPStar.Connes.Phase3Wing.Halves

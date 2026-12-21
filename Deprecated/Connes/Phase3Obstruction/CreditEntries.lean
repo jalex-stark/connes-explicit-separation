@@ -72,6 +72,5 @@ theorem readLast (hp : 0 ≤ X) (f : last B n X ≤ q^2) :
   have l := sum_nonneg (s:=univ) fun i _ => Aggregate.slotPositive B n (.inr (.inl i)) hp
   exact ⟨by linarith only [f,checkPos B n hp],by linarith only [f,l]⟩
 
-#print axioms sumEq
 end
 end MIPStar.Connes.Phase3Obstruction.Credit

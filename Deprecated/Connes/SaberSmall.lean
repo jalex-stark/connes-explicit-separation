@@ -11,5 +11,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
   rw [show 2*r+228 = Double.bits r 59 by unfold Double.bits Double.budget; omega]
   exact result (w:=w) (s:=sheet) (c:=Saber.Balance.board) wins (finite centers layout Saber.Balance.forces h)
 
-#print axioms at_threshold
 end MIPStar.Connes.Shard.SaberCase

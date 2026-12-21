@@ -101,8 +101,5 @@ theorem diagonal {X : CMatrix d} (h : matrixOpNorm X ≤ 1) (s : 81920*δ ≤ 1)
 
 end Grid.Local
 
-#print axioms Grid.Local.quadratic
-#print axioms Grid.Local.diagonal
-
 end
 end MIPStar.Connes.Crown

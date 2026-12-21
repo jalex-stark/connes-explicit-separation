@@ -56,7 +56,6 @@ theorem Metered.cross (c : Metered B n q a b u Z) (hr : length B.powers n (mid B
   rw [Weighted.block,Module.End.mul_apply] at y ⊢
   linarith only [g,t,y,pow_le_pow_left₀ (disp_pos _ _) v 2]
 
-
 end MIPStar.Connes.Phase3Obstruction.Dawn.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Dawn.Step
@@ -118,5 +117,4 @@ theorem lengths :
   change L + _ ≤ _
   linarith only [v]
 
-#print axioms lengths
 end MIPStar.Connes.Phase3Obstruction.Dawn.Step

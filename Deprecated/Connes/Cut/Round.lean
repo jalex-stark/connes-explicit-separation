@@ -71,9 +71,4 @@ theorem round_program {θ : ℝ} (hθ : 0 ≤ θ) (hP : IsStarProjection P) (hne
   exact normalize_bound hθ ((rounded_word hFi hFf h i).trans
     (mul_le_mul_of_nonneg_left hcost (by norm_num)))
 
-#print axioms rounded_names
-#print axioms rounded_word
-#print axioms normalize_bound
-#print axioms round_program
-
 end MIPStar.Connes.Cut

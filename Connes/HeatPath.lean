@@ -55,6 +55,4 @@ theorem total (g : Global U q) (X : CMatrix d) (hx : matrixOpNorm X ≤ 1) (j : 
       pow_succ' (199/201:ℝ),mul_assoc]
     exact t.trans (mul_le_mul_of_nonneg_left ih (by norm_num))
 
-#print axioms short
-#print axioms total
 end MIPStar.Connes.Heat

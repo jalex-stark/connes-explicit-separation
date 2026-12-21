@@ -83,8 +83,5 @@ theorem Paid.recut [NeZero d] (h : Paid B n k e X) {Y : CMatrix d} (hy : Y ≤ (
   rw [← Complex.coe_smul, map_smul, Complex.coe_smul, map_smul, smul_eq_mul]
   exact (mul_le_mul_of_nonneg_left (h i hi j s) (by norm_num : (0:ℝ) ≤ 4)).trans_eq (by ring)
 
-#print axioms Basic.charge_bound
-#print axioms paid_of_charge
-#print axioms Paid.recut
 end
 end MIPStar.Connes.Weighted

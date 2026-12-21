@@ -65,8 +65,5 @@ theorem Small.shrink {Z : Matrix (Fin m) (Fin d) ℂ} (hz : Small Z) (r : ℕ)
     (X : CMatrix d) : rectHSNorm r (Z * X * Zᴴ) ≤ rectHSNorm r X :=
   (hz.adj.right r).trans (hz.left r)
 
-#print axioms Small.shrink
-#print axioms Small.push
-
 end
 end MIPStar.Connes.Move

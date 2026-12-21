@@ -20,7 +20,5 @@ theorem strategy_projective {A B : Type} (j : G) (hne : j ≠ 1)
   intro y b
   exact projective .R _ _ (by decide : (0 : ℤ) < 2) (edge_length _ _ _)
 
-#print axioms strategy_projective
-
 end
 end MIPStar.Connes.Win

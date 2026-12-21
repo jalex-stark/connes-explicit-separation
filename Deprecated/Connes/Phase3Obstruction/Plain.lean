@@ -29,6 +29,5 @@ theorem plainBound (u : Raw B D ε) (r : Rate D X L) : lampPrice B X ≤ plainRa
   linarith only [a 0,a 1,a 2,a 3,a 4,b,c,d,
     m 0 1,m 0 2,m 0 3,m 0 4,m 1 2,m 1 3,m 1 4]
 
-#print axioms plainBound
 end
 end MIPStar.Connes.Phase3Obstruction

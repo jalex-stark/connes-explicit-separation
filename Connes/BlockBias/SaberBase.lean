@@ -658,6 +658,4 @@ theorem transfer_exact {G : Type} [Group G] (j : G) (hj : Fuse.Sign j)
     change (((X 7)) * ((X 8)) * ((X 21))⁻¹) = 1
     simpa only [mul_assoc,mul_one] using v
 
-#print axioms transfer_exact
-
 end MIPStar.Connes.BlockBias.Saber

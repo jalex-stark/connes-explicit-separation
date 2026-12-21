@@ -84,7 +84,5 @@ theorem both (m : ∀ i, Moves Z η (LaneSaber.fee i) (X i) (Y i)) (p : 0 ≤ η
     EstuaryPre.derive (muted X) (book (steps m p) p) 1 (Bound Z η)
     (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl) (rows h p)⟩
 
-#print axioms rows
-#print axioms both
 end
 end MIPStar.Connes.Phase3Gap.EstuaryQuiet

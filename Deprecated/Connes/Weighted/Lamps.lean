@@ -133,7 +133,5 @@ theorem local19 (i j : Fin 5) : WeightedLocal D (16384*ε) (B.H i) (B.H j) := by
   exact ⟨(h.moveH i).trans hle, (h.moveH j).trans hle, (h.orders i).near.mono hle,
     (h.orders j).near.mono hle, (h.pairs i j).first.near, (h.pairs i j).second.near⟩
 
-#print axioms local19
-
 end Basic
 end MIPStar.Connes.Weighted

@@ -56,8 +56,4 @@ def reverse (p : Both X Y A) : Both X Y A := fun x y a b => p y x b a
 
 end
 
-#print axioms test_swap
-#print axioms test_self
-#print axioms verifier
-#print axioms w_swap
 end MIPStar.Connes.SyncScore

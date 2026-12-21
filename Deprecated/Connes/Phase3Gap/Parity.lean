@@ -18,6 +18,5 @@ theorem parity_close (p : Meter A d) (q : Meter B k) (T : Rect d k)
     Square.Close (Crown.tiny r) ((p.post f).P s * T) (T * (q.post g).P s) :=
   to_amplitude (w:=w) (rectHSNorm_nonneg _ _) ((parity_le p q T f g s hr ok).trans hm)
 
-#print axioms parity_close
 end
 end MIPStar.Connes.Phase3Gap

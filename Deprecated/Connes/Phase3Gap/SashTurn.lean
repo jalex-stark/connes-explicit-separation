@@ -71,7 +71,5 @@ theorem turn (g : valid c s) (u : Weft.Trial (play c s) T ε) (e : s x = some z)
     (part_proj _ _ _) (part_proj _ _ _) (part_proj _ _ _) p q p r
   exact d.trans (by linarith only [u.pos])
 
-#print axioms limited
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Gap.Sash

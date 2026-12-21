@@ -38,5 +38,4 @@ theorem movement :
 
 end
 
-#print axioms movement
 end MIPStar.Connes.Phase3Obstruction.Fare

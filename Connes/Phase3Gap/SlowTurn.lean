@@ -109,6 +109,5 @@ theorem result (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (p : 0 ≤ 
   rw [show (800000:ℝ)*η = 2*(2*(200000*η)) by ring]
   exact Cyclic.triple (by positivity) (Cyclic.double (by positivity) g g')
 
-#print axioms result
 end
 end MIPStar.Connes.Phase3Gap.SlowTurn

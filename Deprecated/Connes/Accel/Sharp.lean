@@ -36,5 +36,4 @@ theorem extract_sharp (m g : ℕ) (hm : 64 ≤ m) (hm' : m ≤ 2000) (hg : g ≤
   obtain ⟨_,h1⟩ := adaptive_rounds h0 hm hm'
   exact project_stage h1 hp hz hg (by omega)
 
-#print axioms extract_sharp
 end MIPStar.Connes.Accel

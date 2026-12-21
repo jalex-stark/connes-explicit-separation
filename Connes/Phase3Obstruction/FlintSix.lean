@@ -95,5 +95,4 @@ theorem impossible (h : B.Inputs (9/2*tiny 80) (tiny 15)) (v : Regular B (tiny 8
   exact Mercury.impossible Mass62.provide Mass57.provide mercurySixFit h q s j.ready k.ready w
     (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass57.test,Mass57.tuned]) le_rfl
 
-#print axioms impossible
 end MIPStar.Connes.Phase3Obstruction.Flint

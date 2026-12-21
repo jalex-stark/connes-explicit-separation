@@ -133,7 +133,4 @@ theorem design_seed [Fintype Z] [Fintype W] [Fintype (V →ₗ[K] W)]
 
 end Conditional
 
-#print axioms seed_density
-#print axioms design_seed
-
 end MIPStar.Connes.Dinur.BridgeFiber

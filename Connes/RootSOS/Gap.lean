@@ -29,7 +29,5 @@ theorem exact_conjugation_gap (u : Fin 6 → unitary (M d))
   have t := exact_gap u h pair_pos (ad x) (ad_kernel x)
   rwa [movement_ad, lap_ad, pair_q] at t
 
-#print axioms exact_conjugation_gap
-
 end
 end MIPStar.Connes.RootSOS

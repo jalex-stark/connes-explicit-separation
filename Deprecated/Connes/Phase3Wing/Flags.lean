@@ -2079,6 +2079,5 @@ theorem bounds {d k : ℕ} {η : ℝ} {Z : Rect d k}
   rw [← Fare.rescale]
   exact c
 
-#print axioms bounds
 end
 end MIPStar.Connes.Phase3Wing.Flags

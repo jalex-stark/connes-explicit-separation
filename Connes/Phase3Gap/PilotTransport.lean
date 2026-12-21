@@ -55,7 +55,5 @@ theorem exclude_code {e : Relay.Code N M} (offer : Offer w (s.board o) c a₀) (
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms exclude_frame
-#print axioms exclude_code
 end
 end MIPStar.Connes.Phase3Wing.Ray

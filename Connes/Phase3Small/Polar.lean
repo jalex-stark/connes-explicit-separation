@@ -57,7 +57,6 @@ abbrev target (x : J) (a : I) := (g.p x).P a
 abbrev cut (j : J) (b : I) := g.W (lo j b) (hi j b)
 abbrev base (j : J) (b : I) := g.atC (lo j b)
 
-#print axioms factor_small
 end Flow
 
 end

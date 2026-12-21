@@ -33,7 +33,6 @@ theorem movedForm (hn : n = 50000) (hp : 0 ≤ Y) (hu : Y ≤ 1) (B : Base d) (i
     sq_nonneg (hsNorm (heat B.powers (j+1) X -
       matrixLazyMarkov B.powers (heat B.powers (j+1) X)))]
 
-#print axioms movedForm
 end MIPStar.Connes.Phase3Obstruction.Dawn.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Dawn.Step
@@ -98,5 +97,4 @@ theorem step (h : Paid.first B n Z + Paid.last B n (Weighted.block B n Z) + (bud
       (ht.trans hr) ((y.hs Z).trans (hx.trans (by linarith))) (y.pos hp)
       (y.le_one hu) (Dawn.lampCostGap B) l₂).close
 
-#print axioms step
 end MIPStar.Connes.Phase3Obstruction.Dawn.Step

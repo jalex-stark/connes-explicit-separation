@@ -33,9 +33,6 @@ theorem identity_mirror (s : Attempt c T ε) (r : J) (h : plus i j = move r) :
   rw [← h,Sharp.F_mul,plus_left,Sharp.F_mul,plus_self,Sharp.F_zero] at m
   exact m.mono (by linarith)
 
-#print axioms Exchange.ray_step
-#print axioms identity_mirror
-
 section
 variable {n m d k : ℕ} {ε a η : ℝ} {T : Rect d k} {c : Board n m}
   {x : Fin n} {y w : Fin m} {i j l r : I} {f : Bool} {V : U d}

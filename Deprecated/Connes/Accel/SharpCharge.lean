@@ -28,5 +28,4 @@ theorem charge_bound [NeZero d] (h : Raw B D (2*θ)) (hd : IsSelfAdjoint D) :
   rw [Nat.cast_ofNat]
   linarith only [t]
 
-#print axioms charge_bound
 end MIPStar.Connes.Accel.Raw

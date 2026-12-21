@@ -18,7 +18,5 @@ theorem from_witness (w : Witness (tiny 5600)) :
   letI := rows_ne ht
   exact extract T u v (tiny_pos _).le le_rfl ht f g
 
-#print axioms from_witness
-
 end
 end MIPStar.Connes.Weighted

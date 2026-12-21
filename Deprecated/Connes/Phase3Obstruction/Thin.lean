@@ -66,7 +66,5 @@ theorem lampLocal [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) :
   dsimp [v] at h
   linarith only [h]
 
-#print axioms lampLocal
-#print axioms lampCheap
 end
 end MIPStar.Connes.Phase3Obstruction

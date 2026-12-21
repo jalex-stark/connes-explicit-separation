@@ -90,6 +90,5 @@ theorem crop {i j : ℕ} (h : 0 ≤ η) (n : 499/1000 ≤ size T)
       rw [neg_neg] at b
       exact b
 
-#print axioms crop
 end
 end MIPStar.Connes.Phase3Gap.ExactSector

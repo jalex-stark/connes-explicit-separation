@@ -44,6 +44,5 @@ def gauge : Gauge (shift (s.square r)) (858*δ) (33*δ) (1001*δ) where
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right a hd]
 
-#print axioms gauge
 end
 end MIPStar.Connes.Phase3Small.Grain

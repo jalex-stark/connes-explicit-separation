@@ -35,7 +35,5 @@ def raw (j : G) (hj : j ≠ 1) : CoStrategy (A n m) (B m) I I (H G) where
   bob_sum _ := effect_sum .R _ (bob_complete _ _)
   comm _ _ _ _ := commute _ _ _ _ _ _
 
-#print axioms raw
-
 end
 end MIPStar.Connes.Trit

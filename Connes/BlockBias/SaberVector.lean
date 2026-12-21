@@ -1992,9 +1992,6 @@ theorem return_to_seed {d k : ℕ} {η : ℝ} {Z : Rect d k}
     · exact Fuse.rescale a.c78 (by decide) he
     · exact Fuse.rescale a.c79 (by decide) he
 
-#print axioms transfer_vector
-#print axioms return_to_seed
-
 end
 
 end MIPStar.Connes.BlockBias.Saber

@@ -116,8 +116,5 @@ theorem diag_ip (h : P.I → ℝ) (x : M d) :
 
 end Resolution
 
-#print axioms Resolution.norm_pieces
-#print axioms Resolution.diag_q
-
 end
 end MIPStar.Connes.Block

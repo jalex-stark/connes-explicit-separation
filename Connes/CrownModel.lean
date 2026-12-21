@@ -149,10 +149,5 @@ theorem model : Model J (embed a0) (embed r0) (embed t0) rider := by
   exact ⟨realization, odd, reg_sign _, reg_sign _, reg_sign _,
     k.mul_left (light_sign labels protectedCol), sign_sq _ _, sign_ne _⟩
 
-#print axioms realization
-#print axioms odd
-#print axioms odd_pair
-#print axioms model
-
 end
 end MIPStar.ConnesCrown

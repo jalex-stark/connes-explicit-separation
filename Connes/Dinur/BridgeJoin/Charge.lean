@@ -93,7 +93,4 @@ theorem shift_r (hv : sq v = 1) (y : Y) (D : F → K → Op κ)
   intro f k
   exact (pair_le_r v (S.mean_nn f k) (hd f k)).trans_eq (by rw [pair_smul_r, pair_sub_r])
 
-#print axioms pass_le
-#print axioms shift_l
-#print axioms shift_r
 end MIPStar.Connes.Dinur.BridgeJoin

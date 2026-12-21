@@ -45,5 +45,4 @@ theorem Follows.fast (h : Follows G (budget (r+32) a) Z n) (ha : 0 ≤ a)
     have aux := ih (i := j) (Z := fun i => Z (i+1)) k p hu' hm'
     exact aux
 
-#print axioms Follows.fast
 end MIPStar.Connes.Cascade

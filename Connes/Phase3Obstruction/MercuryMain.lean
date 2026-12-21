@@ -39,7 +39,5 @@ theorem impossible (f₀ : Provides p₀ r₀) (f : Provides p r) (hp : Budget p
     (hd : 128*δ ≤ β) (hs : β ≤ tiny (8+power precision)*p.energy) (hz : η ≤ tiny 15) : False :=
   Orbit.far g.bad hz (unpad_six (close f₀ f hp g.toUnsigned q s h k warm hd hs hz))
 
-#print axioms impossible
-
 end
 end MIPStar.Connes.Phase3Obstruction.Mercury

@@ -73,7 +73,5 @@ theorem test (hs : Twins.NormalSmooth W) (X U V : CMatrix m)
   unfold err delta at hd hk
   linarith only [hd,hk]
 
-#print axioms test
-
 end
 end MIPStar.Connes.Lines

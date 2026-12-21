@@ -199,8 +199,5 @@ theorem central_resolution (A : Alg d) :
     obtain ⟨a,ha⟩ := h i
     exact ⟨r*a,by rw [smul_mul_assoc, ha, smul_smul]⟩
 
-#print axioms spectral_resolution
-#print axioms central_resolution
-
 end
 end MIPStar.Connes.Block

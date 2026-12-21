@@ -82,7 +82,5 @@ theorem witness (P : MatrixScalarGapPartition W gap) (hne : ∀ i, P.E i ≠ 0)
       Form.scale',h8]
     linarith only [hp,mul_le_mul_of_nonneg_right ha.le h0]
 
-#print axioms witness
-
 end
 end MIPStar.Connes.Lines

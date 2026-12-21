@@ -85,5 +85,4 @@ theorem quadGain (g : Control B δ s) (hn : n = 2^14) (X : CMatrix d)
   dsimp only [Y] at q
   linarith only [q,a,u,sq_nonneg (tiny s),mul_nonneg (Real.sqrt_nonneg (cost B.G X)) (tiny_pos s).le]
 
-#print axioms quadGain
 end MIPStar.Connes.Phase3Obstruction

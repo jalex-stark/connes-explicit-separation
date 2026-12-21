@@ -94,7 +94,5 @@ theorem rescale (a : ℕ) : (fun i => Bound Z η (i*a)) = Bound Z (a*η) := by
   unfold Bound
   rw [Nat.cast_mul,mul_assoc]
 
-#print axioms weightedBook
-#print axioms Book.rest
 end
 end MIPStar.Connes.Phase3Gap.Fare

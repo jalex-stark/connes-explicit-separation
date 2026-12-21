@@ -37,6 +37,4 @@ theorem recovery (hu : Effect U) (hv : Effect V) (hp : Effect P)
   linarith only [core hu hv hp hr hq uv ur uq pv pq ψ, active hu hp hr hq ur uq pq ψ,
     other hu uid (V ψ) (P (Q ψ))]
 
-#print axioms calibrated
-#print axioms recovery
 end MIPStar.Connes.PinScore

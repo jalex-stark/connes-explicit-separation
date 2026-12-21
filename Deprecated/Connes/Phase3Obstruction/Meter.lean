@@ -50,6 +50,5 @@ theorem nodeOrders (hp : 0 ≤ X) (h : node B n X ≤ q^2) : Orders B q X := by
       (fun j _ => sum_nonneg fun i _ => spotPos B hp j i) (mem_univ j)).trans
       ((le_add_of_nonneg_left (sum_nonneg fun j _ => slotChargePos B n hp j)).trans h))
 
-#print axioms nodeOrders
 end
 end MIPStar.Connes.Phase3Obstruction

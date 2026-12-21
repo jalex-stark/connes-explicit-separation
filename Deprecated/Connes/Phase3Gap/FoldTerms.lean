@@ -95,7 +95,5 @@ theorem sharp {r : ℕ} (s : Attempt Fold65.table Z η) (ht : size Z = 1)
   · push_cast
     linarith only [e,q,s.pos]
 
-#print axioms terms
-#print axioms sharp
 end
 end MIPStar.Connes.Phase3Gap.FastFold

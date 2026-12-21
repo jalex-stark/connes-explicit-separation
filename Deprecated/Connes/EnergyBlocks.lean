@@ -25,6 +25,5 @@ theorem charge {w a : ℕ} (S : FiniteSpec n m 4 4 X Y) {q : Corr (Fin n) (Fin m
   exact mul_le_mul (by exact_mod_cast hw) hl
     (sub_nonneg.mpr (S.played.winProb_le_one hp)) (by positivity)
 
-#print axioms charge
 end
 end MIPStar.Connes.Energy

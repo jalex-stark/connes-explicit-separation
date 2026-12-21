@@ -29,6 +29,4 @@ theorem key (i : Fin l) (x : Fin w) (a : Bit) (h : sign s i x = a) :
 variable (hs : Ready s)
 include hs
 
-#print axioms same
-#print axioms key
 end MIPStar.Connes.PinScore

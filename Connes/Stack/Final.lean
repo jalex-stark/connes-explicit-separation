@@ -29,6 +29,4 @@ theorem dimension_lower {Y : Matrix (Fin m) (Fin d) ℂ} (hY : IsStarProjection 
   exact ((le_div_iff₀ (Nat.cast_pos.mpr (NeZero.pos d))).mp h₁).trans
     (Nat.cast_le.mpr h₂)
 
-#print axioms dimension_lower
-
 end MIPStar.Connes.Stack

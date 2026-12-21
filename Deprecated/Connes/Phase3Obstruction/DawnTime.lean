@@ -66,5 +66,4 @@ theorem step (u : Paid.first B n Z ≤ q^2) (v : last B n (Weighted.block B n Z)
   rw [e] at u v ⊢
   exact inputs u v hn hm (ht.trans ha) hp hu (hx.trans (by linarith))
 
-#print axioms step
 end MIPStar.Connes.Phase3Obstruction.Dawn.Day

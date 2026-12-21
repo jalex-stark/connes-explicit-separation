@@ -138,7 +138,4 @@ theorem endLight {m : ℕ} (lo : 21 ≤ m) (hi : m ≤ 104) (h : Light B n P Q r
     unfold Weighted.budget
     linarith only [mul_le_mul_of_nonneg_right hq ha]
 
-#print axioms beginLight
-#print axioms Light.advanceFine
-#print axioms endLight
 end MIPStar.Connes.Phase3Obstruction

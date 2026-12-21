@@ -67,7 +67,5 @@ theorem travel (X : CMatrix d) (hx : matrixOpNorm X ≤ 1) (j : ℕ) :
     linarith only [ih,triangle X (chain (B.channel n) j X) (B.channel n (chain (B.channel n) j X)),
       m,y,Real.sqrt_nonneg (cost B.G (chain (B.channel n) j X))]
 
-#print axioms gain
-#print axioms travel
 end Control
 end MIPStar.Connes.Heat

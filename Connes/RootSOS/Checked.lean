@@ -19,9 +19,4 @@ theorem posChecked : ∀ i : Fin 6, cert.basis i.val = [i.val] := by decide +ker
 theorem negChecked : ∀ i : Fin 6, cert.basis (6 + i.val) = [flip i.val] := by
   decide +kernel
 
-#print axioms totalChecked
-#print axioms emptyChecked
-#print axioms posChecked
-#print axioms negChecked
-
 end MIPStar.Connes.RootSOS

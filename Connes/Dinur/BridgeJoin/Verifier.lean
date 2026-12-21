@@ -33,7 +33,6 @@ local notation "D₁" => Q.plan (F := F₀) (fun f => Prod.snd (Prod.fst f)) (fu
 local notation "lhs₀" => T.lhs (P.targets Q)
 local notation "rhs₀" => T.rhs (P.targets Q)
 
-
 theorem code_prior : Prior (D₀).scheme (D₁).scheme := by
   intro z h
   exact disintegrate_flags (fun H i => uniformOn (fiber H i)) (fun G j => uniformOn (fiber G j))
@@ -76,8 +75,4 @@ theorem verifier {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [Deci
     (code_prior P Q) (code_stable P Q T) ?_
   convert code_fixed P Q T using 1
 
-#print axioms code_prior
-#print axioms code_stable
-#print axioms code_fixed
-#print axioms verifier
 end MIPStar.Connes.Dinur.BridgeJoin

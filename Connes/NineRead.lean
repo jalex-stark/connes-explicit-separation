@@ -69,7 +69,5 @@ theorem size_pull (p : Meter α d) (q : Meter β k) (u : U d) (v : U k)
     simp only [conjTranspose_conjTranspose,Matrix.mul_assoc]
   rw [t,size,rectHSNorm_mul_unitary,rectHSNorm_unitary_mul]
 
-#print axioms twice
-#print axioms size_pull
 end
 end MIPStar.Connes.Nine

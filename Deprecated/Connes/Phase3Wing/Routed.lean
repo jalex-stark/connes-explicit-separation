@@ -62,6 +62,5 @@ theorem bound [NeZero QA] [NeZero QB] {a u : ℕ}
     (r:=a+9) (w:=u) (by omega) hm P' Q' hr ht
   exact reject v fb he hn
 
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Wing

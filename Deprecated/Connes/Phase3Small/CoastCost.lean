@@ -78,6 +78,5 @@ def trial : Weft.Trial c T (32*((budget:ℝ)/10*δ)) where
   pos := mul_nonneg (by norm_num) (mul_nonneg (div_nonneg (Nat.cast_nonneg _) (by norm_num)) D.nonneg)
   test x y t a b z := mul_le_mul_of_nonneg_left (recover D h bill x y t a b z) (by norm_num)
 
-#print axioms trial
 end
 end MIPStar.Connes.Phase3Small.Coast

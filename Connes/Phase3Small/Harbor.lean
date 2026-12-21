@@ -63,7 +63,5 @@ variable {s u c} (D : Rates (w:=w) τ r (s.board (u.board c)) T δ)
 def alice (x : Fin l) : Obs d := Tide.plain (D.a (s.p.x x))
 def bob (y : Fin (m+t)) : Obs k := Tide.plain (D.b (s.p.y y))
 
-#print axioms steady
-#print axioms tilt
 end
 end MIPStar.Connes.Phase3Small.Harbor

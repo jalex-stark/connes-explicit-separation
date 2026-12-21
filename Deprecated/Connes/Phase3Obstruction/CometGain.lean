@@ -65,6 +65,4 @@ theorem distance (g : Control B δ s) (v₁ : Scale.Shift B.shears (tiny s))
     unfold Y at a b c
     linarith only [a,b,c,ih,pair g v₁ u₁ hn X hx]
 
-#print axioms gain
-#print axioms distance
 end MIPStar.Connes.Phase3Obstruction.Comet

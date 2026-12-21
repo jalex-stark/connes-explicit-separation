@@ -59,7 +59,5 @@ theorem parallel (i j : J) :
   rw [← LR] at t
   exact (w.trans t.symm).mono (by linarith)
 
-#print axioms crossed
-#print axioms parallel
 end
 end MIPStar.Connes.Phase3Small.Snap

@@ -18,6 +18,5 @@ set_option maxHeartbeats 2400000
 
 theorem directs : directPairs 98 guide = true := by decide
 
-#print axioms directs
 end
 end MIPStar.Connes.Phase3Wing.Refine

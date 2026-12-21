@@ -40,7 +40,5 @@ theorem initial_valid : initial.Valid := by
   · exact thermal_link
   all_goals norm_num [initial,thermal,basicWindow,tiny]
 
-#print axioms initial_valid
-
 end
 end MIPStar.Connes.Terminal

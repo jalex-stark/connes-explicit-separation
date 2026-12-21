@@ -37,8 +37,6 @@ theorem shift_step (i j : I) :
   rw [R,← Matrix.mul_assoc _ T] at a
   exact ((g.shift_corner i j).trans a).mono (by linarith only [g.pos])
 
-#print axioms shift_step
-
 end Sharp
 
 namespace Sharp
@@ -92,8 +90,6 @@ theorem W_pair (h : i ≠ j) :
     Obs.at_left,Obs.at_left,chosen_yes,chosen_no i j h,Matrix.add_mul] at a
   simpa only [bit,if_true,Bool.false_eq_true,if_false,one_smul,zero_smul,add_zero,
     Matrix.add_mul,Matrix.zero_mul] using a
-
-#print axioms W_pair
 
 end Sharp
 

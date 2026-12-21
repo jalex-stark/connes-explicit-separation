@@ -91,8 +91,5 @@ theorem close [NeZero l] [NeZero t] [NeZero a] [NeZero b] [NeZero n] [NeZero m] 
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms extract
-#print axioms bound
-#print axioms close
 end
 end MIPStar.Connes.Phase3Gap.Bundle

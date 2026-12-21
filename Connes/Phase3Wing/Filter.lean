@@ -49,7 +49,5 @@ theorem restrictive (p : IsStarProjection P) (q : IsStarProjection Q)
   rw [combine,sign_L,Matrix.mul_add]
   exact w.mono (by linarith only)
 
-#print axioms commute
-#print axioms restrictive
 end
 end MIPStar.Connes.Phase3Wing.Foil

@@ -132,5 +132,4 @@ theorem pairedBoth (g : Control B δ (r+21)) (hr : r ≤ 64) :
     Paired B.H (tiny r) ∧ Paired B.G (tiny r) :=
   ⟨pairedFive g rfl,pairedNine g rfl hr⟩
 
-#print axioms pairedBoth
 end MIPStar.Connes.Phase3Obstruction

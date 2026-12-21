@@ -36,5 +36,4 @@ theorem diagonal (hx : matrixOpNorm X ≤ 1) :
   unfold FiveSharp.factor
   linarith only [sq_nonneg δ]
 
-#print axioms diagonal
 end MIPStar.Connes.Skew

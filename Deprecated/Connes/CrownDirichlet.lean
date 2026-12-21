@@ -44,7 +44,5 @@ theorem heat_cross (n : ℕ) (X Y : CMatrix d) :
       rw [heat,heat,pow_succ,Module.End.mul_apply],(metric d).sub,Nat.cast_succ]
     linarith only [m,e,p]
 
-#print axioms heat_cross
-
 end
 end MIPStar.Connes.Crown

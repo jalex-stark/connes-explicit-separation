@@ -97,6 +97,4 @@ theorem heatSquared
     (show cost U X - 100*tiny s^2 ≤ 1 by linarith only [m,sq_nonneg (tiny s)])
   linarith only [cumulative g X hx n,a,e]
 
-#print axioms shortSquared
-#print axioms heatSquared
 end MIPStar.Connes.Phase3Obstruction.Scale

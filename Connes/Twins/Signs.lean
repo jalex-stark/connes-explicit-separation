@@ -92,7 +92,4 @@ theorem two_signs (hc : FiniteUCPDefectControl U T κ β)
     refine ⟨hb, ?_⟩
     simpa only [R, expect_sum_comm, matrixSignSum_expect_map_energy] using he
 
-#print axioms ball_estimate
-#print axioms two_signs
-
 end MIPStar.Connes.Twins

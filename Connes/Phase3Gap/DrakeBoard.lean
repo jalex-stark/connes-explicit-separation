@@ -38,6 +38,4 @@ def partner (i : Fin 11) := pairs.get ⟨i.val,i.isLt⟩
 
 theorem ready : Branch.ready plan Saber.table partner := by decide +kernel
 
-#print axioms ready
-#print axioms valid
 end MIPStar.Connes.Phase3Gap.DrakeBoard

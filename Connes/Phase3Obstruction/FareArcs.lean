@@ -55,6 +55,5 @@ theorem copyForward (h : Model.Replica D ε x y) (u : disp x D ≤ 7*ε) (v : di
   exact ⟨(Model.transfer u v t w m j₁ e s.1).mono (by linarith only [p.pos]),
     (Model.transfer u v t w m j₂ e' s.2).mono (by linarith only [p.pos])⟩
 
-#print axioms copyForward
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

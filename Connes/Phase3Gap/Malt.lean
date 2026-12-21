@@ -108,8 +108,5 @@ theorem growing (s : Attempt Fold65.table Z η) (ht : size Z = 1)
   exact season (by linarith only [x]) (by linarith only [e,q,s.pos]) g
     (claims s.pos g (gather g (cycles s)))
 
-#print axioms claims
-#print axioms season
-#print axioms growing
 end
 end MIPStar.Connes.Phase3Gap.FastFold

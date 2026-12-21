@@ -40,5 +40,4 @@ theorem Stage.project [NeZero d]
       (sub_nonneg.mp h.proj.one_sub_nonneg)
     exact WeightedNear.mono (ht.target j) (change_scale hb hd (by omega))
 
-#print axioms Stage.project
 end MIPStar.Connes.Weighted

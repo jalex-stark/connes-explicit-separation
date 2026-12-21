@@ -70,8 +70,5 @@ theorem supported (hz : IsStarProjection (Zᴴ*Z)) {hd : Z*Zᴴ ∈ D}
     linarith only [hb]
   · rw [Matrix.mul_smul,Matrix.smul_mul,hc]
 
-#print axioms center
-#print axioms supported
-
 end
 end MIPStar.Connes.Ease

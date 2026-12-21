@@ -42,7 +42,5 @@ theorem Trial.witness (s : Trial c T ε) (p : CanRead c C) (ht : size T = 1)
     rw [Matrix.sub_mul]
     exact ((f i).scale a).mono b
 
-#print axioms Trial.witness
-
 end
 end MIPStar.Connes.Square

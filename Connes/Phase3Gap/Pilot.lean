@@ -47,7 +47,5 @@ theorem shift [NeZero d] {a : U d} {b : U k} {i : ℕ} {t : ℂ}
     disp a (weight (t • Z)) ≤ x :=
   (Point.control ((show Step ((i:ℝ)*η) Z Z a b from m).scale t)).trans w
 
-#print axioms shear
-#print axioms shift
 end
 end MIPStar.Connes.Phase3Gap.Pilot

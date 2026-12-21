@@ -74,7 +74,5 @@ theorem code {e : Relay.Code N M} (z : w.p.Centers) (paths : w.Paths z) (fit : G
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms extract
-#print axioms code
 end
 end MIPStar.Connes.Phase3Small.Tide

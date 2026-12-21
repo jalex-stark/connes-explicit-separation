@@ -90,7 +90,5 @@ theorem mixed_track (B : Base d) (w : Track n) : Mixed (track B w) := by
   · exact (mixed_lazy B.powers).pow j.val
   · exact ((mixed_lazy B.powers).pow j.val).mul (mixed_mid B n)
 
-#print axioms mixed_block
-#print axioms mixed_track
 end
 end MIPStar.Connes.Accel

@@ -63,6 +63,5 @@ theorem point_cost (t : Tested B D e) (hd : IsSelfAdjoint D)
       ((pot_blocks B D n _).trans (mul_le_mul_of_nonneg_right hw hb)) _)
   exact (u.price_le hd a.1 a.2).trans (by linarith only [ht,hq])
 
-#print axioms pot_track
 end
 end MIPStar.Connes.Accel

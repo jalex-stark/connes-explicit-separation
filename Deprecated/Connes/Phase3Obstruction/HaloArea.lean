@@ -43,5 +43,4 @@ theorem cut {z q : ℝ} (hp : IsStarProjection P) (hx : 0 ≤ X)
   norm_num [area]
   linarith only [mul_nonneg hz hs₀,mul_nonneg hq hs₀]
 
-#print axioms cut
 end MIPStar.Connes.Phase3Obstruction.Halo

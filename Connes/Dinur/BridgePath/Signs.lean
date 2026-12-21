@@ -87,6 +87,4 @@ theorem unit_mul {X Y : Op ι} (hx : Xᴴ * X = 1) (hy : Yᴴ * Y = 1) :
     (X * Y)ᴴ * (X * Y) = 1 := by
   rw [conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc Xᴴ X, hx, Matrix.one_mul, hy]
 
-#print axioms proj_orthogonal
-#print axioms obs_mul
 end MIPStar.Connes.Dinur.BridgePath

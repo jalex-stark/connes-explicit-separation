@@ -296,12 +296,4 @@ theorem wins : small.coValue = 1 := by
 theorem uniform (x y : Square.J) : small.toGame.w x y = 1 :=
   Relay.Code.weight mask sheet enc MurrePayload.board x y
 
-#print axioms uniform
-#print axioms paths
-#print axioms fits
-#print axioms centers
-#print axioms layout
-#print axioms left_ok
-#print axioms right_ok
-#print axioms wins
 end MIPStar.Connes.Phase3Small.Murre

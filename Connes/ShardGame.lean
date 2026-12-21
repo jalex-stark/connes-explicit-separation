@@ -16,5 +16,4 @@ theorem wins : small.coValue = 1 := by
     (Braid.Frame.magic v) (Braid.Frame.fits v)
   exact co (w:=w) left_size right_size v.base.nontrivial v.base.central h
 
-#print axioms wins
 end MIPStar.Connes.Shard.Borrow

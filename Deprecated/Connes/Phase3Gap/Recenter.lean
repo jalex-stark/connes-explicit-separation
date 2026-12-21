@@ -291,6 +291,5 @@ theorem restore_cycle (m : ∀ i, Step η Z Z (X i) (Y i)) (h : 0 ≤ η)
     simp only [link_inv,link_mul]
     exact bill (unsigned hs (valid _ _ p.c29))
 
-#print axioms restore_cycle
 end
 end MIPStar.Connes.Phase3Gap.Recenter

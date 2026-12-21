@@ -64,9 +64,5 @@ theorem orbit_sharp (U : Fin 6 → UnitaryMatrix d) {δ : ℝ}
   rw [movement_ad, lap_ad, pair_q] at ht
   exact ht
 
-#print axioms clip_bound
-#print axioms clip_lip
-#print axioms orbit_sharp
-
 end
 end MIPStar.Connes.ShearSharp

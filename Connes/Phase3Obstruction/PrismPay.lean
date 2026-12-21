@@ -81,5 +81,4 @@ theorem pay (p : CMatrix d →ₗ[ℝ] ℝ) (hp : ∀ Y, 0 ≤ Y → 0 ≤ p Y)
   · rw [intervalIntegrable_iff_integrableOn_Ioc_of_le hab]
     exact i.mono_set fun _ ht => ha.trans_lt ht.1
 
-#print axioms pay
 end MIPStar.Connes.Phase3Obstruction.Prism

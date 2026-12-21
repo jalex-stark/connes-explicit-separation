@@ -71,5 +71,4 @@ theorem gain (g : Control B (9/2*δ) s) (v₁ : Scale.Shift B.shears (tiny s))
   linarith only [t,a,u,sq_nonneg (tiny s),mul_le_mul_of_nonneg_right b (tiny_pos s).le,
     mul_nonneg (Nat.cast_nonneg (α:=ℝ) c) (mul_nonneg (Real.sqrt_nonneg (cost B.G X)) (tiny_pos s).le)]
 
-#print axioms gain
 end MIPStar.Connes.Phase3Obstruction.Ray

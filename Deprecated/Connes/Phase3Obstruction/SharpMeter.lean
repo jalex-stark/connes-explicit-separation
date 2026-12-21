@@ -138,6 +138,4 @@ theorem lengths :
 
 end Metered
 
-#print axioms Metered.reach
-#print axioms Metered.lengths
 end MIPStar.Connes.Phase3Obstruction.Sharp

@@ -23,6 +23,4 @@ theorem stack (C : Refine.OverlapCover U n) {b : ℝ} (g : Crown.Ready U b)
       matrixIntertwiningEnergy d (Fin.append U U) W Y ≤ (1/2:ℝ)^124 :=
   stack_sharp C g (hb.trans (by norm_num))
 
-#print axioms stack
-
 end MIPStar.Connes.Restack

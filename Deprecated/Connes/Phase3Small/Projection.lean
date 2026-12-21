@@ -58,7 +58,6 @@ theorem replace (u v : Site) (a b : I) :
   rw [← Matrix.mul_assoc,← Matrix.mul_assoc] at y
   exact (x.trans y).mono (by linarith)
 
-#print axioms replace
 end Middle
 end
 end MIPStar.Connes.Phase3Small

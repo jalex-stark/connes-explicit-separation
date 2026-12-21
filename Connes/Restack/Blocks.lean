@@ -36,7 +36,4 @@ theorem lifted_estimate [NeZero d] (R : Pruned C m)
   simp only [block_sub, block_amp]
   exact two_signs hc (by positivity) _ (signed_bound R X hx)
 
-#print axioms liftJ_energy
-#print axioms lifted_estimate
-
 end MIPStar.Connes.Restack

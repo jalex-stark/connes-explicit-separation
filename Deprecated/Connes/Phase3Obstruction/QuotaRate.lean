@@ -59,6 +59,5 @@ theorem totalRate (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (n k : ℕ) :
   rw [← sum_mul,totalNode,mul_assoc]
   exact mul_le_mul_of_nonneg_right (levelFin k) (by positivity)
 
-#print axioms totalRate
 end
 end MIPStar.Connes.Phase3Obstruction

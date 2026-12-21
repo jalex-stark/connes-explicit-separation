@@ -34,5 +34,4 @@ theorem signs_only : RowsOnly (board s e) (.inl : Fin w → Slot l w) := by
   change ((schedule s e).count (x,y) : ℝ) = 0
   rw [List.count_eq_zero_of_not_mem h0,Nat.cast_zero]
 
-#print axioms signs_only
 end MIPStar.Connes.PinSide

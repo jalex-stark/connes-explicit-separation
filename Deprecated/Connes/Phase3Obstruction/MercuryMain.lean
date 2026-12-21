@@ -35,7 +35,5 @@ theorem four (f₀ : Provides p₀ r₀) (f : Provides p r) (hp : Budget precisi
   rw [(Four.pad_mark B).1,(Four.pad_mark B).2] at t
   exact unpad t
 
-#print axioms four
-
 end
 end MIPStar.Connes.Phase3Obstruction.Mercury

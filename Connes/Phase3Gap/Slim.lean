@@ -75,5 +75,4 @@ variable {o p c} [NeZero q] [NeZero r]
 
 variable [NeZero l] [NeZero t]
 
-#print axioms faithful
 end MIPStar.Connes.Phase3Gap.Slim

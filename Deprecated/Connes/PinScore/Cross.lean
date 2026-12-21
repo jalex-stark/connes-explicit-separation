@@ -45,6 +45,4 @@ theorem cross (hu : Effect U) (hp : Effect P) (hq : Effect Q) (hr : Effect R) (h
     pair_swap (1-V) U,pair_swap V (1-U)] at k
   exact k
 
-#print axioms transfer
-#print axioms cross_eq
 end MIPStar.Connes.PinScore

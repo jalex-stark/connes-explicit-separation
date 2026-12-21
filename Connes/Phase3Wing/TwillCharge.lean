@@ -35,6 +35,5 @@ theorem price (p : 0 ≤ δ) (h : energy ρ ≤ 4*δ^2) (j m : J) :
     (by positivity : 0 ≤ 4*δ^2))
   nlinarith only [v,p,sq_nonneg δ]
 
-#print axioms price
 end
 end MIPStar.Connes.Phase3Wing.Twill.Opt

@@ -65,5 +65,4 @@ theorem bill_mono {m b h g i e f c m' b' h' g' i' e' f' c' : ℝ}
   add_le_add hb (add_le_add hm (add_le_add hh (add_le_add hg (add_le_add hi
     (add_le_add hm (add_le_add he (add_le_add hf hc)))))))
 
-#print axioms rms_bill
 end MIPStar.Connes.Dinur.BridgePath

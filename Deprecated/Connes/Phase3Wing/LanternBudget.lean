@@ -29,6 +29,5 @@ theorem bound {a b c d e f N : ℕ} {y : ℝ} (u : ℕ)
   have v := h.trans (estimate r q x j _ _ (index_ne j b₀) (sep_ne j b₀) ha g₀)
   exact combine (by linarith only [v]) hd sp (by positivity) w
 
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Wing.Lantern

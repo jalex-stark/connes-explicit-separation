@@ -66,6 +66,5 @@ theorem forward (g : s.Valid c) (w : Single p s c)
     ∃ (D K : ℕ) (Y : Rect D K), size Y = 1 ∧ Nonempty (Attempt c Y (10*θ)) :=
   (paid w e u z h).recover g ht
 
-#print axioms forward
 end
 end MIPStar.Connes.Phase3Wing.Heddle

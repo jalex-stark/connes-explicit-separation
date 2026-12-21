@@ -37,7 +37,5 @@ theorem Board.precise (hp : CanRead c C) (hc : C ≤ 2^b) (hw : c.samples.length
   rw [Board.total]
   exact_mod_cast hw
 
-#print axioms Board.precise
-
 end
 end MIPStar.Connes.Square

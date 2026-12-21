@@ -66,6 +66,4 @@ theorem attainable (hr : Ready s) (he : Free s e) (hm : Model (spec s).played (b
   rw [k]
   simp [List.map_const',mul_comm]
 
-#print axioms exact_item
-#print axioms attainable
 end MIPStar.Connes.PinSide

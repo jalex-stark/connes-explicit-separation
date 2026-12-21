@@ -63,7 +63,5 @@ theorem arcMean : avg arc = 90/19 := by
   rw [Crown.Grid.avg_eq,u]
   norm_num
 
-#print axioms variance
-#print axioms costMean
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

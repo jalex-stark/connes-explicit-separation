@@ -62,5 +62,4 @@ theorem bilateral (hv1 : v < 1) (x : ι × κ → ℂ) :
       BridgeJoin.sq x by ring] at h
   exact h
 
-#print axioms bilateral
 end MIPStar.Connes.Dinur.BridgeWalsh.Cell

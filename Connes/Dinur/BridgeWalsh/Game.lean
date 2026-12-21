@@ -93,7 +93,4 @@ theorem UniformBound.answers {A' B' : Type} [Fintype A'] [Fintype B']
   simp only [BridgeHybrid.event_group] at hs
   exact hs
 
-#print axioms game_score_le
-#print axioms game_uniform
-#print axioms UniformBound.answers
 end MIPStar.Connes.Dinur.BridgeWalsh

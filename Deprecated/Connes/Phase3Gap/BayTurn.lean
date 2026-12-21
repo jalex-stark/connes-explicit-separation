@@ -55,7 +55,5 @@ theorem turn (g : valid c s) (u : Weft.Trial (play c s) T ε) (e : s x = some z)
   simp only [slim_proj] at f
   exact f.trans (by linarith only [sq_nonneg ε])
 
-#print axioms motion
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Gap.Bay

@@ -70,11 +70,5 @@ theorem unsigned_markov_gap (u : Fin 6 → unitary (M d)) {ε : ℝ}
   simp only [energy, Nat.cast_ofNat]
   linarith only [t]
 
-#print axioms conjugation_gap_norm
-#print axioms unsigned_conjugation_gap_norm
-#print axioms conjugation_gap
-#print axioms unsigned_conjugation_gap
-#print axioms unsigned_markov_gap
-
 end
 end MIPStar.Connes.RootSOS

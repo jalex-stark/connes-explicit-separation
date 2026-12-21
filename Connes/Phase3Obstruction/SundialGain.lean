@@ -58,5 +58,4 @@ theorem step (a : Ray.Regular B δ) (hd : 1024*δ ≤ q)
     (mul_nonneg (Nat.cast_nonneg (α:=ℝ) g) hp)
   linarith only [f,c,mul_le_mul_of_nonneg_right w (sq_nonneg q)]
 
-#print axioms step
 end MIPStar.Connes.Phase3Obstruction.Sundial

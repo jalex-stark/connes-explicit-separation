@@ -46,7 +46,5 @@ theorem perfect [NeZero l] (e : honest c p s o = true) (g : valid c p = true)
     simp only [pull,exactPlay,t₀,potential,Trit.scale,view,k]
     exact shadow h2 hc u h _ _ _ _ v₀
 
-#print axioms perfect
-
 end
 end MIPStar.Connes.Clip

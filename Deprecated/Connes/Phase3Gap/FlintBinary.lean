@@ -13,5 +13,4 @@ theorem split (p : k+m=97) (h : ¬ Point.Witness (tiny r)) :
     Result (slice p) (60+k) (60+m) (2*r+99) :=
   roundDown (slice_of p h)
 
-#print axioms split
 end MIPStar.Connes.Phase3Gap.FlintBinary

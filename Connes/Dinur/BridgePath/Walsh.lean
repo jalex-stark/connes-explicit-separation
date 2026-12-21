@@ -59,6 +59,4 @@ theorem scalar_walsh (H : Twist U) (hsym : ∀ u w, H.bit u w = H.bit w u)
     rw [if_neg hw, zero_mul, mul_zero]
   · simp
 
-#print axioms walsh_rows
-#print axioms scalar_walsh
 end MIPStar.Connes.Dinur.BridgePath

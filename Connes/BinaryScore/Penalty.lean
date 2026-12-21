@@ -32,5 +32,4 @@ variable {X Y A B : Type} [Fintype X] [Fintype Y] [Fintype A] [Fintype B]
 
 variable (S : CoStrategy (X × A) (Y ⊕ X × A) Bool B H) (e : Bool ≃ B)
 
-#print axioms contraction
 end MIPStar.Connes.BinaryScore

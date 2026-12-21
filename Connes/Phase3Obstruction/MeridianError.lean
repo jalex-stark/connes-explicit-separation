@@ -46,5 +46,4 @@ theorem along (a : cell s⁻¹ r X q) (b : cell t r X q) :
     simp
   rwa [k] at w
 
-#print axioms along
 end MIPStar.Connes.Phase3Obstruction.Meridian

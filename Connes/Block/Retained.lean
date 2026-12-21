@@ -141,9 +141,5 @@ theorem bounds {v : M d} (hv : v ∈ unitary (M d)) (i j : W.res.I) :
 
 end Weights
 
-#print axioms Weights.keep_ratio
-#print axioms Weights.loss
-#print axioms Weights.bounds
-
 end
 end MIPStar.Connes.Block

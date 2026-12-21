@@ -24,5 +24,4 @@ theorem movement (g : Regular B δ) (hd : 2048*δ ≤ tiny s) (v₁ : Shift B.sh
   change hsNorm (X-B.channel n X)^2 ≤ (↑(1:ℕ):ℝ) * _ at a
   simpa only [Nat.cast_one,one_mul] using a
 
-#print axioms movement
 end MIPStar.Connes.Phase3Obstruction.Birch

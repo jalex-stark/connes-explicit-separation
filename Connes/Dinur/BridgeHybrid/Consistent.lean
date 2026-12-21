@@ -109,8 +109,4 @@ theorem consistent (v : ι × κ → ℂ) (P1 P2 P4 : Projectors A ι) (Q1 Q2 Q4
   rw [mul_add, mul_add, mul_add]
   exact add_le_add e (add_le_add (add_le_add (add_le_add a b) c) d)
 
-#print axioms Hybrid.checks_of_pass
-#print axioms both_changes
-#print axioms consistent
-
 end MIPStar.Connes.Dinur.BridgeHybrid

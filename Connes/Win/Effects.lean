@@ -89,9 +89,5 @@ theorem effect_sum (s : Face) (v : Fin 4 → G) {n : ℤ} {f : Fin 4 → Fin 4 �
     rw [if_neg h.symm, mul_zero, zero_smul]
   · exact fun h => False.elim (h (mem_univ _))
 
-#print axioms effect_pos
-#print axioms effect_sum
-#print axioms commute
-
 end
 end MIPStar.Connes.Win

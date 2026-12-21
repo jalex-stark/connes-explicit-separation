@@ -93,6 +93,5 @@ theorem fleetBill (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (n k : ℕ) :
   unfold fleetCost lampRate shearRate tipRate
   ring
 
-#print axioms fleetBill
 end
 end MIPStar.Connes.Phase3Obstruction

@@ -64,5 +64,4 @@ theorem shifts (g : Regular B δ) (p : Bridges B δ) (hx : matrixOpNorm X ≤ 1)
   rw [Equiv.apply_symm_apply] at t
   exact (Near.ad_inv.mp t).symm
 
-#print axioms shifts
 end MIPStar.Connes.Phase3Obstruction.Flint

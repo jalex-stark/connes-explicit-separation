@@ -22,6 +22,5 @@ theorem orig (read : Point.Reading c C)
   rw [show 4*2^(z:ℕ)*(ε/4) = 2^z*ε by ring]
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms orig
 end
 end MIPStar.Connes.Phase3Gap.Point

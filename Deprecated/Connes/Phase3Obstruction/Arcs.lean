@@ -99,8 +99,5 @@ theorem arcMean :
     show Fintype.card F = 19 by decide,nsmul_eq_mul]
   norm_num
 
-#print axioms arcBounds
-#print axioms costMean
-#print axioms arcMean
 end
 end MIPStar.Connes.Phase3Obstruction

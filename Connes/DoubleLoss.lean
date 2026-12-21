@@ -64,8 +64,6 @@ def magic : Magic T (32*δ) where
     intro u v t w
     simp [check,t,w,h]
 
-#print axioms magic
 end Raw
-#print axioms decode
 end
 end MIPStar.Connes.Double

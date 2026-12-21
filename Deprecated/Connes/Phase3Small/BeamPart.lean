@@ -85,7 +85,5 @@ theorem bundle {x : Fin n} {y : Fin m} (o : c.row x = none) {f : Face l}
       Matrix.mul_zero,size,rectHSNorm_zero,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow]
     exact sq_nonneg _
 
-#print axioms bundle
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Small.Beam.Read

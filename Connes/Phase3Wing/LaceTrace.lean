@@ -632,6 +632,5 @@ theorem trace (g : Registers T (standin Q find 0 0) δ)
     simp only [Clip.read,same 0 (by decide),same 23 (by decide),same 60 (by decide)] at u
     exact u.mono (by linarith only [g.nonneg])
 
-#print axioms trace
 end
 end MIPStar.Connes.Phase3Wing.Lace.Line

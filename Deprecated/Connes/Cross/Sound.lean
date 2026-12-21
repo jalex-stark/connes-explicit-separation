@@ -53,7 +53,5 @@ theorem sound (h : Completes s s' t) (v : supplied s f = true)
   exact (mul_le_mul_of_nonneg_right (show (32:ℝ)*(25*(3*640)) ≤ 2^21 by norm_num)
     (tiny_pos _).le).trans (tiny_mul (by omega))
 
-#print axioms sound
-
 end
 end MIPStar.Connes.Cross

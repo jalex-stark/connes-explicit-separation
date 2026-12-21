@@ -43,6 +43,5 @@ theorem sound (z : Reps w) (a : p.Valid w c) (x : Readout l) (y : Readout t)
     (c:=p.board c) (f:=x) (g:=y) S.corr_isProb (sub_le_comm.mp e.le) hr
   exact h (extract s ht z a f)
 
-#print axioms sound
 end
 end MIPStar.Connes.Double

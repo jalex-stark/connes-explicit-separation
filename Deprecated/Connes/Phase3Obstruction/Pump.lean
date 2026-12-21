@@ -117,5 +117,4 @@ theorem Funds.run (u : Funds B n k (budget m a) Z)
   exact (u.shift (i:=i) (l:=1) (by omega)).cycle hn hm le_rfl ha
     (b.pos hp) (b.le_one hu) ((b.hs Z).trans hx)
 
-#print axioms Funds.run
 end MIPStar.Connes.Phase3Obstruction

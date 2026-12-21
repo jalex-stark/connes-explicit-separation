@@ -76,7 +76,5 @@ theorem alert (s : Attempt page T ε) (x : Fin 51) (e : trimmed x = true) :
     push_cast
     linarith only [s.pos]
 
-#print axioms paired
-#print axioms alert
 end
 end MIPStar.Connes.Phase3Small.Birch

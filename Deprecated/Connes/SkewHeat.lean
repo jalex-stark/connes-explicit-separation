@@ -24,5 +24,4 @@ theorem base_pair {B : Base d} (g : B.Inputs δ) (up : r ≤ 77) (hd : δ ≤ ti
     exact g.averaged hx ht hu hv
   exact Bound.both ctrl
 
-#print axioms base_pair
 end MIPStar.Connes.Skew

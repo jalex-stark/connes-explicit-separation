@@ -26,5 +26,4 @@ theorem reach_close (ok : Compatible c R S) [NeZero n] [NeZero m] {G : Type} [Gr
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms reach_close
 end MIPStar.Connes.Phase3Gap.Slim

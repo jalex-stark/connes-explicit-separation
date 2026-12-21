@@ -40,5 +40,4 @@ theorem bound (hp : 0 < P) (hq : P ≤ 1) (hx : BridgeJoin.sq x = P) (hd : 0 < d
 
 end Family
 
-#print axioms Family.bound
 end MIPStar.Connes.Dinur.BridgePath

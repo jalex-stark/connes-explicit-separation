@@ -99,8 +99,5 @@ theorem point_smallerRight_at (read : Point.Reading Saber.table C) (hC : 0 < C)
   point_moved_at Saber.Balance.valid right_count Saber.Balance.perfect read hC (by decide)
     (by norm_num; exact h) deny
 
-#print axioms point_saber_at
-#print axioms point_smallerLeft_at
-#print axioms point_smallerRight_at
 end
 end MIPStar.Connes.Phase3Weft

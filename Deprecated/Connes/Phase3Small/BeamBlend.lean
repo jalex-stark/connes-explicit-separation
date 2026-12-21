@@ -91,6 +91,5 @@ theorem moved (i : Fin t) (y : Fin m) :
     simp only [loss,yes,if_true,sum_const_zero]
     exact sq_nonneg _
 
-#print axioms moved
 end
 end MIPStar.Connes.Phase3Small.Beam.Read

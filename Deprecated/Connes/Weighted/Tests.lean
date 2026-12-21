@@ -21,7 +21,5 @@ theorem slot_card : Fintype.card Slot ≤ 2^25 := by
     Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, ZMod.card]
   norm_num
 
-#print axioms slot_card
-
 end
 end MIPStar.Connes.Weighted

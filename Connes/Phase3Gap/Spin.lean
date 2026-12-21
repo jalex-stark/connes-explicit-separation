@@ -362,6 +362,5 @@ theorem whole (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (h : 0 ≤ �
     simp only [link_inv,link_mul]
     exact unsigned hs (a _ _ p.c29)
 
-#print axioms whole
 end
 end MIPStar.Connes.Phase3Gap.Spin

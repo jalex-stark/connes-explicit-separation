@@ -26,7 +26,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end Pine
 
 namespace Elm
@@ -49,7 +48,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end Aspen
 
 namespace Ash
@@ -64,7 +62,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end Ash
 
 end MIPStar.Connes.Phase3Gap

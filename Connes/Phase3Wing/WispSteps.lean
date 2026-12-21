@@ -117,6 +117,5 @@ theorem restore_cost (i : Fin 48) : Moves Z η (fees i) (restore X i) (restore Y
   · exact ((((m 2).mul (m 12)).mul (m 2).inv).mul (m 11))
   · exact ((m 5).mul (m 3))
 
-#print axioms restore_cost
 end
 end MIPStar.Connes.Phase3Wing.WispSteps

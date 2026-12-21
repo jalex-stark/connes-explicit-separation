@@ -36,5 +36,4 @@ theorem normalized_cross (hval : G.qValue ≤ v) (hv : v ≤ 1) (ξ : ι × κ �
 
 end Matches
 
-#print axioms Matches.normalized_cross
 end MIPStar.Connes.Dinur.BridgeClosed

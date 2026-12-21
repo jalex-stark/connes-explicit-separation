@@ -66,6 +66,5 @@ theorem flatBoth (n i j : F) :
   unfold flatBase
   exact ⟨u.mono (by linarith only [(disp_pos _ _).trans dx]),a.mono (by linarith only [disp_digit dx n])⟩
 
-#print axioms flatBoth
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

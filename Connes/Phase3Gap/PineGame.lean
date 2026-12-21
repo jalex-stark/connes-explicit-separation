@@ -134,8 +134,4 @@ theorem last : shape.right.Safe plan.right := by unfold Codec.Safe; decide +kern
 def small : CGame := game shape plan Weft.Equal.board
 theorem unit_weights (x : Fin 14) (y : Fin 14) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-#print axioms layout
-#print axioms first
-#print axioms last
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Gap.Pine

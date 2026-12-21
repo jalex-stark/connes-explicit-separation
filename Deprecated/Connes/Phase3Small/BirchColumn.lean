@@ -62,7 +62,5 @@ theorem rotate {m : ℕ}
     mul_le_mul_of_nonneg_right (by exact_mod_cast u) s.pos
   linarith only [z',s.pos]
 
-#print axioms swap_pair
-#print axioms rotate
 end
 end MIPStar.Connes.Phase3Small.Birch

@@ -29,5 +29,4 @@ def centers : Reps w where
   first u j := path_of (lo u.1 u.2 j)
   last i v := path_of (hi i v.1 v.2)
 
-#print axioms centers
 end MIPStar.Connes.Shard.SaberCase

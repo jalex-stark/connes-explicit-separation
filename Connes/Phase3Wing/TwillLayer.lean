@@ -92,8 +92,5 @@ theorem first_layer (g : Grid X Y) (V : Test (X × I) (Y × I) A B)
   exact (mul_le_mul_of_nonneg_right (by norm_num : (3500:ℝ) ≤ 2^12) (tiny_pos _).le).trans
     ((tiny_mul (k:=0) (by omega)).trans (tiny_one 0))
 
-#print axioms Echo.links
-#print axioms transport
-#print axioms first_layer
 end
 end MIPStar.Connes.Phase3Wing.Twill

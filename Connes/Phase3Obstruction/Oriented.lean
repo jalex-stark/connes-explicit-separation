@@ -97,6 +97,5 @@ theorem walk (n : ℕ) (i j k : F) :
       one_mul, ← add_assoc, ← sub_sub]
     exact ⟨m.mono (le_of_eq (by ring)),w.mono (le_of_eq (by ring))⟩
 
-#print axioms walk
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

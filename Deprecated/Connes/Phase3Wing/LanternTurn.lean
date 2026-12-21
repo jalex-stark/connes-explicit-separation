@@ -44,6 +44,5 @@ theorem moves (ok : Fine r) : Nonempty (Moves r p) := by
   rw [Square.R_mul]
   exact a.trans t
 
-#print axioms moves
 end
 end MIPStar.Connes.Phase3Wing.Lantern

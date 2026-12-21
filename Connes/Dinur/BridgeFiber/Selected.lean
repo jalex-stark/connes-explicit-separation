@@ -55,9 +55,4 @@ theorem selected_base (f : F) (i : V) (h : P.scheme.base f i ≠ 0)
 
 end Plan
 
-#print axioms Plan.selected_iff
-#print axioms Plan.conditional_hit
-#print axioms Plan.base_fiber
-#print axioms Plan.selected_base
-
 end MIPStar.Connes.Dinur.BridgeFiber

@@ -30,7 +30,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Harbor.restore_axis (Harbor.steady D) layout checked KitePayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.KiteSharp
 
 namespace MIPStar.Connes.Phase3Small.PloverSharp
@@ -49,7 +48,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Harbor.restore_axis (Harbor.steady D) layout checked PloverPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.PloverSharp
 
 namespace MIPStar.Connes.Phase3Small.Murre
@@ -67,7 +65,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Harbor.restore_axis (Harbor.tilt D) layout checked MurrePayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.Murre
 
 namespace MIPStar.Connes.Phase3Small.Auk
@@ -85,7 +82,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Loft.restore_axis (Harbor.steady D) layout checked AukPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.Auk
 
 namespace MIPStar.Connes.Phase3Small.FalconFern
@@ -104,7 +100,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Fern.restore_axis (Harbor.steady D) layout checked FalconPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.FalconFern
 
 namespace MIPStar.Connes.Phase3Small.HeronFern
@@ -123,5 +118,4 @@ theorem sun_at {r b : ℕ} {C : ℝ}
       (Fern.restore_axis (Harbor.tilt D) layout checked HeronPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Small.HeronFern

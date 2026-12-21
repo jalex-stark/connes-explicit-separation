@@ -92,7 +92,5 @@ theorem shadow (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l)
       rw [g] at f
       exact side_zero hc _ _ _ _ _ _ _ f
 
-#print axioms shadow
-
 end
 end MIPStar.Connes.Wire

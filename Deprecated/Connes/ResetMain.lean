@@ -23,6 +23,5 @@ theorem exists_reset [NeZero m] (E D : Fin n → CMatrix m) (hp : ∀ i, IsStarP
   let S : System E D := ⟨hp,ho,ht,hd,hl,fun i => pool (hp i)⟩
   exact ⟨Fintype.card S.sample,⟨Fintype.card_pos.ne'⟩,S.tuple,S.verified⟩
 
-#print axioms exists_reset
 end
 end MIPStar.Connes.Reset

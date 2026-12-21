@@ -33,7 +33,6 @@ theorem origin (ht : size T = 1) (he : 5000*ε ≤ 1) :
     linarith
   exact show 499/1000 ≤ size (g.atC 0) by linarith
 
-#print axioms origin
 end Flow
 variable {δ : ℝ} {g : Snap T ε} {A B : Type} [Fintype A] [Fintype B]
 
@@ -48,8 +47,6 @@ theorem fast_exists (g : Snap T ε) (ht : size T = 1) (he : 5000*ε ≤ 1) :
     Nonempty (FastLift g) := by
   obtain ⟨m⟩ := Flow.available g
   exact ⟨⟨m,Flow.origin g ht he⟩⟩
-
-#print axioms fast_exists
 
 end
 end MIPStar.Connes.Phase3Small

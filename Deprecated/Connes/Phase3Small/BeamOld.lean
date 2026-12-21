@@ -82,7 +82,5 @@ theorem unchanged (x : Fin l) (y : Fin (m+t)) (e : y ∈ (u.board c).choices x) 
         nsmul_eq_mul,Nat.cast_ofNat]
       linarith only [sq_nonneg δ]
 
-#print axioms unchanged
-
 end
 end MIPStar.Connes.Phase3Small.Beam.Read

@@ -105,6 +105,5 @@ theorem lamp_gap [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) :
     abs_of_pos (by norm_num : (0:ℝ) < 10),mul_pow,mul_pow,Real.sq_sqrt (lamp_pos B hp)] at h
   linarith only [h,lamp_pos B hp]
 
-#print axioms lamp_gap
 end
 end MIPStar.Connes.Accel

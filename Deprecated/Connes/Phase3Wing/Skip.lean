@@ -60,6 +60,5 @@ theorem skip (h : Tick F p i x l) (t : Tick F q j x n)
   rw [local_rate]
   exact (from_two e.2.1 k y).mono (by linarith only [nd])
 
-#print axioms skip
 end
 end MIPStar.Connes.Phase3Wing

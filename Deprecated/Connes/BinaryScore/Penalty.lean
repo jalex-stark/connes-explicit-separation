@@ -50,6 +50,4 @@ theorem penalty_nonneg (ha : Fintype.card A = 3) (x : X) :
     0 ≤ penalty e S.corr x := by
   linarith only [sq_nonneg ‖S.ψ - ∑ i, S.alice (x,i) true S.ψ‖, defect_le_penalty S e ha x]
 
-#print axioms defect_le_penalty
-#print axioms penalty_nonneg
 end MIPStar.Connes.BinaryScore

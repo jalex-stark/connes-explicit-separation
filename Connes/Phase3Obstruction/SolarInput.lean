@@ -47,7 +47,6 @@ theorem movedForm (hn : n = 15000) (hp : 0 ≤ Y) (hu : Y ≤ 1) (B : Base d) :
     sq_nonneg (hsNorm (heat B.powers (j+1) (blend B Y) -
       matrixLazyMarkov B.powers (heat B.powers (j+1) (blend B Y))))]
 
-#print axioms movedForm
 end MIPStar.Connes.Phase3Obstruction.Solar.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Solar.Step
@@ -114,5 +113,4 @@ theorem step (h : Paid.first B n Z + Paid.last B n (Weighted.block B n Z) + (bud
       (ht.trans hr) ((y.hs Z).trans (hx.trans (by linarith))) (y.pos hp)
       (y.le_one hu) l₂).close.trans_eq (by ring)
 
-#print axioms step
 end MIPStar.Connes.Phase3Obstruction.Solar.Step

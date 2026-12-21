@@ -96,7 +96,5 @@ theorem wire_apply (s : Face) (i k : Fin 4) (u g : G) :
   rw [OrthogonalFamily.linearIsometry_apply_single]
   exact one_smul ℂ (translated s i u (k,g))
 
-#print axioms wire_apply
-
 end
 end MIPStar.Connes.Win

@@ -15,5 +15,4 @@ theorem point_support {n m l t d k : ℕ} {w : Mask} {τ : Bool} {r : w.p.Center
   intro a e z P f g y hy
   simpa only [Nat.cast_ofNat] using Phase3Wing.Knoll.Mast.special D a e z P f g y hy
 
-#print axioms point_support
 end MIPStar.Connes.Phase3Small.Merlin

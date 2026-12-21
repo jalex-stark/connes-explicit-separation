@@ -122,9 +122,4 @@ variable {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq 
 
 end Closed
 
-#print axioms Hybrid.Checks.mono
-#print axioms Closed.loss12_eq
-#print axioms Closed.c44_pass_iff
-#print axioms Closed.checks
-
 end MIPStar.Connes.Dinur.BridgeHybrid

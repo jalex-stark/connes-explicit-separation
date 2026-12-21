@@ -59,7 +59,5 @@ theorem toll_root (U : Fin 6 → UnitaryMatrix d) (hp : 0 ≤ X) :
   rw [toll_eq]
   exact weighted_cs coef _ coef_pos (fun _ => probe_pos _ hp) coef_sum
 
-#print axioms coef_sum
-#print axioms toll_root
 end
 end MIPStar.Connes.Accel

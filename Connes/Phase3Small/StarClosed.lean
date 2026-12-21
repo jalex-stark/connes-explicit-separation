@@ -14,5 +14,4 @@ namespace MIPStar.Connes.Phase3Small.Star
 theorem uniform (x y : Square.J) : small.toGame.w x y = 1 :=
   Mask.Code.weight mask sheet enc StarPayload.board x y
 
-#print axioms uniform
 end MIPStar.Connes.Phase3Small.Star

@@ -40,8 +40,6 @@ theorem sum_term (a : Series B.H B.powers δ) (hx : matrixOpNorm X ≤ 1)
     pow_le_pow_left₀ (disp_pos _ _) h.except 2,
     pow_le_pow_left₀ (show 0 ≤ 640*δ by positivity) hd 2,sq_nonneg q]
 
-
-
 theorem entry (g : Regular B δ) (t : Rel B δ q X B.t 3) (u : Rel B δ q X B.u 4)
     (v : Rel B δ q X B.v 2) (hx : matrixOpNorm X ≤ 1) (i : Fin 5) (n : F) :
     16*disp (B.H i ^ n.val) (joint B X)^2 ≤
@@ -57,7 +55,6 @@ theorem entry (g : Regular B δ) (t : Rel B δ q X B.t 3) (u : Rel B δ q X B.u 
   rw [←e]
   apply Comet.price (disp_pos _ _)
   linarith only [a,translate B X (B.H i ^ n.val),rest t hx i n,rest u hx i n,rest v hx i n]
-
 
 variable [NeZero d]
 theorem joint_cost (a : Series B.H B.powers δ) (g : Regular B δ) (p : Bridges B δ)
@@ -77,6 +74,5 @@ theorem joint_cost (a : Series B.H B.powers δ) (g : Regular B δ) (p : Bridges 
   linarith only [e,k X,k (joint B X),r,sum_term a hx hd t,sum_term a hx hd u,sum_term a hx hd v,
     he,pow_le_pow_left₀ (show 0 ≤ 640*δ by positivity) hd 2,sq_nonneg q]
 
-#print axioms joint_cost
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

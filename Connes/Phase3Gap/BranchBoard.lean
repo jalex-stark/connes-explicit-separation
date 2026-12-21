@@ -94,6 +94,4 @@ theorem same (x : Fin l) (y : Fin (m+t)) (a b b' : I) (h : preserve s y b b') :
     | false => simp
     | true => rw [w e]
 
-#print axioms good
-#print axioms same
 end MIPStar.Connes.Phase3Gap.Branch

@@ -182,9 +182,5 @@ theorem count_bound {p : ℕ → ℝ} (hp : ∀ f ≤ 5852, 0 ≤ p f)
   rw [all_tests] at h
   linarith only [h]
 
-#print axioms lowerZero
-#print axioms cost
-#print axioms lowerPos
-#print axioms count_bound
 end
 end MIPStar.Connes.Dinur.BeamRun

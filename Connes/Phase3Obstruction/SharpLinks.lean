@@ -82,6 +82,5 @@ theorem linkStep (u v w : UnitaryMatrix d)
   dsimp only
   constructor <;> linarith only [hl.1, hl.2, sq_nonneg e]
 
-#print axioms linkStep
 end
 end MIPStar.Connes.Phase3Obstruction.Sharp

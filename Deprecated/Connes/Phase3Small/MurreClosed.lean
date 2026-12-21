@@ -17,5 +17,4 @@ theorem beam_of {r b : ℕ} {C : ℝ}
       (Harbor.restore_axis (Harbor.tilt D) layout checked MurrePayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms beam_of
 end MIPStar.Connes.Phase3Small.Murre

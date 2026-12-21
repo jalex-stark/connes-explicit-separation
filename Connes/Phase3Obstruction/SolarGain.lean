@@ -62,7 +62,6 @@ theorem gain (c : Step.Metered B n q a b u Z) (hr : length B.powers n (mid B n Z
   dsimp only [f,Y] at w
   linarith only [t,a,u,w,sq_nonneg q]
 
-#print axioms gain
 end MIPStar.Connes.Phase3Obstruction.Solar.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Solar.Energy
@@ -74,7 +73,6 @@ set_option maxRecDepth 15000
 variable {d n k q e u w : ℕ} [NeZero d] {B : Base d} {Z : CMatrix d}
 variable {a b c h v t : ℝ}
 
-
 theorem gain {w R : ℝ} (g : Step.Metered B n w a b c Z)
     (l : length B.powers n (mid B n Z) ≤ R) :
     energy B (Weighted.block B n Z) ≤ 260*R*w + 253000*w^2 := by
@@ -82,6 +80,5 @@ theorem gain {w R : ℝ} (g : Step.Metered B n w a b c Z)
   rw [speed_sq,total_eq] at m
   unfold energy
   linarith only [Step.gain g l,m,sq_nonneg w]
-
 
 end MIPStar.Connes.Phase3Obstruction.Solar.Energy

@@ -24,7 +24,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
     Duo.Result small 50 50 (Weighted.bits .seven r 34) :=
   weighted_of QuillPayload.forces h
 
-#print axioms fits
-#print axioms weighted_of
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Quill

@@ -96,8 +96,5 @@ theorem saber {l t : ℕ} {s : Layout 50 l t} (g : s.Valid Saber.table) :
     Forces (s.board Saber.table) 56 :=
   bias g (b:=53) Saber.canRead (by norm_num)
 
-#print axioms recover
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Tight

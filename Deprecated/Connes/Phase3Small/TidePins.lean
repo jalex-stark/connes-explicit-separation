@@ -57,6 +57,5 @@ theorem turn (i : Fin t) (a : I) :
     by exact_mod_cast g
   linarith only [mul_le_mul_of_nonneg_right t' D.nonneg]
 
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Small.Tide

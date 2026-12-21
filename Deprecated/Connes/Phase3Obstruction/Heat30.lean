@@ -154,6 +154,4 @@ theorem rigid94 : Rigidity (tiny 94) := by
   intro n hn A a
   exact base30 a (by decide) le_rfl
 
-#print axioms denial90
-#print axioms rigid94
 end MIPStar.Connes.Phase3Obstruction

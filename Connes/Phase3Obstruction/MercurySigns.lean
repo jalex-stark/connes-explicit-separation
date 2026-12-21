@@ -74,7 +74,5 @@ theorem signed (g : Prepared G β) (hp : Direct.Admissible p₀) (fp : Direct.Ad
   exact ⟨Z,hz,(hs_le_iff.mp (h.trans (by
     linarith only [h',hv.symm.action xn,hd,he,a.energy x.val hx xn,hr]))).1⟩
 
-#print axioms signed
-
 end
 end MIPStar.Connes.Phase3Obstruction.Mercury

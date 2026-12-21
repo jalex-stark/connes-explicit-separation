@@ -538,7 +538,5 @@ theorem cycles (i : Fin 41) :
   · exact cycle39 s
   · exact cycle40 s
 
-#print axioms cycles
-
 end
 end MIPStar.Connes.Phase3Gap.FastFold

@@ -208,6 +208,5 @@ theorem pair {X : Fin 48 → U d} (p : 0 ≤ η) (h : EstuaryMerge.Combined (Bou
     simp only [Arch.move,pulse_inv,pulse_mul]
     exact twoOne (a:=1315290) (b:=1265186) p (by decide) h.c78 h.c79
 
-#print axioms pair
 end
 end MIPStar.Connes.Phase3Gap.EstuaryFlags

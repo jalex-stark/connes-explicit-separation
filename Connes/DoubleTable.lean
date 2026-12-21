@@ -54,6 +54,4 @@ theorem unchanged (h : fits p.left l) (k : fits p.right r) (x j : J) (u v : Repl
   rcases v with ⟨b,t,z⟩
   simp only [played,visible,check,test,keep]
 
-#print axioms labels
-#print axioms unchanged
 end MIPStar.Connes.Double

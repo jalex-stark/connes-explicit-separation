@@ -41,6 +41,5 @@ theorem rejoin_right (v : Site) (i : I) :
   rw [Matrix.mul_assoc,Matrix.mul_assoc,← split_left _ q] at join
   exact ((join.symm.trans shift).trans link).mono (by linarith only [s.pos])
 
-#print axioms rejoin_right
 end
 end MIPStar.Connes.Phase3Small.Tilt

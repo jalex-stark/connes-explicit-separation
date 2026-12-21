@@ -25,5 +25,4 @@ set_option maxRecDepth 32768
 theorem checked : Fern.Ready (w:=mask) true centers sheet HeronPayload.plan Braid.Frame.table oldAgain 413000 :=
   by decide +kernel
 
-#print axioms checked
 end MIPStar.Connes.Phase3Small.HeronFern

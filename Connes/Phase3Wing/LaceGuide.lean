@@ -129,6 +129,5 @@ theorem play (h : Vein.Evidence g s) (e : ∀ i, Ready g (s' i))
     rw [d.box] at k
     exact k
 
-#print axioms play
 end
 end MIPStar.Connes.Phase3Wing.Lace

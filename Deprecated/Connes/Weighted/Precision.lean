@@ -64,6 +64,5 @@ theorem Basic.charge_sharp (h : Basic B D (2048*(12*θ))) (hd : IsSelfAdjoint D)
       sum_le_sum fun w _ => h.check_sharp hd w
     _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul]; ring
 
-#print axioms Basic.charge_sharp
 end
 end MIPStar.Connes.Weighted

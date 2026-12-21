@@ -44,6 +44,5 @@ theorem entry (g : Moves B δ) (t : Shift B δ q X B.t 3) (u : Shift B δ q X B.
   apply price (disp_pos _ _)
   linarith only [a,translate B X (B.H i ^ n.val),rest t hx i n,rest u hx i n,rest v hx i n]
 
-#print axioms entry
 end
 end MIPStar.Connes.Phase3Obstruction.Comet

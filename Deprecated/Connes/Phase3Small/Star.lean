@@ -16,5 +16,4 @@ theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
     Duo.Result small 52 52 (Weighted.bits .seven r 34) :=
   weighted_of StarPayload.forces h
 
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Star

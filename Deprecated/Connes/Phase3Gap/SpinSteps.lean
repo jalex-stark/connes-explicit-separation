@@ -58,7 +58,5 @@ theorem restricted (i : Fin 24) :
   · simp only [keep,if_neg hi]
     exact (Step.one _).mono (by positivity)
 
-#print axioms full
-#print axioms restricted
 end
 end MIPStar.Connes.Phase3Gap.SpinSteps

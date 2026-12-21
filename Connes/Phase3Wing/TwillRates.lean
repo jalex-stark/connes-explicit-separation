@@ -74,8 +74,5 @@ theorem Rates.links (s : Rates g P Q T δ) : Links full g P Q T δ := by
   exact (sq_le_sq₀ (s.good _ _) s.pos).mp ((Square.at_le (f:=fun x y=>s.u x y ^ 2)
     (fun _ _ => sq_nonneg _) x y).trans s.energy)
 
-#print axioms sum_miss
-#print axioms initial
-#print axioms Rates.links
 end
 end MIPStar.Connes.Phase3Wing.Twill

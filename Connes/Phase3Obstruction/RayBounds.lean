@@ -51,6 +51,4 @@ theorem Regular.permutes (g : Regular B δ) (i : Fin 5) :
     rw [ad_cancel]
     exact (Near.refl _).mono p
 
-#print axioms Regular.shear
-#print axioms Regular.permutes
 end MIPStar.Connes.Phase3Obstruction.Ray

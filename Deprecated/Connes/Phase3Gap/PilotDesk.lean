@@ -27,7 +27,6 @@ theorem sun_at {r b : ℕ} {C : ℝ}
     (fun D ht => DPrice.Read.restore_axis D valid price Weft.Equal.valid ht))
     (by norm_num) _ _ read hc hb
 
-#print axioms sun_at
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD
 
 namespace MIPStar.Connes.Phase3Small.KiteSharp

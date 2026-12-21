@@ -53,8 +53,5 @@ theorem masked {x : Fin 51} {c : J} (w : Works s x c 797) {y : Fin 31} (t : y âˆ
   have e := left m (axis first x) c (s.P x) (control s c) a
   exact (((e.right (s.B y)).trans z).trans (e.symm.pm (sign a j))).mono (by linarith)
 
-#print axioms send
-#print axioms splice
-#print axioms masked
 end
 end MIPStar.Connes.Phase3Small.Tiller

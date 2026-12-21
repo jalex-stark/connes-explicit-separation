@@ -32,6 +32,4 @@ theorem floor (d : Draw l w) : 1 ≤ charge s S.corr d := by
     (right_fx S _ _) (right_fx S _ _) (S.comm _ _ _ _) (S.comm _ _ _ _)
     (S.comm _ _ _ _) (S.comm _ _ _ _) (S.comm _ _ _ _) _
 
-#print axioms charge_eq
-#print axioms floor
 end MIPStar.Connes.PinScore

@@ -83,7 +83,4 @@ theorem closed (hsym : ∀ u w, H.bit u w = H.bit w u) (hinj : Function.Injectiv
   exact hk
 
 end Cell
-#print axioms Cell.chord_cube
-#print axioms Cell.chord_formula
-#print axioms Cell.closed
 end MIPStar.Connes.Dinur.BridgeWalsh

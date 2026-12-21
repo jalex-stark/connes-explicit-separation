@@ -54,7 +54,4 @@ theorem cost_source (h : Active s) (p : Answer l w) :
   intro r e
   simp [Function.comp_apply,Rule.asks,h.accept s e,old]
 
-#print axioms Active.pairs
-#print axioms Active.accept
-#print axioms cost_source
 end MIPStar.Connes.PinScore

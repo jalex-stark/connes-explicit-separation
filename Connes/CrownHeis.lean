@@ -121,9 +121,6 @@ theorem shift_x (p : Pair δ x y) (hx : Near δ (x^19) 1) (hy : Near δ (y^19) 1
   linarith only [mul_le_mul_of_nonneg_right b hx.pos, mul_le_mul_of_nonneg_right r hx.pos,
     hx.pos]
 
-#print axioms shift_x
-#print axioms shift_y
-
 end
 end Grid
 end MIPStar.Connes.Crown

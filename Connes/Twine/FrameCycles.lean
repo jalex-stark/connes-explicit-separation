@@ -361,8 +361,5 @@ theorem canRead : Arch.Reading table (64*(((4096 : ℕ) : ℝ)*((4096 : ℕ) : �
   rw [mul_assoc]
   exact ⟨_,_,return_to_seed (mirror_all s) (limit_pos s) (small s)⟩
 
-#print axioms small
-#print axioms canRead
-
 end
 end MIPStar.Connes.Twine.Frame

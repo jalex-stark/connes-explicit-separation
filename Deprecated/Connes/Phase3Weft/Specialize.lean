@@ -42,10 +42,4 @@ theorem smallerRight_at (read : ExactReading Saber.table C) (hC : 0 < C)
   moved_at Saber.Balance.valid right_count Saber.Balance.perfect read hC (by decide)
     (by norm_num; exact h) deny
 
-#print axioms fold_at
-#print axioms braid_at
-#print axioms saber_at
-#print axioms equal_at
-#print axioms smallerLeft_at
-#print axioms smallerRight_at
 end MIPStar.Connes.Phase3Weft

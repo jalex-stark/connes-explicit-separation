@@ -50,7 +50,4 @@ theorem orbit_extension (u : Fin 6 → G) (D : Cost G) {δ K : ℝ}
   simp_rw [hm] at ht
   linarith only [hp, ht]
 
-#print axioms basis_length
-#print axioms orbit_extension
-
 end MIPStar.Connes.ShearSharp

@@ -46,5 +46,4 @@ theorem consistency (hu : Effect U) (hv : Effect V) (ψ : H) :
   change ‖U ψ‖^2 + ‖V ψ‖^2 - 2 * pair U V ψ ≤ _
   linarith only [hl,hr,hu.bound ψ,hv.bound ψ]
 
-#print axioms consistency
 end MIPStar.Connes.PinScore

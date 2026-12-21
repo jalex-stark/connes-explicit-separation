@@ -49,5 +49,4 @@ theorem Tested.inverse_small (h : Tested B X e) (hx : IsSelfAdjoint X)
     rw [ad, mul_inv_rev, inv_inv, mul_inv_rev, inv_inv, act_mul, act_mul]
     exact (i4.rotate (i2.shear (i0.back a he)) he).mono (by linarith only [he,hs])
 
-#print axioms Tested.inverse_small
 end MIPStar.Connes.Weighted

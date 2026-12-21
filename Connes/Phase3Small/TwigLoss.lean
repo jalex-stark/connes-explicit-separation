@@ -90,7 +90,5 @@ theorem cost (p : Safe s) (h : y ∈ table.choices x) (z : table.check x y a b =
       simpa [spare,axis,e] using t
     exact (p x y h a b z q).trans (by linarith only [s.pos])
 
-#print axioms missing
-#print axioms cost
 end
 end MIPStar.Connes.Phase3Small.Twig

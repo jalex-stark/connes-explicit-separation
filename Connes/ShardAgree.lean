@@ -52,7 +52,6 @@ theorem read_main (h : s.Valid w c) (e : s.sees c u) (z : s.p.left u = some x)
   rw [Plan.board,t] at v
   exact v
 
-#print axioms read_main
 end Sheet
 end
 end MIPStar.Connes.Shard

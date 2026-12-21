@@ -18,6 +18,4 @@ theorem older :
     Ledger.load,Ledger.path,tiny,North.lampRate,North.pairRate,Atlas.plainRate,North.charge,North.mean,Atlas.flatMean,
     Atlas.flatBase,Compass.axis,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Compass.step,Compass.bend,North.toll,North.fee]
 
-#print axioms older
-
 end MIPStar.Connes.Phase3Obstruction.Zephyr

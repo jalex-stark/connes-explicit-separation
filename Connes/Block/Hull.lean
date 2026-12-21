@@ -47,7 +47,5 @@ theorem compact_hull {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     ((continuous_apply i).comp (continuous_subtype_val.comp continuous_fst)).smul
     (continuous_subtype_val.comp ((continuous_apply i).comp continuous_snd))
 
-#print axioms compact_hull
-
 end
 end MIPStar.Connes.Block

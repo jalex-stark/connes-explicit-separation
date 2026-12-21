@@ -94,6 +94,5 @@ theorem netRate (u : Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f : Fin
     unfold load
     linarith only [probeBudget hi B D j t,m,pow_le_pow_left₀ (disp_pos _ _) ht 2]
 
-#print axioms netRate
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

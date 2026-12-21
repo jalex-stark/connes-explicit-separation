@@ -37,7 +37,5 @@ variable [NeZero d]
 
 variable {A D : StarSubalgebra ℂ (CMatrix (Move.size d))}
 
-#print axioms central
-
 end
 end MIPStar.Connes.SixReturn

@@ -78,5 +78,4 @@ theorem spinBound (h : Passed X e (propagation B)) (hx : IsSelfAdjoint X) (he : 
     rw [ad,mul_inv_rev,inv_inv,mul_inv_rev,inv_inv,act_mul,act_mul]
     linarith only [back i0 he,tilt i2 he,rotate i4 he]
 
-#print axioms spinBound
 end MIPStar.Connes.Phase3Obstruction.Aggregate

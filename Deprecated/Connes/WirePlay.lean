@@ -35,8 +35,6 @@ theorem from_loss {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [Dec
 namespace Play
 variable (t : Play c s T δ)
 
-#print axioms from_loss
-
 end Play
 end
 end MIPStar.Connes.Wire

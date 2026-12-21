@@ -43,6 +43,5 @@ theorem miss (P : Obs d) (f g : Bits) (h : ∀ i, f i = true → g i ≠ true) :
   · simp [bit]
   · simp [bit,h i q]
 
-#print axioms projection
 end
 end MIPStar.Connes.Energy

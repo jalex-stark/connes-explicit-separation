@@ -84,8 +84,5 @@ theorem run {a b n g : ℕ} {X d : ℕ → ℝ} (H : Bounds a b n X d)
       exact ih (by omega) (base.trans (Nat.le_add_right _ _))
         (single H ha base start time cert.1.1 cert.1.2) cert.2
 
-#print axioms move
-#print axioms single
-#print axioms run
 end
 end MIPStar.Connes.Dinur.Rate

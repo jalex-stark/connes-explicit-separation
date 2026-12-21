@@ -36,8 +36,6 @@ theorem compare_pair (h : i ≠ j) (q : Obs k) (c : Bits)
   rw [eq1,eq2] at t
   exact (((m.L _).trans t).trans (m.symm.R _)).mono (by linarith)
 
-#print axioms compare_pair
-
 end Sharp
 
 namespace Sharp
@@ -99,9 +97,6 @@ theorem Pair.off (p : g.Pair i j x s) (h : i ≠ j) (li : l ≠ i) (lj : l ≠ j
     Obs.Eorth _ li,Obs.Eorth _ lj] at m
   simpa only [Matrix.zero_mul,zero_add] using m
 
-#print axioms Pair.exchange
-#print axioms Pair.diagonal
-#print axioms Pair.off
 end Sharp
 
 variable {a : ℝ} {l : I} {x y z : U d} {s t v : U k}
@@ -126,9 +121,6 @@ theorem Sharp.Pair.copy {g : Sharp T ε} (p : g.Pair i j x s)
     (q : g.Pair i j y s) (ij : i ≠ j) (m : Step a (g.atC i) (g.atC j) y s) :
     Step (8*ε+a) (g.atC i) (g.atC j) x s :=
   (p.change q ij).to_step m
-
-#print axioms Sharp.Pair.infer_diag
-#print axioms Sharp.Pair.copy
 
 end
 end MIPStar.Connes.Square

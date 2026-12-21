@@ -45,7 +45,5 @@ theorem deep {m : Mask} {v : Packet m.p c T δ}
   rw [twice,twice]
   exact Mask.preimage t u.1 v'.1 u.2 v'.2 f g a b z
 
-#print axioms first
-#print axioms deep
 end
 end MIPStar.Connes.Phase3Small.Sector

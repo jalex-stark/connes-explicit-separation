@@ -56,5 +56,4 @@ theorem norm_penalty (ha : Fintype.card A = 3) (ψ : H) (hψ : ‖ψ‖ = 1) (u 
   unfold dprod at t h1 ⊢
   linarith only [h,k,t,h1]
 
-#print axioms norm_penalty
 end MIPStar.Connes.BinaryScore

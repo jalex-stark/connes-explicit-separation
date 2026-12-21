@@ -59,6 +59,4 @@ theorem model [Fintype F] [Fintype X] [Nonempty X] [Nonempty A]
   obtain ⟨G⟩ := BridgeLift.factor S.effects S.effects_nn S.effects_le
   exact realize S G
 
-#print axioms realize
-#print axioms model
 end MIPStar.Connes.Dinur.BridgeJoin

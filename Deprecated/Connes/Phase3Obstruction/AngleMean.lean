@@ -100,7 +100,6 @@ theorem three :
   · linarith only [l,r,w,u,sq_nonneg e]
   · linarith only [l,r,w,t,b,sq_nonneg e]
 
-#print axioms three
 end Transfer
 
 end

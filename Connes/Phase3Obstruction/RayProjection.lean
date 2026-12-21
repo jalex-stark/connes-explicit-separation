@@ -54,5 +54,4 @@ theorem project (hp : IsStarProjection P) (hx : 0 ≤ X) (hu : X ≤ 1)
   · have a : WeightedNear X (3*q) (B.r^3) 1 := t (.inr (.inr 3))
     exact WeightedNear.mono (transfer hy hr.1 (cube B.r a)) (by linarith)
 
-#print axioms project
 end MIPStar.Connes.Phase3Obstruction.Ray

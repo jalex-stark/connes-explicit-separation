@@ -57,7 +57,5 @@ theorem scale (T : Rect d k) (z : ℂ) :
     band p q r (z • T) = z • band p q r T := by
   simp only [band,Matrix.mul_smul,Matrix.smul_mul,smul_add]
 
-#print axioms shift
-#print axioms move
 end
 end MIPStar.Connes.Phase3Wing.Glaze

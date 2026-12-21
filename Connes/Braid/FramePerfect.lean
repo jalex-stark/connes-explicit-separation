@@ -1032,8 +1032,5 @@ theorem commuting : table.game.coValue = 1 := by
   obtain ⟨G,_,⟨t⟩⟩ := solution
   exact Board.co_one t.base.nontrivial t.base.involution t.base.central (magic t) (fits t)
 
-#print axioms fits
-#print axioms commuting
-
 end
 end MIPStar.Connes.Braid.Frame

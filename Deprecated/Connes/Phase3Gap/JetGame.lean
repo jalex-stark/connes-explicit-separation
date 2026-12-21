@@ -30,7 +30,4 @@ theorem point_at {i z : ℕ} (f : Point.Forces original z) (h : ¬ Point.Witness
   exact Phase3Wing.Twill.Bundle.weak_close equiv safeA safeB v.base.nontrivial v.base.central
     (Skiff.good _ (Bay.good _ _ (Branch.good _ _ hg))) (by decide) routing (Skiff.forces verified f) h
 
-#print axioms accepted
-#print axioms base
-#print axioms point_at
 end MIPStar.Connes.Phase3Gap.Jet

@@ -56,6 +56,4 @@ variable [Fintype A] [Fintype B] [Fintype ι] [Fintype κ] [DecidableEq ι] [Dec
 
 end Family
 
-#print axioms family_exists
-#print axioms schedule_families
 end MIPStar.Connes.Dinur.BridgePath

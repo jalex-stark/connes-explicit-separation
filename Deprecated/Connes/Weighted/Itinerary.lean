@@ -60,6 +60,4 @@ theorem place_card (hn : n ≤ 2^26) (hk : k ≤ 2^14) :
   exact (Nat.mul_le_mul (Nat.succ_le_succ hk)
     (Nat.mul_le_mul (Nat.mul_le_mul_left _ (Nat.succ_le_succ hn)) slot_card)).trans (by decide)
 
-#print axioms Basic.check_bound
-#print axioms place_card
 end MIPStar.Connes.Weighted

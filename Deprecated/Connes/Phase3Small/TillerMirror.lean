@@ -57,7 +57,5 @@ theorem mirror4 : Square.Close (19320*ε)
   rw [← Matrix.mul_assoc _ T (s.B 4).val,Matrix.mul_add]
   exact (u.trans k.symm).mono (by linarith)
 
-#print axioms mirror16
-#print axioms mirror4
 end
 end MIPStar.Connes.Phase3Small.Tiller

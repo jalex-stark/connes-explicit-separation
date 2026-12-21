@@ -48,7 +48,4 @@ theorem cap (hM : 0 < M) (hc : 0 < c) (h : G.total = c * M)
   exact (G.winProb_nonneg S.corr_isProb).trans (ceiling G _ _ _ hM hc h
     S.corr S.corr_isProb (hq _ _ S))
 
-#print axioms ceiling
-#print axioms exact_score
-#print axioms cap
 end MIPStar.Connes.PinScore

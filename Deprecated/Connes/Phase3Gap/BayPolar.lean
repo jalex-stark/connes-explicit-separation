@@ -87,7 +87,5 @@ theorem other {W : U k} (v : IsStarProjection B)
   rw [size,Cut.weighted_norm] at r
   exact r
 
-#print axioms mirror_turn
-#print axioms other
 end
 end MIPStar.Connes.Phase3Gap.Bay

@@ -90,6 +90,5 @@ theorem connect (e : OnSide i j ((page first).color y) p)
   rw [Square.Close,sub_zero] at z
   exact z
 
-#print axioms connect
 end
 end MIPStar.Connes.Phase3Small.Dory

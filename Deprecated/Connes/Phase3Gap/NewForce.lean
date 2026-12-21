@@ -76,10 +76,5 @@ theorem foldBase : Forces Single17x12.baseBoard 0 := by
     unfold tiny; rw [show r+14 = r+(0+13)+1 by omega,pow_succ,mul_comm]]
   linarith only [tiny_pos (r+(0+13))]
 
-#print axioms braidRows
-#print axioms saberRows
-#print axioms braidBase
-#print axioms saberBase
-#print axioms foldBase
 end
 end MIPStar.Connes.Phase3Gap.Six

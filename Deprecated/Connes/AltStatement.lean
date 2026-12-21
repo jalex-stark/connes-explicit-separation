@@ -45,9 +45,5 @@ theorem inside_congr {x y : Seq d} (h : Null F (x-y))
   refine ⟨a, ha, hA, ?_⟩
   simpa only [sub_add_sub_cancel] using null_add h hay
 
-#print axioms lift
-#print axioms null_add
-#print axioms inside_congr
-
 end
 end MIPStar.ConnesALT

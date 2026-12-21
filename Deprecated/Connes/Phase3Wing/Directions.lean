@@ -564,6 +564,5 @@ theorem directions (g : Registers T Q δ) (h : Verified g (cut scheme early 1)) 
   · exact a18t1
   · exact a32t0
 
-#print axioms directions
 end
 end MIPStar.Connes.Phase3Wing

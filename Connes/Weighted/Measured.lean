@@ -114,7 +114,4 @@ theorem of_mul_inv (hD : IsSelfAdjoint D)
 
 end Measured
 
-#print axioms Measured.comm
-#print axioms Measured.of_mul_inv
-
 end MIPStar.Connes.Weighted

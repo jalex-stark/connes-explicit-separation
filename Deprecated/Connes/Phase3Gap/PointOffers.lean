@@ -24,7 +24,6 @@ theorem standard_offer
   obtain ⟨j,hj⟩ := setup (inner m' v.pos z h) u.norm (by linarith only [p,v.pos])
   exact rest (deliver m' v.pos (deep t' r₀ e u) z paths h j hj) j.norm
 
-#print axioms standard_offer
 end
 end MIPStar.Connes.Phase3Small.Beam
 open MIPStar.Connes.Phase3Small
@@ -47,7 +46,6 @@ theorem via_offer
   obtain ⟨j,hj⟩ := setup (inner m' v.pos z h) u.norm (by linarith only [p,v.pos])
   exact rest (via_deliver m' v.pos (deep t' r₀ e u) z paths h j hj) j.norm
 
-#print axioms via_offer
 end
 end MIPStar.Connes.Phase3Small.Beam
 open MIPStar.Connes.Phase3Small
@@ -70,7 +68,6 @@ theorem tilted_offer
   obtain ⟨j,hj⟩ := setup (inner m' v.pos z h) u.norm (by linarith only [p,v.pos])
   exact rest (via_deliver m' v.pos (deep t' r₀ e u) z paths h j hj) j.norm
 
-#print axioms tilted_offer
 end
 end MIPStar.Connes.Phase3Small.Beam.Tilted
 open MIPStar.Connes.Phase3Small
@@ -94,6 +91,5 @@ theorem desk_offer
   obtain ⟨j,hj⟩ := setup (inner m' v.pos z h) u.norm (by linarith only [p,v.pos])
   exact rest (deliver m' v.pos (deep t' r₀ e u) z paths h j hj) j.norm
 
-#print axioms desk_offer
 end
 end MIPStar.Connes.Phase3Gap.DPrice

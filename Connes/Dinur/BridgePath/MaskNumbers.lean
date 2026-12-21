@@ -58,8 +58,4 @@ theorem fixed_36 : Inspection.mask 72 104 31 := by
   apply Inspection.code_check
   decide +kernel
 
-#print axioms mask_blocks
-#print axioms first_mixed
-#print axioms fixed_39
-#print axioms fixed_36
 end MIPStar.Connes.Dinur.BridgePath

@@ -22,5 +22,4 @@ theorem Transfer.projective (hp : 0 < p) : (T.strategy hp).IsProjective :=
 
 variable [Fintype X] [Fintype Y] (G : Game X Y A B)
 
-#print axioms Transfer.projective
 end MIPStar.Connes.Dinur.BridgeJoin

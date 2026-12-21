@@ -81,7 +81,4 @@ theorem guarantee [DecidableEq Ω] [DecidableEq L] [DecidableEq R] [Fintype K]
     rw [play_joint H G r s α β _ prior stable]
     exact expect_mono hh (fixed.data x y)
 
-#print axioms corr_prob
-#print axioms guarantee
-#print axioms Guarantee.basic
 end MIPStar.Connes.Dinur.BridgeJoin

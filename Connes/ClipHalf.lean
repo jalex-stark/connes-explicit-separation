@@ -83,7 +83,5 @@ theorem round_mirror (h : IsHermitian H) (r : IsStarProjection R)
       abel]
   exact (size_sub_le _ _).trans ((add_le_add i j).trans (by linarith))
 
-#print axioms round_mirror
-
 end
 end MIPStar.Connes.Clip

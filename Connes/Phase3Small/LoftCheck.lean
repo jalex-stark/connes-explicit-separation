@@ -88,5 +88,4 @@ theorem direct (x : Fin l) (y : Fin m)
   rw [a] at p k
   exact ⟨p,fun i j t => k _ _ _ rfl t⟩
 
-#print axioms direct
 end MIPStar.Connes.Phase3Small.Loft

@@ -39,5 +39,4 @@ variable {U : Type} [Fintype U] [AddCommGroup U] (H : Twist U)
   (hsym : ∀ u w, H.bit u w = H.bit w u) (hinj : Function.Injective H.bit)
 
 end Decode
-#print axioms dot_inj
 end MIPStar.Connes.Dinur.BridgePath

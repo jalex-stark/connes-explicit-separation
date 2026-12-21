@@ -40,5 +40,4 @@ theorem weighted_phase (h : Paid B n 512 (budget (m+70) a) X)
     linarith only [h₁,hr,b,budget_nonneg i ha,budget_nonneg (m+61) ha,
       Real.sqrt_nonneg (cost B.G ((Weighted.block B n ^ 512) X))]
 
-#print axioms weighted_phase
 end MIPStar.Connes.Accel

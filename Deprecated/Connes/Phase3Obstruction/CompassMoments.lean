@@ -44,6 +44,5 @@ theorem exactMean (a b v h o μ δ : ℝ) : avg (fun i => value a b v h o μ δ 
     (moments _ _ _).2,(moments _ _ _).1,(moments _ _ _).2]
   rfl
 
-#print axioms exactMean
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

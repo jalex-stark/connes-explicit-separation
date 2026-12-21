@@ -69,6 +69,4 @@ theorem design_powersetCard [Fintype I] (hn : 1 < S.card) (ht : 0 < t) (hle : t 
   exact ⟨fair_nonneg, fair_total _, hn, ht, fun o => (mem_powersetCard.mp o.property).1,
     fun o => (mem_powersetCard.mp o.property).2⟩
 
-#print axioms design_powersetCard
-
 end MIPStar.Connes.Dinur.BridgeFiber

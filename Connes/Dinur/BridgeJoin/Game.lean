@@ -90,6 +90,4 @@ theorem amplify {I J O P : Type} [Fintype I] [Fintype J] [Fintype O] [Fintype P]
   exact H.qValue_le (div_nonneg ht (add_nonneg hδ.le ht)) fun ι κ _ _ _ _ S =>
     of_certificate G hG hδ hval (h ι κ S)
 
-#print axioms Transfer.loss
-#print axioms amplify
 end MIPStar.Connes.Dinur.BridgeJoin

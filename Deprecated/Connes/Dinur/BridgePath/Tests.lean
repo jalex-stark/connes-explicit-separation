@@ -51,5 +51,4 @@ theorem passes : Agrees (G.sample C) (G.tests C) := by
   · exact fun l _ _ h r => equal_of_pass h (G.embed l r)
 
 end Geometry
-#print axioms Geometry.passes
 end MIPStar.Connes.Dinur.BridgePath

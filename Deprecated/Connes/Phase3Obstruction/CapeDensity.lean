@@ -76,6 +76,4 @@ theorem pay (p : CMatrix d →ₗ[ℝ] ℝ) (hp : ∀ Y, 0 ≤ Y → 0 ≤ p Y)
   exact mul_le_mul_of_nonneg_right (min_le_right _ _)
     (hp _ (matrixSpectralCut_isStarProjection hx.isSelfAdjoint.isHermitian t).nonneg)
 
-#print axioms pay
-#print axioms select
 end MIPStar.Connes.Phase3Obstruction.Cape

@@ -96,6 +96,4 @@ theorem raw_loss [CharP K 2] [CharP K' 2] [Fintype K] [Fintype K']
   exact T.loss_zero (P.targets Q) x y i j o p (ω := (H,G)) h l u
     ⟨⟨h₁,M,hm,f⟩,⟨h₂,N,hn,g⟩⟩
 
-#print axioms Code.target_hit
-#print axioms raw_loss
 end MIPStar.Connes.Dinur.BridgeJoin

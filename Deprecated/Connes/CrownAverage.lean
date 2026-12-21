@@ -85,7 +85,5 @@ theorem both {X : CMatrix d} (h : matrixOpNorm X ≤ 1) (i j k : F) :
 
 end Grid.Local
 
-#print axioms Grid.Local.both
-
 end
 end MIPStar.Connes.Crown

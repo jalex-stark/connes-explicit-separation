@@ -44,6 +44,4 @@ theorem settled (g : Steep.Bound U (5/16*q)) (hx : matrixOpNorm X ≤ 1)
   linarith only [Steep.total g X hx (ticks k),a,mul_le_mul_of_nonneg_right d (sq_nonneg q),
     sq_nonneg q,show 0 ≤ (41/43:ℝ)^(ticks k)*q^2 by positivity]
 
-#print axioms cooled
-#print axioms settled
 end MIPStar.Connes.Phase3Obstruction.Sundial

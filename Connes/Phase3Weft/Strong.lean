@@ -73,6 +73,5 @@ def unrestricted (c : Play n m) (P : Fin n → Obs d) (Q : Fin m → Obs k) (T :
     have z := (h.lproj ((P x).proj a)).rproj ((Q y).proj b)
     simpa only [Square.Close,Matrix.mul_zero,Matrix.zero_mul,sub_zero] using z
 
-#print axioms paid_recover
 end
 end MIPStar.Connes.Phase3Weft

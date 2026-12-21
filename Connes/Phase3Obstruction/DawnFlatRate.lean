@@ -47,6 +47,5 @@ theorem flatPanel (q : Fare.RateAt D X L (11/10) 44)
   apply (avg_mono t).trans_eq
   rw [avg_add,avg_mul,avg_const,flatExact]
 
-#print axioms flatPanel
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

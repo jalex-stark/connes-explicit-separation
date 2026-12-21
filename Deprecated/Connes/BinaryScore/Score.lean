@@ -48,7 +48,4 @@ def direct (p : Transcript X Y A B) (x : X) (y : Y) :=
 
 end
 
-#print axioms predicate
-#print axioms verifier
-#print axioms penalty
 end MIPStar.Connes.BinaryScore

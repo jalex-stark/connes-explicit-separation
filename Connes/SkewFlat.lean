@@ -53,6 +53,4 @@ theorem planar (g : Residue.Close δ (2*δ) x y) (hx : matrixOpNorm X ≤ 1)
   exact (pair (chart p u v hx)).2.trans (by
     linarith only [off_bound s hx,sq_nonneg δ])
 
-#print axioms angled
-#print axioms planar
 end MIPStar.Connes.Skew

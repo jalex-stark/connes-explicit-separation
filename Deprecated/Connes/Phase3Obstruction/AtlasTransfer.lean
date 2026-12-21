@@ -65,6 +65,5 @@ theorem copyForward (p : Replica D x y a b v h o μ δ) (dx : disp x D ≤ μ) (
   exact ⟨(transfer dx dy t w g (disp_digit dx n) e s.1).mono (by linarith),
     (transfer dx dy t w g (disp_digit dy n) e' s.2).mono (by linarith)⟩
 
-#print axioms copyForward
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

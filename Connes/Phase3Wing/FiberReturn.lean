@@ -64,7 +64,5 @@ theorem simulation (b : Keys t δ) (ht : size T = 1) (h : usable c = true) :
   apply (sq_le_sq₀ (rectHSNorm_nonneg _ _) (by positivity)).mp
   exact (g y x j i).le.trans (Fiber.reduce b ht hf x y a i j r)
 
-#print axioms joint
-#print axioms simulation
 end
 end MIPStar.Connes.Phase3Wing.Fiber

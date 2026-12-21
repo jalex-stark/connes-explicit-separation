@@ -47,5 +47,4 @@ theorem start (g : Regular B δ) (v₁ : Shift B.shears (4/5*tiny s))
     change disp B.v (rotateMap B.r W) ≤ _
     linarith only [a,k,pv,hd,p]
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Flint

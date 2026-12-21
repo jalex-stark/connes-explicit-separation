@@ -56,6 +56,4 @@ noncomputable def reduced (F : Frame G) : Rates (w:=w) τ r (s.board (u.board (p
     intro x y p f g e
     exact D.agrees _ _ p f g (fun i j h => e i j (test_le F s u _ _ _ _ h))
 
-#print axioms test_le
-#print axioms reduced
 end MIPStar.Connes.Phase3Small.Crew

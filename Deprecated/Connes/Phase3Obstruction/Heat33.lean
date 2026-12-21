@@ -139,6 +139,4 @@ theorem rigid97 : Rigidity (tiny 97) := by
   intro n hn A a
   exact base33 a (by decide) le_rfl
 
-#print axioms denial93
-#print axioms rigid97
 end MIPStar.Connes.Phase3Obstruction

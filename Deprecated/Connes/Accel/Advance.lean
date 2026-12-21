@@ -33,5 +33,4 @@ theorem advance [NeZero d] (h : Stage B n P Q (512+k) i (p+1) (l+1))
       exact budget_scale (m:=12) ha (by norm_num) (by omega)
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms advance
 end MIPStar.Connes.Accel

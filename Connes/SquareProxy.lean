@@ -64,9 +64,5 @@ theorem Pair.off (p : g.Pair i j x s) (h : i ≠ j) (li : l ≠ i) (lj : l ≠ j
     Obs.Eorth _ li,Obs.Eorth _ lj] at m
   simpa only [Matrix.zero_mul,zero_add] using m
 
-#print axioms Pair.exchange
-#print axioms Pair.diagonal
-#print axioms Pair.off
-
 end
 end MIPStar.Connes.Square.Magic

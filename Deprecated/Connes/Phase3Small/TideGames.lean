@@ -13,7 +13,6 @@ theorem raw_of {r b : ℕ} {C : ℝ}
     (fun D ht => Tide.recover D layout ready2 QuillPayload.valid paid ht)
     read (by linarith only [hc]) hb h wins
 
-#print axioms raw_of
 end Quill
 
 namespace Lark
@@ -27,6 +26,5 @@ theorem raw_of {r b : ℕ} {C : ℝ}
     (fun D ht => Tide.recover D layout ready2 LarkPayload.valid paid ht)
     read (by linarith only [hc]) hb h wins
 
-#print axioms raw_of
 end Lark
 end MIPStar.Connes.Phase3Small

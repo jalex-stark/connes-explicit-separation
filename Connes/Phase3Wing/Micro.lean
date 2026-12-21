@@ -91,7 +91,5 @@ theorem collect (e : i ≠ j) (a : Paid F p i 0 n) (b : Paid F p i 1 n)
   rw [Scene.turn _ _ e] at k
   exact k.of_negative.trans ((Square.Close.L (F.eigen x j) (g.u p)).neg.symm)
 
-#print axioms part_at
-#print axioms collect
 end
 end MIPStar.Connes.Phase3Wing.Balance.Micro

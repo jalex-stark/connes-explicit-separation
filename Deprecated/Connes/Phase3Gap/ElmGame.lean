@@ -24,6 +24,4 @@ theorem at_threshold {i z : ℕ} (f : Weft.Forces Saber39x40.board z) (h : ¬ Wi
 theorem closed : Bundle.Result small 20 20 10 10 471 :=
   at_threshold (i:=167) (z:=35) (Radius.saberRows Saber39x40.valid) Phase3Obstruction.no167
 
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Elm

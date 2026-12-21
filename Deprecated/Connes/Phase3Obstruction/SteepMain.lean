@@ -24,6 +24,4 @@ theorem rigid88 : Rigidity (tiny 88) := by
     (by norm_num [tiny]) (by norm_num [tiny,ShortWalk.power,Mass61.test,Mass61.tuned])
     (tiny_anti (by decide))
 
-#print axioms denial85
-#print axioms rigid88
 end MIPStar.Connes.Phase3Obstruction

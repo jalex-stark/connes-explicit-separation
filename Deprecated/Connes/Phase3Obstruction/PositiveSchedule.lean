@@ -141,6 +141,4 @@ theorem beginPriced {C : ℝ}
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms beginPriced
-
 end MIPStar.Connes.Phase3Obstruction.Positive

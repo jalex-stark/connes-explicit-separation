@@ -43,6 +43,5 @@ def deliver : Mask.Rich w c l.state (29/50*δ) where
     intro good
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j good)).trans hj))
 
-#print axioms deliver
 end
 end MIPStar.Connes.Phase3Small.SwitchRow

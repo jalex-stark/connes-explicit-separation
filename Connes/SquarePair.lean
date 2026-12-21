@@ -66,8 +66,6 @@ theorem compare_pair (h : i ≠ j) (q : Obs k) (c : Bits)
   rw [eq1,eq2] at t
   exact (((m.L _).trans t).trans (m.symm.R _)).mono (by linarith)
 
-#print axioms compare_pair
-
 end Magic
 end
 end MIPStar.Connes.Square

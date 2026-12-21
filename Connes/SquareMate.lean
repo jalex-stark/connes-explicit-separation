@@ -87,9 +87,5 @@ theorem scale (h : AtVec X a u v) (c : ℂ) : AtVec (c • X) (‖c‖*a) u v :=
 
 end AtVec
 
-#print axioms Step.comp
-#print axioms Step.inv
-#print axioms AtVec.right
-
 end
 end MIPStar.Connes.Square

@@ -50,7 +50,5 @@ theorem stage : Stage third fourth 121 := by
   · exact ⟨2,row16 s⟩
   · exact ⟨1,row41 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DeckC

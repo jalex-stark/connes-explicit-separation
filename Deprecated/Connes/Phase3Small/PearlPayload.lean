@@ -12,5 +12,4 @@ set_option maxRecDepth 16384
 theorem forces : Forces board 59 :=
   Saber.forces_of_reading valid (b := 53) Saber.canRead (by norm_num)
 
-#print axioms forces
 end MIPStar.Connes.Phase3Small.PearlPayload

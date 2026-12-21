@@ -34,7 +34,6 @@ theorem validate
     Valid s w c :=
   ⟨x,y,fun i j hj => of_decide_eq_true ((List.all_eq_true.mp (h i)) j hj)⟩
 
-#print axioms validate
 noncomputable section
 variable {d k : ℕ} {T : Rect d k} {δ : ℝ} {w : Frame}
     {c : Weft.Play n m} {s : Sheet n m}

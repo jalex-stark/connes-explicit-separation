@@ -56,5 +56,4 @@ theorem Clean.shift_y (p : Clean δ x y) (i j k : F) :
   exact (Grid.shift_y p.pair (p.oy.mono (by linarith only [u])) i j k).mono
     (by linarith only [u])
 
-#print axioms Clean.shift_x
 end MIPStar.Connes.Residue

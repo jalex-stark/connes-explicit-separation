@@ -53,5 +53,4 @@ theorem duality (i : Fin l) (t : Pin w) :
       (right_fx S _ _) (S.comm _ _ _ _) (S.comm _ _ _ _) (S.comm _ _ _ _)
       (S.comm _ _ _ _) (S.comm _ _ _ _) (S.comm _ _ _ _) _
 
-#print axioms duality
 end MIPStar.Connes.PinBalance

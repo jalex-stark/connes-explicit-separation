@@ -34,6 +34,4 @@ theorem Tested.gapH [NeZero d] (h : Tested B X (budget 5470 a)) (ha : 0 ≤ a)
   linarith only [hp, matrixCoordinateEnergy_nonneg B.powers X, square_gap_err ha,
     sq_nonneg (budget 5470 a)]
 
-#print axioms Tested.gapT
-#print axioms Tested.gapH
 end MIPStar.Connes.Weighted

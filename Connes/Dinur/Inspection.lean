@@ -65,11 +65,4 @@ theorem end_binary {s a x : ℝ}
   have h₃ : a+0.964607*x ≤ 0.7034 := by linarith only [h₁,h₂]
   nlinarith only [h,h₃,bound,bad]
 
-#print axioms terms_eq
-#print axioms code_check
-#print axioms final_binary
-#print axioms next_binary
-#print axioms final_mixed
-#print axioms next_mixed
-#print axioms end_binary
 end MIPStar.Connes.Dinur.Inspection

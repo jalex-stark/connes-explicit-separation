@@ -270,12 +270,4 @@ theorem weighted_of {r b : ℕ} (f : Weft.Forces StarPayload.board b)
     Duo.Result small 52 52 (Weighted.bits .seven r b) :=
   Mask.code centers paths fits layout f h wins
 
-#print axioms paths
-#print axioms fits
-#print axioms weighted_of
-#print axioms centers
-#print axioms layout
-#print axioms left_ok
-#print axioms right_ok
-#print axioms wins
 end MIPStar.Connes.Phase3Small.Star

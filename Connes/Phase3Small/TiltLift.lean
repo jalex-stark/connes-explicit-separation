@@ -38,6 +38,5 @@ theorem lift {A B P S : M d} {H : M k} {u : U d} {v : U k}
   rw [← Matrix.mul_add,← Matrix.mul_add,show T*H+Y=T by unfold Y; abel] at a
   exact a.mono (by linarith)
 
-#print axioms lift
 end
 end MIPStar.Connes.Phase3Small.Tilt

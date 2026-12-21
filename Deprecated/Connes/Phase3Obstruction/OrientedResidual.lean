@@ -32,6 +32,5 @@ theorem bothSq (i j k : F) :
   linarith only [xSq p hx i j k,ySq p hx i j k,sq_nonneg (hsNorm A-3*hsNorm B),
     pow_le_pow_left₀ (hsNorm_nonneg _) (hsNorm_add_le A B) 2]
 
-#print axioms bothSq
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

@@ -37,5 +37,4 @@ theorem Paid.short_gain (hn : n = 2^22) (hm : m ≤ 5000) (h : Paid B n k (budge
   · obtain ⟨u,y⟩ := v (2,Fin.last _)
     exact u.inverse_small y (budget_nonneg _ ha) (budget_le ha (by omega))
 
-#print axioms Paid.short_gain
 end MIPStar.Connes.Weighted

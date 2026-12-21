@@ -244,9 +244,4 @@ theorem reduced {i z : ℕ} (f : Point.Forces Spur.board z) (h : ¬ Point.Witnes
   exact Phase3Wing.Twill.Bundle.weak_close Spur.equiv safeA safeB v.base.nontrivial v.base.central
     (Skiff.good _ (Bay.good _ _ (Branch.good _ _ hg))) (by decide) valid f h
 
-#print axioms valid
-#print axioms safeA
-#print axioms safeB
-#print axioms unit_weights
-#print axioms reduced
 end MIPStar.Connes.Phase3Gap.QuayFive

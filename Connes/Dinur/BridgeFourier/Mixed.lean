@@ -111,6 +111,4 @@ theorem mixed_missed (u : ((V →ₗ[K] W) × (U →ₗ[L] R)) → ℝ)
   simp [inspect, hz hg h]
 
 end two
-#print axioms mixed
-#print axioms mixed_missed
 end MIPStar.Connes.Dinur.BridgeFourier

@@ -55,6 +55,5 @@ theorem restore_axis (ht : size T = 1) :
   · rfl
   · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
 
-#print axioms restore_axis
 end
 end MIPStar.Connes.Phase3Wing.Glaze

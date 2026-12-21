@@ -52,8 +52,4 @@ theorem has_indicator (y : Fin m) (p i : K) :
 theorem pos : 0 < (spec c).pairs.length :=
   List.length_pos_of_mem (has_selector c (c.Y 0) 0)
 
-#print axioms has_original
-#print axioms has_indicator
-#print axioms pos
-
 end MIPStar.Connes.Trit

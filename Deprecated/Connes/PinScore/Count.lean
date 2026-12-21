@@ -18,5 +18,4 @@ theorem indicator_count (L : List X) (h : L.Nodup) (x : X) : L.count x =
   next hx => exact List.count_eq_one_of_mem h hx
   next hx => exact List.count_eq_zero_of_not_mem hx
 
-#print axioms indicator_count
 end MIPStar.Connes.PinScore

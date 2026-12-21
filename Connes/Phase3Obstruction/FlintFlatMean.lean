@@ -59,7 +59,5 @@ theorem alongMean : all (fun _ => flatY) ≤ 6500 := by
     show Fintype.card F=19 by decide,nsmul_eq_mul]
   norm_num [estimate]
 
-#print axioms acrossMean
-#print axioms alongMean
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

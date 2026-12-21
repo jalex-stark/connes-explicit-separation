@@ -87,6 +87,5 @@ theorem compare (u : Site) (i : I) (v a p : Site) (b : I)
     rw [same_post _ _ _ _ z.1,hit]
     rfl
 
-#print axioms compare
 end
 end MIPStar.Connes.Phase3Small.Tilt

@@ -80,6 +80,5 @@ theorem alice (hx : x ≠ 0) :
   · exact ready g x a (j:=1) (m:=0) (n:=2) (by decide) t
   · exact ready g x a (j:=2) (m:=0) (n:=1) (by decide) t
 
-#print axioms alice
 end
 end MIPStar.Connes.Phase3Small.Walsh

@@ -31,6 +31,4 @@ theorem comparison (i : Fin l) (t : Pin w)
     (S.toCo.comm _ _ _ _) (S.toCo.comm _ _ _ _) (S.toCo.comm _ _ _ _) (S.toCo.comm _ _ _ _)
     (left_id S hS _ _) (right_id S hS _ _) _ h
 
-#print axioms restore
-#print axioms comparison
 end MIPStar.Connes.PinSide

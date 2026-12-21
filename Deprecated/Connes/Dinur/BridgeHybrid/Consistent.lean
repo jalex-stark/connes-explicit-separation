@@ -41,6 +41,4 @@ theorem consistent_cap (v : ι × κ → ℂ)
   refine (add_le_add h44 (mul_le_mul_of_nonneg_left hs (Real.sqrt_nonneg _))).trans_eq ?_
   ring
 
-#print axioms consistent_cap
-
 end MIPStar.Connes.Dinur.BridgeHybrid

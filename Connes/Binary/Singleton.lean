@@ -137,9 +137,5 @@ theorem singleton (C : CGame)
   exact ⟨le_antisymm C.toGame.cValue_le_qValue (C.toGame.qValue_le_coValue.trans k),
     le_antisymm C.toGame.qValue_le_coValue (k.trans C.toGame.cValue_le_qValue)⟩
 
-#print axioms mass_sum
-#print axioms corr_sum
-#print axioms singleton
-
 end
 end MIPStar.Connes.Binary

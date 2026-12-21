@@ -15,5 +15,4 @@ theorem six_active (g : B.Strong δ) (up : r ≤ 3800) (hd : δ ≤ tiny (r+90))
     Ready B.H (tiny r) ∧ Ready B.G (tiny r) :=
   six_tight g up (hd.trans (tiny_anti (by omega)))
 
-#print axioms six_active
 end MIPStar.Connes.Accel

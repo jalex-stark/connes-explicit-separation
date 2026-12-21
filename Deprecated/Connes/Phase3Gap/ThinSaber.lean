@@ -407,7 +407,5 @@ theorem small : BlockBias.Saber.Rows (Crest.Bound s.Z (charge ε) 13) (letters s
   · exact walk28 s
   · exact walk29 s
 
-#print axioms small
-
 end
 end MIPStar.Connes.Phase3Gap.ThinSaber

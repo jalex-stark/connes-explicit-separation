@@ -60,6 +60,4 @@ theorem endpoint_gap (u : Fin 6 → G) (hb : Positive B) (v : G → V)
   simp_rw [hm] at ht
   linarith only [hp, ht]
 
-#print axioms endpoint_gap
-
 end MIPStar.Connes.Weighted

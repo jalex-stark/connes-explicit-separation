@@ -38,6 +38,4 @@ theorem mass (c : Board n m) :
       · simp
     · simp
 
-#print axioms mass
-
 end MIPStar.Connes.Trit

@@ -62,6 +62,5 @@ theorem validate
     s.Valid w c :=
   ⟨x,y,fun i j hj => of_decide_eq_true ((List.all_eq_true.mp (h i)) j hj)⟩
 
-#print axioms validate
 end Sheet
 end MIPStar.Connes.Shard

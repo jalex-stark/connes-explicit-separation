@@ -31,5 +31,4 @@ def of_uniform [Nonempty X] (f : U → X)
     · simp
 
 end Code
-#print axioms Code.of_uniform
 end MIPStar.Connes.Dinur.BridgeWalsh

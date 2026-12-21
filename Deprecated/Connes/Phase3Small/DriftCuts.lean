@@ -53,8 +53,5 @@ theorem bound (x : Fin l) (y : Fin t) (e : y ∈ o.choices x) (v : I) :
   push_cast
   linarith only [l]
 
-#print axioms bound
-#print axioms lark
-#print axioms quill
 end
 end MIPStar.Connes.Phase3Small.Drift

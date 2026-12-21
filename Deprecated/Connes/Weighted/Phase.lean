@@ -49,5 +49,4 @@ theorem Stage.next [NeZero d] (h : Stage B n P Q (4096+k) i (m+1) (l+1))
     have step := hd.trans (budget_scale (k:=l+1) (m:=2) ha (by norm_num) (by omega))
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms Stage.next
 end MIPStar.Connes.Weighted

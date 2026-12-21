@@ -80,8 +80,6 @@ theorem magic_pair (r : J) {p : K} (h : OnSide i j r p) :
   intro a b v _
   simpa [colsign] using beq_iff_eq.mp v
 
-#print axioms pair
-#print axioms magic_pair
 end Attempt
 end
 end MIPStar.Connes.Square

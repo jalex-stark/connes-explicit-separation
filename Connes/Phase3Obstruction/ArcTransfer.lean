@@ -50,6 +50,5 @@ theorem priced (h : Mixed F) (hd : IsSelfAdjoint D) (hl : pot D (F D) ≤ L)
     m, congrArg (fun z : ℝ => j*z) k, mul_le_mul_of_nonneg_left hl
       (show 0 ≤ j*(2*j+2) by positivity)]
 
-#print axioms priced
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

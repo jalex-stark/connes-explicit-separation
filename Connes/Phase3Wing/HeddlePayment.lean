@@ -77,7 +77,5 @@ theorem center (u : Echo ((grid p (s.board c) v).pass r) (p.board (s.board c)) P
   have b := (copy u i j hj (z i j hj) w).trans mer
   exact pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (b.mono (by linarith)) 2
 
-#print axioms center
-#print axioms rest
 end
 end MIPStar.Connes.Phase3Wing.Heddle

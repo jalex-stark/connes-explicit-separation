@@ -38,7 +38,5 @@ def AtHeat (U : Fin h → UnitaryMatrix d) (n : ℕ) (s : ℝ) (X : CMatrix d) :
   hsNorm (X - heat U n X) ≤ 46*Real.sqrt (cost U X)+s ∧
   Real.sqrt (cost U (heat U n X)) ≤ s
 
-#print axioms relative_numbers
-
 end
 end MIPStar.Connes.Crown

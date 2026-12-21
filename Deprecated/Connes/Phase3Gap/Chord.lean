@@ -175,7 +175,5 @@ include h
 
 include m
 
-#print axioms apply_lifts
-
 end
 end MIPStar.Connes.Phase3Gap.Chord

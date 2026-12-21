@@ -15,5 +15,4 @@ theorem routed_of {r : ℕ} (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   exact Rectangular.close (p:=plan) (s:=scheme) (b:=105) closed layout u
     (by norm_num) (by norm_num) h
 
-#print axioms routed_of
 end MIPStar.Connes.Phase3Wing.Heddle

@@ -53,8 +53,5 @@ theorem Near.other (h : Near T A B δ) : Near T (1-A) B δ := by
 
 theorem Near.swap (h : Near T A B δ) : Near T A (1-B) δ := h.flip.other.flip
 
-#print axioms meet_slot
-#print axioms near_of_meet
-
 end
 end MIPStar.Connes.Clip

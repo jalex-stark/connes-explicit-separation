@@ -40,6 +40,4 @@ theorem auxiliary (ha : Effect A) (hb : Effect B) (hc : Effect C)
   simp only [ContinuousLinearMap.mul_apply] at h1 h2 h3
   linarith only [h1,h2,h3]
 
-#print axioms disjoint
-#print axioms auxiliary
 end MIPStar.Connes.PinSide

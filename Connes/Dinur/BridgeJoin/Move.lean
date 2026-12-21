@@ -81,8 +81,5 @@ theorem fail_sq (hp : p ≤ 1) (x : X) (y : Y) (bad : A → B → Bool) {d : ℝ
   have hr := pow_le_pow_left₀ (Real.sqrt_nonneg _) (T.fail_ref hp x y bad h) 2
   rwa [Real.sq_sqrt (event_nn _ _ _ _), mul_pow, Real.sq_sqrt (sub_nonneg.mpr hp)] at hr
 
-#print axioms additional
-#print axioms fail_mid
-#print axioms fail_sq
 end Transfer
 end MIPStar.Connes.Dinur.BridgeJoin

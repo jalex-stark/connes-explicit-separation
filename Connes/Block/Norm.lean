@@ -195,8 +195,5 @@ theorem continuous_q : Continuous (q (I := Fin d)) := by
   rw [e]
   exact hv.norm.pow 2
 
-#print axioms q_mul_left
-#print axioms q_triangle
-
 end
 end MIPStar.Connes.Block

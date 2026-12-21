@@ -88,7 +88,5 @@ theorem relator (i : Fin 6) (t : ℕ) :
   · exact ti q (m _)
   · exact tail v (m _) le_rfl
 
-#print axioms relator
-
 end Basic
 end MIPStar.Connes.Weighted

@@ -76,7 +76,6 @@ def trial :
     have u := recover D h x y t a b z
     exact (mul_le_mul_of_nonneg_left u (show (0:ℝ) ≤ 32 by norm_num)).trans (by linarith)
 
-#print axioms trial
 end
 end Relay
 end MIPStar.Connes.Phase3Small

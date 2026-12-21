@@ -93,6 +93,5 @@ theorem ready [NeZero d] (hr : r ≤ 3800) (hq : 0 ≤ q) (hqr : q ≤ tiny (r+5
     exact t.trans ((add_le_add a b).trans_eq (tiny_two r))
 
 end Active
-#print axioms Active.ready
 end
 end MIPStar.Connes.Accel

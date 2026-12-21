@@ -40,5 +40,4 @@ theorem paired (g : Control B (9/2*δ) 67) (v₁ : Flint.Shift B.shears (3/5*tin
     change Real.sqrt (cost (append B.G) (Crown.chain (B.channel 5600) 9 X)) ≤ tiny 57
     linarith only [a,tiny_shift 56 1]
 
-#print axioms paired
 end MIPStar.Connes.Phase3Obstruction.Birch

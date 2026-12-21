@@ -38,7 +38,5 @@ theorem matching (P : MatrixScalarGapPartition W gap) (hne : ∀ i, P.E i ≠ 0)
       exact not_bad_diag P hne i hab
     exact (hc i j hab hij).elim hi hj
 
-#print axioms matching
-
 end
 end MIPStar.Connes.Lines

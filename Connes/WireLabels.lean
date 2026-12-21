@@ -84,6 +84,4 @@ theorem pair_at (x : Fin n) (y : Fin m) (p i : K) (a : I) :
   simp only [pair_ok,beq_eq_false_iff_ne.mpr h,Bool.false_or,idx_slot]
   exact keep_check c x y _ _ _ (split_label _ _ _)
 
-#print axioms pair_at
-
 end MIPStar.Connes.Wire

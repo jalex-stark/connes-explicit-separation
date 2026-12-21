@@ -88,6 +88,4 @@ theorem twinSix {B : Six d} (g : B.Strong δ) (up : r ≤ 64) (hd : δ ≤ tiny 
     exact SixGap.averaged g hx ht hu hv
   exact twinBoth ctrl u₁ (by linarith only [y,p]) up
 
-#print axioms twinBase
-#print axioms twinSix
 end MIPStar.Connes.Phase3Obstruction.Oriented

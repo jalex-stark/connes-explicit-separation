@@ -60,5 +60,4 @@ theorem Paid.drain (h : Paid B n 4096 (budget 5470 a) X) (hn : n = 2^26) (ha : 0
   rw [min_eq_right (by omega : 5310 ≤ i+7*4096)] at u
   exact ⟨u,v.trans (budget_scale (m:=12) ha (by norm_num) (by omega))⟩
 
-#print axioms Paid.drain
 end MIPStar.Connes.Weighted

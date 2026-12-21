@@ -47,7 +47,5 @@ theorem solution : ∃ (G : Type) (_ : Group G), Nonempty (Solution G) := by
   · intro v
     exact Subtype.ext (Subgroup.mem_centralizer_singleton_iff.mp v.prop).symm
 
-#print axioms solution
-
 end
 end MIPStar.Connes.Crown

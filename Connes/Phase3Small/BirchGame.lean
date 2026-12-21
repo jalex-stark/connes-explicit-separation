@@ -44,7 +44,5 @@ def certify (c : Board 51 31) (P : Fin 51 → Obs d) (Q : Fin 31 → Obs k)
     · rw [sum_const,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,nsmul_eq_mul]
       exact le_of_eq (by push_cast; ring)
 
-#print axioms layer
-#print axioms certify
 end
 end MIPStar.Connes.Phase3Small.Birch

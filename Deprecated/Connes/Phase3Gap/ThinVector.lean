@@ -1909,6 +1909,5 @@ theorem transfer_vector {d k : ℕ} {η : ℝ} {Z : Rect d k}
   recover X (metricBook m he) (-1) (Bound Z η) (fun _ _ => Iff.rfl)
     (fun _ _ => Iff.rfl) h
 
-#print axioms transfer_vector
 end
 end MIPStar.Connes.Phase3Gap.ThinVector

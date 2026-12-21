@@ -65,6 +65,4 @@ theorem close [NeZero n] [NeZero m] {G : Type} [Group G] {j : G}
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms bound
-#print axioms close
 end MIPStar.Connes.Phase3Gap.Slim

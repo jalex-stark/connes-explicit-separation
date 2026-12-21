@@ -50,5 +50,4 @@ theorem together (hp : IsStarProjection P) (hx : 0 ≤ X)
     intervalIntegral.integral_const_mul (5/9:ℝ)]
   linarith only [e,l,mul_nonneg h₀ h₁]
 
-#print axioms together
 end MIPStar.Connes.Phase3Obstruction.Prism

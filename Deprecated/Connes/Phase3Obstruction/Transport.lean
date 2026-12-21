@@ -114,5 +114,4 @@ theorem projectFine (hp : IsStarProjection P) (hpos : 0 < hsNorm P)
     ⟨hp,hFi,hFf,ht,ha,hb,hc,hrot.mono hx,hτ.mono hy,hz'⟩
   exact ⟨P.rank,inferInstance,U,inputsFine h hrot hτ hpair hr hs⟩
 
-#print axioms projectFine
 end MIPStar.Connes.Phase3Obstruction

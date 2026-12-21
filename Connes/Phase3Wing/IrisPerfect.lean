@@ -79,7 +79,5 @@ theorem commuting : smaller.coValue = 1 := by
 
   exact L.small_perfect paired
 
-#print axioms source
-#print axioms commuting
 end
 end MIPStar.Connes.Phase3Wing.Iris

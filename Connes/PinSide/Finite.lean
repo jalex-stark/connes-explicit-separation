@@ -63,6 +63,4 @@ theorem finite_bound (hs : Ready s) (ha : Active s) (he : Free s e) {δ : ℝ}
   · intro i t ht
     linarith only [comparison T hT s e g i t (hg i t ht)]
 
-#print axioms accumulate
-#print axioms finite_bound
 end MIPStar.Connes.PinSide

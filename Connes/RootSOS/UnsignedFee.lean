@@ -236,5 +236,4 @@ theorem unsignedChecked :
     exact Finset.sum_congr rfl fun i _ => (tally_eq _ _).symm.trans (e i)
   exact_mod_cast t
 
-#print axioms unsignedChecked
 end MIPStar.Connes.RootSOS

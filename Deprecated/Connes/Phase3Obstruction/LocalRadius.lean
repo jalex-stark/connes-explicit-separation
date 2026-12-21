@@ -69,5 +69,4 @@ theorem localPower (h : Passed X (8*q) (targetTest B)) (hx : IsSelfAdjoint X) :
   norm_num only [Nat.cast_ofNat] at t
   linarith only [t,m,sq_nonneg q]
 
-#print axioms localPower
 end MIPStar.Connes.Phase3Obstruction

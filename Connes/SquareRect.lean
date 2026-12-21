@@ -115,8 +115,5 @@ theorem LR (u : U d) (v : U k) (X : Rect d k) : L u (R v X) = R v (L u X) :=
 theorem L_neg (u : U d) (X : Rect d k) : L (-u) X = -(L u X) := Matrix.neg_mul _ _
 theorem R_neg (u : U k) (X : Rect d k) : R (-u) X = -(R u X) := Matrix.mul_neg _ _
 
-#print axioms Close.lproj
-#print axioms Close.rproj
-
 end
 end MIPStar.Connes.Square

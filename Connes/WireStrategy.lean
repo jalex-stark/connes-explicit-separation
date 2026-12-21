@@ -53,7 +53,5 @@ theorem reduce (ht : size T = 1) {f : Fin n → J}
   exact pow_le_pow_left₀ (AltPort.rectHSNorm_nonneg _ _)
     (t.joint x y g (e x).1 (e x).2 p i q l z) 2
 
-#print axioms reduce
-
 end
 end MIPStar.Connes.Wire.Play

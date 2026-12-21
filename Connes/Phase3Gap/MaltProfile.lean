@@ -13,5 +13,4 @@ theorem folded :
     Ledger.load,Ledger.path,tiny,Dawn.Invoice.lampRate,Dawn.Invoice.pairRate,Dawn.Invoice.plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
     Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
 
-#print axioms folded
 end MIPStar.Connes.Phase3Obstruction.Birch

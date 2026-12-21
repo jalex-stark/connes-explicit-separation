@@ -27,6 +27,5 @@ theorem compare [NeZero d] {a b : U d} {i j : ℕ} {t : ℂ}
   rw [Nat.cast_mul]
   convert mul_le_mul_of_nonneg_left w (Nat.cast_nonneg i) using 1 <;> ring
 
-#print axioms compare
 end
 end MIPStar.Connes.Phase3Gap.Pilot

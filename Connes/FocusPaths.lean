@@ -41,7 +41,6 @@ theorem start (r : J) (i j : I) : s.Exchange (40*ε) (c.Y r) i j := by
   rw [joins i j r p k] at a
   exact (m.copy a t u).mono (by linarith)
 
-#print axioms start
 end Attempt
 
 namespace Attempt
@@ -82,7 +81,6 @@ theorem Path.diag (p : s.Path a x i l) (il : i ≠ l)
     plus_flip (plus l j),plus_chain]
   cases h <;> cases f <;> rfl
 
-#print axioms Path.diag
 end Attempt
 
 end

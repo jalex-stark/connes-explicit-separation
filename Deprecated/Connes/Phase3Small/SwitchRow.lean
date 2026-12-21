@@ -81,6 +81,5 @@ def gauge (f : Fits r) : Gauge (shift (s.square r)) (14*δ) δ (17*δ) where
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right h s.pos]
 
-#print axioms gauge
 end
 end MIPStar.Connes.Phase3Small.SwitchRow

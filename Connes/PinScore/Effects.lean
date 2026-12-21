@@ -75,8 +75,4 @@ theorem mismatch_swap (U V : H →L[ℂ] H) (ψ : H) :
   unfold mismatch
   rw [pair_swap U,pair_swap (1-U),add_comm]
 
-#print axioms Effect.shrink
-#print axioms Effect.mul
-#print axioms joint
-#print axioms total
 end MIPStar.Connes.PinScore

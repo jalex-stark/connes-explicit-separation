@@ -144,6 +144,5 @@ theorem pairs (i j : Fin 5) : Pair D (1200*ε) (B.H i) (B.H j) := by
   · exact a9.2
   · exact dd _
 
-#print axioms pairs
 end Raw
 end MIPStar.Connes.Accel

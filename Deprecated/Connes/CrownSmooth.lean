@@ -106,10 +106,6 @@ theorem Inputs.channels (g : B.Inputs δ) (u : Good B.powers n s) (v : Good B.sh
     rw [← cost_egy]
     exact smooth_res g u v w m hp q hx
 
-#print axioms smooth_trace
-#print axioms smooth_one
-#print axioms Inputs.channels
-
 end Base
 end
 end MIPStar.Connes.Crown

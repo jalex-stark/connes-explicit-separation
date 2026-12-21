@@ -11,6 +11,4 @@ theorem Quill.ready2 : Tide.Ready (w:=Quill.mask) Quill.centers Quill.sheet
 theorem Lark.ready2 : Tide.Ready (w:=Lark.mask) Lark.centers Lark.sheet
     LarkPayload.plan Braid.Frame.table := by decide +kernel
 
-#print axioms Quill.ready2
-#print axioms Lark.ready2
 end MIPStar.Connes.Phase3Small

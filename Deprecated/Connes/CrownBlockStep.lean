@@ -42,7 +42,5 @@ theorem relative_one [NeZero d] [NeZero h] {L : Fin 5 → UnitaryMatrix d}
   rw [hy]
   exact near_relative U n x X
 
-#print axioms relative_one
-
 end
 end MIPStar.Connes.Crown

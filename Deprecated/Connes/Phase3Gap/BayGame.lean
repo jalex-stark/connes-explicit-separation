@@ -20,5 +20,4 @@ theorem point_at {i z : ℕ} (f : Point.Forces LoomBoard.board z) (h : ¬ Point.
   exact Bundle.weak_close equiv safeA safeB v.base.nontrivial v.base.central
     (good _ _ (Branch.good _ _ hg)) (by decide) routing (forces ok f) h
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Gap.Bay

@@ -70,6 +70,4 @@ theorem table_accept (x : Fin l) (y : Fin r) (u : Fin a) (z : Fin b) :
   · intro h
     exact ⟨((x,y),(u,z)),⟨by simp [pairs],h⟩,rfl⟩
 
-#print axioms table_weight
-#print axioms table_accept
 end MIPStar.Connes.Amplify

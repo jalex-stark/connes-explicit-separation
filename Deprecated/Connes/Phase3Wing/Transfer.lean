@@ -50,7 +50,5 @@ theorem full (g : Registers T Q (2^30*δ)) (ev : Actual scheme T X Q δ) (n : 0 
   · have j := anti_first (z:=g) (first 23 (by decide)) (first 32 (by decide)) z
     exact (Twine.switch j).mono (by norm_num [price,budget]; linarith only [n])
 
-#print axioms main_angles
-#print axioms full
 end
 end MIPStar.Connes.Phase3Wing

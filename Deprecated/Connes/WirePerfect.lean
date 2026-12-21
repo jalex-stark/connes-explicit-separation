@@ -64,7 +64,5 @@ theorem perfect (g : valid c s = true) (hl : l ≠ 1) (h2 : l*l = 1)
     simp only [boxRule,checkQ,exactPlay,potential,Trit.scale,view,k]
     exact shadow h2 hc u h _ _ _ _ z'
 
-#print axioms perfect
-
 end
 end MIPStar.Connes.Wire

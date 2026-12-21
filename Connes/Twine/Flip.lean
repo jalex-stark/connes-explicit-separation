@@ -75,7 +75,5 @@ theorem anti (s : Slide T α b p true) (m : Slide T β b x false)
     have hg := (rectHSNorm_nonneg _ _).trans g
     linarith only [hn,hm,ha,hg])
 
-#print axioms anti
-
 end
 end MIPStar.Connes.Twine

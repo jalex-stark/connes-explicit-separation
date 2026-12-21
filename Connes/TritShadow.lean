@@ -45,8 +45,5 @@ theorem side_zero (v w : I → G) (c e : Option J) (m : J) (a b : I)
     exact_mod_cast endpoint m _ _ b a i h.symm
   rw [z,zero_smul]
 
-#print axioms copy_zero
-#print axioms side_zero
-
 end
 end MIPStar.Connes.Trit

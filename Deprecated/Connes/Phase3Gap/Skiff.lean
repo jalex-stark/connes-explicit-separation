@@ -31,6 +31,5 @@ theorem forces {b : ℕ} (h : valid (dual c) s) (f : Point.Forces c b) :
     exact f (back v) (by rwa [size,rectHSNorm_conjTranspose]) t
   exact Bay.forces h g (face u) (by rwa [size,rectHSNorm_conjTranspose]) he
 
-#print axioms forces
 end
 end MIPStar.Connes.Phase3Gap.Skiff

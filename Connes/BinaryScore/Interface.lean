@@ -10,5 +10,4 @@ set_option linter.unusedDecidableInType false
 def bits {m : ℕ} (h : m=2) : Bool ≃ Fin m :=
   finTwoEquiv.symm.trans (finCongr h.symm)
 
-#print axioms bits
 end MIPStar.Connes.BinaryScore

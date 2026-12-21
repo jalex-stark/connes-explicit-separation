@@ -45,6 +45,5 @@ theorem skip (h : Paid F p i x l) (t : Paid F q j x n)
   push_cast
   exact (from_two e.2.1 k y).mono (by linarith only [nd])
 
-#print axioms skip
 end
 end MIPStar.Connes.Phase3Wing.Foil

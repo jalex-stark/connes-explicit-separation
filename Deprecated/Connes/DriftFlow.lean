@@ -29,7 +29,5 @@ variable (f : Flow E)
 
 end Flow
 
-#print axioms centred
-
 end
 end MIPStar.ConnesDrift

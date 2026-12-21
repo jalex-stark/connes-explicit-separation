@@ -60,7 +60,5 @@ theorem ride (h : F.Direction p x (adj x i) a)
   rw [← Scene.still _ x] at y
   exact (Scene.from_two e s y).mono (by linarith only [g.nonneg])
 
-#print axioms ride
-
 end
 end MIPStar.Connes.Twine

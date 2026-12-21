@@ -24,6 +24,5 @@ theorem lampCostGap [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) :
   rw [lampCostEq]
   exact gapLamp B hp hu
 
-#print axioms lampCostGap
 end
 end MIPStar.Connes.Phase3Obstruction.Central

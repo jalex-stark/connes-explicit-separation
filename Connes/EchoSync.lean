@@ -45,7 +45,5 @@ theorem line_model : SyncScore.Model Line.game.toGame (BinaryScore.bits rfl) := 
   exact model Line.honest Pins.valid v.base.nontrivial v.base.involution v.base.central
     (Frame.magic v) (Frame.fits v) _
 
-#print axioms model
-#print axioms line_model
 end
 end MIPStar.Connes.Echo

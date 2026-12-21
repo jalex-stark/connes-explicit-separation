@@ -48,6 +48,4 @@ theorem restore (p : Paired (append B.G) (tiny 57)) : Thermal.Ready B.G (tiny 56
     rw [←cost_egy,sqrt_append]
     linarith only [c,tiny_shift 56 1]
 
-#print axioms paired
-#print axioms restore
 end MIPStar.Connes.Phase3Obstruction.Sundial

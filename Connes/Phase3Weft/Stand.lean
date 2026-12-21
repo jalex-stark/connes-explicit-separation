@@ -14,6 +14,4 @@ theorem commuting : table.game.coValue = 1 := by
   obtain ⟨G,_,⟨t⟩⟩ := BlockBias.Saber.solution
   exact Board.co_one t.base.nontrivial t.base.involution t.base.central (magic t) (fits t)
 
-#print axioms mass
-#print axioms commuting
 end MIPStar.Connes.Saber

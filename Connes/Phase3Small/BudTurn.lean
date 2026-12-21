@@ -76,7 +76,5 @@ theorem signal (hδ : 0 ≤ δ)
     Square.Close,sub_zero] at z
   simpa only [S,Sprig.read,slim_proj,Matrix.mul_assoc] using z
 
-#print axioms turn
-#print axioms signal
 end
 end MIPStar.Connes.Phase3Small.Bud

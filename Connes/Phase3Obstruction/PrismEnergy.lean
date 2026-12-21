@@ -50,5 +50,4 @@ theorem shears (hp : 0 ≤ X) (hu : X ≤ 1) (h : Brisk.first B n X ≤ q^2) :
   unfold Base.q at c e
   linarith only [l,a,b,c,e,f,g,central B.t B.u X,central B.u B.v X,central B.v B.t X,sq_nonneg q]
 
-#print axioms shears
 end MIPStar.Connes.Phase3Obstruction.Prism

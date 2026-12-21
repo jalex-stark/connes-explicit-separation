@@ -51,6 +51,5 @@ theorem cut (x : Fin l) (y : Fin m) (i : J) (p : Bool) (e : Cut (w:=w) s u c x y
     have q := e.2 a b t' hb.1
     simp [ha,hb.2] at q
 
-#print axioms cut
 end
 end MIPStar.Connes.Phase3Small.Ivy

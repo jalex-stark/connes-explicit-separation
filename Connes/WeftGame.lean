@@ -68,8 +68,4 @@ theorem unit_le (x : Fin n) (y : Fin m) (h : y ∈ c.choices x) : 1 ≤ c.played
   rw [weight]
   exact_mod_cast List.count_pos_iff.mpr ((c.sampled _ _).mpr h)
 
-#print axioms win_iff
-#print axioms total
-#print axioms unit_le
-
 end MIPStar.Connes.Weft.Play

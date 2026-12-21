@@ -47,6 +47,4 @@ theorem sum_pack (d : Draw l w) (h : d ∈ draws s) :
   rw [hk.1,hk.2,ht]
   norm_num
 
-#print axioms unary
-#print axioms sum_pack
 end MIPStar.Connes.PinScore

@@ -51,6 +51,5 @@ theorem restore (ht : size T = 1) :
   · rfl
   · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
 
-#print axioms restore
 end
 end MIPStar.Connes.Phase3Small.Beam.Read

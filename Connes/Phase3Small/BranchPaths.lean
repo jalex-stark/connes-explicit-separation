@@ -72,7 +72,5 @@ theorem move_right (v : Site) (i : I) :
   rw [Matrix.mul_assoc,Matrix.mul_assoc,← split_left _ q] at join
   exact (((join.symm.trans shift).trans pass).trans link).mono (by linarith)
 
-#print axioms move_left
-#print axioms move_right
 end
 end MIPStar.Connes.Phase3Small.Mask

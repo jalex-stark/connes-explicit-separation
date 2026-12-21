@@ -87,7 +87,5 @@ theorem moved_at {N : ℕ} (g : s.Valid c) (mass : (s.board c).samples.length = 
   moved_result mass pos perf
     (exact_moved g read hC (by rw [mass]; exact pos) (by rw [mass]; exact cost) deny)
 
-#print axioms original_at
-#print axioms moved_at
 end
 end MIPStar.Connes.Phase3Weft

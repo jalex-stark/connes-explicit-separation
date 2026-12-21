@@ -73,8 +73,5 @@ theorem read_at (s : Trial c T ε) (hp : Reading c C) (hc : C ≤ 2^b)
   rw [← mul_assoc,show (8192:ℝ) = 2^13 by norm_num,← pow_add]
   exact tiny_mul (by omega)
 
-#print axioms converted
-#print axioms read_at
-
 end
 end MIPStar.Connes.BlockBias

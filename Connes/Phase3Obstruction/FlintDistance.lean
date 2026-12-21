@@ -54,6 +54,4 @@ theorem movement (g : Control B δ s) (v₁ : Shift B.shears (4/5*tiny s))
   change hsNorm (X-B.channel n X)^2 ≤ (↑(1:ℕ):ℝ) * _ at a
   simpa only [Nat.cast_one,one_mul] using a
 
-#print axioms movement
-#print axioms distance
 end MIPStar.Connes.Phase3Obstruction.Flint

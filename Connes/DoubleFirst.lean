@@ -59,7 +59,5 @@ def p : Plan 41 41 where
 theorem layout : p.Valid w Weft.Equal.board :=
   valid_of (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
-#print axioms centers
-#print axioms layout
 end First
 end MIPStar.Connes.Double

@@ -58,6 +58,5 @@ theorem route (ok : Fine r) : Nonempty (Route r p) := by
   rw [Square.R_mul]
   exact a.trans t
 
-#print axioms route
 end
 end MIPStar.Connes.Phase3Wing.Ray

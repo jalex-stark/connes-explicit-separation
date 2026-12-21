@@ -109,6 +109,5 @@ theorem result (m : ∀ i, Moves Z η (LaneSaber.fee i) (X i) (Y i)) (p : 0 ≤ 
   rw [show (60084:ℝ)*η = 2*(2*(15021*η)) by ring]
   exact Cyclic.triple (by positivity) (Cyclic.double (by positivity) g g')
 
-#print axioms result
 end
 end MIPStar.Connes.Phase3Gap.EstuaryTurn

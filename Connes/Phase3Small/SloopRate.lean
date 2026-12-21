@@ -18,6 +18,4 @@ theorem point_support {n m l t d k : ℕ} {w : Mask} {τ : Bool} {r : w.p.Center
 theorem fine : Crew.Fine Oar.first (w:=mask) true centers sheet SloopPayload.plan design 584000 := by
   decide +kernel
 
-#print axioms fine
-#print axioms point_support
 end MIPStar.Connes.Phase3Small.Sloop

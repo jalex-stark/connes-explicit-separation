@@ -26,5 +26,4 @@ theorem read_zero (i : Fin l) : read (w := w) (.inr i) 0 = true := rfl
 
 include hs
 
-#print axioms read_zero
 end MIPStar.Connes.PinScore

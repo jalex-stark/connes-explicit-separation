@@ -88,9 +88,5 @@ theorem saber (s : Trial Saber.table T ε) (ht : size T = 1)
       unfold BlockBias.Saber.factor rate MIPStar.Connes.Saber.limit; push_cast; ring]
     exact (mul_le_mul_of_nonneg_left he (by norm_num)).trans (tiny_mul (by omega))
 
-#print axioms origin
-#print axioms convert_seed
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Six

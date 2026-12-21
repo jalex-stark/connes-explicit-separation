@@ -68,6 +68,4 @@ theorem direct (p : Bridges B δ) (hx : matrixOpNorm X ≤ 1) (hp : 0 ≤ δ) :
   simp only [Equiv.refl_apply] at t
   linarith only [a,b,t]
 
-#print axioms rotate
-#print axioms direct
 end MIPStar.Connes.Phase3Obstruction.Variance

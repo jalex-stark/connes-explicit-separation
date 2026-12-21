@@ -44,6 +44,4 @@ theorem co_eq : (trim G f).coValue = G.coValue := by
       ((trim G f).le_coValue T)
 end RowsOnly
 
-#print axioms RowsOnly.q_le
-#print axioms RowsOnly.co_eq
 end MIPStar.Connes.PinScore

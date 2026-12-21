@@ -107,8 +107,5 @@ theorem inactive {g c : J} (f : g ≠ c) (P : Obs d) (C : U d) (a : I) (e : sign
   rw [reread,e,if_neg (by decide), ← diagonal f,same,opposite f,e,Bool.not_false]
   simpa only [Matrix.mul_assoc] using q
 
-#print axioms part_two
-#print axioms total
-#print axioms inactive
 end
 end MIPStar.Connes.Phase3Small.Crew

@@ -79,8 +79,5 @@ theorem na :
   convert e using 1
   group
 
-#print axioms central_e
-#print axioms second
-#print axioms na
 end
 end MIPStar.Connes.Phase3Gap.Crux

@@ -32,5 +32,4 @@ theorem geometric (m : Form E) (z b v a u q : E)
     at p r s t l h₁ h₂ h₃ h₄ h₅ h₆ ⊢
   linarith only [p,r,s,t,l,k,h₁,h₂,h₃,h₄,h₅,h₆]
 
-#print axioms geometric
 end MIPStar.Connes.Phase3Obstruction.Prism

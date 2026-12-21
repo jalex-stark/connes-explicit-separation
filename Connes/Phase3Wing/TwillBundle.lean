@@ -91,7 +91,5 @@ theorem weak_close [NeZero l] [NeZero t] [NeZero a] [NeZero b] [NeZero n] [NeZer
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms weak_extract
-#print axioms weak_close
 end
 end MIPStar.Connes.Phase3Wing.Twill.Bundle

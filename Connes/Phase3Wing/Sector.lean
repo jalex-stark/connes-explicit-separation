@@ -33,6 +33,5 @@ theorem combine {u v : U d} (F : Scene g) (a : ∀ x, AtVec (F.corner x) α u v)
   rw [energy F]
   exact (add_le_add (add_le_add (sq 0) (sq 1)) (add_le_add (sq 2) (sq 3))).trans (by ring_nf; exact le_rfl)
 
-#print axioms combine
 end
 end MIPStar.Connes.Phase3Wing.Balance

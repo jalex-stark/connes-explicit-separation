@@ -33,6 +33,4 @@ theorem once {Z : Type} [Fintype Z] [BEq Z] [LawfulBEq Z]
   rw [he]
   exact List.sum_toFinset f h
 
-#print axioms list_count
-#print axioms once
 end MIPStar.Connes.PinScore

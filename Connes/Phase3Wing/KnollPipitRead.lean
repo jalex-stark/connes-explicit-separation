@@ -55,7 +55,6 @@ theorem moved_axis (i : Fin t) (y : Fin m) (hy : y ∈ c.choices (u.moved i).old
     simp only [loss,yes,if_true,sum_const_zero]
     exact sq_nonneg _
 
-#print axioms moved_axis
 end
 end MIPStar.Connes.Phase3Wing.Knoll.Pipit
 
@@ -117,6 +116,5 @@ theorem restore_axis (ht : size T = 1) :
   · rfl
   · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
 
-#print axioms restore_axis
 end
 end MIPStar.Connes.Phase3Wing.Knoll.Pipit

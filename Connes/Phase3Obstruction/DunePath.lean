@@ -23,8 +23,6 @@ theorem later (g : Metered B n (↑(level (k+1)*q)*t) a b c Z)
     linarith only [mul_le_mul_of_nonneg_right l ht, mul_nonneg (Nat.cast_nonneg (α:=ℝ) (level k*q)) ht,
       mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg (α:=ℝ) (level k*q))])
 
-
-#print axioms later
 end MIPStar.Connes.Phase3Obstruction.Dune.Step
 
 namespace MIPStar.Connes.Phase3Obstruction.Dune.Wind
@@ -50,7 +48,6 @@ theorem rateAfter {x y z : ℝ} (g : Step.Metered B n (↑(level (k+1)*q)*t) x y
     linarith only [h,mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg (α:=ℝ) q)]
   · rw [Ray.rate,if_neg hk]
     exact Step.later g ht hv
-
 
 end MIPStar.Connes.Phase3Obstruction.Dune.Wind
 
@@ -118,5 +115,4 @@ theorem stages {initial : Bool} (xs : List ℕ) (hi : xs.length ≤ k) (ok : run
         d',Energy.movement g.base h₀,he,mul_le_mul_of_nonneg_left hj (Nat.cast_nonneg (α:=ℝ) x),
         mul_le_mul_of_nonneg_left (p₃.trans hj) (Nat.cast_nonneg (α:=ℝ) (level (k+1)*q))]
 
-#print axioms stages
 end MIPStar.Connes.Phase3Obstruction.Dune.Wind

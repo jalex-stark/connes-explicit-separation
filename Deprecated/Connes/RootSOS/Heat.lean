@@ -82,11 +82,4 @@ theorem shear_heat (U : Fin 6 → UnitaryMatrix d) {ε β : ℝ}
   heat_control_sharp U (by norm_num) (by norm_num) (by positivity)
     (shear_weak_gap U he hu) hβ hsmall htiny
 
-#print axioms shear_weak_gap
-#print axioms shear_weak_gap_sharp
-#print axioms heat_control_of_energy
-#print axioms heat_control_sharp
-#print axioms heat_control
-#print axioms shear_heat
-
 end MIPStar.Connes.RootSOS

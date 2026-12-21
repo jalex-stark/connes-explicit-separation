@@ -287,11 +287,5 @@ theorem c30_02 : s.Cross 420 30 0 2 := Attempt.joint
       (c16_12 s).flip e41_12.flip
       (c30_13 s) e41_13)
 
-#print axioms c15_03
-#print axioms c15_12
-#print axioms c18_03
-#print axioms c18_12
-#print axioms c25_13
-#print axioms c30_02
 end
 end MIPStar.Connes.Phase3Small.Birch

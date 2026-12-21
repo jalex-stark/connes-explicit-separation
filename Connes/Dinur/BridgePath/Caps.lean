@@ -75,5 +75,4 @@ theorem caps [Nonempty J] {C : Grid L U V A B} {T : Tests L A B}
 
 end Geometry
 
-#print axioms Geometry.caps
 end MIPStar.Connes.Dinur.BridgePath

@@ -10,5 +10,4 @@ namespace MIPStar.Connes.Phase3Small.Pearl
 /-- The closed game statement with question minimality. -/
 theorem closed : Duo.Result small 50 53 580 := at_threshold (r:=192) Carry.no
 
-#print axioms closed
 end MIPStar.Connes.Phase3Small.Pearl

@@ -38,5 +38,4 @@ theorem pairing (X : CMatrix d) :
   apply Thermal.pairing
   linarith only [z,cost_pos (append B.G) X]
 
-#print axioms pairing
 end MIPStar.Connes.Phase3Obstruction.Birch

@@ -95,7 +95,4 @@ theorem reindex_coins (H : V →ₗ[K] Y) (W : Type) [AddCommGroup W] [Module K 
     exact add_right_cancel hh
   exact ⟨Equiv.ofBijective move inj.bijective_of_finite, eval⟩
 
-#print axioms affine_motion
-#print axioms reindex_coins
-
 end MIPStar.Connes.Dinur.BridgeFiber

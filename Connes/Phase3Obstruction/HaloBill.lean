@@ -57,6 +57,5 @@ theorem bill (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (n k : ℕ) (hn : n = 5
   have hp : 0 ≤ D^2 := by simpa only [hd.star_eq, sq] using star_mul_self_nonneg D
   exact le_trans (le_add_of_nonneg_right (mul_nonneg (levelBase k).1 (lastPos B n hp))) a
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Obstruction.Halo

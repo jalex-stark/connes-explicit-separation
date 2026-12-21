@@ -54,8 +54,5 @@ theorem row_cost (hd : 0 ≤ δ) (h : energy ρ ≤ 4*δ^2) :
   rw [z] at v
   nlinarith only [v,hd,sq_nonneg δ]
 
-#print axioms shift_cost
-#print axioms col_cost
-#print axioms row_cost
 end
 end MIPStar.Connes.Phase3Small

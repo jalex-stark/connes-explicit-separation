@@ -173,7 +173,5 @@ theorem saber {d k : ℕ} {η : ℝ} {Z : Rect d k}
       11))).weaken (j := 7) (by decide) he
   · exact ((moves (m 5)).mul (moves (m 3))).weaken (j := 7) (by decide) he
 
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Seven

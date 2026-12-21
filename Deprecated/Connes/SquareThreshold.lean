@@ -43,7 +43,5 @@ theorem at_threshold (hp : CanRead c C) (hc : C ≤ 2^b) (hw : c.samples.length 
   have q := at_scale hp hc hw l
   rwa [bits,he] at q
 
-#print axioms at_threshold
-
 end
 end MIPStar.Connes.Square.Board

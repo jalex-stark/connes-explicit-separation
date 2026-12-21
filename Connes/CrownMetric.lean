@@ -110,9 +110,5 @@ theorem ad_inv : Near α (ad x y) z ↔ Near α y (ad x⁻¹ z) := by
 
 end Near
 
-#print axioms hs_sq
-#print axioms Near.comm
-#print axioms Near.conjugate_one
-
 end
 end MIPStar.Connes.Crown

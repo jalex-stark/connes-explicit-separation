@@ -35,7 +35,5 @@ theorem initial_bound {U : Fin h → UnitaryMatrix d} {L : Fin 5 → UnitaryMatr
   rw [mul_pow,Real.sq_sqrt (cost_pos _ _)]
   linarith only [k (heat U n X) i,cost_pos U (heat U n X)]
 
-#print axioms step_dists
-
 end
 end MIPStar.Connes.Crown

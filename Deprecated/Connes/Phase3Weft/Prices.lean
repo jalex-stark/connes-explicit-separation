@@ -14,6 +14,4 @@ theorem saberRows {s : Layout 50 l t} (g : s.Valid Saber.table) :
     Forces (s.board Saber.table) 33 :=
   forces (a:=47) g (by decide) Phase3Gap.Radius.fromSaber
 
-#print axioms braidRows
-#print axioms saberRows
 end MIPStar.Connes.Phase3Weft

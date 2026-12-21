@@ -54,6 +54,4 @@ theorem journey {k : ℕ} (hc : Run B n k (q*a) X)
   push_cast
   linarith only [he]
 
-#print axioms chain
-#print axioms journey
 end MIPStar.Connes.Phase3Obstruction

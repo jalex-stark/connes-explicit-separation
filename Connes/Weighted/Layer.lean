@@ -54,6 +54,5 @@ theorem layer (p : CMatrix d →ₗ[ℝ] ℝ) (h : IsHermitian D) :
   rw [integral_finset_sum _ (fun i _ => hi i)]
   simp only [integral_mul_const, spectralStep_square_integral]
 
-#print axioms layer
 end
 end MIPStar.Connes.Weighted

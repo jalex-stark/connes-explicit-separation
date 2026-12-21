@@ -58,6 +58,4 @@ theorem orbitMirror (x : UnitaryMatrix d) (X : CMatrix d) (m : ℕ) (hm : m ≤ 
   linarith only [pow_le_pow_left₀ (disp_pos _ _) a 2,
     sq_nonneg (disp (x^m) X - 1000*disp (x^19) X)]
 
-#print axioms orbitLink
-#print axioms orbitMirror
 end MIPStar.Connes.Phase3Obstruction

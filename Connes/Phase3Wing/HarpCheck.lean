@@ -48,11 +48,4 @@ theorem direct : Refine.Direct table plan (Fin.append scheme extra) guide :=
 
 theorem early : directPairs 98 guide = true := by decide +kernel
 
-#print axioms count
-#print axioms good
-#print axioms honest
-#print axioms enough
-#print axioms safe
-#print axioms direct
-#print axioms early
 end MIPStar.Connes.Phase3Wing.Harp

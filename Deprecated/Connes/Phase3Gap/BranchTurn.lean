@@ -57,6 +57,5 @@ theorem turn (u : Weft.Trial (play s c) T ε) (cert : ready s c z) (i : Fin t) :
   apply pow_le_pow_left₀ (rectHSNorm_nonneg _ _)
   exact h.trans (by linarith only [u.pos])
 
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Gap.Branch

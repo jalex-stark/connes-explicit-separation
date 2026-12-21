@@ -25,5 +25,4 @@ theorem unsigned_orbit_gap (u : Fin 6 → G) (D : Cost G) {ε K : ℝ}
   rw [unsignedChecked] at ht
   linarith only [hp,ht]
 
-#print axioms unsigned_orbit_gap
 end MIPStar.Connes.RootSOS

@@ -19,5 +19,4 @@ theorem shortSquared (hn : n = 2^14) (g : Bound U q) (X : CMatrix d)
   rw [Nat.cast_ofNat] at a
   linarith only [a]
 
-#print axioms shortSquared
 end MIPStar.Connes.Phase3Obstruction.Steep

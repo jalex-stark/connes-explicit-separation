@@ -35,6 +35,5 @@ theorem Feed.raise (b : Feed s f T X Q δ) (e : δ ≤ η) : Feed s f T X Q η :
   ⟨b.nonneg.trans e,fun y t => (b.simple y t).mono e,fun y i j p q n t a u =>
     (b.double y i j p q n t a u).mono (add_le_add_left e _)⟩
 
-#print axioms excludes
 end
 end MIPStar.Connes.Prism

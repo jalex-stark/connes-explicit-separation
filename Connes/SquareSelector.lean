@@ -68,8 +68,6 @@ theorem W_pair (h : i ≠ j) :
   simpa only [bit,if_true,Bool.false_eq_true,if_false,one_smul,zero_smul,add_zero,
     Matrix.add_mul,Matrix.zero_mul] using a
 
-#print axioms W_pair
-
 end Magic
 end
 end MIPStar.Connes.Square

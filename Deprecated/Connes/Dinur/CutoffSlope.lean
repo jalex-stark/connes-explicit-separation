@@ -26,8 +26,5 @@ theorem parameters :
     (4715000/16068397:ℝ) ≤ (2*2.025+4715000/16068397)/14.8 := by
   norm_num [price]
 
-#print axioms allocation
-#print axioms parameters
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

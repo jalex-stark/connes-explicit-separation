@@ -47,6 +47,5 @@ theorem panelRate (u : Raw B D ε) (h : RateAt D X L (4/3) 16) (a b : Fin 5) (v 
   rw [avg_add,avg_mul,avg_const]
   exact add_le_add (mul_le_mul_of_nonneg_left exactMean (by positivity)) le_rfl
 
-#print axioms panelRate
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

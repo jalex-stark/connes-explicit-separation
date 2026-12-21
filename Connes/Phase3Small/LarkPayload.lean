@@ -38,5 +38,4 @@ def board : Play 40 42 := plan.board Braid.Frame.table
 
 theorem valid : plan.Valid Braid.Frame.table := ⟨by decide,by decide⟩
 
-#print axioms valid
 end MIPStar.Connes.Phase3Small.LarkPayload

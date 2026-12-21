@@ -74,6 +74,5 @@ theorem meanSquare :
   simp only [m,←mul_sum,hE] at v
   linarith only [v,matrixCoordinateEnergy_nonneg U X]
 
-#print axioms meanSquare
 end
 end MIPStar.Connes.Phase3Obstruction.Solar

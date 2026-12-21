@@ -23,8 +23,6 @@ theorem Single11_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.
     v.base.nontrivial v.base.central hg Single11.layout
     Weft.Equal.valid Single11_once read pc hb h
 
-#print axioms Single11_direct
-
 theorem Single14x8_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (pc : 8 ≤ C) (hb : (14:ℝ)*8*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
     Tradeoff.Single.Result Single14x8.game 14 8 (2*i+b) := by
@@ -35,8 +33,6 @@ theorem Single14x8_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Fram
     (c:=Braid.Frame.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.base.nontrivial v.base.central hg Single14x8.layout
     Single14x8.valid0 Single14x8_once read pc hb h
-
-#print axioms Single14x8_direct
 
 theorem Single17x12_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (pc : 8 ≤ C) (hb : (17:ℝ)*12*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
@@ -49,8 +45,6 @@ theorem Single17x12_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.ta
     v.nontrivial v.central hg Single17x12.layout
     Single17x12.valid0 Single17x12_once read pc hb h
 
-#print axioms Single17x12_direct
-
 theorem Maple_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (pc : 8 ≤ C) (hb : (23:ℝ)*16*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
     Bundle.Result Maple.small 23 16 13 13 (2*i+b) := by
@@ -61,8 +55,6 @@ theorem Maple_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (c:=Fold65.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.nontrivial v.central hg Maple.layout Maple.first Maple.last
     Single17x12.valid0 Maple_once read pc hb h
-
-#print axioms Maple_direct
 
 theorem Cedar_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (pc : 8 ≤ C) (hb : (34:ℝ)*23*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
@@ -75,8 +67,6 @@ theorem Cedar_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     v.nontrivial v.central hg Cedar.layout Cedar.first Cedar.last
     Single17x12.valid0 Cedar_once read pc hb h
 
-#print axioms Cedar_direct
-
 theorem Fir_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (pc : 8 ≤ C) (hb : (67:ℝ)*45*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
     Bundle.Result Fir.small 67 45 7 7 (2*i+b) := by
@@ -87,8 +77,6 @@ theorem Fir_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Fold65.table C)
     (c:=Fold65.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.nontrivial v.central hg Fir.layout Fir.first Fir.last
     Single17x12.valid0 Fir_once read pc hb h
-
-#print axioms Fir_direct
 
 theorem Spruce_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (pc : 8 ≤ C) (hb : (18:ℝ)*11*(1035*C)^2 ≤ (2:ℝ)^b) (h : ¬ Point.Witness (tiny i)) :
@@ -101,5 +89,4 @@ theorem Spruce_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.ta
     v.base.nontrivial v.base.central hg Spruce.layout Spruce.first Spruce.last
     Single14x8.valid0 Spruce_once read pc hb h
 
-#print axioms Spruce_direct
 end MIPStar.Connes.Phase3Gap.Silk

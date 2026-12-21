@@ -83,5 +83,4 @@ theorem terminal (h : State B n P Q r k e q (l+1))
       (show 30*(q:ℝ)+90*z ≤ f by exact_mod_cast ht) h₀,
       mul_le_mul_of_nonneg_left hy₀ (Nat.cast_nonneg (α:=ℝ) z)]
 
-#print axioms terminal
 end MIPStar.Connes.Phase3Obstruction.Halo

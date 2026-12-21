@@ -91,6 +91,5 @@ def inner : Gauge (shift (s.square r)) (638*δ) (17*δ) (809*δ) where
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right a hd]
 
-#print axioms inner
 end
 end MIPStar.Connes.Phase3Small.Beam

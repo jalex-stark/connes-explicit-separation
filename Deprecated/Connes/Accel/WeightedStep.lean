@@ -75,5 +75,4 @@ theorem weighted_step (hn : n = 2^21) (hm : m ≤ 5000)
   · obtain ⟨u,y⟩ := v (2,Fin.last _)
     exact u.inverse_small y (budget_nonneg _ ha) he
 
-#print axioms weighted_step
 end MIPStar.Connes.Accel

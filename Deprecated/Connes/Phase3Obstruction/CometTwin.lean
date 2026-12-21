@@ -56,6 +56,4 @@ theorem twinSix {B : Six d} (g : B.Strong δ) (up : r ≤ 63) (hd : δ ≤ tiny 
     exact SixGap.averaged g hx ht hu hv
   exact twinBoth ctrl v₁ u₁ (sixBridges g) (by linarith only [y]) up
 
-#print axioms twinBase
-#print axioms twinSix
 end MIPStar.Connes.Phase3Obstruction.Comet

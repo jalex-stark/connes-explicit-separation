@@ -119,10 +119,5 @@ theorem pair_gap (w : Budget G W) :
   dsimp [m] at h ⊢
   linarith only [h]
 
-#print axioms pair_gap
-
-#print axioms blocked_overlap
-#print axioms pair_estimate
-
 end
 end MIPStar.Connes.Binary

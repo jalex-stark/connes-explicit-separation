@@ -34,8 +34,5 @@ theorem reconstruct {d m h : ℕ} [NeZero d] [NeZero m] [NeZero h]
 
 theorem result : Statement := fun W P hne hm hs => reconstruct W P hne hm hs
 
-#print axioms reconstruct
-#print axioms result
-
 end
 end MIPStar.Connes.Lines

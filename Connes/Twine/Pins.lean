@@ -59,6 +59,4 @@ set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000 in
 theorem usable : Wire.usable table = true := by decide
 
-#print axioms valid
-
 end MIPStar.Connes.Twine.Pins

@@ -60,9 +60,6 @@ theorem Rep.both (h : s.Rep ε t y i j V) (u : s.Hit (a*ε) x y i j f)
   push_cast
   linarith
 
-#print axioms Rep.right
-#print axioms Rep.left
-#print axioms Rep.both
 end
 
 end

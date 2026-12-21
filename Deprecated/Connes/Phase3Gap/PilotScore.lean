@@ -27,8 +27,5 @@ theorem fixed_smallerRight_at (read : Phase3Wing.Ray.Excludes Saber.table C r) (
   fixed_moved_at Saber.Balance.valid right_count Saber.Balance.perfect read hC (by decide)
     (by norm_num; exact h)
 
-#print axioms fixed_saber_at
-#print axioms fixed_smallerLeft_at
-#print axioms fixed_smallerRight_at
 end
 end MIPStar.Connes.Phase3Weft

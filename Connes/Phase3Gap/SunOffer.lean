@@ -29,6 +29,5 @@ theorem sun
   obtain ⟨j,hj⟩ := setup (inner p hd z h) ht (by linarith only [he,hd])
   exact rest (via_deliver p hd deep z paths h j hj) j.norm
 
-#print axioms sun
 end
 end MIPStar.Connes.Phase3Small.Beam

@@ -55,5 +55,4 @@ theorem shortSquared (hn : n = 5600) (g : Shift U q) (X : CMatrix d)
   rw [Nat.cast_ofNat] at a
   linarith only [a]
 
-#print axioms shortSquared
 end MIPStar.Connes.Phase3Obstruction.Birch

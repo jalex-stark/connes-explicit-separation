@@ -74,9 +74,6 @@ theorem other_heat (g : B.Inputs δ) (u : Good B.shears n s)
   have h (i : Fin 6) := u.single hx i (k := 5) (by norm_num) (by norm_num)
   exact g.averaged (heat_op _ _ hx) (h 0) (h 3) (h 4)
 
-#print axioms Inputs.heat_pair
-#print axioms other_heat
-
 end Base
 end
 end MIPStar.Connes.Crown

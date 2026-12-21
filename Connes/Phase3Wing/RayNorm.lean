@@ -49,7 +49,5 @@ theorem twice {W Q : M k} (p : IsStarProjection W) (q : IsStarProjection Q) (X :
   rw [rotates p _ (by norm_num),rotates q _ (by rw [mul_comm,Nine.modulus]; norm_num [factor]; ring)]
   linarith
 
-#print axioms single
-#print axioms twice
 end
 end MIPStar.Connes.Phase3Wing.Ray

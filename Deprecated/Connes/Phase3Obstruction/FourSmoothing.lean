@@ -148,5 +148,4 @@ theorem smoothFour (s : BasePair δ β) (hd : 128*δ ≤ β)
   obtain ⟨h,k⟩ := s (ATCutPad.Four.inputs g)
   exact pairedFour g (loosen q hb) (loosen r hb) h.ready k.ready hd hb hz
 
-#print axioms smoothFour
 end MIPStar.Connes.ATCutMassFit

@@ -189,5 +189,4 @@ theorem rawPrecise {k : ℕ} [NeZero d] (T : Matrix (Fin d) (Fin k) ℂ)
   exact ⟨fun i => (hx i).trans (by linarith only [hθ]),
     preciseRows (weight_self T) (fun i => (hx i).trans (by linarith only [hθ])) hz⟩
 
-#print axioms rawPrecise
 end MIPStar.Connes.Phase3Obstruction

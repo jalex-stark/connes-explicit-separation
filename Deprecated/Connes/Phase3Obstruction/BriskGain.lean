@@ -47,5 +47,4 @@ theorem Metered.gain (c : Metered B n q Z) :
   dsimp only [Y] at t
   linarith only [t,a,u,w,sq_nonneg q,mul_nonneg (Real.sqrt_nonneg (cost B.G Z)) c.pos]
 
-#print axioms Metered.gain
 end MIPStar.Connes.Phase3Obstruction.Brisk

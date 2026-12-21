@@ -43,6 +43,5 @@ theorem charged (hp : p.IsProb) {x : X} {y : Y} (h : (x,y) ∈ s.pairs) :
     mul_comm _ s.played.total,s.total] at g
   exact (le_mul_of_one_le_left (miss_nonneg hp _ _) (s.one_le x y h)).trans g
 
-#print axioms blocks
 end
 end MIPStar.Connes.Energy

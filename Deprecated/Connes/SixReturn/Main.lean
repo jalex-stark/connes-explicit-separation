@@ -77,12 +77,5 @@ theorem impossible (g : B.Inputs (tiny 5000) (tiny 100))
     (v : Regular (fun i => Move.pad d (B.G i)) D) : False :=
   impossible_coarse g (budget (by decide)) (tiny_anti (by decide)) u v
 
-#print axioms control
-#print axioms marked
-#print axioms close_coarse
-#print axioms close
-#print axioms impossible_coarse
-#print axioms impossible
-
 end
 end MIPStar.Connes.SixReturn

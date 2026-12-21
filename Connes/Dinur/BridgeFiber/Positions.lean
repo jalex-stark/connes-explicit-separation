@@ -38,8 +38,4 @@ theorem positions (E : Widths X') (L : Type) [Field L] [Fintype L]
 
 end Widths
 
-#print axioms Widths.card_maps
-#print axioms Widths.card_seed
-#print axioms Widths.positions
-
 end MIPStar.Connes.Dinur.BridgeFiber

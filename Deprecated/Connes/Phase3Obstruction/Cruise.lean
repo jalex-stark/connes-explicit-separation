@@ -91,8 +91,5 @@ theorem lengths :
     apply w i (u:=1421) (by norm_num) (by norm_num)
     exact (spin c.tests c.self (by positivity) i).trans (by linarith only [c.atEnd,p])
 
-#print axioms movement
-#print axioms reach
-#print axioms lengths
 end GainInputs
 end MIPStar.Connes.Phase3Obstruction

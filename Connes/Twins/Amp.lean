@@ -87,6 +87,4 @@ theorem amp_norm_le (F : CMatrix d →CP CMatrix d) (hF : F 1 = 1) (Z : Full n d
   have hg : G 1 = 1 := amp_one n F.toLinearMap hF
   exact completelyPositiveMap_norm_le G hg Z
 
-#print axioms amp_norm_le
-
 end MIPStar.Connes.Twins

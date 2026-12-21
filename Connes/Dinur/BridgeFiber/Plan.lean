@@ -139,10 +139,4 @@ theorem density (f : F) (x : X) (i : V) (s : Seed K V W) :
 
 end Plan
 
-#print axioms uniform_base
-#print axioms Plan.scheme
-#print axioms Plan.density
-#print axioms Plan.conditional_total
-#print axioms Plan.conditional_le
-
 end MIPStar.Connes.Dinur.BridgeFiber

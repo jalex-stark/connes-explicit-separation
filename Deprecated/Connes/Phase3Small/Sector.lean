@@ -34,6 +34,5 @@ theorem total (p : Peak ρ) (h : energy ρ ≤ 4*δ^2) (hd : 0 ≤ δ) :
   unfold drift
   nlinarith only [v,hd,sq_nonneg δ]
 
-#print axioms total
 end
 end MIPStar.Connes.Phase3Small.Sector

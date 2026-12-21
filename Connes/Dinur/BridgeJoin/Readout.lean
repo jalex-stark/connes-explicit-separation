@@ -99,7 +99,4 @@ def grouped (H : Scheme F L X I) (r : Readout F K L R X A I O)
   epos _ _ _ _ _ _ i := group_pos (D.pos i) _ _
   fine f k l u x i := group_refine _ (r.tag f i) (r.get f l u x i) k
 
-#print axioms grouped
-#print axioms group_match
-#print axioms group_answers
 end MIPStar.Connes.Dinur.BridgeJoin

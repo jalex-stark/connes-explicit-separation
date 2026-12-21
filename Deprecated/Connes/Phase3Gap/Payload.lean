@@ -55,6 +55,5 @@ theorem upgrade [NeZero a] [NeZero b] {r z w b₀ : ℕ}
   exact ⟨old.valid,old.nX,old.nY,old.nA,old.nB,old.weights,old.co,q,
     q.trans_lt (sub_lt_self _ (tiny_pos _))⟩
 
-#print axioms upgrade
 end
 end MIPStar.Connes.Phase3Gap

@@ -37,6 +37,5 @@ theorem origin (ht : size T = 1) (he : 256*ε ≤ 1) :
     linarith
   exact show 3/8 ≤ size (g.atC 0) by linarith
 
-#print axioms origin
 end
 end MIPStar.Connes.Wide

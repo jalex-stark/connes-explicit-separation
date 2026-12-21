@@ -25,6 +25,4 @@ theorem nested_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   rw [show 2*r+120 = (r+42+16)*2+4 by omega]
   exact nested_from (by omega) (Vein.obstruction h)
 
-#print axioms original_of
-#print axioms nested_of
 end MIPStar.Connes.Phase3Wing.Twill

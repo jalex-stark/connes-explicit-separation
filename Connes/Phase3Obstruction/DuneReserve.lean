@@ -45,8 +45,6 @@ theorem Saved.bound (s : Saved B n k q a h X) (hp : 0 ≤ X) (hq : 1 ≤ q)
   apply (sq_le_sq₀ (mul_nonneg p.le s.pos) (by positivity)).mp
   linarith only [s.cap,reservePos B n k hp,mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) (sq_nonneg a)]
 
-
-#print axioms Saved.bound
 end
 end MIPStar.Connes.Phase3Obstruction.Dune.Paid
 
@@ -63,7 +61,6 @@ structure State (B : Base d) (n : ℕ) (P Q : CMatrix d) (r k e q l : ℕ) : Pro
   paid : ∃ v : ℝ, Saved B n k q (budget r (hsNorm P)) v Q ∧
     Real.sqrt (cost B.G Q) ≤ e*v
   near : hsNorm (P-Q) ≤ budget l (hsNorm P)
-
 
 end MIPStar.Connes.Phase3Obstruction.Dune.Paid
 
@@ -113,5 +110,4 @@ theorem consume (s : Saved B n (k+1) q a h X)
     unfold C F L at e
     linarith only [b,e,congrArg (fun x : ℝ => q^2*x) w]
 
-#print axioms consume
 end MIPStar.Connes.Phase3Obstruction.Dune.Paid

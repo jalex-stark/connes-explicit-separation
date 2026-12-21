@@ -62,6 +62,5 @@ theorem fullMean (a b v h o μ δ : ℝ) :
   apply (avg_mono m).trans_eq
   rw [avg_add,avg_mul,z,exactMean]
 
-#print axioms fullMean
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

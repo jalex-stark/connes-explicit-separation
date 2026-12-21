@@ -33,6 +33,5 @@ theorem rebuild (s : Attempt page T ε) (p : Safe s) (ht : size T = 1) :
   rw [show 6416*ε = 8*(802*ε) by ring]
   exact Birch.rebuild s' q e
 
-#print axioms rebuild
 end
 end MIPStar.Connes.Phase3Small.Twig

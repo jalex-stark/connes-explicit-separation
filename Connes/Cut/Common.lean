@@ -45,7 +45,4 @@ theorem weighted_comm (T : Matrix (Fin d) (Fin k) ℂ)
   rwa [← rectHSNorm_unitary_mul 1 U, Matrix.mul_sub,
     ← matrixRectAbs_unitary_right_intertwine] at h
 
-#print axioms weighted_comm
-#print axioms weighted_norm
-
 end MIPStar.Connes.Cut

@@ -28,6 +28,4 @@ theorem ticket_summary :
   refine ⟨f,g,fun a b => ?_⟩
   exact (spec.win u v a b).trans ((and_iff_right (pair_mem u v)).trans (e a b))
 
-#print axioms ticket_result
-#print axioms ticket_summary
 end MIPStar.Connes.Dinur.Ticket

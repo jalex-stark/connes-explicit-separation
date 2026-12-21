@@ -14,7 +14,6 @@ set_option maxRecDepth 12000
 noncomputable section
 variable {d n k i : ℕ} [NeZero d] {X D : CMatrix d} {B : Base d} {ε L s x y β : ℝ} {p : Prices}
 
-
 open Central.Exchange (Combo combo)
 open Credit (localChecks checksEq)
 open Paid (reserve first last lastPos reserveStep)
@@ -63,7 +62,6 @@ theorem bill (u : Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f : Fine B
     exact (not_lt_of_ge ((Paid.reservePos B n k hp).trans A)) (mul_neg_of_pos_of_neg S H)
   exact A.trans (mul_le_mul_of_nonneg_right (levelBound (k+1)) F)
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Invoice
 
@@ -113,5 +111,4 @@ theorem start (h : Accel.Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f :
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Dawn.Invoice

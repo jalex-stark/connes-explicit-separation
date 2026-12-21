@@ -143,8 +143,5 @@ theorem forces {C : ℝ} {b : ℕ} (g : s.Valid c) (cert : ready s c z)
   refine le_trans (b:=2^b*ε) (by linarith only [a]) ?_
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms row_cost
-#print axioms recover
-#print axioms forces
 end
 end MIPStar.Connes.Phase3Gap.Glide

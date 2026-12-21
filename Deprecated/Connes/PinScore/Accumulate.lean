@@ -39,5 +39,4 @@ theorem accumulate (hs : Ready s) (ha : Active s) (p : Answer l w) (hp : p.IsPro
       List.length_map,Nat.cast_add,sum_row,List.map_map,Function.comp_def] at ih ⊢
     linarith only [v,ih]
 
-#print axioms accumulate
 end MIPStar.Connes.PinScore

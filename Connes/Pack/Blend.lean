@@ -97,8 +97,6 @@ def small : CoStrategy (Fin d) (Fin w) I K H where
   bob_sum := L.S.bob_sum
   comm x y a b := join_comm (fun i k => L.S.comm i y k b) x a
 
-#print axioms blend_pos
-
 end Source
 end
 end MIPStar.Connes.Pack

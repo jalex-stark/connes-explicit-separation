@@ -51,5 +51,4 @@ theorem segment (p : CMatrix d →ₗ[ℝ] ℝ) (hp : ∀ Y, 0 ≤ Y → 0 ≤ p
   exact Filter.Eventually.of_forall fun t => hp _ (matrixSpectralCut_isStarProjection
     hx.isSelfAdjoint.isHermitian t).nonneg
 
-#print axioms segment
 end MIPStar.Connes.Phase3Obstruction.Cape

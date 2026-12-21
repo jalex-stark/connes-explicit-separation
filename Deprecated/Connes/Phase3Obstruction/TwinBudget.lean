@@ -71,7 +71,5 @@ theorem tested (t : Inputs H G β) (u : Regular p₀ H A) (v : Regular p G D) :
   have hn := he.mono (error_le hp hs hb hw)
   exact ⟨z,hz,hn,signed hp.lamps t u v w hn (frame_le hp hs hb hw)⟩
 
-#print axioms tested
-
 end
 end MIPStar.Connes.Phase3Obstruction.Twin

@@ -89,7 +89,6 @@ theorem both (i j k : F) :
   simp only [lift19, map_add, Pi.add_apply] at z ⊢
   exact z.trans_eq (by ring)
 
-#print axioms both
 end MeanShift
 end
 end MIPStar.Connes.Accel

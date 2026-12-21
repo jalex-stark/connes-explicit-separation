@@ -72,6 +72,5 @@ theorem bill (ha : 0 ≤ α) (h : energy r.ρ ≤ 4*α^2) (hd : 0 ≤ δ)
   norm_num [coeff,farFee,rightFee,extra,prep,lane,aliceFee]
   linarith
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Wing.Ray

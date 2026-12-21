@@ -73,6 +73,4 @@ theorem kept_card [Fintype U] : 3 * Fintype.card U = 4 * Fintype.card (Kept H x 
     (Fintype.card_congr C.reparam).symm
 
 end Plane
-#print axioms Plane.symmetric
-#print axioms Plane.reparam
 end MIPStar.Connes.Dinur.BridgePath

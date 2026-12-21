@@ -48,6 +48,5 @@ theorem twin_agrees (hj : j ≠ 1) (hc : ∀ g : G, j*g = g*j) :
   · exact Sync.copies c z v hj hc (o x).left a b h
   · exact copy_zero hc _ _ _ a b h
 
-#print axioms twin_agrees
 end
 end MIPStar.Connes.Echo

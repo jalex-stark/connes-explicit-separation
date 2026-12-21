@@ -431,7 +431,5 @@ theorem mirror_all : ∀ i, Crest.Moves s.Z ε (fee i) (letters s i) (partners s
   · exact (h60_13 s)
   · exact (h58_12 s).flip
 
-#print axioms mirror_all
-
 end
 end MIPStar.Connes.Phase3Gap.FastFold

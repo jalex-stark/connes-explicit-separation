@@ -76,5 +76,4 @@ theorem sign_cost (v : ι × κ → ℂ) (P : Projectors A ι) (Q : Projectors B
     cases p <;> cases q <;> simp [sgn] <;> ring
   exact scalar (f a) (g b) _
 
-#print axioms sign_cost
 end MIPStar.Connes.Dinur.BridgePath

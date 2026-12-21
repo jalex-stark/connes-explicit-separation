@@ -74,9 +74,6 @@ theorem box_test {x : Fin n} {y : Fin m} (f : y ∈ c.choices x) {p i : K} {a : 
   apply t.bad _ (has_box c s x y p f)
   exact (pair_at _ _ _ _ _ _).trans h
 
-#print axioms row_test
-#print axioms box_mirror
-
 end Play
 end
 end MIPStar.Connes.Wire

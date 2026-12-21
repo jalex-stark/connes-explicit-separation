@@ -31,11 +31,9 @@ theorem bits :
 
 theorem question : 5852*635826251 + 141845779148 = (3862701*10^6:ℕ) ∧
     87*(3*5852*167919638233+141845779148*1911)*10^6 ≤ (15*141845779148^2:ℕ) := by decide +kernel
-#print axioms question
 
 theorem answer : 5852*298223989 + 78495216372 = (1823702*10^6:ℕ) ∧
     87*(3*5852*50351874501+78495216372*1188)*10^6 ≤ (15*78495216372^2:ℕ) := by decide +kernel
-#print axioms answer
 
 /-- The paper proof needs the exposure inequalities only at uncapped
 success at least 49 percent. The four upper tails enter as one premise. -/
@@ -52,9 +50,6 @@ theorem conditional {p : ℕ → ℝ} {s : ℝ} (hp : ∀ f ≤ 5852, 0 ≤ p f)
     rw [exp_neg,one_div,inv_le_inv₀ (exp_pos _) (by norm_num)]
     linarith only [e]
   linarith only [h,loss,tail]
-#print axioms conditional
 
-#print axioms capped
-#print axioms bits
 end
 end MIPStar.Connes.Dinur.BeamRun

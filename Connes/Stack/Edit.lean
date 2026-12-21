@@ -50,7 +50,4 @@ theorem edit_energy [NeZero h] (r : ℕ) (U : Fin h → UnitaryMatrix d)
   rw [← mul_assoc, lazyMarkovWeight_mul_card] at he
   exact add_le_add le_rfl (by linarith only [he])
 
-#print axioms repeat_energy
-#print axioms edit_energy
-
 end MIPStar.Connes.Stack

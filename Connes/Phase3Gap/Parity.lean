@@ -60,7 +60,5 @@ theorem paired (p : Meter Bool d) (q : Meter Bool k) (T : Rect d k) (s : Bool)
   have h2 := pow_le_pow_left₀ (rectHSNorm_nonneg _ _) e 2
   nlinarith only [h1,h2,sq_nonneg ρ]
 
-#print axioms split_norm
-#print axioms paired
 end
 end MIPStar.Connes.Phase3Gap

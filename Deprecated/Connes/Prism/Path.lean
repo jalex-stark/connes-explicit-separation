@@ -57,6 +57,5 @@ theorem replay {l₁ : ℕ} {s' : Scheme u w} (h : Path s f n a) (e : complete f
   rw [price_width,← mul_assoc,← pow_add]
   exact tiny_mul (by omega)
 
-#print axioms replay
 end
 end MIPStar.Connes.Prism

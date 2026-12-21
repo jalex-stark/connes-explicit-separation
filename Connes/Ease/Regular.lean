@@ -74,8 +74,5 @@ theorem regular (hD : Refine.Recovered (h := h) n W D)
   · intro X hx hn
     exact pull_energy hD hz hi hx hn
 
-#print axioms pull_energy
-#print axioms regular
-
 end
 end MIPStar.Connes.Ease

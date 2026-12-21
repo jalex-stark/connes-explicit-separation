@@ -116,6 +116,5 @@ theorem priced (i : Fin 48) : Moves Z η (prices i) (restore X i) (restore Y i) 
   · exact ((((m 2).mul (m 12)).mul (m 2).inv).mul (m 11))
   · exact ((m 5).mul (m 3))
 
-#print axioms priced
 end
 end MIPStar.Connes.Phase3Gap.EstuarySectorSteps

@@ -82,8 +82,5 @@ theorem prod (h : Bound Z η i a 1) (g : Bound Z η j b 1) :
 
 end Bound
 
-#print axioms Bound.inv
-#print axioms Bound.prod
-
 end
 end MIPStar.Connes.Crest

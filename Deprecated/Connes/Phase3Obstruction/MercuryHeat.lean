@@ -66,5 +66,4 @@ theorem prepare (g : Control B δ s) (v₁ : Shift B.shears (tiny s))
     (show (0:ℝ) ≤ 6 by norm_num) (by norm_num)
   exact ⟨Y,hY,(triangle X (B.channel n X) Y).trans (by linarith only [b,c,h₁]),h₂⟩
 
-#print axioms prepare
 end MIPStar.Connes.Phase3Obstruction.Mercury

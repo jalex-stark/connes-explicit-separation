@@ -42,7 +42,5 @@ theorem from_rect (v : valid s f = true) (z : Raw T Q X s δ) (n : 0 ≤ δ) :
   exact ⟨(cross B.swap A.swap n b.one_sub).trans u,
     (cross A.swap B.swap n b.one_sub).trans u,(cross B A n b).trans u,(cross A B n b).trans u⟩
 
-#print axioms from_rect
-
 end
 end MIPStar.Connes.BlockWing

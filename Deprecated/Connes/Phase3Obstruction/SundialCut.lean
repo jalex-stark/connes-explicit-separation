@@ -32,5 +32,4 @@ theorem transfer {x y : UnitaryMatrix d} (hp : 0 ≤ X) (hs : 1/5 ≤ s)
   exact (sq_le_price x y p.nonneg (sub_nonneg.mp p.one_sub_nonneg)).trans
     (z.trans (by linarith only [pow_le_pow_left₀ (hsNorm_nonneg _) h 2]))
 
-#print axioms transfer
 end MIPStar.Connes.Phase3Obstruction.Sundial

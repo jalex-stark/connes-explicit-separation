@@ -19,6 +19,5 @@ theorem AtDirect.toRow {N : ℕ} {law : ℕ → ℝ} {r : Rates} {a : Price} {c 
   · simpa using t.covariance
   · simpa using t.entropy
 
-#print axioms AtDirect.toRow
 end
 end MIPStar.Connes.Dinur.Transfer

@@ -85,8 +85,5 @@ theorem combined (u : Weft.Trial (play c s) T ε) {v : Fin m}
   rw [← Matrix.mul_add,st,← Matrix.add_mul,st] at h
   exact h.mono (by linarith)
 
-#print axioms active
-#print axioms inactive
-#print axioms combined
 end
 end MIPStar.Connes.Phase3Gap.Bay

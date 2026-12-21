@@ -108,8 +108,6 @@ theorem left_vec (x : Fin d) (a : I) :
     join L.S.alice x a L.S.ψ = L.vector x a :=
   joined x L.S.alice_sum (L.complement g x) L.mirror L.cross L.zero a
 
-#print axioms left_vec
-
 end Source
 end
 end MIPStar.Connes.Pack

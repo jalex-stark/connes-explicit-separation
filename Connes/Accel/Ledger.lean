@@ -88,7 +88,5 @@ theorem recut (h : Ledger B n k e X) (hy : Y ≤ (4:ℝ) • X) : Ledger B n k (
   exact score_four B m
 
 end Ledger
-#print axioms ledger_of_invoice
-#print axioms Ledger.recut
 end
 end MIPStar.Connes.Accel

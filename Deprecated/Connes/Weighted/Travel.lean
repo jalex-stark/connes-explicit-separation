@@ -79,6 +79,4 @@ theorem Travel.path [NeZero h] (p : Travel D r X) {U : Fin h → UnitaryMatrix d
     rw [heat, pow_succ', Module.End.mul_apply, Nat.cast_succ, add_mul, one_mul, ← add_assoc]
     exact ih.average m
 
-#print axioms Travel.path
-#print axioms Travel.rotate
 end MIPStar.Connes.Weighted

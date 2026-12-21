@@ -87,9 +87,6 @@ theorem shift_y (i j k : F) :
   apply (e.trans t).mono
   linarith only [mul_le_mul_of_nonneg_right (Residue.val_bound k) (add_nonneg p.second.pos (show 0 ≤ 2*h by linarith only [p.hh])), p.dc_digit k, p.hh]
 
-#print axioms shuffle
-#print axioms backwards
-#print axioms shift_y
 end Section
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

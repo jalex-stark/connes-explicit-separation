@@ -54,7 +54,6 @@ theorem moved (i : Fin t) (y : Fin m) (hy : y ∈ c.choices (u.moved i).old)
       simp only [loss,yes,if_true,sum_const_zero]
       exact sq_nonneg _
 
-
 theorem raw (x : Fin l ⊕ Fin t) (witness : u.restore (u.source x) = x) (y : Fin m) (v : y ∈ c.choices (u.source x))
     (bound : Plain (w:=w) τ r s u c d Z L x y) :
     (∑ a, ∑ b, if c.check (u.source x) y a b then 0 else
@@ -75,6 +74,5 @@ theorem raw (x : Fin l ⊕ Fin t) (witness : u.restore (u.source x) = x) (y : Fi
       change (Z^2+Z^2)/2 = Z^2
       ring
 
-#print axioms raw
 end
 end MIPStar.Connes.Phase3Small.Stem

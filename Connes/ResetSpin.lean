@@ -79,8 +79,5 @@ theorem spin_lower (X : CMatrix m) :
   change _ ≤ hsNorm (br U.val X)
   linarith only [t]
 
-#print axioms spin_comm
-#print axioms spin_dist
-#print axioms spin_lower
 end
 end MIPStar.Connes.Reset

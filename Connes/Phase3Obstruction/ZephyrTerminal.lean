@@ -89,5 +89,4 @@ theorem terminal (h : State B n P Q r k e q (l+1))
     change _ ≤ f*a/25
     linarith only [mul_le_mul_of_nonneg_right (show 750*(q:ℝ) ≤ f by exact_mod_cast hc) h₀]
 
-#print axioms terminal
 end MIPStar.Connes.Phase3Obstruction.Zephyr

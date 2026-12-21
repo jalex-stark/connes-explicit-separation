@@ -139,7 +139,4 @@ theorem solution : ∃ (G : Type) (_ : Group G), Nonempty (Crest.Solution G) := 
   obtain ⟨G,_,⟨s⟩⟩ := Crown.solution
   exact ⟨G,inferInstance,⟨⟨s,reduce s.X,compress s⟩⟩⟩
 
-#print axioms compress
-#print axioms solution
-
 end MIPStar.Connes.Crest

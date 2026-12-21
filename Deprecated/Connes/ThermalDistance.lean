@@ -30,5 +30,4 @@ theorem distance (g : Global U q) (hq : 0 ≤ q) {n : ℕ} (hn : n ≤ 2^21)
     linarith only [u,t,strong_drop U X,a,cost_pos U X,Real.sq_sqrt (cost_pos U X),
       sq_nonneg q,mul_nonneg (Real.sqrt_nonneg (cost U X)) hq]
 
-#print axioms distance
 end MIPStar.Connes.Thermal

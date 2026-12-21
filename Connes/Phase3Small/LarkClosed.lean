@@ -14,5 +14,4 @@ namespace MIPStar.Connes.Phase3Small.Lark
 theorem uniform (x y : Square.J) : small.toGame.w x y = 1 :=
   Relay.Code.weight mask sheet enc LarkPayload.board x y
 
-#print axioms uniform
 end MIPStar.Connes.Phase3Small.Lark

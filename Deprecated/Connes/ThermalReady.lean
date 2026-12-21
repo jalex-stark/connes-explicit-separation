@@ -74,7 +74,5 @@ theorem ready [NeZero d] (hr : r ≤ 499)
     rw [budget,mul_one] at u
     exact u.trans (tiny_anti (by omega))
 
-#print axioms Ready.weaken
-#print axioms ready
 end
 end MIPStar.Connes.Thermal

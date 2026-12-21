@@ -56,7 +56,5 @@ theorem Cap.of_flip (h : Cap T δ (-P) B) :
     Square.Close (20*price δ 0) (even P B T) (odd P B T) := by
   simpa only [Cap,even,odd,L_neg,inner_neg,neg_add,neg_neg] using h
 
-#print axioms cap_of_test
-
 end
 end MIPStar.Connes.Taper

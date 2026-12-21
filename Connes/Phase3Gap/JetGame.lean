@@ -188,9 +188,4 @@ def small : CGame := game cover scheme board
 
 theorem unit_weights (x y : Fin 4) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-#print axioms ok
-#print axioms verified
-#print axioms equiv
-#print axioms routing
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Gap.Jet

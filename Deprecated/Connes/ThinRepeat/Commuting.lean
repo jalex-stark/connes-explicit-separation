@@ -46,5 +46,4 @@ theorem cmap_accept (u : U) (v : V) (w : I → J → Bool) :
 
 end
 
-#print axioms cmap_accept
 end MIPStar.Connes.ThinRepeat

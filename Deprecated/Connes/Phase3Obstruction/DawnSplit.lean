@@ -30,7 +30,6 @@ theorem lanes (u : ∀ i : Fin 3, Slots.factor (.inl i) * Slots.slotPrice B n (.
   rw [show Slots.factor (.inl 2) = 1 by rw [Slots.factor, if_neg (by decide : (2:Fin 3) ≠ 0), if_neg (by decide : (2:Fin 3) ≠ 1)],one_mul] at p
   exact p
 
-
 end MIPStar.Connes.Phase3Obstruction.Dawn.Paid
 
 namespace MIPStar.Connes.Phase3Obstruction.Dawn.Paid
@@ -87,5 +86,4 @@ theorem split (hp : 0 ≤ Z) (hy : 0 ≤ X)
     linarith only [h,v,e,f,g,sq_nonneg s,Credit.checkPos B n hp,
       Slots.slotPositive B n (.inr (.inr 1)) hp]
 
-#print axioms split
 end MIPStar.Connes.Phase3Obstruction.Dawn.Paid

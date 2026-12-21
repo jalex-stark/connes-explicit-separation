@@ -43,7 +43,5 @@ theorem flatPair (x y r s : E) {p q z : ℝ}
     b.flip s x,b.flip r y,b.flip s y,b.flip s r] at a c f u v w t m n ⊢
   linarith only [a,c,f,u,v,w,t,m,n,b.pos x,b.pos y]
 
-#print axioms pair
-#print axioms flatPair
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

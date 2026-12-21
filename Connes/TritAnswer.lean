@@ -87,8 +87,5 @@ theorem reply_last : reply P 1 = P.P 1 + P.P 2 + P.P 3 := by
   rw [← h]
   abel
 
-#print axioms face_out
-#print axioms face_proj
-
 end
 end MIPStar.Connes.Trit

@@ -34,6 +34,4 @@ theorem linear (B : Base d) (X : CMatrix d) (J : Charge d) :
   rw [← mul_assoc,show (4:ℝ)*(1/4) = 1 by norm_num,one_mul]
   rfl
 
-#print axioms cone
-#print axioms linear
 end MIPStar.Connes.Phase3Obstruction.Solar

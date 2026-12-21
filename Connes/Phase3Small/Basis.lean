@@ -36,7 +36,5 @@ theorem played (c : Test) (x : Readout l) (y : Readout t) :
   unfold Frame.played
   rw [h]
 
-#print axioms valid
-#print axioms played
 end Basis
 end MIPStar.Connes.Phase3Small

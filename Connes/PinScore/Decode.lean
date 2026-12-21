@@ -44,6 +44,4 @@ noncomputable def decode : QStrategy (Fin l) (Fin w) J K ι κ where
     (hS.1 (yes (s i).key)) (s i).key.2
   bob y := S.bob (.inl y)
 
-#print axioms trit
-#print axioms decode
 end MIPStar.Connes.PinScore

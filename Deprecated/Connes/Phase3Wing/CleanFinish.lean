@@ -115,6 +115,5 @@ theorem finish (g : Registers T Q δ) (h : Verified g scheme) (f : Full g) :
       rfl true false endcap.2
   · exact solo g (28,0)
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Refine

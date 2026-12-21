@@ -51,6 +51,5 @@ theorem panelRate : panel B r s X ≤ 11/5*charge a b v h o μ δ+176*L := by
   apply (avg_mono m).trans_eq
   rw [avg_add,avg_mul,avg_const,exactMean]
 
-#print axioms panelRate
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

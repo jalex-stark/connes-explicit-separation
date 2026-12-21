@@ -75,7 +75,6 @@ def inner : Gauge (shift (s.square r)) (512*δ) (17*δ) (557*δ) where
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right a hd]
 
-#print axioms inner
 end
 end MIPStar.Connes.Phase3Gap.DPrice
 
@@ -149,7 +148,5 @@ theorem from_right (v : Site) (b : I) :
   have y := pair (Meter.proj _ _) (Meter.proj _ _) h' k'
   exact (y.symm.trans x).mono (by unfold right; push_cast; linarith)
 
-#print axioms from_left
-#print axioms from_right
 end
 end MIPStar.Connes.Phase3Gap.DPrice

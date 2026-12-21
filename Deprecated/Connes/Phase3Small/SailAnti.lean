@@ -19,6 +19,5 @@ theorem alert8 (s : Attempt page T ε) :
   norm_num at h
   exact h
 
-#print axioms alert8
 end
 end MIPStar.Connes.Phase3Small.Sail

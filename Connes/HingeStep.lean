@@ -38,5 +38,4 @@ theorem Account.cycle (h : Account B n k (budget m a) Z)
     have le : 8*budget m a ≤ 17*budget m a := by linarith only [budget_nonneg m ha]
     exact turn_other (B:=B) (fun i => u (.inl i)) y le r.close
 
-#print axioms Account.cycle
 end MIPStar.Connes.Hinge

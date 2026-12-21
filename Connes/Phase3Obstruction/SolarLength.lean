@@ -60,6 +60,5 @@ theorem square (w v : Word) :
   simp only [←mul_assoc,←sq,mul_pow,h,r] at t
   exact (pow_le_pow_left₀ (add_nonneg (step_nonneg _ _) (step_nonneg _ _)) (bothCost U X w v) 2).trans t
 
-#print axioms square
 end
 end MIPStar.Connes.Phase3Obstruction.Solar

@@ -29,8 +29,5 @@ theorem point_equal_at (read : Point.Reading Braid.Frame.table C) (hC : 0 < C)
   point_moved_at Weft.Equal.valid equal_count Weft.Equal.perfect read hC (by decide)
     (by norm_num; exact h) deny
 
-#print axioms point_fold_at
-#print axioms point_braid_at
-#print axioms point_equal_at
 end
 end MIPStar.Connes.Phase3Weft

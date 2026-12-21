@@ -131,7 +131,5 @@ theorem stage : Stage first second 797 := by
   · exact ⟨0,row26 s⟩
   · exact ⟨0,row32 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.OarA

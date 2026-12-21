@@ -47,6 +47,4 @@ theorem expand [NeZero m] [NeZero d] {U : Fin h → UnitaryMatrix d}
   have ht := energy_transfer d U B.v hj hp
   linarith only [hc, ht]
 
-#print axioms expand
-
 end MIPStar.Connes.Stack

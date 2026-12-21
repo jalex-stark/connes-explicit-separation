@@ -63,8 +63,5 @@ theorem positive_ready {L : Fin 5 → UnitaryMatrix d} {U : Fin h → UnitaryMat
     have b : 2^4 * tiny 4660 ≤ tiny 4550 := tiny_mul (by decide)
     exact a.trans (by linarith only [b,tiny_pos 4660])
 
-#print axioms positive_ready
-#print axioms Improvement.ready
-
 end
 end MIPStar.Connes.Crown

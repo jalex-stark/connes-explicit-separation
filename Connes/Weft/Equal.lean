@@ -49,8 +49,4 @@ theorem perfect : Perfect board := by
 theorem forces : Forces board 34 :=
   forces_of_reading valid (b := 28) Frame.canRead (by norm_num)
 
-#print axioms valid
-#print axioms perfect
-#print axioms forces
-
 end MIPStar.Connes.Weft.Equal

@@ -76,8 +76,4 @@ theorem variance (h : Design p r m a) (E : I → Op ι)
   refine sub_le_sub ?_ le_rfl
   exact sum_le_sum fun i _ => smul_le_smul_of_nonneg_left (effect_sq_le (pos i) (le i)) (h.base i)
 
-#print axioms covariance
-#print axioms variance_eq
-#print axioms variance
-
 end MIPStar.Connes.Dinur.BridgeFiber

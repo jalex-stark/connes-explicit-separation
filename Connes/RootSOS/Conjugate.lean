@@ -75,8 +75,5 @@ theorem ad_markov (u : Fin 6 → unitary (M d)) (x : M d) :
     Nat.cast_ofNat]
   module
 
-#print axioms ad_kernel
-#print axioms ad_markov
-
 end
 end MIPStar.Connes.RootSOS

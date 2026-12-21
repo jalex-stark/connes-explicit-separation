@@ -38,7 +38,5 @@ theorem saber (h : BlockBias.Saber.Full (Bound Z η 48) X (-1)) :
   have u := both (fun i => moves (m i)) ⟨h.c3,h.c7,h.c8,h.c9,h.c10⟩ p
   exact triple (by positivity) (double (by positivity) u.1 u.2)
 
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Cyclic

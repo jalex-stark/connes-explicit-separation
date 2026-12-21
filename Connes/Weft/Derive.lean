@@ -79,7 +79,5 @@ theorem forces_of_reading (g : s.Valid c) {b : ℕ} (p : Arch.Reading c C) (h : 
   apply Arch.read_at q p h w
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms restore
-#print axioms forces_of_reading
 end
 end MIPStar.Connes.Weft

@@ -33,8 +33,6 @@ def large : CoStrategy (Fin d) (Fin d) I I H where
     intro i k
     exact (join_comm (fun j l => (show Commute _ _ from L.T.comm i j k l).symm) y b).symm
 
-#print axioms large
-
 end Source
 end
 end MIPStar.Connes.Pack

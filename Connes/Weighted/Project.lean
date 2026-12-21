@@ -32,5 +32,4 @@ theorem project (hp : IsStarProjection P) (hpos : 0 < hsNorm P) (hm : m ≤ n)
   rw [show (64:ℝ) = 2^6 by norm_num,tiny_shift,tiny_shift] at hv
   exact ⟨P.rank,inferInstance,U,hv⟩
 
-#print axioms project
 end MIPStar.Connes.Weighted

@@ -50,5 +50,4 @@ theorem drop (X : CMatrix d) : hsNorm X^2 - hsNorm (M X)^2 ≤ 2 * cost U X := b
   rw [← cost_dot, Form.sub',metric_self]
   linarith only [k]
 
-#print axioms strong_drop
 end MIPStar.Connes.Thermal

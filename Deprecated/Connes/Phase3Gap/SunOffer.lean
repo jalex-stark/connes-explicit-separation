@@ -22,7 +22,6 @@ theorem sun
   obtain ⟨j,hj⟩ := setup (inner p hd z h) ht (by linarith only [he,hd])
   exact rest (deliver p hd deep z paths h j hj) j.norm
 
-#print axioms sun
 end
 end MIPStar.Connes.Phase3Gap.DPrice
 open MIPStar.Connes.Phase3Small

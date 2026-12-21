@@ -49,8 +49,4 @@ theorem shear_weak_gap (U : Fin 6 → UnitaryMatrix d) {δ : ℝ}
     FiniteMatrixWeakGap U (1/128) ((2^10 * δ)^2) :=
   shear_weak_gap_of_params U he h _ (1/32) _ (by norm_num) (by norm_num)
 
-#print axioms mixed_gap
-#print axioms shear_weak_gap_of_params
-#print axioms shear_weak_gap
-
 end MIPStar.Connes.ShearSharp

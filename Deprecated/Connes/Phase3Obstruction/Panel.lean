@@ -47,6 +47,5 @@ theorem sumPanel {E : Type*} [AddCommGroup E] [Module ℝ E] (b : Form E) (X : E
   unfold diag at h₂ ⊢
   linarith only [p,s,hp,h₁,h₂]
 
-#print axioms sumPanel
 end
 end MIPStar.Connes.Phase3Obstruction

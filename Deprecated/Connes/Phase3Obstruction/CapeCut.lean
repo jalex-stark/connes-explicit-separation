@@ -55,5 +55,4 @@ theorem cut (U : Fin h → UnitaryMatrix d) (hp : IsStarProjection P) (hx : 0 �
   · rw [cost_egy]
     exact (le_div_iff₀' hA).mp he
 
-#print axioms cut
 end MIPStar.Connes.Phase3Obstruction.Cape

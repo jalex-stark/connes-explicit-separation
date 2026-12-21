@@ -58,6 +58,4 @@ theorem kernel_one {a : L → ℝ} {b : R → ℝ} (ha : ∑ l, a l = 1)
     · simp [h l u hl hu]
   rw [eq,mul_one]
 
-#print axioms dominated
-#print axioms kernel_one
 end MIPStar.Connes.Dinur.BridgeJoin

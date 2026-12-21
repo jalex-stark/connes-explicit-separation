@@ -65,7 +65,5 @@ theorem retain (hne : ∀ i, P.E i ≠ 0) (hs : Twins.NormalSmooth W) :
   · intro i hi j hj
     exact bands P (hb' _ (Finset.mem_sdiff.mp hi).2 _ (Finset.mem_sdiff.mp hj).2)
 
-#print axioms retain
-
 end
 end MIPStar.Connes.Lines

@@ -133,6 +133,4 @@ theorem path (l : L) (m : Mask A B) (x y : ι × κ → ℂ) :
 
 end Board
 
-#print axioms Board.endpoints
-#print axioms Board.path
 end MIPStar.Connes.Dinur.BridgePath

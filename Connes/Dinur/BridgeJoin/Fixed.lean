@@ -65,6 +65,4 @@ theorem fixed (g₁ g₂ : ℝ) (hg₁ : 0 < g₁) (hg₂ : 0 < g₂)
     (T.lossAt x y o p) (fun l u => (T.loss_range x y o p l u).1) (miss x y i j o p)
 
 end Trial
-#print axioms Trial.loss_zero
-#print axioms Trial.fixed
 end MIPStar.Connes.Dinur.BridgeJoin

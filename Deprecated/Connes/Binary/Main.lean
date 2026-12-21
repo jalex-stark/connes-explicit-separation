@@ -28,7 +28,5 @@ theorem binary (C : CGame) (ha : C.nA ≤ 2) (hb : C.nB ≤ 2) (hc : C.coValue =
     C.cValue = 1 ∧ C.qValue = 1 :=
   ⟨(binary_perfect C ha hb hc).values.1, (binary_perfect C ha hb hc).values.2.1⟩
 
-#print axioms binary
-
 end
 end MIPStar.Connes.Binary

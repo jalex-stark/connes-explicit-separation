@@ -39,5 +39,4 @@ theorem bound {initial : Bool} {e u w : ℕ} {L h t : ℝ}
     exact z
   linarith only [quadratic j d (sub_nonneg.mpr k) v]
 
-#print axioms bound
 end MIPStar.Connes.Phase3Obstruction.Solar

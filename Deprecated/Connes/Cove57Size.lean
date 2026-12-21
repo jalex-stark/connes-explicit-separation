@@ -11,7 +11,5 @@ set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000 in
 theorem mass : table.samples.length = 206 := by decide
 
-#print axioms mass
-
 end
 end MIPStar.Connes.Cove57

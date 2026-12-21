@@ -98,6 +98,5 @@ theorem costs : all oneX ≤ 601000 ∧ all oneY ≤ 76000 := by
     simp only [mul_pow,avg_mul,arcSq]
     norm_num
 
-#print axioms costs
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

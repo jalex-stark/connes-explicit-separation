@@ -11,5 +11,4 @@ set_option maxRecDepth 16384
 theorem weighted : Duo.Result small 51 53 527 :=
   weighted_of (b:=34) (r:=192) FlintPayload.forces Carry.no
 
-#print axioms weighted
 end MIPStar.Connes.Phase3Small.Flint

@@ -207,9 +207,5 @@ theorem rescale {i j : ℕ} {p q : U d} (e : Bound Z η i p q)
   have a := e.weaken h he
   rwa [Bound,Nat.cast_mul,mul_assoc] at a
 
-#print axioms exactBook
-#print axioms metricBook
-#print axioms Ledger.rest
-
 end
 end MIPStar.Connes.Fuse

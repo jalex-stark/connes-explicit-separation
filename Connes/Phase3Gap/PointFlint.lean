@@ -8,5 +8,4 @@ theorem no125 : ¬ Point.Witness (tiny 125) := by
   letI := h
   exact Phase3Obstruction.raw125 u t q
 
-#print axioms no125
 end MIPStar.Connes.Phase3Gap.Point

@@ -115,7 +115,4 @@ theorem energy_transfer (r : ℕ) (U : Fin h → UnitaryMatrix d) (v : Fin h →
   simp only [matrixIntertwiningEnergy, sum_add_distrib, ← mul_sum]
   ring
 
-#print axioms move_projection
-#print axioms energy_transfer
-
 end MIPStar.Connes.Stack

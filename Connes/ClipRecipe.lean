@@ -54,7 +54,5 @@ theorem recover (n : 0 ≤ δ) (h : Raw T Q X s δ) (e : supplied s f = true)
     subst u
     exact v
 
-#print axioms recover
-
 end
 end MIPStar.Connes.Clip

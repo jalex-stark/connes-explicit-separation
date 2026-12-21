@@ -21,5 +21,4 @@ theorem levelFin (k : ℕ) : ∑ i : Fin (k+1), levelFee (k-i.val) ≤ 32/3 := b
     rw [Fin.val_rev,show k+1-(i.val+1) = k-i.val by omega]
   exact h.trans_le t
 
-#print axioms levelFin
 end MIPStar.Connes.Phase3Obstruction

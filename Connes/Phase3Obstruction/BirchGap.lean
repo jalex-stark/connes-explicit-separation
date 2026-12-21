@@ -30,5 +30,4 @@ theorem shear (g : Regular S δ) :
   rw [show 9/2*δ = 36*(δ/8) by ring] at h
   simpa only [show 6000*(δ/8) = 750*δ by ring] using other h g.cycle
 
-#print axioms shear
 end MIPStar.Connes.Phase3Obstruction.Birch

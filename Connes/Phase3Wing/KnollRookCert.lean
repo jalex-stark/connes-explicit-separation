@@ -12,6 +12,4 @@ theorem format : Dock.Format RookPayload.plan Braid.Frame.table aim :=
 theorem checked : Ready (w:=mask) true centers sheet RookPayload.plan
     Braid.Frame.table aim job oldAgain 384000 := by decide +kernel
 
-#print axioms format
-#print axioms checked
 end MIPStar.Connes.Phase3Wing.Knoll.Rook

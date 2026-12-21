@@ -33,6 +33,4 @@ def delivered (s : Delivered (frame w) c T δ) : Double.Delivered w c T δ where
   pos := s.pos
   hit _ _ h := s.hit _ _ (usable h)
 
-#print axioms centers
-#print axioms delivered
 end MIPStar.Connes.Phase3Small.Original

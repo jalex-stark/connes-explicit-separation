@@ -138,9 +138,5 @@ rigidity theorem fails in this explicit permutation group. -/
 theorem violation : ¬ Normalization (Perm SpaceBit) :=
   fun h => survives (h _ _ _ ((presentation_map wide wide_injective x s).mpr model) central)
 
-#print axioms central
-#print axioms survives
-#print axioms violation
-
 end
 end MIPStar.ConnesModel

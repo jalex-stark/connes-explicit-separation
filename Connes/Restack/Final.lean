@@ -26,6 +26,4 @@ theorem stack_sharp (C : Refine.OverlapCover U n) {b : ℝ} (g : Crown.Ready U b
   exact ⟨m, hm, R.W, R.Y, R.partition, R.partition_nonzero, R.dim_le, hs,
     R.partial_isometry, R.coverage.trans (by norm_num), R.intertwining.trans (by norm_num)⟩
 
-#print axioms stack_sharp
-
 end MIPStar.Connes.Restack

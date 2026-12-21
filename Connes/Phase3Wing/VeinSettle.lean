@@ -82,6 +82,5 @@ theorem triple (ev : Actual scheme T X Q δ) (n : 0 ≤ δ)
   exact Vein.ready g (Foil.select x y u) n (cop _ j) (cop _ l) v
 
 end
-#print axioms triple
 end
 end MIPStar.Connes.Phase3Wing.Vein

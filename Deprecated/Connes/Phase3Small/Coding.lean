@@ -35,6 +35,5 @@ theorem close [NeZero l] [NeZero t] {r b : ℕ} (z : w.Centers) (a : Valid s w c
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms close
 end Code
 end MIPStar.Connes.Phase3Small

@@ -56,6 +56,5 @@ theorem prepare (j : J) (b : I) :
   unfold prep
   linarith only [mul_le_mul_of_nonneg_right factor_small (tip_pos r j)]
 
-#print axioms prepare
 end
 end MIPStar.Connes.Phase3Wing.Lantern

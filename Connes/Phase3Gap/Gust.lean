@@ -113,8 +113,5 @@ theorem repair (g : same w s) (h : valid (Skiff.dual (retag c w)) s)
   refine Eq.trans ?_ (Equiv.sum_comp (change (w y)) _)
   simp only [retag,twice',restore,perm]
 
-#print axioms sync
-#print axioms compatible
-#print axioms repair
 end
 end MIPStar.Connes.Phase3Gap.Gust

@@ -164,9 +164,5 @@ theorem Q_eval (f : Array19 E) (i j k : F) : Q f i j k = avg fun l => f i l k :=
 
 theorem Z_eval (f : Array19 E) (i j k : F) : Z f i j k = avg (f i j) := rfl
 
-#print axioms P_proj
-#print axioms Q_proj
-#print axioms Z_proj
-
 end
 end MIPStar.Connes.Crown.Grid

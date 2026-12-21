@@ -47,5 +47,4 @@ theorem start (h : Accel.Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f :
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Compass

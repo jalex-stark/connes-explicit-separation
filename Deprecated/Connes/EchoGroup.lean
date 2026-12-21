@@ -57,7 +57,5 @@ theorem copy (h : ∀ x i j, i ≠ j → S.alice x i (S.bob (.inr x) j S.ψ) = 0
   change e (decide (f x r = i)) = v at b
   exact d (by rw [← b,e.symm_apply_apply,p])
 
-#print axioms zero
-#print axioms copy
 end
 end MIPStar.Connes.Echo

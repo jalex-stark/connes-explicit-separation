@@ -1177,7 +1177,5 @@ theorem fits : table.Fits s.base.j (labels s) (points s) := by
   · exact fit55 s
   · exact fit56 s
 
-#print axioms fits
-
 end
 end MIPStar.Connes.Cove57

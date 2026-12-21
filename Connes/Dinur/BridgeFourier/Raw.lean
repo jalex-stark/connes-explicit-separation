@@ -85,6 +85,4 @@ theorem raw_missed_fair (pass : (V →ₗ[K] Y) → (V' →ₗ[K'] Y') → Prop)
   rw [mean_fair_pair] at h
   simpa only [he] using h
 
-#print axioms raw_missed
-#print axioms raw_missed_fair
 end MIPStar.Connes.Dinur.BridgeFourier

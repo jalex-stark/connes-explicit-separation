@@ -79,7 +79,5 @@ theorem full (x : Fin l) (i : J) (z : Path m) (e : Cross (w:=w) s u c x i z) :
       (across D x i z e) (cut D _ _ _ _ e.1) (cut D _ _ _ _ e.2.1)
   exact ⟨q,h.mono (by unfold bill; push_cast; exact le_of_eq (by ring))⟩
 
-#print axioms across
-#print axioms full
 end
 end MIPStar.Connes.Phase3Small.Ivy

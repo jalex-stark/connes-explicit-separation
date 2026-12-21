@@ -75,7 +75,5 @@ def gauge : Gauge (square s.square) (A p) (B p) (C p) where
   keep j b := by rw [square,key_a,key_b]; exact (Sector.gauge s p).keep _ _
   fix := (Sector.gauge s p).fix
 
-#print axioms gauge
-#print axioms cell
 end
 end MIPStar.Connes.Phase3Small.Beam

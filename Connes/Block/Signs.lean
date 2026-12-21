@@ -100,9 +100,5 @@ theorem sign_cost (v : M d) (f : W.res.I → W.res.I → ℝ) :
   conv_rhs => rw [sum_comm]
   exact sum_congr rfl fun i _ => sum_comm
 
-#print axioms q_signed
-#print axioms sign_cost
-#print axioms uphill_loss
-
 end
 end MIPStar.Connes.Block

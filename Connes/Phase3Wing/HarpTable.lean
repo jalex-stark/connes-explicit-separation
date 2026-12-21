@@ -53,7 +53,5 @@ theorem alternate : ((List.finRange 53).all fun x => (List.finRange 3).all fun j
     !(Wire.live table x j) || Wire.agree table x j (plan.rep (plan.addr x j)) ||
       (x == 18 && j == 1)) = true := by decide
 
-#print axioms usable
-#print axioms alternate
 end
 end MIPStar.Connes.Phase3Wing.Harp

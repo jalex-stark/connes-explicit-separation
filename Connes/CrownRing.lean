@@ -140,6 +140,4 @@ theorem geometry : Geometry a0 b0 c0 r0 t0 := by
     exact fixed (conjugate .r12 (sigma .r12) x3)
   · exact move_c
 
-#print axioms geometry
-
 end MIPStar.ConnesCrown

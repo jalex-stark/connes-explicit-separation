@@ -48,6 +48,5 @@ theorem copyBounds (p : Replica D x y a b v h o μ δ) (dx : disp x D ≤ μ) (d
     g.mono (by linarith only [disp_digit dx n]),
     f.mono (by linarith only [disp_digit dy n])⟩
 
-#print axioms copyBounds
 end
 end MIPStar.Connes.Phase3Obstruction.North

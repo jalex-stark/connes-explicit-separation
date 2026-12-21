@@ -103,5 +103,4 @@ theorem both (g : Control B δ (r+14))
 
 open Accel (Global)
 
-#print axioms both
 end MIPStar.Connes.Phase3Obstruction.Steep

@@ -62,6 +62,5 @@ theorem link_lift_sq (x y : UnitaryMatrix d) {X : CMatrix d} {R : Array19 (CMatr
   intro i j k
   simpa only [lift19, act_dot] using link_sq (h i j k)
 
-#print axioms link_lift_sq
 end
 end MIPStar.Connes.Skew

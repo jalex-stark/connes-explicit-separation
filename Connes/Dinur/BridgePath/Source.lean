@@ -108,7 +108,5 @@ theorem dominates {d : ℕ} (hgood : D.Good d) {f : U → Bool} (hf : Parity f) 
     · rw [freq_not D.total, freq_not (unif_total U), freq_zero hz, freq_zero hz]
       linarith only [hb]
 
-#print axioms upper
-#print axioms dominates
 end Source
 end MIPStar.Connes.Dinur.BridgePath

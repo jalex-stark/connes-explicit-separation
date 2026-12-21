@@ -101,6 +101,5 @@ theorem across (x : Fin l) (i : J) (z : Path m) (e : Cross (w:=w) s u c x i z) :
   rw [add_zero,sub_add_cancel] at y
   exact y.mono (by unfold travel; push_cast; ring_nf; exact le_rfl)
 
-#print axioms across
 end
 end MIPStar.Connes.Phase3Small.Fern

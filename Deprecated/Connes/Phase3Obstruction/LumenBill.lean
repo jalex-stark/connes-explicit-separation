@@ -15,7 +15,6 @@ set_option maxRecDepth 12000
 noncomputable section
 variable {d n k i : ℕ} [NeZero d] {X D : CMatrix d} {B : Base d} {ε L s x y β : ℝ} {p : Prices}
 
-
 open Paid (reserve audit auditEq)
 
 def totalRate (n k : ℕ) (ε s x y : ℝ) (p : Prices) (β : ℝ) :=
@@ -40,7 +39,6 @@ theorem bill (u : Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f : Fine B
   apply add_le_add (Solar.Invoice.bill u v w f b hd n k)
   linarith only [boundTip u b t.old.plain]
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Obstruction.Lumen.Invoice
 
@@ -90,5 +88,4 @@ theorem start (h : Accel.Raw B D ε) (v : Shear B D s) (w : Motion B D x y) (f :
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Lumen.Invoice

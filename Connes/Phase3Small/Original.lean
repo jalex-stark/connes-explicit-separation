@@ -33,5 +33,4 @@ theorem played (w : Roles) (c : Test) (f : Readout l) (g : Readout t) :
 theorem usable {u v : Slot} (h : Double.reach w u v) : (frame w).usable u v :=
   ⟨h,fun i j a b _ => ⟨(left w u.1 i u.2).mp a,(right w v.1 j v.2).mp b⟩⟩
 
-#print axioms played
 end MIPStar.Connes.Phase3Small.Original

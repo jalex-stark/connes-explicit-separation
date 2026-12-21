@@ -72,7 +72,5 @@ theorem planar (p : Clean δ a b) (h : Near δ (ck a b) 1) (u : Near (2*δ) x a)
   linarith only [l,r,w,q,z,sq_nonneg δ,mul_le_mul_of_nonneg_left flatCosts.1 (sq_nonneg δ),
     mul_le_mul_of_nonneg_left flatCosts.2 (sq_nonneg δ)]
 
-#print axioms angled
-#print axioms planar
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

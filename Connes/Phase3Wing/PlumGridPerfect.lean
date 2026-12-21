@@ -58,6 +58,4 @@ theorem co : game.coValue = 1 := by
   rw [table_accept,faithful] at bad
   exact bad
 
-#print axioms perfect_strat
-#print axioms co
 end MIPStar.Connes.Phase3Wing.PlumGrid

@@ -49,6 +49,4 @@ theorem base_active (g : B.Inputs δ) (up : r ≤ 3800) (hd : δ ≤ tiny (r+90)
     Ready B.H (tiny r) ∧ Ready B.G (tiny r) :=
   base_tight g up (hd.trans (tiny_anti (by omega)))
 
-#print axioms base_tight
-#print axioms base_active
 end MIPStar.Connes.Accel

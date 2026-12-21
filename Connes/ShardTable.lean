@@ -64,6 +64,4 @@ theorem preserves (h : s.fits l) (k : Double.fits s.p.right r) (x j : J) (u v : 
     retains s c _ _ _ _ q.2.2,Bool.and_self] at e
   exact Bool.false_ne_true e.symm
 
-#print axioms labels
-#print axioms preserves
 end MIPStar.Connes.Shard

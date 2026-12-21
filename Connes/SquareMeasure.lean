@@ -128,9 +128,6 @@ theorem pick_not (b : Bits) : p.pick b + p.pick (fun i => !(b i)) = 1 := by
   rw [add_mul,pick,pick,at_right,at_right,one_mul]
   cases b i <;> simp [bit]
 
-#print axioms spin_mul
-#print axioms pick_proj
-
 end Obs
 end
 end MIPStar.Connes.Square

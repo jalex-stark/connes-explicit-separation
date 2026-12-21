@@ -31,5 +31,4 @@ theorem close [NeZero q] [NeZero r] [NeZero l] [NeZero (m+t)] {G : Type} [Group 
   rw [z] at u
   exact ⟨u.valid,u.nX,u.nY,u.nA,u.nB,u.weights,u.co,u.finite,u.strict⟩
 
-#print axioms close
 end MIPStar.Connes.Phase3Wing.Heddle.Single

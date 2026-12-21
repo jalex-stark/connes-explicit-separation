@@ -47,7 +47,5 @@ theorem goal (u : Vanishes T (129*price δ n) (g.u p) (g.u s))
   have c := Twine.anti v h (g.mirrored b) (g.mirrored p) (g.mirrored s) u
   exact (Twine.switch c).mono (by linarith only [g.nonneg,price_base g.nonneg n,r])
 
-#print axioms both
-#print axioms goal
 end
 end MIPStar.Connes.BlockWing

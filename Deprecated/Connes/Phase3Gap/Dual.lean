@@ -72,8 +72,5 @@ theorem saber (g : BlockBias.Saber.Full (Bound Z η 1) X (-1))
   exact convert_seed (Seven.saber m h) h (by decide) b c (Minor.saber m h g) z
     (by push_cast; exact q)
 
-#print axioms convert_seed
-#print axioms braid
-#print axioms saber
 end
 end MIPStar.Connes.Phase3Gap.Dual

@@ -79,9 +79,4 @@ theorem gate_signs : ∀ m p a b f, (sign a m ^^ f) ≠ sign b 1 →
     alice 1 a (ends m p).1 + pm f * (pm (sign b 1) * alice 1 a (ends m p).2) = 0 := by
   decide
 
-#print axioms alice_complete
-#print axioms bob_complete
-#print axioms magic_signs
-#print axioms gate_signs
-
 end MIPStar.Connes.Win

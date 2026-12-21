@@ -59,7 +59,4 @@ lemma block_average (t : T) (u : Ω → T) (p : Ω → ℝ) (a : ℝ) (hp : ∀ 
     _ ≤ R * (a • (D t - D t * D t)) * R := hs.conjugate_le_conjugate hv
     _ = _ := by rw [Matrix.mul_smul, Matrix.smul_mul]
 
-#print axioms block_difference
-#print axioms block_average
-
 end MIPStar.Connes.Dinur.BridgeLift

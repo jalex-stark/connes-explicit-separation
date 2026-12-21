@@ -34,7 +34,5 @@ theorem confirm {xs : List (Fin w × Fin w)} (a : planned s f n xs = true)
   simp [h] at k
   exact e ((s i).key.1,(s j).key.1) k
 
-#print axioms clear_sign
-#print axioms confirm
 end
 end MIPStar.Connes.Prism

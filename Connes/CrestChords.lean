@@ -78,9 +78,5 @@ theorem second : Bound Z η 596
   convert c using 1
   group
 
-#print axioms triangle
-#print axioms qp
-#print axioms second
-
 end
 end MIPStar.Connes.Crest

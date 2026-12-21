@@ -342,7 +342,5 @@ theorem small : BlockBias.Saber.Rows (Crest.Bound s.Z (limit ε) 48) (letters s)
   · exact walk28 s
   · exact walk29 s
 
-#print axioms small
-
 end
 end MIPStar.Connes.Saber

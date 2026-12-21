@@ -144,7 +144,4 @@ theorem same {n m : ℕ} (x : Double.Readout n) (y : Double.Readout m) :
   unfold Frame.played
   rw [h]
 
-#print axioms valid
-#print axioms priced
-#print axioms same
 end MIPStar.Connes.Phase3Gap.DPrice.BoardD

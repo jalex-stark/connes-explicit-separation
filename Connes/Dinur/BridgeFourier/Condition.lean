@@ -83,7 +83,4 @@ lemma payoff_zero (z : S → R → ℝ) (de : D × E)
   exact mul_eq_zero_of_right _ (hz s r hs'.1 hr'.1 hs'.2 hr'.2)
 
 end Split
-#print axioms Split.payoff_bounds
-#print axioms Split.payoff_mean
-#print axioms Split.payoff_zero
 end MIPStar.Connes.Dinur.BridgeFourier

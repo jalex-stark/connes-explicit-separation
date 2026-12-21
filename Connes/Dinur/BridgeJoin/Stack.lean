@@ -87,7 +87,4 @@ theorem stack_sq (p : C → ℝ) (hp : ∀ c, 0 ≤ p c) (u : C → ι × κ →
   have h := stack_pair p hp u (1 : C → Op ι) (1 : C → Op κ)
   simpa only [blockDiagonal_one, Pi.one_apply, pair_one] using h
 
-#print axioms blocks
-#print axioms stack_pair
-#print axioms stack_sq
 end MIPStar.Connes.Dinur.BridgeJoin

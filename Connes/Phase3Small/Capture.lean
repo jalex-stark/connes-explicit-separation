@@ -44,8 +44,6 @@ def middle (r : FastLift s.square) : Middle w c r.state (257*δ) where
     rw [twice,twice]
     exact s.toRaw.preimage u.1 v.1 u.2 v.2 f g a b z
 
-#print axioms square
-#print axioms middle
 end Packet
 end
 end MIPStar.Connes.Phase3Small

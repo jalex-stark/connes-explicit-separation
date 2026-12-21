@@ -70,6 +70,5 @@ theorem oneAxis (x : UnitaryMatrix d) (X : CMatrix d) :
   rw [(metric d).sub]
   linarith only [hh,h]
 
-#print axioms oneAxis
 end
 end MIPStar.Connes.Phase3Obstruction.Central

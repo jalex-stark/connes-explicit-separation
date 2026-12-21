@@ -66,7 +66,5 @@ theorem play_perfect (g : s.Valid c)
     · exact chosen (s := s) hj hc h v f w
     · exact chosen (s := s) hj hc h v l w
 
-#print axioms play_perfect
-
 end
 end MIPStar.Connes.Weft

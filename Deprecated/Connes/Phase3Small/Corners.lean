@@ -19,6 +19,5 @@ theorem size_le (i : I) : size (g.atC i) ≤ size (g.atC 0) + 5*ε := by
   have h := Square.Close.bound (g.to_zero i)
   rwa [size,size,L,R,rectHSNorm_unitary_mul,rectHSNorm_mul_unitary] at h
 
-#print axioms size_le
 end
 end MIPStar.Connes.Phase3Small.Snap

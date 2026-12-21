@@ -45,7 +45,4 @@ theorem reserve (ha : Effect A) (ψ : H) :
   rw [ContinuousLinearMap.sub_apply,ContinuousLinearMap.one_apply,dot_sub,dprod_self]
   linarith only [h]
 
-#print axioms cauchy
-#print axioms five
-#print axioms reserve
 end MIPStar.Connes.PinSide

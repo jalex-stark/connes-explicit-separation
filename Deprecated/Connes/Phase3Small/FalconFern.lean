@@ -19,5 +19,4 @@ theorem beam_of {r b : ℕ} {C : ℝ}
       (Fern.restore_axis (Harbor.steady D) layout checked FalconPayload.valid ht))
     read (by linarith only [hc]) hb h wins
 
-#print axioms beam_of
 end MIPStar.Connes.Phase3Small.FalconFern

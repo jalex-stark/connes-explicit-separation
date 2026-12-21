@@ -70,7 +70,5 @@ theorem compression (h : Fixed T δ p w) (s : Slide T α w x true)
   simp only [add_L] at z ⊢
   exact (f.trans z).mono (by linarith)
 
-#print axioms compression
-
 end
 end MIPStar.Connes.Twine

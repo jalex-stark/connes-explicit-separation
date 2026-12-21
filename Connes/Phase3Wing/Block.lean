@@ -33,6 +33,5 @@ theorem small_bound {s : Pack.Layout h w} (z : Refutes s a)
     (sub_nonneg.mpr ((sheet s).played.winProb_le_one S.corr_isProb)) (by positivity)
   exact_mod_cast hw
 
-#print axioms small_bound
 end
 end MIPStar.Connes.Phase3Wing

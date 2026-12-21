@@ -37,6 +37,4 @@ theorem central (a : Match P F x y α k) (b : Match P F z w β j)
 
 end Match
 
-#print axioms Match.power
-#print axioms Match.central
 end MIPStar.Connes.Phase3Obstruction.Lens

@@ -39,6 +39,5 @@ theorem estimate {a b c d e f N : ℕ} (q : Limit a b c d e f N)
   rw [weight] at u
   nlinarith only [u,show 0 ≤ (N:ℝ)*α by positivity]
 
-#print axioms weight
 end
 end MIPStar.Connes.Phase3Wing.Lantern

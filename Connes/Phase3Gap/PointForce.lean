@@ -46,6 +46,5 @@ theorem rows {s : Layout n l t} (g : s.Valid c) (read : Point.Reading c C)
   rw [show 2*2^(z:ℕ)*(ε/2) = 2^z*ε by ring]
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms rows
 end
 end MIPStar.Connes.Phase3Gap.Point

@@ -80,7 +80,5 @@ theorem shears_le : cost B.shears X ≤ disp B.t X ^ 2 + disp B.u X ^ 2 + disp B
   linarith only [l,comm_sq X B.t B.u,comm_sq X B.u B.v,comm_sq X B.v B.t,
     cost_pos B.shears X]
 
-#print axioms powers_single
-
 end
 end MIPStar.Connes.Crown.Base

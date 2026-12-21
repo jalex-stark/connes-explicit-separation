@@ -25,5 +25,4 @@ theorem cut_event (hu : Effect U) (hp : Effect P) (hq : Effect Q)
 theorem compl_id (uid : U * U = U) : (1-U) * (1-U) = 1-U := by
   rw [mul_sub,mul_one,sub_mul,uid,one_mul,sub_self,sub_zero]
 
-#print axioms cut_event
 end MIPStar.Connes.PinScore

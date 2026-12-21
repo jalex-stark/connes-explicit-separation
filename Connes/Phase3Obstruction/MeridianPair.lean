@@ -48,6 +48,5 @@ theorem triangleCell (a : cell s r X q) (b : cell t r X q) (u : cell s⁻¹ r X 
   linarith only [m,i,j,l,b,sq_nonneg (hsNorm (act s X-X)),
     sq_nonneg (hsNorm (act t X-X)),sq_nonneg q]
 
-#print axioms triangleCell
 end
 end MIPStar.Connes.Phase3Obstruction.Meridian

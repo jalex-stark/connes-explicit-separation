@@ -15,6 +15,5 @@ theorem half (read : Point.Reading c C)
   refine le_trans (b:=2^z*ε) (by linarith only [p]) ?_
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-#print axioms half
 end
 end MIPStar.Connes.Phase3Gap.Point

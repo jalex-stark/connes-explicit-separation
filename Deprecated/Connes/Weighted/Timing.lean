@@ -69,5 +69,4 @@ theorem short_path [NeZero d] [NeZero h] (hn : n = 2^22) (hm : m ≤ 5000)
       (budget_scale (k:=t+1) (m:=9) (sq_nonneg a) (by norm_num) (by unfold t; omega))).trans_eq
         (budget_double t _)
 
-#print axioms short_path
 end MIPStar.Connes.Weighted

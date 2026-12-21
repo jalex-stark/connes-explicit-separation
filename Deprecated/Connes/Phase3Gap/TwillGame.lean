@@ -25,6 +25,4 @@ theorem point_at {i z : ℕ} (f : Point.Forces TwillBoard.board z) (h : ¬ Point
   exact Slim.weak_close equiv v.base.nontrivial v.base.central
     (Bay.good _ _ (Branch.good _ _ hg)) (by decide) layout safeA safeB (Bay.forces ok f) h
 
-#print axioms glide
-#print axioms point_at
 end MIPStar.Connes.Phase3Gap.Twill

@@ -111,7 +111,5 @@ theorem via_code {e : Relay.Code N M} (z : w.p.Centers) (paths : Spur.Paths w z)
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms via_extract
-#print axioms via_code
 end
 end MIPStar.Connes.Phase3Small.Beam

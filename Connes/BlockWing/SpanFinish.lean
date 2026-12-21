@@ -759,6 +759,4 @@ theorem finish : Completes scheme extra 8 := by
       rfl true false endcap
   · exact spare g (28,0) (budget 8)
 
-#print axioms finish
-
 end MIPStar.Connes.BlockWing.Span

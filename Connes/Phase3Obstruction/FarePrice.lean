@@ -69,6 +69,5 @@ theorem tuned (h : Mixed F) (hd : IsSelfAdjoint D) (hl : pot D (F D) ≤ L) :
     intro r s
     linarith only [sq_nonneg (r-6*s)]
 
-#print axioms tuned
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

@@ -31,7 +31,5 @@ theorem ticket_budget :
     nextLen 824 14000000 (nextLen 2250000 (2^44)
       (nextLen (3*2^33) (7*2^284) (2*2^284))) < 2^356 := by decide +kernel
 
-#print axioms events
-#print axioms ticket_budget
 end
 end MIPStar.Connes.Dinur.Power

@@ -47,7 +47,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end BraidFive
 
 namespace BraidSix
@@ -62,7 +61,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end BraidSix
 
 namespace BraidSeven
@@ -77,7 +75,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end BraidSeven
 
 namespace BraidNine
@@ -92,7 +89,6 @@ theorem direct {i b : ℕ} {C : ℝ} (read : Point.Reading Braid.Frame.table C)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb h
 
-#print axioms direct
 end BraidNine
 
 namespace Woven

@@ -46,7 +46,4 @@ def sheet : Sheet 40 42 where
 theorem left_size : sheet.fits 58 := by decide +kernel
 theorem right_size : Double.fits sheet.p.right 58 := by decide +kernel
 
-#print axioms centers
-#print axioms left_size
-#print axioms right_size
 end MIPStar.Connes.Shard.Borrow

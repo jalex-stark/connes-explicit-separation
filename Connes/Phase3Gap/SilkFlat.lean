@@ -34,8 +34,6 @@ theorem Single10_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.table 
     v.base.nontrivial v.base.central hg Single10.layout
     Saber39x40.valid Single10_once read pc hb h
 
-#print axioms Single10_direct
-
 theorem Single11_once : Phase3Wing.Heddle.Single Single11.plan Weft.Equal.plan Braid.Frame.table := by
   intro i j h
   by_cases e : i.val = 0
@@ -62,8 +60,6 @@ theorem Single13x8_direct {i b : ℕ} {C : ℝ} (read : Point.Reading Saber.tabl
     (c:=Saber.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.base.nontrivial v.base.central hg Single13x8.layout
     Single13x8.valid0 Single13x8_once read pc hb h
-
-#print axioms Single13x8_direct
 
 theorem Single14x8_once : Phase3Wing.Heddle.Single (m:=31) (t:=0) Single14x8.plan Single14x8.layout0 Braid.Frame.table := by
   intro i j h

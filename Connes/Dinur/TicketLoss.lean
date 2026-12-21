@@ -80,7 +80,5 @@ theorem q_bound : spec.game.qValue ≤ 1 - (1/2:ℝ)^276 := by
   rw [mul_div_cancel_left₀ _ (by norm_num)]
   exact via_box pos.le paid x y
 
-#print axioms via_box
-#print axioms q_bound
 end
 end MIPStar.Connes.Dinur.Ticket

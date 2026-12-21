@@ -52,6 +52,5 @@ theorem signal_loss (x : Fin l ⊕ Fin t) (e : Exception j x) (V : I → I → B
   simp only [← sum_filter,sum_const,count,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
   linarith only [pow_le_pow_left₀ (by positivity) (mul_le_mul_of_nonneg_right y p) 2,sq_nonneg δ]
 
-#print axioms signal_loss
 end
 end MIPStar.Connes.Phase3Wing.Knoll.Rook

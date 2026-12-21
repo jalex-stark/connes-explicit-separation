@@ -46,6 +46,4 @@ theorem decay (n : ℕ) (hn : n = 2^21) :
   rw [← Real.exp_nat_mul,← Real.exp_nat_mul, Real.exp_le_exp,hn]
   norm_num
 
-#print axioms scalar
-#print axioms decay
 end MIPStar.Connes.Accel

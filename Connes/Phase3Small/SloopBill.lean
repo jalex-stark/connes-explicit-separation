@@ -36,5 +36,4 @@ theorem checked : Canopy.Ready (w:=mask) true centers sheet SloopPayload.plan (C
   · decide +kernel
   · decide +kernel
 
-#print axioms checked
 end MIPStar.Connes.Phase3Small.Sloop

@@ -73,8 +73,5 @@ theorem secant {v : ℝ → ℝ} {γ : ℝ}
   rw [charge,if_pos (by linarith only [c] : 1-u ≤ w)]
   exact endPart u c hu.2
 
-#print axioms interval
-#print axioms secant
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

@@ -70,6 +70,5 @@ theorem lift (m : ∀ i, Step (4096*η) Z Z (X i) (Y i)) (p : 0 ≤ η)
   have f := reverse (v 0) (by positivity) (z:=(X 9)⁻¹) (r:=X 1) w.2
   exact triple (by positivity) (double (by positivity) e f)
 
-#print axioms lift
 end
 end MIPStar.Connes.Phase3Wing.Backwards

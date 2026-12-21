@@ -105,10 +105,5 @@ theorem cross (u : Dir s a y i j) (v : Dir s b y j i)
   apply ((Quick.near s e).exchange e.ne (a:=a/2*ε) (b:=b/2*ε) u v l ?_).mono (by linarith)
   linarith only [mul_le_mul_of_nonneg_right r (sq_nonneg ε)]
 
-#print axioms pass
-#print axioms known
-#print axioms go
-#print axioms via
-#print axioms cross
 end
 end MIPStar.Connes.Phase3Gap.Lane

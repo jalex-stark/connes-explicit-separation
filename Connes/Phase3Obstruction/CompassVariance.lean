@@ -62,6 +62,5 @@ theorem advanceMoments (n j : F) :
   rw [p,arc,min_eq_right (by omega),←neg,translated,translated _ (fun k => weight (-n).val j k^2)]
   exact ⟨walkMean _ _,walkSquare _ _⟩
 
-#print axioms advanceMoments
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

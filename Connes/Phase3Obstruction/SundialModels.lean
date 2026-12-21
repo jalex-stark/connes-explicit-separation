@@ -45,7 +45,5 @@ theorem models (u : Refined B δ) (i j : Fin 5) (hi : i.val ≤ 1) (hj : 2 ≤ j
   · exact b.1
   · exact b.2
 
-#print axioms models
-
 end
 end MIPStar.Connes.Phase3Obstruction.Sundial

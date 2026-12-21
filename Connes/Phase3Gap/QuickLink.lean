@@ -60,9 +60,5 @@ theorem both (h : s.Rep ε t y i j V) (u : s.Hit (a*ε) x y i j f)
   push_cast
   linarith
 
-#print axioms clear
-#print axioms right
-#print axioms left
-#print axioms both
 end
 end MIPStar.Connes.Phase3Gap.Quick

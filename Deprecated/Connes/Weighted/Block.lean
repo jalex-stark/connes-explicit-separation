@@ -59,5 +59,4 @@ theorem Paid.gain (hn : n = 2^26) (h : Paid B n k (budget 5470 a) X) (ha : 0 ≤
   · obtain ⟨u,m⟩ := v (2,Fin.last _)
     exact u.inverse_small m (budget_nonneg _ ha) (budget_le ha (by decide))
 
-#print axioms Paid.gain
 end MIPStar.Connes.Weighted

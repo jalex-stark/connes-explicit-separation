@@ -54,7 +54,5 @@ theorem signed (p : WeightedNear D δ x z) (u : disp x D ≤ μ) (a : WeightedNe
   exact ((complement a n).trans (((m (-n) h).inv).trans (complement b n).symm)).mono
     (by linarith only [v])
 
-#print axioms digit
-#print axioms signed
 end
 end MIPStar.Connes.Phase3Obstruction.North

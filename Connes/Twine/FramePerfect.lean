@@ -1063,7 +1063,5 @@ theorem fits : table.Fits s.base.j (labels s) (points s) := by
   · exact fit51 s
   · exact fit52 s
 
-#print axioms fits
-
 end
 end MIPStar.Connes.Twine.Frame

@@ -40,9 +40,5 @@ theorem square {r : ℝ} (il : i ≠ l)
     s.Direction (2*(r*ε)+8*ε) y i j :=
   ((p.extend q).diag il u v).mono (by linarith)
 
-#print axioms triangle
-#print axioms square
-#print axioms next
-
 end
 end MIPStar.Connes.Square.Trial

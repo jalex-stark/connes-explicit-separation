@@ -87,6 +87,5 @@ theorem shift (i j k : F) :
   unfold roll center
   linarith only [p.dc_digit (k-j),disp_digit p.dy j]
 
-#print axioms shift
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

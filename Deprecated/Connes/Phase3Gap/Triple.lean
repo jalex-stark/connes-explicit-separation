@@ -216,6 +216,5 @@ theorem scheme {X : Fin 24 → U d} (p : 0 ≤ η) (h : Seed (Bound Z η 48) X (
     simp only [still_inv,still_mul]
     exact positive p h.c35
 
-#print axioms scheme
 end
 end MIPStar.Connes.Phase3Gap.Triple

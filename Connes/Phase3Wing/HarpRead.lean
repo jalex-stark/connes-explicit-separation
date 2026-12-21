@@ -46,7 +46,5 @@ theorem regular (u : ∀ y i, table.col y = some i → ∀ q, z y q = 1) (h : ta
       simp only [right,k,t]
   · exact (ne rfl).elim
 
-#print axioms exceptional
-#print axioms regular
 end
 end MIPStar.Connes.Phase3Wing.Harp

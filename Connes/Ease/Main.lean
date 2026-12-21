@@ -59,8 +59,5 @@ theorem impossible {B : Six d} (g : B.Inputs δ η) (hd : δ ≤ tiny 42) (hz : 
   norm_num [tiny] at hz
   linarith only [hz,m]
 
-#print axioms close
-#print axioms impossible
-
 end
 end MIPStar.Connes.Ease

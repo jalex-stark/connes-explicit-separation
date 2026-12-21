@@ -35,5 +35,4 @@ theorem charge_bound [NeZero d] (h : Basic B D (2048*(12*θ))) (hd : IsSelfAdjoi
   rw [Nat.cast_ofNat]
   linarith only [t]
 
-#print axioms charge_bound
 end MIPStar.Connes.Accel

@@ -86,8 +86,5 @@ theorem unchanged (V : I → I → Bool)
     · simp only [h _ _ e,if_true]
   · exact double _ _ _ _ _ _ (h a)
 
-#print axioms unchanged
-#print axioms full
-#print axioms control
 end
 end MIPStar.Connes.Phase3Small.Sprig

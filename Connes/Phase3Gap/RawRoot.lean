@@ -71,6 +71,5 @@ theorem cube (m : ∀ i, Moves Z η (RushSaber.fee i) (X i) (Y i)) (p : 0 ≤ η
   · rw [← Fare.rescale]; exact h.c8.weaken (by decide) p
   · rw [← Fare.rescale]; exact h.c9.weaken (by decide) p
 
-#print axioms cube
 end
 end MIPStar.Connes.Phase3Gap.RawRoot

@@ -47,7 +47,5 @@ theorem solo (g : Registers T Q δ) (p : Pin w) :
     exact (g.agree p).mono (by linarith)
   · simp
 
-#print axioms settle
-#print axioms triple
 end
 end MIPStar.Connes.Phase3Wing

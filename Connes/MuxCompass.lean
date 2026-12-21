@@ -63,6 +63,5 @@ theorem compass_ok (hne : j ≠ 1) (hc : ∀ g : G, j*g = g*j)
   rw [rescale (scale y),ContinuousLinearMap.smul_apply,map_smul,hz,smul_zero,
     inner_zero_right,Complex.zero_re]
 
-#print axioms compass_ok
 end
 end MIPStar.Connes.Mux

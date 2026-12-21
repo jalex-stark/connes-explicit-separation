@@ -34,8 +34,6 @@ theorem right_vec (x : Fin d) (a : I) :
     (fun i j a b => (L.cross j i b a).symm) L.zero_swap a
   exact r.trans (L.mirror _ _).symm
 
-#print axioms right_vec
-
 end Source
 end
 end MIPStar.Connes.Pack

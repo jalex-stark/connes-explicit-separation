@@ -77,5 +77,4 @@ theorem stages {initial : Bool} (xs : List ℕ) (hi : xs.length ≤ k) (ok : Pri
         d',Prism.movement g.base h₀,he,mul_le_mul_of_nonneg_left hj (Nat.cast_nonneg (α:=ℝ) x),
         mul_le_mul_of_nonneg_left (p₃.trans hj) (Nat.cast_nonneg (α:=ℝ) (level (k+1)*q))]
 
-#print axioms stages
 end MIPStar.Connes.Phase3Obstruction.Ray

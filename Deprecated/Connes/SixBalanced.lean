@@ -21,7 +21,5 @@ theorem Gives.rigid {r : ℕ} (f : Gives r) (up : r ≤ 3800) : Rigidity (tiny (
 
 theorem rigid_balanced : Rigidity (tiny 458) := gives372.rigid (by decide)
 
-#print axioms rigid_balanced
-
 end
 end MIPStar.Connes.Crown

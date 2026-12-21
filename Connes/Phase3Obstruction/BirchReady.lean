@@ -69,5 +69,4 @@ theorem ready (g : Regular B δ) (hd : δ ≤ tiny 78) :
   exact ⟨earlyFive (r:=56) (by decide) g d u₁ rfl,paired ctrl v₁ u₁ g d,
     prepare ctrl v₁ u₁ g y (by decide) (by decide) rfl⟩
 
-#print axioms ready
 end MIPStar.Connes.Phase3Obstruction.Birch

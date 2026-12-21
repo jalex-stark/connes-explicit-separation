@@ -44,8 +44,6 @@ theorem Inputs.positive_gap (h : B.Inputs δ) (hd : 81920*(512*δ) ≤ 1) (X : C
   unfold lap
   linarith only [u,h.pos]
 
-#print axioms Inputs.positive_gap
-
 end Base
 
 end
