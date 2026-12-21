@@ -1,0 +1,23 @@
+Explicit separations of C_qa from C_qc
+Copyright 2026 Jalex Stark
+
+Licensing of this repository
+
+1. Lean sources, scripts and data written for this project are licensed under
+   the Apache License, Version 2.0 (see LICENSE).
+
+2. The paper and documentation (paper/, docs/, notes/, README.md and other
+   Markdown files) are licensed under the Creative Commons Attribution 4.0
+   International licence (CC BY 4.0),
+   https://creativecommons.org/licenses/by/4.0/
+
+3. NOT covered by either licence: the directory third_party/gao-yu-zhi/, and
+   the parts of files under Connes/, Deprecated/ and unbuilt/ that are taken
+   or adapted from the same source. These are ported from, or derived from,
+   the Lean formalization by Minbo Gao, Tianshi Yu and Lihong Zhi accompanying
+   arXiv:2610.10248. We found no licence for that code; it remains the work of
+   its authors, and no licence is claimed or granted here for it. See
+   third_party/gao-yu-zhi/README.md, which lists the affected modules.
+
+4. Mathlib (Apache License 2.0) and the other Lake dependencies are fetched by
+   lake and are not included in this repository.

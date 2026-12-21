@@ -49,7 +49,7 @@ reworked in [Support](../../Support/README.md).
   the code in the paper.
 * **Why it is here.** The files in items 1 and 2 are included, with credit, so that the proofs
   in this repository can be rebuilt by anyone and compared with their source. No licence is
-  claimed or granted here for them, and the `LICENSE` file at the root of this repository does
+  claimed or granted here for them, and the licences at the root of this repository (`LICENSE`, `NOTICE`) do
   not cover this directory.
 * **Contact.** The upstream authors have not been contacted about this copy. If you are one of
   them and want this directory changed or removed, open an issue on this repository.
@@ -114,5 +114,6 @@ The [line comparison](OVERLAP.md) flags other files to review, including
 ones with matching theorem statements. It compares the current tree
 with the pinned upstream commit and is reproducible with
 [overlap.py](../../tools/analysis/overlap.py). Similarity alone cannot
-establish authorship. The code here still requires a rights review
-before any licence decision.
+establish authorship. The repository's own licences (see [NOTICE](../../NOTICE))
+exclude this directory and the adapted parts listed above; a rights review of
+the flagged files has not been done.

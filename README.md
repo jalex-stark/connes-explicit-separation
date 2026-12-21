@@ -113,4 +113,4 @@ The Lean proofs and most of the prose in this repository were produced by AI sys
 
 ## Licence
 
-See [LICENSE](LICENSE). No licence has been chosen yet for the project's own contributions. The third-party code remains the work of its authors and is not covered by that file.
+The project's own Lean sources, scripts and data are under the [Apache License 2.0](LICENSE); the paper and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code ported or adapted from Gao, Yu and Zhi's formalization remains the work of its authors and is not covered by either licence; see [NOTICE](NOTICE) and the [third-party README](third_party/gao-yu-zhi/README.md).
