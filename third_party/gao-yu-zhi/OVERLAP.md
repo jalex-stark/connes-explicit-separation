@@ -24,7 +24,7 @@ Append `--minimum 1` to include files with only one or two matches.
 | [`Connes/FullCap/Split.lean`](../../Connes/FullCap/Split.lean) | 4 | 17 |
 | [`Connes/HighClip/Saturate.lean`](../../Connes/HighClip/Saturate.lean) | 5 | 37 |
 | [`Connes/LiftCut/Embed.lean`](../../Connes/LiftCut/Embed.lean) | 4 | 31 |
-| [`Connes/Lines/Algebra.lean`](../../Connes/Lines/Algebra.lean) | 3 | 49 |
+| [`Deprecated/Connes/Lines/Algebra.lean`](../../Deprecated/Connes/Lines/Algebra.lean) | 3 | 49 |
 | [`Connes/MatrixSupport/Clamp.lean`](../../Connes/MatrixSupport/Clamp.lean) | 16 | 64 |
 | [`Connes/MatrixSupport/Frames.lean`](../../Connes/MatrixSupport/Frames.lean) | 9 | 43 |
 | [`Connes/MatrixSupport/Rectangles.lean`](../../Connes/MatrixSupport/Rectangles.lean) | 29 | 54 |

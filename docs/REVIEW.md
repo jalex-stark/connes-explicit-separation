@@ -1,6 +1,6 @@
 # Review of the draft
 
-Reviewer: Claude (AI). Date: 2026-12-17. Input: the authoring agent's draft, kept unchanged in `notes/PAPER_DRAFT.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
+Reviewer: an AI system. Date: 2026-12-17. Input: the authoring agent's draft, kept unchanged in `notes/PAPER_DRAFT.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
 
 For the current build and verification status, see [the release supplement](#5-release-supplement-18-december-2026). The dated reviews below retain the original reviewer’s observations.
 

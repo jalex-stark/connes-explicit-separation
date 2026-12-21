@@ -49,8 +49,8 @@ changed or removed, open an issue on this repository.
 ## What was changed in the port
 
 Upstream pins Lean v4.35.0-rc3. This project is on Lean v4.28.0 with Mathlib
-v4.28.0, so the files were ported backwards to that toolchain by an AI agent
-(OpenAI). The port changes proofs where the older Lean or Mathlib needed
+v4.28.0, so the files were ported backwards to that toolchain by an AI agent.
+The port changes proofs where the older Lean or Mathlib needed
 it. Statements are meant to be unchanged, but **no one has compared the ported
 statements with upstream line by line**. A second AI agent then removed the
 ported modules and declarations that the theorem built here does not use, and

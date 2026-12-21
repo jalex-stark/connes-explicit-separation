@@ -50,7 +50,7 @@ No peer-reviewed venue that explicitly solicits AI-authored mathematics was foun
 
 ## Steps for Quantum, once the decisions are made
 
-1. Replace `AUTHOR_NAME`, `AUTHOR_AFFILIATION`, `AUTHOR_EMAIL` in `paper/PAPER.md`, regenerate `paper/paper.tex` with `python3 tools/md2tex.py paper/PAPER.md paper/paper.tex`, and compile.
+1. Add the affiliation to the author line of `paper/PAPER.md` if wanted, regenerate `paper/paper.tex` with `python3 tools/md2tex.py paper/PAPER.md paper/paper.tex`, and compile.
 2. Tag the repository commit that the paper cites, and put the tag in the paper's artifact link (`\repourl` in the preamble of `tools/md2tex.py`).
 3. Post to arXiv:
    - Primary category quant-ph; cross-lists math.OA, cs.CC.
@@ -78,7 +78,7 @@ No peer-reviewed venue that explicitly solicits AI-authored mathematics was foun
 
 ## Draft author contribution and AI-use statement
 
-> OpenAI coding agents developed the construction, proofs, Lean 4 formalization and initial manuscript under the author's direction. Anthropic Claude orchestrated the work, independently rebuilt and audited the formal proof of the companion theorem before its third-party code was reduced, rebuilt the reduced proof, reviewed the manuscript against the formal sources, corrected overstatements and prepared the LaTeX. Further Codex work brought the main and additional game proofs into the same build, reduced the matrix dependencies and checked the resulting proofs. AUTHOR_NAME commissioned and supervised the project, [describe what you personally checked], and takes full responsibility for the content. The main theorem still awaits independent audit. Appendix A.2 gives the status of each statement. No AI system is listed as an author.
+> The Lean proofs and most of the prose were produced by AI systems under the author's direction. All theorems are machine-checked by the Lean kernel; the prose has not been peer reviewed. The author commissioned and supervised the project, [describe what you personally checked], and takes full responsibility for the content. Appendix A of the paper gives the status of each statement. No AI system is listed as an author.
 
 ## Draft cover letter (optional for Quantum)
 
