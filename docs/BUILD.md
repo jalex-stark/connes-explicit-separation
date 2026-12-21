@@ -1,4 +1,8 @@
-# Building one headline group
+# Building and checking
+
+This page has two parts: building one group of results on its own, and the full build with all checks.
+
+## Building one headline group
 
 Each group needs only part of the `Connes` library. Start from a fresh clone, fetch the Mathlib cache once, then build the group's module and run its check file:
 
@@ -24,5 +28,58 @@ How these were measured (December 2026, Apple silicon Mac Pro, Lean run with `LE
 * Each group row was built in its own fresh worktree, after `lake exe cache get` and with nothing else of this repo built.
 * Times are wall-clock times.
 * Peaks for the group rows are the largest resident set of any single process, as reported by `/usr/bin/time -l`. Lake runs several Lean processes at once, so the machine's total can be higher. The largest total over all six group builds, run one after another, was 14.5 GB.
-* The last row is the whole-tree peak of a full `lake build`, measured before the non-headline games moved to `Deprecated/`. The default build is smaller now.
+* The last row is the whole-tree peak of a full `lake build`, measured before the non-headline games moved to `Deprecated/`. The default build is smaller now; see the next section.
 * `Check.lean` imports both `Connes.Clip57` and `Connes.DoubleGames`. For games D and C together, the second build reused what the first had built.
+
+## Full build and all checks
+
+Install `elan` and use a checkout of the revision under review. The toolchain is Lean v4.28.0; the manifest pins Mathlib to `8f9d9cff6bd728b17a24e163c9402775d9e6a365`. Set `LEAN_NUM_THREADS` to limit build parallelism on a smaller machine.
+
+```sh
+lake exe cache get
+lake build
+lake env lean -j1 -s 65536 Check.lean
+lake env lean -j1 -s 65536 CheckTradeoff.lean
+lake env lean -j1 -s 65536 CheckFrontier.lean
+lake env lean -j1 -s 65536 CheckLowerBd.lean
+lake env lean -j1 -s 65536 CheckQuestions.lean
+lake env lean -j1 -s 65536 CheckGapFormal.lean
+python3 -B data/double_check.py
+python3 -B tools/analysis/check_tree.py --logs logs
+```
+
+What each check file prints (statement and axioms of each theorem named):
+
+| File | Theorems |
+|---|---|
+| `Check.lean` | Games D and C: `Double.First.closed`, `Double.First.uniform`, `Binary.necessary`, `Clip57.separation`, `Clip57.sizes`; the definitions of the values; a byte-for-byte comparison of the evaluated game D with `data/double_table.txt` |
+| `CheckTradeoff.lean` | The seven `Tradeoff.….closed` theorems, with the evaluated sizes and counts of their tables |
+| `CheckFrontier.lean` | The eight `Phase3Gap.Fjord` theorems (`paper` for game D at exponent 302, and the seven further tables) |
+| `CheckLowerBd.lean` | The `LowerBd` theorems |
+| `CheckQuestions.lean` | `GapFormal.questions31` |
+| `CheckGapFormal.lean` | `GapFormal.scale_price`, `scale_price_bytes`, `correlated_power` |
+
+`lake build` builds the `Connes` library and what it imports: 2,298 modules (2,170 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 12 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
+
+**Cost.** Allow about one hour and 32 GB of memory at eight threads. The last full measurement, on the tree as it was at revision `f844208` (2,803 modules, before the non-headline games moved to `Deprecated`), was:
+
+| Step | Wall time | Peak memory |
+|---|---:|---:|
+| `lake build` | 57 min 29 s | 27.5 GB |
+| the six check files, `double_check.py` and `check_tree.py` | 11 min 36 s (`CheckFrontier.lean` alone 9 min 13 s) | 1.0 GB |
+| `lake build Deprecated`, after the above | 25 min 17 s | 9.1 GB |
+
+Fewer threads should need less memory and more time; that was not measured. The current, smaller default build was rebuilt in full after the move, with all of the checks above and `lake build Deprecated` passing; no log of that run is saved here, and its time was not recorded separately.
+
+**Logs.** [Build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log) and [Deprecated](../logs/golf-fresh-deprecated.log) are from the fresh clone of `f844208`. The build log has no `sorry` warning and no error. The check log prints 196 axiom reports (it covers the 87 further `Fjord` games that have since moved to `Deprecated/CheckFrontierAll.lean`): 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. Earlier logs, of earlier layouts of the same statements: [port-lower.log](../logs/port-lower.log), [lowerbd-fresh-clone.log](../logs/lowerbd-fresh-clone.log), [port-questions.log](../logs/port-questions.log), [port-gapformal.log](../logs/port-gapformal.log), [phase3-fresh-build.log](../logs/phase3-fresh-build.log), [phase3-fresh-check.log](../logs/phase3-fresh-check.log), [phase3-fresh-tradeoff.log](../logs/phase3-fresh-tradeoff.log).
+
+**Further checks.**
+
+```sh
+lake env lean -j1 -s 65536 --run tools/analysis/Replay.lean
+python3 -B tools/analysis/compare_matrixkit.py
+```
+
+The first replays the declarations reachable from the root theorems through Lean's kernel in a fresh environment that imports only Mathlib ([saved log](../logs/phase3-replay.log), of an earlier set of roots). The second [compares](../logs/phase3-matrixkit.log) printed signatures of the support library with their earlier versions and needs the Git history including `a25633d`. See [tools/analysis/README.md](../tools/analysis/README.md) for the scope of these checks, and [GOLF.md](GOLF.md) for how the build was reduced from 4,457 modules.
+
+The game proofs have no input files. The comparison with `data/double_table.txt` and the Python reconstruction (`data/double_check.py`, which matches all nine weights and 6,735 winning entries out of 31,842 tuples) are executable tests of the printed table, not part of any proof.

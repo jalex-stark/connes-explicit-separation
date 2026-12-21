@@ -3,6 +3,8 @@
 Paths are relative to the repo root. Names in Lean have the prefix `MIPStar.Connes.` unless they start `MIPStar.GapFormal`/`LowerBd`.
 "b" means the theorem states finite-dimensional value `qValue ≤ 1 − 2^−b` (`tiny b = (1/2)^b`, `Connes/CrownTuned.lean`) with `coValue = 1`, unless the row says otherwise. Derived from the Lean statements and result-type definitions. Entries marked unknown could not be determined from the sources.
 
+"Perfect" in the tables below is shorthand for: the theorem states `coValue = 1`, that is, the supremum over commuting-operator strategies is 1. It does not mean that a theorem states the value is attained. Rows marked "not perfect" have `coValue < 1` and are not counted among the results of this repository.
+
 ## 0. Result types (how to read the theorem arguments)
 
 | Name | File | Meaning of arguments |
@@ -252,6 +254,8 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | ATCut*, Pin*, Short*, Six*, Root*, etc. | Many other Connes subfolders: search intermediates; individual meaning not determined (unknown) |
 
 ## 5. Names only in the development tree (not in this repo)
+
+None of these is proved here. Their status is recorded in [UNPORTED.md](UNPORTED.md).
 
 | Name | Description (from README) |
 |---|---|

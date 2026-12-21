@@ -103,7 +103,7 @@ and axioms. [Headlines.lean](../Connes/GapFormal/Headlines.lean) checks the main
 signatures in a single environment. `Connes.GapFormal` now has 242 modules, 17 of them used for `questions31`. The
 [build and check log](../logs/port-gapformal.log) is of the earlier layout of the
 same statements (1,349 modules, 66 for `questions31`) and their local dependencies.
-See the README for the log of the current tree.
+See [BUILD.md](BUILD.md) for the logs of the current tree.
 
 ```sh
 lake build Connes.GapFormal.Headlines
