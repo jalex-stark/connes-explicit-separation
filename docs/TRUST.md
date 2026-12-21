@@ -30,8 +30,9 @@ the README and the paper say. For that it is enough to read the following. (Word
 | Companion game C | `Connes/Clip57.lean` 782–801 | ~20 |
 | Seven lower bounds | `Connes/LowerBd/Bits.lean` 469, 486, 1440, 1449, 1467, 1478, 1484, 1494 | ~25 |
 | `messageBits`, `messageBytes` | `Connes/GapFormal/MessageBits.lean` 12–19 | 8 |
-| `questions31` | `Connes/GapFormal/Questions.lean` 56–58 | 3 |
-| `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 41–55 | ~15 |
+| `questions31` | `Connes/GapFormal/Questions.lean` 52–54 | 3 |
+| `questions31_answers` | `Connes/GapFormal/NamedQuestions.lean` 233–236 | 4 |
+| `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 35–46 | ~12 |
 | `correlated_power` + `Comparison`, `Correlation`, `avg` | `Connes/GapFormal/Correlated.lean` 11–16; `Connes/GapFormal/Games.lean` 14–28 | ~20 |
 | `Game.pow` | `LeanMipstar/ParRep/Pow.lean` 35–38 | 4 |
 
@@ -50,12 +51,14 @@ What this reading found:
 2. The 3×3 game D and the companion game C are concrete, computable terms (`def`, `#eval`-able,
    and D is compared byte-for-byte with `data/double_table.txt` by `Check.lean`). These two
    games, and the seven further tables, are *exhibited*.
-3. `questions31` and `scale_price(_bytes)` are **pure existence statements** whose witnesses are
-   obtained through `Classical.choice` (arbitrary enumerations, chosen injections, `Nonempty`
-   eliminations, `GaloisField`). They do not exhibit a game. "A game with these parameters
-   exists (and is in principle describable)" is what is proved.
-4. `questions31` bounds nothing about the answer alphabets. Any figure for its answer length
-   comes from the unreviewed write-ups in `notes/amplification`, not from Lean.
+3. `questions31`, `questions31_answers` and `scale_price(_bytes)` are proved about specific
+   named games, `questions31Game` and `scalePriceGame`. These definitions are noncomputable
+   (inside `noncomputable section`): a few components (enumerations, encodings, mask and list
+   families, field representations) are selected by `Classical.choice` from finite, explicitly
+   described sets; see [GAMES.md](GAMES.md). No executable referee is provided and the games
+   are far too large to print, so they are named but not *exhibited* in the sense of point 2.
+4. `questions31_answers` bounds the answers of the same game: at most 2^10393 − 1 bits per
+   side; `questions31AnswerBits_range` gives the exact length L with 2^10392 < L < 2^10393.
 5. `coValue = 1` is a statement about a supremum. No advertised theorem says that the value 1
    is *attained* by a commuting-operator strategy. (Inside the proofs, lemmas such as
    `Double.full` in `Connes/DoublePerfect.lean` and `Tradeoff.Single.perfect_strat` do build a
@@ -66,10 +69,11 @@ What this reading found:
 
 ## (b) Caveats
 
-* **Existence through choice.** `questions31`, `scale_price` and `scale_price_bytes` are
-  existence statements. Their witnesses pass through `Classical.choice` (chosen injections and
-  enumerations, a splitting field, `Nonempty` eliminations; see §3 below). No game table is
-  produced. Games D and C and the seven further tables are explicit terms.
+* **Choice inside the named constant-gap games.** `questions31Game` and `scalePriceGame` are
+  noncomputable definitions; some of their components are selected by `Classical.choice`
+  (chosen injections and enumerations, field representations, `Nonempty` eliminations; see §3
+  below and [GAMES.md](GAMES.md)). No game table is produced. Games D and C and the seven
+  further tables are explicit terms.
 * **Supremum, not attainment.** `coValue = 1` and `qValue ≤ …` are statements about suprema
   (point 5 above).
 * **`decide +kernel`.** 2,058 lines in 88 files of `Connes/` close finite checks by
@@ -295,7 +299,7 @@ All are universal over CGames, arbitrary (correlated) distributions; hypotheses 
 they say nothing about separations with coValue < 1 (for example the two-answer games in `Deprecated/`, whose
 commuting value is below 1).
 
-#### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:56–58`)
+#### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:52–54`)
 ```lean
 theorem questions31 :
     ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧
@@ -303,11 +307,18 @@ theorem questions31 :
 ```
 "Weight 1 on every pair" with nX = nY = 2^31 encodes: each player gets a uniformly random 31-bit
 string, **independently** (product uniform distribution). coValue = 1 and qValue ≤ 0.495.
-**Not stated**: any bound on nA, nB. As stated, the answer sets
-could in principle be astronomically large; the theorem certifies "constant gap with 31-bit
-uniform independent questions", not the communication of the answers.
+The witness is `questions31Game`. This theorem states no bound on nA, nB; `questions31_answers`
+(`NamedQuestions.lean:233–236`) does, for the same witness:
+```lean
+theorem questions31_answers :
+    ∃ C : CGame, C.nX = 2^31 ∧ C.nY = 2^31 ∧ (∀ x y, C.toGame.w x y = 1) ∧
+      C.coValue = 1 ∧ C.qValue ≤ 495/1000 ∧
+      C.nA ≤ 2^(2^10393-1) ∧ C.nB ≤ 2^(2^10393-1)
+```
+Answers have at most 2^10393 − 1 bits; the exact length L satisfies 2^10392 < L < 2^10393
+(`questions31AnswerBits_range`). Answer length singly exponential, alphabet doubly exponential.
 
-#### 2.6 `scale_price`, `scale_price_bytes` (`Connes/GapFormal/ScalePrice.lean:41–55`)
+#### 2.6 `scale_price`, `scale_price_bytes` (`Connes/GapFormal/ScalePrice.lean:35–46`)
 ```lean
 theorem scale_price_bytes :
     ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499978/1000000 ∧ C.qValue < 1/2 ∧
@@ -315,10 +326,10 @@ theorem scale_price_bytes :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
 theorem scale_price : (same without the messageBytes conjunct)
 ```
-A game exists with commuting value 1, finite-dimensional value < 0.499978, and alphabet sizes bounded so
+The game `scalePriceGame` has commuting value 1, finite-dimensional value < 0.499978, and alphabet sizes bounded so
 that the four messages fit in 6,657,612 bits (832,202 bytes when each message is rounded to whole
 bytes). The question distribution is **not** stated (no uniformity, no product structure);
-it is whatever the existential witness has. `messageBits` is the sum of four `Nat.clog 2`
+it is that of `scalePriceGame` (described in prose in [GAMES.md](GAMES.md)). `messageBits` is the sum of four `Nat.clog 2`
 (see §4.2), i.e. fixed-length codes per alphabet; it is implied by the four size bounds
 (`MessageBits.lean:scale_caps`), so the `messageBits` conjunct adds nothing beyond arithmetic.
 
@@ -349,6 +360,11 @@ Lean term itself is the authoritative definition.)
 **Game C.** `Clip57.game := Clip.game scheme` (`Clip57.lean:60`), concrete lists (`probes`
 etc.); `Check.lean` `#eval`s sizes and counts. Explicit in the same sense.
 
+*The chains below describe the proofs as of the existence-only version; the witnesses are now
+packaged as the named definitions `questions31Game` (`NamedQuestions.lean:223`) and
+`scalePriceGame` (`NamedScalePrice.lean:158`), which fix the same kinds of choices with
+`Classical.choice`. See [GAMES.md](GAMES.md) for the current list.*
+
 **`questions31`.** Witness chain: `Stage.terminal` (`Advance.lean:115`) eliminates the
 existential `Stage m v` (`AffinePower.lean:15`: `∃ A B … V, Comparison (freeGame V) ∧ …`) and
 `Nonempty` families/layouts (`obtain ⟨W⟩ := schedule_families…`, `obtain ⟨L⟩ := layouts.2.2`,
@@ -356,8 +372,8 @@ where `layouts` is proved by `layout_exists`), then `finish` (`AffinePower.lean:
 `uniform_description` (`Tables.lean:55`), which is itself an `∃` built from
 `Fintype.equivFin` (noncomputable, uses `Quot.out`/choice) under `open scoped Classical`. The
 answer types `A B` are existentially quantified types whose cardinality is never reported.
-**Not exhibited.** Mathematically, the game is "definable" from concrete data only if every
-`Nonempty`/`∃` along the chain is unwound by hand, which the formalisation does not do.
+**Named, not exhibited.** The game is the definition `questions31Game`; its table depends on
+choices made by `Classical.choice`, and no executable referee is provided.
 
 **`scale_price`.** Witness chain: `scale_price_trial` uses
 `obtain ⟨F,K,…⟩ := Feed.exists_front` (`CircuitArray.lean:64`), which picks
@@ -367,15 +383,15 @@ answer types `A B` are existentially quantified types whose cardinality is never
 **arbitrary injection chosen by `Classical.choice`** of answer tuples into fixed-width strings;
 `Capped.weights` (`Capped.lean:188`) chooses an integer realisation of weights by
 `Classical.choice`; `EncodingSource.lean:514–524` chooses "books" by `Classical.choice`; then
-`describe … Fintype.equivFin`. **Not exhibited.** The game exists; its predicate depends on
-arbitrary choices (which do not affect the values, by the invariance lemmas, but do mean there
+`describe … Fintype.equivFin`. **Named, not exhibited.** The game is `scalePriceGame`; its predicate depends on
+choices made by `Classical.choice` (which do not affect the values, by the invariance lemmas, but do mean there
 is no specific table).
 
 **What "explicit" means in this repository.** A game is called explicit only when the Lean
 theorem is about a named, closed, computable term of type `CGame` (finite lists of weights and
 winning tuples) that can be evaluated and printed. That holds for D, C and the seven further
-tables. It does not hold for `questions31` and `scale_price`, which prove that a game with the
-stated parameters exists.
+tables. It does not hold for `questions31Game` and `scalePriceGame`, which are specific named but
+noncomputable games, far too large to print.
 
 ### 4. Definitions outside the trusted base that the headlines use
 
@@ -436,9 +452,8 @@ value 1, and no summary should list them with the games above.
 
 ## (d) Open audit points (ranked)
 
-1. **`questions31` does not bound answer sizes.** A conjunct `C.nA ≤ 2^… ∧ C.nB ≤ 2^…` would
-   make the statement a bound on communication; as it stands it bounds question length only.
-2. **Existence only for `questions31` / `scale_price`.** Witnesses pass through
+1. **Answer sizes of the 31-bit game** are now bounded by `questions31_answers` (resolved).
+2. **Choice inside `questions31Game` / `scalePriceGame`.** Components pass through
    `Classical.choice` (`CircuitArray.lean:70`, `Codec.lean:200`, `Capped.lean:189`,
    `EncodingSource.lean:514–524`, `Fintype.equivFin`).
 3. **Attainment is not stated.** A theorem `∃ H S, winProb S.corr = 1` for D and C would

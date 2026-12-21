@@ -52,13 +52,12 @@ For games with commuting value 1 and finite-dimensional value ≤ 1/2:
 
 ## 5. Total communication below 832 kB, and answer lengths
 
-The 832 kB bound (`GapFormal.scale_price_bytes`) is a Lean theorem of this repository; its development-tree version and that of `questions31` were also rebuilt independently. Every smaller figure is an unreviewed paper argument, with parameters found by numerical search and with Lean checks of small arithmetic identities and conditional steps only.
+The 832 kB bound (`GapFormal.scale_price_bytes`) is a Lean theorem of this repository; its development-tree version and that of `questions31` were also rebuilt independently. The bound of fewer than 2^10393 answer bits for the game of `questions31` is now the Lean theorem `GapFormal.questions31_answers` and is no longer listed here. Every smaller figure is an unreviewed paper argument, with parameters found by numerical search and with Lean checks of small arithmetic identities and conditional steps only.
 
 | Claim | Source | Status |
 |---|---|---|
 | Commuting value 1 and finite-dimensional value ≤ 1/2 with 3,034,592 bits (about 379 kB) of total communication | development notes | Paper only. Not reviewed. |
 | Bounds of 13,467,400 bits and larger | `communication.pdf` in [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. Superseded by the Lean theorem above. |
-| The game of `questions31` (31 question bits per player, finite-dimensional value ≤ 0.495) can be taken with answers shorter than 2^10393 bits | `subspace.pdf` in [notes/amplification](../notes/amplification/README.md) | Paper only. The Lean theorem `questions31` states no bound on the answers. |
 | A variant with finite-dimensional value ≤ 0.4999 and answers shorter than 2^993 bits; a 121-bit-question variant with answers shorter than 2^625 bits | [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. |
 
 ## 6. Remarks in the paper that are not machine-checked

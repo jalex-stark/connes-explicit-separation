@@ -229,7 +229,9 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 
 | Name | File | Description |
 |---|---|---|
-| `GapFormal.questions31` | Connes/GapFormal/Questions.lean | Game with 2^31 × 2^31 uniform questions, coValue 1, qValue ≤ 0.495 |
+| `GapFormal.questions31` | Connes/GapFormal/Questions.lean | Game with 2^31 × 2^31 uniform questions, coValue 1, qValue ≤ 0.495 (witness `questions31Game`) |
+| `GapFormal.questions31Game`, `questions31_answers`, `questions31AnswerBits_range` | Connes/GapFormal/NamedQuestions.lean | The named 31-bit game; its answers have L bits with 2^10392 < L < 2^10393 |
+| `GapFormal.scalePriceGame` | Connes/GapFormal/NamedScalePrice.lean | The named 832 kB game (witness of `scale_price_bytes`) |
 | `GapFormal.scale_price(_bytes/_trials/_flagged)` | Connes/GapFormal/ScalePrice.lean | Game with qValue < 0.499978, ≤ 6,657,612 message bits / 832,202 bytes (4,048 trials) |
 | `GapFormal.correlated_power` / `correlated_product` | Connes/GapFormal/Correlated*.lean | Conditional repetition for comparison games with correlation ρ < 1 |
 | `messageBits` / `messageBytes` (MessageBits) | Connes/GapFormal/MessageBits.lean | Σ ⌈log₂ n⌉ over four alphabets / per-message byte rounding |
