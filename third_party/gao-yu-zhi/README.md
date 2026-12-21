@@ -50,14 +50,14 @@ changed or removed, open an issue on this repository.
 
 Upstream pins Lean v4.35.0-rc3. This project is on Lean v4.28.0 with Mathlib
 v4.28.0, so the files were ported backwards to that toolchain by an AI agent
-(OpenAI Codex). The port changes proofs where the older Lean or Mathlib needed
+(OpenAI). The port changes proofs where the older Lean or Mathlib needed
 it. Statements are meant to be unchanged, but **no one has compared the ported
 statements with upstream line by line**. A second AI agent then removed the
 ported modules and declarations that the theorem built here does not use, and
 trimmed unused theorems from six of the remaining files. Module names were
 changed from upstream's to `GaoYuZhi.X`; the Lean namespace is
 `MIPStar.Connes.AltPort`. `notes/AltPort/README.md` at the root of the
-repository is the porting agent's own description of the original, larger
+repository is the original port's own description of the original, larger
 port.
 
 ## How the rest of the repository uses it

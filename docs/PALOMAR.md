@@ -139,12 +139,12 @@ status:
 automation:
   methods:
     - method: "autonomous"
-      models: ["GPT-6.3"]
-      framework: "OpenAI Codex"
+      models: ["(OpenAI model)"]
+      framework: "OpenAI coding agent"
       tool_setup: "Found the construction, wrote all Lean proofs and the first draft of the paper."
     - method: "agent"
-      models: ["Claude"]
-      framework: "Claude Code"
+      models: ["(Anthropic model)"]
+      framework: "Anthropic coding agent"
       tool_setup: "Orchestration, independent rebuild and audit, review of the paper, packaging."
 review:
   status: "agent-reviewed"

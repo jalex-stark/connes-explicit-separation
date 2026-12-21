@@ -1,9 +1,3 @@
-[heavy] job 1220-960f waiting: needs 9 cores, 11.9 of 20 are in use
-[heavy] job 1220-960f waiting: needs 9 cores, 12.9 of 20 are in use
-[heavy] job 1220-960f waiting: needs 9 cores, 13.9 of 20 are in use
-[heavy] job 1220-960f waiting: needs 9 cores, 12.9 of 20 are in use
-[heavy] job 1220-960f waiting: needs 9 cores, 11.6 of 20 are in use
-[heavy] job 1220-960f started (22 GB, 9 cores), after 104 s in the queue
 Worktree at 2643df8 plus the full GapFormal proof package. No project build products. Only pinned dependencies and their caches copied locally.
 Sun Dec 20 19:39:00 UTC 2026
 mathlib 8f9d9cff6bd728b17a24e163c9402775d9e6a365
@@ -9300,4 +9294,3 @@ MIPStar.GapFormal.ticket_product_start : (MIPStar.GapFormal.powerTable MIPStar.C
 'MIPStar.GapFormal.ticket_product_start' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MIPStar.GapFormal.product_code_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 Sun Dec 20 21:39:29 UTC 2026
-[heavy] job 1220-960f done: exit 0, peak memory 15.9 GB of 22 GB declared, 3.3 cores on average of 9, 2h00m. Averaged 3.3 cores of 9 declared; declare about 12 next time.

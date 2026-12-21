@@ -1,6 +1,4 @@
 # Fresh-clone rebuild of the lower bounds at ebeab5e (git clone, checkout ebeab5e, lake exe cache get, lake build Connes.LowerBd.Bits, CheckLowerBd.lean), 2026-12-20
-[heavy] job 1220-5311 waiting: needs 3 cores, 18.0 of 20 are in use
-[heavy] job 1220-5311 started (7 GB, 3 cores), after 11 s in the queue
 info: mathlib: cloning https://github.com/leanprover-community/mathlib4
 info: mathlib: checking out revision '8f9d9cff6bd728b17a24e163c9402775d9e6a365'
 info: plausible: cloning https://github.com/leanprover-community/plausible
@@ -159,4 +157,3 @@ LowerBd.fixed_bits : ∀ (C : CGame),
 'MIPStar.LowerBd.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MIPStar.LowerBd.total_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MIPStar.LowerBd.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
-[heavy] job 1220-5311 done: exit 0, peak memory 4.6 GB of 7 GB declared, 1.5 cores on average of 3, 5m15s.

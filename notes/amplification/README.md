@@ -1,6 +1,6 @@
 # Amplification to gap 1/2 — UNVERIFIED paper write-ups
 
-These PDFs are paper arguments by an AI agent (Codex, "Astra"), internally audited by AI sub-agents only. Parameters were found by numerical search. Only small identities are checked in Lean. No human has reviewed them. They are copied from the development tree as of 2026-12-19 and are not theorems of this repository.
+These PDFs are paper arguments by an AI agent, internally audited by other AI agents only. Parameters were found by numerical search. Only small identities are checked in Lean. No human has reviewed them. They are copied from the development tree as of 2026-12-19 and are not theorems of this repository.
 
 | File | Contents |
 |---|---|

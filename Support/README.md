@@ -19,8 +19,8 @@ both inner products and the matrix application in
 For the root mean square bound, multiply the pointwise estimate by the
 nonnegative left side and use Cauchy–Schwarz twice.
 
-The replacement was written by a Codex agent from extracted signatures,
-definition conventions and Mathlib. The session had seen the opening part of
+The replacement was written by an AI agent from extracted signatures,
+definition conventions and Mathlib. The agent had seen the opening part of
 the former proof of the median lemma, which used an extremal threshold, and
 some linter excerpts from that module. The order-statistic proof here does
 not use that argument. The statement of each sign-flip rule and the three
@@ -31,7 +31,7 @@ no claim about permission to redistribute any upstream material.
 ## Matrix geometry
 
 `HilbertSchmidt.lean` and `Operator.lean` replace the proofs in
-`GaoYuZhi/MatrixKit/Basic.lean` at revision `a25633d`. A Codex agent used
+`GaoYuZhi/MatrixKit/Basic.lean` at revision `a25633d`. An AI agent used
 the extracted statements, definition conventions and exports of that module
 and wrote the proofs from Mathlib without consulting its proof bodies. The
 shim preserves the scoped instance and exports. Short applications of
@@ -52,7 +52,7 @@ version without self-adjointness assumptions on the two outer factors.
 the 38 public declarations in `GaoYuZhi/MatrixKit/Extras.lean` at
 `a25633d`. The code uses the
 statements and defining conventions from that module. The proofs were
-written by a Codex agent from extracted signatures and Mathlib, without
+written by an AI agent from extracted signatures and Mathlib, without
 consulting the former proofs. The six adapters in `Extras.lean` continue
 to depend on results or definitions from the analysis interface.
 
@@ -71,7 +71,7 @@ in that module sums a block-column norm identity using the Markov weights.
 The three rank comparisons formerly in `Extras.lean` also live in
 `ProjectionOrder.lean`.
 
-A Codex agent worked from extracted signatures and definition conventions,
+An AI agent worked from extracted signatures and definition conventions,
 including the entries of the chosen projection frame and block unitary.
 While extracting a signature containing a named argument the agent also saw
 one elementary diagonal-product rewrite in the former proof of block-label

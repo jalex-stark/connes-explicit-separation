@@ -1,10 +1,10 @@
 # Review of the draft
 
-Reviewer: Claude (AI). Date: 2026-12-17. Input: the Codex agent's draft, kept unchanged in `notes/PAPER_DRAFT_ASTRA.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
+Reviewer: Claude (AI). Date: 2026-12-17. Input: the authoring agent's draft, kept unchanged in `notes/PAPER_DRAFT.md`. Output: `paper/PAPER.md` and `paper/paper.tex`.
 
 For the current build and verification status, see [the release supplement](#5-release-supplement-18-december-2026). The dated reviews below retain the original reviewer’s observations.
 
-Every edit to the draft is made by `tools/revise.py`, so `python3 tools/revise.py notes/PAPER_DRAFT_ASTRA.md tools/linkmap.json paper/PAPER.md` reproduces the reviewed text and a diff of the two files shows exactly what changed.
+Every edit to the draft is made by `tools/revise.py`, so `python3 tools/revise.py notes/PAPER_DRAFT.md tools/linkmap.json paper/PAPER.md` reproduces the reviewed text and a diff of the two files shows exactly what changed.
 
 This review is not a referee report. I checked the draft against the Lean sources, the notes and the local copies of the cited preprints, and I recomputed the arithmetic. I did not verify the hard analytic sections line by line, and at the time of this review I ran no Lean builds (§4 records the later ones).
 
@@ -86,13 +86,13 @@ The repository was restructured after the review above. This section supersedes 
 3. **The companion theorem builds from a fresh clone** (replaces doubts 3 and 6). Logs are `logs/fresh-clone-build.log` and `logs/fresh-clone-check.log`. The statement file `Connes/Clip57.lean` and the definitions in `LeanMipstar/Game/Defs.lean` are byte-identical, apart from import lines, to the audited ones.
 4. **The main theorem has been rebuilt once by me** (modifies doubt 1). I copied the 1,115 modules containing a constant that `Double.First.closed` or `Clip57.separation` depends on, removed 1,169 declarations neither uses (which is what made the cut possible, since unused declarations dragged in the rest of the private project), and built the result in a clean directory. `logs/double-rebuild-check.log` is the output: the statement, `Duo.Result` unfolded, sizes (3, 3, 61, 58), nine weights of one, 6,735 winning tuples, axioms `propext`, `Classical.choice`, `Quot.sound` for `Double.First.closed`, `Hinge.Flux.no` and `Binary.necessary`. I did not read its proof, and that tree is not public: it uses the earlier port (244 of its 369 modules are needed by the two theorems together), not the 89-module one. So the main theorem is still not audited and still not reproducible by a reader. Moving it onto the reduced third-party code is the next piece of work.
 5. **State of the art** (addresses doubt 16 in part). The abstract, §2 and the README now give the comparison with Gao–Yu–Zhi's game in the same quantity and model, with each number carrying its verification status, and say what the earlier papers prove that this one does not. The figures were checked against the local sources and the arXiv abstract pages (which also addresses doubt 13 for identifiers and titles; author lists and versions should still be checked by a person).
-6. **Appendix B, new.** A table of seven further games from a later study by AI agents. They are labelled as not independently audited; I have not rebuilt them. Their axioms were printed by another session, not by me.
+6. **Appendix B, new.** A table of seven further games from a later study by AI agents. They are labelled as not independently audited; I have not rebuilt them. Their axioms were printed by another automated run, not by me.
 7. **The LaTeX is still not compiled** (doubt 7 stands). No TeX engine was available. `paper.tex` is regenerated from the current Markdown and passes the engine-free lint only.
 8. **The modules have been renamed** (replaces doubt 19): `scratch.connes.X` became `Connes.X` or `GaoYuZhi.X`. So the tree here is not byte-identical to the audited one: it differs by the reduction of item 2, the renaming, and import lines. What carries over from the audit is the reading of the statement and of the definitions of the two values, which are unchanged; what replaces its rebuild is the fresh-clone build of item 3.
 
 ## 5. Release supplement, 18 December 2026
 
-Codex prepared this supplement after the review. It updates §4, items 2–4
+The authoring AI agents prepared this supplement after the review. It updates §4, items 2–4
 and 6–8. The earlier reviewer has not endorsed these changes.
 
 1. **Scope of the rebuild.** The [fresh clone](../logs/phase3-fresh-build.log)

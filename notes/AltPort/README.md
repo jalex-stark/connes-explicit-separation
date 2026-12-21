@@ -67,7 +67,7 @@ normalization and 1 for the ordinary Frobenius norm in the common-cut lemma.
 ## Replay and audit
 
 Run these commands from the project root. The shell script wraps one serial
-sequence of Lean checks in a single heavy job, uses the project's Lake environment,
+sequence of Lean checks in a single build job, uses the project's Lake environment,
 and stores its objects and logs only within this package.
 
 ```sh
@@ -86,7 +86,7 @@ export LEAN_PATH="$PWD/scratch/connes/AltPort/cache:$PWD/scratch/connes/p2cache:
 The script passes `-j1 -s 65536` and a package-local `-o` to Lean. Per-module logs
 are under `logs`. The serial runner checks that dependencies are current and
 retries a module after its source or any dependency changes. The job log includes
-the heavy ID, start times, exit statuses, and elapsed times. The final
+the job ID, start times, exit statuses, and elapsed times. The final
 `Audit.lean` prints the precise Lean signatures and axiom dependencies.
 `verify.py --checked` verifies that those reports contain only the three standard
 axioms and records checksums of the Lean sources in `checked.sha256`.

@@ -108,7 +108,7 @@ are separate steps outside this package.
 ## Reproduction
 
 Run `bash scratch/connes/RootSOS/replay.sh` at the checkout root. It uses
-one four-gigabyte, one-core heavy job with Lean 4.28 and a fresh private
+one four-gigabyte, one-core build job with Lean 4.28 and a fresh private
 cache. The only prerequisite objects beyond the existing project are
 `Round`, `AltStatement`, `AltMarkov` in ../p2cache and the modules below
 `AltPort.FiniteUCPWeakGapHeat` in ../AltPort/cache. The Lean data are already
