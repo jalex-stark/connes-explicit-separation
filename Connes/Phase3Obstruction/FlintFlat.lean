@@ -64,6 +64,5 @@ theorem flatChart (p : Clean δ a b) (h : Near δ (ck a b) 1)
     unfold flatY
     linarith
 
-#print axioms flatChart
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

@@ -43,5 +43,4 @@ theorem gap [NeZero d] (H : Fin 5 → UnitaryMatrix d) (P : Fin 95 → UnitaryMa
     abs_of_pos (by norm_num : (0 : ℝ) < 10)] at u
   linarith only [u,sq_nonneg δ]
 
-#print axioms gap
 end MIPStar.Connes.Skew

@@ -132,9 +132,5 @@ theorem left_pair (T : M d →ₗ[ℝ] M d) {v : M d} (hv : v ∈ unitsOf A) :
 
 end Frame
 
-#print axioms exists_frame
-#print axioms Frame.P_adj
-#print axioms Frame.left_pair
-
 end
 end MIPStar.Connes.Block

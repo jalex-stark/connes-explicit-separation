@@ -64,6 +64,5 @@ theorem receive (n : 0 < size Z) (g : η ≤ size Z*δ) (p : 0 ≤ δ)
     (Pilot.shear (narrow p v swing) (R.trans U) (T.trans U)) ⟨A,R,T,Y⟩ (fine v)
     (basic (uniform p v bill) relation a1 a2 a3 a4) (weight_self _) (weight_unit _ ht)
 
-#print axioms receive
 end
 end MIPStar.Connes.Phase3Gap.Chisel

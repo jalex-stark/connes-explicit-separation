@@ -79,9 +79,5 @@ theorem step_word (U : Fin 6 → UnitaryMatrix d) (X : CMatrix d) (w : Word) :
     rw [ev_cons, List.length_cons, Nat.cast_add, Nat.cast_one, add_mul, one_mul, add_comm]
     exact (step_mul _ _ _).trans (add_le_add (step_letter U X i) ih)
 
-#print axioms step_lip
-#print axioms step_coefficient
-#print axioms step_word
-
 end
 end MIPStar.Connes.ShearSharp

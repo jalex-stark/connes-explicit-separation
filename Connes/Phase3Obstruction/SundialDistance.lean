@@ -56,6 +56,4 @@ theorem movement (g : Regular B δ) (hd : 1024*δ ≤ q)
   norm_num [ticks]
   linarith only [sq_nonneg q]
 
-#print axioms movement
-#print axioms distance
 end MIPStar.Connes.Phase3Obstruction.Sundial

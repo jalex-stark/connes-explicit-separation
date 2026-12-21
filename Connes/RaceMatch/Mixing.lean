@@ -47,22 +47,11 @@ theorem initial (hw : Works w g) : (1-g)^w.steps ≤ 1/64 := by
   rw [hn,pow_mul]
   exact (pow_le_pow_left₀ (pow_nonneg hl _) ht _).trans (by norm_num)
 
-theorem final_power (hw : Works w g) : (1-g)^w.total ≤ w.rho^4 := by
-  rw [Window.total,pow_mul]
-  refine (pow_le_pow_left₀ (pow_nonneg (sub_nonneg.mpr hw.upper) w.steps) (initial hw) _).trans ?_
-  have ht : (1/2:ℝ)^128 ≤ w.rho :=
-    pow_le_pow_of_le_one (by norm_num) (by norm_num) hw.wide
-  exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) ht 4)
-
 variable [NeZero m] [NeZero h]
 
 theorem short (hw : Works w g) (P : MatrixScalarGapPartition W g) (hne : ∀ i, P.E i ≠ 0) :
     matrixScalarMixingError P.E (heat W w.steps) ≤ 1/64 :=
   (P.scalarCornerError_le hw.upper hne w.steps).trans (initial hw)
-
-theorem long (hw : Works w g) (P : MatrixScalarGapPartition W g) (hne : ∀ i, P.E i ≠ 0) :
-    matrixScalarMixingError P.E (heat W w.total) ≤ w.rho^4 :=
-  (P.scalarCornerError_le hw.upper hne w.total).trans (final_power hw)
 
 end
 end MIPStar.Connes.RaceMatch

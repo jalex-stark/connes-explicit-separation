@@ -88,6 +88,5 @@ theorem combined (e : g.Branch (F.atPin x i) p q) (h : F.Keeps p i)
   push_cast
   linarith only [g.nonneg]
 
-#print axioms combined
 end
 end MIPStar.Connes.Phase3Wing.Foil

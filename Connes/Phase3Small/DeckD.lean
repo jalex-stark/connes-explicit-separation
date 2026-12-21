@@ -32,7 +32,5 @@ theorem stage : Stage fourth fifth 298 := by
   rcases h x e with rfl
   · exact ⟨0,row46 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DeckD

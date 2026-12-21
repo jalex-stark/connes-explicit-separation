@@ -16,9 +16,6 @@ theorem factor_norm : ‖factor‖ ≤ 2 := by
   apply (norm_add_le (1:ℂ) Complex.I).trans
   norm_num
 
-theorem factor_pos : 1 ≤ ‖factor‖ := by
-  simpa [factor] using Complex.abs_re_le_norm factor
-
 variable {d k : ℕ} {T : Rect d k} {ε : ℝ} (g : Magic T ε)
 
 end

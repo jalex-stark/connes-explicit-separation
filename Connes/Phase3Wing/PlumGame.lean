@@ -69,8 +69,4 @@ theorem faithful (i j : I) (u : ReplyA) (v : ReplyB) :
   cases e : left ((i,a),b) <;> cases f : right ((j,c),d) <;>
     simp [Grid.check,payload,alice,bob,e,f,contract_ok]
 
-#print axioms unit_weights
-#print axioms weights
-#print axioms contract_ok
-#print axioms faithful
 end MIPStar.Connes.Phase3Wing.PlumGrid

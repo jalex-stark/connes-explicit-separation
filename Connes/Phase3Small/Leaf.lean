@@ -1,4 +1,4 @@
-import Connes.Phase3Small.MastLoss
+import Connes.Phase3Small.MastDelivery
 
 /-! A relocated row can borrow its second pin from two complementary
 slices of old columns. The reverse corner uses a unitary partner. -/
@@ -38,6 +38,5 @@ theorem turn (P R : Obs d) (Q : Obs k) (i j : J) {W : U k}
   exact q.le.trans (add_le_add (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) m 2)
     (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) z 2))
 
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Small.Leaf

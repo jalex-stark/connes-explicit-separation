@@ -27,8 +27,6 @@ theorem qL (i : P.I) (x : M d) : q (P.p i*x) = ip x (P.p i*x) := by
 theorem qR (i : P.I) (x : M d) : q (x*P.p i) = ip x (x*P.p i) := by
   rw [← ip_self, ip_right, P.adj, Matrix.mul_assoc, P.idem]
 
-theorem qP (i : P.I) : q (P.p i) = tr (P.p i) := by rw [q, P.adj, P.idem]
-
 theorem sumL (x : M d) : ∑ i, q (P.p i * x) = q x := by
   simp only [P.qL, ← ip_sum, ← Finset.sum_mul, P.total, one_mul, ip_self]
 
@@ -47,11 +45,6 @@ theorem overlap (Q : Resolution B) (i : P.I) (k : Q.I) :
 theorem overlap_ip (Q : Resolution B) (i : P.I) (k : Q.I) :
     q (P.p i*Q.p k) = ip (Q.p k) (P.p i) := by
   rw [P.qL, ip_mul_right, Q.adj, Q.idem]
-
-theorem complement (i : P.I) (x : M d) :
-    q (x - P.p i*x) + q (P.p i*x) = q x := by
-  rw [q_expand, ← ip, ← P.qL]
-  ring
 
 theorem piece_norm (i : P.I) {x : M d} (hx : ‖x‖ ≤ 1) (h : x*P.p i = x) :
     xᴴ*x ≤ P.p i := by
@@ -122,9 +115,6 @@ theorem diag_ip (h : P.I → ℝ) (x : M d) :
   exact sum_congr rfl fun i _ => by rw [ip_smul,mul_comm]
 
 end Resolution
-
-#print axioms Resolution.norm_pieces
-#print axioms Resolution.diag_q
 
 end
 end MIPStar.Connes.Block

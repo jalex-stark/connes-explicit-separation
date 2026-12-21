@@ -72,7 +72,5 @@ theorem build (n : 0 ≤ δ) (u : IsStarProjection A) (v : IsStarProjection B)
     exact (cut_norm t.one_sub z y _).trans ((mul_le_mul_of_nonneg_left w
       (show (0:ℝ) ≤ 2 by norm_num)).trans (by linarith))
 
-#print axioms build
-
 end
 end MIPStar.Connes.Clip

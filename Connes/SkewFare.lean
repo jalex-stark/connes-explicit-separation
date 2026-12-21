@@ -39,7 +39,4 @@ theorem carry (j k : F) (h : k.val < j.val) :
   rw [eq,neg,Nat.cast_add,Nat.cast_sub (show j.val ≤ 19 by omega),Nat.cast_ofNat]
   linarith only [sq_nonneg ((j.val:ℝ)-19/2)]
 
-#print axioms spread
-#print axioms straight
-#print axioms carry
 end MIPStar.Connes.Skew

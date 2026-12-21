@@ -64,7 +64,4 @@ theorem shear (g : Compared B X e) (he : 0 ≤ e) :
   · exact (hj rfl).elim
   · exact g 9
 
-#print axioms rotate
-#print axioms back
-#print axioms shear
 end MIPStar.Connes.Hinge

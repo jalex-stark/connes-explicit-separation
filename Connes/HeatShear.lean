@@ -60,6 +60,4 @@ theorem lifted (a : Series B.H B.powers δ) {q : ℝ} (hd : 256*δ ≤ q)
     linarith only [a.upper Y hu,pow_le_pow_left₀ (speed_pos _ _) hs 2,speed_sq B.H Y,
       pow_le_pow_left₀ (by positivity) hd 2,sq_nonneg q]⟩
 
-#print axioms orbit
-#print axioms lifted
 end MIPStar.Connes.Heat.Moves

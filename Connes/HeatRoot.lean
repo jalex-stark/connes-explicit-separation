@@ -38,6 +38,4 @@ theorem root (hn : n = 2^14) (g : Global U (tiny r)) (hr : r ≤ 108)
   exact ⟨mul_nonneg (by norm_num) (tiny_pos _).le,by
     linarith only [total g X hx n,a,e,sq_nonneg (tiny r)]⟩
 
-#print axioms decay
-#print axioms root
 end MIPStar.Connes.Heat

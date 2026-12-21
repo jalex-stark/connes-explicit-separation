@@ -1,4 +1,5 @@
-import Connes.Phase3Small.Sharp
+import Connes.Phase3Small.Capture
+import Connes.Phase3Small.Restore
 import Connes.Phase3Small.FlintPayload
 
 /-! Placement and encoding data generated from Flint.json by emit.py.
@@ -228,15 +229,4 @@ theorem wins : small.coValue = 1 := by
     v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
   exact Code.co left_ok right_ok v.base.nontrivial v.base.central h
 
-theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
-    Duo.Result small 51 53 (2*r+146) := by
-  rw [show 2*r+146 = Sharp.bits r 34 by unfold Sharp.bits Sharp.budget; omega]
-  exact Sharp.code centers layout FlintPayload.forces h wins
-
-#print axioms centers
-#print axioms layout
-#print axioms left_ok
-#print axioms right_ok
-#print axioms wins
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Flint

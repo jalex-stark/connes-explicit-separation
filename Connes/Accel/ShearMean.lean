@@ -42,5 +42,4 @@ theorem shear_mean (U : Fin 6 → UnitaryMatrix d) (hp : 0 ≤ X) (hu : X ≤ 1)
   linarith only [ht,hv,hn,hx,hy,mul_nonneg
     (Real.sqrt_nonneg (matrixCoordinateEnergy U X)) (Real.sqrt_nonneg (toll U X))]
 
-#print axioms shear_mean
 end MIPStar.Connes.Accel

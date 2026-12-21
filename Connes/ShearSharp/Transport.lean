@@ -1,4 +1,5 @@
-import Connes.RootSOS.Unsigned
+import Connes.RootSOS.Abstract
+import Connes.RootSOS.UnsignedFee
 
 /-! KAZHDAN §2. The certificate only needs the values of the original
 coefficient on products of the form a⁻¹b for basis words a and b. The
@@ -48,8 +49,5 @@ theorem orbit_extension (u : Fin 6 → G) (D : Cost G) {δ K : ℝ}
   rw [unsignedChecked] at ht
   simp_rw [hm] at ht
   linarith only [hp, ht]
-
-#print axioms basis_length
-#print axioms orbit_extension
 
 end MIPStar.Connes.ShearSharp

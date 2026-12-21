@@ -73,7 +73,5 @@ theorem small_perfect [NeZero d] : (rect s).coValue = 1 := by
     join_comm (fun i k => L.S.comm i y k b) x a
   rw [apply_comm h.eq,L.left_vec g,L.reject g x y a b e,inner_zero_right,Complex.zero_re]
 
-#print axioms small_perfect
-
 end
 end MIPStar.Connes.Pack.Source

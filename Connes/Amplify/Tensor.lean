@@ -61,7 +61,5 @@ theorem tensor_pos (ha : a.IsPositive) (hb : b.IsPositive) : (tensorOp a b).IsPo
   rw [reApplyInnerSelf_apply,t]
   exact inner_self_nonneg
 
-#print axioms tensor_tuple_sum
-#print axioms tensor_pos
 end
 end MIPStar.Connes.Amplify

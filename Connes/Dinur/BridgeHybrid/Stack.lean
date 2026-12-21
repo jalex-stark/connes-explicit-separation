@@ -104,9 +104,4 @@ theorem appendR_left (v : ι × κ → ℂ) (P : Projectors A ι) (Q : Projector
     ((P.E a ⊗ₖ Q.E b) *ᵥ v) d
   rw [mulVec_mulVec, ← mul_kronecker_mul, Matrix.one_mul, Matrix.mul_one]
 
-#print axioms chord_appendL
-#print axioms chord_appendR
-#print axioms appendL_right
-#print axioms appendR_left
-
 end MIPStar.Connes.Dinur.BridgeHybrid

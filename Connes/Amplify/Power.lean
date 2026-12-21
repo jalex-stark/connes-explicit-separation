@@ -32,6 +32,5 @@ theorem qc_power (S : CoStrategy X Y A B H) (n : ℕ) :
     obtain ⟨K,_,_,_,T,hT⟩ := ih
     exact ⟨Space H K,inferInstance,inferInstance,inferInstance,insert S T,insert_corr S T hT⟩
 
-#print axioms qc_power
 end
 end MIPStar.Connes.Amplify

@@ -11,5 +11,4 @@ set_option maxHeartbeats 8000000
 theorem direct : Direct Twine.Frame.table Twine.Pins.plan (Fin.append scheme extra) guide :=
   ⟨by decide +kernel,by decide +kernel⟩
 
-#print axioms direct
 end MIPStar.Connes.Phase3Wing.Refine

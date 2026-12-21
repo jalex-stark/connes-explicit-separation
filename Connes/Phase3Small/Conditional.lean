@@ -102,7 +102,5 @@ theorem direct_right (u v : Site) (i : I) (j : J) (a : w.p.w.row u = j)
   rw [split_right _ z,← Matrix.mul_assoc T]
   exact Nine.two_blocks l r
 
-#print axioms direct_left
-#print axioms direct_right
 end
 end MIPStar.Connes.Phase3Small.Mask

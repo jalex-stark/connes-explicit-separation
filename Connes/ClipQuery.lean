@@ -82,6 +82,4 @@ def target (s : Scheme l w) : Recipe l w → Request w
   | .solo p => ⟨p,[]⟩
   | .both p t _ => ⟨p,[t]⟩
 
-#print axioms positive
-
 end MIPStar.Connes.Clip

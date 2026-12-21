@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.DawnFlatRate
-import Connes.Phase3Obstruction.DawnTerminal
+import Connes.Phase3Obstruction.DawnLamp
 
 /-! Evaluate the one-sided lamp price with ten panels and five
 elementary order tests. The first pair has its own multiplier. -/
@@ -44,6 +44,5 @@ theorem boundLamp (v : Ledger.Shear B D s) (w : Ledger.Motion B D x y) (f : Fine
   linarith only [m 0 1 h1,m 0 2 h2,m 0 3 h3,m 0 4 h4,m 1 2 h5,m 1 3 h6,m 1 4 h7,
     a 0,a 1,a 2,a 3,a 4,b,c,d]
 
-#print axioms boundLamp
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Invoice

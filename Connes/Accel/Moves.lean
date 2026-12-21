@@ -135,7 +135,4 @@ theorem turn_d : Measured D (53*ε) (ad B.r B.d1) B.e :=
 theorem back_e : Measured D (125*ε) (ad B.r⁻¹ B.e) B.d1 :=
   (cycle_rev h.cycle h.c).mono (by linarith only [h.r])
 
-#print axioms movePowers
-#print axioms moveShears
-
 end MIPStar.Connes.Accel.Raw

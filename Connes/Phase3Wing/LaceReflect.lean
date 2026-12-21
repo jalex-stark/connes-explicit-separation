@@ -46,6 +46,5 @@ theorem across (s : IsStarProjection S) (a : IsStarProjection A)
     abel]
   exact z.trans (by linarith only)
 
-#print axioms across
 end
 end MIPStar.Connes.Phase3Wing.Lace

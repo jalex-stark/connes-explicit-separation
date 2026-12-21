@@ -113,6 +113,5 @@ theorem unchanged (x : Fin l) (y : Fin (m+t)) (e : y ∈ (u.board c).choices x)
       exact Bool.eq_false_iff.mpr fun t => Bool.false_ne_true (ei.symm.trans ((z i a b hi).trans (l _ _ t)))
     · linarith only [mul_le_mul_of_nonneg_right hc D.nonneg]
 
-#print axioms unchanged
 end
 end MIPStar.Connes.Phase3Wing.Glaze

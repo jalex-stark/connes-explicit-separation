@@ -47,6 +47,4 @@ theorem pot_probe (hi : i ≤ k) (B : Base d) (D : CMatrix d) (j : Fin 4) (t : F
   change pot D X ≤ _ at u
   linarith only [u,a,b]
 
-#print axioms mixed_probe
-#print axioms pot_probe
 end MIPStar.Connes.Hinge

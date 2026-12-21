@@ -134,6 +134,4 @@ theorem closed : Result game 17 12 492 := by
   rw [show 2 * 196 + 100 = 492 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Single17x12

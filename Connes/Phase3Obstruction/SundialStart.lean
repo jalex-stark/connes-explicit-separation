@@ -51,5 +51,4 @@ theorem start (g : Regular B δ) (hd : 1024*δ ≤ q) {Z : CMatrix d}
     change disp B.v (rotateMap B.r W) ≤ _
     linarith only [a,k,pv,hd,p]
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Sundial

@@ -40,6 +40,5 @@ theorem advance (f : Crew.Frame G) (u : Crew.Frame J') (mn : 2 ≤ n) (r : Stage
   rw [hl]
   exact (restore s f p mn cols h x y t a b z v).trans (by linarith only [pos])
 
-#print axioms advance
 end
 end MIPStar.Connes.Phase3Small.Moor

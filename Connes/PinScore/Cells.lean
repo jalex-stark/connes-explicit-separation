@@ -55,6 +55,4 @@ theorem cells :
   conv_rhs => rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun y _ => cell s p hs x y
 
-#print axioms cell
-#print axioms cells
 end MIPStar.Connes.PinScore

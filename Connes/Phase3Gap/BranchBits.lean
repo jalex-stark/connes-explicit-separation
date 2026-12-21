@@ -80,7 +80,5 @@ theorem restricted {i j : J} (pos : 0 ≤ ε)
   rw [show 4*ε/32 = 2*(ε/16) by ring]
   exact Nine.two_blocks p q
 
-#print axioms mirror
-#print axioms restricted
 end
 end MIPStar.Connes.Phase3Gap.Branch

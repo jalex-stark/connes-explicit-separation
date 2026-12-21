@@ -31,10 +31,6 @@ def StepTest (s : Scheme l w) (f : Plan l w) (n t : ℕ) : Prop :=
       ∀ y i j p q, f y = Lens.pair i j p q (n+1) →
         Slide T (8*price δ (budget t)) (g.u ((s i).key.1,0)) (g.u ((s j).key.1,0)) true
 
-theorem simple {n t : ℕ} (h : Releases s f n t) : StepTest s f n t := by
-  intro d k T Q δ X g e _
-  exact h g e
-
 theorem standin_raw (v : valid s f = true) (e : Layer s f n T X Q δ)
     (i : Fin w) : Raw T (standin Q f n i) X (cut s f n) δ := by
   intro j
@@ -67,6 +63,5 @@ theorem freed (v : valid s f = true) (e : Layer s f n T X Q δ)
   unfold radius
   linarith only [j,u,e.nonneg]
 
-#print axioms freed
 end
 end MIPStar.Connes.BlockWing

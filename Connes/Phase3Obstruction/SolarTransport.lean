@@ -29,7 +29,6 @@ theorem atEnd : speed B.H (Weighted.block B n Z) ≤ 32*b := by
   have t : Real.sqrt (cost B.powers (Weighted.block B n Z)) ≤ 24/5*b := c.lamp
   linarith only [quadLamps B.sum_pow (Weighted.block B n Z),cost_upper t,sq_nonneg b]
 
-
 theorem lengths :
     let Y := Weighted.block B n Z
     4*length B.powers n (blend B Y) + (3*(1683/2*a+16*q)+16*q) ≤ 4680*q := by
@@ -57,5 +56,4 @@ theorem lengths :
   linarith only [g]
 
 end Metered
-#print axioms Metered.lengths
 end MIPStar.Connes.Phase3Obstruction.Solar.Step

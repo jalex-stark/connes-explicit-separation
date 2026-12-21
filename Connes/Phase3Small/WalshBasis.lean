@@ -50,6 +50,5 @@ theorem algebra (P : M d) (T X Y Z S A B C : Rect d k)
   rw [h]
   abel
 
-#print axioms algebra
 end
 end MIPStar.Connes.Phase3Small.Walsh

@@ -52,7 +52,4 @@ theorem co_bound (hs : Ready s) (he : Free s e) :
     simp only [List.length_cons,List.map_cons,List.sum_cons,Nat.cast_add,Nat.cast_one]
     linarith only [ih,minimum S s e d]
 
-#print axioms item_eq
-#print axioms minimum
-#print axioms co_bound
 end MIPStar.Connes.PinSide

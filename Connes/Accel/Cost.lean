@@ -1,5 +1,5 @@
 import Connes.Accel.MixedPrice
-import Connes.Weighted.Bundle
+import Connes.Weighted.Itinerary
 
 /-! Total test cost. The contribution of each averaging step is
 linear in its Dirichlet energy at D. The initial relation price is
@@ -63,15 +63,5 @@ theorem point_cost (t : Tested B D e) (hd : IsSelfAdjoint D)
       ((pot_blocks B D n _).trans (mul_le_mul_of_nonneg_right hw hb)) _)
   exact (u.price_le hd a.1 a.2).trans (by linarith only [ht,hq])
 
-theorem charge_cost (t : Tested B D e) (hd : IsSelfAdjoint D) (n k : ℕ) :
-    charge B n k (D^2) ≤ (Fintype.card (Place n k):ℝ) *
-      (2*e^2 + 8*((k+1:ℝ)*bill B D n)) := by
-  rw [charge_eq]
-  simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul] using
-    Finset.sum_le_sum (s:=Finset.univ) fun w (_ : w ∈ (Finset.univ : Finset (Place n k))) =>
-      point_cost t hd w
-
-#print axioms pot_track
-#print axioms charge_cost
 end
 end MIPStar.Connes.Accel

@@ -75,6 +75,5 @@ theorem divide (w : Paid F p 2 x l) (v : Paid F q 0 x n)
   rw [← still _ x] at hz
   exact (from_two (show (0:J) ≠ 1 by decide) d hz).mono (by push_cast; linarith only [g.nonneg])
 
-#print axioms divide
 end
 end MIPStar.Connes.Phase3Wing.Lace

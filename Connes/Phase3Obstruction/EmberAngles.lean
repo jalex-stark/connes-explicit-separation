@@ -66,9 +66,5 @@ theorem commuting (a : Near δ (x^19) 1) (b : Near δ (y^19) 1)
   rw [add_comm (loss y X) (loss x X)] at n
   linarith only [m,n,(metric d).pos (loss x X),(metric d).pos (loss y X)]
 
-#print axioms symmetric
-#print axioms mixed
-#print axioms commuting
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

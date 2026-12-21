@@ -151,9 +151,6 @@ theorem prepared {G : Type} [Group G] (s : Sail.Sign G) (p : Paired s) :
 theorem solution : ∃ (G : Type) (_ : Group G), Nonempty (Solution G) :=
   ⟨sign.ambient,inferInstance,prepared sign pair⟩
 
-#print axioms prepared
-#print axioms solution
-
 end
 
 end MIPStar.Connes.Twine

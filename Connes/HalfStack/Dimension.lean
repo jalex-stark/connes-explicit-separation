@@ -29,15 +29,4 @@ theorem covered (hg : 0 < γ) (hj : j ≤ 7) :
     linarith only [show (j:ℝ) ≤ 7 by exact_mod_cast hj]
   exact r.coverage.trans (mul_le_mul_of_nonneg_right hh hg.le)
 
-theorem lower (hg : 0 < γ) (hc : 21*γ ≤ 1/2) (hj : j ≤ 7)
-    (C : Stack.Column U r.P m) : (d:ℝ) ≤ 2*m := by
-  have ht := threshold_coverage C.T (show (0:ℝ) < 1/4 by norm_num) le_rfl
-  rw [C.gram] at ht
-  have hl : matrixTraceReal d (1 - (matrixThresholdPolar C.T (1/4))ᴴ *
-      matrixThresholdPolar C.T (1/4)) ≤ 1/2 := by
-    linarith only [ht,covered r hg hj,hc,hg]
-  have hd := Stack.dimension_lower
-    (matrixThresholdPolar_partialIsometry C.T (show (0:ℝ) < 1/4 by norm_num)) hl
-  linarith only [hd]
-
 end MIPStar.Connes.HalfStack

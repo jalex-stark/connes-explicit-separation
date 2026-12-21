@@ -46,5 +46,4 @@ theorem first : Charges scheme find 0 := by
   · exact paid (2,3) (by decide)
   · exact (Twine.switch z).mono (by linarith only [g.nonneg])
 
-#print axioms first
 end MIPStar.Connes.Phase3Wing.Vein

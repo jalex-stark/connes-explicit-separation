@@ -106,9 +106,6 @@ theorem slide (i : I) (m : J) :
     rw [g.prod 0 (Or.inl ⟨rfl,rfl⟩), ← ch_row] at w
     exact w.mono (by linarith)
 
-#print axioms F_mate
-#print axioms slide
-
 end Magic
 end
 end MIPStar.Connes.Square

@@ -54,7 +54,5 @@ theorem stage : Stage second third 383 := by
   · exact ⟨0,row34 s⟩
   · exact ⟨2,row43 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DeckB

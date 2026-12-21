@@ -93,8 +93,6 @@ theorem replace (x : X) (y : Y) (a b : I) :
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc] at hB
   exact (hA.trans hB).mono (by linarith)
 
-#print axioms four
-#print axioms replace
 end Rates
 end
 end MIPStar.Connes.Phase3Wing.Twill

@@ -79,11 +79,6 @@ theorem zero (i : Fin (d*2)) (a b : J) (h : a ≠ b) :
   rw [← L.left,← L.same]
   exact L.copies i a b h
 
-theorem zero_swap (i : Fin (d*2)) (a b : J) (h : a ≠ b) :
-    L.T.bob i a (L.S.alice i b L.S.ψ) = 0 := by
-  rw [← apply_comm (L.cross _ _ _ _)]
-  exact L.zero _ _ _ h.symm
-
 theorem inactive (i : Fin (d*2)) :
     L.S.alice i 2 L.S.ψ = L.S.bob (s i).key.1 (opp (s i).key.2) L.S.ψ := by
   let B := L.S.bob (s i).key.1
@@ -112,17 +107,6 @@ def vector (L : Source s H) (x : Fin d) (a : I) := piece L.S.alice x a L.S.ψ
 theorem left_vec (x : Fin d) (a : I) :
     join L.S.alice x a L.S.ψ = L.vector x a :=
   joined x L.S.alice_sum (L.complement g x) L.mirror L.cross L.zero a
-
-theorem right_vec (x : Fin d) (a : I) :
-    join L.T.bob x a L.S.ψ = L.vector x a := by
-  have k := L.complement g x
-  rw [L.mirror,L.mirror] at k
-  have r := joined x L.T.bob_sum k (fun i j => (L.mirror i j).symm)
-    (fun i j a b => (L.cross j i b a).symm) L.zero_swap a
-  exact r.trans (L.mirror _ _).symm
-
-#print axioms left_vec
-#print axioms right_vec
 
 end Source
 end

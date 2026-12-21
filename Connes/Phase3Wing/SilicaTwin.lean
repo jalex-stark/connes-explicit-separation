@@ -72,6 +72,5 @@ theorem model : SyncScore.Model game.toGame (BinaryScore.bits rfl) := by
   exact sync t.base.nontrivial t.base.involution t.base.central
     (Twine.Frame.magic t) (fits t.base.involution t.base.central (Twine.Frame.fits t))
 
-#print axioms model
 end
 end MIPStar.Connes.Phase3Wing.Silica

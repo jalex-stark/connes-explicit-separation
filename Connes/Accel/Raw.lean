@@ -86,5 +86,4 @@ theorem decode {X : Fin 27 → UnitaryMatrix d} (p : Decoded X D (6*ε))
   · exact (((p.qq.comm p.pp).trans (p.pair p.rows.x p.rows.qp)).trans
       p.rows.u.symm).mono (by linarith only [hp])
 
-#print axioms decode
 end MIPStar.Connes.Accel

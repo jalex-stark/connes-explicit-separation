@@ -16,8 +16,6 @@ variable {a b n m l t d k : ℕ} {p : Plan a b l (m+t)} {s : Weft.Layout n l t}
 def Single (p : Plan a b l (m+t)) (s : Weft.Layout n l t) (c : Board n m) : Prop :=
   ∀ i j, p.pass i j ≠ p.x i → c.row (s.origin i) = some 0
 
-instance : Decidable (Single p s c) := by unfold Single; infer_instance
-
 theorem plain (A : Meter I d) (u : I) : ((A.post id).P u) = A.P u := by
   simp [Meter.post,Meter.bunch]
 
@@ -79,7 +77,5 @@ theorem center (u : Echo ((grid p (s.board c) v).pass r) (p.board (s.board c)) P
   have b := (copy u i j hj (z i j hj) w).trans mer
   exact pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (b.mono (by linarith)) 2
 
-#print axioms center
-#print axioms rest
 end
 end MIPStar.Connes.Phase3Wing.Heddle

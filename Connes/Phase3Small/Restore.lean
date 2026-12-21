@@ -50,7 +50,6 @@ theorem plan (e : p.Valid w c) : Valid (full p) (frame w) c where
       rw [ht] at z
       simpa [full,Plan.board,t,a,Plan.verify] using z
 
-#print axioms plan
 end Original
 
 noncomputable section
@@ -102,7 +101,6 @@ def trial :
     have u := recover D h x y t a b z
     exact (mul_le_mul_of_nonneg_left u (show (0:ℝ) ≤ 32 by norm_num)).trans (by linarith)
 
-#print axioms trial
 end Rich
 end
 end MIPStar.Connes.Phase3Small

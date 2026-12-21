@@ -84,39 +84,5 @@ theorem rows (m : ∀ i, Moves Z η (EstuarySector.fee i) (X i) (Y i)) (p : 0 �
     have a := (show ∀ j, j ≠ 3 → two j^2 + two j^2 + two j^2 ≤ three j^2 by decide +kernel) i h
     exact threeStep (a:=two i) (b:=two i) (c:=two i) p a u u u
 
-theorem allMirrors {X : Fin 24 → U d} {Y : Fin 24 → U k}
-    (m : ∀ i, Moves Z η (three i) (X i) (Y i)) (p : 0 ≤ η) (i : Fin 27) :
-    Moves Z η 28000000 (expand X i) (expand Y i) := by
-  fin_cases i
-  · exact (m 0).weaken (by decide) p
-  · exact (m 1).weaken (by decide) p
-  · exact (m 2).weaken (by decide) p
-  · exact (m 3).weaken (by decide) p
-  · exact (m 4).weaken (by decide) p
-  · exact (m 5).weaken (by decide) p
-  · exact (m 6).weaken (by decide) p
-  · exact (((m 1).inv.mul (m 5)).mul (m 1)).weaken (by decide) p
-  · exact (m 7).weaken (by decide) p
-  · exact (((m 1).inv.mul (m 2)).mul (m 1)).weaken (by decide) p
-  · exact (m 8).weaken (by decide) p
-  · exact (m 9).weaken (by decide) p
-  · exact (m 10).weaken (by decide) p
-  · exact (m 11).weaken (by decide) p
-  · exact (m 12).weaken (by decide) p
-  · exact (m 13).weaken (by decide) p
-  · exact (m 14).weaken (by decide) p
-  · exact (m 15).weaken (by decide) p
-  · exact (m 16).weaken (by decide) p
-  · exact (m 18).weaken (by decide) p
-  · exact ((m 18).mul (m 18)).weaken (by decide) p
-  · exact ((m 4).mul (m 0)).weaken (by decide) p
-  · exact ((m 7).mul (m 2)).weaken (by decide) p
-  · exact ((((m 1).inv.mul (m 2)).mul (m 1)).mul (m 7)).weaken (by decide) p
-  · exact ((m 8).mul (m 9)).weaken (by decide) p
-  · exact (m 22).weaken (by decide) p
-  · exact (m 23).weaken (by decide) p
-
-#print axioms rows
-#print axioms allMirrors
 end
 end MIPStar.Connes.Phase3Gap.Estuary

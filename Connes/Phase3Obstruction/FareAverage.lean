@@ -73,6 +73,5 @@ theorem exactMean : avg polynomial ≤ 13302000000 := by
     sum_const,card_univ,show Fintype.card F=19 by decide,nsmul_eq_mul]
   norm_num
 
-#print axioms exactMean
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

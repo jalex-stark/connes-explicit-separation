@@ -58,7 +58,5 @@ theorem paired (h : Raw T Q X s δ) (g : Registers T Q (84000*δ))
       (Clip.proj Q _) (g.agree x) a v
     exact ⟨z,⟨m.key.mono (by linarith),m.on.trans (by linarith),m.off.trans (by linarith)⟩,k⟩
 
-#print axioms linked_pair
-#print axioms paired
 end
 end MIPStar.Connes.Phase3Wing.Vein

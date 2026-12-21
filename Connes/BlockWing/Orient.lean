@@ -36,6 +36,5 @@ theorem activate_tick (h : F.Keeps p i)
   norm_num at c
   linarith only [c,g.nonneg,price_base g.nonneg n]
 
-#print axioms activate_tick
 end
 end MIPStar.Connes.BlockWing

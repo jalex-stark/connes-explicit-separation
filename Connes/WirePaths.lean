@@ -83,8 +83,6 @@ theorem reject (x : Fin n) {h j : J} (u : key c x ≠ h) (v : live c x h = true)
     · exact .inl (t.row_test _ _ _ (key_live c x) _ l)
   · exact .inl (t.row_test _ _ _ e _ d)
 
-#print axioms reject
-
 end Play
 end
 end MIPStar.Connes.Wire

@@ -73,33 +73,5 @@ def unrestricted (c : Play n m) (P : Fin n → Obs d) (Q : Fin m → Obs k) (T :
     have z := (h.lproj ((P x).proj a)).rproj ((Q y).proj b)
     simpa only [Square.Close,Matrix.mul_zero,Matrix.zero_mul,sub_zero] using z
 
-theorem strong_score (g : s.Valid c) (read : Reading c b)
-    (pos : 0 < (s.board c).samples.length)
-    (hw : 8*(s.board c).samples.length ≤ 3*2^w)
-    (deny : ¬ Witness (tiny r)) :
-    (s.board c).game.qValue ≤ 1 - tiny ((r+b+1)*2+w) := by
-  apply (s.board c).played.qValue_le (sub_nonneg.mpr (tiny_one _))
-  intro ι κ _ _ _ _ S
-  by_contra! h
-  obtain ⟨d,k,_,_,T,P,Q,ht,hP,hQ,e⟩ := Dilate.rectangular S
-  let a := r+b+1
-  let j := unrestricted (s.board c) (fun x => ⟨P x,hP x⟩) (fun y => ⟨Q y,hQ y⟩) T
-  have hr : Realizes j S.corr := e
-  have limit : 8*bill (s.board c) S.corr ≤ 3*(tiny a)^2 := by
-    rw [bill_eq S.corr_isProb pos,← mul_assoc,tiny_pow]
-    have hw' : (8:ℝ)*(s.board c).samples.length ≤ 3*2^w := by exact_mod_cast hw
-    have hs := mul_le_mul hw' (sub_le_comm.mp h.le)
-      (sub_nonneg.mpr ((s.board c).played.winProb_le_one S.corr_isProb)) (by positivity)
-    refine hs.trans ?_
-    rw [mul_assoc]
-    exact mul_le_mul_of_nonneg_left (tiny_mul (by omega)) (by norm_num)
-  obtain ⟨_,_,_,w,⟨q⟩⟩ := paid_recover g S.corr_isProb hr ht (tiny_pos a).le limit
-  apply deny
-  apply read q w
-  rw [← mul_assoc,← pow_succ]
-  exact tiny_mul (by omega)
-
-#print axioms paid_recover
-#print axioms strong_score
 end
 end MIPStar.Connes.Phase3Weft

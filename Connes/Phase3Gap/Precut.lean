@@ -1753,6 +1753,5 @@ theorem derive {G : Type} [Group G] (X : Fin 20 → G) (B : Book X RushSaber.fee
       simp [mul_assoc]
     simpa only [hw] using v
 
-#print axioms derive
 end
 end MIPStar.Connes.Phase3Gap.Precut

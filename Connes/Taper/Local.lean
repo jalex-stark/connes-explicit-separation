@@ -59,7 +59,5 @@ theorem side_pair (e : g.Branch (F.atPin x i) p q) (h : F.Keeps p i)
   rw [L_mul] at t
   exact t.mono (b := 31040*δ) (by linarith)
 
-#print axioms side_pair
-
 end
 end MIPStar.Connes.Taper

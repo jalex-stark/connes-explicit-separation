@@ -81,5 +81,4 @@ theorem select {K : ℝ} (hc : 1/100 ≤ c) (hu : c ≤ 1/4)
 
 variable {d : ℕ} {X : CMatrix d}
 
-#print axioms select
 end MIPStar.Connes.Phase3Obstruction.Prism

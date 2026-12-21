@@ -23,7 +23,4 @@ theorem close_reverse (s : Solution G) (f : Bool) (h : P*t = if f then s.j else 
     (1:G) * (P⁻¹)⁻¹ = (if f then s.j else 1) * t⁻¹ := by
   rw [← h,one_mul,inv_inv,mul_inv_cancel_right]
 
-#print axioms close_forward
-#print axioms close_reverse
-
 end MIPStar.Connes.Square

@@ -113,7 +113,4 @@ lemma price (i : κ) (hi : 0 ≤ s i) :
 
 end Rule
 
-#print axioms quadrature
-#print axioms Rule.square
-#print axioms Rule.price
 end MIPStar.Connes.Dinur.BridgeLift

@@ -26,8 +26,5 @@ def tilt_desk (paths : Tilt.Paths w r) : Desk w (tilted (w:=w) r) c l.state δ :
   intro u v e f g bad
   exact joint_at p hd t r h l eff u v e _ (Beam.Tilted.via_exact_pair p hd t r paths h u v e) f g bad
 
-#print axioms standard_desk
-#print axioms spur_desk
-#print axioms tilt_desk
 end
 end MIPStar.Connes.Phase3Wing.Glaze

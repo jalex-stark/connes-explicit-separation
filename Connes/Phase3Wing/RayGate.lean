@@ -68,7 +68,5 @@ theorem stripped (j : J) (b : I) :
   rw [Square.Close,sub_sub_sub_cancel_right]
   exact (Square.Close.symm t).mono (by linarith only [mul_le_mul_of_nonneg_right factor_small (tip_pos r j)])
 
-#print axioms delta_cell
-#print axioms stripped
 end
 end MIPStar.Connes.Phase3Wing.Ray

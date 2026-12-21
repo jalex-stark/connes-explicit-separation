@@ -55,5 +55,4 @@ theorem grids :
     sub_sub_sub_cancel_right] at j
   exact ⟨i,j⟩
 
-#print axioms grids
 end MIPStar.Connes.Phase3Obstruction.Flint

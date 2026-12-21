@@ -90,9 +90,5 @@ theorem Q_inv (f : Array19 E) (i j k : F) :
   rw [← Q_shift, ← avg_equiv (Equiv.neg F) (fun n => f i (j+n) k)]
   simp [sub_eq_add_neg]
 
-#print axioms Local.powers
-#print axioms Local.inverse_powers
-#print axioms P_shift
-
 end
 end MIPStar.Connes.Crown.Grid

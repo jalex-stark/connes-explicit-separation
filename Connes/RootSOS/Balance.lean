@@ -146,8 +146,4 @@ theorem Rows.transport (h : A.Rows) :
   simpa only [unit_toll, h.price] using
     h.transport_weighted D u (unit_charged u D hu) f hk hf
 
-#print axioms Rows.collect
-#print axioms Rows.transport_weighted
-#print axioms Rows.transport
-
 end MIPStar.Connes.RootSOS.Witness

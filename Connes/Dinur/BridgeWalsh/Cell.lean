@@ -123,6 +123,4 @@ lemma phase_apply (o : A × B) :
   obs_apply _ _ _
 
 end Cell
-#print axioms Cell.win_sq
-#print axioms Cell.rot_apply
 end MIPStar.Connes.Dinur.BridgeWalsh

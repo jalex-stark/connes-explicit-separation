@@ -48,6 +48,4 @@ theorem reach :
 
 end
 
-#print axioms movement
-#print axioms reach
 end MIPStar.Connes.Phase3Obstruction.Prism

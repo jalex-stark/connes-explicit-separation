@@ -1,5 +1,6 @@
 import Connes.Phase3Obstruction.RayRows
-import Connes.Phase3Obstruction.CometSix
+import Connes.Phase3Obstruction.CometTotal
+import Connes.Phase3Obstruction.MercurySix
 
 /-! Refine the precision profile of Weighted.Interface and ATCutPad.Shift.
 The rotation order gets a tighter bound than the lamps, while the three
@@ -104,6 +105,4 @@ theorem Regular.pad [NeZero d] (g : Regular B δ) : Regular (padded B) δ := by
   · simpa only [padded,Six.d1,Six.e,Six.u,Six.v,Six.p,Six.q,map_pow,map_ad,
       map_inv,map_ck,map_one] using pad_near g.move
 
-#print axioms Regular.strong
-#print axioms Regular.pad
 end MIPStar.Connes.Phase3Obstruction.Ray

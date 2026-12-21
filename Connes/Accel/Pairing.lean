@@ -1,4 +1,4 @@
-import Connes.CrownRelative
+import Connes.CrownSpare
 
 /-! Cauchy–Schwarz for the positive, possibly degenerate Dirichlet
 form in CrownDirichlet. -/
@@ -52,6 +52,4 @@ theorem cost_move (X Y : CMatrix d) :
   rw [hsNorm_sub_comm X Y,cost_egy U (Y-X)]
   exact add_le_add_right (matrixCoordinateEnergy_sqrt_le_hsNorm U (Y-X)) _
 
-#print axioms cost_move
-#print axioms step_cs
 end MIPStar.Connes.Accel

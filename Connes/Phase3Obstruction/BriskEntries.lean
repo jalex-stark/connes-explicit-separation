@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.ModelPick
+import Connes.Phase3Obstruction.ModelInvoice
 
 /-! Split a unit's charges into those at its initial point and
 those at the result. Some endpoint and order charges are paid
@@ -57,6 +57,5 @@ theorem readLast (hp : 0 ≤ X) (f : last B n X ≤ q^2) :
   have l := sum_nonneg (s:=univ) fun i _ => Aggregate.slotPositive B n (.inr (.inl i)) hp
   exact ⟨by linarith only [f,checkPos B n hp],by linarith only [f,l]⟩
 
-#print axioms readLast
 end
 end MIPStar.Connes.Phase3Obstruction.Brisk

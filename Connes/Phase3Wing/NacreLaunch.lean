@@ -76,7 +76,5 @@ theorem follow (ma : Step (80*δ) T T a u) (mp : Step (80*δ) T T p v)
   rw [← add_L,← Twine.radd] at d
   exact (d.trans f.symm).mono (by linarith only [n])
 
-#print axioms coupled
-#print axioms follow
 end
 end MIPStar.Connes.Phase3Wing.Nacre

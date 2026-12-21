@@ -51,7 +51,5 @@ theorem asymmetric (S : QStrategy A B α β ι κ) :
     rw [asFin_mul,asFin_mul,asFin_norm]
     exact asymmetric_corr S x y a b (hp x) (hq y) (he x a) (hf y b)
 
-#print axioms asymmetric
-
 end
 end MIPStar.Connes.Mux

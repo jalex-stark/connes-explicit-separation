@@ -61,7 +61,5 @@ theorem recover (safe : Twig.Safe s) :
   rw [Matrix.mul_assoc (s.B 8).val]
   exact ((u.symm.trans both).trans r).mono (by linarith)
 
-#print axioms combine
-#print axioms recover
 end
 end MIPStar.Connes.Phase3Small.Sail

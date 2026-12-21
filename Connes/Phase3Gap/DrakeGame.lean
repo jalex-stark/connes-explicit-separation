@@ -53,7 +53,6 @@ def original := Bay.play DrakeBoard.board rules
 def board := Skiff.game original columns
 
 theorem ok : Bay.valid DrakeBoard.board rules := by decide +kernel
-theorem accepted : Blend.safe DrakeBoard.plan Saber.table rules DrakeBoard.partner := by decide +kernel
 def marks (y : Fin 40) : Bool := y.val == 11 || y.val == 13 || y.val == 17
 
 theorem sync : Gust.same marks columns := by decide +kernel
@@ -193,16 +192,4 @@ def small : CGame := game cover scheme board
 
 theorem unit_weights (x y : Fin 4) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem base {C : ℝ} {z : ℕ} (h : Point.Reading Saber.table C) (e : 37*C ≤ 16*2^z) :
-    Point.Forces original z :=
-  Fork.forces DrakeBoard.valid DrakeBoard.ready accepted ok h e
-
-#print axioms ok
-#print axioms accepted
-#print axioms verified
-#print axioms equiv
-#print axioms routing
-#print axioms unit_weights
-#print axioms base
-#print axioms sync
 end MIPStar.Connes.Phase3Gap.Drake

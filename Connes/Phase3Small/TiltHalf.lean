@@ -38,6 +38,5 @@ theorem fork (g : Snap T (6*δ)) {i j m : J} (hi : i ≠ 0) (hj : j ≠ m)
   rw [← sub_eq_add_neg,← sub_eq_add_neg] at r
   exact ((l.trans d').trans r).mono (by linarith)
 
-#print axioms fork
 end
 end MIPStar.Connes.Phase3Small.Tilt

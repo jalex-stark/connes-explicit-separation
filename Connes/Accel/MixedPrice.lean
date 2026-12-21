@@ -42,6 +42,5 @@ theorem Mixed.price_le (h : Mixed F) {D : CMatrix d} (hd : IsSelfAdjoint D)
   change price x y (F (D^2)) + 16 * (metric d).dot (F D) D ≤ _ at v
   linarith only [v,pot_bound D (F D)]
 
-#print axioms Mixed.price_le
 end
 end MIPStar.Connes.Accel

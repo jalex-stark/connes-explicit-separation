@@ -1,7 +1,13 @@
-import Connes.CarryTrade
+import Connes.Tradeoff.Shard55
+import Connes.Tradeoff.Single10
+import Connes.Tradeoff.Single11
+import Connes.Tradeoff.Single13x8
+import Connes.Tradeoff.Single14x8
+import Connes.Tradeoff.Single17x12
+import Connes.Tradeoff.SingleWing
 
 /-!
-# Appendix B and the stronger signed bounds
+# Appendix B
 
 The imported statements live in the library. This file reports their types,
 axioms and evaluated tables without adding assumptions to them.
@@ -15,8 +21,6 @@ open MIPStar MIPStar.Connes MIPStar.Connes.Tradeoff
 #print Crown.tiny
 #check @Skew.no
 #print axioms Skew.no
-#check @Carry.no
-#print axioms Carry.no
 
 #check @Shard55.closed
 #print axioms Shard55.closed
@@ -32,23 +36,6 @@ open MIPStar MIPStar.Connes MIPStar.Connes.Tradeoff
 #print axioms Single17x12.closed
 #check @SingleWing.closed
 #print axioms SingleWing.closed
-
-#check @Carry.paper
-#print axioms Carry.paper
-#check @Carry.other
-#print axioms Carry.other
-#check @Carry.ten
-#print axioms Carry.ten
-#check @Carry.eleven
-#print axioms Carry.eleven
-#check @Carry.thirteen
-#print axioms Carry.thirteen
-#check @Carry.fourteen
-#print axioms Carry.fourteen
-#check @Carry.seventeen
-#print axioms Carry.seventeen
-#check @Carry.singleWing
-#print axioms Carry.singleWing
 
 /-- Dimensions, number of weights, sum of weights, number of wins, bounds and unit weights. -/
 private def report (g : CGame) :=

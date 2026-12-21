@@ -65,6 +65,4 @@ theorem sub_joint
     · exact le_rfl
 
 end Trial
-#print axioms Trial.sub_chance
-#print axioms Trial.sub_joint
 end MIPStar.Connes.Dinur.BridgeJoin

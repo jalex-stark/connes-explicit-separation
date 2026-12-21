@@ -30,5 +30,4 @@ theorem shears [NeZero d] (hp : 0 ≤ X) (hu : X ≤ 1) (h : Solar.Paid.first B 
       (offset B.t X) (offset B.u X) (offset B.v X)
   linarith only [l,central a,central b,central c,t]
 
-#print axioms shears
 end MIPStar.Connes.Phase3Obstruction.Meridian

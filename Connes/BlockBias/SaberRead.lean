@@ -313,9 +313,6 @@ theorem reading {n l : ℕ} {c : Board n l} {C : ℝ}
     ring]
   exact ⟨_,_,echo S,_,_,by rw [echo_size g]; norm_num, return_to_seed u (rate_nonneg t) v⟩
 
-#print axioms balance
-#print axioms restore_cycle
-#print axioms reading
 end
 
 end MIPStar.Connes.BlockBias.Saber

@@ -45,7 +45,5 @@ theorem rotate25 (s : Attempt (Crew.page Oar.first) T ε) (safe : Crew.Safe s)
     (ε:=ε) (anti_path s) t e z
   exact u.mono (by linarith)
 
-#print axioms rotate25
-#print axioms anti_path
 end
 end MIPStar.Connes.Phase3Small.Moor

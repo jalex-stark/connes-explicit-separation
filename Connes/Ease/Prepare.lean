@@ -74,7 +74,5 @@ theorem prepare [NeZero d] [NeZero m] [NeZero h]
     rw [matrixTraceReal_sub,Move.trace_one] at hc
     linarith only [trace_pad d,ht.1,hc]
 
-#print axioms prepare
-
 end
 end MIPStar.Connes.Ease

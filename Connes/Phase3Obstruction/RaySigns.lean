@@ -96,6 +96,4 @@ theorem walkBound (w : Word) (code n : ℕ) :
     exact (D.tri _ _ _).trans
       (add_le_add (moveBound u D hc _ _) (ih (code >>> 13)))
 
-#print axioms signedPrices
-#print axioms walkBound
 end MIPStar.Connes.Phase3Obstruction.Ray

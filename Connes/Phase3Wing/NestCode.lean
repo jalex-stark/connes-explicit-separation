@@ -58,5 +58,4 @@ theorem visible (h : fits a l) (x : I) (i b z : I) :
   simp only [unpack,save,f,Nat.add_sub_cancel_left]
   exact congrArg (fun d => (i,b,d)) (Duo.sym_eq (digit a ((x,i),b) z) (Nat.mod_eq_of_lt (Fin.isLt _)))
 
-#print axioms visible
 end MIPStar.Connes.Phase3Wing.Nest

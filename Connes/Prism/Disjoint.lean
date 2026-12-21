@@ -63,7 +63,5 @@ theorem part (p : IsStarProjection P) (s : IsStarProjection A)
   rw [conjTranspose_conjTranspose] at u
   exact ⟨_,matrixHalfProjection_isStarProjection _,u.mono (by linarith)⟩
 
-#print axioms disjoint
-#print axioms part
 end
 end MIPStar.Connes.Prism

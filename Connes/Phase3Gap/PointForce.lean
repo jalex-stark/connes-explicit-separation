@@ -25,16 +25,5 @@ theorem rows {s : Layout n l t} (g : s.Valid c) (read : Point.Reading c C)
   rw [show 2*2^(z:ℕ)*(ε/2) = 2^z*ε by ring]
   exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
 
-theorem orig (read : Point.Reading c C)
-    (h : C ≤ 4*2^z) : Forces ((Six.plain n).board c) z := by
-  intro d k r T ε u ht he
-  apply read (Six.attempt (Six.source (c:=c) u)) ht
-  have p : 0 ≤ ε := u.pos
-  refine le_trans (mul_le_mul_of_nonneg_right h (by positivity)) ?_
-  rw [show 4*2^(z:ℕ)*(ε/4) = 2^z*ε by ring]
-  exact (mul_le_mul_of_nonneg_left he (by positivity)).trans (tiny_mul (by omega))
-
-#print axioms rows
-#print axioms orig
 end
 end MIPStar.Connes.Phase3Gap.Point

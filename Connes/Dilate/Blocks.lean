@@ -112,9 +112,5 @@ theorem compress_rotation (W : Matrix κ ι ℂ) (f : ι → Fin 4) (g : κ → 
     fromCols_mul_fromBlocks,fromCols_mul_fromRows]
   simp
 
-#print axioms coord_family
-#print axioms rotation_sq
-#print axioms compress_rotation
-
 end
 end MIPStar.Connes.Dilate

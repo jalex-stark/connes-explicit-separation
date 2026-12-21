@@ -108,7 +108,4 @@ theorem sq_factor (v : ι × κ → ℂ) (A : Matrix U ι ℂ) (B : Matrix V κ 
   classical
   rw [← pair_one, pair_factor, Matrix.mul_one, Matrix.mul_one, gram, gram]
 
-#print axioms pair_factor
-#print axioms sq_factor
-
 end MIPStar.Connes.Dinur.BridgeJoin

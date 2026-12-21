@@ -65,6 +65,5 @@ theorem commuting : game.coValue = 1 := by
   exact perfect t.base.nontrivial t.base.involution t.base.central
     (Twine.Frame.magic t) (fits t.base.involution t.base.central (Twine.Frame.fits t))
 
-#print axioms commuting
 end
 end MIPStar.Connes.Phase3Wing.Nacre

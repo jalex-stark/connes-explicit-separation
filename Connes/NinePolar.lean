@@ -50,7 +50,5 @@ theorem round_right (S : Rect d k) (A : M k) (h : Close a (S*A*Aᴴ) S) :
   simp only [conjTranspose_sub,conjTranspose_mul,conjTranspose_conjTranspose]
   exact w
 
-#print axioms round_left
-#print axioms round_right
 end
 end MIPStar.Connes.Nine

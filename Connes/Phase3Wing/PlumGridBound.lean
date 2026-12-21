@@ -83,8 +83,5 @@ theorem bound (ha : 6 ≤ a) (fb : Refutes scheme a) :
     (r:=a+16) (by omega) hm P' R' hc ht
   exact extract ha fb hu he ec
 
-#print axioms reject
-#print axioms extract
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Wing.PlumGrid

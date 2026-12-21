@@ -108,7 +108,5 @@ theorem paid_row (g : s.Valid c) (hp : p.IsProb) (hr : Realizes u p) (i : Fin t)
     simp only [loss,yes,if_true,sum_const_zero,mul_zero]
     exact mul_nonneg (by norm_num) (bill_nonneg _ hp)
 
-#print axioms paid_face
-#print axioms paid_row
 end
 end MIPStar.Connes.Phase3Weft

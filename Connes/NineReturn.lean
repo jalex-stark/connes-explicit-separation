@@ -15,7 +15,6 @@ theorem times {X Y : Rect d k} (h : Close ε X Y) (c : ℂ) :
   exact mul_le_mul_of_nonneg_left h (norm_nonneg _)
 
 variable (g : Magic T ε)
-abbrev cut (j : J) := g.W 0 (move j)
 abbrev cell (j : J) (b : I) := (g.q j).P b
 
 theorem middle (j : J) : g.B (move j) = (g.q j).row 1 := by

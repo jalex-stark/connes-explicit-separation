@@ -11,10 +11,6 @@ are sent to the smoother.
 namespace MIPStar.Connes.ATCutSwing
 open Crown Weighted AltPort
 
-def BasePair (δ β : ℝ) : Prop :=
-  ∀ {d : ℕ} [NeZero d] {B : Base d}, B.Inputs δ →
-    Heat.Paired B.H β ∧ Heat.Paired B.G β
-
 def SixPair (δ β : ℝ) : Prop :=
   ∀ {d : ℕ} [NeZero d] {B : Weighted.Six d}, B.Strong δ →
     Heat.Paired B.H β ∧ Heat.Paired B.G β

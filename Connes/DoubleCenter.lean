@@ -58,7 +58,5 @@ theorem replace (u v : Site) (a b : I) :
   rw [← Matrix.mul_assoc,← Matrix.mul_assoc] at y
   exact (x.trans y).mono (by linarith)
 
-#print axioms magic
-#print axioms replace
 end
 end MIPStar.Connes.Double.Middle

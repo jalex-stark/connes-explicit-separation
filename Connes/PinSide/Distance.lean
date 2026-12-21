@@ -37,5 +37,4 @@ theorem calibration (ha : Effect A) (hb : Effect B) (hc : Effect C) (ht : Effect
   linarith only [h,hm,norm_diff (T ψ) (A (C ψ)),expansion ha B C T ψ,
     negative ha hb hc ht at' bt ψ,positive hb hc ht bt ψ, auxiliary ha hb hc ac bc (T ψ) ψ]
 
-#print axioms calibration
 end MIPStar.Connes.PinSide

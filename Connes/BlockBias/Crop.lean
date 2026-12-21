@@ -67,6 +67,5 @@ theorem crop (h : 0 ≤ η) (n : 1/8 ≤ size T)
       have k := t.neg
       rwa [neg_neg] at k
 
-#print axioms crop
 end
 end MIPStar.Connes.BlockBias

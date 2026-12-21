@@ -17,8 +17,6 @@ theorem Single11_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Bra
     v.base.nontrivial v.base.central hg Single11.layout
     Weft.Equal.valid Single11_once read pc hb
 
-#print axioms Single11_fixed
-
 theorem Single14x8_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
     (pc : 8 ≤ C) (hb : (14:ℝ)*8*(1035*C)^2 ≤ (2:ℝ)^b) :
     Tradeoff.Single.Result Single14x8.game 14 8 (2*i+b) := by
@@ -29,8 +27,6 @@ theorem Single14x8_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes B
     (c:=Braid.Frame.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.base.nontrivial v.base.central hg Single14x8.layout
     Single14x8.valid0 Single14x8_once read pc hb
-
-#print axioms Single14x8_fixed
 
 theorem Single17x12_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65.table C i)
     (pc : 8 ≤ C) (hb : (17:ℝ)*12*(1035*C)^2 ≤ (2:ℝ)^b) :
@@ -43,8 +39,6 @@ theorem Single17x12_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes 
     v.nontrivial v.central hg Single17x12.layout
     Single17x12.valid0 Single17x12_once read pc hb
 
-#print axioms Single17x12_fixed
-
 theorem Maple_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65.table C i)
     (pc : 8 ≤ C) (hb : (23:ℝ)*16*(1035*C)^2 ≤ (2:ℝ)^b) :
     Bundle.Result Maple.small 23 16 13 13 (2*i+b) := by
@@ -55,8 +49,6 @@ theorem Maple_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65
     (c:=Fold65.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.nontrivial v.central hg Maple.layout Maple.first Maple.last
     Single17x12.valid0 Maple_once read pc hb
-
-#print axioms Maple_fixed
 
 theorem Cedar_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65.table C i)
     (pc : 8 ≤ C) (hb : (34:ℝ)*23*(1035*C)^2 ≤ (2:ℝ)^b) :
@@ -69,8 +61,6 @@ theorem Cedar_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65
     v.nontrivial v.central hg Cedar.layout Cedar.first Cedar.last
     Single17x12.valid0 Cedar_once read pc hb
 
-#print axioms Cedar_fixed
-
 theorem Fir_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65.table C i)
     (pc : 8 ≤ C) (hb : (67:ℝ)*45*(1035*C)^2 ≤ (2:ℝ)^b) :
     Bundle.Result Fir.small 67 45 7 7 (2*i+b) := by
@@ -82,8 +72,6 @@ theorem Fir_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Fold65.t
     v.nontrivial v.central hg Fir.layout Fir.first Fir.last
     Single17x12.valid0 Fir_once read pc hb
 
-#print axioms Fir_fixed
-
 theorem Spruce_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.table C i)
     (pc : 8 ≤ C) (hb : (18:ℝ)*11*(1035*C)^2 ≤ (2:ℝ)^b) :
     Bundle.Result Spruce.small 18 11 13 13 (2*i+b) := by
@@ -94,7 +82,5 @@ theorem Spruce_fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid
     (c:=Braid.Frame.table) (t:=0) (i:=i) (b:=b) (C:=C)
     v.base.nontrivial v.base.central hg Spruce.layout Spruce.first Spruce.last
     Single14x8.valid0 Spruce_once read pc hb
-
-#print axioms Spruce_fixed
 
 end MIPStar.Connes.Phase3Gap.Silk

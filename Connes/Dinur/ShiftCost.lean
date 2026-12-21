@@ -62,10 +62,5 @@ theorem shift {p y w m u v : ℝ} (lo : 0.49 ≤ p) (hi : p ≤ 1)
   rw [mul_add, show 4*u*p * (3/2*v/(4*u)*(-p*log p)) = 3/2*v*p*(-p*log p) by field_simp]
   linarith only [h]
 
-#print axioms relative
-#print axioms skew
-#print axioms roots
-#print axioms shift
-
 end
 end MIPStar.Connes.Dinur.Transfer

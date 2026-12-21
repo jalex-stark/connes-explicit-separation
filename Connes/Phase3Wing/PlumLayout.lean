@@ -148,10 +148,4 @@ theorem layout : ∀ z ∈ (Pack.sheet scheme).pairs, live (x z.1) (y z.2) := by
 theorem fits_left : fits (alice left) 54 := by decide +kernel
 theorem fits_right : fits (bob right) 31 := by decide +kernel
 
-#print axioms fits_left
-#print axioms fits_right
-#print axioms first
-#print axioms last
-#print axioms paths
-#print axioms layout
 end MIPStar.Connes.Phase3Wing.PlumGrid

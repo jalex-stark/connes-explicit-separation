@@ -16,7 +16,6 @@ set_option maxRecDepth 12000
 
 variable {d n s r : ℕ} [NeZero d] {B : Six d} {δ : ℝ}
 
-
 theorem earlyFive (hr : r ≤ 63) (g : Regular B δ) (hd : 2048*δ ≤ tiny (r+11)) (u₁ : Bound B.powers ((5/16*tiny (r+11)))) (hn : n = 2280) : Paired B.H (tiny (r+9)) := by
   have hc := SixGap.powers_le B
   have z : 4*tiny (r+11) = tiny (r+9) := by simpa only [show (2:ℝ)^2=4 by norm_num] using tiny_shift (r+9) 2
@@ -54,5 +53,4 @@ theorem earlyFive (hr : r ≤ 63) (g : Regular B δ) (hd : 2048*δ ≤ tiny (r+1
     rw [← z]
     exact Real.sqrt_le_iff.mpr ⟨by positivity,by linarith only [m,l,sq_nonneg (tiny (r+11))]⟩
 
-#print axioms earlyFive
 end MIPStar.Connes.Phase3Obstruction.Birch

@@ -397,8 +397,5 @@ theorem bounds
     · exact h.c70.weaken (by decide) p
     · exact h.c71.weaken (by decide) p
 
-#print axioms pair
-#print axioms merge
-#print axioms bounds
 end
 end MIPStar.Connes.Phase3Gap.Combine

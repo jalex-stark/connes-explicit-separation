@@ -120,9 +120,4 @@ theorem design_of_twoTransitive (h : Sample p S T t) (sym : TwoTransitive p S T)
   design_of_balanced h (fun _ hi _ hk => sym.hits_eq h.large hi hk)
     (fun _ hi _ hj hij _ hk hik => sym.pairs_eq hi hj hij hi hk hik)
 
-#print axioms inclusion_one
-#print axioms inclusion_two
-#print axioms design_of_balanced
-#print axioms design_of_twoTransitive
-
 end MIPStar.Connes.Dinur.BridgeFiber

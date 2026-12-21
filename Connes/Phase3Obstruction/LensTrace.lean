@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.Closing
+import Connes.Phase3Obstruction.BriskShade
 
 /-!
 For the final compression we use the rank-scaled rectangular trace
@@ -58,5 +58,4 @@ theorem dual {Z T : CMatrix n} (hz : 0 ≤ Z) (ht : ‖T‖ ≤ 1) :
   exact b.trans ((mul_le_mul_of_nonneg_left e (rectHSNorm_nonneg _ _)).trans_eq
     (by rw [rectHSNorm_conjTranspose,sq]))
 
-#print axioms dual
 end MIPStar.Connes.Phase3Obstruction.Lens

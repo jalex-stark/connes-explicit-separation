@@ -37,6 +37,5 @@ theorem control (g : Registers T Q δ)
     ← Matrix.add_mul (seen X 0) (seen X 1)] at z
   exact z.mono (by linarith)
 
-#print axioms control
 end
 end MIPStar.Connes.BlockWing

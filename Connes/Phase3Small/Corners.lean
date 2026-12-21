@@ -46,7 +46,6 @@ def B (i : I) : U k := ![1,g.v 1 0,g.v 1 2,g.v 1 1] i
 theorem B_move (m : J) : g.B (move m) = g.v 1 m := by fin_cases m <;> rfl
 theorem F_mul (i j : I) : g.F i * g.F j = g.F (plus i j) := (g.p 1).shift_mul i j
 theorem F_zero : g.F 0 = 1 := (g.p 1).shift_zero
-theorem F_inv (i : I) : (g.F i)⁻¹ = g.F i := (g.p 1).shift_inv i
 
 theorem shift_step (i j : I) :
     Step (5*ε) (g.atC j) (g.atC (plus i j)) (g.F i) (g.B i) := by
@@ -56,15 +55,5 @@ theorem shift_step (i j : I) :
   rw [g.B_move,F,Obs.shift_move]
   exact g.relay 1 (by decide) m j
 
-theorem to_zero (i : I) : Step (5*ε) (g.atC i) (g.atC 0) (g.F i) (g.B i) := by
-  simpa only [plus_self] using g.shift_step i i
-
-theorem size_le (i : I) : size (g.atC i) ≤ size (g.atC 0) + 5*ε := by
-  have h := Square.Close.bound (g.to_zero i)
-  rwa [size,size,L,R,rectHSNorm_unitary_mul,rectHSNorm_mul_unitary] at h
-
-#print axioms relay
-#print axioms shift_step
-#print axioms size_le
 end
 end MIPStar.Connes.Phase3Small.Snap

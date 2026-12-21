@@ -42,8 +42,5 @@ theorem cycle4 (e : 0 ≤ η) (u : Port s η x i j f a A)
   push_cast at c
   exact m.mono (by linarith only [c])
 
-#print axioms cycle3
-#print axioms cycle4
-
 end
 end MIPStar.Connes.Crest

@@ -118,6 +118,4 @@ theorem closed : Result game 13 8 579 := by
   rw [show 2 * 196 + 187 = 579 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Single13x8

@@ -1,5 +1,11 @@
 import Connes.PinSide.Calibration
-import Connes.PinScore.Honest
+import Connes.PinScore.Read
+import Connes.PinScore.Reverse
+import Connes.PinScore.OldTest
+import Connes.PinScore.Rows
+import Connes.PinScore.Book
+import Connes.PinScore.Operators
+import LeanMipstar.Game.Projective
 
 /-! The synchronous strategy attains the exact minimum despite asymmetry of the board. -/
 namespace MIPStar.Connes.PinSide
@@ -60,6 +66,4 @@ theorem attainable (hr : Ready s) (he : Free s e) (hm : Model (spec s).played (b
   rw [k]
   simp [List.map_const',mul_comm]
 
-#print axioms exact_item
-#print axioms attainable
 end MIPStar.Connes.PinSide

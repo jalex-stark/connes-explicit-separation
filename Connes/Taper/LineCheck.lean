@@ -13,11 +13,6 @@ set_option maxHeartbeats 8000000
 
 theorem good : valid scheme find = true := by decide
 
-theorem all_done : complete find 2 = true := by decide
-
-theorem supplied :
-    Clip.supplied (Fin.append scheme extra) reader = true := by decide
-
 theorem permits : Clip.permits (Fin.append scheme extra) guide = true := by decide
 
 private theorem first :
@@ -49,11 +44,5 @@ theorem commuting : game.coValue = 1 := by
   obtain ⟨G,_,⟨t⟩⟩ := Twine.solution
   exact Clip.perfect honest Pins.valid t.base.nontrivial t.base.involution t.base.central
     (Frame.magic t) (Frame.fits t)
-
-#print axioms count
-#print axioms good
-#print axioms honest
-#print axioms enough
-#print axioms commuting
 
 end MIPStar.Connes.Taper.Line

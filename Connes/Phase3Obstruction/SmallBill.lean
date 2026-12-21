@@ -65,13 +65,6 @@ theorem shearCost (u : Raw B D ε) : 4*cost B.shears D ≤ 485/10*ε^2 := by
   have h := k.symm.trans_le t
   linarith only [h]
 
-theorem billSmall (u : Raw B D ε) (n : ℕ) : bill B D n ≤ (243*(n:ℝ)+2)*ε^2 := by
-  have h := Nat.cast_nonneg (α:=ℝ) n
-  unfold bill
-  linarith only [mul_le_mul_of_nonneg_left (powerCost u) h,
-    mul_le_mul_of_nonneg_left (shearCost u) h,pow_le_pow_left₀ (disp_pos _ _) u.r 2,
-    mul_nonneg h (sq_nonneg ε)]
-
 theorem shiftBudget (x : UnitaryMatrix d) (D X : CMatrix d) (hx : hsNorm X ≤ hsNorm D) :
     pot D (act x X) ≤ 101/100*pot D X + 202*disp x D^2 := by
   have h := triangle (act x X) (act x D) D
@@ -83,18 +76,4 @@ theorem shiftBudget (x : UnitaryMatrix d) (D X : CMatrix d) (hx : hsNorm X ≤ h
 
 variable {i k n : ℕ} [NeZero d]
 
-theorem probeBudget (hi : i ≤ k) (B : Base d) (D : CMatrix d) (j : Fin 4) (t : Fin (n+1)) :
-    pot D (probeAt B n i j t D) ≤
-      (101/100*k+1:ℝ)*bill B D n + 202*disp (out B j) D^2 := by
-  let X := (Weighted.block B n ^ i) D
-  have a := shiftBudget (out B j) D X (((sound_block B n).pow i).hs _)
-  have u := (pot_blocks B D n i).trans
-    (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr hi) (bill_pos _ _ _))
-  have b := pot_track B D (act (out B j) X) (1,t)
-  change pot D (probeAt B n i j t D) ≤ pot D (act (out B j) X)+bill B D n at b
-  change pot D X ≤ _ at u
-  linarith only [u,a,b]
-
-#print axioms probeBudget
-#print axioms billSmall
 end MIPStar.Connes.Phase3Obstruction.Central

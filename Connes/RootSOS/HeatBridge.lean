@@ -29,20 +29,4 @@ theorem port_markov (U : Fin h → UnitaryMatrix d) (X : CMatrix d) :
     matrixUnitaryConjugation_apply, Matrix.UnitaryGroup.inv_val, star_eq_conjTranspose,
     conjTranspose_conjTranspose]
 
-/-- The bounded-test estimate, already in the notation of the ALT port. -/
-theorem shear_estimate (U : Fin 6 → UnitaryMatrix d) {ε : ℝ}
-    (he : 0 ≤ ε) (h : UnsignedLaws U ε) (X : CMatrix d) (hX : matrixOpNorm X ≤ 1) :
-    269/24000 * matrixCoordinateEnergy U X ≤
-      hsNorm (X - matrixLazyMarkov U X)^2 + (27857137/9000000) * ε := by
-  rw [port_energy, port_markov, port_hs_sq]
-  refine (unsigned_markov_gap U he h X).trans (add_le_add le_rfl ?_)
-  have hn : ‖X‖ ≤ 1 := hX
-  exact mul_le_mul_of_nonneg_right
-    (by linarith only [pow_le_one₀ (norm_nonneg X) hn (n := 2)]) he
-
-#print axioms port_hs_sq
-#print axioms port_energy
-#print axioms port_markov
-#print axioms shear_estimate
-
 end MIPStar.Connes.RootSOS

@@ -86,7 +86,5 @@ theorem right (hp : 0 ≤ X) (hu : X ≤ 1) :
   exact (pow_le_pow_left₀ (hsNorm_nonneg _) (lineY y X j) 2).trans (by
     linarith only [Positive.drift (y^19) hp hu])
 
-#print axioms left
-#print axioms right
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn

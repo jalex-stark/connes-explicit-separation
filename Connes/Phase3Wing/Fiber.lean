@@ -54,6 +54,5 @@ theorem assemble {Y : Rect d k} {P Q : Obs d} {a : ℝ} (n : 0 ≤ a) (g : 0 ≤
   have v := pow_le_pow_left₀ (rectHSNorm_nonneg _ _) h.bound 2
   linarith only [v,b,mul_le_mul_of_nonneg_right e g]
 
-#print axioms assemble
 end
 end MIPStar.Connes.Phase3Wing.Fiber

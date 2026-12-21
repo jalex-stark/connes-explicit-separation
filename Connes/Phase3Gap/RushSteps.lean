@@ -142,6 +142,5 @@ theorem cycled (i : Fin 24) :
     simp only [Cyclic.Lift,Narrow.tripleX,if_neg h,Narrow.still,Cyclic.State]
     exact threeStep (a:=1000) (b:=1000) (c:=1000) p (by decide) g g g
 
-#print axioms cycled
 end
 end MIPStar.Connes.Phase3Gap.RushSteps

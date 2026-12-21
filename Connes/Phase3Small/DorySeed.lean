@@ -72,7 +72,5 @@ theorem d4_32 : Lane.Dir s 2216 4 3 2 :=
     (high4 s safe (.inr rfl)) (turn03 s) (two (reach13 s safe) (turn21 s)) (one (reach13 s safe))
     (by push_cast; linarith)
 
-#print axioms d16_03
-#print axioms d4_32
 end
 end MIPStar.Connes.Phase3Small.Dory

@@ -10,9 +10,6 @@ structure Series (L : Fin 5 → UnitaryMatrix d) (U : Fin 95 → UnitaryMatrix d
   eq : ∀ f : UnitaryMatrix d → ℝ, ∑ i, f (U i) = ∑ i, ∑ n : F, f (L i ^ n.val)
   order : ∀ i, Near δ (L i ^ 19) 1
 
-theorem base_series {B : Base d} (g : B.Inputs δ) : Series B.H B.powers δ :=
-  ⟨B.sum_pow,g.orders⟩
-
 theorem six_series {B : Six d} (g : B.Strong δ) : Series B.H B.powers δ :=
   ⟨SixGap.sum_pow B,SixGap.orders g⟩
 
@@ -51,6 +48,4 @@ theorem after {q : ℝ} {Y : CMatrix d} (h : Real.sqrt (cost U Y) ≤ 15*q) :
 
 end Series
 
-#print axioms Series.upper
-#print axioms Series.after
 end MIPStar.Connes.Heat

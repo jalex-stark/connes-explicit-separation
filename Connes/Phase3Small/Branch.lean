@@ -95,6 +95,5 @@ structure Paths : Prop where
   left : ∀ u i, ∃ j a b, g.first r u i j a b
   right : ∀ v i, ∃ j a b, g.last r v i j a b
 
-#print axioms weaker
 end Mask
 end MIPStar.Connes.Phase3Small

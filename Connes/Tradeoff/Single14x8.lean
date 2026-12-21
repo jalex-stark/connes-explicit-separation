@@ -117,6 +117,4 @@ theorem closed : Result game 14 8 529 := by
   rw [show 2 * 196 + 137 = 529 by decide] at h
   exact h
 
-#print axioms layout
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Single14x8

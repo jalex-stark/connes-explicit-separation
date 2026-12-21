@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.RayProjection
-import Connes.Phase3Obstruction.RaySix
+import Connes.Phase3Obstruction.RayBounds
 import Connes.Phase3Obstruction.HaloWords
 
 /-! Use the comparisons from LensWords and HaloWords on the longest
@@ -88,5 +88,4 @@ theorem assembled (rot : Match P F B.r U.r α (α^2)) (t : Match P F B.t U.t β 
     have g := (h.rot.ad h.c).ad l
     exact h.test (g.ck l) (Lift.neg _) (h.tests 25) (by linarith only [hr,hs])
 
-#print axioms assembled
 end MIPStar.Connes.Phase3Obstruction.Ray

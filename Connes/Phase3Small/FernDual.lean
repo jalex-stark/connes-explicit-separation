@@ -75,7 +75,5 @@ theorem comm_bound (s : IsStarProjection S) (v : IsStarProjection B)
   exact add_le_add (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) y 2)
     (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) x 2)
 
-#print axioms corner
-#print axioms comm_bound
 end
 end MIPStar.Connes.Phase3Small.Fern

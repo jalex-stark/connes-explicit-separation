@@ -130,9 +130,5 @@ theorem Counts.valid {c : Cut} (s : Counts N law) (lo : 0.49 ≤ law 0)
   have m : 0 < (N:ℝ)-c.j := sub_pos.mpr (by exact_mod_cast ok.index)
   exact ⟨ok.index,ok.slope,ok.weight,t.affine ok.pays (lo.trans x) y (s.dec ok.index) m.le⟩
 
-#print axioms Trial.linear
-#print axioms Trial.affine
-#print axioms Counts.interval
-#print axioms Counts.valid
 end
 end MIPStar.Connes.Dinur.Transfer

@@ -1358,6 +1358,5 @@ theorem bounds {d k : ℕ} {η : ℝ} {Z : Rect d k}
   derive X (weightedBook m he) (-1) (Bound Z η) (fun _ _ => Iff.rfl)
     (fun _ _ => Iff.rfl) h
 
-#print axioms bounds
 end
 end MIPStar.Connes.Phase3Gap.RushPeriod

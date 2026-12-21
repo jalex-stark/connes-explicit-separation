@@ -88,7 +88,4 @@ theorem block_probability (a : A) (b : B) (x : ι × κ → ℂ) :
   rw [mul_pow, hs, mul_one, pow_two, Matrix.mul_assoc]
 
 end Cell
-#print axioms Cell.cross_small
-#print axioms Cell.cross_star
-#print axioms Cell.block_probability
 end MIPStar.Connes.Dinur.BridgeWalsh

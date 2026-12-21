@@ -107,6 +107,4 @@ def Ready : Prop :=
   (∀ z, Sprig.Tested (w:=w) τ r s u c (d.job z)) ∧
   ∀ x, Edges (w:=w) τ r s u c d Z L x
 
-instance : Decidable (Ready (w:=w) τ r s u c d Z L) := by unfold Ready; infer_instance
-
 end MIPStar.Connes.Phase3Small.Stem

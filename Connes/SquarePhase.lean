@@ -62,8 +62,5 @@ theorem prepend (h : Slide T a x z f) (m : Slide T b y z g) (t : Step ε T T y v
 
 end Slide
 
-#print axioms Slide.append
-#print axioms Slide.prepend
-
 end
 end MIPStar.Connes.Square

@@ -82,8 +82,5 @@ theorem rotate25 (s : Attempt page T ε) (safe : Twig.Safe s)
     (ε:=ε) (anti_path s) t e z
   exact u.mono (by linarith)
 
-#print axioms rotate25
-#print axioms swap_pair
-#print axioms rotate
 end
 end MIPStar.Connes.Phase3Small.Sail

@@ -157,9 +157,5 @@ theorem to_bob (j : J) (b : I) :
   rw [R_mul]
   exact (p.trans q).mono (by linarith)
 
-#print axioms factor_small
-#print axioms to_alice
-#print axioms to_bob
-
 end
 end MIPStar.Connes.Phase3Small.Gauge

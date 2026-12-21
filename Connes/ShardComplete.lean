@@ -38,7 +38,4 @@ theorem result (h : (game w s c l t).coValue = 1)
     obtain ⟨x,y,_⟩ := Binary.necessary D hd f
     exact ⟨x,y⟩
 
-#print axioms co
-#print axioms finite
-#print axioms result
 end MIPStar.Connes.Shard

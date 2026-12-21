@@ -51,5 +51,4 @@ theorem central (x y : UnitaryMatrix d) (X : CMatrix d) :
   have t := shape (ck x y)⁻¹ x⁻¹ y⁻¹ X (by unfold ck; group)
   rwa [disp_inv,disp_inv,disp_inv] at t
 
-#print axioms central
 end MIPStar.Connes.Phase3Obstruction.Prism

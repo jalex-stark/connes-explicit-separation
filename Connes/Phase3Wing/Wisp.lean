@@ -85,6 +85,5 @@ theorem rows (m : ∀ i, Moves Z η (RushWing.fee i) (X i) (Y i)) (p : 0 ≤ η)
     have a := (show ∀ j, j ≠ 3 → two j^2 + two j^2 + two j^2 ≤ three j^2 by decide +kernel) i h
     exact threeStep (a:=two i) (b:=two i) (c:=two i) p a u u u
 
-#print axioms rows
 end
 end MIPStar.Connes.Phase3Wing.Wisp

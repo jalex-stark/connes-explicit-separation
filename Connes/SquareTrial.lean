@@ -70,8 +70,6 @@ theorem pair (h : c.Edge x y i j f) :
   simp only [Board.check,a,t,hf]
   simp [w]
 
-#print axioms pair
-
 end Trial
 end
 end MIPStar.Connes.Square

@@ -77,7 +77,6 @@ theorem route (x j : J) (a b : I) (h : sign a j = colsign b j x) :
   refine ⟨f,?_⟩
   exact ((p.trans q).trans (times w factor)).mono (by nlinarith only [g.pos,factor_norm])
 
-#print axioms route
 end Moves
 end
 end MIPStar.Connes.Wide

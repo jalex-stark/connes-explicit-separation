@@ -44,23 +44,5 @@ theorem variance (hd : ∀ i, 0 ≤ D i) (hu : ∑ i, D i ≤ 1) (hs : 0 < s)
   gcongr
   exact (Finset.sum_le_sum fun i _ => cap_energy V (CFC.sqrt_nonneg (D i)) _).trans he
 
-omit [NeZero d] in
-theorem missing_energy (hd : ∀ i, 0 ≤ D i) (hs : 0 < s)
-    (hv : ∑ i, c.variance (cap (CFC.sqrt (D i)) (s/2)) ≤ γ*w/16)
-    (hw : 0 < w) (ht : t ≤ 1-w)
-    (hp : ∀ i, P i = matrixSpectralCut (c.symm (matrixSpectralCut (D i) (s^2))) t) :
-    ∑ i, hsNorm ((1-P i)*cap (CFC.sqrt (D i)) s)^2 ≤ γ/8 := by
-  apply le_of_mul_le_mul_left _ hw
-  rw [Finset.mul_sum]
-  refine le_trans (b := ∑ i, 2 * c.variance (cap (CFC.sqrt (D i)) (s/2))) ?_ ?_
-  · apply Finset.sum_le_sum
-    intro i _
-    have h := c.cap_loss (cap_pos (CFC.sqrt (D i)) (s/2)) (s/2) ht
-    rw [cap_cut (CFC.sqrt_nonneg (D i)) hs, cap_cap (CFC.sqrt_nonneg (D i)) hs.le,
-      root_cut (hd i) hs.le,←hp i] at h
-    exact h
-  rw [← Finset.mul_sum]
-  linarith only [hv]
-
 end
 end MIPStar.Connes.RootCover

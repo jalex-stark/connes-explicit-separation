@@ -72,7 +72,5 @@ theorem alert (s : Attempt page T ε) :
   norm_num at h
   exact h
 
-#print axioms paired
-#print axioms alert
 end
 end MIPStar.Connes.Phase3Small.Twig

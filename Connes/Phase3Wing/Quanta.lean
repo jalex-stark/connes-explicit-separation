@@ -148,7 +148,5 @@ theorem vanish (h : Scope schema f n g Z)
   subst u
   exact Quanta.collapse g ((h.raw i).tests _ c) (h.raw j).key (h.opposed y i j m t) d
 
-#print axioms anti
-#print axioms vanish
 end
 end MIPStar.Connes.Phase3Wing.Quanta

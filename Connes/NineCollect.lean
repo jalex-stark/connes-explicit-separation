@@ -46,6 +46,5 @@ theorem regroup (G : Game X Y (Fin n) (Fin m)) (hw : G.total ≠ 0)
     exact h x y u v (by rwa [d,q])
   exact le_antisymm G.coValue_le_one (e.ge.trans (G.le_coValue _))
 
-#print axioms regroup
 end
 end MIPStar.Connes.Nine

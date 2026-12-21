@@ -55,6 +55,5 @@ theorem lineY (y : UnitaryMatrix d) (X : CMatrix d) (j : F) :
       module,hs_scale,abs_of_pos (by norm_num : (0:ℝ)<1/2)]
   exact mul_le_mul_of_nonneg_left h (by norm_num)
 
-#print axioms lineY
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn

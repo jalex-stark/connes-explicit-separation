@@ -34,11 +34,7 @@ namespace Data
 variable (d : Data m I)
 
 abbrev E := d.t.E
-abbrev F := d.s.L
-abbrev one := d.s.one
-abbrev trace := d.s.trace
 abbrev projection := d.t.projection
-abbrev nonzero := d.t.nonzero
 abbrev block (i : d.S) := d.E i.val
 abbrev rad (i : d.S) := d.radii i.val
 abbrev high (i j : d.S) := High d.t i.val j.val

@@ -119,6 +119,4 @@ theorem Rows.walks (h : Rows Eq X j) (i : Fin 41) :
   · change 1 * (X 18) * (X 16) * (X 18)⁻¹ * (X 16)⁻¹ = j
     rw [one_mul, ← formula, h.bad]
 
-#print axioms Rows.walks
-
 end MIPStar.Connes.Crown

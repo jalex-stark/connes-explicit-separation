@@ -52,5 +52,4 @@ theorem split (hn : n = 5600) (g : Bound U (tiny (s+2))) (hl : s+2 ≤ 76)
   rw [w,show X-heat U 3320 W = (X-W)+(W-heat U 3320 W) by abel,Form.add]
   linarith only [u,v,Heat.cs U 2280 X D,Heat.cs U 3320 W D,sq_nonneg (tiny s)]
 
-#print axioms split
 end MIPStar.Connes.Phase3Obstruction.Flint

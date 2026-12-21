@@ -67,7 +67,4 @@ def Certificate (A B : Type) [Fintype A] [Fintype B] (α : X → ℝ) (β : Y �
     (p : ℝ) (m : X → Y → A → B → ℝ), Nonempty (Transfer U V p α β m) ∧
       s ≤ p ∧ p ≤ 1 ∧ ∀ x y, mass (m x y) (bad x y) ≤ d x y * (1-p)
 
-#print axioms Transfer.unit_norm
-#print axioms Transfer.unit_eval
-
 end MIPStar.Connes.Dinur.BridgeJoin

@@ -34,5 +34,4 @@ theorem nonempty_card [Fintype K] [Fintype Y] [Fintype W] (h : Fintype.card W â‰
   exact (pow_le_pow_iff_rightâ‚€ Fintype.one_lt_card).mp h
 
 end Onto
-#print axioms Onto.nonempty_card
 end MIPStar.Connes.Dinur.BridgeFourier

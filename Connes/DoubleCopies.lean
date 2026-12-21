@@ -45,6 +45,5 @@ theorem transfer (g : s.Valid c)
     obtain ⟨rfl,w⟩ := e
     exact Sync.diag_corr T (Sync.copies c z v hj hc) (X x) w
 
-#print axioms transfer
 end
 end MIPStar.Connes.Double

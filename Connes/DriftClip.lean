@@ -131,9 +131,5 @@ theorem centre (m x : I → ℝ) (hm : ∀ i, 0 ≤ m i) :
     (show (0 : ℝ) ∈ Set.Icc (f b) (f (-b)) from ⟨hpos, hneg⟩)
   exact ⟨c,hc⟩
 
-#print axioms downhill
-#print axioms uphill
-#print axioms centre
-
 end
 end MIPStar.ConnesDrift

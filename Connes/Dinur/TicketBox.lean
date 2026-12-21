@@ -66,7 +66,5 @@ theorem release_zero (t : T) (y : Fin 45) (h : col t = table.color y)
     · rw [he] at bad
       simp [hy] at bad
 
-#print axioms disagree
-#print axioms release_zero
 end
 end MIPStar.Connes.Dinur.Ticket

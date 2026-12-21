@@ -70,6 +70,5 @@ theorem row_cost (g : s.Valid c) (cert : ready s c z) (check : safe s c code z) 
     simp only [Phase3Weft.loss,yes,if_true,sum_const_zero]
     exact sq_nonneg _
 
-#print axioms row_cost
 end
 end MIPStar.Connes.Phase3Gap.Blend

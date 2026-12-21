@@ -37,6 +37,4 @@ theorem together (ha : Effect A) (hb : Effect B) (hc : Effect C)
   rw [ContinuousLinearMap.sub_apply (1 : H →L[ℂ] H) C,ContinuousLinearMap.one_apply,
     map_sub A,map_sub B,map_sub B,map_sub (1-B),beq,h,zero_sub,norm_neg]
 
-#print axioms orthogonal
-#print axioms together
 end MIPStar.Connes.PinSide

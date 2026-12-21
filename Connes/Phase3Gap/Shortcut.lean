@@ -58,6 +58,5 @@ theorem eight (a : j ≠ r) (b : r ≠ m) (c : j ≠ m) :
     show g.u 0 j*g.u 0 r=g.u 0 m from row _ a b c] at e
   exact e.mono (by linarith)
 
-#print axioms eight
 end
 end MIPStar.Connes.Phase3Gap.Shortcut

@@ -106,6 +106,5 @@ theorem claims (p : 0 ≤ η) (m : ∀ i, Moves Z η (three i) (X i) (Y i))
   · exact (z1.trans z0.symm).weaken (by decide) p
   · exact ((comm g l mg ml).trans (compact h.c32)).weaken (by decide) p
 
-#print axioms claims
 end
 end MIPStar.Connes.Phase3Gap.Crux

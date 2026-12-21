@@ -48,6 +48,5 @@ theorem bob (j : J) (b : I) :
   rw [R_mul]
   exact (p.trans q).mono (by linarith)
 
-#print axioms bob
 end
 end MIPStar.Connes.Phase3Small.Turn

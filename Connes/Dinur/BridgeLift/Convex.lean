@@ -72,7 +72,4 @@ theorem finite_integral (f : ℝ → κ → ℝ) (hc : ContinuousOn f (Icc 0 1))
   rw [intervalIntegral.integral_of_le zero_le_one]
   simpa only [Function.comp_apply, hz', Finset.sum_apply, Pi.smul_apply, smul_eq_mul] using he
 
-#print axioms compact_hull
-#print axioms finite_integral
-
 end MIPStar.Connes.Dinur.BridgeLift

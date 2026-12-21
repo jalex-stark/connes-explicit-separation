@@ -1,6 +1,26 @@
 import Connes.Phase3Wing.NestPerfect
-import Connes.Phase3Wing.NestSound
-import Connes.Phase3Wing.Deferred
+import Connes.Phase3Wing.NestGame
+import Connes.Phase3Wing.Block
+import Connes.Phase3Gap.Fare
+import Connes.Phase3Gap.PricesL2
+import Connes.Twine.FrameEdges
+import Connes.FocusWitness
+import Connes.Twine.Vector
+import Connes.Phase3Gap.Sheet
+import Connes.Phase3Wing.Layer
+import Connes.Phase3Gap.Six
+import Connes.SaberSeal
+import Connes.Braid.FrameCycles
+import Connes.Twine.FrameCycles
+import Connes.Phase3Gap.PanelChord
+import Connes.Phase3Gap.PanelWalk
+import Connes.Phase3Gap.NewForce
+import Connes.Phase3Wing.EarlyPass
+import Connes.Twine.Rate
+import Connes.Taper.Combine
+import Connes.BlockWing.SpanData
+import Connes.Phase3Wing.Scores
+import Connes.Phase3Wing.Guide
 
 /-! The nested separation at arbitrary obstruction radius. -/
 namespace MIPStar.Connes.Phase3Wing.Nest
@@ -20,16 +40,4 @@ structure Result (g : CGame) (p : ℕ) : Prop where
   finite : g.qValue ≤ 1 - tiny p
   strict : g.qValue < 1
 
-theorem close (ha : 6 ≤ a) (fb : Refutes scheme a) : Result game ((a+19)*2+4) := by
-  have q := bound ha fb
-  refine ⟨?_,rfl,rfl,rfl,rfl,weights,co,q,q.trans_lt (sub_lt_self _ (tiny_pos _))⟩
-  by_contra bad
-  exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans co)
-
-theorem at_threshold (h : ¬ Witness (tiny r)) : Result game (2*r+204) := by
-  rw [show 2*r+204 = (r+81+19)*2+4 by omega]
-  exact close (by omega) (Deferred.obstruction h)
-
-#print axioms close
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Wing.Nest

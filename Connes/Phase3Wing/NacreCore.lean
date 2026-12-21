@@ -64,6 +64,5 @@ theorem transfer (g : Registers T (standin Q find 0 0) δ)
   have ok (i : Fin 60) (t : (find i).stage ≤ 0) : standin Q find 0 0 i = Q i := if_pos t
   simpa only [Clip.read,ok 0 (by decide),ok 37 (by decide)] using observed
 
-#print axioms transfer
 end
 end MIPStar.Connes.Phase3Wing.Nacre

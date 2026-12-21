@@ -141,9 +141,5 @@ theorem pulse_at {f g : Phase → U d} (p : 0 ≤ η)
   rw [turn_mul,turn_mul,add_zero,turn_sub]
   exact turn_le 0 p h
 
-#print axioms pulse_step
-#print axioms pulse_at
-#print axioms state_ge
-
 end
 end MIPStar.Connes.Narrow

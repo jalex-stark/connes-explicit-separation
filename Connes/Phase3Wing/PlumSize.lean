@@ -82,7 +82,4 @@ theorem unit_weights : ∀ v ∈ smaller.weights, v.2.2 = 1 := by
   obtain ⟨x,_,rfl⟩ := List.mem_map.mp h
   rfl
 
-#print axioms rect_mass
-#print axioms exact_size
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Wing.Plum

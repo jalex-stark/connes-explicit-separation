@@ -70,7 +70,5 @@ theorem round (r : ℕ) {P : CMatrix m} (hp : IsStarProjection P)
     rw [abs_le]
     constructor <;> linarith only [hu,hd,hb]
 
-#print axioms round
-
 end
 end MIPStar.Connes.Move

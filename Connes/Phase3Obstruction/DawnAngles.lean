@@ -80,8 +80,5 @@ theorem flat (hp : 0 ≤ X) (hu : X ≤ 1) :
   linarith only [t,(metric d).pos (loss x X),(metric d).pos (loss y X),
     gridPos (flatPrefix x) x y hp,show 0 ≤ price (y^19) 1 X from probe_pos (y^19,1) hp]
 
-#print axioms fixed
-#print axioms mixed
-#print axioms flat
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn

@@ -35,7 +35,6 @@ theorem pass (h : WeightedNear D (1270 * θ) (c * u) (u * c))
     rw [Nat.cast_succ]
     linarith only [hd]
 
-
 variable (p : Section D θ x y)
 include p
 
@@ -98,6 +97,5 @@ theorem central_power : WeightedNear D (288000 * θ) ((ck x y) ^ 19) 1 := by
   norm_num only [Nat.cast_ofNat] at hd ⊢
   linarith only [hd, p.dx, p.pos]
 
-#print axioms central_power
 end Section
 end MIPStar.Connes.Accel

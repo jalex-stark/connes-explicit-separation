@@ -12,6 +12,4 @@ theorem denial : Heat.Denial 115 := by
 
 theorem no : ¬ Witness (tiny 206) := exclude (by decide) (by decide) denial
 
-#print axioms denial
-#print axioms no
 end MIPStar.Connes.Hinge.Flux

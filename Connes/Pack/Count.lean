@@ -80,5 +80,4 @@ theorem sheet_length : (sheet s).pairs.length = (edges (row s)).length := by
   rintro ⟨x,y⟩
   exact (sheet_mem s x y).trans (edges_mem _ _ _).symm
 
-#print axioms sheet_length
 end MIPStar.Connes.Pack

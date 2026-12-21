@@ -64,6 +64,5 @@ theorem checks_of_scan (hp : 0 ≤ X) (h : scan B n k X ≤ q^2) : Checks B n k 
     ((single_le_sum (f:=fun v => ∑ a, f v a)
       (fun _ _ => sum_nonneg fun a _ => one_pos _ _ _ a hp) (mem_univ u)).trans h)
 
-#print axioms checks_of_scan
 end
 end MIPStar.Connes.Hinge

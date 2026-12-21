@@ -35,24 +35,6 @@ theorem join (a : Match P F x y α k) (b : Match P F z w β j)
   have l := (b.compare a.inv e p m c).left y
   rwa [mul_inv_cancel] at l
 
-theorem power (a : Match P F x y r (r^2))
-    (u : WeightedNear P (r/100*hsNorm P) (x^19) 1) : Near (12*r) (y^19) 1 := by
-  have p := a.pos
-  rw [show (19:ℕ) = 10+9 by decide,pow_add] at u ⊢
-  apply (a.pow 10).join (a.pow 9) (by positivity) (by positivity) u
-  push_cast
-  linarith only [sq_nonneg r]
-
-theorem central (a : Match P F x y α k) (b : Match P F z w β j)
-    (hr : 0 ≤ r) (h : α+β ≤ 11*r) (hs : k+j ≤ 11*r^2)
-    (u : WeightedNear P (r/100*hsNorm P) (ConnesSeven.ck x z) 1) : Near (12*r) (ConnesSeven.ck y w) 1 := by
-  have v := pow_le_pow_left₀ (add_nonneg a.pos b.pos) h 2
-  apply (a.mul b).join (b.mul a).inv (by positivity) (by positivity) u
-  rw [show β+α = α+β by ring]
-  linarith only [v,hs,mul_le_mul_of_nonneg_right h hr,sq_nonneg r]
-
 end Match
 
-#print axioms Match.power
-#print axioms Match.central
 end MIPStar.Connes.Phase3Obstruction.Lens

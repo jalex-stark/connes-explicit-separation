@@ -1,4 +1,6 @@
-import Connes.Phase3Gap.TightForces
+import Connes.Phase3Gap.TightTurn
+import Connes.SaberSeal
+import Connes.Weft.Equal
 import Connes.FocusAttempt
 
 /-! Square the commutator estimate before rounding the constants.
@@ -88,8 +90,5 @@ theorem separate (P R : Obs d) (i j : J) (p q : Bool) (T : Rect d k) (V : M k) :
     (same_right R j q (part P i true) (T*V))
   simpa only [delta,Matrix.mul_assoc] using u
 
-#print axioms weighted
-#print axioms turn_sq
-#print axioms separate
 end
 end MIPStar.Connes.Phase3Weft

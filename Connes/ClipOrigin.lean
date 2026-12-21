@@ -1,5 +1,6 @@
 import Connes.ClipQuery
-import Connes.WirePerfect
+import Connes.WireShadow
+import Connes.WireGame
 
 /-! CLIP §4. The positive certificate associates each question
 with a grouping of one of the original four-outcome measurements. -/
@@ -55,7 +56,5 @@ theorem by_box {c : Board n m} {o : Origin n m w} {x : Fin n} {y : Fin m} {j : J
   simp only [consistent,g,Bool.and_eq_true,beq_iff_eq] at e
   have v := List.all_eq_true.mp (List.all_eq_true.mp e.2 a (by simp)) r (by simp)
   exact ⟨e.1,by simpa only [h,Bool.or_false,Bool.not_eq_true'] using v⟩
-
-#print axioms occurrence
 
 end MIPStar.Connes.Clip

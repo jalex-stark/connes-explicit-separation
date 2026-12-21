@@ -51,6 +51,5 @@ theorem aligned (g : Registers T Q δ) (q : Pin w) (h : Port T (Clip.read Q q) F
     rw [add_sub_cancel_right] at j
     exact j.mono (by linarith)
 
-#print axioms aligned
 end
 end MIPStar.Connes.BlockWing

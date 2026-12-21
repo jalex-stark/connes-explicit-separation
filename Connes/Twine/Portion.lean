@@ -77,8 +77,6 @@ theorem branch (h : Tick F p i x l)
   rw [rate]
   exact (from_two e.2.1 u hz).mono (by linarith only [nd])
 
-#print axioms branch
-
 end
 end
 end MIPStar.Connes.Twine

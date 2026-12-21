@@ -37,16 +37,10 @@ theorem shift_step (i j : I) :
   rw [R,← Matrix.mul_assoc _ T] at a
   exact ((g.shift_corner i j).trans a).mono (by linarith only [g.pos])
 
-#print axioms shift_step
-
 end Sharp
 
 namespace Sharp
 variable (g : Sharp T ε)
-
-theorem from_zero (i : I) :
-    Step (32*ε) (g.atC 0) (g.atC i) (g.F i) (g.B i) := by
-  simpa only [plus_zero] using g.shift_step i 0
 
 theorem to_zero (i : I) :
     Step (32*ε) (g.atC i) (g.atC 0) (g.F i) (g.B i) := by
@@ -76,11 +70,6 @@ theorem selector (i j : I) :
     rw [chosen,chosenB,beq_iff_eq.mp u])
   exact t.mono (by linarith only [g.pos])
 
-theorem W_keep (i j : I) : Close ε (g.atC i) (g.atC i * g.W i j) := by
-  have a := (g.selector i j).lproj ((g.p 0).Eproj i)
-  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,Obs.E, Obs.pick, Obs.at_left,chosen_yes] at a
-  simpa only [bit,if_true,one_smul] using a
-
 theorem W_drop (h : i ≠ j) : Close ε 0 (g.atC j * g.W i j) := by
   have a := (g.selector i j).lproj ((g.p 0).Eproj j)
   rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,Obs.E, Obs.pick, Obs.at_left,chosen_no i j h] at a
@@ -101,8 +90,6 @@ theorem W_pair (h : i ≠ j) :
     Obs.at_left,Obs.at_left,chosen_yes,chosen_no i j h,Matrix.add_mul] at a
   simpa only [bit,if_true,Bool.false_eq_true,if_false,one_smul,zero_smul,add_zero,
     Matrix.add_mul,Matrix.zero_mul] using a
-
-#print axioms W_pair
 
 end Sharp
 

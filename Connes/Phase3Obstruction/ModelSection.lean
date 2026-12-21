@@ -1,4 +1,6 @@
-import Connes.Phase3Obstruction.ReserveShade
+import Connes.Phase3Obstruction.SharpFees
+import Connes.Phase3Obstruction.CreditInputs
+import Connes.Phase3Obstruction.CreditReserve
 
 /-! Adapt Accel.Section and Accel.Powers to just (a,b) or (b,a).
 Here both generator displacements are at most 3ε, and their
@@ -92,7 +94,5 @@ theorem shift_y (i j k : F) :
   apply (e.trans t).mono
   linarith only [mul_le_mul_of_nonneg_right (Residue.val_bound k) p.pos, p.dc_digit k, p.pos]
 
-#print axioms shuffle
-#print axioms shift_y
 end Section
 end MIPStar.Connes.Phase3Obstruction.Model

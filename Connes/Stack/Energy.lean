@@ -64,7 +64,4 @@ theorem pieces_energy (r : ℕ) (U : Fin h → UnitaryMatrix d) (v : Fin h → U
   rw [sum_comm]
   simp_rw [norm_partition r E hE hs]
 
-#print axioms energy_inv
-#print axioms pieces_energy
-
 end MIPStar.Connes.Stack

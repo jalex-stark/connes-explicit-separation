@@ -45,7 +45,6 @@ def gauge (h : energy s.rates ≤ 4*δ^2) : Gauge s.square (7/2*δ) δ (21/4*δ)
     exact s.sync 0 j b
   fix j := by linarith only [col_cost s.pos h j,row_cost s.pos h]
 
-#print axioms gauge
 end Packet
 
 namespace Account
@@ -102,8 +101,6 @@ theorem capture (hd : 0 ≤ δ) (hc : corr.IsProb) (hs : 9*(1 - (played w c f g)
   intro a b hv
   exact of_decide_eq_true (Bool.and_eq_true _ _ |>.mp hv).1
 
-#print axioms whole
-#print axioms capture
 end Account
 end
 end MIPStar.Connes.Phase3Small

@@ -49,5 +49,4 @@ theorem gap (U : Fin 6 → UnitaryMatrix d) {δ : ℝ}
     (mul_nonneg he (Real.sqrt_nonneg (matrixCoordinateEnergy U X)))
   linarith only [ht, hy, ha, hb]
 
-#print axioms gap
 end MIPStar.Connes.Phase3Obstruction.Ray

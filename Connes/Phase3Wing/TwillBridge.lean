@@ -68,7 +68,5 @@ theorem bridged
   calibrated s t v u h (flat _ u.pos) ht (by linarith only [he])
     (by linarith only [flat_price u.pos,bound])
 
-#print axioms calibrated
-#print axioms bridged
 end
 end MIPStar.Connes.Phase3Wing.Twill

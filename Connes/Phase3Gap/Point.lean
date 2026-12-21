@@ -165,6 +165,5 @@ theorem input (f : Terms B (fun j => WeightedNear D ((j:ℝ)*ε)))
     k_bad⟩,
     a,r,t,y,k_order,k_cycle,k_ra,k_rb,k_cd,k_za,k_na,k_nb,k_tp,k_up,k_qp⟩
 
-#print axioms input
 end
 end MIPStar.Connes.Phase3Gap.Point

@@ -60,9 +60,5 @@ theorem normalize : Statement := by
   exact ⟨b,hb,hbn,hq.trans ((numeric hr he hg).trans
     ((sq_le_sq₀ (by positivity) (by positivity)).mpr (by linarith)))⟩
 
-#print axioms normalize_sqrt
-#print axioms normalize
-#print axioms correct
-
 end
 end MIPStar.Connes.Block

@@ -29,24 +29,15 @@ theorem split_label : ∀ j p i, split j (label j p i) = p := by decide
 theorem label_inj : ∀ j p i q k, label j p i = label j q k → p = q ∧ i = k := by decide
 theorem label_onto : ∀ j a, ∃ p i, label j p i = a := by decide
 theorem box_onto : ∀ c b, ∃ p i, box c p i = b := by decide
-theorem side_box : ∀ c p i, side c (box c p i) = p := by decide
 theorem box_inj : ∀ c p i q k, box c p i = box c q k → p = q ∧ i = k := by decide
-theorem slot_inj : ∀ i k, slot i = slot k → i = k := by decide
-theorem other : ∀ p, opp (opp p) = p := by decide
 theorem diff : ∀ p, opp p ≠ p := by decide
 
 /-- The single ternary output obtained after querying the chosen fibre. -/
 def answer (j : J) (p : K) (a : I) : J :=
   if a = label j p 0 then 0 else if a = label j p 1 then 1 else 2
 
-theorem answer_slot : ∀ j p a i, answer j p a = slot i ↔ label j p i = a := by decide
-theorem answer_null : ∀ j p a, answer j p a = 2 ↔ split j a ≠ p := by decide
-
 def shade (c : Option J) (p : K) (b : I) : J :=
   if b = box c p 0 then 0 else if b = box c p 1 then 1 else 2
-
-theorem shade_slot : ∀ c p b i, shade c p b = slot i ↔ box c p i = b := by decide
-theorem shade_null : ∀ c p b, shade c p b = 2 ↔ side c b ≠ p := by decide
 
 variable {n m : ℕ}
 
@@ -63,11 +54,5 @@ def mainQ (x : Fin n) (p : K) : A n m := (.inl x,p)
 def checkQ (y : Fin m) (p : K) : A n m := (.inr y,p)
 def individual (y : Fin m) (b : I) : B m := .inl (y,b)
 def selector (j : J) : B m := .inr j
-
-#print axioms box_onto
-#print axioms answer_slot
-#print axioms shade_null
-#print axioms idxA
-#print axioms idxB
 
 end MIPStar.Connes.Trit

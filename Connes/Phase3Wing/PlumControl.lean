@@ -62,6 +62,5 @@ theorem control {A B : Obs d} (g : Registers T Q δ)
   have observed := mirror_pair (i:=(0,0)) (j:=(37,0)) (g:=g) b
   exact observed
 
-#print axioms control
 end
 end MIPStar.Connes.Phase3Wing.Plum

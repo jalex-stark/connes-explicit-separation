@@ -47,6 +47,5 @@ theorem alice (x : J) (a : I) (hx : x ≠ 0) :
   · rw [← k] at t ⊢
     exact Walsh.ready g x a (j:=2) (m:=0) (n:=1) (by decide) t
 
-#print axioms alice
 end
 end MIPStar.Connes.Phase3Wing.Lantern

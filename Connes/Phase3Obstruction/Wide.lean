@@ -67,6 +67,4 @@ theorem wideIntegral (hx : Matrix.IsHermitian X) (hp : IsStarProjection P)
   rw [mismatch_sum (matrixEigenbasisTuple hx U) (fun i => mismatch (hx.eigenvalues i) (b i)),hq] at l
   exact l
 
-#print axioms wideIntegral
-#print axioms wideDistance
 end MIPStar.Connes.Phase3Obstruction

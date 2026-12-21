@@ -32,11 +32,6 @@ uniform w. With unif as last argument this is the full cube mean. -/
 def cubeMean (C : Grid L U V A B) (H : Twist U) (x : ι × κ → ℂ) (p : U → ℝ) : ℝ :=
   ∑ w, unif w * (∑ u, p u * (S.endpoint x (C.cube H u w))^2)
 
-theorem cubeMean_nn (C : Grid L U V A B) (H : Twist U) (x : ι × κ → ℂ) :
-    0 ≤ S.cubeMean C H x unif :=
-  sum_nonneg fun w _ => mul_nonneg (unif_nn w)
-    (sum_nonneg fun u _ => mul_nonneg (unif_nn u) (sq_nonneg _))
-
 variable [Fintype J] [Nonempty J] {D : Source J U}
 
 /-- Compare the two distributions using the joint spectral measurement of
@@ -90,6 +85,4 @@ theorem uniform_paths (hd : D.Good d) (pass : Agrees (G.sample C) T)
     exact pow_le_pow_left₀ (rms_nonneg _ _) h.2 2
 
 end Geometry
-#print axioms Board.extension
-#print axioms Geometry.uniform_paths
 end MIPStar.Connes.Dinur.BridgePath

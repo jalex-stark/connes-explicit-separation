@@ -133,8 +133,5 @@ theorem score_tail {N T f : ℕ} {c : ι → Row}
     score N c T ≤ score N c f :=
   sum_le_sum fun i _ => Row.tail (hr i) hf
 
-#print axioms price
-#print axioms dual
-#print axioms score_tail
 end
 end MIPStar.Connes.Dinur.Inspect

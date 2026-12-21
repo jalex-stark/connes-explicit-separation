@@ -119,6 +119,4 @@ def Ready : Prop :=
   (∀ y, d.inverted y = true → (d.invert y).column = y ∧ Bloom.Tested (w:=w) τ r s u c (d.invert y)) ∧
   ∀ x, Edges (w:=w) τ r s u c d Z L x
 
-instance : Decidable (Ready (w:=w) τ r s u c d Z L) := by unfold Ready; infer_instance
-
 end MIPStar.Connes.Phase3Small.Canopy

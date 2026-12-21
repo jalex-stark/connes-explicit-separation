@@ -11,7 +11,6 @@ set_option maxRecDepth 12000
 noncomputable section
 variable {d n k i : ℕ} [NeZero d] {X D : CMatrix d} {B : Base d} {ε L θ : ℝ}
 
-
 theorem plainInvoice (u : Raw B D ε)
     (h : ∀ j : Track n, Tuned D (track B j X) L)
     (g : ∀ j t, Tuned D (probeAt B n 0 j t X) L) :
@@ -89,6 +88,5 @@ theorem netRate (u : Raw B D (2*θ)) (hd : IsSelfAdjoint D) (hi : i ≤ k) (n : 
   unfold netNode shearRate rateLamp rateTip
   ring
 
-#print axioms netRate
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

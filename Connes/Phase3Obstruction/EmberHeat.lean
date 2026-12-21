@@ -15,7 +15,6 @@ set_option maxRecDepth 12000
 
 variable {d n s r : ℕ} [NeZero d] {B : Six d} {δ : ℝ}
 
-
 open Flint (Shift contract unitChain traceChain relax)
 theorem sweep (g : Control B (9/2*δ) (r+11))
     (v₁ : Shift B.shears (3/5*tiny (r+11))) (u₁ : Bound B.powers ((5/16*tiny (r+11)))) (gv : Regular B δ) (hd₁ : 640*δ ≤ (5/16*tiny (r+11))) (hn : n = 5600) (hr : r ≤ 63)
@@ -95,5 +94,4 @@ theorem twinBoth (g : Control B (9/2*δ) (r+11)) (v₁ : Shift B.shears (3/5*tin
   have e := earlyFive hr g u₁ rfl
   exact ⟨e,paired g v₁ u₁ gv hd₁ rfl hr,relax e⟩
 
-#print axioms twinBoth
 end MIPStar.Connes.Phase3Obstruction.Ember

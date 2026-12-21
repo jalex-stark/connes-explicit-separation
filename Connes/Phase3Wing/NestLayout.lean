@@ -146,9 +146,4 @@ theorem layout : ∀ z ∈ (Pack.sheet scheme).pairs, live (x z.1) (y z.2) := by
 
 theorem fits_left : fits left 55 := by decide +kernel
 
-#print axioms fits_left
-#print axioms first
-#print axioms last
-#print axioms paths
-#print axioms layout
 end MIPStar.Connes.Phase3Wing.Nest

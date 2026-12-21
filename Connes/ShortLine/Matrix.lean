@@ -29,13 +29,6 @@ structure Sweep (t : Frame m I) where
 
 variable {t : Frame m I} (s : Sweep t) {i j : I} {a r : ℝ} {W : CMatrix m}
 
-theorem Sweep.invariant (i j : I) :
-    ∀ X ∈ matrixRectangleSubmodule (t.E i) (t.E j),
-      s.L.toLinearMap X ∈ matrixRectangleSubmodule (t.E i) (t.E j) :=
-  matrixBimodule_rectangle_invariant (matrixPartitionScalarAlgebra t.E) s.L.toLinearMap
-    s.module_map _ _ (matrixPartitionScalarAlgebra_projection_mem t.E i)
-    (matrixPartitionScalarAlgebra_projection_mem t.E j)
-
 theorem large (h : High t i j) :
     ¬ ‖matrixRectangleHilbertMap t.F.toLinearMap (t.E i) (t.E j) (t.invariant i j)‖ ≤ 1/2 := by
   intro hn

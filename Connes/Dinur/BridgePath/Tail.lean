@@ -102,6 +102,4 @@ theorem count {hit : Ω → Bool} (h : 4 * (miss hit).card = Fintype.card Ω) (K
       simp only [sets, sum_const, card_powersetCard, card_univ, Fintype.card_fin, smul_eq_mul]
       ring
 
-#print axioms quarter
-#print axioms count
 end MIPStar.Connes.Dinur.BridgePath.Tail

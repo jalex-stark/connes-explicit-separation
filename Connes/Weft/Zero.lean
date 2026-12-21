@@ -50,6 +50,5 @@ theorem no_overlap {j : G} (hc : ∀ g : G, j*g = g*j) (v w : I → G)
     rw [key,← add_smul,r,zero_smul]
   rw [halves _ k,step,step,zero_add]
 
-#print axioms no_overlap
 end
 end MIPStar.Connes.Weft

@@ -56,5 +56,4 @@ theorem conjugation (x y : UnitaryMatrix d) (hp : 0 ≤ X) (hu : X ≤ 1) :
   rw [h]
   exact negativeSum a b (negativeCross x y hp) (sq_le_price x y hp hu)
 
-#print axioms conjugation
 end MIPStar.Connes.Phase3Obstruction.Positive

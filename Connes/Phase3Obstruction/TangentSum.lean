@@ -46,6 +46,5 @@ theorem sumAngles {E : Type*} [AddCommGroup E] [Module ℝ E] (b : Form E) (X : 
   unfold corners at hw ⊢
   linarith only [ht,hs,b.pos (R 0),b.pos (R 1),hv,hw,hp,np 0,np 1,np 2,np 3,np 4]
 
-#print axioms sumAngles
 end
 end MIPStar.Connes.Phase3Obstruction.Tangent

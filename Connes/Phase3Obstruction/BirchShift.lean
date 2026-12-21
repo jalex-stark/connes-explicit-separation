@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.EmberResult
+import Connes.Phase3Obstruction.EmberSix
 import Connes.Phase3Obstruction.Mass65Budget
 
 /-! For measuring the distance moved, lower the shear gap to 1/120.
@@ -55,5 +55,4 @@ theorem shortSquared (hn : n = 5600) (g : Shift U q) (X : CMatrix d)
   rw [Nat.cast_ofNat] at a
   linarith only [a]
 
-#print axioms shortSquared
 end MIPStar.Connes.Phase3Obstruction.Birch

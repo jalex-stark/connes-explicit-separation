@@ -80,9 +80,5 @@ theorem remove_sign (h : Near B A η) (he : 0 ≤ η) {v w : M d}
   have h' : q (x-E A x) ≤ 4 * F.D (v*w)ᴴ := F.err_le hu ha han
   linarith only [h',ht]
 
-#print axioms signed_B
-#print axioms signed_U
-#print axioms remove_sign
-
 end
 end MIPStar.Connes.Block

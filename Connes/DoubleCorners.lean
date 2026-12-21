@@ -55,8 +55,5 @@ theorem separate (p : Meter Letter d) (q : Meter Letter k) (f g : Bits) (a b : I
     Square.Close,sub_zero] at s
   exact s
 
-#print axioms separate
-#print axioms pair
-#print axioms join
 end
 end MIPStar.Connes.Double

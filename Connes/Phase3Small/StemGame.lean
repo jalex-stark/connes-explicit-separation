@@ -49,10 +49,6 @@ def Drives (L : ℕ) : Prop :=
   ∀ y ∈ c.choices (u.moved a.row).old, loss P (u.moved a.row).first (u.moved a.row).last T
     (bob D (Fin.castAdd t y)) (c.check (u.moved a.row).old y) ≤ ((L:ℝ)*δ)^2
 
-theorem high : Drives D 1000000 := by
-  intro a g f P e z y r
-  simpa only [Nat.cast_ofNat] using Mast.special D a g f P e z y r
-
 variable {d} {Z : Fin t → Seed m t}
 theorem cheap (i : Fin t) (e : Ordinary (w:=w) τ r s u c d Z i) :
     let f := (u.moved i).first
@@ -64,8 +60,5 @@ theorem cheap (i : Fin t) (e : Ordinary (w:=w) τ r s u c d Z i) :
   · exact Leaf.comm_price D _ _ _ v
   · exact Fern.comm_price D _ _ v
 
-#print axioms corr
-#print axioms high
-#print axioms cheap
 end
 end MIPStar.Connes.Phase3Small.Stem

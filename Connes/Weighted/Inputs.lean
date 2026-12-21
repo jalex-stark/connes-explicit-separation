@@ -145,6 +145,4 @@ theorem basic : Basic (first X) D (2048*ε) := by
 
 end Decoded
 
-#print axioms Decoded.basic
-
 end MIPStar.Connes.Weighted

@@ -46,6 +46,5 @@ theorem normalize {C : Base k} {J : ℕ} (ht : 0 < size Z) (h : Send B C Z ε)
     rw [j,inv_mul_le_iff₀ ht,Nat.cast_mul]
     convert mul_le_mul_of_nonneg_left g (Nat.cast_nonneg i) using 1 <;> ring
 
-#print axioms normalize
 end
 end MIPStar.Connes.Phase3Gap.Point

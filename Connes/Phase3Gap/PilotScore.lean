@@ -85,34 +85,11 @@ theorem fixed_braid_at (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (h
     Result Braid.Frame.table.game 51 31 165 (2*r+w) :=
   fixed_original_at Braid.Frame.mass Braid.Frame.commuting read hC (by norm_num; exact h)
 
-theorem fixed_saber_at (read : Phase3Wing.Ray.Excludes Saber.table C r) (hC : 0 < C)
-    (h : 4*C^2*158 ≤ 2^w) :
-    Result Saber.table.game 50 29 158 (2*r+w) :=
-  fixed_original_at Saber.mass Saber.commuting read hC (by norm_num; exact h)
-
 theorem fixed_equal_at (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hC : 0 < C)
     (h : 32*C^2*164 ≤ 3*2^w) :
     Result Weft.Equal.board.game 41 41 164 (2*r+w) :=
   fixed_moved_at Weft.Equal.valid equal_count Weft.Equal.perfect read hC (by decide)
     (by norm_num; exact h)
 
-theorem fixed_smallerLeft_at (read : Phase3Wing.Ray.Excludes Saber.table C r) (hC : 0 < C)
-    (h : 32*C^2*157 ≤ 3*2^w) :
-    Result Saber39x40.board.game 39 40 157 (2*r+w) :=
-  fixed_moved_at Saber39x40.valid left_count left_perfect read hC (by decide)
-    (by norm_num; exact h)
-
-theorem fixed_smallerRight_at (read : Phase3Wing.Ray.Excludes Saber.table C r) (hC : 0 < C)
-    (h : 32*C^2*157 ≤ 3*2^w) :
-    Result Saber.Balance.board.game 40 39 157 (2*r+w) :=
-  fixed_moved_at Saber.Balance.valid right_count Saber.Balance.perfect read hC (by decide)
-    (by norm_num; exact h)
-
-#print axioms fixed_fold_at
-#print axioms fixed_braid_at
-#print axioms fixed_saber_at
-#print axioms fixed_equal_at
-#print axioms fixed_smallerLeft_at
-#print axioms fixed_smallerRight_at
 end
 end MIPStar.Connes.Phase3Weft

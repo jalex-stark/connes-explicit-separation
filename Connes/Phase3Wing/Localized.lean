@@ -121,8 +121,5 @@ theorem part_at (h : Micro.Paid F p i x l) (t : Goes F R j x n)
   rw [← still _ x] at hz
   exact (Localized.from_two s e.2.1 t hz).mono (by push_cast; linarith only [g.nonneg])
 
-#print axioms side
-#print axioms gate
-#print axioms part_at
 end
 end MIPStar.Connes.Phase3Wing.Localized

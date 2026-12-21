@@ -62,7 +62,5 @@ theorem Plays.mono {ε : ℝ} (h : Plays T Q P D δ) (e : δ ≤ ε) : Plays T Q
   have f := h.key.mono (show 3*δ ≤ 3*ε by linarith)
   exact ⟨f,fun t g => ⟨f,(h.tests t g).on.trans e,(h.tests t g).off.trans e⟩⟩
 
-#print axioms Plays.bad
-
 end
 end MIPStar.Connes.Clip

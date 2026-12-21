@@ -62,6 +62,5 @@ theorem local_cost (p : Peak ρ) (h : energy ρ ≤ 4*δ^2) (hd : 0 ≤ δ) (u v
   push_cast
   linarith only [t,hd]
 
-#print axioms local_cost
 end
 end MIPStar.Connes.Phase3Small.Orbit

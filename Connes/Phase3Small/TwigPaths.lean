@@ -55,7 +55,5 @@ theorem c8_23 : s.Cross 300 8 2 3 := Attempt.joint
       (s.first 2 3 1) e4_13.flip
       (c8_01 s).flip e4_01.flip)
 
-#print axioms c8_01
-#print axioms c8_23
 end
 end MIPStar.Connes.Phase3Small.Twig

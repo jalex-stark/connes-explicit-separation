@@ -65,7 +65,5 @@ theorem first (j : J) (a b : I) (h : sign a j = colsign b j 0) :
   rw [e,plus_flip,show plus (lo j b) (hi j b) = move j from plus_ends j (Win.side (some j) b)]
   exact connects r j b
 
-#print axioms first
-#print axioms double
 end
 end MIPStar.Connes.Phase3Wing.Lantern

@@ -48,6 +48,4 @@ theorem midpoint (g : Ray.Regular B δ) (hd : 1024*δ ≤ q) (hk : k ≤ 46)
   linarith only [half g hd hk hx, shiftPower B X (B.half (ticks k) X),
     (Real.sqrt_le_iff.mp he).2,sq_nonneg ((u:ℝ)*q),sq_nonneg q]
 
-#print axioms input
-#print axioms midpoint
 end MIPStar.Connes.Phase3Obstruction.Sundial

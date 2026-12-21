@@ -40,6 +40,5 @@ theorem transfer {z : Fin 60} (g : Registers T (standin Q find 0 z) δ)
     ok 37 (by decide),ok 51 (by decide)] at a ⊢
   exact a ea ed eb et
 
-#print axioms transfer
 end
 end MIPStar.Connes.Phase3Wing.Plum

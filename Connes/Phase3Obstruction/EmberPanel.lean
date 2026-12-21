@@ -76,8 +76,5 @@ theorem right (c : Prefix d) (h : Near δ (y^19) 1) (hx : matrixOpNorm X ≤ 1) 
   rw [pow_zero,Nat.cast_zero,zero_mul] at z
   exact pow_le_pow_left₀ (hsNorm_nonneg _) ((lineY y X j).trans (by linarith only [h.disp hx,z])) 2
 
-#print axioms left
-#print axioms right
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

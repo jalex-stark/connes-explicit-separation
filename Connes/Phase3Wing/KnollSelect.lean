@@ -61,6 +61,5 @@ theorem face_axis {x : Fin n} (y : Fin m) (o : c.row x = none) {f z : Face l}
     unfold K
     linarith only [mul_le_mul_of_nonneg_right k (sq_nonneg δ)]
 
-#print axioms face_axis
 end
 end MIPStar.Connes.Phase3Wing.Knoll

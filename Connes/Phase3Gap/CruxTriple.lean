@@ -223,6 +223,5 @@ theorem trip {X : Fin 24 → U d} (p : 0 ≤ η) (h : Half (Bound Z η) X (-1)) 
     simp only [still_inv,still_mul]
     exact stillOne (a:=630) (by decide) p h.c35
 
-#print axioms trip
 end
 end MIPStar.Connes.Phase3Gap.CruxFlags

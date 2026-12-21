@@ -1,5 +1,5 @@
 import Connes.NineRead
-import Connes.NineGate
+import Connes.NineReturn
 import Connes.NineBob
 import Connes.MuxRules
 import Connes.Amplify.Table

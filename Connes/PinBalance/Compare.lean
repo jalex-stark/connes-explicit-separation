@@ -53,6 +53,4 @@ theorem row_estimate (i : Fin l) (t : Pin w)
   unfold prox at h k
   linarith only [a,k,h,hd.shrink (A ψ - R ψ),consistency ha hr ψ,sq_nonneg ‖A ψ - R ψ‖]
 
-#print axioms pick
-#print axioms row_estimate
 end MIPStar.Connes.PinBalance

@@ -1,5 +1,5 @@
 import Connes.Phase3Small.Granular
-import Connes.Phase3Small.GrainGauge
+import Connes.Phase3Small.GrainLinks
 
 /-! A zero low endpoint needs no preliminary shift on the right.
 When it is also the left answer there is no endpoint correction. -/
@@ -84,7 +84,5 @@ theorem site (efficient : Efficient r) (x j : J) (a b : I)
   rw [price,if_neg e]
   exact r.moves.site _ _ _ _ h
 
-#print axioms setup
-#print axioms site
 end
 end MIPStar.Connes.Phase3Small.Beam

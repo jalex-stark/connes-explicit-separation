@@ -1,4 +1,4 @@
-import Connes.NineGate
+import Connes.NineReturn
 import Connes.NineBob
 
 /-! DUO §1. All outcomes of a column, on the two corners it selects. -/
@@ -14,7 +14,6 @@ def hi (j : J) (b : I) := (ends j (side (some j) b)).2
 theorem ne : ∀ j b, lo j b ≠ hi j b := by decide
 theorem jump : ∀ j b, plus (move j) (lo j b) = hi j b := by decide
 theorem backjump : ∀ j b, plus (move j) (hi j b) = lo j b := by decide
-theorem low_bit : ∀ j b, ch (lo j b) j = sign b 0 := by decide
 theorem locate : ∀ x : I, ∀ j b, sign x j = colsign b j 0 →
     gray x = lo j b ∨ gray x = hi j b := by decide
 
@@ -67,7 +66,5 @@ theorem band_sum (q : Obs k) (b : I) :
     cases z : sign a 1 <;> cases y : sign b 1 <;> simp [e,z,y,pm,bit] at c ⊢
   · simp [e,bit]
 
-#print axioms pair_band
-#print axioms band_sum
 end
 end MIPStar.Connes.Wide

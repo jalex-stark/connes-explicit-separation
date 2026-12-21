@@ -65,8 +65,5 @@ theorem perfect_score (hG : G.total ≠ 0) (hp : p.IsProb)
   simp only [zero,sum_const_zero] at q
   exact (sub_eq_zero.mp q.symm).symm
 
-#print axioms event_le
-#print axioms perfect_score
-
 end
 end MIPStar.Connes.Square

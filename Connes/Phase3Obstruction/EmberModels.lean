@@ -56,8 +56,5 @@ theorem planar (g : Regular B δ) (i j : Fin 5) (hi : 2 ≤ i.val) (hj : i.val <
   · have u := (Near.refl B.d1).comm (ad_twice g.cycle B.c).symm
     exact (u.trans (g.cd.conjugate_one B.r)).mono (by linarith only [g.oa.pos])
 
-#print axioms models
-#print axioms planar
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

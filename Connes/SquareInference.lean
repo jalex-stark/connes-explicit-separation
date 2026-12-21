@@ -40,8 +40,5 @@ theorem Magic.Pair.copy {g : Magic T ε} (p : g.Pair i j x s)
     Step (8*ε+a) (g.atC i) (g.atC j) x s :=
   (p.change q ij).to_step m
 
-#print axioms Magic.Pair.infer_diag
-#print axioms Magic.Pair.copy
-
 end
 end MIPStar.Connes.Square

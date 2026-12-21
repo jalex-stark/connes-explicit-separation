@@ -34,6 +34,4 @@ def days : List ℕ := [9,9,9,10,11,13,18,29,46]
 theorem count : days.length = 9 := rfl
 theorem budget : (days.map ticks).sum = 17248 := rfl
 
-#print axioms unitTape
-#print axioms traceTape
 end MIPStar.Connes.Phase3Obstruction.Sundial

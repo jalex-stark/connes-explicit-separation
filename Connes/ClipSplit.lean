@@ -45,7 +45,5 @@ theorem trit_one (g : IsStarProjection G) (p : IsStarProjection P) (e : G ≤ P)
   change P-G = _
   rw [sub_mul,one_mul,(projection_le_iff_mul_eq_left g p).mp e]
 
-#print axioms trit
-
 end
 end MIPStar.Connes.Clip

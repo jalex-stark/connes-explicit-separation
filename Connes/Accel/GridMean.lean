@@ -71,7 +71,5 @@ theorem hs_mean_root {u : F → ℝ} {f g : F → CMatrix d} (h : ∀ i, 0 ≤ u
   rw [← avg_sub]
   exact (hs_avg _).trans ((avg_mono w).trans (mean_root h))
 
-#print axioms linked_cube
-#print axioms hs_mean_root
 end
 end MIPStar.Connes.Accel

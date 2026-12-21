@@ -42,6 +42,5 @@ def Desk.of_rates (D : Beam.Rates (w:=w) r c T δ) (hj : Joint D) :
     Desk w (standard (w:=w) r) c T δ :=
   ⟨D.a,D.b,D.nonneg,D.hit,D.agrees,hj⟩
 
-#print axioms Desk.of_rates
 end
 end MIPStar.Connes.Phase3Wing.Glaze

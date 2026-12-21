@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LedgerResult
+import Connes.Phase3Obstruction.LedgerInvoice
 import Connes.Phase3Gap.PointRaw
 
 /-! Preserve the prices used specifically in the three shear terms,
@@ -18,10 +18,6 @@ structure Swing (B : Base d) (R : ℕ → U d → U d → Prop) : Prop where
   tp : R 1400 (ck B.t B.p) 1
   up : R 1400 (ck B.u B.p) 1
   qp : R 2500 (ck B.q B.p) B.u
-
-theorem Swing.pay {R S : ℕ → U d → U d → Prop} (v : Swing B R)
-    (h : ∀ {i f g}, R i f g → S i f g) : Swing B S :=
-  ⟨h v.cycle,h v.tp,h v.up,h v.qp⟩
 
 theorem shear (f : Swing B (fun i => WeightedNear D ((i:ℝ)*s)))
     (r : disp B.r D ≤ s) (t : disp B.t D ≤ s) :
@@ -46,21 +42,10 @@ theorem shear (f : Swing B (fun i => WeightedNear D ((i:ℝ)*s)))
   · exact (disp_ck _ _ _).trans (by linarith only [z,m,p])
   · linarith only [u,p]
 
-theorem compare [NeZero d] {a b : U d} {i j : ℕ} {t : ℂ}
-    (q : Bound Z η (i*j) a b) (w : ‖t‖ * ((j:ℝ)*η) ≤ ε) :
-    WeightedNear (weight (t • Z)) ((i:ℝ)*ε) a b := by
-  rw [WeightedNear, weight_test, Matrix.sub_mul]
-  apply ((show AtVec Z (↑(i*j)*η) a b from q).scale t).mono
-  rw [Nat.cast_mul]
-  convert mul_le_mul_of_nonneg_left w (Nat.cast_nonneg i) using 1 <;> ring
-
 theorem shift [NeZero d] {a : U d} {b : U k} {i : ℕ} {t : ℂ}
     (m : Moves Z η i a b) (w : 2*(71/100*(‖t‖ *((i:ℝ)*η))) ≤ x) :
     disp a (weight (t • Z)) ≤ x :=
   (Point.control ((show Step ((i:ℝ)*η) Z Z a b from m).scale t)).trans w
 
-#print axioms shear
-#print axioms compare
-#print axioms shift
 end
 end MIPStar.Connes.Phase3Gap.Pilot

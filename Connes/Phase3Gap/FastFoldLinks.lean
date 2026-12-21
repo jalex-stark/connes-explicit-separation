@@ -236,17 +236,9 @@ theorem r31_03 : s.Rep ε 114 31 0 3 (letters s 12) :=
   Quick.right (r42_02 s) (h15_02 s) (h15_03 s)
     (Quick.clear s (z := 0) e15_23.flip)
 
-theorem r20_03 : s.Rep ε 126 20 0 3 (letters s 19) :=
-  Quick.right (r15_01 s) (h20_01 s) (h20_03 s)
-    (Quick.clear s (z := 2) e20_13.flip)
-
 theorem r32_03 : s.Rep ε 112 32 0 3 (letters s 20) :=
   Quick.left (r16_23 s) (h21_23 s) (h21_03 s)
     (Quick.clear s (z := 2) e21_02)
-
-theorem r19_12 : s.Rep ε 176 19 2 1 (letters s 23) :=
-  Quick.right (r33_02 s) (h46_02 s).flip (h46_12 s).flip
-    (Quick.clear s (z := 0) e46_01.flip)
 
 theorem r22_12 : s.Rep ε 129 22 2 1 (letters s 16) :=
   Quick.left (r35_13 s) (h18_13 s).flip (h18_12 s).flip
@@ -276,10 +268,6 @@ theorem r28_12 : s.Rep ε 107 28 1 2 (letters s 1) :=
 theorem r29_12 : s.Rep ε 119 29 1 2 (letters s 7) :=
   Quick.right (r7_01 s) (h11_01 s).flip (h11_12 s)
     (Quick.clear s (z := 2) e11_02.flip)
-
-theorem r30_12 : s.Rep ε 129 30 1 2 (letters s 8) :=
-  Quick.left (r4_23 s) (h44_23 s).flip (h44_12 s)
-    (Quick.clear s (z := 2) e44_13)
 
 theorem r31_12 : s.Rep ε 119 31 1 2 (letters s 12) :=
   Quick.left (r42_02 s) (h15_02 s) (h15_12 s)
@@ -442,8 +430,6 @@ theorem mirror_all : ∀ i, Crest.Moves s.Z ε (fee i) (letters s i) (partners s
   · exact (h48_01 s)
   · exact (h60_13 s)
   · exact (h58_12 s).flip
-
-#print axioms mirror_all
 
 end
 end MIPStar.Connes.Phase3Gap.FastFold

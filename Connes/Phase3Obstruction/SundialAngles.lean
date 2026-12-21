@@ -44,8 +44,5 @@ theorem symmetric (a : Near δ (x^19) 1) (b : Near δ (y^19) 1) (p : Crown.Pair 
   rw [add_comm (loss y X) (loss x X)] at n
   linarith only [m,n]
 
-#print axioms symmetric
-#print axioms mixed
-
 end
 end MIPStar.Connes.Phase3Obstruction.Sundial

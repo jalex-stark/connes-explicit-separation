@@ -96,8 +96,5 @@ theorem turn (p : IsStarProjection P) (q : IsStarProjection Q)
   rw [← keep_size]
   exact r.bound.trans ((add_le_add (f.le.trans w) le_rfl).trans (by linarith))
 
-#print axioms through_abs
-#print axioms turn
-
 end
 end MIPStar.Connes.Clip

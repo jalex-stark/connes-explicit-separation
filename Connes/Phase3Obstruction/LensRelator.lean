@@ -84,5 +84,4 @@ theorem compare (a : Match P F x y α k) (b : Match P F z w β j)
   linarith only [ha,hb,m,mul_le_mul_of_nonneg_right c hn.le]
 
 end Match
-#print axioms Match.compare
 end MIPStar.Connes.Phase3Obstruction.Lens

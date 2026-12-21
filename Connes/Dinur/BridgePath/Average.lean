@@ -90,6 +90,4 @@ theorem conditional_step (ν : Law L R) (v : L → ι × κ → ℂ) (P : L → 
   intro l
   exact average_step (v l) (P l) Q (fun r => f (l,r)) (fun r => g (l,r)) (cap l) hk (loss l)
 
-#print axioms average_step
-#print axioms conditional_step
 end MIPStar.Connes.Dinur.BridgePath

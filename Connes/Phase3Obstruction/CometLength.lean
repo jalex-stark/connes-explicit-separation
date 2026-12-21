@@ -54,6 +54,4 @@ theorem settled (hn : 2280 ≤ n) (g : Bound U (tiny s)) (hr : s ≤ 76)
     (show cost U X - 42*tiny s^2 ≤ 1 by linarith only [m,sq_nonneg (tiny s)])
   linarith only [Steep.total g X hx n,a,e]
 
-#print axioms short
-#print axioms settled
 end MIPStar.Connes.Phase3Obstruction.Comet

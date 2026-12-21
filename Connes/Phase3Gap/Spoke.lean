@@ -116,7 +116,5 @@ theorem allMirrors {X : Fin 24 → U d} {Y : Fin 24 → U k}
   · exact (m 22).weaken (by decide) p
   · exact (m 23).weaken (by decide) p
 
-#print axioms rows
-#print axioms allMirrors
 end
 end MIPStar.Connes.Phase3Gap.Spoke

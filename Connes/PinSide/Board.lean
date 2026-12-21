@@ -70,7 +70,4 @@ theorem total_board : (board s e).total = (sizeWeight s : ℝ) := by
   have h := list_count (schedule s e) (fun _ _ => (1:ℝ))
   simpa [Game.total,board,weight,List.map_const',schedule_length] using h
 
-#print axioms board
-#print axioms schedule_length
-#print axioms total_board
 end MIPStar.Connes.PinSide

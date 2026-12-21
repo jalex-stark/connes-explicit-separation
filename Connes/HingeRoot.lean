@@ -66,6 +66,4 @@ theorem contract {m : ℕ} {a : ℝ} (hn : n = 2^18) (hm : m ≤ 214) (B : Base 
   rw [budget_sq,show tiny 430 * (2*a)^2 = 2^2 * budget 430 (a^2) by rw [budget]; ring]
   exact budget_shift (sq_nonneg _) (by omega)
 
-#print axioms root
-#print axioms contract
 end MIPStar.Connes.Hinge

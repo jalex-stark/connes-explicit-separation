@@ -47,9 +47,4 @@ theorem bob_norm (y : Y) (b : B) :
     (fun i _ => (ContinuousLinearMap.nonneg_iff_isPositive _).mpr (S.bob_pos _ _))
     (Finset.mem_univ b)
 
-#print axioms corr_l
-#print axioms corr_r
-#print axioms corr_dot
-#print axioms alice_norm
-#print axioms bob_norm
 end MIPStar.Connes.EventScore

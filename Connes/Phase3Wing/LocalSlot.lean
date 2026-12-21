@@ -79,8 +79,5 @@ theorem lift {a b : Fin w} {α : ℝ}
   rw [Slide,twist,if_pos rfl] at h ⊢
   exact ((n.trans h).trans m).mono (by linarith only)
 
-#print axioms branch
-#print axioms both
-#print axioms lift
 end
 end MIPStar.Connes.Phase3Wing.Localized

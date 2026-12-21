@@ -31,6 +31,5 @@ theorem boundLamp (u : Raw B D ε) (r : Tuned D X L) : lampCost B X ≤ rateLamp
   linarith only [m 0 1 h1,m 0 2 h2,m 0 3 h3,m 0 4 h4,m 1 2 h5,m 1 3 h6,m 1 4 h7,
     a 0,a 1,a 2,a 3,a 4,b,c,d,l,k,t]
 
-#print axioms boundLamp
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

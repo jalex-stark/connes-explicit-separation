@@ -44,7 +44,6 @@ theorem tail (h : Run B n 9 (budget (m+46) a) Z) (ha : 0 ≤ a)
     linarith only [t,ht,z,budget_nonneg (m+46) ha,
       Real.sqrt_nonneg (cost B.G ((Weighted.block B n ^ 9) Z))]
 
-#print axioms tail
 end Run
 
 theorem cut_bound (a : ℝ) {j : ℕ} (hj : 2*j ≤ i+m+10) :
@@ -55,5 +54,4 @@ theorem cut_bound (a : ℝ) {j : ℕ} (hj : 2*j ≤ i+m+10) :
   rw [budget_sq,sq a]
   linarith only [h,k]
 
-#print axioms cut_bound
 end MIPStar.Connes.Hinge

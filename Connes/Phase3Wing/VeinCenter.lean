@@ -62,6 +62,5 @@ theorem mirror (n : 0 ≤ δ) (h : Raw T Q X s δ) {y : Fin w} {p : Probe l}
     rw [seen_sum,seen_sum]
     exact k.mono (by linarith)
 
-#print axioms mirror
 end
 end MIPStar.Connes.Phase3Wing.Vein

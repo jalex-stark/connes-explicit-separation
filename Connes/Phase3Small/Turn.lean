@@ -55,6 +55,5 @@ theorem formula (X : Rect d k) (W V : M k) (s : ℂ) :
     simp [factor]
   all_goals ring
 
-#print axioms formula
 end
 end MIPStar.Connes.Phase3Small.Turn

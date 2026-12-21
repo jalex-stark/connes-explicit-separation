@@ -16,30 +16,11 @@ def rows : List J :=
 def cols : List J :=
   [2,2,0,2,0,1,1,2,0,1,0,1]
 
-def xs : List ℕ :=
-  [0,6,5]
-
-def ys : List ℕ :=
-  [4,5,0]
-
 def axesA : List (J × J) :=
   [(0,1),(0,2),(0,1),(0,1),(1,1),(0,1),(0,1),(0,1),(0,1),(0,1),(0,2),(0,1)]
 
 def axesB : List (J × J) :=
   [(0,1),(0,1),(0,2),(1,2),(0,1),(0,1),(0,1),(0,1),(0,2),(0,1),(0,1),(1,1)]
-
-def cell : List (ℕ × ℕ) :=
-  [(0,8),(0,9),(1,1),(8,4),(11,9),(8,3),(10,2),(5,9),(5,7)]
-
-def rowPaths : List (ℕ × ℕ) :=
-  [(0,8),(0,9),(2,10),(1,7),(2,10),(2,5),(0,8),(0,9),
-    (9,6),(9,6),(10,2),(5,9),(8,4),(11,9),(8,10),(11,5),
-    (8,10),(11,9),(10,8),(9,6),(10,8),(5,7),(8,10),(11,9)]
-
-def colPaths : List (ℕ × ℕ) :=
-  [(1,1),(8,3),(1,1),(7,3),(3,8),(10,2),(8,3),(9,0),
-    (0,8),(8,4),(0,9),(11,9),(3,9),(6,11),(1,1),(8,3),
-    (3,8),(10,2),(3,9),(6,11),(2,4),(8,4),(6,11),(6,11)]
 
 def leftList : List (Option (Fin 40)) :=
   [some 0,some 20,some 16,some 0,some 39,some 9,some 14,some 31,
@@ -153,37 +134,6 @@ def frame : Frame where
   a u := axesA.getD (number u) (0,0)
   b v := axesB.getD (number v) (0,0)
 
-def x (i : J) := site (xs.getD i.val 0)
-def y (j : J) := site (ys.getD j.val 0)
-
-def route (u v : Site) (z : ℕ × ℕ) :=
-  decide (frame.bridge u v (site z.1) (site z.2))
-
-theorem path_of {u v : Site} {z : ℕ × ℕ} (h : route u v z = true) : frame.path u v :=
-  ⟨site z.1,site z.2,of_decide_eq_true h⟩
-
-theorem center : ∀ i j : J, route (x i) (y j) (cell.getD (3*i.val+j.val) (0,0)) =
-    true := by decide +kernel
-
-theorem across : ∀ (i : J) (a : I),
-    route (i,a) (y (frame.a (i,a)).1) (rowPaths.getD (2*number (i,a)) (0,0)) = true ∧
-    route (i,a) (y (frame.a (i,a)).2) (rowPaths.getD (2*number (i,a)+1) (0,0)) = true :=
-  by decide +kernel
-
-theorem back : ∀ (j : J) (b : I),
-    route (x (frame.b (j,b)).1) (j,b) (colPaths.getD (2*number (j,b)) (0,0)) = true ∧
-    route (x (frame.b (j,b)).2) (j,b) (colPaths.getD (2*number (j,b)+1) (0,0)) = true :=
-  by decide +kernel
-
-def centers : frame.Centers where
-  x := x
-  y := y
-  rx := by decide
-  cy := by decide
-  cells i j := path_of (center i j)
-  first u := ⟨path_of (across u.1 u.2).1,path_of (across u.1 u.2).2⟩
-  last v := ⟨path_of (back v.1 v.2).1,path_of (back v.1 v.2).2⟩
-
 def p : Plan 40 39 where
   left u := leftList.getD (code u) none
   right v := rightList.getD (code v) none
@@ -225,15 +175,4 @@ theorem wins : small.coValue = 1 := by
     v.base.central (Saber.magic v) (Saber.fits v)
   exact Code.co left_ok right_ok v.base.nontrivial v.base.central h
 
-theorem at_threshold {r : ℕ} (h : ¬ Crown.Witness (Crown.tiny r)) :
-    Duo.Result small 57 53 (2*r+228) := by
-  rw [show 2*r+228 = Double.bits r 59 by unfold Double.bits Double.budget; omega]
-  exact Code.close centers layout Saber.Balance.forces h wins
-
-#print axioms centers
-#print axioms layout
-#print axioms left_ok
-#print axioms right_ok
-#print axioms wins
-#print axioms at_threshold
 end MIPStar.Connes.Phase3Small.Foil

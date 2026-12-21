@@ -61,6 +61,4 @@ theorem Five.left (w : Five B X a b c m e) (g : Compared B X q)
   exact ⟨l.one.trans_eq (by ring),l.two.trans_eq (by ring),l.three.trans_eq (by ring),
     l.four.trans_eq (by ring),l.five⟩
 
-#print axioms Five.right
-#print axioms Five.left
 end MIPStar.Connes.Phase3Obstruction.Solar

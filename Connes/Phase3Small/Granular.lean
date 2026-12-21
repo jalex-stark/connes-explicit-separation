@@ -1,4 +1,4 @@
-import Connes.Phase3Small.OrbitPeak
+import Connes.Phase3Small.OrbitSector
 
 /-! The outer transfer can be priced separately at each physical site.
 The first row uses no Alice rounding. The phase correction in the second
@@ -80,7 +80,6 @@ theorem site (x j : J) (a b : I) (h : sign a j = colsign b j x) :
       linarith only [mul_le_mul_of_nonneg_right factor_small (add_nonneg zG.a zG.b)])
   exact t.route x j a b h
 
-#print axioms site
 end Moves
 end
 end MIPStar.Connes.Phase3Small.Orbit

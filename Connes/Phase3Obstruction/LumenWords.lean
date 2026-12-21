@@ -36,7 +36,6 @@ theorem nested (a : Match P F B.r U.r α (α^2)) (b : Match P F B.t U.t β (β^2
   rw [mul_inv_cancel_left,mul_one] at a'
   exact a'
 
-
 theorem power (a : Match P F x y (3/10*r) ((3/10*r)^2)) (p : 0 ≤ r)
     (u : WeightedNear P (r/100*hsNorm P) (x^19) 1) : Near (16/5*r) (y^19) 1 := by
   rw [show (19:ℕ) = 10+9 by decide,pow_add] at u ⊢
@@ -69,6 +68,4 @@ theorem commutator (a : Match P F x y i k) (b : Match P F z w j l) (hr : 0 ≤ r
   apply (a.mul b).join (b.mul a).inv (by positivity) (by positivity) h
   linarith only [hm,hk,sq_nonneg (i+j-r),sq_nonneg r]
 
-#print axioms nested
-#print axioms commutator
 end MIPStar.Connes.Phase3Obstruction.Lumen

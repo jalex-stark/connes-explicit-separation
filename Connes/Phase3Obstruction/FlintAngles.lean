@@ -67,8 +67,5 @@ theorem symmetric (g : Residue.Close δ (2*δ) x y) (h : Residue.Close δ (2*δ)
   rw [add_comm (loss y X) (loss x X)] at b
   linarith only [a,b]
 
-#print axioms symmetric
-#print axioms angled
-#print axioms planar
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

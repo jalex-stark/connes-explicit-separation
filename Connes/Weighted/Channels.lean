@@ -56,11 +56,6 @@ def mid (B : Base d) (n : ℕ) : Chan d := rotateMap B.r * heat B.shears n
 
 def block (B : Base d) (n : ℕ) : Chan d := heat B.powers n * mid B n
 
-theorem mid_eq (B : Base d) (n : ℕ) (X : CMatrix d) : mid B n X = B.middle n X := rfl
-
-theorem block_eq (B : Base d) (n : ℕ) (X : CMatrix d) :
-    block B n X = B.smooth n X := rfl
-
 theorem sound_mid [NeZero d] (B : Base d) (n : ℕ) : Sound (mid B n) :=
   (sound_rotate _).mult (sound_heat _ _)
 
@@ -87,7 +82,5 @@ theorem track_zero (B : Base d) (n : ℕ) (X : CMatrix d) :
   change (matrixLazyMarkov B.shears ^ 0) X = X
   rw [pow_zero, Module.End.one_apply]
 
-#print axioms sound_block
-#print axioms sound_track
 end
 end MIPStar.Connes.Weighted

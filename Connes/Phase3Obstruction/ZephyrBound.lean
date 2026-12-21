@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.NorthResult
+import Connes.Phase3Obstruction.FlintResult
+import Connes.Phase3Obstruction.NorthPick
 
 /-! Keep the two contributions to travel in a sum of squares.
 The optimum for the resulting product on a circle is the
@@ -48,5 +49,4 @@ theorem bound {initial : Bool} {e u w : ℕ} {L h t : ℝ}
     exact z
   linarith only [quadratic j d (sub_nonneg.mpr k) v]
 
-#print axioms bound
 end MIPStar.Connes.Phase3Obstruction.Zephyr

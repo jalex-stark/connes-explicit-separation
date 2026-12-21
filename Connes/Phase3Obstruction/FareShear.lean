@@ -37,6 +37,5 @@ theorem shearBound (u : Raw B D ε) (h : Tuned D X L) : shearPrice B X ≤ shear
   rw [sum_add_distrib,←mul_sum,←sum_mul,coef_sum]
   linarith only [mul_le_mul_of_nonneg_left mean (sq_nonneg ε)]
 
-#print axioms shearBound
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

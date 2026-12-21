@@ -47,6 +47,4 @@ theorem short (hn : n = 2^18) (g : Fees U X n f) {q : ℝ} (hq : 0 ≤ q)
     sq_nonneg (hsNorm (heat U (j+1) X-M (heat U (j+1) X))),
     cost_pos U X,mul_nonneg (Real.sqrt_nonneg (cost U X)) hq]
 
-#print axioms spent
-#print axioms short
 end MIPStar.Connes.Hinge

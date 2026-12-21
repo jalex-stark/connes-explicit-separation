@@ -228,9 +228,4 @@ theorem reduced {i z : ℕ} (f : Point.Forces Spur.board z) (h : ¬ Point.Witnes
   exact Slim.reach_close Spur.equiv v.base.nontrivial v.base.central
     (Skiff.good _ (Bay.good _ _ (Branch.good _ _ hg))) (by decide) layout safeA safeB f h
 
-#print axioms layout
-#print axioms safeA
-#print axioms safeB
-#print axioms unit_weights
-#print axioms reduced
 end MIPStar.Connes.Phase3Gap.DockTwentyFour

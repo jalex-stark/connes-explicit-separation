@@ -109,6 +109,4 @@ theorem parity_restrict [Fintype R] [Nonempty R] (i : R ↪ U)
   rw [freq_unif, div_le_iff₀ r]
   linarith only [le, half, ratio]
 
-#print axioms parity_half
-#print axioms parity_restrict
 end MIPStar.Connes.Dinur.BridgePath

@@ -367,16 +367,5 @@ theorem c25_02 : s.Cross 23 25 0 2 :=
 theorem c17_03 : s.Cross 137 17 0 3 :=
   Lane.cross (d17_03 s) (d17_30 s) (by decide) (by decide)
 
-#print axioms c10_01
-#print axioms c10_23
-#print axioms c8_01
-#print axioms c8_23
-#print axioms c28_02
-#print axioms c28_13
-#print axioms c17_12
-#print axioms c26_02
-#print axioms c26_13
-#print axioms c25_02
-#print axioms c17_03
 end
 end MIPStar.Connes.Phase3Small.OarA

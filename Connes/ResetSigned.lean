@@ -92,6 +92,5 @@ theorem scalar {A : Matrix α α ℂ} (h : Aᴴ = A) :
         linarith
     · rw [cancel A j l t,Matrix.smul_apply,Matrix.one_apply_ne t,smul_zero]
 
-#print axioms scalar
 end
 end MIPStar.Connes.Reset

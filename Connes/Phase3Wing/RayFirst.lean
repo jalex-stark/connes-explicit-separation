@@ -74,7 +74,5 @@ theorem deep : Mask.Deep w (D.first p r) := by
 
 theorem profile : Beam.Profile (D.first p r) := D.comparison p r
 
-#print axioms profile
-#print axioms deep
 end
 end MIPStar.Connes.Phase3Wing.Ray.Pack

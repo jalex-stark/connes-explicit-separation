@@ -39,8 +39,6 @@ theorem turn_other (h : Passed X e (rotation B)) (hx : IsSelfAdjoint X) (he : e 
   · rw [Base.u, ad_cancel']; exact a1
   · rw [Base.v, ad_cancel]; exact a1
 
-#print axioms turn_other
-
 theorem from_suffix (h : Passed X e (propagation B)) (hx : IsSelfAdjoint X) (i : Fin 5) :
     Compared B (act (suffix B i) X) e := by
   intro j
@@ -78,5 +76,4 @@ theorem inverse_small (h : Passed X e (propagation B)) (hx : IsSelfAdjoint X)
     rw [ad, mul_inv_rev, inv_inv, mul_inv_rev, inv_inv, act_mul, act_mul]
     exact (i4.rotate (i2.shear (i0.back a he)) he).mono (by linarith only [he,hs])
 
-#print axioms inverse_small
 end MIPStar.Connes.Accel

@@ -49,8 +49,6 @@ theorem edge_cc : Bound Z η 222814
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     ((edge_placed83 m h).trans (edge_placed84 m h))
 
-#print axioms edge_cc
-
 theorem edge_prd : Bound Z η 487
     ((X 1) * (X 4) * (X 1)⁻¹) ((X 5)) := by
   simpa only [mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
@@ -90,8 +88,6 @@ theorem edge_cd : Bound Z η 224468
     ((X 5) * (X 1) * (X 1) * (X 1)) ((X 1) * (X 1) * (X 1) * (X 5)) := by
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     (((edge_placed91 m h).trans (edge_crc m h)).trans (edge_placed92 m h))
-
-#print axioms edge_cd
 
 theorem edge_ptl : Bound Z η 536
     ((X 2)⁻¹ * (X 5) * (X 2)) ((X 13)) := by
@@ -135,8 +131,6 @@ theorem edge_cl : Bound Z η 392820
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     ((edge_placed99 m h).trans (edge_placed100 m h))
 
-#print axioms edge_cl
-
 theorem edge_pna : Bound Z η 381
     ((X 10) * (X 0) * (X 10)⁻¹) ((X 13)) := by
   simpa only [mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
@@ -171,8 +165,6 @@ theorem edge_period : Bound Z η 295702
     (((X 1) ^ 6)) (1) := by
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     (edge_perneg m h).symm
-
-#print axioms edge_period
 
 end
 end MIPStar.Connes.Phase3Gap.Tidal

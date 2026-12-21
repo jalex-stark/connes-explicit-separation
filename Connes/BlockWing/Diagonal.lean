@@ -51,6 +51,5 @@ theorem diagonal (h : Aligned T F B δ) (e : Slide T a B S true)
   have j := (rectHSNorm_nonneg _ _).trans h.front
   exact Wire.at_zero (r.trans (by linarith only [i,j]))
 
-#print axioms diagonal
 end
 end MIPStar.Connes.BlockWing

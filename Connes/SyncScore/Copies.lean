@@ -36,6 +36,4 @@ theorem agree (q : Q) (a : A) : S.alice q a S.ψ = S.bob q a S.ψ := by
 theorem symmetry (q y : Q) (a b : A) : S.corr q y a b = S.corr y q b a := by
   rw [corr_dot S,corr_dot S,agree S h q a,agree S h y b,dprod_swap]
 
-#print axioms agree
-#print axioms symmetry
 end MIPStar.Connes.SyncScore

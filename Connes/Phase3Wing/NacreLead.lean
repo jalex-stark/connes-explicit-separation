@@ -71,6 +71,5 @@ theorem branch (aa : a*a = 1) (pp : p*p = 1) (h : Foil.LayerCap T δ p a)
     Slide T (1250000*δ) a p true :=
   conclude aa ba bp ma mb mp (defect aa pp h ma mb bp ta ba eb et n) n
 
-#print axioms branch
 end
 end MIPStar.Connes.Phase3Wing.Nacre

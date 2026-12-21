@@ -74,8 +74,5 @@ theorem horizontal (p : (page G).color y = c)
   rw [Matrix.mul_assoc,Matrix.mul_assoc T,w,← Matrix.mul_assoc T] at v
   exact v.mono (by linarith)
 
-#print axioms swap_pair
-#print axioms rotate
-#print axioms horizontal
 end
 end MIPStar.Connes.Phase3Small.Crew

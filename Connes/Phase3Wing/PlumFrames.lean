@@ -87,7 +87,5 @@ theorem phases (ev : Actual scheme T X Q δ) (n : 0 ≤ δ) (g : Registers T Q (
   rw [Bool.xor_comm y x]
   exact m.2
 
-#print axioms frames
-#print axioms phases
 end
 end MIPStar.Connes.Phase3Wing.Plum

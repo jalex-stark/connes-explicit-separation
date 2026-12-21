@@ -30,5 +30,4 @@ theorem extract_balanced (m g : ℕ) (hm : 64 ≤ m) (hm' : m ≤ 2000) (hg : g 
   obtain ⟨_,h1⟩ := h0.all hm hm'
   exact project_schedule h1 hp hz hg (by omega)
 
-#print axioms extract_balanced
 end MIPStar.Connes.Accel

@@ -93,10 +93,5 @@ theorem tangent (a : ℝ) {x : ℝ} (hx : 0 ≤ x) :
   rw [sub_mul,sub_mul,div_mul_cancel₀ _ h.ne'] at k
   linarith only [k]
 
-#print axioms more_losses
-#print axioms more_tests
-#print axioms all_tests
-#print axioms moment
-#print axioms tangent
 end
 end MIPStar.Connes.Dinur.CountLaw

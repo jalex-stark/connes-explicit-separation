@@ -65,7 +65,6 @@ theorem row (h : Evidence g s) (p q r : Pin w) (i j : Fin l)
     (Clip.proj Q _) (Clip.proj Q _) (g.agree _) (g.agree _) (z.tests q b)).mono
       (by linarith only [g.nonneg])
 
-#print axioms row
 end Evidence
 
 def wide (g : Registers T Q δ) : Registers T Q (12/5*δ) :=
@@ -87,6 +86,5 @@ theorem lower {f : Plan l w} {X : Fin l → Obs d} (v : valid s f = true)
   choose A p h using t
   exact ⟨⟨by linarith only [e.nonneg],A,p,h⟩,Vein.of_raw _ (BlockWing.standin_raw v e i)⟩
 
-#print axioms lower
 end
 end MIPStar.Connes.Phase3Wing.Vein

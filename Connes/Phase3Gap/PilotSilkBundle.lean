@@ -17,8 +17,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb
 
-#print axioms fixed
-
 end BraidFive
 
 namespace BraidSix
@@ -32,8 +30,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
   exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb
-
-#print axioms fixed
 
 end BraidSix
 
@@ -49,8 +45,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb
 
-#print axioms fixed
-
 end BraidSeven
 
 namespace BraidNine
@@ -64,8 +58,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
   exact Phase3Wing.Heddle.Bundle.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
     (p:=plan) (e:=0) (w:=b) v.base.nontrivial v.base.central hg valid
     Weft.Equal.valid once read pc hb
-
-#print axioms fixed
 
 end BraidNine
 

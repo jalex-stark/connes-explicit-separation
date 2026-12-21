@@ -91,7 +91,5 @@ theorem branch :
       ← sub_eq_add_neg,← Matrix.mul_sub] at w
   exact (u.symm.trans w).mono (by linarith)
 
-#print axioms pair16
-#print axioms branch
 end
 end MIPStar.Connes.Phase3Small.Dory

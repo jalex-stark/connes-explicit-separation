@@ -58,6 +58,4 @@ private theorem rows_0_121 : part cert.rowCheck 0 121 = true :=
 theorem rowsChecked : ∀ i : Fin 121, cert.rowCheck i = true :=
   done rows_0_121
 
-#print axioms rowsChecked
-
 end MIPStar.Connes.RootSOS

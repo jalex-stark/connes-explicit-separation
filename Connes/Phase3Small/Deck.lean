@@ -25,5 +25,4 @@ def fifth : Gates := fun x => if x=10 then some 0 else none
 
 theorem frame : Frame first := by decide
 
-#print axioms frame
 end MIPStar.Connes.Phase3Small.Deck

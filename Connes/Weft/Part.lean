@@ -55,6 +55,5 @@ theorem sequential (P Q : Obs d) {j k : J} (h : j ≠ k) :
   rw [← Matrix.sum_mul,← Matrix.mul_sum,part_sum,Matrix.mul_one]
   exact (part_proj _ _ _).1
 
-#print axioms sequential
 end
 end MIPStar.Connes.Weft

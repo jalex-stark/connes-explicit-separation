@@ -282,12 +282,5 @@ theorem c11_23 : s.Cross 29 11 2 3 :=
 theorem c11_01 : s.Cross 29 11 0 1 :=
   Lane.cross (d11_01 s) (d11_10 s) (by decide) (by decide)
 
-#print axioms c15_03
-#print axioms c15_12
-#print axioms c25_13
-#print axioms c18_03
-#print axioms c18_12
-#print axioms c11_23
-#print axioms c11_01
 end
 end MIPStar.Connes.Phase3Small.DeckB

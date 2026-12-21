@@ -44,8 +44,6 @@ instance (a b c : J) : Decidable (Third a b c) := by unfold Third; infer_instanc
 theorem other : ∀ i j : J, i ≠ j → ∃ m : J, Third i j m := by decide
 theorem cycle {i j m : J} (h : Third i j m) : Third j m i :=
   ⟨h.2.1,h.2.2.symm,h.1.symm⟩
-theorem rev {i j m : J} (h : Third i j m) : Third m j i :=
-  ⟨h.2.1.symm,h.1.symm,h.2.2.symm⟩
 theorem flip {i j m : J} (h : Third i j m) : Third j i m :=
   ⟨h.1.symm,h.2.2,h.2.1⟩
 
@@ -75,9 +73,6 @@ theorem act (b : Bool) (r : U k) (Y : Rect d k) :
     R (twist b r) Y = pm b • R r Y := by
   cases b <;> simp [twist,pm,R_neg]
 
-#print axioms mate
-#print axioms row
-#print axioms col
 end Snap
 end
 end MIPStar.Connes.Phase3Small

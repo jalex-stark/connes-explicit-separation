@@ -50,16 +50,4 @@ theorem score_bound (hs : s ≤ P) (hp : 0 ≤ P) (hq : P ≤ 1) (hv : v < 1)
   rw [Real.sq_sqrt (mul_nonneg hv'.le hp), mul_pow, Real.sq_sqrt (sub_nonneg.mpr hq)] at h2
   exact (le_div_iff₀ hden).mpr (by linarith only [h2])
 
-/-- Uniform coefficient version, allowing slack in the combined price. -/
-theorem score_of_price {C : ℝ} (hs : s ≤ P) (hp : 0 ≤ P) (hq : P ≤ 1) (hv : v < 1)
-    (h : 0 < P → Real.sqrt ((1-v)*P) ≤ price e c β * Real.sqrt (1-P))
-    (hC : price e c β ≤ C) :
-    s ≤ C^2 / (1-v + C^2) :=
-  score_bound hs hp hq hv fun hp' =>
-    (h hp').trans (mul_le_mul_of_nonneg_right hC (Real.sqrt_nonneg _))
-
-#print axioms cube_charge
-#print axioms charge_of_cross
-#print axioms score_bound
-#print axioms score_of_price
 end MIPStar.Connes.Dinur.BridgeClosed

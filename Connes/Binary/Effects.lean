@@ -81,8 +81,5 @@ theorem mixed (S : CoStrategy X Y A B H) (x x' y a a' b) (t : ℝ) :
     (mul_le_mul_of_nonneg_left (joint_bound S x y a b) (sq_nonneg t))
     (joint_bound S x' y a' b))
 
-#print axioms complement_nonneg
-#print axioms mixed
-
 end
 end MIPStar.Connes.Binary

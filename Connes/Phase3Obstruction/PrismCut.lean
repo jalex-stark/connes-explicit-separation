@@ -38,5 +38,4 @@ theorem cut (hp : IsStarProjection P) (hx : 0 ≤ X)
     exact (wideDistance hy hp ht.1 ht.2).trans (mul_le_mul_of_nonneg_left hm (by norm_num))
   · exact (le_div_iff₀' hA).mp he
 
-#print axioms cut
 end MIPStar.Connes.Phase3Obstruction.Prism

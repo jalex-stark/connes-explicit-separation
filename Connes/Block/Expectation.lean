@@ -78,9 +78,6 @@ theorem E_adj (x : M d) : E A xᴴ = (E A x)ᴴ := by
   rw [← ip_both_adj a, ← ip_both_adj a (E A x)ᴴ, conjTranspose_conjTranspose,
     conjTranspose_conjTranspose, E_pair A (mem_adj ha)]
 
-theorem E_symm (x y : M d) : ip (E A x) y = ip x (E A y) := by
-  rw [← E_pair A (E_mem A x), ip_comm, E_pair A (E_mem A y), ip_comm]
-
 theorem E_pyth (x : M d) : q (x - E A x) = q x - q (E A x) := by
   have h : ip x (E A x) = q (E A x) := by
     rw [ip_comm, ← E_pair A (E_mem A x), ip_self]
@@ -132,9 +129,6 @@ theorem E_contract {x : M d} (hx : ‖x‖ ≤ 1) : ‖E A x‖ ≤ 1 := by
     (posSemidef_conjTranspose_mul_self (E A x)).nonneg).mpr ((E_schwarz A x).trans h)
   rwa [← star_eq_conjTranspose, CStarRing.norm_star_mul_self, ← sq,
     sq_le_one_iff₀ (norm_nonneg _)] at h'
-
-#print axioms E_best
-#print axioms E_contract
 
 end
 end MIPStar.Connes.Block

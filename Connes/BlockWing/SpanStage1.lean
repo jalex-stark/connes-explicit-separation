@@ -384,6 +384,4 @@ theorem stage1 : StepTest scheme find 1 10 := by
   · exact a40t0
   · exact a32t23
 
-#print axioms stage1
-
 end MIPStar.Connes.BlockWing.Span

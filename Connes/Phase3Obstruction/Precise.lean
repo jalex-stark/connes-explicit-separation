@@ -1,4 +1,13 @@
-import Connes.Phase3Obstruction.Timed
+import Connes.Phase3Obstruction.Firm
+import Connes.Phase3Obstruction.Pump
+import Connes.Phase3Obstruction.Meter
+import Connes.Phase3Obstruction.Levels
+import Connes.Phase3Obstruction.Shade
+import Connes.Phase3Obstruction.Short
+import Connes.Phase3Obstruction.Rate
+import Connes.Phase3Obstruction.Fund
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Stage
 
 /-!
 Retain Cut.weighted_comm's square root of two. The row encoding
@@ -180,5 +189,4 @@ theorem rawPrecise {k : ℕ} [NeZero d] (T : Matrix (Fin d) (Fin k) ℂ)
   exact ⟨fun i => (hx i).trans (by linarith only [hθ]),
     preciseRows (weight_self T) (fun i => (hx i).trans (by linarith only [hθ])) hz⟩
 
-#print axioms rawPrecise
 end MIPStar.Connes.Phase3Obstruction

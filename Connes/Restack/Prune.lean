@@ -64,6 +64,4 @@ theorem prune [NeZero d] [NeZero m] [NeZero h] {U : Fin h → UnitaryMatrix d}
     obtain ⟨S, hne, hle, _⟩ := R.exists_nonzero
     exact ⟨S, hne, partition_pos S, hle⟩
 
-#print axioms prune
-
 end MIPStar.Connes.Restack

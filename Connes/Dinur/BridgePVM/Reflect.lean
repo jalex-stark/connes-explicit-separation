@@ -60,5 +60,4 @@ theorem reflect {τ ι : Type} [Fintype τ] [DecidableEq τ] [Fintype ι] [Decid
     R x + R x = R (x + y) + R (x - y) := by rw [map_add, map_sub]; abel
     _ = y + y := by rw [hadd, hsub]; abel
 
-#print axioms reflect
 end MIPStar.Connes.Dinur.BridgePVM

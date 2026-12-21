@@ -1,4 +1,9 @@
-import Connes.Phase3Small.TideGames
+import Connes.Phase3Small.TideBound
+import Connes.Phase3Small.TidePins
+import Connes.Phase3Small.CoastCost
+import Connes.Phase3Small.GrainLinks
+import Connes.Phase3Small.LarkClosed
+import Connes.Phase3Small.QuillClosed
 import Connes.Phase3Weft.Billed
 
 /-! The relay comparisons expensive enough to affect the final budget
@@ -17,19 +22,6 @@ instance (x : Fin l) (y : Fin t) : Decidable (Cheap (w:=w) r s x y) := by
   unfold Cheap; infer_instance
 
 def Checked := ∀ x, (o.choices x).all (fun y => decide (Cheap (w:=w) r s x y)) = true
-
-instance : Decidable (Checked (w:=w) r s o) := by
-  unfold Checked; infer_instance
-
-set_option maxHeartbeats 3500000 in
-set_option maxRecDepth 32768 in
-theorem quill : Checked (w:=Quill.mask) Quill.centers Quill.sheet QuillPayload.board := by
-  decide +kernel
-
-set_option maxHeartbeats 3500000 in
-set_option maxRecDepth 32768 in
-theorem lark : Checked (w:=Lark.mask) Lark.centers Lark.sheet LarkPayload.board := by
-  decide +kernel
 
 noncomputable section
 variable {r s o} {T : Rect d k} {δ : ℝ}
@@ -62,29 +54,6 @@ theorem group (A : Meter I d) (B : Meter I k) (T : Rect d k)
     simp [e,j]
 
 include h
-theorem bound (x : Fin l) (y : Fin t) (e : y ∈ o.choices x) (v : I) :
-    let f := s.row x y
-    let g := ban (o.check x y) f v
-    size (((D.a (s.p.x x)).post f).P v*T*((D.b (s.p.y y)).post g).P true) ≤
-      (Coast.cost (w:=w) r s x y : ℝ)/10*δ := by
-  let f := s.row x y
-  let g := ban (o.check x y) f v
-  let B := D.b (s.p.y y)
-  obtain ⟨k,_,q⟩ := h x y e
-  have l : size (((D.a (s.p.pass x y)).post f).P v*T*(B.post g).P true) ≤
-      (Coast.hitCost (w:=w) r (s.p.pass x y) (s.p.y y) : ℝ)/10*δ := by
-    apply D.hit _ _ k
-    intro i j hi hj
-    obtain ⟨a,ha,ea⟩ := of_decide_eq_true hj
-    exact Bool.eq_false_iff.mpr fun t => Bool.false_ne_true (ea.symm.trans (q a j i (hi.trans ha.symm) t))
-  have p := (Coast.agree D h x y e v).rproj ((B.post g).proj true)
-  apply p.bound.trans
-  unfold Coast.cost
-  push_cast
-  linarith only [l]
 
-#print axioms bound
-#print axioms lark
-#print axioms quill
 end
 end MIPStar.Connes.Phase3Small.Drift

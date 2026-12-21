@@ -73,6 +73,5 @@ theorem gapMean [NeZero d] (H : Fin 5 → UnitaryMatrix d) (P : Fin 95 → Unita
 
 variable {d : ℕ} [NeZero d] {δ : ℝ}
 
-#print axioms gapMean
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

@@ -79,8 +79,6 @@ theorem capture (hd : 0 ≤ δ) (hc : corr.IsProb) (hs : 9*(1 - (played w c f g)
   intro a b hv
   exact of_decide_eq_true (Bool.and_eq_true _ _ |>.mp hv).1
 
-#print axioms whole
-#print axioms capture
 end Entry
 
 variable {s : Packet w.p c T δ} (t : Strong w c T δ s.p s.q)
@@ -113,6 +111,5 @@ theorem deep (h : energy s.rates ≤ 4*δ^2) (r : Transfer (s.gauge h)) :
   rw [twice,twice]
   exact preimage t u.1 v.1 u.2 v.2 f g a b z
 
-#print axioms deep
 end
 end MIPStar.Connes.Phase3Small.Mask

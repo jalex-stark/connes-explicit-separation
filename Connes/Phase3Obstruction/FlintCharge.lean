@@ -95,7 +95,5 @@ theorem flatTransfer (p : Chart a b x y δ c t) (hx : matrixOpNorm X ≤ 1) {z :
     (z:=z) (by rw [(P_proj m).residual,(Q_proj m).residual]; exact t₁) (charges p hx).1 (charges p hx).2
   rwa [s,e,e,e] at u
 
-#print axioms transfer
-#print axioms flatTransfer
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

@@ -41,8 +41,5 @@ theorem march (q : Bound T η a (u*x) (x*u)) (m : Moves T η b x z) (n : ℕ) :
       show n*(a+2*b)+(a+2*b) = n*(a+2*b)+2*b+a by omega]
     exact s.trans (q.left _)
 
-#print axioms repeatRight
-#print axioms repeatConj
-#print axioms march
 end
 end MIPStar.Connes.Phase3Gap.Tidal

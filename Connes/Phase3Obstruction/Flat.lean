@@ -90,5 +90,4 @@ theorem flatBounds (n i j k : F) :
     a.mono (by linarith only [p.pos,disp_digit p.dx n]),
     b.mono (by linarith only [p.pos,disp_digit p.dy n])⟩
 
-#print axioms flatBounds
 end MIPStar.Connes.Phase3Obstruction

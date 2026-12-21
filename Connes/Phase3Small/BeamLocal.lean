@@ -40,6 +40,5 @@ theorem local_bound {A B : Type} [Fintype A] [DecidableEq A] [Fintype B] [Decida
   have m := Mask.raw t u v h f g a b bad
   linarith only [m]
 
-#print axioms local_bound
 end
 end MIPStar.Connes.Phase3Small.Beam

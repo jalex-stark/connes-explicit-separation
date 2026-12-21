@@ -1,6 +1,33 @@
 import Connes.Phase3Gap.SlimSigns
-import Connes.Phase3Gap.Radius
-import Connes.Phase3Obstruction.QuadResult
+import Connes.Phase3Gap.Minor
+import Connes.Braid.Vector
+import Connes.Phase3Gap.Chord
+import Connes.BlockBias.SaberVector
+import Connes.SaberSeal
+import Connes.Braid.FrameCycles
+import Connes.Phase3Gap.Six
+import Connes.Braid.FrameEdges
+import Connes.FocusWitness
+import Connes.SaberEdges
+import Connes.BlockBias.SaberRead
+import Connes.BlockBias.SaberPeriod
+import Connes.Phase3Gap.Sectors
+import Connes.Phase3Gap.NewForce
+import Connes.Phase3Obstruction.Short
+import Connes.Phase3Obstruction.Rate
+import Connes.Phase3Obstruction.Pump
+import Connes.Phase3Obstruction.Fund
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Stage
+import Connes.Phase3Obstruction.Distance
+import Connes.Phase3Obstruction.Quad
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.SkewHeat
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
 import Connes.Tradeoff.Single17x12
 
 /-! Redistribute the Single17x12 payload by the color and outcome of
@@ -139,21 +166,4 @@ theorem last : shape.right.Safe plan.right := by unfold Codec.Safe; decide +kern
 def small : CGame := game shape plan Single17x12.baseBoard
 theorem unit_weights (x : Fin 67) (y : Fin 45) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem at_threshold {i z : ℕ} (f : Weft.Forces Single17x12.baseBoard z) (h : ¬ Witness (tiny i)) :
-    Bundle.Result small 67 45 7 7 (2*i+2*z+70) := by
-  obtain ⟨G, _, ⟨v⟩⟩ := Crown.solution
-  have hg := Double.transfer Single17x12.valid0 v.nontrivial v.involution
-    v.central (Fold65.magic v) (Fold65.fits v)
-  rw [show 2*i+2*z+70 = loss i z 12 by unfold loss price; omega]
-  exact Slim.close v.nontrivial v.central hg (by decide) layout first last f h
-
-theorem closed : Bundle.Result small 67 45 7 7 404 :=
-  at_threshold (i:=167) (z:=0) (Six.foldBase) Phase3Obstruction.no167
-
-#print axioms layout
-#print axioms first
-#print axioms last
-#print axioms unit_weights
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Fir

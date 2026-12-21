@@ -59,6 +59,4 @@ theorem exists_charts (H : Twist U) (hsym : ∀ u w, H.bit u w = H.bit w u)
   obtain ⟨D,reg,good⟩ := exists_mask_list H hsym hinj size tail
   exact ⟨D,reg,good,⟨Charts.ofRegular hinj reg⟩⟩
 
-#print axioms exists_mask_list
-#print axioms exists_charts
 end MIPStar.Connes.Dinur.BridgePath

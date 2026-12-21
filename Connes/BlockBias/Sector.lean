@@ -46,7 +46,5 @@ theorem eigen {u : U d} (g : AtVec T a (u*u) 1) :
 theorem price {a b c : ℝ} (p : a ≤ b) (q : 0 ≤ b) (r : 0 ≤ c) (w : c ≤ 8) :
     c*a ≤ 8*b := mul_le_mul_of_nonneg_left p r |>.trans (mul_le_mul_of_nonneg_right w q)
 
-#print axioms slide
-
 end
 end MIPStar.Connes.BlockBias

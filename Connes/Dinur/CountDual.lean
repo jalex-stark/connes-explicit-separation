@@ -77,7 +77,5 @@ theorem dual {N : ℕ} {p : ℕ → ℝ} {c : ι → Cut} {z v b : ℝ}
   rw [all_tests,le_div_iff₀ (sub_pos.mpr h)]
   linarith only [lower]
 
-#print axioms price
-#print axioms dual
 end
 end MIPStar.Connes.Dinur.CountLaw

@@ -73,5 +73,4 @@ theorem Path.estimate (h : Path U n q X) (hn : n = 2^21) (hq : 0 ≤ q)
     exact (w Z).trans (mul_le_mul_of_nonneg_right
       (by linarith only [Real.sqrt_nonneg (cost U (heat U n X))]) (Real.sqrt_nonneg _))
 
-#print axioms Path.estimate
 end MIPStar.Connes.Accel

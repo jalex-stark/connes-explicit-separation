@@ -34,5 +34,4 @@ theorem ledger_step (hn : n = 2^21) (hm : m ≤ 2000)
     exact inverse_small (B:=B) (fun i => u (.inr (.inl i))) y
       (mul_nonneg (by norm_num) (budget_nonneg _ ha)) he
 
-#print axioms ledger_step
 end MIPStar.Connes.Accel

@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.CompassMoments
+import Connes.Phase3Obstruction.CompassCost
 
 /-! Apply the centered slide of Compass to the uniform chart of
 OrientedWalk. The weight is the identity so all displacements vanish. -/
@@ -39,6 +39,5 @@ theorem chart (p : Clean δ a b) (h : Pair δ a b) (u : Near (2*δ) x a) (v : Ne
     unfold rightFee yFee axis Atlas.toll
     linarith only [w]
 
-#print axioms chart
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

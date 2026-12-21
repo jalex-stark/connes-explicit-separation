@@ -45,6 +45,4 @@ theorem transfer_ucp (R : Pruned C m) (F : CMatrix d →CP CMatrix d) (hF : F 1 
   · refine (compress_root R hz).trans ?_
     linarith only [he, hb]
 
-#print axioms transfer_ucp
-
 end MIPStar.Connes.Restack

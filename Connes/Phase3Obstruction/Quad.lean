@@ -73,5 +73,4 @@ theorem quadLamps {L : Fin 5 → UnitaryMatrix d} {U : Fin 95 → UnitaryMatrix 
   unfold totalFive
   linarith only [t]
 
-#print axioms quadLamps
 end MIPStar.Connes.Phase3Obstruction

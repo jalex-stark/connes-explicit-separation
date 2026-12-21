@@ -12,7 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 ROOTS = (
     "Connes.Clip57",
     "Connes.DoubleGames",
-    "Connes.CarryTrade",
+    "Connes.Tradeoff.Shard55",
+    "Connes.Tradeoff.Single10",
+    "Connes.Tradeoff.Single11",
+    "Connes.Tradeoff.Single13x8",
+    "Connes.Tradeoff.Single14x8",
+    "Connes.Tradeoff.Single17x12",
+    "Connes.Tradeoff.SingleWing",
     "Connes.Phase3Gap.Fjord",
     "Connes.LowerBd.Bits",
     "Connes.GapFormal.Questions",
@@ -22,6 +28,9 @@ PREFIXES = ("Connes", "LeanMipstar", "GaoYuZhi", "Support")
 PORT = ROOT / "third_party" / "gao-yu-zhi"
 IMPORT = re.compile(r"^(?:public )?import ([\w.]+)\s*(?:--.*)?$", re.M)
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+# The saved phase3 logs predate the move of the `Carry` chain to `Deprecated/`.
+CARRY = {"MIPStar.Connes.Carry." + n for n in (
+    "no", "paper", "other", "ten", "eleven", "thirteen", "fourteen", "seventeen", "singleWing")}
 AXIOMS = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
 
 
@@ -90,7 +99,7 @@ def logs(folder):
             require(set(axioms.split(", ")) <= ALLOWED, f"Unexpected axioms of {name}")
     found = {name for name, _ in AXIOMS.findall(check + trade)}
     replay = (ROOT / "tools/analysis/Replay.lean").read_text(encoding="utf-8")
-    expected = set(re.findall(r"`(MIPStar\.Connes\.[.\w]+)", replay))
+    expected = set(re.findall(r"`(MIPStar\.Connes\.[.\w]+)", replay)) | CARRY
     require(len(expected) == 24 and found == expected, f"Check list mismatch {expected ^ found}")
     require("Game D matches data/double_table.txt byte for byte." in check, "No table comparison")
     require("(3, 3, 61, 58)" in check and "(9, 9, 6735)" in check, "Unexpected D")

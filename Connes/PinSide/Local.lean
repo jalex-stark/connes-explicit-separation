@@ -50,7 +50,4 @@ theorem recover {D : H →L[ℂ] H} (ha : Effect A) (hb : Effect B)
   linarith only [h,dual ha hb hr hc ht ar br ac bc at' bt ψ,by_tag ha hd hr C T ψ,
     (sq_nonneg _).trans (consistency ha hr ψ)]
 
-#print axioms dual
-#print axioms floor
-#print axioms recover
 end MIPStar.Connes.PinSide

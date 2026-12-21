@@ -48,5 +48,4 @@ def Tilt {F X : Type} [DecidableEq I] (H : Scheme F L X I)
     (a : F → X → I → L → ℝ) : Prop :=
   ∀ f x l i, H.seed f l * H.hit f x l i = H.base f i * a f x i l
 
-#print axioms reweight
 end MIPStar.Connes.Dinur.BridgeJoin

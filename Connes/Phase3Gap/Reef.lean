@@ -112,8 +112,5 @@ theorem repair (h : valid (Skiff.dual c) s)
     simp_rw [eq]
     exact loss h w x y v
 
-#print axioms visible
-#print axioms loss
-#print axioms repair
 end
 end MIPStar.Connes.Phase3Gap.Reef

@@ -116,6 +116,5 @@ theorem activate (p : Port T B F G δ) (r : Port T B H J δ) (n : 0 ≤ δ)
   have g := round_mirror h b (capture p r n b z)
   exact ⟨_,matrixHalfProjection_isStarProjection _,g.mono (by linarith)⟩
 
-#print axioms activate
 end
 end MIPStar.Connes.Prism

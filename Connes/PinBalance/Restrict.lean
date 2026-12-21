@@ -55,6 +55,4 @@ theorem win {p : Corr X Y Bit Bit} {q : Corr Z W Bit Bit}
 
 end Support
 
-#print axioms Support.total
-#print axioms Support.win
 end MIPStar.Connes.PinBalance

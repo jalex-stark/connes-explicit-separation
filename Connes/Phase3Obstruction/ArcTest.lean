@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.ArcResult
+import Connes.Phase3Obstruction.ArcStart
 
 namespace MIPStar.Connes.Phase3Obstruction.Arc
 open AltPort Crown Weighted Hinge
@@ -7,53 +7,5 @@ set_option maxRecDepth 16000
 
 theorem numerals : weight 46 = 43676/4096 ∧ age 46 = 1740436/4096 := by
   norm_num [weight,age,levelFee,level]
-
-theorem common :
-    let t := 2*(71/100*tiny 120)
-    Fits 5 t t t t ⟨294*t,36*t,6*t,40*t,168*t,168*t,140*t⟩ (12288*t) := by
-  norm_num [Fits,totalRate,subtotal,numerals.1,numerals.2,fullRate,North.extra,baseRate,shearRate,Atlas.rateTip,
-    Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
-    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms common
-theorem profile :
-    let t := tiny 123/55
-    Fits 26 (3092*t) (123*t) (117*t) (1291*t)
-      ⟨86075*t,20150*t,8976*t,123660*t,310572*t,465119*t,246789*t⟩ (2160000*t) := by
-  norm_num [Fits,totalRate,subtotal,numerals.1,numerals.2,fullRate,North.extra,baseRate,shearRate,Atlas.rateTip,
-    Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
-    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms profile
-
-theorem older :
-    let t := tiny 123/71
-    Fits 34 (4056*t) (123*t) (117*t) (1291*t)
-      ⟨86075*t,20150*t,8976*t,142680*t,348612*t,681269*t,544393*t⟩ (2160000*t) := by
-  norm_num [Fits,totalRate,subtotal,numerals.1,numerals.2,fullRate,North.extra,baseRate,shearRate,Atlas.rateTip,
-    Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
-    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms older
-
-theorem checkedValley :
-    let t := tiny 123/46
-    Fits 26 (2578*t) (102*t) (923/10*t) (109198/100*t)
-      ⟨74311*t,17252*t,7590*t,103085*t,258269*t,387886*t,205736*t⟩ (1412926*t) := by
-  norm_num [Fits,totalRate,subtotal,numerals.1,numerals.2,fullRate,North.extra,baseRate,shearRate,Atlas.rateTip,
-    Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
-    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms checkedValley
-
-theorem checkedCarina :
-    let t := tiny 123/27
-    Fits 14 (2578*t) (102*t) (923/10*t) (109198/100*t)
-      ⟨74311*t,17252*t,7590*t,103085*t,102944*t,189166*t,205736*t⟩ (1412926*t) := by
-  norm_num [Fits,totalRate,subtotal,numerals.1,numerals.2,fullRate,North.extra,baseRate,shearRate,Atlas.rateTip,
-    Ledger.load,Ledger.path,tiny,lampRate,pairRate,plainRate,Dawn.Slide.charge,Dawn.Slide.mean,Dawn.Slide.flatMean,
-    Dawn.Slide.flatBase,Atlas.first,Atlas.second,Atlas.arm,Atlas.link,Atlas.span,Atlas.commute,Atlas.order,Atlas.fromA,Atlas.fromB,Dawn.Slide.step,Dawn.Slide.bend,Dawn.Slide.toll]
-
-#print axioms checkedCarina
 
 end MIPStar.Connes.Phase3Obstruction.Arc

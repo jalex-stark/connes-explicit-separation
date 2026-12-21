@@ -41,6 +41,5 @@ theorem combined {d k : ℕ} {P : M d} {B C R S : M k} {a b c : ℝ} {T : Rect d
   rw [Matrix.mul_assoc _ W W,ww,Matrix.mul_one,Matrix.mul_assoc T] at q
   exact q
 
-#print axioms combined
 end
 end MIPStar.Connes.Phase3Gap.Fork

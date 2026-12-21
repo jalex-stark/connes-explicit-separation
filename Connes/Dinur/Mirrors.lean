@@ -74,7 +74,5 @@ theorem mirrored : Mirrored := by
     simp only [CoStrategy.corr,bothSides,v,normSq,coeff,Sum.elim_inl,Sum.elim_inr,zero,
       inner_zero_right,Complex.zero_re]
 
-#print axioms mirror_effect
-#print axioms mirrored
 end
 end MIPStar.Connes.Dinur.Ticket

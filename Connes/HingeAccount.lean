@@ -49,8 +49,6 @@ theorem recut (h : Account B n k q X) (hy : Y ≤ (4:ℝ) • X) :
   rw [← Complex.coe_smul,map_smul,Complex.coe_smul] at m
   exact score_four B m
 
-#print axioms of_total
-#print axioms recut
 end Account
 end
 end MIPStar.Connes.Hinge

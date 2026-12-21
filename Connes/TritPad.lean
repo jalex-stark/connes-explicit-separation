@@ -80,7 +80,5 @@ theorem rectangle :
   rw [g,r]
   fin_cases a <;> fin_cases b <;> rfl
 
-#print axioms rectangle
-
 end
 end MIPStar.Connes.Trit

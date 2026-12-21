@@ -47,7 +47,5 @@ theorem bisect (h : IsHermitian H) (b : IsStarProjection B)
       rw [IsHermitian,conjTranspose_sub,conjTranspose_one,h.eq]) v _) 2)
     (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (cut_norm p h u _) 2)
 
-#print axioms pieces
-#print axioms bisect
 end
 end MIPStar.Connes.Phase3Wing.Balance

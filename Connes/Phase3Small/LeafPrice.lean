@@ -51,6 +51,5 @@ theorem comm_price (i : Fin t) (p : Fern.Path m) (z : Seed m t)
     ((Harbor.branch D _ _ _ _ s₃).mono (by linarith only [mul_le_mul_of_nonneg_right C h]))).trans
   linarith only [mul_le_mul_of_nonneg_right H (sq_nonneg δ),sq_nonneg δ]
 
-#print axioms comm_price
 end
 end MIPStar.Connes.Phase3Small.Leaf

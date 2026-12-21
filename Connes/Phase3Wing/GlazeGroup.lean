@@ -53,7 +53,5 @@ theorem grouped (A : Meter I d) (B : Meter I k) (T : Rect d k)
   · have j : ban V f (f a) b = true := decide_eq_true ⟨a,rfl,Bool.eq_false_iff.mpr e⟩
     cases he : f a <;> simp only [he] at j <;> simp [e,j]
 
-#print axioms grouped
-#print axioms change_bit
 end
 end MIPStar.Connes.Phase3Wing.Glaze

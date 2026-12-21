@@ -40,9 +40,6 @@ theorem D_sum : (∑ i, a.D i) ≤ 1 := by
   exact matrixResolventDifferenceFamily_sum_le_one sch.lam_pos
     (le_refl 0) a.extended a.extended_proj n
 
-theorem D_le (i : Fin n) : a.D i ≤ 1 :=
-  (Finset.single_le_sum (f := a.D) (fun j _ => a.positive j) (Finset.mem_univ i)).trans a.D_sum
-
 theorem D_rank (i : Fin n) : (a.D i).rank ≤ (a.F i).rank := by
   have he := matrixProjectionResolventDifference_rank_le sch.lam_pos
     (a.state_nonneg i) (a.extended_proj i)

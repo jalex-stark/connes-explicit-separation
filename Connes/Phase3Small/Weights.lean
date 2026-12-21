@@ -143,9 +143,6 @@ theorem size_le (i : I) : size (g.atC i) ≤ size (g.atC 0) + A := by
   have h := Square.Close.bound (r.to_zero i)
   rwa [size,size,L,R,rectHSNorm_unitary_mul,rectHSNorm_mul_unitary] at h
 
-#print axioms crossed
-#print axioms relay
-#print axioms shift_step
 end Gauge
 end
 end MIPStar.Connes.Phase3Small

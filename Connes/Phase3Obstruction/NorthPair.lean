@@ -59,7 +59,5 @@ theorem right (p : Replica D x y a b v h o μ δ) (dx : disp x D ≤ μ) (dy : d
   linarith only [g,disp_digit dy n,t.pos,m,f.ox.pos,
     mul_nonneg (Nat.cast_nonneg (α:=ℝ) k.val) m]
 
-#print axioms left
-#print axioms right
 end
 end MIPStar.Connes.Phase3Obstruction.North

@@ -103,7 +103,5 @@ theorem Small.propagate (h : B.Small X s) (g : B.Strong δ) (hx : matrixOpNorm X
     rw [ad, mul_inv_rev, inv_inv, mul_inv_rev, inv_inv, act_mul, act_mul]
     exact (((h.back g hx).shear g (m _ _ hx)).rotate g (m _ _ (m _ _ hx))).mono (by linarith)
 
-#print axioms Small.propagate
-
 end
 end MIPStar.Connes.Weighted.Six

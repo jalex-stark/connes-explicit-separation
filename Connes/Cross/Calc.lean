@@ -34,12 +34,6 @@ theorem sign_sq (p : IsStarProjection P) : sign p * sign p = 1 := by
   rw [sign_val,sub_mul,one_mul,mul_sub,mul_one,add_mul,mul_add,p.isIdempotentElem.eq]
   abel
 
-theorem sign_other (p : IsStarProjection P) : sign p.one_sub = -sign p := by
-  apply Subtype.ext
-  change (sign p.one_sub).val = -(sign p).val
-  rw [sign_val,sign_val]
-  abel
-
 theorem sign_L (p : IsStarProjection P) (T : Rect d k) :
     L (sign p) T = P*T + P*T - T := by
   rw [L,sign_val,Matrix.sub_mul,Matrix.one_mul,Matrix.add_mul]

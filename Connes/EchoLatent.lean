@@ -1,4 +1,6 @@
-import Connes.EchoClip
+import Connes.EchoRules
+import Connes.ClipPerfect
+import Connes.Sync.Raw
 import Connes.SyncScore.Regroup
 
 /-! ECHO §8. For event regrouping, replace the predicate only
@@ -42,6 +44,5 @@ theorem latent (G : Game X Y A B) (e : Bool ≃ B)
   obtain ⟨E,_,_,_,T,a,b,c,d⟩ := t
   exact ⟨E,_,_,_,T,a,fun x y i v hp hv => b x y i v (by simp [complete,hp,hv]),c,d⟩
 
-#print axioms latent
 end
 end MIPStar.Connes.Echo

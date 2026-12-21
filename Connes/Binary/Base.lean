@@ -158,9 +158,5 @@ theorem classical_gap (w : Budget G W) (h : ¬ Perfect G) : G.cValue ≤ 1 - 1/W
   rw [show Game.detCorr f g x y (f x) (g y) = 1 by simp [Game.detCorr]] at hq
   exact hq.trans (mul_le_mul_of_nonneg_left (charge_le G hp x y _ _) w.pos.le)
 
-#print axioms budget
-#print axioms charges
-#print axioms classical_gap
-
 end
 end MIPStar.Connes.Binary

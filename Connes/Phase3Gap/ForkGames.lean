@@ -24,8 +24,6 @@ theorem reach_at {i z : ℕ} (f : Point.Forces board z) (h : ¬ Point.Witness (t
   exact Phase3Wing.Twill.Bundle.weak_close equiv safeA safeB v.base.nontrivial v.base.central
     (good _ _ (Branch.good _ _ hg)) (by decide) routing f h
 
-#print axioms fork_price
-#print axioms reach_at
 end MIPStar.Connes.Phase3Gap.Bay
 
 namespace MIPStar.Connes.Phase3Gap.Twill
@@ -46,6 +44,4 @@ theorem reach_at {i z : ℕ} (f : Point.Forces board z) (h : ¬ Point.Witness (t
   exact Slim.reach_close equiv v.base.nontrivial v.base.central
     (Bay.good _ _ (Branch.good _ _ hg)) (by decide) layout safeA safeB f h
 
-#print axioms fork_price
-#print axioms reach_at
 end MIPStar.Connes.Phase3Gap.Twill

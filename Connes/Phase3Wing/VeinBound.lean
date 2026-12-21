@@ -34,18 +34,4 @@ theorem original_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) : RectResult small
   rw [show 2*r+92 = (r+42)*2+8 by omega]
   exact original_from (obstruction h)
 
-theorem routed_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
-    Tradeoff.SingleRect.Result Tradeoff.SingleWing.game 13 16 (2*r+110) := by
-  rw [show 2*r+110 = (r+42+9)*2+8 by omega]
-  exact routed_from (obstruction h) (by omega)
-
-theorem nested_of (h : ¬ Phase3Gap.Point.Witness (tiny r)) : Nest.Result Nest.game (2*r+126) := by
-  rw [show 2*r+126 = (r+42+19)*2+4 by omega]
-  exact Nest.close (by omega) (obstruction h)
-
-#print axioms witness
-#print axioms obstruction
-#print axioms original_of
-#print axioms routed_of
-#print axioms nested_of
 end MIPStar.Connes.Phase3Wing.Vein

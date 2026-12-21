@@ -44,8 +44,4 @@ theorem prob_total (q : Q) : ∑ u, S.corr q q u u = 1 := by
   exact (Finset.sum_eq_single u (fun v _ huv => not_not.mp (fun hn => huv (hs _ _ _ hn).symm))
     (by simp)).symm
 
-#print axioms off
-#print axioms matched
-#print axioms diagonal
-#print axioms prob_total
 end MIPStar.Connes.SyncScore

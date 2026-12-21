@@ -47,5 +47,4 @@ theorem shortSeries {L : Fin 5 → UnitaryMatrix d} {U : Fin 95 → UnitaryMatri
   unfold totalFive
   linarith only [t,show 0 ≤ ∑ i, disp (L i) X ^ 2 from sum_nonneg fun _ _ => sq_nonneg _,
     sq_nonneg δ]
-#print axioms shortSeries
 end MIPStar.Connes.Phase3Obstruction.Sundial

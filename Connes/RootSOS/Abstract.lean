@@ -121,7 +121,4 @@ theorem exact_gap (u : Fin 6 → G) (hu : AllTriples (Laws Eq) u)
       linarith only [h1 a,h1 b]
   simpa only [mul_zero, add_zero] using orbit_gap u D hu' hb v hv h0 hk
 
-#print axioms orbit_gap
-#print axioms exact_gap
-
 end MIPStar.Connes.RootSOS

@@ -107,6 +107,4 @@ def crossed (C L M : Op ι) (hc : Small C 1) (hl : Lᴴ = L) (hl2 : L * L = L)
     simp only [fromBlocks_multiply, Matrix.zero_mul, Matrix.mul_zero, add_zero, zero_add]
     exact off_small hr hp
 
-#print axioms Trial.two
-#print axioms crossed
 end MIPStar.Connes.Dinur.BridgeWalsh

@@ -63,6 +63,5 @@ def weighted : Rich w c l.state (gain τ*δ) where
     intro t
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j t)).trans hj))
 
-#print axioms weighted
 end
 end MIPStar.Connes.Phase3Small.Mask

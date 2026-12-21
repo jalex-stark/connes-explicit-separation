@@ -54,18 +54,6 @@ theorem local_reverse (x y c : ℝ) :
 
 variable {E : Type*} [Fintype E]
 
-/-- Weighted zero mean bounds the second moment by the squared error of
-any competing scalar, so the matrix proof need not choose a median. -/
-theorem centred (m v : E → ℝ) (hm : ∀ i, 0 ≤ m i)
-    (hv : ∑ i, m i * v i = 0) (a : ℝ) :
-    ∑ i, m i * v i ^ 2 ≤ ∑ i, m i * (v i - a)^2 := by
-  have h (i : E) :
-      m i * v i^2 - (2*a) * (m i*v i) ≤ m i * (v i-a)^2 := by
-    linarith [mul_nonneg (hm i) (sq_nonneg a)]
-  have ht := sum_le_sum (s := univ) (fun i _ => h i)
-  rw [sum_sub_distrib, ← mul_sum, hv, mul_zero, sub_zero] at ht
-  exact ht
-
 /-- A single flow. For conditional blocks use an edge index containing the
 block, so the same centre appears at both endpoints. -/
 structure Flow (E : Type*) [Fintype E] where
@@ -106,11 +94,6 @@ theorem reverse :
   exact h
 
 end Flow
-
-#print axioms retained
-#print axioms centred
-#print axioms Flow.gradient
-#print axioms Flow.reverse
 
 end
 end MIPStar.ConnesDrift

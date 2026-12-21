@@ -40,5 +40,4 @@ theorem walk (U B H G I E F C : Op ι)
   rw [mulVec_mulVec] at h
   exact h.le
 
-#print axioms walk
 end MIPStar.Connes.Dinur.BridgePath

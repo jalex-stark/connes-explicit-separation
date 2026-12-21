@@ -47,5 +47,4 @@ theorem capAt (g : Shift U q) (X : CMatrix d) (hx : matrixOpNorm X ≤ 1)
   rw [hn,twice]
   exact cap g X hx m
 
-#print axioms capAt
 end MIPStar.Connes.Phase3Obstruction.Sundial

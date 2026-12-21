@@ -800,11 +800,4 @@ theorem separation :
   rw [show Clip.bits 568 11 9 = 1235 by decide] at z
   exact ⟨commuting,z,z.trans_lt (sub_lt_self _ (Crown.tiny_pos _))⟩
 
-#print axioms supplied
-#print axioms permits
-#print axioms enough
-#print axioms honest
-#print axioms sizes
-#print axioms separation
-
 end MIPStar.Connes.Clip57

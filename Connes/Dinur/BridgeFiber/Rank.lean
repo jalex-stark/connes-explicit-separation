@@ -91,9 +91,4 @@ theorem good_nonempty (H : V →ₗ[K] Y) (x : V) (W : Type)
   rw [lt_div_iff₀ hd, zero_mul] at hfrac
   exact Fintype.card_pos_iff.mp (by exact_mod_cast hfrac)
 
-#print axioms bad_card_mul
-#print axioms full_fraction_lower
-#print axioms full_fraction_of_lower
-#print axioms good_nonempty
-
 end MIPStar.Connes.Dinur.BridgeFiber

@@ -87,6 +87,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ) (g : Registers T Q (
   · exact Harp.triple (a:=37) (b:=55) (c:=18) ev n 22 true false
       (Foil.select true false k45.2) rfl (by decide) (by decide)
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Harp

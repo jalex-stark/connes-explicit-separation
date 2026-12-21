@@ -3,7 +3,7 @@ import Connes.Phase3Wing.Slender
 import Connes.Phase3Wing.VeinPivot
 import Connes.Phase3Wing.Quanta
 import Connes.Phase3Wing.Corners
-import Connes.Phase3Wing.Plate
+import Connes.Phase3Wing.Layer
 import Connes.BlockWing.SpanData
 import Connes.Taper.Combine
 
@@ -368,5 +368,4 @@ theorem second : Charges scheme find 1 := by
   · exact a40t0
   · exact a32t23.mono (by push_cast; linarith only [g.nonneg])
 
-#print axioms second
 end MIPStar.Connes.Phase3Wing.Vein

@@ -66,7 +66,5 @@ theorem near (h : Raw T Q X scheme δ) (g : Registers T Q (57000*δ))
   · exact Harp.tagged h g a b
   · exact (Harp.tagged (x:=y) (y:=x) h g a b).flip
 
-#print axioms data
-#print axioms near
 end
 end MIPStar.Connes.Phase3Wing.Harp

@@ -1350,7 +1350,6 @@ theorem period {d k : ℕ} {η : ℝ} {Z : Rect d k}
   signs X (metricBook m he) (-1) (Bound Z η) (fun _ _ => Iff.rfl)
     (fun _ _ => Iff.rfl) h
 
-#print axioms period
 end
 
 end MIPStar.Connes.BlockBias.Saber

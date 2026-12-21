@@ -1,5 +1,5 @@
 import Connes.Phase3Gap.Pilot
-import Connes.Phase3Obstruction.AtlasTest
+import Connes.Phase3Obstruction.AtlasTip
 
 /-! Separate uniform control of the basic relations from control
 used for the long paths through individual generators. -/
@@ -109,6 +109,5 @@ theorem basic (f : Terms B (fun _ => WeightedNear D β)) (cap : 128*ε ≤ β)
     k_order,k_cycle,k_ra,k_rb,k_cd,k_za,k_zr,k_na,k_nb,k_tp,k_up,k_qp,
     k_ta,k_tb,k_tc,k_te,k_move,k_bad⟩
 
-#print axioms basic
 end
 end MIPStar.Connes.Phase3Gap.Chisel

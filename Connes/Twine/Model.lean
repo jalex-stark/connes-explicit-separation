@@ -106,7 +106,5 @@ def pair : Paired sign where
     · change ad (ρ r0)⁻¹ (ρ t0) = (ck (ρ dual) (ad (ρ r0) (ρ dual)))⁻¹
       rw [← map_inv,← map_ad,← map_ad,← map_ck,Braid.dual_p,shear_prev,map_inv,inv_inv]
 
-#print axioms pair
-
 end
 end MIPStar.Connes.Twine

@@ -66,9 +66,6 @@ theorem questions_cost :
     overflow 4048 marginal questions 2060302 ≤ exp (-(87/10)) := by
   apply questions_law.tail (s := 454454587/1000000000000) <;> norm_num [Packing.poly]
 
-#print axioms questions_law
-#print axioms questions_cost
-
 theorem answers_law : Law marginal answers (299848241/1000000) (19654949013/500000) 727 := by
   refine ⟨pos, mass, ?_, ?_, ?_⟩
   · rw [allFormats]
@@ -84,19 +81,5 @@ theorem answers_cost :
     overflow 4048 marginal answers 1268503 ≤ exp (-(87/10)) := by
   apply answers_law.tail (s := 76590831/250000000000) <;> norm_num [Packing.poly]
 
-#print axioms answers_law
-#print axioms answers_cost
-
-/-- It suffices for each side's packing exception to be bounded by
-the sum of the two probabilities for uniform independent slots. -/
-theorem with_packing {p : ℕ → ℝ} {s : ℝ} (counts : Counts 4048 p)
-    (tr : 0.49 ≤ p 0 → ∀ i, (cuts i).Test 4048 4048 p (rates i) (prices i))
-    (compare : s ≤ p 0 + 2*(overflow 4048 marginal questions 2060302 +
-                              overflow 4048 marginal answers 1268503)) :
-    s < 0.499978 := by
-  apply from_trials counts tr
-  linarith only [compare, questions_cost, answers_cost]
-
-#print axioms with_packing
 end
 end MIPStar.Connes.Dinur.SecantRun

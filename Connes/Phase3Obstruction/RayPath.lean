@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.HaloTerminal
+import Connes.Phase3Obstruction.HaloWords
 
 /-! Retain the smaller terminal bound supplied by Tangent.Metered.
 The ratio of consecutive levels at the last transition is one.
@@ -77,5 +77,4 @@ theorem stages {initial : Bool} (xs : List ℕ) (hi : xs.length ≤ k) (ok : Pri
         d',Prism.movement g.base h₀,he,mul_le_mul_of_nonneg_left hj (Nat.cast_nonneg (α:=ℝ) x),
         mul_le_mul_of_nonneg_left (p₃.trans hj) (Nat.cast_nonneg (α:=ℝ) (level (k+1)*q))]
 
-#print axioms stages
 end MIPStar.Connes.Phase3Obstruction.Ray

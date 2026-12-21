@@ -74,6 +74,5 @@ theorem close [NeZero QA] [NeZero QB] {j : ℕ}
   exact ⟨old.valid,old.nX,old.nY,old.nA,old.nB,old.weights,old.co,q,
     q.trans_lt (sub_lt_self _ (tiny_pos _))⟩
 
-#print axioms close
 end
 end MIPStar.Connes.Phase3Wing.Heddle.Rectangular

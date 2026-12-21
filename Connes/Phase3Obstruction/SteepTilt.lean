@@ -1,4 +1,7 @@
-import Connes.Phase3Obstruction.CenterOrbit
+import Connes.Phase3Obstruction.CenterMotion
+import Connes.Phase3Obstruction.OrientedGap
+import Connes.Phase3Obstruction.Heat31
+import Connes.Phase3Obstruction.FlexLines
 
 /-! Tighten the tilt in SkewForm. For the three fixed/moving pairs
 on each of the two fixed lamps use coefficients 27/32 and 53/80. -/
@@ -41,5 +44,4 @@ theorem grids (b : Form E) (f : Array19 E) :
   rw [r,u,s,v] at i
   exact i
 
-#print axioms grids
 end MIPStar.Connes.Phase3Obstruction.Steep

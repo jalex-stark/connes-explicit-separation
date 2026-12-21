@@ -93,10 +93,6 @@ theorem bad : AtVec T (3*ε) (g.u 2 0*g.u 2 1) (-(g.u 0 2*g.u 1 2)) := by
   rw [show g.u 2 0*g.u 2 1 = g.u 2 2 from (g.p 2).row_mul]
   exact ((g.mate 2 2).same w).mono (by linarith)
 
-#print axioms good
-#print axioms commute
-#print axioms bad
-
 end Magic
 end
 end MIPStar.Connes.Square

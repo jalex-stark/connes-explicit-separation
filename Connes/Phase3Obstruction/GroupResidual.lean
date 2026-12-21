@@ -66,6 +66,5 @@ theorem liftJoint (B : Base d) (a b : Fin 5) (hp : 0 ≤ X) (hu : X ≤ 1) :
   rw [e] at u
   linarith only [u]
 
-#print axioms liftJoint
 end
 end MIPStar.Connes.Phase3Obstruction.Positive

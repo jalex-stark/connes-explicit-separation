@@ -73,8 +73,5 @@ theorem closeLoop (p : Bound Z ε a A⁻¹ B⁻¹) (q : Bound Z ε b C D)
   rw [mul_inv_cancel] at z
   exact z
 
-#print axioms directly
-#print axioms join
-#print axioms closeLoop
 end
 end MIPStar.Connes.Phase3Gap.Rill

@@ -62,6 +62,4 @@ theorem book (hs : Ready s) (he : Free s e) :
   rw [direct s p hs,backward s p hs,labels,List.map_map,List.map_map]
   exact join s e p _ (group_sum s e p hs he)
 
-#print axioms group_sum
-#print axioms book
 end MIPStar.Connes.PinSide

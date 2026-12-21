@@ -55,8 +55,4 @@ theorem values [NeZero w] (ha : Active s)
   exact ⟨(Support.co_eq _ _ _ hr).trans (co s e (side σ) hs he hm),
     (Support.q_le _ _ _ hr).trans (finite s e (side σ) hs he ha hq)⟩
 
-
-#print axioms co
-#print axioms finite
-#print axioms values
 end MIPStar.Connes.PinBalance

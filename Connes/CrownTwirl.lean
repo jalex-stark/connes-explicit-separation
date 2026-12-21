@@ -53,7 +53,5 @@ theorem rotate_op (r : UnitaryMatrix d) {X : CMatrix d} (hx : matrixOpNorm X ≤
   linarith only [matrixOpNorm_add_le (X+act r X) (act r⁻¹ X),matrixOpNorm_add_le X (act r X),
     act_op r X,act_op r⁻¹ X,hx]
 
-#print axioms rotateCP
-
 end
 end MIPStar.Connes.Crown

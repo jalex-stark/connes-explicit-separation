@@ -50,6 +50,5 @@ theorem meanOfFour (B : Base d) (a b : Fin 5) (i j k : F) (hp : 0 ≤ X) (hu : X
   rw [Real.sq_sqrt (mean_pos p)]
   exact avg_mul _ _
 
-#print axioms meanOfFour
 end
 end MIPStar.Connes.Phase3Obstruction.Positive

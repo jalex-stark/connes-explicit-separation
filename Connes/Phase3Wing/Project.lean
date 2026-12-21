@@ -103,8 +103,6 @@ theorem event {q : Clip.Check (d*2) w} (h : q ∈ Clip.rules s)
     next => exact ite_nonneg le_rfl (hp.nonneg _ _ _ _)
   next => exact sum_nonneg fun j _ => ite_nonneg le_rfl (hp.nonneg _ _ _ _)
 
-#print axioms event
-
 end Reading
 end
 end MIPStar.Connes.Pack

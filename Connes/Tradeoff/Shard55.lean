@@ -123,6 +123,4 @@ theorem closed : Duo.Result small 58 55 620 := by
   rw [show 2 * 196 + 228 = 620 by decide] at h
   exact h
 
-#print axioms wins
-#print axioms closed
 end MIPStar.Connes.Tradeoff.Shard55

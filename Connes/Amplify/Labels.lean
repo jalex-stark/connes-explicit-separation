@@ -72,7 +72,5 @@ theorem co_le : G.coValue ≤ H.coValue := by
 theorem q_eq : G.qValue = H.qValue := le_antisymm e.q_le e.symm.q_le
 theorem co_eq : G.coValue = H.coValue := le_antisymm e.co_le e.symm.co_le
 
-#print axioms q_eq
-#print axioms co_eq
 end Labels
 end MIPStar.Connes.Amplify

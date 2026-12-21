@@ -56,9 +56,4 @@ theorem solo (he : Free s e) (i : Fin l) :
       p (.inl (e i)) (row i) 0 1 + p (.inl (e i)) (row i) 1 1 := by
   simp [costAt,reject,check,row,he i,Bit,Fin.sum_univ_two]
 
-#print axioms direct
-#print axioms backward
-#print axioms diagonal
-#print axioms standard
-#print axioms solo
 end MIPStar.Connes.PinSide

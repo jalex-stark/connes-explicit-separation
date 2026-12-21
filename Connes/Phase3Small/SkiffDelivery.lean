@@ -23,6 +23,5 @@ theorem deliver {ε : ℝ} (h0 : Batch first ε) :
   rw [show 8*(↑(579:ℕ)*(8*(↑(298:ℕ)*(8*(↑(121:ℕ)*(8*(↑(383:ℕ)*(8*(↑(395:ℕ)*(ε)))))))))) = 103496580886364160*ε by push_cast; ring] at h5
   exact finish h5
 
-#print axioms deliver
 end
 end MIPStar.Connes.Phase3Small.Skiff

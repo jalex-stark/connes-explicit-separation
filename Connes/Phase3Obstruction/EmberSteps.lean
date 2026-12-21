@@ -54,7 +54,5 @@ theorem diff (hx : matrixOpNorm X ≤ 1) (g h : UnitaryMatrix d) :
     abs_of_pos (by norm_num : (0:ℝ) < 2)]
   linarith only [b]
 
-#print axioms bothCost
-#print axioms diff
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

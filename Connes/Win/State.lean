@@ -72,8 +72,5 @@ theorem effect_zero {j : G} (hc : ∀ g : G, j*g = g*j) (v w : Fin 4 → G)
   rw [state,map_smul,map_smul,effect,ContinuousLinearMap.smul_apply,comp_apply,hz,
     map_zero,smul_zero,smul_zero]
 
-#print axioms state_norm
-#print axioms effect_zero
-
 end
 end MIPStar.Connes.Win

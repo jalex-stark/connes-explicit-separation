@@ -54,8 +54,5 @@ theorem unchanged (ℓ : Bool) (V : I → I → Bool)
   · simp only [read,twice]
   · simp only [flip,twice]
 
-#print axioms first
-#print axioms unchanged
-#print axioms full
 end
 end MIPStar.Connes.Phase3Small.Bloom

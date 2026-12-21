@@ -62,5 +62,4 @@ theorem endpoint_mean (u : Fin 6 → G) (hb : Positive B) (v : G → V)
   simp_rw [hm] at ht
   linarith only [hp, ht]
 
-#print axioms endpoint_mean
 end MIPStar.Connes.Accel

@@ -60,5 +60,4 @@ theorem sites (hp : 0 ≤ X) (hu : X ≤ 1) (hb : shearPrice B X ≤ 576*q^2) :
     dsimp only at t
     rwa [hsNorm_sub_comm] at t
 
-#print axioms sites
 end MIPStar.Connes.Phase3Obstruction.Prism

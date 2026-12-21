@@ -61,7 +61,5 @@ theorem combined (e : g.Branch (F.atPin x i) p q) (h : F.Keeps p i)
   norm_num
   linarith only [g.nonneg]
 
-#print axioms combined
-
 end
 end MIPStar.Connes.Taper

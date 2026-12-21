@@ -78,5 +78,4 @@ theorem visible (h : fits a l) (x i b : I) (z : Fin n) :
   simp only [unpack,save,f,Nat.add_sub_cancel_left]
   exact congrArg (fun d => (i,b,d)) (Fin.ext (Nat.mod_eq_of_lt (Fin.isLt _)))
 
-#print axioms visible
 end MIPStar.Connes.Phase3Wing.PlumGrid

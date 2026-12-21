@@ -48,12 +48,6 @@ theorem row (hj : j ≤ 7) (hg : 0 < γ) : (∑ i, r.P i) ≤ γ⁻¹ • (1 : C
   apply mul_le_of_le_one_left (inv_nonneg.mpr hg.le)
   linarith only [growth_bound hj]
 
-theorem distance [NeZero d] (hj : j ≤ 7) (hg : 0 < γ) :
-    (∑ i, hsNorm (c.F (r.P i)-r.P i)^2) ≤ movement γ β e :=
-  (FineCut.map_bounds c r.P (fun i => (r.proj i).nonneg)
-    (inv_pos.mpr hg) (r.row hj hg)).2.trans
-      (add_le_add (mul_le_mul_of_nonneg_left r.energy (by norm_num)) le_rfl)
-
 end Stage
 
 end MIPStar.Connes.HalfStack

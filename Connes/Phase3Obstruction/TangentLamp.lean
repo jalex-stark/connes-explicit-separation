@@ -78,16 +78,4 @@ theorem payPace {m : ℕ} {a : ℝ} (hn : n = 50000) (hm : m ≤ 165) (J : Charg
   rw [budget_sq,show tiny 332 * (2*a)^2 = 2^2 * budget 332 (a^2) by rw [Weighted.budget]; ring]
   exact budget_shift (sq_nonneg _) (by omega)
 
-theorem payMultiple (hn : n = 50000) (hm : m ≤ 165) (J : Charge d)
-    (hJ : ∀ {X}, 0 ≤ X → 0 ≤ J X)
-    (ha : 0 ≤ a) (hx : hsNorm X ≤ 2*a) (hp : 0 ≤ X) (hu : X ≤ 1)
-    (h : ∀ {Y}, 0 ≤ Y → Y ≤ 1 → Sharp.Gap U (303*Real.sqrt (J Y)) Y)
-    {c : ℝ} (hc : 1 ≤ c)
-    (hf : ∑ i : Fin (n+1), evaluate J (heat U i.val X) ≤ (c*budget m a)^2) :
-    Pace U n (c*budget m a) X := by
-  rw [show c * budget m a = budget m (c*a) by exact mul_left_comm _ _ _] at hf ⊢
-  exact payPace hn hm J hJ (mul_nonneg (by linarith) ha)
-    (hx.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ha hc) (by norm_num))) hp hu h hf
-
-#print axioms payMultiple
 end MIPStar.Connes.Phase3Obstruction.Tangent.Lamp

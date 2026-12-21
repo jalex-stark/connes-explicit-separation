@@ -66,6 +66,5 @@ theorem shift (i t : I) :
     exact (Step.one _).mono (by linarith only [g.pos])
   · exact forward g j t
 
-#print axioms shift
 end
 end MIPStar.Connes.Phase3Gap.Shortcut

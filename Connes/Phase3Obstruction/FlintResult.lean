@@ -71,6 +71,4 @@ theorem no125 : ¬ Witness (tiny 125) := by
   letI := Weighted.rows_ne ht
   exact raw125 (rawPrecise T u v (tiny_pos _).le h g) (weight_self T) (weight_unit T ht)
 
-#print axioms raw125
-#print axioms no125
 end MIPStar.Connes.Phase3Obstruction

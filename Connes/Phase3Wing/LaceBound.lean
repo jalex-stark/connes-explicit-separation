@@ -64,9 +64,6 @@ theorem close {s : Scheme l 61} {m n : ℕ}
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans co)
 
-#print axioms sound
-#print axioms close
-
 namespace Short
 open Twine.Short
 private theorem apart : Twine.Tally.separate scheme = true := by decide
@@ -77,7 +74,6 @@ theorem exact_size : Twine.Short.game.weights.length = 266 ∧ Twine.Short.game.
   have h := Twine.Tally.tally apart live
   exact ⟨h.1.trans count,h.2.trans won⟩
 
-#print axioms exact_size
 end Short
 
 namespace Line
@@ -90,7 +86,6 @@ theorem exact_size : Taper.Line.game.weights.length = 263 ∧ Taper.Line.game.wi
   have h := Twine.Tally.tally apart live
   exact ⟨h.1.trans count,h.2.trans won⟩
 
-#print axioms exact_size
 end Line
 end
 end MIPStar.Connes.Phase3Wing.Lace

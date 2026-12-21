@@ -117,7 +117,5 @@ theorem threeNeg {f : Phase → U d} (p : 0 ≤ η) (e : a^2 + b^2 + c^2 ≤ t^2
 
 end
 
-#print axioms twoAt
-#print axioms threeStep
 end
 end MIPStar.Connes.Phase3Gap.Panels

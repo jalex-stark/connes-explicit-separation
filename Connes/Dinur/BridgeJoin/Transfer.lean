@@ -81,6 +81,4 @@ theorem transfer [Fintype X] [Fintype Y] [Nonempty A] [Nonempty B] (hv : sq v = 
   obtain ⟨E⟩ := model T
   exact ⟨_, _, _, _, _, _, assemble S T μ v hv D E⟩
 
-#print axioms assemble
-#print axioms transfer
 end MIPStar.Connes.Dinur.BridgeJoin

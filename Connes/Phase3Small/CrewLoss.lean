@@ -89,8 +89,5 @@ theorem fixed (fr : Frame G) (safe : Safe s) (w : Works s x c n) (mn : 2 ≤ n)
   · rw [active f _ _ _ v]
     exact (safe _ _ t _ _ z (.inr v)).trans (by linarith only [hi,s.pos])
 
-#print axioms same_check
-#print axioms transform
-#print axioms fixed
 end
 end MIPStar.Connes.Phase3Small.Crew

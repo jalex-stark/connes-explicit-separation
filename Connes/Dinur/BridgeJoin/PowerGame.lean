@@ -68,7 +68,6 @@ variable [CharP K 2] [CharP K' 2] [Fintype K] [Fintype K'] [DecidableEq C]
   [Nonempty X] [Nonempty X'] [Nonempty A] [Nonempty B]
   [DecidableEq (Seed K V W)] [DecidableEq (Seed K' V' W')] [DecidableEq A] [DecidableEq B]
 
-
 theorem strategy_guarantee {ι κ : Type} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
     (S : QStrategy V V' (L₀ → R₀ → A) (R₀ → L₀ → B) ι κ) :
     Guarantee A B P.coeff Q.coeff (P.charge Q) T.bad T.extra ((powered P Q T).winProb S.corr) := by
@@ -93,7 +92,4 @@ theorem subspace_power (G : Game X X' A B) {δ : ℝ} (hG : G.total ≠ 0)
   rw [h]
   exact (strategy_guarantee P Q T S).basic
 
-#print axioms free_score
-#print axioms strategy_guarantee
-#print axioms subspace_power
 end MIPStar.Connes.Dinur.BridgeJoin

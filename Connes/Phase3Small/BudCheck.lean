@@ -42,6 +42,5 @@ theorem pass (z : Tested (w:=w) τ r s u c j) :
     simp only [slim_proj] at p
     exact p.mono (by linarith only [mul_le_mul_of_nonneg_right C D.nonneg])
 
-#print axioms pass
 end
 end MIPStar.Connes.Phase3Small.Bud

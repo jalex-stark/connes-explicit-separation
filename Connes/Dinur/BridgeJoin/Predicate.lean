@@ -80,5 +80,4 @@ theorem fresh_test (h : I → J → O → P → ℝ) (x : X) (y : Y) (test : A �
     ring
   · simp [ht]
 
-#print axioms fresh_test
 end MIPStar.Connes.Dinur.BridgeJoin

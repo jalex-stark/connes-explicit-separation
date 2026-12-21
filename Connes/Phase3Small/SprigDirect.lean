@@ -36,6 +36,5 @@ theorem direct (x : Fin l) (V : I → I → Bool) (e : Direct (w:=w) τ r s u c 
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_ofNat]
   exact le_of_eq (by ring)
 
-#print axioms direct
 end
 end MIPStar.Connes.Phase3Small.Sprig

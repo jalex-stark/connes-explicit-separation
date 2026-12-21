@@ -21,16 +21,6 @@ namespace Sign
 
 variable (s : Sign G)
 
-theorem reflect (h : Shear r t u p q) :
-    s.root r * s.pair (p,(last r t)⁻¹) * (s.root r)⁻¹ * s.pair (u,(wing r q)⁻¹) = 1 := by
-  have a : s.pair (r,r) * s.pair (t,q⁻¹) * (s.pair (r,r))⁻¹ = s.pair (u,(wing r q)⁻¹) := by
-    rw [← map_inv,← map_mul,← map_mul]
-    apply congrArg s.pair
-    refine Prod.ext h.rt ?_
-    change r*q⁻¹*r⁻¹ = (wing r q)⁻¹
-    simp [wing,mul_assoc]
-  exact pulse (s.square h.tri) a (s.action h)
-
 theorem cycle (h : r*r*r = 1) :
     s.root r * s.pair (r,r) * s.root r * s.pair (r,r) = 1 := by
   apply circuit (s.square h)

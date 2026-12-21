@@ -67,7 +67,5 @@ theorem stage : Stage first second 395 := by
   · exact ⟨2,row33 s⟩
   · exact ⟨1,row39 s⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DeckA

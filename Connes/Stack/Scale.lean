@@ -51,7 +51,4 @@ theorem error_sum [NeZero m] [NeZero d] {U : Fin h → UnitaryMatrix d}
       rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_left (B.pieces_energy.trans he) (by positivity)
 
-#print axioms scale_energy
-#print axioms error_sum
-
 end MIPStar.Connes.Stack

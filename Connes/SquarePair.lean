@@ -48,10 +48,6 @@ only on the box. -/
 def Pair (i j : I) (x : U d) (s : U k) :=
   Close (3*ε) (L x (g.atC i+g.atC j)) (R s (g.atC i+g.atC j))
 
-theorem Pair.swap {g : Magic T ε} {x : U d} {s : U k}
-    (h : g.Pair i j x s) : g.Pair j i x s := by
-  rw [Pair,add_comm]; exact h
-
 theorem compare_pair (h : i ≠ j) (q : Obs k) (c : Bits)
     (a : ∀ l b, together i j l ≠ c b → 32*Square.size ((g.p 0).P l*T*q.P b) ≤ ε)
     (p : Obs d) (b : Bits)
@@ -69,8 +65,6 @@ theorem compare_pair (h : i ≠ j) (q : Obs k) (c : Bits)
   change Close ε (L (p.spin b) T * q.pick c) (R (q.row 1) T * q.pick c) at t
   rw [eq1,eq2] at t
   exact (((m.L _).trans t).trans (m.symm.R _)).mono (by linarith)
-
-#print axioms compare_pair
 
 end Magic
 end

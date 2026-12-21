@@ -62,7 +62,5 @@ theorem joint (x : Fin n) (y : Fin m) (f : y ∈ c.choices x) {h : J} (u : key c
   have b := t.attack x y f u v p i q l g
   exact a.bound.trans ((add_le_add b le_rfl).trans (by linarith))
 
-#print axioms joint
-
 end
 end MIPStar.Connes.Wire.Play

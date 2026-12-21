@@ -40,6 +40,5 @@ theorem comm_price (i : Fin t) (row : Seed m t) (e : Valid (w:=w) τ r s u c i r
     push_cast
     exact le_of_eq (by ring)
 
-#print axioms comm_price
 end
 end MIPStar.Connes.Phase3Small.Loft

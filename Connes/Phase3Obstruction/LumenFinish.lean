@@ -48,5 +48,4 @@ theorem finish {m : ℕ} (lo : 21 ≤ m) (hp : 0 < hsNorm P)
   · intro i
     exact WeightedNear.mono (hT i) (by linarith only [bound])
 
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction.Lumen

@@ -40,6 +40,5 @@ def deliver : Rates (w:=w) r c l.state δ where
     intro good
     exact n (hi.symm.trans ((congrArg (marks x) (eq i j good)).trans hj))
 
-#print axioms deliver
 end
 end MIPStar.Connes.Phase3Small.Beam

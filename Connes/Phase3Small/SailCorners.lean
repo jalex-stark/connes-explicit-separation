@@ -68,9 +68,5 @@ theorem back : Step (92*ε) (s.frame.atC 3) (s.frame.atC 1) (path s) (mirror s) 
     show (W s)⁻¹ = W s from Obs.spin_inv _ _,mul_assoc] at t ⊢
   exact t
 
-#print axioms hi_move
-#print axioms lo_move
-#print axioms out
-#print axioms back
 end
 end MIPStar.Connes.Phase3Small.Sail

@@ -1,4 +1,4 @@
-import Connes.CrownRelative
+import Connes.CrownSpare
 import Connes.CrownTuned
 
 /-! Scalar consequences of the weak gap with coefficient 1/200.
@@ -46,6 +46,4 @@ theorem decay (n : ℕ) (hn : n = 2^21) :
   rw [← Real.exp_nat_mul,← Real.exp_nat_mul, Real.exp_le_exp,hn]
   norm_num
 
-#print axioms scalar
-#print axioms decay
 end MIPStar.Connes.Accel

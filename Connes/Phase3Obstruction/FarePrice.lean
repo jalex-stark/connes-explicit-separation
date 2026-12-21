@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.BriskPick
+import Connes.Phase3Obstruction.BriskBill
+import Connes.Phase3Obstruction.BriskShade
 import Connes.Phase3Obstruction.FareSigns
 
 /-! Transfer a residual through a mixture of conjugations. Apply the
@@ -68,6 +69,5 @@ theorem tuned (h : Mixed F) (hd : IsSelfAdjoint D) (hl : pot D (F D) ≤ L) :
     intro r s
     linarith only [sq_nonneg (r-6*s)]
 
-#print axioms tuned
 end
 end MIPStar.Connes.Phase3Obstruction.Fare

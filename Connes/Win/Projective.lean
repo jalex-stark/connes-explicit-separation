@@ -40,17 +40,5 @@ theorem projective (s : Face) (v : Fin 4 → G) (x : Fin 4 → ℤ) {n : ℤ}
   simp only [mul_apply, effect, ContinuousLinearMap.smul_apply, comp_apply, map_smul,
     column_norm, hx, smul_smul, inv_mul_cancel₀ ht, mul_one]
 
-/-- The strategy uses projection-valued measurements on both sides. -/
-theorem strategy_projective {A B : Type} (j : G) (hne : j ≠ 1)
-    (ra : A → Option (Fin 3)) (gate : A → Fin 4 → G) (cb : B → Option (Fin 3))
-    (color : B → Fin 3) (box : B → Fin 2 → G) :
-    (∀ x a, IsStarProjection ((strategy j hne ra gate cb color box).alice x a)) ∧
-    (∀ y b, IsStarProjection ((strategy j hne ra gate cb color box).bob y b)) := by
-  refine ⟨fun x a => projective .L _ _ (alice_complete _).pos (alice_length _ _),?_⟩
-  intro y b
-  exact projective .R _ _ (by decide : (0 : ℤ) < 2) (edge_length _ _ _)
-
-#print axioms strategy_projective
-
 end
 end MIPStar.Connes.Win

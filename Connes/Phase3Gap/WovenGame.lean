@@ -1,7 +1,16 @@
 import Connes.Phase3Gap.BundleSound
-import Connes.Phase3Gap.TightForces
+import Connes.Phase3Gap.TightTurn
+import Connes.SaberSeal
+import Connes.Weft.Equal
 import Connes.Phase3Gap.ShiftedBoard
-import Connes.CarryGames
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
+import Connes.SkewSwing
+import Connes.DoubleGames
 
 /-! A 4 × 4 game using two layers with 3 active outer outcomes
 and at most 10 payload slots at each question. The placement and the
@@ -232,19 +241,4 @@ def small : CGame := game shape plan ShiftedBoard.board
 
 theorem unit_weights (x y : Q) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem at_threshold {i z : ℕ} (f : Weft.Forces ShiftedBoard.board z) (h : ¬ Witness (tiny i)) :
-    Result small 4 4 43 43 (2*i+2*z+80) := by
-  obtain ⟨G,_,⟨v⟩⟩ := BlockBias.Saber.solution
-  have hg := Double.transfer ShiftedBoard.valid v.base.nontrivial v.base.involution
-    v.base.central (Saber.magic v) (Saber.fits v)
-  rw [show 2*i+2*z+80 = bits i z 0 4 by unfold Bundle.bits Bundle.budget; omega]
-  exact Bundle.close v.base.nontrivial v.base.central hg (by decide) valid f h
-
-theorem closed : Result small 4 4 43 43 576 :=
-  at_threshold (i:=192) (z:=56) (Tight.saber ShiftedBoard.valid) Carry.no
-
-#print axioms valid
-#print axioms unit_weights
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Woven

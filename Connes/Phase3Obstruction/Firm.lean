@@ -1,5 +1,7 @@
 import Connes.Phase3Obstruction.Quad
-import Connes.Phase3Obstruction.Travel
+import Connes.Phase3Obstruction.Distance
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Pump
 
 /-!
 A one-sided version of HeatPolar. The final defect paired against
@@ -38,5 +40,4 @@ theorem oneSided [NeZero d] [NeZero h] (x : UnitaryMatrix d) :
   change (metric d).dot X Q - (metric d).dot Y Q ≤ _ at l
   linarith only [l,m,f]
 
-#print axioms oneSided
 end MIPStar.Connes.Phase3Obstruction

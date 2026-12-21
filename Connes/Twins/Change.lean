@@ -1,5 +1,7 @@
 import Connes.Twins.Product
-import Connes.Stack.Interface
+import Connes.Stack.Column
+import Connes.Cover.Interface
+import Connes.GyzInterface
 import Connes.Stack.Edit
 
 /-! FINITE2 §5. Treat the change of tuple as an intertwining problem
@@ -23,37 +25,5 @@ theorem change_energy (r : ℕ) (u v : Fin h → UnitaryMatrix m)
   have hn : ‖(1 : CMatrix m)‖ ≤ 1 := matrixOpNorm_one_le
   have he := energy_sandwich r u v hn (show ‖X‖ ≤ 1 from hx)
   simpa only [conjTranspose_one, Matrix.one_mul, Matrix.mul_one] using he
-
-theorem edit_root [NeZero h] (R : Pruned C m) :
-    Real.sqrt (matrixIntertwiningEnergy d (Fin.append R.v R.v) R.W 1) ≤ (1 / 2 : ℝ)^330 := by
-  have he : (∑ j, rectHSNorm d ((R.W j).val - (Fin.append R.v R.v j).val)^2) ≤
-      ((h + h : ℕ) : ℝ) * (1 / 2 : ℝ)^658 := by
-    rw [Nat.cast_add, ← two_mul (h : ℝ)]
-    exact R.edit
-  apply Real.sqrt_le_iff.mpr
-  refine ⟨by positivity, ?_⟩
-  simp only [matrixIntertwiningEnergy, Matrix.mul_one, Matrix.one_mul]
-  refine (mul_le_mul_of_nonneg_left he (lazyMarkovWeight_nonneg _)).trans ?_
-  rw [← mul_assoc, lazyMarkovWeight_mul_card]
-  norm_num
-
-/-- Both directions are needed, before and after applying the channel. -/
-theorem edit_transfer [NeZero h] (R : Pruned C m) (X : CMatrix m) (hx : matrixOpNorm X ≤ 1) :
-    Real.sqrt (matrixIntertwiningEnergy d R.v R.v X) ≤
-      Real.sqrt (matrixIntertwiningEnergy d R.W R.W X) + (1 / 2 : ℝ)^329 ∧
-    Real.sqrt (matrixIntertwiningEnergy d R.W R.W X) ≤
-      Real.sqrt (matrixIntertwiningEnergy d R.v R.v X) + (1 / 2 : ℝ)^329 := by
-  have hi := energy_adjoint d (Fin.append R.v R.v) R.W (1 : CMatrix m)
-  rw [conjTranspose_one] at hi
-  have hf := change_energy d R.W (Fin.append R.v R.v) hx
-  have hb := change_energy d (Fin.append R.v R.v) R.W hx
-  rw [repeat_energy, hi] at hf
-  rw [repeat_energy] at hb
-  constructor
-  · linarith only [hf, edit_root R]
-  · linarith only [hb, edit_root R]
-
-#print axioms edit_root
-#print axioms edit_transfer
 
 end MIPStar.Connes.Twins

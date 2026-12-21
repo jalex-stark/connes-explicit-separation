@@ -50,7 +50,6 @@ theorem send (u v : Site) (h : edge u v)
     linarith only [y]
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by linarith only [hδ])
 
-#print axioms send
 end Lift
 end
 end MIPStar.Connes.Double

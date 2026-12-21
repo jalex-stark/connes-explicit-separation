@@ -55,6 +55,5 @@ theorem total_bound (u : Tested B D e) (hd : IsSelfAdjoint D)
     linarith only [sq_nonneg a,mul_nonneg (Nat.cast_nonneg (α:=ℝ) k) (bill_pos B D n)]
   exact (add_le_add (mul_le_mul_of_nonneg_left w (by positivity)) le_rfl).trans_eq (by ring)
 
-#print axioms total_bound
 end
 end MIPStar.Connes.Hinge

@@ -70,6 +70,5 @@ theorem price (hs : IsStarProjection S) (e : IsStarProjection E) (h : IsStarProj
   apply (comm_bound p q hs (shift p u s) t z).trans
   linarith only [sq_nonneg δ]
 
-#print axioms price
 end
 end MIPStar.Connes.Phase3Wing.Knoll

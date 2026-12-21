@@ -77,9 +77,5 @@ theorem energy_double (U : Fin h → UnitaryMatrix d) (X : CMatrix d) :
     Fin.append_right,hw]
   ring
 
-#print axioms energy_range
-#print axioms energy_push
-#print axioms energy_double
-
 end
 end MIPStar.Connes.Move

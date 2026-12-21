@@ -108,6 +108,5 @@ theorem turn (u : Weft.Trial (Bay.play (mute (play s c) col) code) T ε) (cert :
   dsimp only [Phase3Weft.comm,Phase3Weft.delta]
   exact h.trans (by linarith only [sq_nonneg ε])
 
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Gap.Reef

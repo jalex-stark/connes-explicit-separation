@@ -80,7 +80,4 @@ theorem assignment (bar : L → L) (hinv : Function.Involutive bar)
   · intro i j e h
     exact (lt_of_le_of_lt (rank_anti e) h).trans_le (rank_anti (hrev e))
 
-#print axioms route
-#print axioms assignment
-
 end MIPStar.Connes.Binary

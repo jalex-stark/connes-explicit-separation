@@ -41,7 +41,4 @@ structure Ready : Prop where
   unique : (labels s).Nodup
   forward : ∀ z ∈ touched s, z.1 ≠ z.2 ∧ z.swap ∉ touched s
 
-#print axioms test_swap
-#print axioms test_self
-#print axioms Ready
 end MIPStar.Connes.PinScore

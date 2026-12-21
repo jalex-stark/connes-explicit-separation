@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.DuneResult
+import Connes.Phase3Obstruction.DuneBill
 
 /-! Recompute one fee for each generator in the shear estimate.
 Each coefficient uses the number of appearances in its two endpoint
@@ -348,5 +348,4 @@ theorem packed :
     exact Finset.sum_congr rfl fun i _ => (tally_eq _ _).symm.trans (e i)
   exact t
 
-#print axioms packed
 end MIPStar.Connes.Phase3Obstruction.Ember

@@ -286,6 +286,5 @@ theorem merge (m : ∀ i, Moves Z η (LaneSaber.fee i) (X i) (Y i)) (p : 0 ≤ �
   · simp only [pair,link_mul,link_inv]
     exact positive t (a _ _ f.c79) (a _ _ g.c79)
 
-#print axioms merge
 end
 end MIPStar.Connes.Phase3Gap.EstuaryMerge

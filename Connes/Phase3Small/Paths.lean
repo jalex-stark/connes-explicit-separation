@@ -51,7 +51,5 @@ def magic : Magic T (192*δ) where
     have v := separate _ _ (bitA j) (bitB j i) a b h t
     exact (mul_le_mul_of_nonneg_left v (show (0:ℝ) ≤ 32 by norm_num)).trans (by linarith)
 
-#print axioms along
-#print axioms magic
 end
 end MIPStar.Connes.Phase3Small.Middle

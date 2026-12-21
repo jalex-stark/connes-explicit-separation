@@ -296,13 +296,5 @@ theorem c18_12 : s.Cross 68 18 1 2 :=
 theorem c30_02 : s.Cross 57 30 0 2 :=
   Lane.cross (d30_02 s) (d30_20 s) (by decide) (by decide)
 
-#print axioms c8_01
-#print axioms c8_23
-#print axioms c26_02
-#print axioms c15_03
-#print axioms c15_12
-#print axioms c18_03
-#print axioms c18_12
-#print axioms c30_02
 end
 end MIPStar.Connes.Phase3Small.Sail

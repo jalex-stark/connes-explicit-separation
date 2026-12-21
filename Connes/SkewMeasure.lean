@@ -30,5 +30,4 @@ theorem chart (hx : matrixOpNorm X ≤ 1) :
     rw [sub_add_cancel, mul_inv_cancel_right] at r
     exact ⟨(l.action hx).trans_eq (by ring),(r.action hx).trans_eq (by ring)⟩
 
-#print axioms chart
 end MIPStar.Connes.Skew

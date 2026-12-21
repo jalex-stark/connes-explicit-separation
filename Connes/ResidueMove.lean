@@ -67,5 +67,4 @@ theorem Close.shift (p : Close δ (2*δ) x y) {X : CMatrix d} (h : matrixOpNorm 
     ⟨((p.inverse_powers n i j k).1.action h).trans_eq (by ring),
       ((p.inverse_powers n i j k).2.action h).trans_eq (by ring)⟩
 
-#print axioms Close.shift
 end MIPStar.Connes.Residue

@@ -58,7 +58,6 @@ theorem bundle_axis {x : Fin n} {y : Fin m} (o : c.row x = none) {f : Face l}
       Matrix.mul_zero,size,rectHSNorm_zero,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow]
     exact sq_nonneg _
 
-#print axioms bundle_axis
 end
 end MIPStar.Connes.Phase3Small.Harbor
 
@@ -122,7 +121,6 @@ theorem moved_axis (i : Fin t) (y : Fin m) :
     simp only [loss,yes,if_true,sum_const_zero]
     exact sq_nonneg _
 
-#print axioms moved_axis
 end
 end MIPStar.Connes.Phase3Small.Harbor
 
@@ -179,6 +177,5 @@ theorem restore_axis (ht : size T = 1) :
   · rfl
   · exact (hr x y i j).trans (balanced_corr valid q ht x y i j)
 
-#print axioms restore_axis
 end
 end MIPStar.Connes.Phase3Small.Harbor

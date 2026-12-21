@@ -52,8 +52,5 @@ theorem dilate (E : POVM (Fin 4) ι) :
   intro a
   exact (compress_rotation W (fun _ => 0) Prod.fst a).trans (h a)
 
-#print axioms J_iso
-#print axioms dilate
-
 end
 end MIPStar.Connes.Dilate

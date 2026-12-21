@@ -61,6 +61,5 @@ theorem full (hj : j ≠ 1) (hc : ∀ g : G, j*g = g*j) (h : Good c) :
     change R.corr _ _ _ _ = 0 at l
     rw [l,zero_mul]
 
-#print axioms full
 end
 end MIPStar.Connes.Double

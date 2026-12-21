@@ -54,12 +54,6 @@ theorem pieces (hx : matrixOpNorm X ≤ 1) :
     (matrixSubmoduleTraceProjection_hsNorm_le _ _) 2)
     (add_nonneg (t.rad_pos i).le (t.rad_pos j).le)
 
-theorem compress_exact (X : CMatrix m) : t.F (t.sub*X*t.sub) = t.sub*t.F X*t.sub := by
-  have h : t.sub ∈ matrixPartitionScalarAlgebra t.E :=
-    (matrixPartitionScalarAlgebra t.E).sum_mem (fun i _ =>
-      matrixPartitionScalarAlgebra_projection_mem t.E i.val)
-  exact t.s.module_map _ X _ h h
-
 theorem pythagoras (P X Y : CMatrix m) (hp : IsStarProjection P) (hl : P*Y = Y) (hr : Y*P = Y) :
     hsNorm (X-Y)^2 = hsNorm (X-P*X*P)^2 + hsNorm (P*X*P-Y)^2 := by
   have hh := hp.isIdempotentElem.eq

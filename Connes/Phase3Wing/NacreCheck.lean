@@ -14,8 +14,6 @@ set_option maxHeartbeats 8000000
 
 theorem good : valid scheme find = true := by decide
 
-theorem all_done : complete find 2 = true := by decide
-
 theorem permits : Clip.permits (Fin.append scheme extra) guide = true := by decide
 
 private theorem first :
@@ -51,11 +49,4 @@ theorem direct : Refine.Direct table plan (Fin.append scheme extra) guide :=
 
 theorem early : directPairs 97 guide = true := by decide +kernel
 
-#print axioms count
-#print axioms good
-#print axioms honest
-#print axioms enough
-#print axioms safe
-#print axioms direct
-#print axioms early
 end MIPStar.Connes.Phase3Wing.Nacre

@@ -91,8 +91,5 @@ theorem Law.tail (h : Law p w μ v R) {N : ℕ} {cap r : ℝ}
       dsimp [l]
       linarith only [price]
 
-#print axioms majorant
-#print axioms Law.mgf
-#print axioms Law.tail
 end
 end MIPStar.Connes.Dinur.Packing

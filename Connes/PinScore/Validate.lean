@@ -27,5 +27,4 @@ theorem validate (c : ∀ i : Fin l, i ≠ i+1 ∧ i+1+1 ≠ i)
   exact ⟨c, fun i => (h i).1, fun i => (h i).2,u,
     fun z hz => of_decide_eq_true (List.all_eq_true.mp a z hz)⟩
 
-#print axioms validate
 end MIPStar.Connes.PinScore

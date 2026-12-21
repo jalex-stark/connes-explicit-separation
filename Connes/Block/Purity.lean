@@ -114,7 +114,5 @@ theorem invariant_cov {S : Set H} (hc : IsCompact S) (hne : S.Nonempty) :
   rw [hp]
   exact sub_eq_zero.mp (pPair_zero (by linarith only [hle]))
 
-#print axioms invariant_cov
-
 end
 end MIPStar.Connes.Block

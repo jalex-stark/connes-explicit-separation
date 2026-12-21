@@ -97,6 +97,5 @@ theorem co [NeZero n] [NeZero m] (ha : leftOK w s e) (hb : rightOK w s e)
   intro x y u v bad
   exact hS x y u v (preserves ha hb x y u v bad)
 
-#print axioms co
 end Code
 end MIPStar.Connes.Phase3Small.Relay

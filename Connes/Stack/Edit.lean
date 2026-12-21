@@ -50,23 +50,4 @@ theorem edit_energy [NeZero h] (r : ℕ) (U : Fin h → UnitaryMatrix d)
   rw [← mul_assoc, lazyMarkovWeight_mul_card] at he
   exact add_le_add le_rfl (by linarith only [he])
 
-set_option exponentiation.threshold 1024 in
-theorem double_edit_energy [NeZero h] (U : Fin h → UnitaryMatrix d)
-    (v : Fin h → UnitaryMatrix m) (W : Fin (h + h) → UnitaryMatrix m)
-    {Y : Matrix (Fin m) (Fin d) ℂ} (hY : IsStarProjection (Yᴴ * Y))
-    (he : matrixIntertwiningEnergy d U v Y ≤ (1 / 2 : ℝ)^357)
-    (hs : (∑ j, rectHSNorm d ((W j).val - (Fin.append v v j).val)^2) ≤
-      2 * (h : ℝ) * (1 / 2 : ℝ)^658) :
-    matrixIntertwiningEnergy d (Fin.append U U) W Y ≤ (1 / 2 : ℝ)^355 := by
-  have hs' : (∑ j, rectHSNorm d ((W j).val - (Fin.append v v j).val)^2) ≤
-      ((h + h : ℕ) : ℝ) * (1 / 2 : ℝ)^658 := by
-    rwa [Nat.cast_add, ← two_mul (h : ℝ)]
-  have ht := edit_energy d (Fin.append U U) (Fin.append v v) W hY hs'
-  rw [repeat_energy] at ht
-  linarith only [he, ht]
-
-#print axioms repeat_energy
-#print axioms edit_energy
-#print axioms double_edit_energy
-
 end MIPStar.Connes.Stack

@@ -49,6 +49,4 @@ theorem geometric (m : Form E) (a b z x y h u v : E)
     at p0 p1 p2 p3 p4 p5 p6 p7 h₁ h₂ h₄ h₅ h₇ h₈ h₉ h₁₂ h₁₅ ⊢
   linarith only [p0,p1,p2,p3,p4,p5,p6,p7,h₁,h₂,h₄,h₅,h₇,h₈,h₉,h₁₂,h₁₅]
 
-#print axioms geometric
-#print axioms cycle
 end MIPStar.Connes.Phase3Obstruction.Meridian

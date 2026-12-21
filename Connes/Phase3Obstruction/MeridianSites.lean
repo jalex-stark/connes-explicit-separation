@@ -38,5 +38,4 @@ theorem sites (hp : 0 ≤ X) (hu : X ≤ 1) (h : Solar.Paid.first B n X ≤ q^2)
   exact ⟨⟨a.trans w,b.trans w,j.trans w⟩,⟨c.trans w,f.trans w,l.trans w⟩,
     ⟨g.trans w,k.trans w,m.trans w⟩⟩
 
-#print axioms sites
 end MIPStar.Connes.Phase3Obstruction.Meridian

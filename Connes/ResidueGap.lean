@@ -18,5 +18,4 @@ theorem six_weak {B : Six d} (g : B.Strong δ) :
   have w := SixGap.pointwise B X (fun i j => (h i j).shift hx)
   linarith only [w,sq_nonneg δ]
 
-#print axioms six_weak
 end MIPStar.Connes.Residue

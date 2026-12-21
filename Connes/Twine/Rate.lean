@@ -37,7 +37,5 @@ theorem part_at {r : Pin w} {o : J}
     (e : apart i j o) (v : F.Keeps q j) (z : F.Keeps r o) (c : g.Branch p q r)
     {l : ℕ} (a : 2*m+n+3 = l) : Tick F r o x l := a ▸ branch h t e v z c
 
-#print axioms gate
-
 end
 end MIPStar.Connes.Twine

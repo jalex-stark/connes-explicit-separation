@@ -89,8 +89,4 @@ theorem signed_bound (R : Pruned C m) (X : CMatrix m) (hx : matrixOpNorm X ≤ 1
   linarith only [signed_norm R δ, signed_norm R ε,
     sq_nonneg (‖finiteSignSum R.J δ‖ - ‖finiteSignSum R.J ε‖)]
 
-#print axioms liftJ_gram
-#print axioms signed_gram
-#print axioms signed_bound
-
 end MIPStar.Connes.Restack

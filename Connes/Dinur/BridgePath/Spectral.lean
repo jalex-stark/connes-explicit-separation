@@ -82,5 +82,4 @@ theorem compare_chord (X Y : ι × κ → ℂ) (P : Projectors A ι) (Q : Projec
     (mul_le_mul_of_nonneg_right (h a b).neg (pair_nn _ (P.pos _) (Q.pos _)))
     (mul_le_mul_of_nonneg_right (h a b).pos (pair_nn _ (P.pos _) (Q.pos _)))
 
-#print axioms compare_chord
 end MIPStar.Connes.Dinur.BridgePath

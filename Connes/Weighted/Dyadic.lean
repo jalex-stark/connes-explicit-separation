@@ -18,9 +18,6 @@ theorem budget_zero (a : ℝ) : budget 0 a = a := by simp [budget, tiny]
 theorem budget_nonneg (n : ℕ) (ha : 0 ≤ a) : 0 ≤ budget n a :=
   mul_nonneg (tiny_pos _).le ha
 
-theorem budget_pos (n : ℕ) (ha : 0 < a) : 0 < budget n a :=
-  mul_pos (tiny_pos _) ha
-
 theorem budget_le (ha : 0 ≤ a) (h : n ≤ m) : budget m a ≤ budget n a :=
   mul_le_mul_of_nonneg_right (tiny_anti h) ha
 
@@ -59,8 +56,6 @@ theorem budget_apply (n m : ℕ) (a : ℝ) :
 
 theorem budget_mono (n : ℕ) (h : a ≤ b) : budget n a ≤ budget n b :=
   mul_le_mul_of_nonneg_left h (tiny_pos _).le
-
-theorem budget_tiny (n : ℕ) : budget n 1 = tiny n := mul_one _
 
 end
 end MIPStar.Connes.Weighted

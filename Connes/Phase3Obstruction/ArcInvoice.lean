@@ -103,6 +103,5 @@ theorem netRate {j₀ : ℝ} (hj : 1 ≤ j₀) (u : Raw B D ε) (v : Shear B D s
     unfold load
     linarith only [probeBudget hi B D j t,m,pow_le_pow_left₀ (disp_pos _ _) ht 2]
 
-#print axioms netRate
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

@@ -64,6 +64,4 @@ theorem warm (_g : Control B δ s) (v₁ : Shift B.shears (4/5*tiny s))
   apply (Heat.move B.powers n (B.half n X) X).trans
   linarith only [a,m,hp]
 
-#print axioms reach
-#print axioms warm
 end MIPStar.Connes.Phase3Obstruction.Flint

@@ -63,5 +63,4 @@ theorem representatives (ab : Clean δ a b) (bc : Clean δ b c) (ca : Close δ �
   · exact a9.symm
   · exact dd oe
 
-#print axioms representatives
 end MIPStar.Connes.Residue

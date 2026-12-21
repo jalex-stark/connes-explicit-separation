@@ -91,6 +91,5 @@ theorem Pool.half (F : Pool E) (e : IsStarProjection E) {P : CMatrix m}
     matrixTraceReal_gram,← mul_assoc]
   exact mul_le_mul_of_nonneg_right hy (sq_nonneg _)
 
-#print axioms Pool.half
 end
 end MIPStar.Connes.Reset

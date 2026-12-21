@@ -76,5 +76,4 @@ theorem shade (h : State B n P Q r k e q (l+1))
         mul_le_mul_of_nonneg_left (xy.trans hy) (Nat.cast_nonneg (α:=ℝ) b)]
     exact (add_le_add h.near step).trans_eq (budget_double _ _)
 
-#print axioms shade
 end MIPStar.Connes.Phase3Obstruction.Meridian.Wind

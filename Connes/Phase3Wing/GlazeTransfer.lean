@@ -35,6 +35,5 @@ theorem relay (u v : Site) (h : edge u v) (hδ : 0 ≤ δ)
     exact e.trans (by linarith only [l])
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by linarith only [hδ])
 
-#print axioms relay
 end
 end MIPStar.Connes.Phase3Wing.Glaze

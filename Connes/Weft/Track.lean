@@ -72,6 +72,5 @@ theorem turn {i j : J}
     Fintype.card_fin,Nat.cast_ofNat] at r
   exact r.mono (by linarith)
 
-#print axioms turn
 end
 end MIPStar.Connes.Weft

@@ -84,5 +84,4 @@ theorem dilation (A ι T : Type) [Fintype A] [Nonempty A] [Fintype ι] [Decidabl
   rw [changeBasis_eval, hU]
   exact (pack_outcome e a₀ B a).trans (hB a).symm
 
-#print axioms dilation
 end MIPStar.Connes.Dinur.BridgePVM

@@ -20,5 +20,4 @@ theorem positive (B : Base d) (n k : ℕ) (X : CMatrix d) (hx : 0 ≤ X) :
     0 ≤ total B n k X :=
   add_nonneg (invoice_pos B n k hx) (scan_pos B n k hx)
 
-#print axioms total_price
 end MIPStar.Connes.Hinge

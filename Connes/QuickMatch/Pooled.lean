@@ -23,17 +23,6 @@ def Control (w : Window) (W : Fin h → UnitaryMatrix m) : Prop :=
     hsNorm (X - Y) ≤ 512 * Real.sqrt (matrixCoordinateEnergy W X) + w.buffer ∧
     Real.sqrt (matrixCoordinateEnergy W Y) ≤ w.root
 
-omit [NeZero h] in
-theorem move_bound (hn : (2:ℝ)^32 ≤ n) (hd : hsNorm D^2 ≤ s)
-    (he : (n:ℝ)*matrixCoordinateEnergy W X ≤ 4*s)
-    (hy : hsNorm (X-Y) ≤ 512*Real.sqrt (matrixCoordinateEnergy W X) + b) :
-    (metric m).dot D (X-Y) ≤ 3/64*s + 8*b^2 := by
-  refine ((dot_cs _ _).trans (mul_le_mul_of_nonneg_left hy (hsNorm_nonneg _))).trans ?_
-  have hh := (mul_le_mul_of_nonneg_right hn (matrixCoordinateEnergy_nonneg W X)).trans he
-  have hl := sq_nonneg (hsNorm D - 2^15 * Real.sqrt (matrixCoordinateEnergy W X))
-  rw [sub_sq,mul_pow,Real.sq_sqrt (matrixCoordinateEnergy_nonneg W X)] at hl
-  linarith only [hd,hh,hl,sq_nonneg (hsNorm D-16*b),sq_nonneg (hsNorm D)]
-
 variable {I : Type*} [Fintype I]
 
 end

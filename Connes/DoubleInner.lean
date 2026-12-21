@@ -56,7 +56,6 @@ def inside : Delivered w c l.state (176934*δ) where
     have m := s.raw u.1 v.1 h.1 u.2 v.2 f g a b z
     linarith only [m]
 
-#print axioms inside
 end Middle
 
 theorem lift_exists {ε : ℝ} (g : Magic T ε) (ht : size T = 1) (he : 256*ε ≤ 1) :
@@ -64,6 +63,5 @@ theorem lift_exists {ε : ℝ} (g : Magic T ε) (ht : size T = 1) (he : 256*ε �
   obtain ⟨m⟩ := Wide.available g
   exact ⟨⟨m,Wide.origin g ht he⟩⟩
 
-#print axioms lift_exists
 end
 end MIPStar.Connes.Double

@@ -100,7 +100,7 @@ and 6–8. The earlier reviewer has not endorsed these changes.
    products. The nine pinned dependency checkouts and caches were reused
    after checking their Git revisions. The default target now builds
    [Double](Connes/DoubleGames.lean), [Clip57](Connes/Clip57.lean) and
-   [the additional games](Connes/CarryTrade.lean) together on Lean 4.28.
+   [the additional games](Deprecated/Connes/CarryTrade.lean) together on Lean 4.28.
    The build completed all 9,324 jobs, with 39 linter warnings for unused
    variables or instances and one deprecation warning. The combined
    import graph contains 1,298 local modules. The original

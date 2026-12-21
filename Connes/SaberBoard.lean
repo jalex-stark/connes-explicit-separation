@@ -39,13 +39,9 @@ theorem valid : plan.Valid Saber.table := ⟨by decide,by decide⟩
 theorem forces : Forces board 59 :=
   Saber.forces_of_reading valid (b := 53) Saber.canRead (by norm_num)
 
-#print axioms valid
-#print axioms forces
-
 theorem perfect : Perfect board := by
   obtain ⟨G,_,⟨v⟩⟩ := BlockBias.Saber.solution
   exact play_perfect valid v.base.nontrivial v.base.involution v.base.central
     (Saber.magic v) (Saber.fits v)
 
-#print axioms perfect
 end MIPStar.Connes.Saber.Balance

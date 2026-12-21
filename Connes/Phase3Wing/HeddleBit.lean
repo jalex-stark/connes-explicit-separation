@@ -64,6 +64,5 @@ theorem copy (t : Echo ((grid p c v).pass r) (p.board c) P Q T θ)
     rw [Obs.row_mul,Obs.row_mul] at k
     exact k.mono (by linarith)
 
-#print axioms copy
 end
 end MIPStar.Connes.Phase3Wing.Heddle

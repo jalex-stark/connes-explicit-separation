@@ -73,7 +73,6 @@ theorem assembled (rot : Match P F B.r U.r α (α^2)) (t : Match P F B.t U.t β 
         ((c.close.ck a.close).ck (b.close.ck d1)) (tests 20)).mono
         (by linarith only [hr,hr₀,ht₀,v])
 
-
   have pair {u v : ℝ} (p : u^2+v^2 ≤ 5/58*r^2) :
       (2*(u+v)+u)^2 ≤ 113/100*r^2 ∧ 2*(u^2+v^2)+u^2 ≤ 26/100*r^2 := by
     constructor <;> linarith only [p,sq_nonneg (2*u-3*v),sq_nonneg v,sq_nonneg r]
@@ -99,5 +98,4 @@ theorem assembled (rot : Match P F B.r U.r α (α^2)) (t : Match P F B.t U.t β 
   · exact commutator (b.ck c) c hr (by linarith only [zy.1]) (by linarith only [zy.2]) (tests 11)
   · exact commutator (b.ck c) b hr (by linarith only [yz.1]) (by linarith only [yz.2]) (tests 12)
 
-#print axioms assembled
 end MIPStar.Connes.Phase3Obstruction.Lumen

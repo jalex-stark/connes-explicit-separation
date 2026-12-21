@@ -93,5 +93,4 @@ theorem rowsSmall (h : Raw B D ε) (i : Fin 6) :
   · exact v4.mono (by linarith)
   · exact v5.mono (by linarith)
 
-#print axioms rowsSmall
 end MIPStar.Connes.Phase3Obstruction.Central

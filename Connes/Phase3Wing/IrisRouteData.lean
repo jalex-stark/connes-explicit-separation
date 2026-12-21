@@ -59,9 +59,4 @@ theorem layout : plan.Valid Iris.scheme :=
 
 def game : CGame := plan.cgame Iris.scheme
 
-theorem unit_weights (x : Fin 13) (y : Fin 15) : game.toGame.w x y = 1 :=
-  plan.cgame_weight Iris.scheme x y
-
-#print axioms layout
-#print axioms unit_weights
 end MIPStar.Connes.Phase3Wing.IrisRoute

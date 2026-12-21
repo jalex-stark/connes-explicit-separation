@@ -43,7 +43,6 @@ theorem prepare (a : Ray.Regular B δ) (hd : 1024*δ ≤ tiny 67)
     (show (0:ℝ) ≤ 6 by norm_num) (by norm_num)
   exact ⟨Y,hY,(triangle X (B.channel (ticks 46) X) Y).trans (by linarith only [b,c,h₁]),h₂⟩
 
-
 theorem ready (v : Refined B δ) (hd : δ ≤ tiny 77) :
     Paired B.H (tiny 65) ∧ Paired (append B.G) (tiny 57) ∧
     (Thermal.Ready B.G (tiny 56) → Prepared B.G (tiny 56)) := by
@@ -63,6 +62,4 @@ theorem relax (h : Paired B.H (tiny 65)) : Thermal.Ready B.H (tiny 56) := by
   exact ⟨F,h1,ht,⟨(tiny_pos _).le,fun X hx => (a X hx).trans (add_le_add le_rfl w),
     fun X hx => (b X hx).trans w⟩⟩
 
-#print axioms ready
-#print axioms relax
 end MIPStar.Connes.Phase3Obstruction.Sundial

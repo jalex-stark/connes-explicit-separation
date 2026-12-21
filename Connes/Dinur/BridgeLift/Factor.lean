@@ -80,8 +80,4 @@ theorem factor {T ι : Type} [Fintype T] [Fintype ι] [DecidableEq ι]
   have effects : ∀ t, D t ∈ Set.Icc 0 1 := fun t => ⟨pos t, le t⟩
   exact factor_nonneg D (fun t => (effects t).1)
 
-#print axioms matrixAt_gram
-#print axioms matrixAt_shift
-#print axioms factor_nonneg
-#print axioms factor
 end MIPStar.Connes.Dinur.BridgeLift

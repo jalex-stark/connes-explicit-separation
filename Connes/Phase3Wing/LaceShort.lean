@@ -790,6 +790,5 @@ theorem finish (g : Registers T Q δ) (h : Vein.Evidence g scheme) :
   · exact Lace.triple h (a := 0) (b := 23) (c := 60) 68
       rfl true false endcap
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Lace.Short

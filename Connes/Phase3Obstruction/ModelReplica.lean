@@ -68,5 +68,4 @@ theorem reps :
     rfl
   · exact ⟨B.y,_,_,ab h,h.y.trans (by linarith),e _,rfl⟩
 
-#print axioms reps
 end MIPStar.Connes.Phase3Obstruction.Model

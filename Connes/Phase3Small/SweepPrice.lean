@@ -50,8 +50,5 @@ theorem turn (u : IsStarProjection A) (v : IsStarProjection B)
   exact add_le_add (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) l 2)
     (pow_le_pow_left₀ (rectHSNorm_nonneg _ _) (reverse p q u v f g l) 2)
 
-#print axioms corner
-#print axioms split
-#print axioms turn
 end
 end MIPStar.Connes.Phase3Small.Sweep

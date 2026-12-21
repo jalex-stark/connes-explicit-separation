@@ -82,6 +82,5 @@ theorem to_bob (j : J) (b : I) :
   rw [R_mul]
   exact (p.trans q).mono (by linarith)
 
-#print axioms to_bob
 end
 end MIPStar.Connes.Wide

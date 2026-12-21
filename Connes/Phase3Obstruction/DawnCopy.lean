@@ -48,6 +48,5 @@ theorem both (p : ModelAt D x y z a b v h o μ δ) (dx : disp x D ≤ μ)
   exact ⟨(copy p dx ox n i j k).mono (by linarith only [(disp_pos _ _).trans dx]),
     t.mono (by linarith only [disp_digit dx n])⟩
 
-#print axioms both
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

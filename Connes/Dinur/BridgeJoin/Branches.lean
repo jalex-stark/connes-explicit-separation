@@ -100,8 +100,4 @@ theorem answer_index (x : X) (y : Y) (a : A) (b : B) :
   simp only [answer, Side.part, pair_mix_l]
   simp only [pair_mix_r]
 
-#print axioms bundle_sq
-#print axioms bundle_eval
-#print axioms answer_index
-
 end MIPStar.Connes.Dinur.BridgeJoin

@@ -43,6 +43,5 @@ theorem fits (h2 : l*l = 1) (hc : ∀ g : G, l*g = g*l)
     rw [e] at h
     exact signs h2 hc (mark x (ends t p).1) (mark x (ends t p).2) f h
 
-#print axioms fits
 end
 end MIPStar.Connes.Phase3Wing.Harp

@@ -131,6 +131,5 @@ theorem allChords {X : Fin 24 → U d} (p : 0 ≤ η) (h : Single (Bound Z η 72
 
 end
 
-#print axioms allChords
 end
 end MIPStar.Connes.Phase3Gap.Panels

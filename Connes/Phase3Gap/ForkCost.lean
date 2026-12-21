@@ -96,7 +96,5 @@ theorem bound (g : valid c s) (u : Weft.Trial (play c s) T ε)
     rw [sum_comm]
     linarith only [a,p,sq_nonneg ε]
 
-#print axioms price
-#print axioms bound
 end
 end MIPStar.Connes.Phase3Gap.Fork

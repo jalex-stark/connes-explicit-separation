@@ -61,5 +61,4 @@ theorem lengths :
   change L + _ ≤ _
   linarith only [v]
 
-#print axioms lengths
 end MIPStar.Connes.Phase3Obstruction.Fare

@@ -58,7 +58,5 @@ theorem group_perfect (h : 0 < s.pairs.length)
     exact ok _ _ _ _ (by rw [(mem_filter.mp hi).2,(mem_filter.mp hj).2,t])
   simp only [CoStrategy.corr,group,Equiv.symm_apply_apply,e,inner_zero_right,Complex.zero_re]
 
-#print axioms group_perfect
-
 end
 end MIPStar.Connes.FiniteSpec

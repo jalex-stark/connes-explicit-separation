@@ -60,6 +60,5 @@ theorem select {R : M d} (p : IsStarProjection P) (q : IsStarProjection Q) (r : 
   linarith only [b,c,e,f,g,h,sq_nonneg A,pair q r h₃ X,pair p r h₂ Y,pair p q h₁ Z,
     bound p X Y Z,bound q Y X Z,bound r Z X Y]
 
-#print axioms select
 end
 end MIPStar.Connes.Phase3Small.Spill

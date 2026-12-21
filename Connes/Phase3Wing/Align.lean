@@ -93,7 +93,5 @@ theorem select (x y : Bool) (h : Foil.Law T Q a b c η) :
     rw [sub_sub_cancel] at e
     exact e
 
-#print axioms pair
-#print axioms select
 end
 end MIPStar.Connes.Phase3Wing.Foil

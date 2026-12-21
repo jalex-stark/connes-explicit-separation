@@ -56,6 +56,5 @@ theorem mixed (b : Slot T G δ) (f : IsStarProjection F) (r : F*G = 0)
     ← Matrix.mul_assoc F G,r,Matrix.zero_mul,sub_zero] at t
   exact (t.trans z).mono (by linarith)
 
-#print axioms mixed
 end
 end MIPStar.Connes.BlockWing

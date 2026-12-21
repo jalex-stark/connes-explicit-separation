@@ -122,11 +122,5 @@ theorem marked (g : G) (i : I) (h : π g i ≠ i) :
   rw [mul_assoc (sign G I), mul_assoc (light π i), ← mul_assoc (light π (π g i)),
     light_sq, one_mul, light_sq, mul_one]
 
-#print axioms anti
-#print axioms covariant
-#print axioms light_anti
-#print axioms marked
-#print axioms sign_ne
-
 end
 end MIPStar.ConnesLamp

@@ -259,20 +259,10 @@ theorem r31_03 : s.Rep (limit ε) 9 31 0 3 (letters s 12) :=
     (s.empty_path 512 15 0)
     (s.unit_path (z := 0) e15_23.flip (by decide))
 
-theorem r20_03 : s.Rep (limit ε) 9 20 0 3 (letters s 19) :=
-  (r15_01 s).next (h20_01 s) (h20_03 s)
-    (s.empty_path 512 20 0)
-    (s.unit_path (z := 2) e20_13.flip (by decide))
-
 theorem r32_03 : s.Rep (limit ε) 9 32 0 3 (letters s 20) :=
   (r16_23 s).next (h21_23 s) (h21_03 s)
     (s.unit_path (z := 2) e21_02.flip (by decide))
     (s.empty_path 512 21 3)
-
-theorem r19_12 : s.Rep (limit ε) 9 19 2 1 (letters s 23) :=
-  (r33_02 s).next (h46_02 s).flip (h46_12 s).flip
-    (s.empty_path 512 46 2)
-    (s.unit_path (z := 0) e46_01.flip (by decide))
 
 theorem r22_12 : s.Rep (limit ε) 9 22 2 1 (letters s 16) :=
   (r35_13 s).next (h18_13 s).flip (h18_12 s).flip
@@ -308,11 +298,6 @@ theorem r29_12 : s.Rep (limit ε) 9 29 1 2 (letters s 7) :=
   (r7_01 s).next (h11_01 s).flip (h11_12 s)
     (s.empty_path 512 11 1)
     (s.unit_path (z := 2) e11_02.flip (by decide))
-
-theorem r30_12 : s.Rep (limit ε) 9 30 1 2 (letters s 8) :=
-  (r4_23 s).next (h44_23 s).flip (h44_12 s)
-    (s.unit_path (z := 2) e44_13.flip (by decide))
-    (s.empty_path 512 44 2)
 
 theorem r31_12 : s.Rep (limit ε) 9 31 1 2 (letters s 12) :=
   (r42_02 s).next (h15_02 s) (h15_12 s)

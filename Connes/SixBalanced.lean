@@ -16,13 +16,6 @@ def Gives (r : ℕ) : Prop :=
   ∀ {d h : ℕ} [NeZero d] [NeZero h] (U : Fin h → UnitaryMatrix d),
     Ready U (tiny r) → ∃ A, Ease.Regular (fun i => Ease.pad d (U i)) A
 
-theorem Gives.rigid {r : ℕ} (f : Gives r) (up : r ≤ 3800) : Rigidity (tiny (r+86)) := by
-  intro d _ B g
-  obtain ⟨u,v⟩ := Accel.base_tight g up le_rfl
-  obtain ⟨A,a⟩ := f B.H u
-  obtain ⟨D,b⟩ := f B.G v
-  exact Ease.four g (tiny_anti (by omega)) a b
-
 theorem Gives.refute {r : ℕ} (f : Gives r) (up : r ≤ 1919) {d : ℕ} [NeZero d]
     {B : Weighted.Six d} (g : B.Inputs (tiny (r+81)) (tiny 15)) : False := by
   obtain ⟨u,v⟩ := Accel.six_tight (r := r) g.toUnsigned.toStrong (by omega) le_rfl
@@ -43,13 +36,7 @@ theorem Gives.balanced {r : ℕ} (f : Gives r) (up : r ≤ 1919) :
     T u v (tiny_pos _).le le_rfl ht h g
   exact f.refute up q
 
-theorem rigid_balanced : Rigidity (tiny 458) := gives372.rigid (by decide)
-
 theorem no_balanced : ¬ Witness (tiny 568) := gives372.balanced (by decide)
-
-#print axioms gives372
-#print axioms rigid_balanced
-#print axioms no_balanced
 
 end
 end MIPStar.Connes.Crown

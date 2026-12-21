@@ -85,9 +85,4 @@ theorem change_right (v : ι × κ → ℂ) (P : Projectors A ι) (Q Q' : Projec
   rw [← appendL_right, ← appendL_right, chord_appendL] at h
   exact h
 
-#print axioms keep_chord
-#print axioms event_both
-#print axioms change_left
-#print axioms change_right
-
 end MIPStar.Connes.Dinur.BridgeHybrid

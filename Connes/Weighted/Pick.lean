@@ -65,5 +65,4 @@ theorem pick [NeZero d] (h : IsHermitian D) (hD : hsNorm D = 1)
     ((surface_single U _ i).trans (ratio_le
       (show b s ≤ hsNorm (S s)^2 by linarith only [hs,pc])))
 
-#print axioms pick
 end MIPStar.Connes.Weighted

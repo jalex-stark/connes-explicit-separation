@@ -103,8 +103,5 @@ theorem moment (i : W.res.I) (x : M d) :
 
 end Weights
 
-#print axioms weights
-#print axioms Weights.moment
-
 end
 end MIPStar.Connes.Block

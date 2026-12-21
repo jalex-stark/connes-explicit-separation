@@ -1,5 +1,5 @@
 import Connes.Phase3Obstruction.PrismShade
-import Connes.Phase3Obstruction.LensFinish
+import Connes.Phase3Obstruction.LensWords
 
 /-!
 A direct threshold estimate lets us change the matrix before
@@ -48,6 +48,4 @@ theorem replace {x y : UnitaryMatrix d} (h : WeightedNear X e x y) :
   rw [← mul_sub,sub_sub_cancel] at k
   exact k.trans (add_le_add h (g.trans_eq (two_mul _).symm))
 
-#print axioms transfer
-#print axioms replace
 end MIPStar.Connes.Phase3Obstruction.Halo

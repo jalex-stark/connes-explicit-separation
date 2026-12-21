@@ -48,7 +48,5 @@ theorem activate (p : Port T B F G δ) (r : Port T B H J δ) (n : 0 ≤ δ)
   have m := center_bound b (left_total p r n b z) x y
   exact ⟨_,matrixHalfProjection_isStarProjection _,(bisect h b m).mono (by linarith)⟩
 
-#print axioms center_bound
-#print axioms activate
 end
 end MIPStar.Connes.Phase3Wing.Balance

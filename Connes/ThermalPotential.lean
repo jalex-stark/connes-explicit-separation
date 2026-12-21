@@ -68,14 +68,6 @@ theorem iterate_pair (a : PotBound G Φ) (X : CMatrix d) :
   apply pairing
   linarith only [hk,cost_pos G X]
 
-theorem base_pair (B : Base d) (hn : n ≤ 2^21) : PotBound B.G (B.smooth n) := by
-  refine pot_cycle (U := B.powers) (V := B.shears) (x := B.r) hn (B.smooth_eq n) ?_
-  intro X
-  have h := B.powers_le X
-  rw [cost_sum] at h
-  norm_num at h
-  linarith only [h,B.split_cost X,B.shears_le X,cost_pos B.shears X,sq_nonneg (disp B.r X)]
-
 theorem six_pair (B : Weighted.Six d) (hn : n ≤ 2^21) : PotBound B.G (B.channel n) := by
   refine pot_cycle (U := B.powers) (V := B.shears) (x := B.r) hn (B.channel_eq n) ?_
   intro X
@@ -85,7 +77,4 @@ theorem six_pair (B : Weighted.Six d) (hn : n ≤ 2^21) : PotBound B.G (B.channe
   linarith only [h,SixGap.split_cost B X,SixGap.shears_le B X,cost_pos B.shears X,
     sq_nonneg (disp B.r X)]
 
-#print axioms first_pair
-#print axioms iterate_pair
-#print axioms six_pair
 end MIPStar.Connes.Thermal

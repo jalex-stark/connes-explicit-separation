@@ -37,7 +37,5 @@ theorem mirror_pair {Q : Clip.Bits w k} {g : Registers T Q δ}
     abel
   exact doubled (doubled (b:=13250500*δ) z (by linarith)) (by linarith only [g.nonneg])
 
-#print axioms bridge
-#print axioms mirror_pair
 end
 end MIPStar.Connes.Phase3Wing.Nacre

@@ -303,6 +303,4 @@ theorem stage0 : StepTest scheme find 0 8 := by
   · exact a3t2
   · exact a1t30
 
-#print axioms stage0
-
 end MIPStar.Connes.BlockWing.Span

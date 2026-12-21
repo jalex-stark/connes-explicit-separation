@@ -124,7 +124,5 @@ theorem err_le {v a : M d} (hv : v ∈ unitary (M d)) (ha : a ∈ A) (hn : ‖a�
 
 end Frame
 
-#print axioms Frame.err_le
-
 end
 end MIPStar.Connes.Block

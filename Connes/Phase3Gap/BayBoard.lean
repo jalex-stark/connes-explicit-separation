@@ -144,7 +144,4 @@ theorem compatible {R : Bundle.Relation m} (h : valid c s)
   rw [same c s h x y a a' b' p]
   simp only [play,f x y a b b' q]
 
-#print axioms good
-#print axioms same
-#print axioms compatible
 end MIPStar.Connes.Phase3Gap.Bay

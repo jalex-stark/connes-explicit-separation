@@ -62,9 +62,5 @@ theorem spinBack (B : Base d) :
   simp only [Base.b,ck,ad]
   group
 
-#print axioms comm
-#print axioms act
-#print axioms joins
-#print axioms goBack
 end
 end MIPStar.Connes.Phase3Gap.Point

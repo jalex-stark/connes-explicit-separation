@@ -52,6 +52,4 @@ noncomputable def transport : Labels (trimmed s e) (compile s e).toGame where
   law x y := congrArg₂ (fun a b : ℝ => a/b) (table_weight_eq s e x y) (table_total s e)
   accept := accept s e
 
-#print axioms sizes
-#print axioms transport
 end MIPStar.Connes.PinSide

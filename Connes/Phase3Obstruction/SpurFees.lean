@@ -33,5 +33,4 @@ theorem spent (g : Fees U X (j+1) f) :
     dsimp only [Z] at *
     linarith only [a,b,drop U (heat U (j+1) X),strong_drop U (heat U (j+1) X)]
 
-#print axioms spent
 end MIPStar.Connes.Phase3Obstruction.Spur

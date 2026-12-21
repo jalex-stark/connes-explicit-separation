@@ -149,16 +149,5 @@ theorem model : Model J (embed a0) (embed r0) (embed t0) rider := by
   exact ⟨realization, odd, reg_sign _, reg_sign _, reg_sign _,
     k.mul_left (light_sign labels protectedCol), sign_sq _ _, sign_ne _⟩
 
-/-- A three-generator signed solution in the same group. -/
-theorem three_model :
-    ∃ s t y : Ambient, Three s t y ∧ mark (s^3) (s^19) t y ^ 2 = J :=
-  (signed J).mp ⟨_,_,_,_,realization,odd⟩
-
-#print axioms realization
-#print axioms odd
-#print axioms odd_pair
-#print axioms model
-#print axioms three_model
-
 end
 end MIPStar.ConnesCrown

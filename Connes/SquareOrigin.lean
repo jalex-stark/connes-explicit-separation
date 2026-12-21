@@ -32,7 +32,5 @@ theorem origin (ht : size T = 1) (hε : 256*ε ≤ 1) : 1/8 ≤ size (g.atC 0) :
     Nat.cast_ofNat] at h
   linarith only [h,hε]
 
-#print axioms origin
-
 end
 end MIPStar.Connes.Square.Magic

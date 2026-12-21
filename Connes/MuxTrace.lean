@@ -43,7 +43,5 @@ theorem coarse_sq (f : α → γ) (g : β → δ) (u : γ) (v : δ) :
   refine sum_congr rfl fun b _ => ?_
   by_cases h : f a = u <;> by_cases e : g b = v <;> simp [h,e]
 
-#print axioms mass
-#print axioms coarse_sq
 end
 end MIPStar.Connes.Mux

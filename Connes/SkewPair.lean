@@ -52,5 +52,4 @@ theorem pair :
     unfold off at h
     linarith only [l,r,w,v,h,sq_nonneg δ]
 
-#print axioms pair
 end MIPStar.Connes.Skew

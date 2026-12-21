@@ -63,6 +63,5 @@ theorem driven (z : J) (x : Fin l ⊕ Fin t) (witness : u.restore (u.source x) =
       refine sum_congr rfl fun i _ => sum_congr rfl fun j _ => ?_
       rw [blend_comm]
 
-#print axioms driven
 end
 end MIPStar.Connes.Phase3Small.Stem

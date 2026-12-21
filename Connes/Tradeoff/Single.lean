@@ -473,8 +473,5 @@ theorem close [NeZero QA] [NeZero QB] [NeZero n] [NeZero m] {r b w : ℕ}
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms coValue_one
-#print axioms qValue_bound
-#print axioms close
 end Sound
 end MIPStar.Connes.Tradeoff.Single

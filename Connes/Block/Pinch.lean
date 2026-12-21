@@ -99,8 +99,5 @@ theorem pinch_pair (x : Q.I → M d) (hx : ∀ i, ip (Q.p i) (x i) = 0)
   obtain ⟨t,ht⟩ := hz k
   rw [ip_mul_right,Q.adj,ht,ip_smul_left,ip_mul_left,Q.adj,Q.idem,hx,mul_zero]
 
-#print axioms pinch_energy
-#print axioms pinch_pair
-
 end
 end MIPStar.Connes.Block

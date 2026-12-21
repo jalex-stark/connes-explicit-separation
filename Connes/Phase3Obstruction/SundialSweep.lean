@@ -17,7 +17,6 @@ theorem unitEnergy [NeZero d] (B : Six d) (X : CMatrix d) (hx : matrixOpNorm X �
   apply ((hsNorm_le_matrixOpNorm X).trans hx).trans
   norm_num [tiny]
 
-
 inductive Schedule : List ℕ → ℕ → Prop where
   | start (k m g v : ℕ) (a : Rates k (2^67) m g)
       (b : g*(137*2^67+900)+120 ≤ v^2) : Schedule [k] v
@@ -56,6 +55,4 @@ theorem sweep [NeZero d] (a : Ray.Regular B δ) (hd : 1024*δ ≤ tiny 67)
   push_cast
   linarith only [tiny_pos 67]
 
-#print axioms plan
-#print axioms sweep
 end MIPStar.Connes.Phase3Obstruction.Sundial

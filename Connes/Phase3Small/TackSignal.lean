@@ -53,7 +53,5 @@ theorem spin :
   exact (sq_le_sq₀ (rectHSNorm_nonneg _ _) (by positivity)).mp
     (l.trans (by unfold prices at e; linarith only [mul_le_mul_of_nonneg_right e (sq_nonneg δ)]))
 
-#print axioms pass
-#print axioms spin
 end
 end MIPStar.Connes.Phase3Small.Tack

@@ -363,8 +363,5 @@ theorem lifted {X : Fin 48 → U d} (p : 0 ≤ η) (h : Seed (Bound Z η 48) X (
     · exact h.c78
     · exact h.c79
 
-#print axioms lifted
-#print axioms match_lift
-
 end
 end MIPStar.Connes.Arch

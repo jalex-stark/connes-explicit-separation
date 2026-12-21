@@ -35,6 +35,4 @@ theorem scalar {a p b c e q : ℝ}
   have k := mul_le_mul v w hc (by positivity)
   linarith only [h,j,k,pow_le_pow_left₀ hp u 2,sq_nonneg q,mul_nonneg he hq]
 
-#print axioms reach
-#print axioms scalar
 end MIPStar.Connes.Hinge

@@ -1,7 +1,6 @@
 import Connes.MuxMeasure
 import Connes.SquarePhase
 import Connes.SquareSide
-import Connes.MuxFourier
 import Connes.MuxTrace
 import Connes.SquarePrecision
 

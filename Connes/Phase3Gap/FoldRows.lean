@@ -200,6 +200,5 @@ theorem gather (m : ∀ i, Moves Z η (fee i) (X i) (Y i))
     rw [formula]
     exact a
 
-#print axioms gather
 end
 end MIPStar.Connes.Phase3Gap.FastFold

@@ -156,9 +156,5 @@ theorem summary :
     obtain ⟨f,g,ok⟩ := Ticket.matching (dx x) (dy y)
     exact ⟨f,g,fun a b => (win x y a b).trans (ok a b)⟩
 
-#print axioms q_bound
-#print axioms co_one
-#print axioms mirrored
-#print axioms summary
 end
 end MIPStar.Connes.Dinur.Seven

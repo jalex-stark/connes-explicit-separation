@@ -65,7 +65,5 @@ theorem along (u v a z : Site) (n : ℕ) (e : uses w u v a z n) (b : Bool) :
   rw [← add_mul,← add_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast c) hd
 
-#print axioms profile
-#print axioms along
 end
 end MIPStar.Connes.Phase3Small.Beam

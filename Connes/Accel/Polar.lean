@@ -63,5 +63,4 @@ theorem Estimate.relative_one [NeZero d] (h : Estimate U n q X) (hn : n ≤ 2^21
     linarith only [disp_sub (L i) (act x⁻¹ (heat U n X)) (heat U n X),a i,b i]
   exact (cost_original hc v).trans_eq (by ring)
 
-#print axioms Estimate.relative_one
 end MIPStar.Connes.Accel

@@ -112,10 +112,6 @@ theorem perfect {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Com
     contradiction
   exact le_antisymm s.played.coValue_le_one (e.ge.trans (s.played.le_coValue S))
 
-#print axioms total
-#print axioms event
-#print axioms perfect
-
 end
 end FiniteSpec
 end MIPStar.Connes

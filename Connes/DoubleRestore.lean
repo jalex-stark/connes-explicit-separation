@@ -60,7 +60,6 @@ def trial (h : p.Valid w c) : Weft.Trial c T (160*δ) where
     apply (mul_le_mul_of_nonneg_left f (show (0:ℝ) ≤ 32 by norm_num)).trans
     linarith only [m]
 
-#print axioms trial
 end Delivered
 end
 end MIPStar.Connes.Double

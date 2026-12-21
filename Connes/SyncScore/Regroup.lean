@@ -58,6 +58,4 @@ theorem regroup (S : CoStrategy Q Q R R H) (q : Q)
     simp only [decide_eq_true_eq,Finset.sum_ite_eq,Finset.mem_univ,if_true]
     exact prob_total S hs _
 
-#print axioms read_events
-#print axioms regroup
 end MIPStar.Connes.SyncScore

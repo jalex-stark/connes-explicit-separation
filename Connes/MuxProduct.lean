@@ -56,6 +56,5 @@ theorem adapt_corr (x : X) (y : Y) (u : A × C) (v : B × D) :
   rw [real_expect S,real_expect T,← Complex.ofReal_mul,Complex.ofReal_re]
   rfl
 
-#print axioms adapt_corr
 end
 end MIPStar.Connes.Mux

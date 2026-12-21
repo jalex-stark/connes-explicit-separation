@@ -240,8 +240,5 @@ theorem lifted {X : Fin 24 → U d} (p : 0 ≤ η) (h : Seed (Bound Z η 48) X (
     simp only [still_inv,still_mul]
     exact positive p h.c35
 
-#print axioms lifted
-#print axioms match_lift
-
 end
 end MIPStar.Connes.Narrow

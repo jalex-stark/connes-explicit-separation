@@ -46,5 +46,4 @@ theorem finish {m : ℕ} (lo : 21 ≤ m) (hp : 0 < hsNorm P)
       (change_scale (i:=21) hb hd (by decide))
   · exact hT.mono bound
 
-#print axioms finish
 end MIPStar.Connes.Phase3Obstruction.Ray

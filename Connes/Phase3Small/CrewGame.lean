@@ -83,8 +83,5 @@ theorem finish (h : Batch done ε) :
   obtain ⟨d,k,T,v,s,_⟩ := h
   exact ⟨_,_,T,v,⟨s⟩⟩
 
-#print axioms restore
-#print axioms advance
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Small.Crew

@@ -39,6 +39,5 @@ theorem sumAngles {E : Type*} [AddCommGroup E] [Module ℝ E] (b : Form E) (X : 
   linarith only [ht,hs,b.pos (R 0),b.pos (R 1),b.pos (R 2),b.pos (R 3),b.pos (R 4),
     hp 0,hp 1,hp 2,hp 3,hp 4,np 0,np 1,np 2,np 3,np 4]
 
-#print axioms sumAngles
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn

@@ -112,7 +112,5 @@ theorem stage : Moor.Stage first done 3266 := by
   · obtain ⟨c, r, r', i, j, z, p, q⟩ := Moor.first_stage s safe x m
     exact ⟨c,r,r',i,j,by omega,p,q⟩
 
-#print axioms stage
-
 end
 end MIPStar.Connes.Phase3Small.DoryMore

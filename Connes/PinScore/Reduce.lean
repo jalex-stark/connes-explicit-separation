@@ -29,8 +29,6 @@ def read : Slot l w → (Bit ≃ Bool)
   | .inl _ => (bits rfl).symm
   | .inr _ => (bits rfl).symm.trans (Equiv.swap true false)
 
-theorem read_zero (i : Fin l) : read (w := w) (.inr i) 0 = true := rfl
-
 noncomputable def reduce : CoStrategy (Slot l w) (Slot l w) Bit Bit H where
   ψ := S.ψ
   norm_ψ := S.norm_ψ
@@ -52,8 +50,4 @@ theorem reversed : reverse (reduce S).corr = (reduce S).corr := by
   funext x y a b
   exact symmetry _ (synchronized S hs) y x b a
 
-#print axioms read_zero
-#print axioms reduce
-#print axioms synchronized
-#print axioms reversed
 end MIPStar.Connes.PinScore

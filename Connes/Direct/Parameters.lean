@@ -63,21 +63,5 @@ structure Admissible (p : Profile) : Prop where
   inclusion : 2*(p.error + 2*p.move) ≤ p.energy
   propagate : 128*Crown.tiny 42 ≤ p.energy
 
-/-- Full signed conjugation, including correction of the generator. -/
-def frame (p : Profile) := (p.price*93 + 24)*p.energy + p.distance
-
-/-- The gradient test costs a factor at most 7/2, since (7/2)² ≥ 12. -/
-def trial (p : Profile) := p.price*(7/2*frame p + 24*p.energy) + p.distance
-
-def backSq (p : Profile) :=
-  4*(frame p)^2 + 2*(12*(2*p.nested)^2 + (trial p)^2)
-
-def back (p : Profile) (a : ℝ) := (2*a+2*p.nested) + 24*p.energy
-
-structure Budget (p : Profile) (a : ℝ) : Prop extends Admissible p where
-  pos : 0 ≤ a
-  lift : backSq p ≤ a^2
-  bound : 5*p.energy + 2*(p.price*(3*Crown.tiny 15)+p.distance + back p a) ≤ 49/100
-
 end
 end MIPStar.Connes.Direct

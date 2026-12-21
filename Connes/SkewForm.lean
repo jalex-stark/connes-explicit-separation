@@ -53,6 +53,4 @@ theorem flat :
   rw [q.energy] at h
   linarith only [form_lower p q x 1 1,h,k,b.pos (P (Q x)),p.nonneg x,q.nonneg x]
 
-#print axioms tilted
-#print axioms flat
 end MIPStar.Connes.Skew

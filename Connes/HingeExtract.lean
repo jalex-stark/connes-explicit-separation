@@ -31,5 +31,4 @@ theorem extract (m g : ℕ) (hm : 64 ≤ m) (hm' : m ≤ 122) (hg : g ≤ m/2)
   obtain ⟨_,h1⟩ := h0.all hm hm'
   exact project_schedule h1 hp hz hg (by omega)
 
-#print axioms extract
 end MIPStar.Connes.Hinge

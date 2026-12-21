@@ -73,7 +73,5 @@ theorem tested (warm : Prepared G β) (t : Inputs H G β) (u : Regular p₀ H A)
   have hn := he.mono (error_le hp hs hb hw)
   exact ⟨z,hz,hn,signed warm hp.lamps hp.full t u v w hn (frame_le hp hs hb hw)⟩
 
-#print axioms tested
-
 end
 end MIPStar.Connes.Phase3Obstruction.Mercury

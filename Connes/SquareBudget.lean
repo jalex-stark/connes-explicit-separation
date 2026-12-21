@@ -70,9 +70,5 @@ theorem Rep.finish (d : s.Rep η a y i j V) (p : a ≤ 128) (e : 0 ≤ η) :
     s.Reads (128*η) y i j V :=
   Reads.mono d (mul_le_mul_of_nonneg_right (by exact_mod_cast p) e)
 
-#print axioms via_two
-#print axioms joint
-#print axioms Rep.next
-
 end
 end MIPStar.Connes.Square.Trial

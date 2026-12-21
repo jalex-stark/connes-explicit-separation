@@ -115,7 +115,4 @@ theorem perfect {G : Type} [Group G] {j : G} (hj : j ≠ 1)
     change R.corr _ _ _ _ = 0 at z
     rw [z,zero_mul]
 
-#print axioms connected
-#print axioms faithful
-#print axioms perfect
 end MIPStar.Connes.Phase3Gap.Five

@@ -94,7 +94,6 @@ theorem row_cost (g : s.Valid c)
     simp only [loss,yes,if_true,sum_const_zero]
     exact sq_nonneg _
 
-#print axioms row_cost
 end Receipt
 end
 end MIPStar.Connes.Phase3Wing.Heddle

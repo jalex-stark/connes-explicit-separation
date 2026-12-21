@@ -69,6 +69,5 @@ theorem Raw.invoice_bound (h : Raw B D (2*θ)) (hd : IsSelfAdjoint D) :
   rw [Nat.cast_ofNat]
   linarith only [t]
 
-#print axioms Raw.invoice_bound
 end
 end MIPStar.Connes.Accel

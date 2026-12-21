@@ -62,6 +62,5 @@ theorem build (n : 0 ≤ δ) (p : IsStarProjection P) (q : IsStarProjection Q)
   · rw [trit_act]
     exact f
 
-#print axioms build
 end
 end MIPStar.Connes.Phase3Wing.Graft

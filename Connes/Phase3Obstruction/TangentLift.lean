@@ -77,6 +77,5 @@ theorem charges (B : Base d) (a b : Fin 5) (hp : 0 ≤ X) (hu : X ≤ 1) :
   change _ ≤ probe (p 0 n) X + (probe (p 1 n) X + (probe (p 2 n) X + probe (p 3 n) X))
   exact le_of_eq (by ring)
 
-#print axioms charges
 end
 end MIPStar.Connes.Phase3Obstruction.Tangent

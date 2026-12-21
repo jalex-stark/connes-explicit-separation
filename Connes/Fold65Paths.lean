@@ -363,12 +363,6 @@ theorem c29_12 : s.Cross 160 29 1 2 := Trial.joint
     (Trial.via_one (by decide) e11_12.flip e11_01
       (s.first 2 2 0) e11_02.flip)
 
-theorem c30_12 : s.Cross 160 30 1 2 := Trial.joint
-    (Trial.via_one (by decide) e44_12 e44_23.flip
-      (s.first 2 1 3) e44_13)
-    (Trial.via_one (by decide) e44_12.flip e44_01
-      (c38_02 s).flip e44_02.flip)
-
 theorem c31_12 : s.Cross 160 31 1 2 := Trial.joint
     (Trial.via_one (by decide) e15_12 e15_02
       (s.first 0 1 0) e15_01.flip)
@@ -452,12 +446,6 @@ theorem c19_03 : s.Cross 220 19 0 3 := Trial.joint
       (s.first 0 0 1) e46_01)
     (Trial.via_one (by decide) e46_03.flip e46_01.flip
       (c33_13 s).flip e46_13.flip)
-
-theorem c19_12 : s.Cross 220 19 1 2 := Trial.joint
-    (Trial.via_one (by decide) e46_12 e46_02
-      (s.first 0 1 0) e46_01.flip)
-    (Trial.via_one (by decide) e46_12.flip e46_13.flip
-      (c6_23 s) e46_23)
 
 theorem c20_12 : s.Cross 220 20 1 2 := Trial.joint
     (Trial.via_one (by decide) e40_12 e40_02

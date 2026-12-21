@@ -142,6 +142,4 @@ theorem design_of_inclusions (h : Sample p S T t)
     · have hz : pairs p T i j = 0 := by simp [pairs, h.absent hi]
       simp [hz, uniformOn, present, hi]
 
-#print axioms design_of_inclusions
-
 end MIPStar.Connes.Dinur.BridgeFiber

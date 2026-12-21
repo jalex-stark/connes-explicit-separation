@@ -85,7 +85,4 @@ theorem both {W W' : U → U → A → B → Bool} {v : ℝ} (hv : 0 ≤ v)
   exact h
 
 end Cell
-#print axioms Cell.simulated
-#print axioms Cell.restricted
-#print axioms Cell.both
 end MIPStar.Connes.Dinur.BridgeWalsh

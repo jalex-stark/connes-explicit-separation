@@ -80,7 +80,5 @@ theorem paired (j : J) (a b : I) (h : sign a j = colsign b j 1) :
     unfold narrow
     linarith only [mul_le_mul_of_nonneg_right factor_small (tip_pos r j)])
 
-#print axioms cross
-#print axioms paired
 end
 end MIPStar.Connes.Phase3Wing.Ray

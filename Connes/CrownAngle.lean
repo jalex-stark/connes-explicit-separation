@@ -57,7 +57,5 @@ theorem array_gap (b : Form E) (f : Array19 E) :
     exact avg_const _
   · rw [PQP, zero_center, show plain (0 : E) = 0 from rfl, add_zero]
 
-#print axioms array_gap
-
 end
 end MIPStar.Connes.Crown.Grid

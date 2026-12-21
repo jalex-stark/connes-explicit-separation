@@ -41,6 +41,4 @@ theorem fast (g : Regular S δ) (hδ : 1024*δ ≤ q) :
   exact (t X hx).trans (add_le_add le_rfl (pow_le_pow_left₀
     (by have := g.oa.pos; positivity) (by linarith only [hδ]) 2))
 
-#print axioms coarse
-#print axioms fast
 end MIPStar.Connes.Phase3Obstruction.Sundial

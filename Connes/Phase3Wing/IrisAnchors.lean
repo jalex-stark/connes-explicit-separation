@@ -350,6 +350,5 @@ theorem anchors_bounds (g : Registers T Q δ) (h : Evidence g (cut scheme find 0
   · exact a37t1.mono (by simp (config := {decide := true}) [price]; linarith only [g.nonneg])
   · exact a18t1.mono (by simp (config := {decide := true}) [price]; linarith only [g.nonneg])
 
-#print axioms anchors_bounds
 end
 end MIPStar.Connes.Phase3Wing.Iris

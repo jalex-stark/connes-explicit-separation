@@ -40,6 +40,5 @@ theorem panelRate (f : Fare.RateAt D X L (11/10) 44)
   rw [avg_add,avg_mul,avg_const]
   exact add_le_add (mul_le_mul_of_nonneg_left (fullMean _ _ _ _ _ _ _) (by norm_num)) le_rfl
 
-#print axioms panelRate
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

@@ -23,14 +23,6 @@ def Fits (r : p.Centers) (τ : Tier) : Prop :=
 
 instance (r : p.Centers) (τ : Tier) : Decidable (Fits r τ) := by unfold Fits; infer_instance
 
-theorem always (r : p.Centers) : Fits r .general := by
-  have top (i j : J) : charge r i j ≤ 6 := by unfold charge; split <;> decide
-  intro j
-  simp only [Tier.shift,Tier.select,Tier.change,Fin.sum_univ_three]
-  refine ⟨?_,top 0 j,?_⟩ <;>
-    linarith only [top 0 j,top 1 j,top 2 j,top 0 0,top 0 1,top 0 2,top 1 0,top 1 1,
-      top 1 2,top 2 0,top 2 1,top 2 2]
-
 noncomputable section
 def Tier.ratio : Tier → ℝ | general => 1 | seven => 7/10 | eight => 1/2
 
@@ -82,9 +74,6 @@ def gauge (f : Fits r τ) : Gauge (s.square r) (τ.shift * δ) (τ.select * δ) 
     simp only [colCost,rowCost,← Finset.sum_mul]
     linarith only [mul_le_mul_of_nonneg_right h s.pos]
 
-#print axioms always
-#print axioms Tier.rate_ok
-#print axioms gauge
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

@@ -47,6 +47,5 @@ theorem pivot (c : Slide T (35936*δ) (g.u a) (g.u p) true)
   obtain ⟨k,l⟩ := joint (g:=g) sp sb y j v
   exact ⟨Cross.sign sp,(joint (g:=g) sp sb y h u).1,k,l⟩
 
-#print axioms pivot
 end
 end MIPStar.Connes.Phase3Wing.Vein

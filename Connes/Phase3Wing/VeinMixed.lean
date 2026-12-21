@@ -38,7 +38,5 @@ theorem restricted (p : IsStarProjection P) (q : IsStarProjection Q)
   rw [Cross.combine,sign_L,Matrix.mul_add]
   exact w.mono (by linarith only)
 
-#print axioms interchange
-#print axioms restricted
 end
 end MIPStar.Connes.Phase3Wing.Vein

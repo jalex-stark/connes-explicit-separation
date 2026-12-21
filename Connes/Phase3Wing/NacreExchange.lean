@@ -97,7 +97,5 @@ theorem exchange (ma : Step (80*δ) T T a u) (ms : Step (80*δ) T T s v)
   rw [inv_mul_cancel_left,inv_mul_cancel_left] at l
   exact l.mono (by linarith only [n])
 
-#print axioms opposite_half
-#print axioms exchange
 end
 end MIPStar.Connes.Phase3Wing.Nacre

@@ -90,5 +90,4 @@ theorem boundTip (t : Rate D X L) : 1/64 * extras B X ≤ rateTip ε β L := by
   unfold rateTip
   linarith only [m]
 
-#print axioms boundTip
 end MIPStar.Connes.Phase3Obstruction.Atlas

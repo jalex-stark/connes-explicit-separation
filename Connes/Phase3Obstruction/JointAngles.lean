@@ -67,7 +67,5 @@ theorem crossPrice (x y : UnitaryMatrix d) (hp : 0 ≤ X) (hu : X ≤ 1) :
   exact (pow_le_pow_left₀ (hsNorm_nonneg _) h 2).trans (by
     linarith only [drift (ck x y) hp hu])
 
-#print axioms three
-#print axioms crossPrice
 end
 end MIPStar.Connes.Phase3Obstruction.Positive

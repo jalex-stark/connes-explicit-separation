@@ -17,8 +17,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb
 
-#print axioms fixed
-
 end Pine
 
 namespace Aspen
@@ -33,8 +31,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb
 
-#print axioms fixed
-
 end Aspen
 
 namespace Ash
@@ -48,8 +44,6 @@ theorem fixed {i b : ℕ} {C : ℝ} (read : Phase3Wing.Ray.Excludes Braid.Frame.
   exact Phase3Wing.Heddle.Slim.fixed_close (o:=shape) (s:=Weft.Equal.plan) (c:=Braid.Frame.table)
     (b:=b) v.base.nontrivial v.base.central hg layout first last
     Weft.Equal.valid once read pc hb
-
-#print axioms fixed
 
 end Ash
 

@@ -33,25 +33,5 @@ theorem combine {u v : U d} (F : Scene g) (a : ∀ x, AtVec (F.corner x) α u v)
   rw [energy F]
   exact (add_le_add (add_le_add (sq 0) (sq 1)) (add_le_add (sq 2) (sq 3))).trans (by ring_nf; exact le_rfl)
 
-theorem collect (e : i ≠ j) (a : Tick F p i 0 n) (b : Tick F p i 1 n)
-    (c : Tick F p i 2 n) (d : Tick F p i 3 n) :
-    Slide T (2*(price δ n+9216*δ)) (g.u (F.addr j,0)) (g.u p) true := by
-  have h : ∀ x, F.Direction p x (adj x i) (price δ n) := by
-    intro x
-    fin_cases x
-    · exact a
-    · exact b
-    · exact c
-    · exact d
-  apply combine F
-  intro x
-  apply (F.orientation x j (g.u p)).mp
-  rw [AtVec,L_mul,L_neg,L_mul]
-  have k := h x j
-  rw [Scene.turn _ _ e] at k
-  exact k.of_negative.trans ((Square.Close.L (F.eigen x j) (g.u p)).neg.symm)
-
-#print axioms combine
-#print axioms collect
 end
 end MIPStar.Connes.Phase3Wing.Balance

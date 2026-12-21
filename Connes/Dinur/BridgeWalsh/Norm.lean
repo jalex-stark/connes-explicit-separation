@@ -113,7 +113,4 @@ theorem gram_mean_le_one (w : Ω → ℝ) (hw : ∀ o, 0 ≤ w o) (ht : ∑ o, w
   refine (sum_le_sum fun o _ => smul_le_smul_of_nonneg_left (h o) (hw o)).trans ?_
   rw [← Finset.sum_smul, ht, one_smul]
 
-#print axioms Small.adjoint
-#print axioms gram_mean_le_one
-
 end MIPStar.Connes.Dinur.BridgeWalsh

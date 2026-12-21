@@ -62,5 +62,4 @@ def Ready : Prop :=
     Selected (w:=w) τ r s u c (prices Z) L i (u.moved i).last) ∧
   Dock.Tests (w:=w) τ r s u c a ∧ Tested (w:=w) τ r s u c j Z ∧ Correct u c a j ∧ 580000 ≤ L
 
-instance : Decidable (Ready (w:=w) τ r s u c a j Z L) := by unfold Ready; infer_instance
 end MIPStar.Connes.Phase3Small.Tack

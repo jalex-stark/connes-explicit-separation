@@ -176,7 +176,5 @@ theorem c7_01 : s.Cross 155 7 0 1 :=
 theorem c7_23 : s.Cross 122 7 2 3 :=
   Lane.cross (d7_23 s) (d7_32 s) (by decide) (by decide)
 
-#print axioms c7_01
-#print axioms c7_23
 end
 end MIPStar.Connes.Phase3Small.DeckE

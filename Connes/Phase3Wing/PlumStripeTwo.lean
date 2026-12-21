@@ -3,7 +3,7 @@ import Connes.Phase3Wing.Slender
 import Connes.Phase3Wing.VeinPivot
 import Connes.Phase3Wing.Quanta
 import Connes.Phase3Wing.Corners
-import Connes.Phase3Wing.Plate
+import Connes.Phase3Wing.Layer
 import Connes.Phase3Wing.PlumCheck
 import Connes.Taper.Combine
 
@@ -297,5 +297,4 @@ theorem second : Charges scheme find 1 := by
   subst b
   exact a40t0
 
-#print axioms second
 end MIPStar.Connes.Phase3Wing.Plum

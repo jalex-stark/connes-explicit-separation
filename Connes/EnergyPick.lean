@@ -13,16 +13,6 @@ variable {d k n m w a : ℕ} {X Y : Type} {T : Rect d k} {P : Obs d} {Q : Obs k}
 def Budget (T : Rect d k) (P : Obs d) (Q : Obs k) (V : I → I → Bool) (ε : ℝ) :=
   (∑ i, ∑ j, if V i j then 0 else size (P.P i*T*Q.P j)^2) ≤ ε^2
 
-theorem from_table (S : FiniteSpec n m 4 4 X Y) {q : Corr (Fin n) (Fin m) I I}
-    (hp : q.IsProb) {x : X} {y : Y} (h : (x,y) ∈ S.pairs)
-    (hw : S.pairs.length ≤ 2^w) (hl : 1-S.played.winProb q ≤ Crown.tiny (a*2+w))
-    (e : ∀ i j, size (P.P i*T*Q.P j)^2 = q (S.x x) (S.y y) i j) :
-    Budget T P Q (S.test x y) (Crown.tiny a) := by
-  apply le_trans _ (charge S hp h hw hl)
-  unfold missProb
-  exact le_of_eq (sum_congr rfl fun i _ => sum_congr rfl fun j _ => by
-    simp only [FiniteSpec.win,h,true_and,e])
-
 theorem projection (h : Budget T P Q V ε) (e : 0 ≤ ε) (b c : Bits)
     (a : ∀ i j, V i j = true → b i = c j) :
     Square.Close ε (P.pick b * T) (T * Q.pick c) := by
@@ -44,11 +34,6 @@ theorem projection (h : Budget T P Q V ε) (e : 0 ≤ ε) (b c : Bits)
   cases b i <;> cases c j <;> simp [bit,size_neg] <;>
     exact sq_nonneg _
 
-theorem hit (Q : Obs k) (f : I → I) (i : I) :
-    Q.P i * Q.pick (fun x => f x == f i) = Q.P i := by
-  rw [Obs.pick,Q.at_left]
-  simp [bit]
-
 theorem miss (P : Obs d) (f g : Bits) (h : ∀ i, f i = true → g i ≠ true) :
     P.pick f * P.pick g = 0 := by
   rw [Obs.pick,Obs.pick,P.eval_mul]
@@ -58,7 +43,5 @@ theorem miss (P : Obs d) (f g : Bits) (h : ∀ i, f i = true → g i ≠ true) :
   · simp [bit]
   · simp [bit,h i q]
 
-#print axioms from_table
-#print axioms projection
 end
 end MIPStar.Connes.Energy

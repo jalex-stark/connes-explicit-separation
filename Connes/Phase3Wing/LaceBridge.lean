@@ -75,7 +75,5 @@ theorem chain (s : IsStarProjection S) (a : IsStarProjection A) (b : IsStarProje
   exact (((r.trans (o.add t)).trans j).trans (Square.Close.rproj q c.one_sub)).mono
     (by linarith only [z])
 
-#print axioms make_arc
-#print axioms chain
 end
 end MIPStar.Connes.Phase3Wing.Lace

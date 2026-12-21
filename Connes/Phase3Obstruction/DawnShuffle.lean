@@ -69,7 +69,5 @@ theorem backwards (n : ℕ) :
     unfold step bend
     linarith only [p.dx,p.hv,mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) p.hh,u,disp_mul ((y⁻¹)^n) x D,j]
 
-#print axioms shuffle
-#print axioms backwards
 end
 end MIPStar.Connes.Phase3Obstruction.Dawn.Slide

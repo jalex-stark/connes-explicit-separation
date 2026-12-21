@@ -35,9 +35,4 @@ theorem closed : Duo.Result small 61 58 590 := by
 theorem uniform (x y : J) : small.toGame.w x y = 1 :=
   weight w p Weft.Equal.board 61 58 x y
 
-#print axioms uniform
-#print axioms enoughA
-#print axioms enoughB
-#print axioms wins
-#print axioms closed
 end MIPStar.Connes.Double.First

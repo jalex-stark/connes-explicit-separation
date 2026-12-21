@@ -68,8 +68,5 @@ theorem point_of {r : ℕ} (deny : ¬ Phase3Gap.Point.Witness (tiny r)) :
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans commuting)
 
-#print axioms source_value
-#print axioms commuting
-#print axioms point_of
 end
 end MIPStar.Connes.Phase3Wing.IrisRoute

@@ -461,7 +461,5 @@ theorem canRead : CanRead table ((512 : ℕ) : ℝ) := by
   · exact cycle39 s
   · exact cycle40 s
 
-#print axioms canRead
-
 end
 end MIPStar.Connes.Fold65

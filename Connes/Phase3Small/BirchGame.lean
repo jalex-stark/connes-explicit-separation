@@ -44,17 +44,5 @@ def certify (c : Board 51 31) (P : Fin 51 → Obs d) (Q : Fin 31 → Obs k)
     · rw [sum_const,sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,nsmul_eq_mul]
       exact le_of_eq (by push_cast; ring)
 
-theorem rebuild (s : Attempt page T ε) (p : Safe s) (ht : size T = 1) :
-    ∃ (d' k' : ℕ) (Y : Rect d' k'), size Y = 1 ∧ Nonempty (Attempt table Y (43288*ε)) := by
-  obtain ⟨d',k',Y,P,Q,e,h⟩ := layer (answer s) s.Q (complete s) ht
-  rw [show 43288*ε = 8*(5411*ε) by ring]
-  refine ⟨_,_,Y,e,⟨certify table P Q (by linarith only [s.pos]) ?_⟩⟩
-  intro x y w a b z
-  rw [h]
-  exact cost s x y a b p w z
-
-#print axioms layer
-#print axioms certify
-#print axioms rebuild
 end
 end MIPStar.Connes.Phase3Small.Birch

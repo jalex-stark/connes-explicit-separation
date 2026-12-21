@@ -49,10 +49,6 @@ theorem bad : AtVec T (3*ε) (g.u 2 0*g.u 2 1) (-(g.u 0 2*g.u 1 2)) := by
   rw [show g.u 2 0*g.u 2 1 = g.u 2 2 from (g.p 2).row_mul]
   exact ((g.mate 2 2).same w).mono (by linarith)
 
-#print axioms good
-#print axioms commute
-#print axioms bad
-
 end Sharp
 
 namespace Sharp
@@ -83,9 +79,6 @@ theorem cb : AtVec T (13*ε) (g.u 1 0*g.u 0 1) (-(g.u 0 1*g.u 1 0)) :=
 
 theorem da : AtVec T (13*ε) (g.u 1 1*g.u 0 0) (-(g.u 0 0*g.u 1 1)) :=
   g.crossed (Or.inr ⟨rfl,rfl⟩)
-
-#print axioms cb
-#print axioms da
 
 end Sharp
 
@@ -146,9 +139,6 @@ theorem slide (i : I) (m : J) :
   · have w := (g.each i 0 (Or.inl rfl)).append (g.each i 1 (Or.inr rfl)) (g.mate 0 1)
     rw [g.prod 0 (Or.inl ⟨rfl,rfl⟩), ← ch_row] at w
     exact w.mono (by linarith)
-
-#print axioms F_mate
-#print axioms slide
 
 end Sharp
 

@@ -98,6 +98,5 @@ theorem finish (ev : Actual scheme T X Q δ) (n : 0 ≤ δ) (g : Registers T Q (
   · exact shared_pair g n m 0
   · exact shared_pair g n m 1
 
-#print axioms finish
 end
 end MIPStar.Connes.Phase3Wing.Nacre

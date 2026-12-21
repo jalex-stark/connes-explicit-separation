@@ -36,17 +36,4 @@ theorem base (B : Base d) (X : CMatrix d) :
   exact joint (cost_pos _ _) (cost_pos _ _) (cost_pos _ _) (cost_pos _ _)
     (B.split_cost X) p (B.shears_le X)
 
-theorem six (B : Weighted.Six d) (X : CMatrix d) :
-    30*Real.sqrt (cost B.powers X) + 30*Real.sqrt (cost B.shears X) + disp B.r X ≤
-      486*Real.sqrt (cost B.G X) ∧
-    Real.sqrt (cost B.powers X) + 30*Real.sqrt (cost B.shears X) + disp B.r X ≤
-      200*Real.sqrt (cost B.G X) := by
-  have p := SixGap.powers_le B X
-  rw [cost_sum] at p
-  norm_num at p
-  exact joint (cost_pos _ _) (cost_pos _ _) (cost_pos _ _) (cost_pos _ _)
-    (SixGap.split_cost B X) p (SixGap.shears_le B X)
-
-#print axioms base
-#print axioms six
 end MIPStar.Connes.Cascade

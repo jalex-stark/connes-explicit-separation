@@ -131,8 +131,5 @@ theorem correct : Correction := by
     rw [two_mul]
     exact q_triangle he he hq (hk.trans hq)
 
-#print axioms average
-#print axioms correct
-
 end
 end MIPStar.Connes.Block

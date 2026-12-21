@@ -132,7 +132,5 @@ theorem Factor.positive (h : A.Factor) (hb : Positive B) (v : Core → V) :
   exact nonneg_of_mul_nonneg_right
     ((mul_nonneg (by norm_num) (A.hh_pos hb v)).trans s) h0
 
-#print axioms Factor.positive
-
 end Witness
 end MIPStar.Connes.RootSOS

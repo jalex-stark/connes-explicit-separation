@@ -68,21 +68,5 @@ theorem ySq (i j k : F) :
     rw [sub_add_cancel,mul_inv_cancel_right] at m
     exact (m.action hx).trans_eq (by ring)
 
-theorem bothSq (i j k : F) :
-    let f := lift19 a b X
-    let R := f - P f + (f - Q f)
-    hsNorm (lift19 a b (loss x X + loss y X) i j k - R i j k)^2 ≤
-      4/3*δ^2*pairPrice c j k + 4*δ^2*avg (fun n => t k n^2) := by
-  let A := lift19 a b (cyclic x X) i j k - P (lift19 a b X) i j k
-  let B := lift19 a b (cyclic y X) i j k - Q (lift19 a b X) i j k
-  intro f R
-  have h : lift19 a b (loss x X + loss y X) i j k - R i j k = -(A+B) := by
-    simp only [A,B,R,f,Pi.add_apply,Pi.sub_apply,lift19,loss,map_add,map_sub]
-    abel
-  rw [h,hsNorm_neg]
-  linarith only [xSq p hx i j k,ySq p hx i j k,sq_nonneg (hsNorm A-3*hsNorm B),
-    pow_le_pow_left₀ (hsNorm_nonneg _) (hsNorm_add_le A B) 2]
-
-#print axioms bothSq
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

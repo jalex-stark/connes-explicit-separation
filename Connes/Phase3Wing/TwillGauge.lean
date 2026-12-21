@@ -66,8 +66,6 @@ theorem gauge : ∃ a b c, a ≤ 7/2*δ ∧ Orbit.drift a b c ≤ 83*δ ∧
   · intro k
     exact add_le_add_left (hm k (mem_univ _)) _
 
-#print axioms budget
-#print axioms gauge
 end Rates
 end
 end MIPStar.Connes.Phase3Wing.Twill

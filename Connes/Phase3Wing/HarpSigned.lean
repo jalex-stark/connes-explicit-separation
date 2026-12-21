@@ -32,7 +32,5 @@ theorem signed (h : s.Rep ε t y i j V) (u : s.Hit (a*ε) x y i j false)
   push_cast
   linarith
 
-#print axioms negative
-#print axioms signed
 end
 end MIPStar.Connes.Phase3Wing.Harp

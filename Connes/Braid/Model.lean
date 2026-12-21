@@ -92,7 +92,5 @@ def pair : Paired sign where
     · change ad (act r0)⁻¹ (act t0) = (ck (act dual) (ad (act r0) (act dual)))⁻¹
       rw [← map_inv,← map_ad,← map_ad,← map_ck,dual_p,shear_prev,map_inv,inv_inv]
 
-#print axioms pair
-
 end
 end MIPStar.Connes.Braid

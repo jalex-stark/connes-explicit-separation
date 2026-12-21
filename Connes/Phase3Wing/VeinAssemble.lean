@@ -70,6 +70,5 @@ theorem play {X : Fin l → Obs d} (raw : Raw T Q X s δ) (h : Verified g s) (e 
     rw [d.box] at k
     exact k
 
-#print axioms play
 end
 end MIPStar.Connes.Phase3Wing.Vein

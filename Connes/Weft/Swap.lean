@@ -93,6 +93,5 @@ theorem step_loss (g : s.Valid c) (u : Trial (s.board c) T ε)
     have d := ((skip u i a).rproj ((u.Q (Fin.castAdd t y)).proj b)).bound
     exact d.trans (by linarith only [v,u.pos])
 
-#print axioms step_loss
 end
 end MIPStar.Connes.Weft

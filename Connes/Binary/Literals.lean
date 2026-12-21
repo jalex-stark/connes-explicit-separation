@@ -87,7 +87,4 @@ theorem loss_total (G : Game X Y (Fin 2) (Fin 2))
   rw [← swap_score]
   exact incident_total (swap G) (exchange S).corr_isProb
 
-#print axioms conflict
-#print axioms loss_total
-
 end MIPStar.Connes.Binary

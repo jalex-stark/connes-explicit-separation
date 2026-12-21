@@ -51,8 +51,6 @@ def plan : Wire.Plan 53 61 where
   addr x := addresses.get ⟨x.val,x.isLt⟩
   rep i := pins.get ⟨i.val,i.isLt⟩
 
-def game : CGame := Wire.game table plan
-
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000 in
 theorem valid : Wire.valid table plan = true := by decide
@@ -60,12 +58,5 @@ theorem valid : Wire.valid table plan = true := by decide
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 1000000 in
 theorem usable : Wire.usable table = true := by decide
-
-theorem commuting : game.coValue = 1 := by
-  obtain ⟨G,_,⟨t⟩⟩ := Twine.solution
-  exact Wire.perfect valid t.base.nontrivial t.base.involution t.base.central
-    (magic t) (fits t)
-
-#print axioms valid
 
 end MIPStar.Connes.Twine.Pins

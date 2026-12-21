@@ -44,6 +44,4 @@ theorem reach (hn : n = 2^14) (a : Series B.H B.powers δ)
   rw [← map_sub] at t
   exact t.trans ((add_le_add (dist _ _ _) (matrixLazyMarkov_pow_hsNorm_le _ _ _)).trans b)
 
-#print axioms joint
-#print axioms reach
 end MIPStar.Connes.Heat

@@ -22,9 +22,4 @@ theorem weighted_of {r b : ℕ} (f : Weft.Forces FlintPayload.board b)
   exact e ▸ Weighted.code (e:=enc) (s:=sheet) (o:=FlintPayload.board)
     (b:=b) (r:=r) basis layout f h wins
 
-theorem weighted : Duo.Result small 51 53 527 :=
-  weighted_of (b:=34) (r:=192) FlintPayload.forces Carry.no
-
-#print axioms basis
-#print axioms weighted
 end MIPStar.Connes.Phase3Small.Flint

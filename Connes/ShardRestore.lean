@@ -69,6 +69,5 @@ theorem recover (x : Fin n) (y : Fin m) (e : y ∈ c.choices x) (a b : I)
   rw [Meter.mul_bunch,if_pos rfl] at q
   exact q
 
-#print axioms recover
 end
 end MIPStar.Connes.Shard.Sheet

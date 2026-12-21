@@ -129,8 +129,5 @@ theorem polar_best {x : M d} (hx : x ∈ A) (v : unitary (M d)) :
   rw [q_expand, q_expand, q_unit hu.2, q_unit v.prop, ← ip, ← ip]
   linarith only [hk]
 
-#print axioms two_unitaries
-#print axioms polar_best
-
 end
 end MIPStar.Connes.Block

@@ -72,9 +72,5 @@ theorem select (e : 0 ≤ ε) (b c : Bits)
     (fun _ => bit_le _) (fun _ => bit_le _)
     (fun i j k => h i j fun t => k (congrArg bit t))
 
-#print axioms agree
-#print axioms restrict_agree
-#print axioms select
-
 end
 end MIPStar.Connes.Square

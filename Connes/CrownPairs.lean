@@ -168,8 +168,5 @@ theorem pairs (i j : Fin 5) : Pair (512*δ) (B.H i) (B.H j) := by
   · exact a9.2
   · exact dd _
 
-#print axioms orders
-#print axioms pairs
-
 end Base.Inputs
 end MIPStar.Connes.Crown

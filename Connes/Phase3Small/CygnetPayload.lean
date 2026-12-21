@@ -52,6 +52,4 @@ theorem valid : plan.Valid Braid.Frame.table := ⟨by decide +kernel,by decide +
 
 theorem clipped : plan.Valid Twig.page := ⟨by decide +kernel,by decide +kernel⟩
 
-#print axioms valid
-#print axioms clipped
 end MIPStar.Connes.Phase3Small.CygnetPayload

@@ -42,6 +42,4 @@ theorem secondary_loss (i : Fin l) (t : Pin w) :
   rw [secondary_eq,evaluate,evaluate,active_zero,active_one,right_opp]
   rfl
 
-#print axioms primary_loss
-#print axioms secondary_loss
 end MIPStar.Connes.PinScore

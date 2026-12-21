@@ -42,5 +42,4 @@ theorem travel (a : Ray.Regular B δ) (hd : 1024*δ ≤ q) (gl : Steep.Bound B.p
     simp only [↓reduceIte]
     linarith only [b,m,hp]
 
-#print axioms travel
 end MIPStar.Connes.Phase3Obstruction.Sundial

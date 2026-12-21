@@ -58,24 +58,6 @@ def reindex (C : Code U X) (e : V ≃ U) : Code V X where
 def second (V X : Type) [Fintype V] [Fintype X] [Nonempty V] : Code (V × X) X :=
   (first X V).reindex (Equiv.prodComm V X)
 
-def of_uniform [Nonempty X] (f : U → X)
-    (hf : ∀ x, (∑ u, if f u = x then unif u else 0) = unif x) : Code U X where
-  read := f
-  weight x u := (Fintype.card X : ℝ) * (if f u = x then unif u else 0)
-  nn _ _ := mul_nonneg (by positivity) (by split; exact unif_nn _; exact le_rfl)
-  total x := by
-    rw [← Finset.mul_sum, hf, unif, mul_inv_cancel₀ (by exact_mod_cast Fintype.card_ne_zero)]
-  law F := by
-    have hn : (Fintype.card X : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
-    simp only [Finset.mul_sum, unif]
-    rw [sum_comm]
-    refine sum_congr rfl fun u _ => ?_
-    rw [sum_eq_single (f u)]
-    · rw [if_pos rfl, ← mul_assoc, ← mul_assoc, inv_mul_cancel₀ hn, one_mul]
-    · intro x _ hx
-      simp [Ne.symm hx]
-    · simp
-
 theorem independent (C : Code U X) (D : Code U Y) (F : X → Y → U → U → ℝ) :
     (∑ x, ∑ y, unif x * unif y * ∑ s, C.weight x s * ∑ t, D.weight y t * F x y s t) =
       ∑ s, unif s * ∑ t, unif t * F (C.read s) (D.read t) s t := by
@@ -91,6 +73,4 @@ theorem independent (C : Code U X) (D : Code U Y) (F : X → Y → U → U → �
   exact C.law (fun x s => ∑ t, unif t * F x (D.read t) s t)
 
 end Code
-#print axioms Code.independent
-#print axioms Code.of_uniform
 end MIPStar.Connes.Dinur.BridgeWalsh

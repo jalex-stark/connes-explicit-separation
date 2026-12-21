@@ -46,7 +46,5 @@ theorem sharp (a : Attempt Frame.table T η) (ht : size T = 1)
   exact apply_scaled (by linarith only [l])
     (by linarith only [mul_le_mul_of_nonneg_right l z.le,q,p]) g b
 
-#print axioms apply_scaled
-#print axioms sharp
 end
 end MIPStar.Connes.Phase3Gap.CruxZephyr

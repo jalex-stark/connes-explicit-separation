@@ -80,7 +80,5 @@ theorem second (x : Fin l) (y : Fin (m+t)) (i j k : J)
     have q := e.2 a b p ha.2
     simp [ha.1,hb] at q
 
-#print axioms first
-#print axioms second
 end
 end MIPStar.Connes.Phase3Small.Loft

@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.Window
+import Connes.Phase3Obstruction.Start
 
 /-!
 Weighted coarea with a function bounded above by both distances to
@@ -88,5 +88,4 @@ theorem fallingIntegral (c x y b : ι → ℝ) (hc : ∀ i, 0 ≤ c i) (hb : ∀
     exact (((spectralStep_sq_sub_integrable (x i) (y i)).const_mul (c i)).intervalIntegrable).continuousOn_mul
       hw.continuousOn
 
-#print axioms fallingIntegral
 end MIPStar.Connes.Phase3Obstruction

@@ -72,7 +72,4 @@ theorem other {S : Six d} (g : S.Strong (36*δ)) (hc : Near δ (S.r^3) 1) :
   rw [show S.shears = A.shears by rfl]
   exact first a hc
 
-#print axioms oriented
-#print axioms first
-#print axioms other
 end MIPStar.Connes.Phase3Obstruction.Ray

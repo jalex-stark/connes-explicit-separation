@@ -54,6 +54,5 @@ theorem direct {x : Fin 51} {y : Fin 31} {a b : I}
     size ((Tide.plain (D.a U)).P a*T*(Tide.plain (D.b V)).P b)^2)/2 ≤ _
   linarith only [z']
 
-#print axioms direct
 end
 end MIPStar.Connes.Phase3Small.Twig

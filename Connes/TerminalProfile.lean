@@ -70,13 +70,5 @@ structure Regular {d : ℕ} (U : Fin h → UnitaryMatrix d)
     hsNorm (X-Y) ≤ p.factor * Real.sqrt (Crown.cost U X) + p.distance
   energy : ∀ X ∈ A, matrixOpNorm X ≤ 1 → Real.sqrt (Crown.cost U X) ≤ p.energy
 
-def thermal : Profile :=
-  ⟨256,(1/2)^33,(1/2)^52,21*(1/2)^40,3*(1/2)^33,(1/2)^17,(1/2)^16,(1/2)^29⟩
-
-theorem thermal_valid : thermal.Valid := by
-  constructor <;> norm_num [thermal,Profile.rounding,Profile.price,Profile.forward,
-    Profile.nested,Profile.test,Profile.reverse,Crown.tiny]
-
-#print axioms thermal_valid
 end
 end MIPStar.Connes.Terminal

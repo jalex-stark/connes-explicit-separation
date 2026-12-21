@@ -84,7 +84,5 @@ theorem reverse (u : IsStarProjection A) (v : IsStarProjection B)
     ← Matrix.mul_assoc,size,Cut.weighted_norm] at r
   exact r
 
-#print axioms polar
-#print axioms reverse
 end
 end MIPStar.Connes.Phase3Small.Sweep

@@ -58,8 +58,5 @@ theorem high4 {i : I} (e : Tiller.High i) :
     Matrix.zero_mul,sub_zero] at q
   exact q
 
-#print axioms pair4
-#print axioms low4
-#print axioms high4
 end
 end MIPStar.Connes.Phase3Small.Dory

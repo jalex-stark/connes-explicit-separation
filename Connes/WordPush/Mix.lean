@@ -39,14 +39,5 @@ theorem mix_aux [NeZero h] (U : Fin h → UnitaryMatrix d) (P : CMatrix d → Pr
 
 def reach : ℕ := 2^48+1
 
-theorem mix [NeZero d] [NeZero h] (U : Fin h → UnitaryMatrix d) (P : CMatrix d → Prop)
-    (hP : ∀ Y Z, P Y → P Z → P (blend Y Z))
-    (ha : ∀ w : List (Fin h), w.length ≤ reach → P (act (word U w) X))
-    (hx : matrixOpNorm X ≤ 1) :
-    ∃ Y, matrixOpNorm Y ≤ 1 ∧ cost U Y ≤ (tiny 24)^2 ∧ P Y := by
-  apply mix_aux U P hP ha hx
-  apply lt_of_le_of_lt (pow_le_pow_left₀ (hsNorm_nonneg _) ((hsNorm_le_matrixOpNorm _).trans hx) 2)
-  norm_num [tiny, reach]
-
 end
 end MIPStar.Connes.WordPush

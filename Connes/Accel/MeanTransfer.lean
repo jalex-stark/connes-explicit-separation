@@ -70,8 +70,6 @@ theorem diagonal :
     (fun i j k => (Real.sq_sqrt (p.row_pos i j k)).le) hu)
     ((P_proj (metric d)).residual (lift19 x y X))
 
-#print axioms pair
-#print axioms diagonal
 end MeanShift
 end
 end MIPStar.Connes.Accel

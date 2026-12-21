@@ -79,7 +79,5 @@ theorem secondLine :
   intro n
   exact ((p i j k n).2.action hx).trans_eq (by ring)
 
-#print axioms firstLine
-#print axioms secondLine
 end
 end MIPStar.Connes.Phase3Obstruction.Oriented

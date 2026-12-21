@@ -89,8 +89,6 @@ theorem edge_cq : Bound Z η 4386
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     ((edge_placed12 m h).trans (edge_placed13 m h))
 
-#print axioms edge_cq
-
 theorem edge_czs : Bound Z η 412
     ((X 9) * (X 16)) ((X 16) * (X 9)) := by
   simpa only [mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
@@ -121,8 +119,6 @@ theorem edge_cz : Bound Z η 54666
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     (march (edge_czr m h) (m 1) 3)
 
-#print axioms edge_cz
-
 theorem edge_placed21 : Bound Z η 14166
     ((X 16) * (X 1) * (X 1) * (X 1)) (((X 16) ^ 58)) := by
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
@@ -137,8 +133,6 @@ theorem edge_cs : Bound Z η 28388
     ((X 16) * (X 1) * (X 1) * (X 1)) ((X 1) * (X 1) * (X 1) * (X 16)) := by
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     ((edge_placed21 m h).trans (edge_placed22 m h))
-
-#print axioms edge_cs
 
 theorem edge_placed24 : Bound Z η 519
     ((X 0) * (X 17)) (((X 0) ^ 4)) := by
@@ -219,8 +213,6 @@ theorem edge_ca : Bound Z η 14400
     ((X 0) * (X 1) * (X 1) * (X 1)) ((X 1) * (X 1) * (X 1) * (X 0)) := by
   simpa only [pow_zero, pow_succ, mul_assoc, _root_.mul_inv_rev, inv_inv, inv_one, mul_one, one_mul, inv_mul_cancel, mul_inv_cancel, inv_mul_cancel_left, mul_inv_cancel_left] using
     (march (edge_car m h) (m 1) 3)
-
-#print axioms edge_ca
 
 end
 end MIPStar.Connes.Phase3Gap.Tidal

@@ -55,5 +55,4 @@ theorem powers (n i j k : F) :
   exact ⟨(((complement p.ox n).left _).trans a).mono l,
     (((complement p.oy n).left _).trans b).mono l⟩
 
-#print axioms powers
 end MIPStar.Connes.Residue.Clean

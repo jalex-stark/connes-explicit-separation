@@ -44,5 +44,4 @@ theorem basic (e : Tested (w:=w) τ r s u c j)
   rw [Equiv.sum_comp swap (fun b => (Bud.rate true (sign b 0)*(5/2*δ))^2),Bud.charge]
   linarith only [sq_nonneg δ]
 
-#print axioms basic
 end MIPStar.Connes.Phase3Small.Bloom

@@ -71,9 +71,5 @@ theorem identity_mirror (s : Trial c T ε) (r : J) (h : plus i j = move r) :
   rw [← h,Magic.F_mul,plus_left,Magic.F_mul,plus_self,Magic.F_zero] at m
   exact m.mono (by linarith)
 
-#print axioms ray_chain
-#print axioms Exchange.ray_step
-#print axioms identity_mirror
-
 end
 end MIPStar.Connes.Square.Trial

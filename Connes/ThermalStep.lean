@@ -44,19 +44,10 @@ theorem firm_power (n : ℕ) (X : CMatrix d) :
     rw [eq,← adj]
     exact (pow_le_pow_left₀ (hsNorm_nonneg _) (matrixLazyMarkov_hsNorm_le U _) 2).trans k
 
-theorem displacement (n : ℕ) (X : CMatrix d) :
-    hsNorm (X - heat U n X)^2 ≤ hsNorm X^2 - hsNorm (heat U n X)^2 := by
-  have k := firm_power U n X
-  rw [← metric_self (X - heat U n X), Form.sub, Form.sub', Form.sub',
-    (metric d).flip (heat U n X) X,metric_self,metric_self]
-  linarith only [k]
-
 theorem drop (X : CMatrix d) : hsNorm X^2 - hsNorm (M X)^2 ≤ 2 * cost U X := by
   have k := sq_nonneg (hsNorm (X - M X))
   rw [← metric_self,Form.sub,Form.sub',Form.sub',(metric d).flip (M X) X,metric_self,metric_self] at k
   rw [← cost_dot, Form.sub',metric_self]
   linarith only [k]
 
-#print axioms strong_drop
-#print axioms displacement
 end MIPStar.Connes.Thermal

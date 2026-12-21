@@ -67,5 +67,4 @@ theorem matrix_window_coarea (hx : Matrix.IsHermitian X) (hp : IsStarProjection 
     ← matrixCoordinateEnergy_spectral hx] at v
   exact v
 
-#print axioms matrix_window_coarea
 end MIPStar.Connes.Weighted

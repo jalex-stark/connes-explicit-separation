@@ -97,8 +97,5 @@ theorem both_vec {p q r s : U d} (h : size T = 1)
   exact box_close x y ((rectHSNorm_unitary_mul 1 r T).trans h)
     ((rectHSNorm_unitary_mul 1 q T).trans h)
 
-#print axioms both_step
-#print axioms both_vec
-
 end
 end MIPStar.Connes.BlockBias

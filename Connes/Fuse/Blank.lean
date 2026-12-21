@@ -15,7 +15,5 @@ theorem identity_port (s : Trial c T ε) {x : Fin n} {i j : I} {z : J} {b : ℕ}
   have v := (s.first z i j).hit e p
   exact ⟨by simpa using a,_,v⟩
 
-#print axioms identity_port
-
 end
 end MIPStar.Connes.Fuse

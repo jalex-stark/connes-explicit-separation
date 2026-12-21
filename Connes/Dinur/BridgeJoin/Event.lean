@@ -62,6 +62,4 @@ theorem event_shift (v w : ι × κ → ℂ) (P : Projectors A ι) (Q : Projecto
   simp only [hd, sq_norm, Real.sqrt_sq (norm_nonneg _), Matrix.mulVec_sub, WithLp.toLp_sub]
   exact norm_le_norm_add_norm_sub' _ _
 
-#print axioms event_factor
-#print axioms event_shift
 end MIPStar.Connes.Dinur.BridgeJoin

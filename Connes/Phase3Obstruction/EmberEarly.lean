@@ -15,7 +15,6 @@ set_option maxRecDepth 12000
 
 variable {d n s r : ℕ} [NeZero d] {B : Six d} {δ : ℝ}
 
-
 theorem earlyFive (hr : r ≤ 63) (g : Control B δ (r+11)) (u₁ : Bound B.powers ((5/16*tiny (r+11)))) (hn : n = 2280) : Paired B.H (tiny (r+5)) := by
   have hc := SixGap.powers_le B
   have z : 64*tiny (r+11) = tiny (r+5) := by simpa only [show (2:ℝ)^6=64 by norm_num] using tiny_shift (r+5) 6
@@ -63,5 +62,4 @@ theorem earlyFive (hr : r ≤ 63) (g : Control B δ (r+11)) (u₁ : Bound B.powe
         linarith only [l,sq_nonneg ((5/16*tiny (r+11)))]⟩
     exact b.trans (by linarith only [z,ht])
 
-#print axioms earlyFive
 end MIPStar.Connes.Phase3Obstruction.Ember

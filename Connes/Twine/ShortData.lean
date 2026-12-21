@@ -74,8 +74,6 @@ def more : List (Clip.Probe 115) :=
    .pair 82 83, .key 51, .key 52, .pair 89 91, .key 23, .key 56, .key 57, .key 58,
    .pair 86 88, .key 60]
 
-def reader : Fin 61 → Clip.Probe 115 := fun y => more.get ⟨y.val,y.isLt⟩
-
 def codes : List (Clip.Recipe 115 61) :=
   [.use 0, .use 1, .use 2, .use 3, .use 4, .use 5, .use 24, .both (3,1) (9,0) 24, .use 99,
    .use 100, .use 25, .both (12,1) (4,0) 25, .both (4,0) (13,0) 26, .both (4,1) (13,1) 26,

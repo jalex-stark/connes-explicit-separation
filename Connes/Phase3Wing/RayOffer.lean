@@ -27,7 +27,5 @@ theorem tilted_offer {s : Relay l t} {o : Weft.Play l t} {a : ℝ}
   obtain ⟨j,hj⟩ := Beam.setup (Beam.inner p hd z h) ht (by linarith only [he,hd])
   exact rest (Beam.Tilted.via_deliver p hd deep z paths h j hj) j.norm
 
-#print axioms glaze
-#print axioms tilted_offer
 end
 end MIPStar.Connes.Phase3Wing.Ray

@@ -107,10 +107,5 @@ theorem code {e : Code l t} (z : Basis w τ) (a : Valid s w o)
     obtain ⟨x,y,_⟩ := Binary.necessary D hd g
     exact ⟨x,y⟩
 
-#print axioms extract
-#print axioms sound
-#print axioms old
-#print axioms shard
-#print axioms code
 end
 end MIPStar.Connes.Phase3Small.Weighted

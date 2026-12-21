@@ -161,5 +161,4 @@ theorem twinBoth (g : Control B (9/2*δ) (r+11)) (v₁ : Shift B.shears (4/5*tin
   have e := earlyFive hr g u₁ rfl
   exact ⟨e,paired g v₁ u₁ gv hd₁ rfl hr,relax e⟩
 
-#print axioms twinBoth
 end MIPStar.Connes.Phase3Obstruction.Flint

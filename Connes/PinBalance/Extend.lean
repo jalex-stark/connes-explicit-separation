@@ -51,6 +51,4 @@ theorem co_eq : (trim G f g).coValue = G.coValue := by
       ((trim G f g).le_coValue T)
 end Support
 
-#print axioms Support.q_le
-#print axioms Support.co_eq
 end MIPStar.Connes.PinBalance

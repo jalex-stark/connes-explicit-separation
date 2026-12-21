@@ -43,8 +43,6 @@ private theorem back :
 theorem honest : Clip.honest table plan scheme witness = true :=
   Clip.together 131 front back
 
-theorem count : (Clip.rules scheme).length = 262 := by decide
-
 theorem safe : ((Clip.rules scheme).all (fun r =>
     (witness r.x).hit r.y != (18,1) || (witness r.x).left == .inl 18)) = true := by decide
 
@@ -53,12 +51,4 @@ theorem direct : Refine.Direct table plan (Fin.append scheme extra) guide :=
 
 theorem early : directPairs 98 guide = true := by decide +kernel
 
-#print axioms paired
-#print axioms count
-#print axioms good
-#print axioms honest
-#print axioms enough
-#print axioms safe
-#print axioms direct
-#print axioms early
 end MIPStar.Connes.Phase3Wing.Iris

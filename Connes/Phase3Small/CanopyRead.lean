@@ -69,7 +69,5 @@ theorem restore_axis (ht : size T = 1) :
   · rfl
   · exact (hr x y i v).trans (corr D d valid ht x y i v)
 
-#print axioms price_axis
-#print axioms restore_axis
 end
 end MIPStar.Connes.Phase3Small.Canopy

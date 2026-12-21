@@ -56,5 +56,4 @@ theorem heatCost (n : ℕ) :
     rw [Nat.cast_succ]
     linarith only [b j,cost_pos U (heat U (j+1) X)]
 
-#print axioms heatCost
 end MIPStar.Connes.Phase3Obstruction.Model

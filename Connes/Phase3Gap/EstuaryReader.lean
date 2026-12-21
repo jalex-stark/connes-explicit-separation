@@ -38,7 +38,5 @@ theorem sharp (s : Attempt Saber.table T ε) (ht : size T = 1)
     linarith only [a,q,s.pos,tiny_one r]
   exact convert (LaneSaber.mirror_all s) s.pos (RillSaber.small s) z q
 
-#print axioms convert
-#print axioms sharp
 end
 end MIPStar.Connes.Phase3Gap.Estuary

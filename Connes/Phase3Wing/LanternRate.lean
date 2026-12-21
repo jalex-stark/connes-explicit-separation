@@ -87,8 +87,5 @@ theorem fine {w : Frame} {c : Double.Test} (s : Packet w c T ε) (q : Sector.Pea
   rw [Packet.rates,mul_div_cancel_left₀ _ (by norm_num : (2:ℝ) ≠ 0)]
   exact le_rfl
 
-#print axioms fee_sq
-#print axioms relay
-#print axioms fine
 end
 end MIPStar.Connes.Phase3Wing.Lantern

@@ -85,7 +85,5 @@ theorem reach_close [NeZero n] [NeZero m] {G : Type} [Group G] {j : G} (hj : j â
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans hco)
 
-#print axioms reach_extract
-#print axioms reach_close
 end
 end MIPStar.Connes.Phase3Gap.Five

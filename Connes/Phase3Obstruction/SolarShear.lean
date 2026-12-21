@@ -23,7 +23,6 @@ theorem decay256 (hn : n = 9700) : (1-2/101:ℝ)^n ≤ tiny 256 := by
   rw [← Real.exp_nat_mul,← Real.exp_nat_mul,Real.exp_le_exp,hn]
   norm_num
 
-
 structure Pace (U : Fin h → UnitaryMatrix d) (n : ℕ) (q : ℝ) (X : CMatrix d) : Prop where
   travel : length U n X ^ 2 ≤ 102*cost U X + 7372800*q^2
   close : Real.sqrt (cost U (heat U n X)) ≤ 27*q
@@ -90,5 +89,4 @@ theorem payMultiple (hn : n = 15000) (hm : m ≤ 126) (J : Charge d)
   exact payPace hn hm J hJ (mul_nonneg (by linarith) ha)
     (hx.trans (mul_le_mul_of_nonneg_left (le_mul_of_one_le_left ha hc) (by norm_num))) hp hu h hf
 
-#print axioms payMultiple
 end MIPStar.Connes.Phase3Obstruction.Solar.Shear

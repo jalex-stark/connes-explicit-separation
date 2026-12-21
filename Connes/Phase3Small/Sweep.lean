@@ -42,7 +42,5 @@ theorem correct (D : M d) (a : Dᴴ = D) :
       p.ok.idem,idem]
     <;> abel
 
-#print axioms blocks
-#print axioms correct
 end
 end MIPStar.Connes.Phase3Small.Sweep

@@ -47,6 +47,5 @@ theorem shift_le (e : energy s.rates ≤ 4*δ^2) : A p ≤ 7/2*δ := by
   unfold A
   linarith only [shift_cost s.pos e p.x]
 
-#print axioms gauge
 end
 end MIPStar.Connes.Phase3Small.Sector

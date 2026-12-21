@@ -41,6 +41,4 @@ theorem cutoff [NeZero h] (U : Fin h → UnitaryMatrix d)
       exact ⟨by positivity, he.trans (by norm_num)⟩
     linarith only [hs]
 
-#print axioms cutoff
-
 end MIPStar.Connes.Restack

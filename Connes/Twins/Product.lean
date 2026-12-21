@@ -92,8 +92,4 @@ theorem energy_sandwich (r : ℕ) (U : Fin h → unitaryGroup κ ℂ)
   rw [energy_adjoint] at ht
   linarith only [ht, energy_product r U V U hA hX]
 
-#print axioms weighted_triangle
-#print axioms energy_product
-#print axioms energy_sandwich
-
 end MIPStar.Connes.Twins

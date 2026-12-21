@@ -65,7 +65,6 @@ lemma block_act (h : 0 ≤ A) (p : ℝ) :
 lemma block_star (h : 0 ≤ A) (p : ℝ) : (block h p)ᴴ = block h p := by
   rw [block_act, act_hermitian]
 
-
 /-- Enumerate all eigenvalues simultaneously. -/
 def spectra {T : Type} (D : T → Op ι) (pos : ∀ t, 0 ≤ D t) : T × ι → ℝ :=
   fun ti => eig (pos ti.1) ti.2
@@ -134,9 +133,5 @@ lemma res_contract (h : 0 ≤ A) {p : ℝ} (hp : p ∈ Set.Ioc (0 : ℝ) 1) :
     exact le_add_of_nonneg_left hn
   exact (mul_le_mul hv hv (mul_nonneg hp.1.le (inv_nonneg.mpr hd.le)) zero_le_one).trans
     (by simp)
-
-#print axioms block_square
-#print axioms block_price
-#print axioms res_contract
 
 end MIPStar.Connes.Dinur.BridgeLift

@@ -34,6 +34,5 @@ theorem walk (p : Section D x y a b v h o) (n : ℕ) (i j k : F) :
     unfold center
     linarith only [p.dy]
 
-#print axioms walk
 end
 end MIPStar.Connes.Phase3Obstruction.Compass

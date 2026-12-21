@@ -1,4 +1,5 @@
-import Connes.FineCut.Reconstruct
+import Connes.Refine.Reconstruct
+import Connes.FineCut.Chain
 import Connes.FineCut.Layer
 
 /-! Two-cut reconstruction at channel tolerance 2⁻³⁷². -/

@@ -99,10 +99,6 @@ theorem conjugate_one (h : Near α (ck x y) 1) (z : UnitaryMatrix d) :
   simpa only [show ad z (1 : UnitaryMatrix d) = 1 by rw [ad, mul_one, mul_inv_cancel]]
     using h.conjugate_ck z
 
-theorem one_of_mul_inv : Near α (x*y⁻¹) 1 ↔ Near α x y := by
-  rw [Near, Near, unitaryDist_eq_length x y]
-  rfl
-
 theorem ad_inv : Near α (ad x y) z ↔ Near α y (ad x⁻¹ z) := by
   have fix (u v : UnitaryMatrix d) : ad u⁻¹ (ad u v) = v := by unfold ad; group
   constructor
@@ -113,10 +109,6 @@ theorem ad_inv : Near α (ad x y) z ↔ Near α y (ad x⁻¹ z) := by
     rwa [show ad x (ad x⁻¹ z) = z by unfold ad; group] at g
 
 end Near
-
-#print axioms hs_sq
-#print axioms Near.comm
-#print axioms Near.conjugate_one
 
 end
 end MIPStar.Connes.Crown

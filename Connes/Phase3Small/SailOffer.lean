@@ -32,7 +32,5 @@ theorem offer (ht : size T = 1) :
   obtain ⟨d',k',Y,e,p,safe⟩ := Twig.start D drives ready valid fine ht
   exact rebuild p safe e
 
-#print axioms rebuild
-#print axioms offer
 end
 end MIPStar.Connes.Phase3Small.Sail

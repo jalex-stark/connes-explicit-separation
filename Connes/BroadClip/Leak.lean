@@ -22,11 +22,6 @@ def PairBound (c : Channel U β) (K : ℝ) : Prop :=
 
 def leak (R X : CMatrix d) := (normalizedTrace (R*R*X)).re
 
-theorem leak_pos (hr : 0 ≤ R) (hx : 0 ≤ X) : 0 ≤ leak R X := by
-  have hh := hr.isSelfAdjoint.sq_nonneg
-  rw [sq] at hh
-  exact (Complex.nonneg_iff.mp (normalizedTrace_mul_nonneg _ _ hh hx)).1
-
 theorem leak_mono (hr : 0 ≤ R) (h : X ≤ S) : leak R X ≤ leak R S := by
   have hh := hr.isSelfAdjoint.sq_nonneg
   rw [sq] at hh

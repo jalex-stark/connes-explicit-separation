@@ -49,7 +49,4 @@ theorem label_rows (i : Fin n) :
     · simp [hk, Ne.symm hk]
   · simp [hj]
 
-#print axioms label_gram
-#print axioms label_rows
-
 end MIPStar.Connes.Stack

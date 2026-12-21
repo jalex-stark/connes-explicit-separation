@@ -9,20 +9,6 @@ open Crown ConnesSeven AltPort
 
 variable {d : ℕ} {D : CMatrix d} {x y z : UnitaryMatrix d} {α β : ℝ}
 
-theorem inverse_first (h : Measured D α (ck x y) 1) :
-    Measured D (3*α + 2*disp x D) (ck x⁻¹ y) 1 := by
-  have m := h.inv.conj x⁻¹
-  rw [inv_one, ad_one, disp_inv,
-    show ad x⁻¹ (ck x y)⁻¹ = ck x⁻¹ y by unfold ck ad; group] at m
-  exact m
-
-theorem inverse_second (h : Measured D α (ck x y) 1) :
-    Measured D (3*α + 2*disp y D) (ck x y⁻¹) 1 := by
-  have m := h.inv.conj y⁻¹
-  rw [inv_one, ad_one, disp_inv,
-    show ad y⁻¹ (ck x y)⁻¹ = ck x y⁻¹ by unfold ck ad; group] at m
-  exact m
-
 theorem cycle_fwd (h : Measured D α (x^3) 1) (hy : disp y D ≤ β) :
     Measured D (6*α + 3*β + 2*disp x D) (ad x (ad x y)) (ad x⁻¹ y) := by
   have m := (h.act (Measured.refl hy)).conj x⁻¹

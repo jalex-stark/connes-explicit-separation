@@ -60,6 +60,5 @@ theorem across (s : IsStarProjection S) (a : IsStarProjection A)
     abel]
   exact w.mono (by linarith only)
 
-#print axioms across
 end
 end MIPStar.Connes.Phase3Wing.Foil

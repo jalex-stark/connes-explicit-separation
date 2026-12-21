@@ -50,6 +50,4 @@ theorem align (u v w p ψ : H) (hp : dprod p p = dprod ψ p)
   simp only [dot_add,dot_add',h0,h1,h2,ho,dprod_swap v u]
   ring
 
-#print axioms partition
-#print axioms align
 end MIPStar.Connes.PinScore

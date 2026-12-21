@@ -161,9 +161,5 @@ theorem c30_02 : s.Cross 33 30 0 2 :=
 theorem c30_13 : s.Cross 23 30 1 3 :=
   Lane.cross (d30_13 s) (d30_31 s) (by decide) (by decide)
 
-#print axioms c4_01
-#print axioms c4_23
-#print axioms c30_02
-#print axioms c30_13
 end
 end MIPStar.Connes.Phase3Small.DeckC

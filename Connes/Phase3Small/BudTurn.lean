@@ -40,8 +40,6 @@ theorem turn (hδ : 0 ≤ δ)
 
 def rate (ℓ z : Bool) : ℝ := if z=ℓ then 24000 else 134000
 
-theorem rate_pos (ℓ z : Bool) : 0 ≤ rate ℓ z := by unfold rate; split <;> norm_num
-
 theorem signal (hδ : 0 ≤ δ)
     (f : Square.Close (13000*δ) (part A i m*T) (T*part Q 0 ℓ))
     (g : Square.Close (22000*δ) (part P j true*T) (T*part R 1 true))
@@ -78,7 +76,5 @@ theorem signal (hδ : 0 ≤ δ)
     Square.Close,sub_zero] at z
   simpa only [S,Sprig.read,slim_proj,Matrix.mul_assoc] using z
 
-#print axioms turn
-#print axioms signal
 end
 end MIPStar.Connes.Phase3Small.Bud

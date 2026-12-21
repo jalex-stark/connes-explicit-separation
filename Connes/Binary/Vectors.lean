@@ -120,9 +120,5 @@ theorem energy_edge (w : Budget G W) {i j} (e : Edge G i j) :
     rw [(S.bob_pos y b).inner_left_eq_inner_right]
     exact h.swap.le_incident w.swap (exchange S).corr_isProb
 
-#print axioms energy_bar
-#print axioms energy_step
-#print axioms energy_edge
-
 end
 end MIPStar.Connes.Binary

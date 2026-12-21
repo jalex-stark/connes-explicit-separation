@@ -75,8 +75,5 @@ theorem forces {a b : ℕ} (g : s.Valid c) (price : a ≤ b+14)
   rw [show b+14 = b+13+1 by omega,pow_succ]
   linarith only [p]
 
-#print axioms forces
-#print axioms total_loss
-#print axioms recover
 end
 end MIPStar.Connes.Phase3Weft

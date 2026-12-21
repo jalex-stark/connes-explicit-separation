@@ -62,7 +62,6 @@ theorem relay (u v : Site) (h : edge u v) (a : Bool) (hδ : 0 ≤ δ)
   exact (mul_le_mul hw hb (rectHSNorm_nonneg _ _) (by norm_num)).trans (by
     linarith only [hδ,g.pos])
 
-#print axioms relay
 end FastLift
 end
 end MIPStar.Connes.Phase3Small

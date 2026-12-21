@@ -57,5 +57,4 @@ theorem split (hp : 0 ≤ Z) (hy : 0 ≤ X)
     linarith only [h,v,e,f,g,sq_nonneg s,Credit.checkPos B n hp,
       Aggregate.slotPositive B n (.inr (.inr 1)) hp]
 
-#print axioms split
 end MIPStar.Connes.Phase3Obstruction.Joint

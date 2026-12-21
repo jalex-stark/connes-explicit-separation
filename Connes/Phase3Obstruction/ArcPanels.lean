@@ -84,7 +84,5 @@ theorem flatPanel (q : Fare.RateAt D X L 2 4)
   apply (avg_mono t).trans_eq
   rw [avg_add,avg_mul,avg_const,flatExact]
 
-#print axioms panelRate
-#print axioms flatPanel
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

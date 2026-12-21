@@ -38,7 +38,6 @@ def Packet.align (s : Packet p c T δ) (r : FastLift s.square) : Aligned p c r.s
     rintro ⟨l,y,h₁,h₂,h₃,_⟩
     exact e (ha.symm.trans ((h.2.1 l _ h₁).symm.trans (h₃.trans ((h.2.2 y _ h₂).trans ht))))
 
-#print axioms Packet.align
 namespace Aligned
 variable (s : Aligned p c T δ) (r : p.Centers)
 
@@ -64,7 +63,6 @@ def square : Snap T (6*δ) where
     rw [pick_obs,pick_obs,show 6*δ/2 = 3*δ by ring]
     exact t
 
-#print axioms square
 theorem left (u : Site) (a : I) :
     Square.Close (12*δ)
       ((report (s.p (r.x (p.w.row u))) (p.left u)).P (p.left u a) * T)
@@ -107,7 +105,6 @@ theorem replace (u v : Site) (a b : I) :
   rw [← Matrix.mul_assoc,← Matrix.mul_assoc] at y
   exact (x.trans y).mono (by linarith)
 
-#print axioms replace
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

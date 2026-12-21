@@ -58,7 +58,4 @@ theorem other {S : Six d} (g : S.Strong δ) (hd : 2^13*δ ≤ q) : Global S.shea
   rw [show S.shears = A.shears by rfl]
   exact first a hd
 
-#print axioms rows
-#print axioms first
-#print axioms other
 end MIPStar.Connes.Skew

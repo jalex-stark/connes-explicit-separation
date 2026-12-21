@@ -74,5 +74,4 @@ theorem ck (a : Match P F x y α k) (b : Match P F z w β j) :
   exact (a.mul b).mul (b.mul a).inv
 
 end Match
-#print axioms Match.mul
 end MIPStar.Connes.Phase3Obstruction.Lens

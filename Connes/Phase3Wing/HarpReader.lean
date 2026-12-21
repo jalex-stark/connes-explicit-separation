@@ -392,7 +392,5 @@ theorem sharp {η : ℝ} {r : ℕ} (s : Attempt table T η) (ht : size T = 1)
   have a : 1/2 ≤ size s.Z+32*η := s.frame.concentrated ht
   linarith only [a,q,tiny_one r]
 
-#print axioms small
-#print axioms sharp
 end
 end MIPStar.Connes.Phase3Wing.Harp

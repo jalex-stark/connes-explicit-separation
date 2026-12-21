@@ -51,7 +51,4 @@ theorem quadratic {z b g x y v : ℝ} (h : y^2 = x^2 + 15/16*v^2)
   rw [h]
   linarith only [sq_nonneg (2*(g-b)*x-z*v),mul_le_mul_of_nonneg_right hg (sq_nonneg v)]
 
-#print axioms lift
-#print axioms lastLamp
-#print axioms quadratic
 end MIPStar.Connes.Phase3Obstruction.Prism

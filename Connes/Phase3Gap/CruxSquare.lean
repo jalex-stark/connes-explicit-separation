@@ -88,8 +88,5 @@ theorem square (p : 0 ≤ η) (h : CruxFlags.Local (Bound Z η) X (-1)) :
       simpa only [u,mul_inv_rev,inv_inv,mul_assoc,inv_mul_cancel_left] using h.t7
 end
 
-#print axioms corners
-#print axioms commuteXZ
-#print axioms square
 end
 end MIPStar.Connes.Phase3Gap.Crux

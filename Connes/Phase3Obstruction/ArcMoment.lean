@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.LumenTest
+import Connes.Phase3Obstruction.LumenFinish
 
 /-!
 Keep the first moment of a mixed conjugation in the price estimate.
@@ -61,6 +61,5 @@ theorem moment (h : Mixed F) (hd : IsSelfAdjoint D) (x y : UnitaryMatrix d) :
   rw [mul_sub,(metric d).sub,metric_self]
   linarith only [k]
 
-#print axioms moment
 end
 end MIPStar.Connes.Phase3Obstruction.Arc

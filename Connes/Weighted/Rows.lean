@@ -147,6 +147,4 @@ theorem read_rows {X : Fin 27 → UnitaryMatrix d} {ε : ℝ}
     rw [one_mul, ← formula] at g
     exact simple g (disp_neg_one D)
 
-#print axioms read_rows
-
 end MIPStar.Connes.Weighted

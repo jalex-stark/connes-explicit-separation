@@ -73,7 +73,5 @@ theorem endpoint {α β : ℝ} (c : g.Branch p q r)
   have hb : 0 ≤ β*δ := (rectHSNorm_nonneg _ _).trans m
   exact t.mono (by linarith only [a,ha,hb,mul_le_mul_of_nonneg_right e a])
 
-#print axioms completed
-#print axioms endpoint
 end
 end MIPStar.Connes.Phase3Wing.Lace

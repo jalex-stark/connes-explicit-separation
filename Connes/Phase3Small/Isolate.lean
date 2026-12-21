@@ -73,7 +73,6 @@ theorem exact_pair (u v : Slot) (h : p.usable u v) :
     (bitB (p.w.col v.1) (p.w.row u.1)) u.2 v.2 h.1.2 h.2 t
   exact (x.trans (s.replace r u.1 v.1 u.2 v.2)).mono (by linarith)
 
-#print axioms exact_pair
 end Aligned
 end
 end MIPStar.Connes.Phase3Small

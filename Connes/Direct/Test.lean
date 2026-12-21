@@ -25,20 +25,6 @@ include hp
 
 theorem price_pos : 0 < p.price := div_pos hp.factor (by norm_num)
 
-theorem nested_pos : 0 < p.nested := by
-  have := price_pos hp
-  have := hp.energy
-  have := hp.distance
-  unfold Profile.nested
-  positivity
-
-theorem frame_pos : 0 < frame p := by
-  have := price_pos hp
-  have := hp.energy
-  have := hp.distance
-  unfold frame
-  positivity
-
 theorem single [NeZero h] (a : Terminal.Regular p U A) (hx : X ∈ A)
     (hn : matrixOpNorm X ≤ 1) (i : Fin h) (k : ℝ) (hk : 0 ≤ k)
     (hw : 4 * (h : ℝ) ≤ k^2) : disp (U i) X ≤ k*p.energy := by
@@ -70,21 +56,6 @@ theorem edit [NeZero d] (v : Terminal.Regular p G D) :
   choose V hz hm using f
   rw [show (12:ℝ)*p.energy = 2*(6*p.energy) by ring]
   exact ⟨V,hz,fun j => Near.of_sq (by linarith only [hp.energy]) (hm j)⟩
-
-theorem test (v : Terminal.Regular p G D) (e : ∀ j, Near (12*p.energy) (G j)⁻¹ (V j))
-    (X : CMatrix d) (hn : matrixOpNorm X ≤ 1)
-    (hw : ∀ j, q (bracket (V j).val X) ≤ 12*(frame p)^2) :
-    ∃ Y ∈ D, q (X-Y) ≤ (trial p)^2 := by
-  have hd (j) : disp (G j) X ≤ 7/2*frame p + 24*p.energy := by
-    have t := hw j
-    rw [sq_comm] at t
-    have hs : disp (V j) X ≤ 7/2 * frame p :=
-      (sq_le_sq₀ (disp_pos _ _) (mul_nonneg (by norm_num) (frame_pos hp).le)).mp
-        (by linarith only [t,sq_nonneg (frame p)])
-    rw [← disp_inv]
-    linarith only [hs,(e j).disp hn]
-  obtain ⟨Y,hY,_,m⟩ := to_alg hp v hn hd
-  exact ⟨Y,hY,(hs_le_iff.mp m).1⟩
 
 end
 end MIPStar.Connes.Direct

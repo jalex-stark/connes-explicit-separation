@@ -1,4 +1,5 @@
-import Connes.ATCutMassFit.Smoother
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
 
 /-! Generated from ATCutMassFit/render.py using the new k = 65 budget. -/
 namespace MIPStar.Connes.Phase3Obstruction.Mass65

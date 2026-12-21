@@ -49,5 +49,4 @@ theorem corner (hp : IsStarProjection P) (hpos : 0 < hsNorm P)
   let U : Six P.rank := ⟨a,b,c,R,t,z⟩
   exact ⟨P.rank,inferInstance,U,assembled (U:=U) (B:=B) hrot hτ hc ha hb hz' hr hs h ht⟩
 
-#print axioms corner
 end MIPStar.Connes.Phase3Obstruction.Lumen

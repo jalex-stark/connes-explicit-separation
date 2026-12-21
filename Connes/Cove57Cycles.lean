@@ -410,8 +410,5 @@ theorem small : Crest.Readable table ((512 : ℕ) : ℝ) := by
 theorem canRead : CanRead table (4*((512 : ℕ) : ℝ)) :=
   Crest.converted small (by norm_num)
 
-#print axioms small
-#print axioms canRead
-
 end
 end MIPStar.Connes.Cove57

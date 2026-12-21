@@ -1,6 +1,7 @@
 import Connes.Phase3Gap.ChiselScale
 import Connes.Phase3Gap.CornProfile
-import Connes.Phase3Gap.FoldTerms
+import Connes.Phase3Gap.PointDelta
+import Connes.Phase3Gap.FoldRows
 
 /-! Use the costs of the individual tests on the 65 by 45 board. -/
 namespace MIPStar.Connes.Phase3Gap.FastFold
@@ -107,8 +108,5 @@ theorem fixed (s : Attempt Fold65.table Z η) (ht : size Z = 1)
   exact block (by linarith only [x]) (by linarith only [e,q,s.pos]) g
     (claims s.pos g (gather g (cycles s)))
 
-#print axioms claims
-#print axioms block
-#print axioms fixed
 end
 end MIPStar.Connes.Phase3Gap.FastFold

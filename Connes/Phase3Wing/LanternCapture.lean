@@ -126,8 +126,5 @@ theorem Split.preimage (data : Split w c T δ) {A B : Type} [Fintype A] [Decidab
   obtain ⟨rfl,hz⟩ := h
   exact ⟨e,by simp only [Mask.check,z _ _ ky hz,Bool.and_false]⟩
 
-#print axioms Split.preimage
-#print axioms partition
-#print axioms capture
 end
 end MIPStar.Connes.Phase3Wing.Lantern

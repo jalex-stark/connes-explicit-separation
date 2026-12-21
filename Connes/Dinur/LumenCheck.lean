@@ -129,7 +129,5 @@ theorem certificate (k : ℕ) (hk : 0 < k) (hn : k ≤ 6278) :
     (advance (by decide : 0 < 6278) (initial (by decide : 6 ≤ 6278) 10000000000000000))
     k hk hn
 
-#print axioms consequence
-#print axioms certificate
 end
 end MIPStar.Connes.Dinur.LumenRun

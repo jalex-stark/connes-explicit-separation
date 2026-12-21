@@ -1,6 +1,7 @@
 import Connes.Phase3Small.BeamDeliver
 import Connes.Phase3Small.BeamReady
-import Connes.Phase3Small.DriftRead
+import Connes.Phase3Small.DriftOuter
+import Connes.Phase3Small.DriftPart
 import Connes.Phase3Weft.Strong
 
 /-! Each unchanged question has a bound chosen by its number of labels.
@@ -46,22 +47,11 @@ def Reliable (i : Fin t) (f : Face l) : Prop :=
   s.p.pass f.index (Fin.natAdd m i) = s.p.x f.index ∧
   (c.choices (u.origin f.index)).all (fun y => decide (Allow (w:=w) r s u i f y)) = true
 
-instance (i : Fin t) (f : Face l) : Decidable (Reliable (w:=w) r s u c i f) := by
-  unfold Reliable; infer_instance
-
 def Checked : Prop := (∀ x, (c.choices (u.origin x)).all (fun y =>
     decide (Cheap (w:=w) r s x (Fin.castAdd t y))) = true) ∧
   ∀ i, Reliable (w:=w) r s u c i (u.moved i).first ∧ Reliable (w:=w) r s u c i (u.moved i).last
 
-instance : Decidable (Checked (w:=w) r s u c) := by unfold Checked; infer_instance
-
 set_option maxHeartbeats 5500000
 set_option maxRecDepth 32768
 
-theorem quill : Checked (w:=Quill.mask) Quill.centers Quill.sheet
-    QuillPayload.plan Braid.Frame.table := by decide +kernel
-theorem lark : Checked (w:=Lark.mask) Lark.centers Lark.sheet
-    LarkPayload.plan Braid.Frame.table := by decide +kernel
-#print axioms quill
-#print axioms lark
 end MIPStar.Connes.Phase3Small.Beam

@@ -27,8 +27,6 @@ theorem quill_at {r b : ℕ} {C : ℝ}
       Glaze.quill QuillPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Quill.wins
 
-#print axioms quill_at
-
 theorem lark_at {r b : ℕ} {C : ℝ}
     (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 12 ≤ C)
     (hb : 9*(73440*C)^2 ≤ (2:ℝ)^b) :
@@ -40,8 +38,6 @@ theorem lark_at {r b : ℕ} {C : ℝ}
       (of_standard (w:=Lark.mask) Lark.centers Lark.paths Lark.beamProfile) Lark.layout
       Glaze.lark LarkPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Lark.wins
-
-#print axioms lark_at
 
 theorem gull_at {r b : ℕ} {C : ℝ}
     (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 12 ≤ C)
@@ -55,8 +51,6 @@ theorem gull_at {r b : ℕ} {C : ℝ}
       Glaze.gull GullPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Gull.wins
 
-#print axioms gull_at
-
 theorem wren_at {r b : ℕ} {C : ℝ}
     (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 12 ≤ C)
     (hb : 9*(73440*C)^2 ≤ (2:ℝ)^b) :
@@ -68,8 +62,6 @@ theorem wren_at {r b : ℕ} {C : ℝ}
       (of_spur (w:=Wren.mask) Wren.centers Wren.paths Wren.fits) Wren.layout
       Glaze.wren WrenPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Wren.wins
-
-#print axioms wren_at
 
 theorem finch_at {r b : ℕ} {C : ℝ}
     (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 12 ≤ C)
@@ -83,8 +75,6 @@ theorem finch_at {r b : ℕ} {C : ℝ}
       Glaze.finch FinchPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Finch.wins
 
-#print axioms finch_at
-
 theorem tern_at {r b : ℕ} {C : ℝ}
     (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 12 ≤ C)
     (hb : 9*(73440*C)^2 ≤ (2:ℝ)^b) :
@@ -97,7 +87,6 @@ theorem tern_at {r b : ℕ} {C : ℝ}
       Glaze.tern TernPayload.valid)
     (by norm_num) read (by linarith only [hc]) hb Tern.wins
 
-#print axioms tern_at
 end MIPStar.Connes.Phase3Wing.Ray.Games
 
 namespace MIPStar.Connes.Phase3Wing.Ray.Pipit
@@ -117,7 +106,6 @@ theorem point_at {r b : ℕ} {C : ℝ}
       (Knoll.Pipit.restore_axis (Harbor.tilt D) format layout checked PipitPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Pipit
 
 namespace MIPStar.Connes.Phase3Wing.Ray.Rook
@@ -137,7 +125,6 @@ theorem point_at {r b : ℕ} {C : ℝ}
       (Knoll.Rook.restore_axis (Harbor.tilt D) format checked RookPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Rook
 
 namespace MIPStar.Connes.Phase3Wing.Ray.Kestrel
@@ -157,8 +144,6 @@ theorem point_at {r b : ℕ} {C : ℝ}
           (Stem.restore_axis (Harbor.tilt D) (point_support _) point_checked KestrelPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_checked
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Kestrel
 
 namespace MIPStar.Connes.Phase3Wing.Ray.Merlin
@@ -178,26 +163,11 @@ theorem point_at {r b : ℕ} {C : ℝ}
           (Canopy.restore_axis (Harbor.tilt D) (point_support _) checked KestrelPayload.valid ht)))
     (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Merlin
 
 namespace MIPStar.Connes.Phase3Wing.Ray.Cygnet
 open Phase3Small Phase3Small.Cygnet
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 32768
-theorem point_at {r b : ℕ} {C : ℝ}
-    (read : Phase3Wing.Ray.Excludes Braid.Frame.table C r) (hc : 8 ≤ C)
-    (hb : 9*(233564705095680*C)^2 ≤ (2:ℝ)^b) :
-    Duo.Result small 43 43 (2*r+b) :=
-  Ray.exclude_code (w:=mask) (s:=sheet) (e:=enc) (o:=CygnetPayload.board)
-    (c:=Braid.Frame.table) (a:=233564705095680) (C:=C) (b:=b) (r:=r)
-    (Ray.tilted_offer (w:=mask) (s:=sheet) (o:=CygnetPayload.board)
-      (c:=Braid.Frame.table) (a:=324395423744000) centers paths fits
-      (fun D ht => by
-        simpa only [show ∀ γ : ℝ, 43288*(6416*(2*↑(584000:ℕ)*γ)) = 324395423744000*γ by
-          intro γ; push_cast; ring] using
-          (Twig.offer (Harbor.tilt D) (point_support _) checked CygnetPayload.clipped fine ht)))
-    (by norm_num) read (by linarith only [hc]) hb wins
 
-#print axioms point_at
 end MIPStar.Connes.Phase3Wing.Ray.Cygnet

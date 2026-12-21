@@ -23,7 +23,10 @@ open Lean
 
 namespace ReleaseReplay
 
-def modules : Array Name := #[`Connes.Clip57, `Connes.DoubleGames, `Connes.CarryTrade]
+def modules : Array Name := #[`Connes.Clip57, `Connes.DoubleGames,
+  `Connes.Tradeoff.Shard55, `Connes.Tradeoff.Single10, `Connes.Tradeoff.Single11,
+  `Connes.Tradeoff.Single13x8, `Connes.Tradeoff.Single14x8, `Connes.Tradeoff.Single17x12,
+  `Connes.Tradeoff.SingleWing]
 
 def roots : Array Name := #[
   `MIPStar.Connes.Clip57.separation,
@@ -34,22 +37,13 @@ def roots : Array Name := #[
   `MIPStar.Connes.Hinge.Flux.no,
   `MIPStar.Connes.Binary.necessary,
   `MIPStar.Connes.Skew.no,
-  `MIPStar.Connes.Carry.no,
   `MIPStar.Connes.Tradeoff.Shard55.closed,
   `MIPStar.Connes.Tradeoff.Single10.closed,
   `MIPStar.Connes.Tradeoff.Single11.closed,
   `MIPStar.Connes.Tradeoff.Single13x8.closed,
   `MIPStar.Connes.Tradeoff.Single14x8.closed,
   `MIPStar.Connes.Tradeoff.Single17x12.closed,
-  `MIPStar.Connes.Tradeoff.SingleWing.closed,
-  `MIPStar.Connes.Carry.paper,
-  `MIPStar.Connes.Carry.other,
-  `MIPStar.Connes.Carry.ten,
-  `MIPStar.Connes.Carry.eleven,
-  `MIPStar.Connes.Carry.thirteen,
-  `MIPStar.Connes.Carry.fourteen,
-  `MIPStar.Connes.Carry.seventeen,
-  `MIPStar.Connes.Carry.singleWing]
+  `MIPStar.Connes.Tradeoff.SingleWing.closed]
 
 def localModule (m : Name) : Bool :=
   [`Connes, `LeanMipstar, `GaoYuZhi, `Support].contains m.getRoot

@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.TangentShade
+import Connes.Phase3Obstruction.SpurInputs
+import Connes.Phase3Obstruction.TangentReach
 
 /-! For the cyclic triple of commutators, aggregate the differences
 of the three inverse translates. Their squared differences sum
@@ -45,5 +46,4 @@ theorem shears (B : Base d) (X : CMatrix d) :
       4 * 6 * cost B.shears X at l
   linarith only [l,g,commute B.t B.u X,commute B.u B.v X,commute B.v B.t X]
 
-#print axioms shears
 end MIPStar.Connes.Phase3Obstruction.Fare

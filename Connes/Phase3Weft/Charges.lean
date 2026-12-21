@@ -124,7 +124,5 @@ theorem pin_cost {s : Layout n l t} {c : Board n m}
     simp only [MyRow.test,Face.test,Bool.and_eq_true,decide_eq_true_eq] at h
     exact h.2 trivial
 
-#print axioms bill_eq
-#print axioms pin_cost
 end
 end MIPStar.Connes.Phase3Weft

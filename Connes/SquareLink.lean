@@ -68,8 +68,5 @@ theorem Reads.across (h : s.Reads a y i j V) (u : s.Hit η x y i j f)
   have t := (p.trans (u.link v left right)).to_step v
   exact t.mono (by linarith)
 
-#print axioms blank
-#print axioms Reads.across
-
 end
 end MIPStar.Connes.Square.Trial

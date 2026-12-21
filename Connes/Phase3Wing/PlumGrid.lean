@@ -27,5 +27,4 @@ theorem point_of {r : ℕ} (h : ¬ Phase3Gap.Point.Witness (tiny r)) :
   by_contra bad
   exact zero_ne_one ((CGame.coValue_eq_zero_of_not_isValid bad).symm.trans co)
 
-#print axioms point_of
 end MIPStar.Connes.Phase3Wing.PlumGrid

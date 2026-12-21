@@ -55,7 +55,5 @@ theorem rightBound : all (fun _ => rightFee) ≤ 36000 := by
   simp only [rightFee,mul_pow,avg_mul,Compass.axisMean,avg_add,arcSq,arcMean,axis,Atlas.toll]
   norm_num
 
-#print axioms leftBound
-#print axioms rightBound
 end
 end MIPStar.Connes.Phase3Obstruction.Flint

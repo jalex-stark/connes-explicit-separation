@@ -52,6 +52,5 @@ theorem sound (z : Reps w) (a : s.Valid w c) (x : Readout l) (y : Readout t)
     (c:=s.board c) (f:=x) (g:=y) S.corr_isProb (sub_le_comm.mp e.le) hr
   exact h (extract v ht z a f)
 
-#print axioms sound
 end
 end MIPStar.Connes.Shard

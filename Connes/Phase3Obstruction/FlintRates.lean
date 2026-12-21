@@ -34,6 +34,4 @@ theorem shear (g : Regular S δ) :
   rw [show 9/2*δ = 36*(δ/8) by ring] at h
   simpa only [show 4/5*32768*(δ/8) = 4/5*(4096*δ) by ring] using other h g.cycle
 
-#print axioms lamp
-#print axioms shear
 end MIPStar.Connes.Phase3Obstruction.Flint

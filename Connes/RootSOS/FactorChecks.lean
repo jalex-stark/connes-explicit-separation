@@ -58,6 +58,4 @@ private theorem factor_0_120 : part cert.factorCheck 0 120 = true :=
 theorem factorChecked : ∀ i : Fin 120, cert.factorCheck i = true :=
   done factor_0_120
 
-#print axioms factorChecked
-
 end MIPStar.Connes.RootSOS

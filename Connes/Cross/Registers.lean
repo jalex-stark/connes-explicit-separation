@@ -15,13 +15,6 @@ structure Registers (T : Rect d k) (Q : Clip.Bits w k) (δ : ℝ) where
   proj : ∀ i, IsStarProjection (mat i)
   copy : ∀ i, Square.Close (40*δ) (mat i*T) (T*yes (Q i))
 
-theorem exists_registers (n : 0 ≤ δ) (h : Raw T Q X s δ) {f : Fin w → Probe l}
-    (e : supplied s f = true) : Nonempty (Registers T Q δ) := by
-  have z : ∀ i, Copy T (yes (Q i)) δ := fun i => supplies n h e (i,0)
-  unfold Copy at z
-  choose A g a using z
-  exact ⟨n,A,g,a⟩
-
 def flip {w : ℕ} (a : Pin w) : Pin w := (a.1,opp a.2)
 
 namespace Registers

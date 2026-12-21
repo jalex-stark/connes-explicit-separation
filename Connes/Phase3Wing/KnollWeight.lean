@@ -97,6 +97,5 @@ theorem side {H K U : ℝ} {i j : J} {P R : Obs d} {Q : Obs k}
   rw [sum_comm]
   linarith only [total,hz,w,bill]
 
-#print axioms side
 end
 end MIPStar.Connes.Phase3Wing.Knoll

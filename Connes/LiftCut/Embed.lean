@@ -46,10 +46,6 @@ theorem phase_trace [NeZero d] (hi : Lᴴ*L = 1) (X : Matrix (Fin m) (Fin d) ℂ
   rw [matrixTraceReal_mul_comm]
   exact (matrixTraceReal_mono d (phase_pi hi X).le_one).trans_eq (Move.trace_one d)
 
-theorem radius_trace (r : ℕ) (hi : Lᴴ*L = 1) (X : Matrix (Fin m) (Fin d) ℂ) :
-    matrixTraceReal r (radius L X) = matrixTraceReal r (matrixRectAbs Xᴴ) := by
-  rw [radius,matrixTraceReal_mul_comm,←Matrix.mul_assoc,hi,Matrix.one_mul]
-
 theorem radius_support (hi : Lᴴ*L = 1) (X : Matrix (Fin m) (Fin d) ℂ) :
     phase L X * (phase L X)ᴴ * radius L X = radius L X := by
   rw [phase,radius,conjTranspose_mul,←Matrix.mul_assoc _ (matrixRectPolar X)ᴴ,Matrix.mul_assoc L (matrixRectPolar X),

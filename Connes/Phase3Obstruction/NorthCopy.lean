@@ -1,4 +1,5 @@
-import Connes.Phase3Obstruction.BeaconResult
+import Connes.Phase3Obstruction.FlintResult
+import Connes.Phase3Obstruction.CompassCost
 
 /-! A conjugation of the reference section is exact on its second
 letter. Cancel the initial power in the section before comparing
@@ -53,7 +54,5 @@ theorem signed (p : WeightedNear D δ x z) (u : disp x D ≤ μ) (a : WeightedNe
   exact ((complement a n).trans (((m (-n) h).inv).trans (complement b n).symm)).mono
     (by linarith only [v])
 
-#print axioms digit
-#print axioms signed
 end
 end MIPStar.Connes.Phase3Obstruction.North

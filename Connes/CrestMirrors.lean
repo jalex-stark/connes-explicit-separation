@@ -41,6 +41,4 @@ theorem mirrors {d k : ℕ} {Z : Rect d k} {η : ℝ} {X : Fin 24 → U d} {Y : 
   · exact (m 22).weaken (by decide) p
   · exact (m 23).weaken (by decide) p
 
-#print axioms mirrors
-
 end MIPStar.Connes.Crest

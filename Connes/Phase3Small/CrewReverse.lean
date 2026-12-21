@@ -21,6 +21,5 @@ theorem reversed (p : (page G).color y = c)
   rw [Matrix.mul_assoc,Matrix.mul_assoc T,w,← Matrix.mul_assoc T] at v
   exact v.mono (by linarith)
 
-#print axioms reversed
 end
 end MIPStar.Connes.Phase3Small.Crew

@@ -41,7 +41,5 @@ theorem Forbidden.swap {x y a b} (h : Forbidden G x y a b) :
   rw [swap_μ]
   exact h.1
 
-#print axioms incident_total
-
 end
 end MIPStar.Connes.Binary

@@ -91,10 +91,5 @@ theorem answer_gap (w : Budget G W) :
   intro H _ _ _ S
   exact cycle_loss S w ht hn
 
-#print axioms route_energy
-#print axioms path_energy
-#print axioms cycle_loss
-#print axioms answer_gap
-
 end
 end MIPStar.Connes.Binary

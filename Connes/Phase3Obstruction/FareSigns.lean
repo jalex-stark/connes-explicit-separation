@@ -122,5 +122,4 @@ theorem endpointsTight (p : Site) :
     (cert.count p.1 p.2) (by omega)
   exact ht.symm
 
-#print axioms endpointsTight
 end MIPStar.Connes.Phase3Obstruction.Fare

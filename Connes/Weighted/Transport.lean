@@ -94,6 +94,4 @@ theorem lift_pair [NeZero P.rank] (hp : IsStarProjection P)
   exact (rectHSNorm_add_le _ _ _).trans (add_le_add
     ((rectHSNorm_add_le _ _ _).trans (add_le_add h1 h2)) h3)
 
-#print axioms lift_one
-#print axioms lift_pair
 end MIPStar.Connes.Weighted

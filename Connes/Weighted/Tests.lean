@@ -73,11 +73,6 @@ def tests (B : Base d) : Slot → Test d :=
   Sum.elim (endpoints B.shears)
     (Sum.elim (shiftTest B) (Sum.elim (rotation B) (Sum.elim (propagation B) (targetTest B))))
 
-theorem slot_card : Fintype.card Slot ≤ 2^25 := by
-  simp only [Slot, ShiftSlot, RootSOS.Witness.Site, RootSOS.Witness.Idx, F,
-    Fintype.card_sum, Fintype.card_prod, Fintype.card_fin, ZMod.card]
-  norm_num
-
 structure Tested (B : Base d) (X : CMatrix d) (e : ℝ) : Prop where
   shear : Passed X e (endpoints B.shears)
   shift : Passed X e (shiftTest B)
@@ -99,9 +94,6 @@ theorem tested_iff {B : Base d} {X : CMatrix d} {e : ℝ} :
     exact ⟨fun i => h (.inl i), fun i => h (.inr (.inl i)),
       fun i => h (.inr (.inr (.inl i))), fun i => h (.inr (.inr (.inr (.inl i)))),
       fun i => h (.inr (.inr (.inr (.inr i))))⟩
-
-#print axioms slot_card
-#print axioms tested_iff
 
 end
 end MIPStar.Connes.Weighted

@@ -1,5 +1,6 @@
 import Connes.Phase3Gap.PointForce
-import Connes.Phase3Small.Feather
+import Connes.Phase3Small.BeamOld
+import Connes.ClipTurn
 
 /-! A moved row reports its first sign and, only on the true branch,
 its second sign. Keep all original columns and both pin locations. -/
@@ -93,6 +94,4 @@ theorem same (x : Fin l) (y : Fin (m+t)) (a b b' : I) (h : preserve s y b b') :
     | false => simp
     | true => rw [w e]
 
-#print axioms good
-#print axioms same
 end MIPStar.Connes.Phase3Gap.Branch

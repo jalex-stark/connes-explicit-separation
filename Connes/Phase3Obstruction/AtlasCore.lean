@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.AtlasPanel
+import Connes.Phase3Obstruction.AtlasMoments
 
 /-! Supply the two oriented sections directly from seven measured prices.
 A repeated conjugation uses only the displacement of its conjugator. -/
@@ -100,7 +100,5 @@ theorem ba :
     exact g.ck_one.mono (by unfold commute;linarith only [disp_mul B.a (ck B.b B.a) D,a,d,dp w])
 end
 
-#print axioms ab
-#print axioms ba
 end
 end MIPStar.Connes.Phase3Obstruction.Atlas

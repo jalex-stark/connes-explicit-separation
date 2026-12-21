@@ -79,7 +79,5 @@ theorem surface_layer [NeZero d] (h : IsHermitian D) (hD : hsNorm D = 1)
       exact mul_le_mul_of_nonneg_left (hu i) (by norm_num)
     _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul]
 
-#print axioms mass_layer
-#print axioms surface_layer
 end
 end MIPStar.Connes.Weighted

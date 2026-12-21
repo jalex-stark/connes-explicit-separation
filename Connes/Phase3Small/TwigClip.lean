@@ -66,7 +66,4 @@ noncomputable def reduced : Rates (w:=w) τ r (s.board (u.board page)) T δ wher
     intro x y p f g e
     exact D.agrees _ _ p f g (fun i j h => e i j (test_le s u _ _ _ _ h))
 
-#print axioms cut_le
-#print axioms test_le
-#print axioms reduced
 end MIPStar.Connes.Phase3Small.Twig

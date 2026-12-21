@@ -33,10 +33,6 @@ theorem Regular.bridges (g : Regular B δ) : Variance.Bridges B δ := by
   have ca : Clean δ B.c B.a := ⟨g.oc,g.oa,Or.inl ⟨g.cc,g.ca⟩⟩
   exact representatives ab bc (ca.close g.oa.pos) g.ra g.rb g.cyc g.cd
 
-theorem Regular.lamp [NeZero d] (g : Regular B δ) : Steep.Bound B.powers (2^11*δ) :=
-  Bend.gapMean B.H B.powers (SixGap.markov_powers B) g.orders g.bridges
-    (Oriented.targets (a := B.a) (b := B.b) g.cyc g.cd g.oc)
-
 theorem Regular.shear (g : Regular B δ) :
     FiniteMatrixWeakGap B.shears (1/100) ((4096*δ)^2) := by
   have h := g.strong
@@ -55,7 +51,4 @@ theorem Regular.permutes (g : Regular B δ) (i : Fin 5) :
     rw [ad_cancel]
     exact (Near.refl _).mono p
 
-#print axioms Regular.lamp
-#print axioms Regular.shear
-#print axioms Regular.permutes
 end MIPStar.Connes.Phase3Obstruction.Ray

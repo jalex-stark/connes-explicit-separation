@@ -253,6 +253,5 @@ theorem delayed (ev : Actual scheme T X Q δ) (n : 0 ≤ δ) :
   · exact Foil.arc s14 (if_pos (by decide)) (if_pos (by decide)) (by push_cast; linarith only)
   · exact Foil.arc ant16 (if_pos (by decide)) (if_pos (by decide)) (by push_cast; linarith only)
 
-#print axioms delayed
 end
 end MIPStar.Connes.Phase3Wing.Plum

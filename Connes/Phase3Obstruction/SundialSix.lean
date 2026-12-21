@@ -29,5 +29,4 @@ theorem impossible {d : ℕ} [NeZero d] {B : Six d} (h : B.Inputs (9/2*tiny 77) 
   rw [(Independent.pad_mark B).1,(Independent.pad_mark B).2] at t
   exact Orbit.far h.bad le_rfl (unpad_six t)
 
-#print axioms impossible
 end MIPStar.Connes.Phase3Obstruction.Sundial

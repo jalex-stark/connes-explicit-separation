@@ -1,6 +1,33 @@
 import Connes.Phase3Gap.SlimSigns
-import Connes.Phase3Gap.Radius
-import Connes.Phase3Obstruction.QuadResult
+import Connes.Phase3Gap.Minor
+import Connes.Braid.Vector
+import Connes.Phase3Gap.Chord
+import Connes.BlockBias.SaberVector
+import Connes.SaberSeal
+import Connes.Braid.FrameCycles
+import Connes.Phase3Gap.Six
+import Connes.Braid.FrameEdges
+import Connes.FocusWitness
+import Connes.SaberEdges
+import Connes.BlockBias.SaberRead
+import Connes.BlockBias.SaberPeriod
+import Connes.Phase3Gap.Sectors
+import Connes.Phase3Gap.NewForce
+import Connes.Phase3Obstruction.Short
+import Connes.Phase3Obstruction.Rate
+import Connes.Phase3Obstruction.Pump
+import Connes.Phase3Obstruction.Fund
+import Connes.Phase3Obstruction.Start
+import Connes.Phase3Obstruction.Stage
+import Connes.Phase3Obstruction.Distance
+import Connes.Phase3Obstruction.Quad
+import Connes.CarryShift
+import Connes.Accel.Walk
+import Connes.HingeExtract
+import Connes.HingeGames
+import Connes.SkewHeat
+import Connes.ATCutMass.Channel
+import Connes.ATCutMassFit.SixBudget
 import Connes.Tradeoff.Single11
 
 /-! Redistribute the Single11 payload by the color and outcome of
@@ -124,21 +151,4 @@ theorem last : shape.right.Safe plan.right := by unfold Codec.Safe; decide +kern
 def small : CGame := game shape plan Weft.Equal.board
 theorem unit_weights (x : Fin 42) (y : Fin 41) : small.toGame.w x y = 1 := uniform _ _ _ _ _
 
-theorem at_threshold {i z : ℕ} (f : Weft.Forces Weft.Equal.board z) (h : ¬ Witness (tiny i)) :
-    Bundle.Result small 42 41 7 7 (2*i+2*z+69) := by
-  obtain ⟨G, _, ⟨v⟩⟩ := Braid.solution
-  have hg := Double.transfer Weft.Equal.valid v.base.nontrivial v.base.involution
-    v.base.central (Braid.Frame.magic v) (Braid.Frame.fits v)
-  rw [show 2*i+2*z+69 = loss i z 11 by unfold loss price; omega]
-  exact Slim.close v.base.nontrivial v.base.central hg (by decide) layout first last f h
-
-theorem closed : Bundle.Result small 42 41 7 7 433 :=
-  at_threshold (i:=167) (z:=15) (Radius.braidRows Weft.Equal.valid) Phase3Obstruction.no167
-
-#print axioms layout
-#print axioms first
-#print axioms last
-#print axioms unit_weights
-#print axioms at_threshold
-#print axioms closed
 end MIPStar.Connes.Phase3Gap.Ash

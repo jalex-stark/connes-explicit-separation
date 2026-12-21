@@ -80,7 +80,5 @@ theorem both {m n : ℕ} {j' i' : I} {y' : Fin 31} {g : J}
     all_corners s w] at h
   exact h.mono (by linarith)
 
-#print axioms paired
-#print axioms both
 end
 end MIPStar.Connes.Phase3Small.Crew

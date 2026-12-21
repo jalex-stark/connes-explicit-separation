@@ -30,16 +30,6 @@ theorem seed_domination_of_fraction [Fintype (V →ₗ[K] W)]
   · rw [seedLaw_of_not_full hs]
     exact div_nonneg (fair_nonneg s) hg.le
 
-/-- Condition on rank without ever changing the ambient seed type. -/
-theorem seed_domination [Fintype V] [DecidableEq Y] [Fintype (V →ₗ[K] W)]
-    (H : V →ₗ[K] Y) (x : V) {g : ℝ} (hg : 0 < g)
-    (h : g ≤ 1 - ((Fintype.card W : ℝ) - 1) / (fiber H x).card)
-    (s : Seed K V W) : seedLaw H s ≤ fair (Seed K V W) s / g := by
-  letI := goodFintype H W
-  refine seed_domination_of_fraction H hg ?_ s
-  rw [Nat.card_eq_fintype_card]
-  exact h.trans (full_fraction_lower H x W)
-
 /-- A flag-independent version with an arbitrary common lower bound n. -/
 theorem seed_domination_of_lower [Fintype V] [DecidableEq Y] [Fintype (V →ₗ[K] W)]
     (H : V →ₗ[K] Y) (x : V) {n : ℕ} (hn : 0 < n) (bound : n ≤ (fiber H x).card)
@@ -113,11 +103,5 @@ theorem prefix_conditioned_total [Fintype V] [DecidableEq Y] [Fintype (V →ₗ[
   exact product_prefix_total C onto b (fun A : GoodMaps H W => A.val) i
 
 end Prefix
-
-#print axioms seed_domination
-#print axioms seed_domination_of_lower
-#print axioms prefix_shift_total
-#print axioms prefix_seed_total
-#print axioms prefix_conditioned_total
 
 end MIPStar.Connes.Dinur.BridgeFiber

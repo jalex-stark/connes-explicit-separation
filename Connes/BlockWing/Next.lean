@@ -60,6 +60,5 @@ theorem step_layer (v : valid s f = true) (b : Feed s f T X Q η)
     exact ⟨P,p,i.mono (by linarith)⟩
   exact copy_next v e (o.mono h) c r y (by omega)
 
-#print axioms step_layer
 end
 end MIPStar.Connes.BlockWing

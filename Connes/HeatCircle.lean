@@ -58,6 +58,4 @@ theorem total_radius (h : Near δ (x^19) 1) (hx : matrixOpNorm X ≤ 1) :
     nsmul_eq_mul,Nat.cast_ofNat] at s
   linarith only [s]
 
-#print axioms adjacent
-#print axioms total_radius
 end MIPStar.Connes.Heat

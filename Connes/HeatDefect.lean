@@ -67,7 +67,5 @@ theorem move (X Z : CMatrix d) :
   rw [sub_sub_cancel] at h
   exact h.trans (add_le_add le_rfl (bound U n _))
 
-#print axioms cs
-#print axioms move
 end
 end MIPStar.Connes.Heat

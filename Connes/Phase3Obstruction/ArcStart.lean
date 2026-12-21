@@ -15,7 +15,6 @@ set_option maxRecDepth 12000
 noncomputable section
 variable {d n k i : ℕ} [NeZero d] {X D : CMatrix d} {B : Base d} {ε L s x y β : ℝ} {p : Prices}
 
-
 def totalRate (a : ℝ) (n k : ℕ) (ε s x y : ℝ) (p : Prices) (β : ℝ) :=
   subtotal a n k ε s x y p β + 1/16*rateTip ε β (load n k ε x y/2)
 
@@ -38,7 +37,6 @@ theorem bill {a : ℝ} (ha : 1 ≤ a) (u : Raw B D ε) (v : Shear B D s) (w : Mo
   apply add_le_add (partialBill ha u v w f b hd n k)
   linarith only [boundTip u b t]
 
-#print axioms bill
 end
 end MIPStar.Connes.Phase3Obstruction.Arc
 
@@ -88,5 +86,4 @@ theorem start {j₀ : ℝ} (hj : 1 ≤ j₀) (h : Accel.Raw B D ε) (v : Shear B
   · rw [sub_self,hsNorm_zero]
     exact budget_nonneg _ hpos.le
 
-#print axioms start
 end MIPStar.Connes.Phase3Obstruction.Arc

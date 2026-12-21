@@ -100,7 +100,5 @@ theorem column {i j : J} (e : i ≠ j) (V : M k) (w : I → Bool)
     simp only [htrue,if_true,sum_const_zero,mul_zero]
     positivity
 
-#print axioms part_bound
-#print axioms column
 end
 end MIPStar.Connes.Phase3Weft

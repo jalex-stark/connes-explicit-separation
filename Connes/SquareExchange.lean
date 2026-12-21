@@ -25,9 +25,6 @@ theorem edge_flip (x : Fin n) (i j : I) (f : Bool) :
 
 theorem B_inv (y : Fin m) : (s.B y)⁻¹ = s.B y := Obs.row_inv _ _
 
-theorem Exchange.mono {s : Trial c T ε} (h : s.Exchange a y i j) (p : a ≤ b) :
-    s.Exchange b y i j := fun x f r => (h x f r).mono p
-
 theorem Exchange.flip {s : Trial c T ε} (h : s.Exchange a y i j) :
     s.Exchange a y j i := by
   intro x f r
@@ -59,14 +56,6 @@ theorem start (r : J) (i j : I) : s.Exchange (40*ε) (c.Y r) i j := by
   have a := s.magic_pair r k
   rw [joins i j r p k] at a
   exact (m.copy a t u).mono (by linarith)
-
-/-- Combining two directed bounds gives exchange on any occurrence. -/
-theorem combine (h : s.frame.diag i j (s.B y) ≤ a) (g : s.frame.diag j i (s.B y) ≤ a) :
-    s.Exchange (4*ε+(a+a)) y i j :=
-  fun _ _ r => (s.pair r).exchange r.ne h g
-
-#print axioms start
-#print axioms combine
 
 end Trial
 end

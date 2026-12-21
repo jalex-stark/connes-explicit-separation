@@ -63,6 +63,5 @@ theorem averaged (h : Passed X q (propagation B)) (hx : IsSelfAdjoint X) (hp : 0
     pow_le_pow_left₀ (disp_pos _ _) a.three 2,pow_le_pow_left₀ (disp_pos _ _) a.four 2,
     pow_le_pow_left₀ (disp_pos _ _) a.five 2]
 
-#print axioms averaged
 end
 end MIPStar.Connes.Phase3Obstruction.Solar

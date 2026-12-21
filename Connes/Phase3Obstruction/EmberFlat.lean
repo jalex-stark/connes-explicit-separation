@@ -34,8 +34,5 @@ theorem costPlain (δ : ℝ) : all (feesPlain δ) ≤ 9500*δ^2 := by
   unfold flatMean flatBase
   linarith only [sq_nonneg δ]
 
-#print axioms linePlain
-#print axioms costPlain
-
 end
 end MIPStar.Connes.Phase3Obstruction.Ember

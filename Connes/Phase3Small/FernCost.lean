@@ -67,7 +67,5 @@ theorem comm_price (i : Fin t) (row : Seed m t) (e : Valid (w:=w) τ r s u c i r
     unfold C B H rawA rawB rawH at *
     linarith only [mul_le_mul_of_nonneg_right k (sq_nonneg δ)]
 
-#print axioms run
-#print axioms comm_price
 end
 end MIPStar.Connes.Phase3Small.Fern

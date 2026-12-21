@@ -158,9 +158,5 @@ theorem Near.disp (h : Near δ x y) {X : CMatrix d} (hX : matrixOpNorm X ≤ 1) 
   rw [add_comm]
   exact (triangle _ (Crown.act y X) _).trans (add_le_add (h.action hX) le_rfl)
 
-#print axioms dot_cs
-#print axioms Near.action
-#print axioms disp_ad
-
 end
 end MIPStar.Connes.Crown

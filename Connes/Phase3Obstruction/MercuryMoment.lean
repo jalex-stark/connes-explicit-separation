@@ -1,4 +1,4 @@
-import Connes.Phase3Obstruction.MercurySmooth
+import Connes.Phase3Obstruction.MercuryHeat
 
 /-! Repeat ShortWalk.Moment with a one-third Young coefficient
 because the full distance charge is now the larger term. -/
@@ -39,6 +39,5 @@ theorem second_moment (b : Regular p G B) (hf : p.factor ≤ 256) (t : Tested k 
     (center Q hq _ (fun k => stat_adj W (c k)) hc) (pinch_q Q _)
     (support t Q W c)
 
-#print axioms second_moment
 end
 end MIPStar.Connes.Phase3Obstruction.Mercury

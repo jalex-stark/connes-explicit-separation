@@ -38,9 +38,4 @@ def board : Play 40 42 := plan.board Braid.Frame.table
 
 theorem valid : plan.Valid Braid.Frame.table := ⟨by decide,by decide⟩
 
-theorem forces : Forces board 34 :=
-  forces_of_reading valid (b := 28) Braid.Frame.canRead (by norm_num)
-
-#print axioms valid
-#print axioms forces
 end MIPStar.Connes.Phase3Small.FlintPayload

@@ -1,4 +1,6 @@
-import Connes.Phase3Wing.RelayPivot
+import Connes.Phase3Wing.Micro
+import Connes.Phase3Wing.Seed
+import Connes.Twine.Rate
 
 /-! State anticommutation estimates on the common right projections,
 valid for both signs. No final left register occurs in this statement. -/
@@ -27,6 +29,5 @@ theorem Arc.switch (e : Arc T Q i j α) : Arc T Q j i α := by
 theorem Arc.mono (e : Arc T Q i j α) (n : α ≤ ε) : Arc T Q i j ε :=
   fun x y => (e x y).mono n
 
-#print axioms arc
 end
 end MIPStar.Connes.Phase3Wing.Foil

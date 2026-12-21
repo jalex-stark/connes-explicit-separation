@@ -109,14 +109,5 @@ theorem penalty {v : ℝ → ℝ} {γ c : ℝ}
   · intro y hy
     exact ceilingAt (by linarith only [h,hy.1]) (right y hy) (aboveKnot hy.1.le hy.2.le hc)
 
-theorem multipliers :
-    base ≤ 16538775615242233101/10877325369165865324/0.98 ∧
-    base ≤ 11408147520283425429/7436082106162846040/0.98 := by
-  norm_num [base]
-
-#print axioms aboveKnot
-#print axioms penalty
-#print axioms multipliers
-
 end
 end MIPStar.Connes.Dinur.CutoffSlope

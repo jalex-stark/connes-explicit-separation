@@ -101,8 +101,5 @@ theorem supplies (n : 0 ≤ δ) (h : Raw T Q X s δ) {f : Fin w → Probe l}
   · exact v
   · exact v.other
 
-#print axioms read_raw
-#print axioms supplies
-
 end
 end MIPStar.Connes.Clip

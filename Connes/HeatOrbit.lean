@@ -64,7 +64,5 @@ theorem exception (hδ : 0 ≤ δ) (k : Fin 5)
   apply (sq_le_sq₀ (speed_pos _ _) (by positivity)).mp
   linarith only [a,speed_sq L Y,speed_sq L Z,sq_nonneg δ,sq_nonneg (speed L Y),mul_nonneg hp hδ]
 
-#print axioms isometry
-#print axioms exception
 end
 end MIPStar.Connes.Heat

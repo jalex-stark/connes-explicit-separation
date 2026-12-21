@@ -157,10 +157,6 @@ theorem marked [NeZero d] (u : Regular H A) (v : Regular G D) (z : UnitaryMatrix
   change disp (H i) (ad (G j) z).val ≤ _
   exact (disp_change _ _ Y).trans (by linarith only [l,e,budget hη])
 
-#print axioms reverse
-#print axioms budget
-#print axioms marked
-
 end Control
 end
 end MIPStar.Connes.Ease

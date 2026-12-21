@@ -93,5 +93,4 @@ theorem Fees.estimate (h : Fees U X n f) (hn : n = 2^21) (hq : 0 ≤ q)
     exact (w Z).trans (mul_le_mul_of_nonneg_right
       (by linarith only [t,Real.sqrt_nonneg (cost U (heat U n X))]) (Real.sqrt_nonneg _))
 
-#print axioms Fees.estimate
 end MIPStar.Connes.Accel

@@ -63,8 +63,4 @@ theorem values [NeZero w] (ha : Active s)
   exact ⟨(RowsOnly.co_eq _ _ hr).trans (co s e hs he hm),
     (RowsOnly.q_le _ _ hr).trans (finite s e hs he ha hq)⟩
 
-#print axioms denominator
-#print axioms co
-#print axioms finite
-#print axioms values
 end MIPStar.Connes.PinSide
