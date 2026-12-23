@@ -20,15 +20,16 @@ lake env lean -j1 -s 65536 <CheckFile>.lean
 | Games D and C together | `Connes.Clip57 Connes.DoubleGames` | 17 min (9 min 35 s + 7 min 24 s) | 7.1 GB | `Check.lean` | 22 s | 5.9 GB |
 | `GapFormal.questions31` | `Connes.GapFormal.Questions` | 37 min 56 s | 9.5 GB | `CheckQuestions.lean` | 9 s | 6.0 GB |
 | `GapFormal.scale_price` | `Connes.GapFormal.ScalePrice` | 45 min 35 s | 9.4 GB | | | |
+| `GapFormal.HalfGap.half_gap_bytes` | `Connes.HalfGap.Main` | 63 min 4 s | 9.5 GB | `CheckHalfGap.lean` | 10 s | 6.5 GB |
 | `scale_price` with the other GapFormal headlines | `Connes.GapFormal.Headlines` | 46 min 58 s | 9.5 GB | `CheckGapFormal.lean` | 32 s | 6.3 GB |
-| Everything in the default build | (none: `lake build`) | about 58 min | 27.5 GB | all `Check*.lean` | | |
+| Everything in the default build | (none: `lake build`) | about 73 min | up to 29.3 GB | all `Check*.lean` | | |
 
 How these were measured (December 2026, Apple silicon Mac Pro, Lean run with `LEAN_NUM_THREADS=8`):
 
-* Each group row was built in its own fresh worktree, after `lake exe cache get` and with nothing else of this repo built.
+* Each group row was built in its own fresh worktree or clone, after `lake exe cache get` and with nothing else of this repo built.
 * Times are wall-clock times.
-* Peaks for the group rows are the largest resident set of any single process, as reported by `/usr/bin/time -l`. Lake runs several Lean processes at once, so the machine's total can be higher. The largest total over all six group builds, run one after another, was 14.5 GB.
-* The last row is the whole-tree peak of a full `lake build`, measured before the non-headline games moved to `Deprecated/`. The default build is smaller now; see the next section.
+* Peaks for the group rows are the largest resident set of any single process, as reported by `/usr/bin/time -l`. Lake runs several Lean processes at once, so the machine's total can be higher. The largest total over the six group builds other than `Connes.HalfGap.Main`, run one after another, was 14.5 GB.
+* The last row is the full build described in the next section; its peak is the total of all processes.
 * `Check.lean` imports both `Connes.Clip57` and `Connes.DoubleGames`. For games D and C together, the second build reused what the first had built.
 
 ## Full build and all checks
@@ -63,19 +64,19 @@ What each check file prints (statements and axiom dependencies; `Clip57.sizes` h
 
 `lake build` builds the `Connes` library and what it imports: 2,422 modules (2,294 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 12 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
 
-**Cost.** Allow about one hour and 32 GB of memory at eight threads. The last full measurement, on the tree as it was at revision `f844208` (2,803 modules, before the non-headline games moved to `Deprecated`), was:
+**Cost.** Allow about an hour and a quarter and 32 GB of memory at eight threads. The last full measurement is of a fresh clone of revision `02bd899` with the downloaded Mathlib cache and `LEAN_NUM_THREADS=8`. All steps exited 0.
 
-| Step | Wall time | Peak memory |
+| Step | Wall time | Largest single process |
 |---|---:|---:|
-| `lake build` | 57 min 29 s | 27.5 GB |
-| the six check files, `double_check.py` and `check_tree.py` | 11 min 36 s (`CheckFrontier.lean` alone 9 min 13 s) | 1.0 GB |
-| `lake build Deprecated`, after the above | 25 min 17 s | 9.1 GB |
+| `lake build Connes.HalfGap.Main` | 63 min 4 s | 9.5 GB |
+| `lake build`, completing the default target | 10 min 2 s | 10.1 GB |
+| `lake build Deprecated`, after the above | 34 min 50 s | 13.0 GB |
 
-Fewer threads should need less memory and more time; that was not measured.
+The peak memory of all processes together over the whole run, including the checks and `Deprecated`, was 29.3 GB. Fewer threads should need less memory and more time; that was not measured.
 
-The current, smaller tree (after the move) was built in full once, by the step that made the move: default build, the six check files, `check_tree.py`, `double_check.py` and `lake build Deprecated` all exited 0, with a peak of 28.5 GB at eight threads; the log of that full build was not saved. What is saved for the current tree is an [incremental build log](../logs/postmove-build.log) (`lake build` of the default target, 10,324 Lake jobs, exit 0, in which only `Connes.GapFormal.Questions` and `Connes.GapFormal.Headlines` were recompiled after a comment-only change) and the [output of all six check files and both scripts](../logs/postmove-checks.log) (all exit 0; 42 axiom reports, 41 of them `[propext, Classical.choice, Quot.sound]` and one `[propext, Quot.sound]`; every line printed by the six check files and `double_check.py` also occurs in the earlier check log below; three count lines of `check_tree.py` differ because the tree is smaller).
+The logs are the [build](../logs/halfgap-fresh-build.log), the [seven check files and both scripts](../logs/halfgap-fresh-checks.log), and [Deprecated](../logs/halfgap-fresh-deprecated.log). The build log has no `sorry` warning and no error. The check log has 49 axiom reports: 47 are `[propext, Classical.choice, Quot.sound]`, one is `[propext, Quot.sound]` and one is `[propext]`.
 
-**Earlier logs.** [Build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log) and [Deprecated](../logs/golf-fresh-deprecated.log) are from the fresh clone of `f844208`. The build log has no `sorry` warning and no error. The check log prints 196 axiom reports (it covers the 87 further `Fjord` games that have since moved to `Deprecated/CheckFrontierAll.lean`): 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. Earlier logs, of earlier layouts of the same statements: [port-lower.log](../logs/port-lower.log), [lowerbd-fresh-clone.log](../logs/lowerbd-fresh-clone.log), [port-questions.log](../logs/port-questions.log), [port-gapformal.log](../logs/port-gapformal.log), [phase3-fresh-build.log](../logs/phase3-fresh-build.log), [phase3-fresh-check.log](../logs/phase3-fresh-check.log), [phase3-fresh-tradeoff.log](../logs/phase3-fresh-tradeoff.log).
+**Earlier logs.** Of the tree before `Connes/HalfGap` was added: an [incremental build](../logs/postmove-build.log) and [its checks](../logs/postmove-checks.log). [Build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log) and [Deprecated](../logs/golf-fresh-deprecated.log) are from the fresh clone of `f844208`. The build log has no `sorry` warning and no error. The check log prints 196 axiom reports (it covers the 87 further `Fjord` games that have since moved to `Deprecated/CheckFrontierAll.lean`): 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. Earlier logs, of earlier layouts of the same statements: [port-lower.log](../logs/port-lower.log), [lowerbd-fresh-clone.log](../logs/lowerbd-fresh-clone.log), [port-questions.log](../logs/port-questions.log), [port-gapformal.log](../logs/port-gapformal.log), [phase3-fresh-build.log](../logs/phase3-fresh-build.log), [phase3-fresh-check.log](../logs/phase3-fresh-check.log), [phase3-fresh-tradeoff.log](../logs/phase3-fresh-tradeoff.log).
 
 **Further checks.**
 

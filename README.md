@@ -89,7 +89,7 @@ lake build
 lake env lean -j1 -s 65536 Check.lean   # likewise the other six Check*.lean files
 ```
 
-The check files print the advertised statements and the axioms each depends on, which are `propext`, `Classical.choice` and `Quot.sound` only (what each file covers is listed in [docs/BUILD.md](docs/BUILD.md)). A full build takes about one hour at eight threads; allow 32 GB of memory. Each group of results can be built separately, most of them in under an hour: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
+The check files print the advertised statements and the axioms each depends on, which are `propext`, `Classical.choice` and `Quot.sound` only (what each file covers is listed in [docs/BUILD.md](docs/BUILD.md)). A full build takes about an hour and a quarter at eight threads; allow 32 GB of memory. Each group of results can be built separately, in between 1 and 64 minutes: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
 
 The default build has 2,422 modules (2,294 in `Connes`, 101 in the third-party port, 15 in `Support`, 12 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
 
