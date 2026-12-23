@@ -429,7 +429,7 @@ coordinates win. As named.
 `messageBits C = ⌈log₂ nX⌉ + ⌈log₂ nY⌉ + ⌈log₂ nA⌉ + ⌈log₂ nB⌉` (`Nat.clog 2`, with
 `clog 2 0 = clog 2 1 = 0`); `messageBytes` rounds each to whole bytes. A fixed-length-code count of
 one play's four messages. It ignores the randomness the referee needs to sample questions from a
-non-uniform distribution; for `scale_price` the distribution is not stated, so "communication"
+non-uniform distribution; for `scale_price` and `half_gap_bytes` the distribution is not stated, so "communication"
 here is just message length, not referee cost. As named, with that caveat.
 
 #### 4.3 `Comparison` (`Games.lean:14–16`)
@@ -464,7 +464,8 @@ value 1, and no summary should list them with the games above.
   or assumes coValue = 1 (satisfied by D). `Comparison`/`Correlation` are satisfiable.
 - **`coValue = 1` vs a perfect strategy.** Statements only give the supremum (see (a), point 5).
 - **`decide +kernel` and limits**: see (b).
-- **`Classical.choice` in game construction**: yes for `questions31`/`scale_price` (see §3); no
+- **`Classical.choice` in game construction**: yes for `questions31`, `scale_price`
+  and `half_gap_bytes` (see §3); no
   for D and C terms.
 - `third_party/` and `Support/` were grepped only for `sorry`/`axiom`/`native_decide` (none found);
   not otherwise read.
@@ -476,10 +477,11 @@ value 1, and no summary should list them with the games above.
 1. **Answer sizes of the 31-bit game** are now bounded by `questions31_answers` (resolved).
 2. **Choice inside `questions31Game` / `scalePriceGame`.** Components pass through
    `Classical.choice` (`CircuitArray.lean:70`, `Codec.lean:200`, `Capped.lean:189`,
-   `EncodingSource.lean:514–524`, `Fintype.equivFin`).
+   `EncodingSource.lean:514–524`, `Fintype.equivFin`). The unnamed witness of `half_gap_bytes` makes
+   the same kinds of choice.
 3. **Attainment is not stated.** A theorem `∃ H S, winProb S.corr = 1` for D and C would
    justify "perfect commuting-operator strategy"; the documents say "commuting value 1".
-4. **`scale_price` distribution unstated.** Unlike `questions31`, no uniformity; the message
+4. **`scale_price` and `half_gap_bytes` distributions unstated.** Unlike `questions31`, no uniformity; the message
    count excludes the referee's sampling cost.
 5. **Commuting-operator model choices** (POVM not PVM, `H : Type`, no separability): standard and
    harmless, but the separable-reduction remark in `Defs.lean` is unproved; a referee may want it

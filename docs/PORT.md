@@ -235,7 +235,7 @@ require fitting fixed length budgets; `scalePriceGame` instead uses an overflow 
 reuses the general parts of the 832 kB proof. Results of that proof that depend on the dimension
 or the degree are restated for dimension 17 and degree 13, with some auxiliary lemmas, in namespace
 `Dim17` ([Connes/HalfGap/Decoder](../Connes/HalfGap/Decoder)), and
-[Names.lean](../Connes/HalfGap/Decoder/Names.lean) re-exports the ones used unchanged. The new
+[Names.lean](../Connes/HalfGap/Decoder/Names.lean) re-exports the earlier declarations that are used unchanged. The new
 game and its cost are in [Connes/HalfGap/Game](../Connes/HalfGap/Game). The theorem states
 existence and defines no named game.
 

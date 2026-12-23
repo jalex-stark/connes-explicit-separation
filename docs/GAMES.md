@@ -1,6 +1,7 @@
 # Two finite referees
 
-Both names are in `MIPStar.GapFormal`. A `CGame` numbers each alphabet from zero, stores a
+This page describes the referees of the two named constant-gap games, both in
+`MIPStar.GapFormal`. A last section says how the unnamed game of `half_gap_bytes` differs. A `CGame` numbers each alphabet from zero, stores a
 nonnegative integer weight per question pair and gives a Boolean predicate on the two questions
 and two answers. Normalize the weights by their sum to sample a pair. The descriptions below
 use the structured labels before numbering. Some choices fix the table once and for all.

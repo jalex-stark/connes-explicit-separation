@@ -13,7 +13,7 @@ import Connes.HalfGap.Lemmas.RampEndpoint
 import Connes.HalfGap.Lemmas.RawStop
 import Connes.HalfGap.Lemmas.WideCoarse
 
-/-! The decoder of the 832,202-byte game is repeated below in dimension 17 and degree 13.
+/-! The decoder of the 832,202-byte game is repeated in this folder in dimension 17 and degree 13.
 Results that depend on the dimension or the degree are restated in the namespace `Dim17`,
 together with some auxiliary lemmas. The declarations exported here are the earlier ones
 under a second name. -/
