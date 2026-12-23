@@ -51,7 +51,7 @@ reworked in [Support](../../Support/README.md).
   in this repository can be rebuilt by anyone and compared with their source. No licence is
   claimed or granted here for them, and the repository's licences (see `LICENSE` and `NOTICE`) do
   not cover the Lean files in this directory, apart from `Interface.lean`.
-* **Contact.** The upstream authors have not been contacted about this copy. If you are one of
+* **Contact.** The upstream authors were contacted about this copy and its licence on 2026-12-21. If you are one of
   them and want this directory changed or removed, open an issue on this repository.
 
 ## What was changed in the port
