@@ -33,10 +33,11 @@ the README and the paper say. For that it is enough to read the following. (Word
 | `questions31` | `Connes/GapFormal/Questions.lean` 52–54 | 3 |
 | `questions31_answers` | `Connes/GapFormal/NamedQuestions.lean` 233–236 | 4 |
 | `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 35–46 | ~12 |
+| `HalfGap.half_gap_bytes` | `Connes/HalfGap/Main.lean` 19–23 | 5 |
 | `correlated_power` + `Comparison`, `Correlation`, `avg` | `Connes/GapFormal/Correlated.lean` 11–16; `Connes/GapFormal/Games.lean` 14–28 | ~20 |
 | `Game.pow` | `LeanMipstar/ParRep/Pow.lean` 35–38 | 4 |
 
-Total: roughly 400 lines of Lean. Everything else (about 2,300 `.lean` files and 290,000 lines in
+Total: roughly 400 lines of Lean. Everything else (about 2,400 `.lean` files and 350,000 lines in
 `Connes/`, `LeanMipstar/`, `third_party/` and `Support/`) is proof and needs only to be
 accepted by the kernel. The check files print `[propext, Classical.choice, Quot.sound]` as the
 axioms of every advertised theorem. In those four folders there is no `sorry`, no `axiom`
@@ -57,6 +58,7 @@ What this reading found:
    families, field representations) are selected by `Classical.choice` from finite, explicitly
    described sets; see [GAMES.md](GAMES.md). No executable referee is provided and the games
    are far too large to print, so they are named but not *exhibited* in the sense of point 2.
+   `half_gap_bytes` states existence only; its witness is not a named definition.
 4. `questions31_answers` bounds the answers of the same game: at most 2^10393 − 1 bits per
    side; `questions31AnswerBits_range` gives the exact length L with 2^10392 < L < 2^10393.
 5. `coValue = 1` is a statement about a supremum. No advertised theorem says that the value 1
@@ -72,11 +74,12 @@ What this reading found:
 * **Choice inside the named constant-gap games.** `questions31Game` and `scalePriceGame` are
   noncomputable definitions; some of their components are selected by `Classical.choice`
   (chosen injections and enumerations, field representations, `Nonempty` eliminations; see §3
-  below and [GAMES.md](GAMES.md)). No game table is produced. Games D and C and the seven
-  further tables are explicit terms.
+  below and [GAMES.md](GAMES.md)). The witness of `half_gap_bytes` is built with the
+  same kinds of choice. No game table is produced. Games D and C and the seven further tables are
+  explicit terms.
 * **Supremum, not attainment.** `coValue = 1` and `qValue ≤ …` are statements about suprema
   (point 5 above).
-* **`decide +kernel`.** 2,058 lines in 88 files of `Connes/` close finite checks by
+* **`decide +kernel`.** 2,090 lines in 98 files of `Connes/` close finite checks by
   `decide +kernel`, that is, by evaluation inside the kernel. This trusts nothing beyond the
   kernel, but the kernel's evaluator carries more of the weight than in a typical Mathlib
   development, and the terms are large.
@@ -89,7 +92,7 @@ What this reading found:
   and the sizes printed by the check files are `#eval` output, run as compiled code. The
   theorems refer to the Lean terms, not to the data files.
 * **Message length is not referee cost.** `messageBits` counts the four fixed-length messages
-  of one play. For `scale_price` the question distribution is not stated, so nothing is
+  of one play. For `scale_price` and `half_gap_bytes` the question distribution is not stated, so nothing is
   claimed about the randomness the referee needs.
 * **Third-party code.** `third_party/gao-yu-zhi` (101 modules) and `Support` were searched for
   `sorry`, `axiom` and `native_decide` only. They contain proofs, not definitions used in the
@@ -333,6 +336,18 @@ it is that of `scalePriceGame` (described in prose in [GAMES.md](GAMES.md)). `me
 (see §4.2), i.e. fixed-length codes per alphabet; it is implied by the four size bounds
 (`MessageBits.lean:scale_caps`), so the `messageBits` conjunct adds nothing beyond arithmetic.
 
+#### 2.6a `HalfGap.half_gap_bytes` (`Connes/HalfGap/Main.lean:19–23`)
+```lean
+theorem half_gap_bytes :
+    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499999/1000000 ∧ C.qValue < 1/2 ∧
+      C.nX ≤ 2^1424048 ∧ C.nY ≤ 2^1424048 ∧ C.nA ≤ 2^841480 ∧ C.nB ≤ 2^841480 ∧
+      messageBits C ≤ 4531056 ∧ messageBytes C ≤ 566382
+```
+The same form as `scale_price_bytes` with smaller sizes (566,382 bytes in place of 832,202) and a
+value bound closer to 1/2. It is a bare existence statement: no named game is defined for its
+witness. As for `scale_price`, the question distribution is not stated. `CheckHalfGap.lean`
+restates the theorem with `messageBits` and `messageBytes` written out.
+
 #### 2.7 `GapFormal.correlated_power` (`Connes/GapFormal/Correlated.lean:11–16`)
 ```lean
 theorem correlated_power (G : Game X Y A B) {ρ δ : ℝ} {h : ℕ}
@@ -387,11 +402,17 @@ choices made by `Classical.choice`, and no executable referee is provided.
 choices made by `Classical.choice` (which do not affect the values, by the invariance lemmas, but do mean there
 is no specific table).
 
+**`half_gap_bytes`.** The proof repeats a trial similar to that of `scale_price`, over
+`GaloisField 2 18` and `GaloisField 2 7`, with components chosen by `Classical.choice`. The game is
+the 2,843-fold repetition conditioned on both question tuples being admissible, that is, on their
+lengths and the lengths of the required replies fitting fixed budgets (`restrict` in
+`Connes/HalfGap/Game/Condition.lean`). There is no overflow symbol. **Neither named nor exhibited.**
+
 **What "explicit" means in this repository.** A game is called explicit only when the Lean
 theorem is about a named, closed, computable term of type `CGame` (finite lists of weights and
 winning tuples) that can be evaluated and printed. That holds for D, C and the seven further
 tables. It does not hold for `questions31Game` and `scalePriceGame`, which are specific named but
-noncomputable games, far too large to print.
+noncomputable games, far too large to print, or for the unnamed witness of `half_gap_bytes`.
 
 ### 4. Definitions outside the trusted base that the headlines use
 

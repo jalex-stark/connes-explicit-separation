@@ -119,3 +119,15 @@ the finite edge tests, concrete packing and decoding (including unused labels), 
 integer sampling of the rational law. The current proof chooses several large lists by
 existence, so it supplies neither their entries nor executable code for the named table.
 No measurement or optimization is part of the referee.
+
+---
+
+## The game of `half_gap_bytes`
+
+`GapFormal.HalfGap.half_gap_bytes` states that a game with four messages of at most 566,382
+bytes exists. Its witness is built inside the proof and has no name in Lean, so it is not
+described here. Its trial is of the same kind as that of `scalePriceGame`, with points in 17
+dimensions, and it makes the same kinds of classical choices. The 2,843 trials are combined
+differently. There is no overflow symbol: a question list is admissible when its length and the
+length of the replies it requires fit fixed budgets, and the question pair is drawn from the
+repeated game conditioned on both lists being admissible.

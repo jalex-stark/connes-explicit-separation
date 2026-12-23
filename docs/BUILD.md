@@ -44,6 +44,7 @@ lake env lean -j1 -s 65536 CheckFrontier.lean
 lake env lean -j1 -s 65536 CheckLowerBd.lean
 lake env lean -j1 -s 65536 CheckQuestions.lean
 lake env lean -j1 -s 65536 CheckGapFormal.lean
+lake env lean -j1 -s 65536 CheckHalfGap.lean
 python3 -B data/double_check.py
 python3 -B tools/analysis/check_tree.py --logs logs
 ```
@@ -58,8 +59,9 @@ What each check file prints (statements and axiom dependencies; `Clip57.sizes` h
 | `CheckLowerBd.lean` | The `LowerBd` theorems |
 | `CheckQuestions.lean` | `GapFormal.questions31` |
 | `CheckGapFormal.lean` | `GapFormal.scale_price`, `scale_price_bytes`, `correlated_power` |
+| `CheckHalfGap.lean` | `GapFormal.HalfGap.half_gap_bytes`, restated with the message lengths written out |
 
-`lake build` builds the `Connes` library and what it imports: 2,298 modules (2,170 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 12 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
+`lake build` builds the `Connes` library and what it imports: 2,422 modules (2,294 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 12 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
 
 **Cost.** Allow about one hour and 32 GB of memory at eight threads. The last full measurement, on the tree as it was at revision `f844208` (2,803 modules, before the non-headline games moved to `Deprecated`), was:
 

@@ -212,6 +212,38 @@ theorem scale_price_trials :
       messageBits C ≤ 6657612 ∧ messageBytes C ≤ 832202
 ```
 
+### Half gap in 566 kB
+
+[HalfGap/Main.lean](../Connes/HalfGap/Main.lean) proves the smallest total communication in
+this repository.
+
+```lean
+theorem half_gap_bytes :
+    ∃ C : CGame, C.coValue = 1 ∧ C.qValue < 499999/1000000 ∧ C.qValue < 1/2 ∧
+      C.nX ≤ 2^1424048 ∧ C.nY ≤ 2^1424048 ∧ C.nA ≤ 2^841480 ∧ C.nB ≤ 2^841480 ∧
+      messageBits C ≤ 4531056 ∧ messageBytes C ≤ 566382
+```
+
+| Messages | Bits per message, at most | Bytes per message, at most |
+| --- | ---: | ---: |
+| Two questions | 1,424,048 | 178,006 |
+| Two answers | 841,480 | 105,185 |
+| **Total per play** | **4,531,056** | **566,382** |
+
+The game is a 2,843-fold repetition, conditioned on both question lists and the replies they
+require fitting fixed length budgets; `scalePriceGame` instead uses an overflow symbol. The proof
+reuses the general parts of the 832 kB proof. Results of that proof that depend on the dimension
+or the degree are restated for dimension 17 and degree 13, with some auxiliary lemmas, in namespace
+`Dim17` ([Connes/HalfGap/Decoder](../Connes/HalfGap/Decoder)), and
+[Names.lean](../Connes/HalfGap/Decoder/Names.lean) re-exports the ones used unchanged. The new
+game and its cost are in [Connes/HalfGap/Game](../Connes/HalfGap/Game). The theorem states
+existence and defines no named game.
+
+```sh
+lake build Connes.HalfGap.Main
+lake env lean -j1 -s 65536 CheckHalfGap.lean
+```
+
 ### Correlated repetition
 
 [Correlated.lean](../Connes/GapFormal/Correlated.lean) proves a conditional theorem

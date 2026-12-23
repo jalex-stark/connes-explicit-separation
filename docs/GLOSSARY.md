@@ -233,6 +233,8 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | `GapFormal.questions31Game`, `questions31_answers`, `questions31AnswerBits_range` | Connes/GapFormal/NamedQuestions.lean | The named 31-bit game; its answers have L bits with 2^10392 < L < 2^10393 |
 | `GapFormal.scalePriceGame` | Connes/GapFormal/NamedScalePrice.lean | The named 832 kB game (witness of `scale_price_bytes`) |
 | `GapFormal.scale_price(_bytes/_trials/_flagged)` | Connes/GapFormal/ScalePrice.lean | Game with qValue < 0.499978, ≤ 6,657,612 message bits / 832,202 bytes (4,048 trials) |
+| `GapFormal.HalfGap.half_gap_bytes` | Connes/HalfGap/Main.lean | Existence of a game with qValue < 0.499999, ≤ 4,531,056 message bits / 566,382 bytes (2,843 trials) |
+| `Dim17` (namespace) | Connes/HalfGap/Decoder/ | The decoder of the 566 kB game: the ScalePrice decoder restated for dimension 17 and degree 13 where these matter; `Names.lean` re-exports the rest |
 | `GapFormal.correlated_power` / `correlated_product` | Connes/GapFormal/Correlated*.lean | Conditional repetition for comparison games with correlation ρ < 1 |
 | `messageBits` / `messageBytes` (MessageBits) | Connes/GapFormal/MessageBits.lean | Σ ⌈log₂ n⌉ over four alphabets / per-message byte rounding |
 | `Comparison`, `Correlation`, `avg` | Connes/GapFormal/Games.lean | Label-equality games; correlation bound on question pairs |
@@ -251,6 +253,7 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | Connes/Phase3Weft | 4 × 4-answer board results (`Phase3Weft.Result`, plain* theorems) |
 | Connes/Phase3Obstruction | Integer-certificate matrix obstructions (`no125`) |
 | Connes/Tradeoff | Appendix B games and result types |
+| Connes/HalfGap | The 566 kB theorem: `Lemmas` (shared estimates), `Decoder` (dimension 17), `Game` (construction and cost), `Main` |
 | Connes/GapFormal, Connes/LowerBd | Amplification/communication theorems and lower bounds |
 | Deprecated/ | Modules no advertised theorem uses (Carry chain, etc.) |
 | ATCut*, Pin*, Short*, Six*, Root*, etc. | Many other Connes subfolders: search intermediates; individual meaning not determined (unknown) |
