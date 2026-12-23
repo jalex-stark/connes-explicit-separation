@@ -25,8 +25,8 @@ the former proof of the median lemma, which used an extremal threshold, and
 some linter excerpts from that module. The order-statistic proof here does
 not use that argument. The statement of each sign-flip rule and the three
 matrix applications also refer to the interfaces of Gao, Yu and Zhi's
-`FiniteRandomSigns` and `MatrixSignPinchingContraction`. The rewrite makes
-no claim about permission to redistribute any upstream material.
+`FiniteRandomSigns` and `MatrixSignPinchingContraction`.
+That code is under the MIT License; see [the third-party notes](../third_party/gao-yu-zhi/README.md).
 
 ## Matrix geometry
 

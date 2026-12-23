@@ -13,17 +13,19 @@ Licensing of this repository
    are licensed under the Creative Commons Attribution 4.0 International
    licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
 
-3. NOT covered by either licence: the Lean files under third_party/gao-yu-zhi/,
-   and the parts of files under Connes/, Deprecated/ and unbuilt/ that are
-   taken or adapted from the same source. These are ported from, or derived
+3. The Lean files under third_party/gao-yu-zhi/ are ported from, or derived
    from, the Lean formalization by Minbo Gao, Tianshi Yu and Lihong Zhi
-   accompanying arXiv:2610.10248. We found no licence for that code; it
-   remains the work of its authors, and no licence is claimed or granted here
-   for it. Exception: third_party/gao-yu-zhi/GaoYuZhi/Interface.lean is the
-   project's own and is covered by item 1. See
-   third_party/gao-yu-zhi/README.md and OVERLAP.md, which identify the
-   affected modules; where in doubt, treat a file under Connes/, Deprecated/
-   or unbuilt/ that adapts that work as excluded.
+   accompanying arXiv:2610.10248. They are licensed under the MIT License, with
+   the authors' copyright notice, in third_party/gao-yu-zhi/LICENSE. Our changes
+   to those files are offered under the same MIT License. Exception:
+   third_party/gao-yu-zhi/GaoYuZhi/Interface.lean is the project's own and is
+   covered by item 1.
+
+   Some files under Connes/, Deprecated/ and unbuilt/ contain parts taken or
+   adapted from the same formalization. Those parts, and any such parts of other
+   files flagged in third_party/gao-yu-zhi/OVERLAP.md (including under Support/),
+   are used under the same MIT License; the rest of each file is covered by
+   item 1. third_party/gao-yu-zhi/README.md describes the affected modules.
 
 4. Mathlib (Apache License 2.0) and the other Lake dependencies are fetched by
    lake and are not included in this repository.

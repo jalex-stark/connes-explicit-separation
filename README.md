@@ -108,7 +108,7 @@ The Lean proofs and most of the prose in this repository were produced by AI sys
 | [paper](paper) | The draft paper: [Markdown source](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). |
 | [Connes](Connes) | The proofs. |
 | [LeanMipstar](LeanMipstar) | Definitions of games, strategies and values, and supporting lemmas. |
-| [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 Lean modules ported from the formalization that accompanies Gao–Yu–Zhi, arXiv:2610.10248 (the repository named in that paper, at the commit the paper cites), and an 11-module matrix library derived from it. They are included so that the proofs here can be rebuilt and compared with their source. The upstream repository has no licence file, and GitHub reports no licence for it; the paper itself is CC BY 4.0 on arXiv. Details are in the README there. |
+| [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 Lean modules ported from the formalization that accompanies Gao–Yu–Zhi, arXiv:2610.10248 (the repository named in that paper, at the commit the paper cites), and an 11-module matrix library derived from it. They are included so that the proofs here can be rebuilt and compared with their source. The authors have released their code under the MIT License. Details are in the README there. |
 | [Support](Support/README.md) | Elementary matrix and combinatorics lemmas that import only Mathlib. |
 | [Deprecated](Deprecated/README.md) | Superseded bounds and unused declarations, outside the default build. |
 | [data](data), [logs](logs), [tools](tools) | The table of game D and executable checks; build and check logs; analysis scripts. |
@@ -117,4 +117,4 @@ The Lean proofs and most of the prose in this repository were produced by AI sys
 
 ## Licence
 
-The project's own Lean sources, tools, data and logs are under the [Apache License 2.0](LICENSE); the paper and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code ported or adapted from Gao, Yu and Zhi's formalization remains the work of its authors and is not covered by either licence; see [NOTICE](NOTICE) and the [third-party README](third_party/gao-yu-zhi/README.md).
+The project's own Lean sources, tools, data and logs are under the [Apache License 2.0](LICENSE); the paper and documentation are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code ported or adapted from Gao, Yu and Zhi's formalization is their work and is under the [MIT License](third_party/gao-yu-zhi/LICENSE); see [NOTICE](NOTICE) and the [third-party README](third_party/gao-yu-zhi/README.md).

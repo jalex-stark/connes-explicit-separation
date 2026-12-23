@@ -42,17 +42,16 @@ reworked in [Support](../../Support/README.md).
   §1.4, footnote 1, "Source repository"), and the commit pinned here,
   `714041680d5a7125d0f475d63241e433fce65713`, is the one the paper's Appendix B gives as its
   source release v0.1.0.
-* **Upstream licence: none found.** Checked on 2026-12-21: the upstream repository has no
-  `LICENSE` file at the pinned commit or on its default branch, GitHub reports no licence for
-  it, and a search of its README at the pinned commit for "licen" and "copyright" finds
-  nothing. The paper is published on arXiv under CC BY 4.0; we found no licence statement for
-  the code in the paper.
-* **Why it is here.** The files in items 1 and 2 are included, with credit, so that the proofs
-  in this repository can be rebuilt by anyone and compared with their source. No licence is
-  claimed or granted here for them, and the repository's licences (see `LICENSE` and `NOTICE`) do
-  not cover the Lean files in this directory, apart from `Interface.lean`.
-* **Contact.** The upstream authors were contacted about this copy and its licence on 2026-12-21. If you are one of
-  them and want this directory changed or removed, open an issue on this repository.
+* **Upstream licence: MIT.** The authors added an MIT License to their repository on 2026-12-23
+  (commit `5bc3b19813053aea60c7f3a1e4e58120393059b7`), after we asked about the licence. They
+  confirmed to us by email that it also covers the v0.1.0 code ported and adapted here, which
+  predates that commit. A verbatim copy is in [LICENSE](LICENSE). We thank them for this.
+* **What it covers here.** The Lean files in items 1 and 2, including our changes to them, are
+  under that MIT License. So are the parts of other files in this repository that are taken from
+  upstream (listed below). `Interface.lean` and the rest of the repository are under the
+  repository's own licences; see [NOTICE](../../NOTICE).
+* **Why it is here.** The files are included, with credit, so that the proofs in this repository
+  can be rebuilt by anyone and compared with their source.
 
 ## What was changed in the port
 
@@ -95,8 +94,8 @@ depending on it: `Block/Polar`, `Cover/Coverage`, `Cover/Repair`,
 `Lines/Algebra`, `Move/Locate`, `Refine/Algebra`, `Refine/Geometry`,
 `Refine/History`, `SmoothCover/Family`, `SmoothCover/Route`,
 `SmoothCover/Spectral`, `Stack/Transport`, `Twins/Signs`. They could not be
-moved here without reversing the direction of the imports. The same position
-on licence applies to the parts of them that are taken from upstream. The
+moved here without reversing the direction of the imports. The parts of
+them that are taken from upstream are under the same MIT License. The
 list was made mechanically by an AI (file headers that say so, and a search
 for shared lines) and is not a legal judgement.
 
@@ -114,6 +113,5 @@ The [line comparison](OVERLAP.md) flags other files to review, including
 ones with matching theorem statements. It compares the current tree
 with the pinned upstream commit and is reproducible with
 [overlap.py](../../tools/analysis/overlap.py). Similarity alone cannot
-establish authorship. The repository's own licences (see [NOTICE](../../NOTICE))
-exclude this directory and the adapted parts listed above; a rights review of
-the flagged files has not been done.
+establish authorship. Any part of the flagged files that is taken
+from upstream is under the MIT License above (see [NOTICE](../../NOTICE)).
