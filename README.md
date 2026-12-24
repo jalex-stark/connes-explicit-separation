@@ -2,16 +2,19 @@
 
 Small two-player nonlocal games that separate the quantum-commuting correlations C_qc from the quantum-approximate correlations C_qa: commuting-operator strategies can win them with probability 1, while the winning probability of finite-dimensional strategies is bounded away from 1. The proofs are in Lean 4 with Mathlib.
 
-| | |
-|---|---|
-| **Main game** | 3 questions per player, with 61 and 58 answers. The questions are [uniform](Connes/DoubleGames.lean), and the whole game fits in a [printed table](data/double_table.txt). |
-| **Its values** | It has a [perfect commuting-operator strategy](Connes/Attain/Headlines.lean). Its finite-dimensional value is [at most 1 − 2^−302](Connes/Phase3Gap/Fjord.lean). |
-| **Can it be smaller?** | Not in questions: [three per player is the minimum](Connes/Binary/Main.lean) for any game with commuting value 1 and finite-dimensional value below 1. The answers can be trimmed a little: [another table](#explicit-games) has 58 and 55, with a smaller proved gap. We also have [lower bounds](#lower-bounds). |
-| **Idea** | Two nested magic squares lead to a table of tests for a group whose central involution can't survive in approximate matrix models. The [draft paper](paper/PAPER.md) explains it, with the weaker bound 1 − 2^−590. |
-| **A big gap instead** | The gap above is tiny. In the other direction, there is a game with commuting value 1 and finite-dimensional value [below 1/2](Connes/HalfGap/Main.lean) where the two questions and two answers of a single play together fit in about 566 kB. The theorem only says that such a game exists, and it is far too large to print as a table. [More on constant gaps](#constant-gap). |
-| **Also here** | A [short proof](paper/i3322/i3322.pdf) and [formalization](Connes/I3322/Main.lean) of a known result: the Bell inequality I₃₃₂₂ reaches its maximal quantum value only in infinite dimension. [Credits](#what-is-new-and-prior-work). |
-| **Caveat** | Lean checks all the theorems listed below, but the proofs and most of the writing are by AI and have not been reviewed by a person. In particular, no person has carefully checked that the Lean statements say what the prose says. See [what to trust](#what-to-trust) and [provenance](#provenance). |
-| **Where to start** | The 3-question game: its [table](data/double_table.txt), the [paper](paper/PAPER.md), and [how to verify](#how-to-verify). Corrections, and pointers to anything similar, are welcome. |
+| Questions | Answers | Gap (at least) |
+|---|---|---|
+| [3 × 3](Connes/Phase3Gap/Fjord.lean) | 61 × 58 | 2^−302 |
+| [150 × 86](Connes/Clip57.lean) | 3 × 2 | 2^−1235 |
+| [10 × 10](Connes/Phase3Gap/Fjord.lean) | 16 × 16 | 2^−317 |
+| [178 kB per player](Connes/HalfGap/Main.lean) | 105 kB per player | 1/2 |
+
+Each row is a game with a [perfect commuting-operator strategy](Connes/Attain/Perfect.lean), and "gap" is a proved lower bound on 1 minus its finite-dimensional value. The first three rows count questions and answers (Alice × Bob), and those games are explicit tables; the first has uniformly distributed questions and is [printed here](data/double_table.txt). The last row instead gives upper bounds, rounded, on the length of each player's question and answer, about 566 kB in total ([details](#constant-gap)); that game is only proved to exist, and it is far too large to print.
+
+* Three questions per player is [the minimum](Connes/Binary/Main.lean) for any game with commuting value 1 and finite-dimensional value below 1. There are [more games](#explicit-games) and [lower bounds](#lower-bounds) below.
+* The idea behind the 3 × 3 game: two nested magic squares lead to a table of tests for a group whose central involution can't survive in approximate matrix models. The [draft paper](paper/PAPER.md) explains it, with the weaker gap 2^−590.
+* Also here: a [short proof](paper/i3322/i3322.pdf) and [formalization](Connes/I3322/Main.lean) of a [known result](#what-is-new-and-prior-work), that the Bell inequality I₃₃₂₂ reaches its maximal quantum value only in infinite dimension.
+* **Caveat:** Lean checks all the theorems listed below, but the proofs and most of the writing are by AI and have not been reviewed by a person. In particular, no person has carefully checked that the Lean statements say what the prose says. See [what to trust](#what-to-trust), [provenance](#provenance) and [how to verify](#how-to-verify). Corrections, and pointers to anything similar, are welcome.
 
 **Notation.** For a game G, `coValue` is the supremum of the winning probability over commuting-operator strategies (ω_qc) and `qValue` is the supremum over finite-dimensional tensor-product strategies (ω_q, which is also the maximum over C_qa). "Questions m × n" means m questions for Alice and n for Bob, and likewise for answers. The definitions are in [LeanMipstar/Game/Defs.lean](LeanMipstar/Game/Defs.lean) (216 lines).
 
