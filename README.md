@@ -2,14 +2,14 @@
 
 Small two-player nonlocal games that separate the quantum-commuting correlations C_qc from the quantum-approximate correlations C_qa: commuting-operator strategies can win them with probability 1, while the winning probability of finite-dimensional strategies is bounded away from 1. The proofs are in Lean 4 with Mathlib.
 
-| Questions | Answers | Gap (at least) | Lean theorem |
-|---|---|---|---|
-| 3 × 3 | 61 × 58 | 2^−302 | [`Phase3Gap.Fjord.paper`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Phase3Gap/Fjord.lean#L33) |
-| 150 × 86 | 3 × 2 | 2^−1235 | [`Clip57.separation`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Clip57.lean#L797), [`Clip57.sizes`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Clip57.lean#L782) |
-| 10 × 10 | 16 × 16 | 2^−317 | [`Phase3Gap.Fjord.ten`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Phase3Gap/Fjord.lean#L39) |
-| 178 kB per player | 105 kB per player | 1/2 | [`GapFormal.HalfGap.half_gap_bytes`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/HalfGap/Main.lean#L19) |
+| Questions | Answers | Total bits | Gap (at least) | Lean theorem |
+|---|---|---:|---|---|
+| 3 × 3 | 61 × 58 | 16 | 2^−302 | [`Phase3Gap.Fjord.paper`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Phase3Gap/Fjord.lean#L33) |
+| 150 × 86 | 3 × 2 | 18 | 2^−1235 | [`Clip57.separation`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Clip57.lean#L797), [`Clip57.sizes`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Clip57.lean#L782) |
+| 10 × 10 | 16 × 16 | 16 | 2^−317 | [`Phase3Gap.Fjord.ten`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/Phase3Gap/Fjord.lean#L39) |
+| 2^1424048 × 2^1424048 | 2^841480 × 2^841480 | 4,531,056 | 0.500001 | [`GapFormal.HalfGap.half_gap_bytes`](https://github.com/jalex-stark/connes-explicit-separation/blob/1a459b311cdfa1a80b66099b4043aad5ab80468b/Connes/HalfGap/Main.lean#L19) |
 
-Each row is a game with a [perfect commuting-operator strategy](Connes/Attain/Perfect.lean), and "gap" is a proved lower bound on 1 minus its finite-dimensional value. The first three rows count questions and answers (Alice × Bob), and those games are explicit tables; the first has uniformly distributed questions and is [printed here](data/double_table.txt). The last row instead gives upper bounds, rounded, on the length of each player's question and answer, about 566 kB in total ([details](#constant-gap)); that game is only proved to exist, and it is far too large to print.
+Each row is a game with a [perfect commuting-operator strategy](Connes/Attain/Perfect.lean), and "gap" is a proved lower bound on 1 minus its finite-dimensional value. Questions and answers are counted Alice × Bob. "Total bits" is the length of all four messages of one play (two questions, two answers), each sent as a fixed-length string; any game with commuting value 1 and finite-dimensional value below 1 [needs at least 8](#lower-bounds). The first three games are explicit tables; the first has uniformly distributed questions and is [printed here](data/double_table.txt). In the last row the sizes and the total are upper bounds (about 566 kB in total, [details](#constant-gap)); that game is only proved to exist, and it is far too large to print.
 
 * Three questions per player is [the minimum](Connes/Binary/Main.lean) for any game with commuting value 1 and finite-dimensional value below 1. There are [more games](#explicit-games) and [lower bounds](#lower-bounds) below.
 * The idea behind the 3 × 3 game: two nested magic squares lead to a table of tests for a group whose central involution can't survive in approximate matrix models. The [draft paper](paper/PAPER.md) explains it, with the weaker gap 2^−590.
