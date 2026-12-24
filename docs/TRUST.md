@@ -55,7 +55,7 @@ What this reading found:
    a sup). No junk-value loophole affects the headline statements (§1.9).
 2. The 3×3 game D and the companion game C are concrete, computable terms (`def`, `#eval`-able,
    and D is compared byte-for-byte with `data/double_table.txt` by `Check.lean`). These two
-   games, and the seven further tables, are *exhibited*.
+   games, the seven further tables and the two small-answer games are *exhibited*.
 3. `questions31`, `questions31_answers` and `scale_price(_bytes)` are proved about specific
    named games, `questions31Game` and `scalePriceGame`. These definitions are noncomputable
    (inside `noncomputable section`): a few components (enumerations, encodings, mask and list
