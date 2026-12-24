@@ -253,6 +253,7 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | Connes/Phase3Weft | 4 × 4-answer board results (`Phase3Weft.Result`, plain* theorems) |
 | Connes/Phase3Obstruction | Integer-certificate matrix obstructions (`no125`) |
 | Connes/Tradeoff | Appendix B games and result types |
+| Connes/I3322 | The maximal quantum value of the Bell inequality I₃₃₂₂ is attained only in infinite dimension |
 | Connes/Attain | Commuting-operator strategies with winning probability exactly 1 for the headline games |
 | Connes/HalfGap | The 566 kB theorem: `Lemmas` (shared estimates), `Decoder` (dimension 17), `Game` (construction and cost), `Main` |
 | Connes/GapFormal, Connes/LowerBd | Amplification/communication theorems and lower bounds |

@@ -35,10 +35,12 @@ the README and the paper say. For that it is enough to read the following. (Word
 | `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 35–46 | ~12 |
 | `HalfGap.half_gap_bytes` | `Connes/HalfGap/Main.lean` 19–23 | 5 |
 | Attainment of value 1 | `Connes/Attain/Perfect.lean` 18–20; `Connes/Attain/Headlines.lean` | ~40 |
+| `I3322.main`, `not_isClosed_q`, `bell`, `L2`, `SpatialStrategy` | `Connes/I3322/Main.lean` 231–235, 252; `Dilate.lean` 162–165; `Reflect.lean` 17; `Strategy.lean` 25–49 | ~40 |
+| `Tsirelson.q`, `Tsirelson.qc`, `Spatial.tensorOp` | `LeanMipstar/NPA/Correlations.lean` 92–106; `LeanMipstar/Spatial/Tensor.lean` 78–82 | ~20 |
 | `correlated_power` + `Comparison`, `Correlation`, `avg` | `Connes/GapFormal/Correlated.lean` 11–16; `Connes/GapFormal/Games.lean` 14–28 | ~20 |
 | `Game.pow` | `LeanMipstar/ParRep/Pow.lean` 35–38 | 4 |
 
-Total: roughly 400 lines of Lean. Everything else (about 2,400 `.lean` files and 350,000 lines in
+Total: roughly 450 lines of Lean. Everything else (about 2,400 `.lean` files and 350,000 lines in
 `Connes/`, `LeanMipstar/`, `third_party/` and `Support/`) is proof and needs only to be
 accepted by the kernel. The check files print `[propext, Classical.choice, Quot.sound]` as the
 axioms of every advertised theorem. In those four folders there is no `sorry`, no `axiom`
@@ -364,6 +366,30 @@ theorem correlated_power (G : Game X Y A B) {ρ δ : ℝ} {h : ℕ}
 Here `X Y A B : Type` with `Fintype`, and `A`, `B` nonempty (variables declared at `Correlated.lean:6–7`). A parallel-repetition bound for
 "comparison" games whose question pair has maximal correlation ≤ ρ < 1. Only even powers. Hypotheses
 are satisfiable (e.g. product distributions give ρ = 0 by `Correlation`'s definition).
+
+#### 2.8 `I3322.main`, `I3322.not_isClosed_q` (`Connes/I3322/Main.lean`)
+
+The Bell functional is `I3322.bell` (`Connes/I3322/Dilate.lean`), applied to a correlation with
+questions in `Fin 3` and answers in `Bool`. With `true` as the counted outcome and questions
+numbered from 1 it is
+
+  −A₂ − B₁ − 2B₂ + A₁B₁ + A₁B₂ + A₂B₁ + A₂B₂ − A₁B₃ + A₂B₃ − A₃B₁ + A₃B₂.
+
+A one-player probability is read off as a sum over the other player's answer at that player's
+first question. For the correlations of strategies the choice of question does not matter.
+`CheckI3322.lean` restates the functional with every term written out.
+
+The sets of correlations are `Tsirelson.q` (finite-dimensional tensor-product strategies, as in
+1.5) and `Tsirelson.qc` (commuting-operator strategies, as in 1.7), both in
+`LeanMipstar/NPA/Correlations.lean`. The attaining strategy is a `SpatialStrategy`
+(`Connes/I3322/Strategy.lean`): a unit vector in the completed tensor product of two Hilbert
+spaces, with POVMs acting on the two factors through `Spatial.tensorOp`
+(`LeanMipstar/Spatial/Tensor.lean`). Here both spaces are ℓ²(ℤ). That spatial strategies are
+commuting-operator strategies is proved (`SpatialStrategy.toCo`), so β bounds them as well.
+
+The number `I3322.β` is defined as a supremum over sequences of labels and weights, but the
+theorem identifies it with the three quantum values, so its definition need not be read. The bound
+`β ≤ 31/100` is not sharp; the numerical value is about 0.250875 (Pál and Vértesi).
 
 ### 3. Explicitness
 

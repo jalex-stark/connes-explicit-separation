@@ -1,12 +1,12 @@
 # Explicit small games separating commuting from finite-dimensional quantum correlations
 
-This repository contains Lean 4 proofs, checked by the Lean kernel against Mathlib, of explicit separations between the quantum-approximate correlations C_qa and the quantum-commuting correlations C_qc, witnessed by small two-player nonlocal games. The main result is a game with **three questions per player** whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most 1 − 2^−302; three questions per player is the least possible. (The exponent 302 is proved in Lean only; the prose proof in the paper gives 590 for the same game.) The repository also proves lower bounds on the size of any such game, and three results at constant gap: a game with finite-dimensional value below 1/2 whose four messages (two questions, two answers) total at most 566,382 bytes; a specific named game of the same kind, `scalePriceGame`, with messages totalling at most 832,202 bytes; and a second named game, `questions31Game`, with finite-dimensional value at most 0.495, 31-bit questions and answers shorter than 2^10393 bits. A draft [paper](paper/PAPER.md) explains the three-question construction. The proofs and most of the prose were produced by AI systems and have not been reviewed by a person; see [Provenance](#provenance).
+This repository contains Lean 4 proofs, checked by the Lean kernel against Mathlib, of explicit separations between the quantum-approximate correlations C_qa and the quantum-commuting correlations C_qc, witnessed by small two-player nonlocal games. The main result is a game with **three questions per player** whose commuting-operator value is 1 and whose value over all finite-dimensional tensor-product strategies is at most 1 − 2^−302; three questions per player is the least possible. (The exponent 302 is proved in Lean only; the prose proof in the paper gives 590 for the same game.) The repository also proves lower bounds on the size of any such game, and three results at constant gap: a game with finite-dimensional value below 1/2 whose four messages (two questions, two answers) total at most 566,382 bytes; a specific named game of the same kind, `scalePriceGame`, with messages totalling at most 832,202 bytes; and a second named game, `questions31Game`, with finite-dimensional value at most 0.495, 31-bit questions and answers shorter than 2^10393 bits. It also contains a formalization of a known result of a different kind: the maximal quantum value of the Bell inequality I₃₃₂₂ is attained only in infinite dimension. A draft [paper](paper/PAPER.md) explains the three-question construction. The proofs and most of the prose were produced by AI systems and have not been reviewed by a person; see [Provenance](#provenance).
 
 Notation: for a game G, `coValue` is the supremum of the winning probability over commuting-operator strategies (ω_qc) and `qValue` is the supremum over finite-dimensional tensor-product strategies (ω_q, which is also the maximum over C_qa). "Questions m × n" means m questions for Alice and n for Bob, and likewise for answers. The definitions are in [LeanMipstar/Game/Defs.lean](LeanMipstar/Game/Defs.lean) (216 lines).
 
 ## Results proved here
 
-Full theorem names are `MIPStar.Connes.<name>` for the games and `MIPStar.<name>` for names beginning `GapFormal.` or `LowerBd.`. Words such as `Fjord`, `Clip57`, `Double.First` and `Shard55` in these names are arbitrary codenames from the development and carry no meaning; [docs/GLOSSARY.md](docs/GLOSSARY.md) lists them. In particular `Phase3Gap.Fjord.paper` is the sharper Lean-only bound for the paper's game, not the bound the paper proves in prose.
+Full theorem names are `MIPStar.Connes.<name>` for the games and `MIPStar.<name>` for names beginning `GapFormal.`, `LowerBd.` or `I3322.`. Words such as `Fjord`, `Clip57`, `Double.First` and `Shard55` in these names are arbitrary codenames from the development and carry no meaning; [docs/GLOSSARY.md](docs/GLOSSARY.md) lists them. In particular `Phase3Gap.Fjord.paper` is the sharper Lean-only bound for the paper's game, not the bound the paper proves in prose.
 
 ### Explicit games
 
@@ -61,6 +61,18 @@ The 31-bit game and the 832 kB game are specific games defined in Lean, `GapForm
 | `GapFormal.scale_price`, `GapFormal.scale_price_bytes` | [Connes/GapFormal/ScalePrice.lean](Connes/GapFormal/ScalePrice.lean) | There exists a game with `coValue = 1`, `qValue < 0.499978`, at most 2^2060303 questions and 2^1268503 answers per player, so that the four messages of one play (two questions, two answers, each sent as a fixed-length string) total at most 6,657,612 bits, or 832,202 bytes when each message is rounded up to whole bytes. The witness is `scalePriceGame`. The theorem bounds message lengths only and says nothing about the question distribution (which [docs/GAMES.md](docs/GAMES.md) describes in prose). |
 | `GapFormal.correlated_power` | [Connes/GapFormal/Correlated.lean](Connes/GapFormal/Correlated.lean) | A parallel-repetition bound. Let G be a game whose predicate has the form "Alice's label equals Bob's label", each label computed from both questions and that player's answer, and whose two questions have maximal correlation at most ρ, where 0 ≤ ρ < 1. If `coValue = 1` and `qValue ≤ 1 − δ` with δ ≥ 0, then for h > 0 the 2h-fold parallel repetition has `coValue = 1` and `qValue ≤ exp(−2hδ / (3(1 + 2/(1 − ρ))))`. |
 
+### The Bell inequality I₃₃₂₂
+
+`I3322.main` ([Connes/I3322/Main.lean](Connes/I3322/Main.lean)) concerns the Bell inequality I₃₃₂₂, with three questions and two answers per player. It is separate from the games above: here the finite-dimensional and commuting values are equal. Its maximal quantum value β satisfies:
+
+* 1/4 < β ≤ 0.31;
+* β is the supremum over finite-dimensional tensor-product strategies, and none of them reaches it;
+* β is the maximum over commuting-operator strategies, and a strategy on ℓ²(ℤ) ⊗ ℓ²(ℤ) attains it.
+
+`I3322.not_isClosed_q` deduces that the set of finite-dimensional correlations with three questions and two answers per player is not closed.
+
+**This is not a new result.** It was proved in several independent works from August and September 2026, of which Connor's carries the earliest date (see [prior work](#what-is-new-and-prior-work)). A three-page [proof](paper/i3322/i3322.pdf) ([source](paper/i3322/i3322.tex)), which is mostly Connor's argument with two steps replaced by more elementary ones, accompanies the formalization.
+
 ### What "explicit" and "value 1" mean here
 
 A game is called *explicit* in this repository only when the theorem is about a named, computable Lean term (a finite list of weights and of winning answer tuples) that can be evaluated and printed. Games D and C and the seven further games are explicit in this sense. `questions31Game` and `scalePriceGame` are specific named games, but not explicit in this sense: they are `noncomputable` definitions in which a few components are selected by classical choice from finite, explicitly described sets (see [docs/GAMES.md](docs/GAMES.md)), no executable referee is provided, and the games are far too large to print. The 566,382-byte result is weaker still in this respect: it states only that such a game exists.
@@ -77,6 +89,7 @@ Priority statements are the author's assessment; corrections are welcome. The pa
 * **Small answers: no priority claimed.** The first synchronous game with 3 answers, a perfect qc strategy and no perfect qa strategy that we are aware of is due to Harris [arXiv:2109.04859, Remark 4.9; QIC 22 (2022)]; Harris [arXiv:2305.18116, pp. 20–21] turns it into a non-explicit graph H with χ_qc(H) = 3 < χ_qa(H). A 3 × 2-answer game with ω_qc = 1 and ω_qa < 1 (strict, no quantified gap) follows from this by a short reduction, sketched in the paper; the sketch is not machine-checked and not independently reviewed. Two answers on both sides cannot give a perfect separation (Cleve–Høyer–Toner–Watrous for finite dimensions; attributed to Yu–Zhi for commuting operators by Gao–Yu–Zhi, arXiv:2612.09484). What game C adds is an explicit table of moderate size with a quantified gap and a machine-checked proof.
 * **Lower bounds.** Zambrini Cruzeiro–Cabello [arXiv:2611.36617, Thm 1] prove that every quantum correlation in the scenario they denote (3,m,3,n), for arbitrary finite m and n, admits a deterministic assignment on its support, so that a game in that scenario with a perfect quantum strategy has a perfect classical one; this excludes three questions with three answers. They extend it to commuting operators (App. D) and to one measurement with unboundedly many outcomes (App. C). `LowerBd.three_needs_four` is a Lean formalization of essentially their result; the proof here adds an explicit loss bound (`LowerBd.ternary_gap`). No priority is claimed for it, and we have not made a systematic literature search for the other rows.
 * **Constant gap.** Ji–Natarajan–Vidick–Wright–Yuen, MIP\* = RE, arXiv:2001.04383 v4, §12.3, Thm 12.10, give a game with commuting value 1 and finite-dimensional value ≤ 1/2 (non-explicit sizes; no explicit value-1 strategy). Natarajan–Zhang, Quantum free games, arXiv:2302.04322, Thm 54, compress question length to a universal constant Q₀, not specified; that this yields a constant-question-length separation is our inference, not stated there. We know of no earlier concrete bounds of the kind in `questions31`, `scale_price` and `half_gap_bytes`.
+* **I₃₃₂₂: no priority claimed.** Pál and Vértesi (arXiv:1006.3032) found the strategies and conjectured that no finite dimension suffices. Connor (*Maximal I₃₃₂₂ Violation Requires Infinite Local Dimension*, preprint dated 1 August 2026) and Coladangelo (arXiv:2609.06038) each prove both attainment in infinite dimension and non-attainment in finite dimension. Pauwels (arXiv:2608.29734) proves non-attainment, with the core formalized in Lean. Douglas (arXiv:2609.05555; first announced in early August 2026), Krohn-Grimberghe (arXiv:2609.29693) and Mghirbi (Zenodo 22688831) also each prove both halves. The proof formalized here is mostly Connor's, with a path expansion after Pauwels and a localisation estimate from Coladangelo. We have not searched for other formalizations of the full statement.
 * **What earlier work has and this does not.** A constant gap for an explicit game together with the complexity-theoretic theorem (Ji et al.); the exact classical value and the rigid binary-linear-system form (Gao–Yu–Zhi); the synchronous two-answer case (Gao–Yu–Zhi, arXiv:2612.09484, also formalized in Lean). The gaps of our explicit games are tiny. The group behind the games is a variant of those of Alekseev–Liu–Thom (arXiv:2609.37761), Gao–Yu–Zhi and Wang–Zhi (arXiv:2610.01536), and part of the Lean development is a port of Gao–Yu–Zhi's code ([third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md)).
 
 ## How to verify
@@ -86,16 +99,16 @@ Install `elan`; the toolchain (Lean v4.28.0) and Mathlib revision are pinned. Th
 ```sh
 lake exe cache get
 lake build
-lake env lean -j1 -s 65536 Check.lean   # likewise the other seven Check*.lean files
+lake env lean -j1 -s 65536 Check.lean   # likewise the other eight Check*.lean files
 ```
 
 The check files print the advertised statements and the axioms each depends on, which are `propext`, `Classical.choice` and `Quot.sound` only (what each file covers is listed in [docs/BUILD.md](docs/BUILD.md)). A full build takes about an hour and a quarter at eight threads; allow 32 GB of memory. Each group of results can be built separately, in between 1 and 64 minutes: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
 
-The default build has 2,430 modules (2,296 in `Connes`, 101 in the third-party port, 15 in `Support`, 18 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
+The default build has 2,441 modules (2,307 in `Connes`, 101 in the third-party port, 15 in `Support`, 18 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
 
 ## What to trust
 
-[docs/TRUST.md](docs/TRUST.md) lists the roughly 400 lines of Lean that a reader must check to know what the theorems say, explains each statement, and records caveats (choices made by `Classical.choice` inside the constant-gap games, heavy use of `decide +kernel`, raised resource limits) and open audit points.
+[docs/TRUST.md](docs/TRUST.md) lists the roughly 450 lines of Lean that a reader must check to know what the theorems say, explains each statement, and records caveats (choices made by `Classical.choice` inside the constant-gap games, heavy use of `decide +kernel`, raised resource limits) and open audit points.
 
 ## Provenance
 
@@ -105,7 +118,7 @@ The Lean proofs and most of the prose in this repository were produced by AI sys
 
 | Path | Contents |
 |---|---|
-| [paper](paper) | The draft paper: [Markdown source](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). |
+| [paper](paper) | The draft paper: [Markdown source](paper/PAPER.md) and generated [LaTeX](paper/paper.tex). Also the note on [I₃₃₂₂](paper/i3322/i3322.pdf). |
 | [Connes](Connes) | The proofs. |
 | [LeanMipstar](LeanMipstar) | Definitions of games, strategies and values, and supporting lemmas. |
 | [third_party/gao-yu-zhi](third_party/gao-yu-zhi/README.md) | 89 Lean modules ported from the formalization that accompanies Gao–Yu–Zhi, arXiv:2610.10248 (the repository named in that paper, at the commit the paper cites), and an 11-module matrix library derived from it. They are included so that the proofs here can be rebuilt and compared with their source. The authors have released their code under the MIT License. Details are in the README there. |

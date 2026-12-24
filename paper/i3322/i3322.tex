@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\newcommand{\ip}[1]{\langle #1\rangle}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\title{A short account of why $I_{3322}$ needs infinite dimension}
+\author{Jalex Stark}\date{23 December 2026}
+\begin{document}\maketitle
+\noindent \textbf{Status.} This note was written by an AI system and has not been refereed by a person. The theorem is machine-checked in Lean 4
+(\texttt{Connes/I3322/Main.lean}). The formal proof follows the same five steps with some different details: it uses tent functions in place of step functions in Step 1, a block
+dilation to pass to $\pm1$ observables, and a rational chain with 29 sites in Step 4.
+In Step 3 it takes limits of near-maximisers instead of eigenvectors. In Step 5 it uses the bound $\beta\le0.31$ and one explicit perturbation in place of derivatives, and it concludes that all labels are
+equal, so that the value is at most $\frac14$.
+
+\medskip
+\noindent\textbf{Credit.} The result is not new, and most of this proof is Connor's (\emph{Maximal $I_{3322}$ Violation Requires Infinite Local Dimension},
+preprint dated 1 August 2026, ResearchGate publication 411054732), who proves both halves. The Cauchy--Schwarz reduction to a symmetrised table in Step 1, the use of the monotone coupling for every table, the resulting monotone chains, the
+endpoint perturbation in Step 5(a) and the propagation from the constant tail in Step 5(b),(c) are all there, as are the bound $\beta<\frac13$ and a row-sum estimate like (5). Connor maximises a functional over probability measures on $[-1,1]$ (by Sion's
+theorem and a Hellinger duality) and decomposes a maximiser into orbits. Here that part is replaced by a path expansion of finite tables (Step 2), which follows Pauwels
+(arXiv:2608.29734), and a limit of finite chains (Step 3), which, with its localisation estimate, follows Coladangelo (arXiv:2609.06038). The labels in Step 4 are Coladangelo's, and Connor's earlier witness has the same shape.
+Pauwels proved finite-dimensional non-attainment; Coladangelo proved both halves. Douglas (arXiv:2609.05555),
+Krohn-Grimberghe (arXiv:2609.29693) and Mghirbi (Zenodo 22688831) also each give proofs of both halves. Henriksson (Zenodo 24404805) and Pauwels also have the symmetrised table.
+The $\ell^2(\Z)$ strategy goes back to P\'al and V\'ertesi (arXiv:1006.3032).
+
+\paragraph{Notation.} With $A_x,B_y$ the effects of the counted outcome,
+\[I_{3322}=-A_2-B_1-2B_2+A_1B_1+A_1B_2+A_2B_1+A_2B_2-A_1B_3+A_2B_3-A_3B_1+A_3B_2\]
+(expectation understood), and $a_x=2A_x-1$, $b_y=2B_y-1$.
+$s(c)=\sqrt{1-c^2}$, $d(a,b)=ab+\frac{a-b}2-1$. A \emph{chain} is a sequence of labels
+$c_i\in[-1,1]$ with weights $\lambda\in\ell^2$, $\lambda\ge0$, $\lambda\neq0$, and value
+\[ P(c,\lambda)=\Big(\sum_i d(c_{i-1},c_i)\lambda_i^2+\sum_i s(c_i)\lambda_i\lambda_{i+1}\Big)\Big/\sum_i\lambda_i^2 .\]
+Finite chains are padded by labels $1$ on the left, $-1$ on the right and weights $0$. The padding includes at least one site of weight $0$ at each end. Let $\beta$ be the supremum of $P$ over finite
+chains; by truncation it is also the supremum over all $\ell^2$ chains. For closed $X\ni\pm1$ let $\beta_X\le\beta$ be the supremum
+over finite chains with \emph{non-increasing} labels in $X$.
+
+Every chain is a strategy (P\'al--V\'ertesi). With $|\psi\rangle=\sum\lambda_i|ii\rangle$, let $Z_A,Z_B$ be diagonal with entries
+$(c_{i-1},c_i)$ for odd $i$ and $(-c_i,-c_{i-1})$ for even $i$. Let $X_A$ exchange $i,i+1$ with weight $s(c_i)$ for even $i$, and $X_B$ for odd $i$.
+Let $W_A,W_B$ be the plain exchanges on the odd and even pairs. At an unpaired site $X=0$ and $W=1$. The observables are $Z\mp X$ and $W$. By (1) below the value is $P(c,\lambda)$.
+
+\begin{theorem} $\beta$ is the supremum of $I_{3322}$ over finite-dimensional, spatial and commuting-operator strategies.
+It is attained on $\ell^2(\Z)\otimes\ell^2(\Z)$, and not in finite dimension.\end{theorem}
+
+\paragraph{Step 1: strategies to tables.} Take a vector state (purify, or use GNS) and projective measurements (dilate; in the commuting case write a contraction as $\frac12\int_{-1}^1\mathrm{sgn}(a-t)\,dt$ with $\mathrm{sgn}(0)=1$ and use linearity) with $\pm1$ observables $a_x,b_y$. Put $Z_A=\frac{a_1+a_2}2$,
+$X_A=\frac{a_2-a_1}2$, $W_A=a_3$, and likewise for $B$. Then $Z^2+X^2=1$, $ZX=-XZ$, and
+\begin{equation} I_{3322}=Z_AZ_B+\tfrac12(Z_A-Z_B)-1+\tfrac12(X_AW_B+W_AX_B).\end{equation}
+Suppose $Z_A,Z_B$ have finite spectrum, with spectral projections $E_c,F_c$. Let $\theta_{ab}=\ip{E_aF_b}$, with
+marginals $p_c=\ip{E_c}$, $q_c=\ip{F_c}$. Since $X_AE_c=E_{-c}X_A$ and $X_A^2E_c=s(c)^2E_c$, Cauchy--Schwarz gives
+$\ip{X_AW_B}=\sum_c\ip{W_BE_{-c}\psi,X_AE_c\psi}\le\sum_c s(c)\sqrt{p_cp_{-c}}$, and similarly for $W_AX_B$. Replace $\theta_{ab}$ by
+$\frac12(\theta_{ab}+\theta_{-b,-a})$. This keeps $\sum d\,\theta$, because $d(-b,-a)=d(a,b)$, and its marginals are
+$R_c=\frac12(p_c+q_{-c})$ (row) and $C_c=\frac12(p_{-c}+q_c)$ (column). As $\sqrt{(x+y)(z+w)}\ge\sqrt{xz}+\sqrt{yw}$,
+\begin{equation} \ip{I_{3322}}\le\Phi(\theta):=\sum_{a,b}d(a,b)\theta_{ab}+\sum_cs(c)\sqrt{R_cC_c}.\end{equation}
+In finite dimension the spectra are finite. In general, $|Z_A|$ commutes with $a_1,a_2$. Replace $Z_A$ by $\mathrm{sgn}(Z_A)f(|Z_A|)$, with
+$f$ a step function uniformly close to the identity, $f(0)=0$, $f(1)=1$, and replace $X_A$ by $\mathrm{sgn}(X_A)\sqrt{1-f(|Z_A|)^2}$. This moves the operators by an arbitrarily small norm and
+gives finite spectrum. So it is enough to bound $\Phi$.
+
+\paragraph{Step 2: tables to monotone chains.} \emph{Claim: if $\theta$ is a probability table on a finite $Y\subset[-1,1]$, then
+$\Phi(\theta)\le\max(\frac14,\beta_{Y\cup\{\pm1\}})$.} Mixing $\theta$ with the uniform table on $Y\times Y$ and using continuity, we may assume all marginals are positive.
+For fixed marginals, $\Phi$ depends on $\theta$ only through $\sum ab\,\theta_{ab}$, which is largest for the monotone coupling. So assume
+\begin{equation}\theta_{ab},\theta_{a'b'}>0,\ a<a'\ \Rightarrow\ b\le b'.\end{equation}
+For $\gamma\in Y^{N+1}$ set
+\[(\lambda_i^\gamma)^2=\theta_{\gamma_{i-1}\gamma_i}\prod_{j<i}\frac{\theta_{\gamma_{j-1}\gamma_j}}{C_{\gamma_j}}\prod_{j>i}\frac{\theta_{\gamma_{j-1}\gamma_j}}{R_{\gamma_{j-1}}} .\]
+Summing out the ends one at a time gives $\sum_{\gamma:(\gamma_{i-1},\gamma_i)=(a,b)}(\lambda_i^\gamma)^2=\theta_{ab}$. Since
+$\lambda^\gamma_{i+1}/\lambda^\gamma_i=\sqrt{R_{\gamma_i}/C_{\gamma_i}}$, it also gives $\sum_{\gamma:\gamma_i=c}\lambda_i^\gamma\lambda_{i+1}^\gamma=\sqrt{R_cC_c}$.
+So the weighted average of $P(\gamma,\lambda^\gamma)$ is $\sum d\,\theta+\frac{N-1}N\sum s\sqrt{RC}\to\Phi(\theta)$, and some chain does at least as well as the average.
+
+Each $\gamma$ that occurs is monotone: if $\gamma_{i-1}<\gamma_i=\dots=\gamma_j$, apply (3) to $(\gamma_{i-1},\gamma_i)$ and $(\gamma_j,\gamma_{j+1})$ to get $\gamma_i\le\gamma_{j+1}$.
+The decreasing case is the same. Finally,
+\begin{equation} d(u,v)=-\tfrac12s(u)^2-\tfrac12s(v)^2+\tfrac{u-v}2-\tfrac{(u-v)^2}2,\qquad \tfrac{s-s^2}2\le\tfrac18,\end{equation}
+together with $\lambda_i\lambda_{i+1}\le\frac12(\lambda_i^2+\lambda_{i+1}^2)$, give for every chain
+\begin{equation} \big(P(c,\lambda)-\tfrac14\big)\|\lambda\|^2\le\tfrac12\sum_i(c_{i-1}-c_i)\lambda_i^2 .\end{equation}
+So non-decreasing chains have value at most $\frac14$ (before padding, which does not change the value). Non-increasing ones stay non-increasing after padding. This proves the claim.
+
+\paragraph{Step 3: compactness.} \emph{Claim: if $\beta_X>\frac14$, then $\beta_X=P(c,\lambda)$ for a non-increasing $\ell^2$ chain indexed by $\Z$ with labels in $X$.}
+Take non-increasing finite chains with values $q_k\to\beta_X$, where $\lambda^{(k)}\ge0$ is a unit top eigenvector of the (padded) tridiagonal matrix
+with diagonal $d(c_{i-1},c_i)$ and off-diagonal $\frac12s(c_i)$. The labels fall by $2$ in total, so (5) gives $\|\lambda^{(k)}\|_\infty^2\ge q_k-\frac14$.
+Shift the largest entry to index $0$ and take a coordinatewise limit. The limit has $\lambda_0>0$, $\|\lambda\|\le1$, labels in $X$, and satisfies
+\begin{equation}\beta_X\lambda_i=\tfrac12s(c_{i-1})\lambda_{i-1}+d(c_{i-1},c_i)\lambda_i+\tfrac12s(c_i)\lambda_{i+1}.\end{equation}
+Multiply by $\lambda_i$ and sum.
+
+\paragraph{Step 4: $\beta>\frac14$.} Let $t=\frac{\sqrt3}2$ and take labels $\dots,t,t,\frac23,0,-\frac23,-t,-t,\dots$, with $\lambda=1$ on the transition, falling linearly to $0$
+over $L$ sites on each side. By (4), $\sum_i\lambda_i^2(\text{row sum}_i-\frac14)$ equals
+$t-\frac12\sum(\Delta c)^2-\sum(s(c)-\frac12)^2=t-\big(\frac{59}{36}-\frac{2t}{3}\cdot2\big)-\big(\frac{67}{36}-\frac{2\sqrt5}3\big)>0.011$, where the last sum is over the labels $\frac23,0,-\frac23$; the tails contribute $0$.
+The cutoff costs $\sum\frac12s(c_i)(\lambda_i-\lambda_{i+1})^2=O(1/L)$.
+
+\medskip\noindent\textbf{Attainment.} Steps 1, 2 and 4 with $X=[-1,1]$ (whose chain is non-increasing, so $\beta_{[-1,1]}>\frac14$) give $\sup I_{3322}\le\beta_{[-1,1]}\le\beta\le\sup I_{3322}$. Step 3 then gives an $\ell^2$ chain of value $\beta$, which is a strategy on
+$\ell^2(\Z)\otimes\ell^2(\Z)$.
+
+\paragraph{Step 5: no finite-dimensional strategy attains $\beta$.} Let $(c,\lambda)$ be any $\ell^2$ chain with $P=\beta$. Then $\lambda$ is a top eigenvector, so (6) holds with $\beta$.
+
+\emph{(a) All $\lambda_i>0$ and all $|c_i|<1$.} If $\lambda_i,\lambda_{i+1}>0$ and $c_i=\pm1$, moving $c_i$ inward by $\delta$ gains order $\sqrt\delta$ and costs $O(\delta)$, a contradiction.
+Otherwise some run of positive entries ends, say on the right at $\lambda_i=x>0=\lambda_{i+1}$; by (6) at $i+1$, $c_i=\sigma=\pm1$. The matrix splits there, so we may drop everything to the right.
+Set $c_i=\sigma(1-\delta)$, $c_{i+1}=\sigma$, $\lambda_{i+1}=\varepsilon$. Up to $o(\delta)$ the numerator minus $\beta\|\lambda\|^2$ changes by
+$\sqrt{2\delta}\,x\varepsilon-\beta\varepsilon^2-K\delta x^2$ with $K=\sigma(c_{i-1}-\frac12)\le\frac32$. The best $\varepsilon$ gives $\delta x^2(\frac1{2\beta}-K)$, which is positive if $\beta<\frac13$, a contradiction.
+Left ends follow by the symmetry $c_i\mapsto-c_{-i}$, $\lambda_i\mapsto\lambda_{1-i}$.
+
+\emph{$\beta<\frac13$:} $\beta\le\max_{u,v}\,[d(u,v)+\frac12s(u)+\frac12s(v)]$. By (4) this is at most $\frac14$ if $u\le v$. If $u>v$, by symmetry take $u+v\ge0$, so $u\ge0$. Maximising over $v$ leaves
+$f(u)-1$, where $f(u)=\sqrt{(u-\frac12)^2+\frac14}+\frac12(u+s(u))$. On $[0,\frac14]$, $f\le.708+.610$. On $[\frac14,.53]$, $f\le.560+.690$.
+On $[.53,1]$, $\sqrt y\le\frac{y}{1.3}+.325$ and $s\le\frac{1-u^2}{.8}+.2$ give a convex quadratic bound that is below $\frac43$ at both ends.
+
+\emph{(b) Propagation.} Let $\kappa_i=\lambda_{i+1}/\lambda_i$. Equation (6) and $\partial P/\partial c_i=0$ read
+\[\beta=d(c_{i-1},c_i)+\frac{s(c_{i-1})}{2\kappa_{i-1}}+\frac{s(c_i)}2\kappa_i,\qquad
+0=c_{i-1}-\tfrac12+(c_{i+1}+\tfrac12)\kappa_i^2-\frac{c_i}{s(c_i)}\kappa_i .\]
+So $(c_{i-1},c_i,\kappa_{i-1})$ determines $\kappa_i$ and then $c_{i+1}$.
+
+\emph{(c) Conclusion.} Suppose a finite-dimensional strategy attains $\beta$. Its table lives on a finite $Y$, so Steps 2 and 4 give $\beta=\beta_X$ with $X=Y\cup\{\pm1\}$, and Step 3 gives a
+maximiser with non-increasing labels in the finite set $X$. Its labels are constant far to the left. There (6) has constant coefficients, and $\lambda\in\ell^2$, $\lambda>0$ force $\kappa_i=\kappa>1$ constant. By (b) this continues for all $i$,
+so $\lambda_i$ grows to the right, contradicting $\lambda\in\ell^2$. \qed
+\end{document}

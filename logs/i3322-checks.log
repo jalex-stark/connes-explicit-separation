@@ -1,0 +1,268 @@
+Build of Connes.I3322.Main (its 11 modules rebuilt, the rest cached), then CheckI3322.lean. date 2026-12-23
+
+=== lake build Connes.I3322.Main
+⚠ [8027/8049] Replayed LeanMipstar.Game.Basic
+warning: LeanMipstar/Game/Basic.lean:46:0: automatically included section variable(s) unused in theorem `MIPStar.Game.detCorr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:58:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:68:0: automatically included section variable(s) unused in theorem `MIPStar.CoStrategy.corr_isProb`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:115:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_reindex`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:132:0: automatically included section variable(s) unused in theorem `MIPStar.Game.total_nonneg`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:138:0: automatically included section variable(s) unused in theorem `MIPStar.Game.sum_μ`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:148:0: automatically included section variable(s) unused in theorem `MIPStar.Game.winSum_mem`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:299:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_ofDet`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/Game/Basic.lean:358:0: automatically included section variable(s) unused in theorem `MIPStar.QStrategy.corr_toCo`:
+  [Fintype X]
+  [Fintype Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype X] [Fintype Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8034/8049] Replayed LeanMipstar.NPA.Sound
+warning: LeanMipstar/NPA/Sound.lean:53:18: This simp argument is unused:
+  Alg.star_zero
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵A̵l̵g̵.̵s̵t̵a̵r̵_̵z̵e̵r̵o̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanMipstar/NPA/Sound.lean:81:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: LeanMipstar/NPA/Sound.lean:90:16: This simp argument is unused:
+  inner_add_right
+
+Hint: Omit it from the simp argument list.
+  simp [expect,̵ ̵i̵n̵n̵e̵r̵_̵a̵d̵d̵_̵r̵i̵g̵h̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: LeanMipstar/NPA/Sound.lean:94:16: This simp argument is unused:
+  inner_sub_right
+
+Hint: Omit it from the simp argument list.
+  simp [expect,̵ ̵i̵n̵n̵e̵r̵_̵s̵u̵b̵_̵r̵i̵g̵h̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8035/8049] Replayed LeanMipstar.NPA.Archimedean
+warning: LeanMipstar/NPA/Archimedean.lean:171:6: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [star_mul, mul_sub, sub_mul, smul_sub, mul_smul_comm, smul_mul_assoc, mul_one,
+        o̵n̵e̵_̵m̵u̵l̵,̵ ̵smul_smul, Complex.ofReal_mul, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8036/8049] Replayed LeanMipstar.NPA.Separation
+warning: LeanMipstar/NPA/Separation.lean:20:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.star_of_mem_sos`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/NPA/Separation.lean:33:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.real_smul_eq`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: LeanMipstar/NPA/Separation.lean:52:0: automatically included section variable(s) unused in theorem `MIPStar.NPA.sa_skew_decomp`:
+  [Fintype A]
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8037/8049] Replayed LeanMipstar.NPA.GNS
+warning: LeanMipstar/NPA/GNS.lean:267:22: This simp argument is unused:
+  strategy_corr
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵s̵t̵r̵a̵t̵e̵g̵y̵_̵c̵o̵r̵r̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8039/8049] Built Connes.I3322.Chain (14s)
+✔ [8040/8049] Built Connes.I3322.Compact (7.1s)
+✔ [8041/8049] Built Connes.I3322.Reflect (15s)
+✔ [8042/8049] Built Connes.I3322.Rigid (10s)
+✔ [8043/8049] Built Connes.I3322.Table (7.6s)
+✔ [8044/8049] Built Connes.I3322.Upper (23s)
+✔ [8045/8049] Built Connes.I3322.Value (18s)
+✔ [8046/8049] Built Connes.I3322.Parts (6.9s)
+✔ [8047/8049] Built Connes.I3322.Dilate (13s)
+✔ [8048/8049] Built Connes.I3322.Strategy (8.5s)
+✔ [8049/8049] Built Connes.I3322.Main (9.6s)
+Build completed successfully (8049 jobs).
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+=== exit 0
+=== lake env lean -j1 -s 65536 CheckI3322.lean
+MIPStar.I3322.main : 1 / 4 < MIPStar.I3322.β ∧
+  MIPStar.I3322.β ≤ 31 / 100 ∧
+    IsLUB (MIPStar.I3322.bell '' MIPStar.Tsirelson.q (Fin 3) (Fin 3) Bool Bool) MIPStar.I3322.β ∧
+      (∀ p ∈ MIPStar.Tsirelson.q (Fin 3) (Fin 3) Bool Bool, MIPStar.I3322.bell p < MIPStar.I3322.β) ∧
+        IsGreatest (MIPStar.I3322.bell '' MIPStar.Tsirelson.qc (Fin 3) (Fin 3) Bool Bool) MIPStar.I3322.β ∧
+          ∃ S, MIPStar.I3322.bell S.corr = MIPStar.I3322.β
+MIPStar.I3322.not_isClosed_q : ¬IsClosed (MIPStar.Tsirelson.q (Fin 3) (Fin 3) Bool Bool)
+def MIPStar.I3322.bell : MIPStar.Corr (Fin 3) (Fin 3) Bool Bool → ℝ :=
+fun p =>
+  -∑ b, p 1 0 Bool.true b - ∑ a, p 0 0 a Bool.true - 2 * ∑ a, p 0 1 a Bool.true + p 0 0 Bool.true Bool.true +
+                p 0 1 Bool.true Bool.true +
+              p 1 0 Bool.true Bool.true +
+            p 1 1 Bool.true Bool.true -
+          p 0 2 Bool.true Bool.true +
+        p 1 2 Bool.true Bool.true -
+      p 2 0 Bool.true Bool.true +
+    p 2 1 Bool.true Bool.true
+structure MIPStar.I3322.SpatialStrategy (X Y A B : Type) [Fintype A] [Fintype B] (HA HB : Type) [NormedAddCommGroup HA]
+  [InnerProductSpace ℂ HA] [CompleteSpace HA] [NormedAddCommGroup HB] [InnerProductSpace ℂ HB] [CompleteSpace HB] : Type
+number of parameters: 14
+fields:
+  MIPStar.I3322.SpatialStrategy.ψ : UniformSpace.Completion (TensorProduct ℂ HA HB)
+  MIPStar.I3322.SpatialStrategy.norm_ψ : ‖self.ψ‖ = 1
+  MIPStar.I3322.SpatialStrategy.alice : X → A → HA →L[ℂ] HA
+  MIPStar.I3322.SpatialStrategy.bob : Y → B → HB →L[ℂ] HB
+  MIPStar.I3322.SpatialStrategy.alice_pos : ∀ (x : X) (a : A), (self.alice x a).IsPositive
+  MIPStar.I3322.SpatialStrategy.bob_pos : ∀ (y : Y) (b : B), (self.bob y b).IsPositive
+  MIPStar.I3322.SpatialStrategy.alice_sum : ∀ (x : X), ∑ a, self.alice x a = 1
+  MIPStar.I3322.SpatialStrategy.bob_sum : ∀ (y : Y), ∑ b, self.bob y b = 1
+constructor:
+  MIPStar.I3322.SpatialStrategy.mk {X Y A B : Type} [Fintype A] [Fintype B] {HA HB : Type} [NormedAddCommGroup HA]
+    [InnerProductSpace ℂ HA] [CompleteSpace HA] [NormedAddCommGroup HB] [InnerProductSpace ℂ HB] [CompleteSpace HB]
+    (ψ : UniformSpace.Completion (TensorProduct ℂ HA HB)) (norm_ψ : ‖ψ‖ = 1) (alice : X → A → HA →L[ℂ] HA)
+    (bob : Y → B → HB →L[ℂ] HB) (alice_pos : ∀ (x : X) (a : A), (alice x a).IsPositive)
+    (bob_pos : ∀ (y : Y) (b : B), (bob y b).IsPositive) (alice_sum : ∀ (x : X), ∑ a, alice x a = 1)
+    (bob_sum : ∀ (y : Y), ∑ b, bob y b = 1) : MIPStar.I3322.SpatialStrategy X Y A B HA HB
+def MIPStar.I3322.SpatialStrategy.corr : {X Y A B : Type} →
+  [inst : Fintype A] →
+    [inst_1 : Fintype B] →
+      {HA HB : Type} →
+        [inst_2 : NormedAddCommGroup HA] →
+          [inst_3 : InnerProductSpace ℂ HA] →
+            [inst_4 : CompleteSpace HA] →
+              [inst_5 : NormedAddCommGroup HB] →
+                [inst_6 : InnerProductSpace ℂ HB] →
+                  [inst_7 : CompleteSpace HB] → MIPStar.I3322.SpatialStrategy X Y A B HA HB → MIPStar.Corr X Y A B :=
+fun {X Y A B} [Fintype A] [Fintype B] {HA HB} [NormedAddCommGroup HA] [InnerProductSpace ℂ HA] [CompleteSpace HA]
+    [NormedAddCommGroup HB] [InnerProductSpace ℂ HB] [CompleteSpace HB] S x y a b =>
+  (Inner.inner ℂ S.ψ ((MIPStar.Spatial.tensorOp (S.alice x a) (S.bob y b)) S.ψ)).re
+def MIPStar.Tsirelson.q : (X Y A B : Type) → [Fintype A] → [Fintype B] → Set (MIPStar.Corr X Y A B) :=
+fun X Y A B [Fintype A] [Fintype B] => {p | ∃ ιA ιB x x_1 x_2 x_3 S, S.corr = p}
+def MIPStar.Tsirelson.qc : (X Y A B : Type) → [Fintype A] → [Fintype B] → Set (MIPStar.Corr X Y A B) :=
+fun X Y A B [Fintype A] [Fintype B] => {p | ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ S, S.corr = p}
+structure MIPStar.QStrategy.{u_5, u_6, u_7, u_8, u_9, u_10} (X : Type u_5) (Y : Type u_6) (A : Type u_7) (B : Type u_8)
+  [Fintype A] [Fintype B] (ιA : Type u_9) (ιB : Type u_10) [Fintype ιA] [DecidableEq ιA] [Fintype ιB] [DecidableEq ιB] :
+  Type (max (max (max (max (max u_10 u_5) u_6) u_7) u_8) u_9)
+number of parameters: 12
+fields:
+  MIPStar.QStrategy.ψ : ιA × ιB → ℂ
+  MIPStar.QStrategy.norm_ψ : Star.star self.ψ ⬝ᵥ self.ψ = 1
+  MIPStar.QStrategy.alice : X → MIPStar.POVM A ιA
+  MIPStar.QStrategy.bob : Y → MIPStar.POVM B ιB
+constructor:
+  MIPStar.QStrategy.mk.{u_5, u_6, u_7, u_8, u_9, u_10} {X : Type u_5} {Y : Type u_6} {A : Type u_7} {B : Type u_8}
+    [Fintype A] [Fintype B] {ιA : Type u_9} {ιB : Type u_10} [Fintype ιA] [DecidableEq ιA] [Fintype ιB] [DecidableEq ιB]
+    (ψ : ιA × ιB → ℂ) (norm_ψ : Star.star ψ ⬝ᵥ ψ = 1) (alice : X → MIPStar.POVM A ιA) (bob : Y → MIPStar.POVM B ιB) :
+    MIPStar.QStrategy X Y A B ιA ιB
+def MIPStar.QStrategy.corr.{u_1, u_2, u_3, u_4, u_5, u_6} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} →
+        [inst : Fintype A] →
+          [inst_1 : Fintype B] →
+            {ιA : Type u_5} →
+              {ιB : Type u_6} →
+                [inst_2 : Fintype ιA] →
+                  [inst_3 : DecidableEq ιA] →
+                    [inst_4 : Fintype ιB] →
+                      [inst_5 : DecidableEq ιB] → MIPStar.QStrategy X Y A B ιA ιB → MIPStar.Corr X Y A B :=
+fun {X} {Y} {A} {B} [Fintype A] [Fintype B] {ιA} {ιB} [Fintype ιA] [DecidableEq ιA] [Fintype ιB] [DecidableEq ιB] S x y
+    a b =>
+  (Star.star S.ψ ⬝ᵥ (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) ((S.alice x).E a) ((S.bob y).E b)).mulVec S.ψ).re
+structure MIPStar.CoStrategy.{u_5, u_6, u_7, u_8, u_9} (X : Type u_5) (Y : Type u_6) (A : Type u_7) (B : Type u_8)
+  [Fintype A] [Fintype B] (H : Type u_9) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] :
+  Type (max (max (max (max u_5 u_6) u_7) u_8) u_9)
+number of parameters: 10
+fields:
+  MIPStar.CoStrategy.ψ : H
+  MIPStar.CoStrategy.norm_ψ : ‖self.ψ‖ = 1
+  MIPStar.CoStrategy.alice : X → A → H →L[ℂ] H
+  MIPStar.CoStrategy.bob : Y → B → H →L[ℂ] H
+  MIPStar.CoStrategy.alice_pos : ∀ (x : X) (a : A), (self.alice x a).IsPositive
+  MIPStar.CoStrategy.bob_pos : ∀ (y : Y) (b : B), (self.bob y b).IsPositive
+  MIPStar.CoStrategy.alice_sum : ∀ (x : X), ∑ a, self.alice x a = 1
+  MIPStar.CoStrategy.bob_sum : ∀ (y : Y), ∑ b, self.bob y b = 1
+  MIPStar.CoStrategy.comm : ∀ (x : X) (y : Y) (a : A) (b : B),
+      self.alice x a * self.bob y b = self.bob y b * self.alice x a
+constructor:
+  MIPStar.CoStrategy.mk.{u_5, u_6, u_7, u_8, u_9} {X : Type u_5} {Y : Type u_6} {A : Type u_7} {B : Type u_8}
+    [Fintype A] [Fintype B] {H : Type u_9} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (ψ : H)
+    (norm_ψ : ‖ψ‖ = 1) (alice : X → A → H →L[ℂ] H) (bob : Y → B → H →L[ℂ] H)
+    (alice_pos : ∀ (x : X) (a : A), (alice x a).IsPositive) (bob_pos : ∀ (y : Y) (b : B), (bob y b).IsPositive)
+    (alice_sum : ∀ (x : X), ∑ a, alice x a = 1) (bob_sum : ∀ (y : Y), ∑ b, bob y b = 1)
+    (comm : ∀ (x : X) (y : Y) (a : A) (b : B), alice x a * bob y b = bob y b * alice x a) : MIPStar.CoStrategy X Y A B H
+def MIPStar.CoStrategy.corr.{u_1, u_2, u_3, u_4, u_5} : {X : Type u_1} →
+  {Y : Type u_2} →
+    {A : Type u_3} →
+      {B : Type u_4} →
+        [inst : Fintype A] →
+          [inst_1 : Fintype B] →
+            {H : Type u_5} →
+              [inst_2 : NormedAddCommGroup H] →
+                [inst_3 : InnerProductSpace ℂ H] →
+                  [inst_4 : CompleteSpace H] → MIPStar.CoStrategy X Y A B H → MIPStar.Corr X Y A B :=
+fun {X} {Y} {A} {B} [Fintype A] [Fintype B] {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] S x y a
+    b =>
+  (Inner.inner ℂ S.ψ ((S.alice x a) ((S.bob y b) S.ψ))).re
+'MIPStar.I3322.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.I3322.not_isClosed_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== exit 0
