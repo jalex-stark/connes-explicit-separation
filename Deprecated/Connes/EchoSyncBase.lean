@@ -1,4 +1,4 @@
-import Deprecated.Connes.EchoTwin
+import Connes.EchoTwin
 import Deprecated.Connes.Taper.LineCheckBase
 import Deprecated.Connes.Twine.ShortCheckBase
 

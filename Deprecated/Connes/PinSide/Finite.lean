@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinSide.FiniteItem
+import Connes.PinSide.FiniteItem
 import LeanMipstar.Game.Projective
 
 /-! Excess loss after restoring the ternary strategy, including arbitrary finite measurements. -/

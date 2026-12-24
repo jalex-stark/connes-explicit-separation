@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.Distance
+import Connes.PinScore.Distance
 import Deprecated.Connes.BinaryScore.Penalty
 import Deprecated.Connes.EventScore.Setup
 

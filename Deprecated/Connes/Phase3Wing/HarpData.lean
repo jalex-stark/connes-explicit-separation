@@ -1,5 +1,5 @@
 import Connes.Prism.Shift
-import Deprecated.Connes.Phase3Wing.HarpTable
+import Connes.Phase3Wing.HarpTable
 
 /-! The 98 ternary views, probe plan and exact and approximate certificates. -/
 namespace MIPStar.Connes.Phase3Wing.Harp

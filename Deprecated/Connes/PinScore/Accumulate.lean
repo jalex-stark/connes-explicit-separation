@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.Rows
+import Connes.PinScore.Rows
 import Deprecated.Connes.PinScore.Book
 import Deprecated.Connes.Twine.ShortData
 

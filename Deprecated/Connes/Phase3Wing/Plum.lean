@@ -1,7 +1,7 @@
 import Deprecated.Connes.Phase3Wing.PlumPerfect
 import Deprecated.Connes.Phase3Wing.PlumResolve
 import Deprecated.Connes.Phase3Wing.PlumSize
-import Deprecated.Connes.Phase3Wing.HarpReader
+import Connes.Phase3Wing.HarpReader
 import Connes.Phase3Wing.VeinAssemble
 import Connes.Phase3Wing.FiberReturn
 import Connes.Phase3Wing.Halves

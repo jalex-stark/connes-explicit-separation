@@ -1,4 +1,4 @@
-import Deprecated.Connes.Phase3Wing.NacreCheckBase
+import Connes.Phase3Wing.NacreCheck
 import Deprecated.Connes.Phase3Wing.CleanGuide
 import Deprecated.Connes.Twine.Pins
 

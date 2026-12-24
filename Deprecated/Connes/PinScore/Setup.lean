@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.SetupBase
+import Connes.PinScore.Setup
 import Deprecated.Connes.BinaryScore.Score
 import Deprecated.Connes.WireGame
 

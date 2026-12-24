@@ -1,4 +1,4 @@
-import Deprecated.Connes.BinaryScore.GeometryBase
+import Connes.BinaryScore.Geometry
 import Deprecated.Connes.BinaryScore.Interface
 
 /-! Declarations formerly in `Connes.BinaryScore.Geometry` that no main theorem uses. -/

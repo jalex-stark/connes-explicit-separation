@@ -1,4 +1,4 @@
-import Deprecated.Connes.BinaryScore.MassBase
+import Connes.BinaryScore.Mass
 import Deprecated.Connes.BinaryScore.Score
 
 /-! Declarations formerly in `Connes.BinaryScore.Mass` that no main theorem uses. -/

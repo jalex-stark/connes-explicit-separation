@@ -1,4 +1,4 @@
-import Deprecated.Connes.ThinRepeat.CommutingBase
+import Connes.ThinRepeat.Commuting
 import Deprecated.Connes.ThinRepeat.Quantum
 
 /-! Declarations formerly in `Connes.ThinRepeat.Commuting` that no main theorem uses. -/

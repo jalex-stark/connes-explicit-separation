@@ -1,6 +1,6 @@
 import Connes.Prism.Shift
 import Connes.Pack.Perfect
-import Deprecated.Connes.Phase3Wing.HarpTable
+import Connes.Phase3Wing.HarpTable
 
 /-! The paired layout uses a single key on both activation signs.
 At gates 18 and 52 use the adjusted middle comparison. -/

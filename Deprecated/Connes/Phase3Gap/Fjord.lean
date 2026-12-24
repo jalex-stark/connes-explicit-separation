@@ -11,13 +11,13 @@ import Connes.Phase3Gap.PilotFlat
 import Deprecated.Connes.Phase3Gap.PilotSilkSlim
 import Deprecated.Connes.Phase3Gap.PilotSilkBundle
 import Deprecated.Connes.Phase3Gap.PilotSail
-import Deprecated.Connes.Phase3Gap.FlintBinaryBase
+import Deprecated.Connes.Phase3Gap.FlintBinary
 import Connes.Phase3Gap.CruxZephyr
 import Connes.Phase3Gap.Corn
 import Deprecated.Connes.Phase3Gap.PilotSkiff
 import Deprecated.Connes.Phase3Gap.PilotDory
 import Deprecated.Connes.Phase3Gap.BinaryBase
-import Deprecated.Connes.Phase3Wing.HarpBase
+import Deprecated.Connes.Phase3Wing.Harp
 import Deprecated.Connes.Phase3Wing.LaceTaper
 import Deprecated.Connes.Phase3Wing.LaceTwine
 import Deprecated.Connes.Phase3Gap.DockThirtyTwoGame
@@ -296,12 +296,6 @@ theorem irisRoute : SingleRect.Result Phase3Wing.IrisRoute.game 13 15 355 :=
 
 theorem iris : Phase3Wing.Iris.Result Phase3Wing.Iris.smaller 342 :=
   Phase3Wing.Iris.point_of (r:=125) Point.no125
-
-theorem nacre : Phase3Wing.Harp.Result Phase3Wing.Nacre.game 97 60 260 943 342 :=
-  Phase3Wing.Nacre.point_of (r:=125) Point.no125
-
-theorem silicaBalanced : FlintBinary.Result Phase3Wing.Silica.balanced 108 109 349 :=
-  FlintBinary.balanced (r:=125) Point.no125
 
 theorem silicaNarrow : FlintBinary.Result Phase3Wing.Silica.thin 60 157 349 :=
   FlintBinary.narrow (r:=125) Point.no125

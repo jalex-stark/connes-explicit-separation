@@ -1,7 +1,7 @@
 import Deprecated.Connes.Phase3Wing.IrisPerfect
 import Deprecated.Connes.Phase3Wing.IrisResolve
 import Deprecated.Connes.Phase3Wing.IrisSize
-import Deprecated.Connes.Phase3Wing.HarpReader
+import Connes.Phase3Wing.HarpReader
 import Connes.Phase3Wing.VeinAssemble
 import Connes.Phase3Wing.FiberReturn
 import Connes.Phase3Wing.Halves

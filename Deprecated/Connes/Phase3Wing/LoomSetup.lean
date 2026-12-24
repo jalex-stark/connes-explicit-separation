@@ -1,6 +1,7 @@
+import Deprecated.Connes.PinSide.Final
 import Deprecated.Connes.Phase3Wing.LaceTaper
-import Deprecated.Connes.PinBalance.Final
-import Deprecated.Connes.PinScore.Validate
+import Connes.PinBalance.Final
+import Connes.PinScore.Validate
 import Deprecated.Connes.EchoSyncBase
 
 /-! Direct checks for the binary compiler on the 98-row scheme.

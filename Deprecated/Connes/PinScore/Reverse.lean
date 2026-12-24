@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.ReverseBase
+import Connes.PinScore.Reverse
 import Deprecated.Connes.PinScore.Board
 
 /-! Declarations formerly in `Connes.PinScore.Reverse` that no main theorem uses. -/

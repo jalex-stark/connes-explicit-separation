@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.ProjectionBase
+import Connes.PinScore.Projection
 import Deprecated.Connes.PinScore.Cross
 
 /-! Declarations formerly in `Connes.PinScore.Projection` that no main theorem uses. -/

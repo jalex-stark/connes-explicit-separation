@@ -66,8 +66,6 @@ open MIPStar.Connes
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.plumGrid
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.irisRoute
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.iris
-#print axioms MIPStar.Connes.Phase3Gap.Fjord.nacre
-#print axioms MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.hex
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.sept
@@ -222,8 +220,6 @@ set_option pp.fullNames true
 #check @MIPStar.Connes.Phase3Gap.Fjord.plumGrid
 #check @MIPStar.Connes.Phase3Gap.Fjord.irisRoute
 #check @MIPStar.Connes.Phase3Gap.Fjord.iris
-#check @MIPStar.Connes.Phase3Gap.Fjord.nacre
-#check @MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
 #check @MIPStar.Connes.Phase3Gap.Fjord.silicaNarrow
 #check @MIPStar.Connes.Phase3Gap.Fjord.hex
 #check @MIPStar.Connes.Phase3Gap.Fjord.sept
@@ -417,8 +413,6 @@ private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
 #eval verify "IrisRoute" "irisroute" Phase3Wing.IrisRoute.game
 #eval verify "Plum" "plum" Phase3Wing.Plum.smaller
 #eval verify "Iris" "iris" Phase3Wing.Iris.smaller
-#eval verify "Nacre" "nacre" Phase3Wing.Nacre.game
-#eval verify "SilicaBalanced" "silicabalanced" Phase3Wing.Silica.balanced
 #eval verify "SilicaThin" "silicathin" Phase3Wing.Silica.thin
 #eval verify "Harp" "harp" Phase3Wing.Harp.game
 #eval verify "Twine" "twine" Twine.Short.game

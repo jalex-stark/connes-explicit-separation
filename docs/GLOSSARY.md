@@ -21,10 +21,10 @@ Paths are relative to the repo root. Names in Lean have the prefix `MIPStar.Conn
 | `Phase3Wing.Plum.Result g b` | Deprecated/Connes/Phase3Wing/Plum.lean | fixed 49 × 60 questions, 4 × 2 answers, 183 unit weights, 942 wins, b |
 | `Phase3Wing.Iris.Result g b` | Deprecated/Connes/Phase3Wing/Iris.lean | fixed 49 × 60 questions, 4 × 2 answers, 184 unit weights, 948 wins, b |
 | `Phase3Wing.Lace.Result g x n w p` | Deprecated/Connes/Phase3Wing/LaceBound.lean | x × 61 questions, 3 × 2 answers, n unit weights, w wins, b = p |
-| `Phase3Wing.Harp.Result g x y n w p` | Deprecated/Connes/Phase3Wing/HarpBase.lean | x × y questions, 3 × 2 answers, n unit weights, w wins, b = p |
+| `Phase3Wing.Harp.Result g x y n w p` | Connes/Phase3Wing/Harp.lean | x × y questions, 3 × 2 answers, n unit weights, w wins, b = p |
 | `Binary.Result g x y b` | Deprecated/Connes/Phase3Gap/BinaryBase.lean | x × y questions, 2 × 2 answers; NOT perfect: coValue = 3097/3262, qValue ≤ coValue − 2^−b |
-| `FlintBinary.Result g x y b` | Deprecated/Connes/Phase3Gap/FlintBinaryBase.lean | as Binary.Result but coValue = 3059/3222 |
-| `Phase3Wing.Loom.Result` / `Phase3Wing.Silica.Result` | Deprecated/Connes/Phase3Wing/Loom.lean, Silica.lean | sharper-coefficient originals of the two binary types (gap 2367·2^−b/163100 and 13·2^−b/895) |
+| `FlintBinary.Result g x y b` | Connes/Phase3Gap/FlintBinary.lean | as Binary.Result but coValue = 3059/3222 |
+| `Phase3Wing.Loom.Result` / `Phase3Wing.Silica.Result` | Deprecated/Connes/Phase3Wing/Loom.lean, Connes/Phase3Wing/Silica.lean | sharper-coefficient originals of the two binary types (gap 2367·2^−b/163100 and 13·2^−b/895) |
 
 ## 1. Games
 
@@ -53,7 +53,7 @@ Paths are relative to the repo root. Names in Lean have the prefix `MIPStar.Conn
 | `Carry.thirteen` / `fourteen` / `seventeen` | Deprecated/Connes/CarryTrade.lean | 13 × 8 / 14 × 8 / 17 × 12 | 16 × 16 | 571 / 521 / 484 |
 | `Carry.singleWing` | Deprecated/Connes/CarryTrade.lean | 13 × 16 | 16 × 8 | 788 |
 
-### 1c. `Phase3Gap.Fjord`: the eight kept theorems are in Connes/Phase3Gap/Fjord.lean (CheckFrontier.lean); the other 87 in Deprecated/Connes/Phase3Gap/Fjord.lean (Deprecated/CheckFrontierAll.lean), tolerance 2^−125
+### 1c. `Phase3Gap.Fjord`: the ten kept theorems (`paper`, `trade`, `ten`, `eleven`, `thirteen`, `fourteen`, `seventeen`, `wing`, `nacre`, `silicaBalanced`) are in Connes/Phase3Gap/Fjord.lean (CheckFrontier.lean); the other 85 in Deprecated/Connes/Phase3Gap/Fjord.lean (Deprecated/CheckFrontierAll.lean), tolerance 2^−125
 
 The `via` column names the obstruction/estimate the proof cites (see section 2). The game constant in column 2 is defined in `Connes/Phase3Small/<Name>.lean` (bird names), `Connes/Phase3Gap/<Name>Game.lean` (Bundle games), `Connes/Tradeoff/` (Single*), `Connes/Phase3Wing/` (Wing games).
 

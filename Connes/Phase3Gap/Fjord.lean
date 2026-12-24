@@ -4,6 +4,7 @@ import Connes.DuoComplete
 import Connes.Phase3Gap.Corn
 import Connes.Phase3Gap.CruxZephyr
 import Connes.Phase3Gap.EstuaryReader
+import Connes.Phase3Gap.FlintBinary
 import Connes.Phase3Gap.OspreyGame
 import Connes.Phase3Gap.PilotFlat
 import Connes.Phase3Gap.PointFlint
@@ -12,6 +13,7 @@ import Connes.Phase3Gap.SpokeReader
 import Connes.Phase3Obstruction.FlintResult
 import Connes.Phase3Small.WeightedResults
 import Connes.Phase3Wing.HeddleWing
+import Connes.Phase3Wing.Nacre
 import Connes.SaberBoard
 import Connes.SquareRect
 import Connes.Tradeoff.Shard55
@@ -53,5 +55,13 @@ theorem seventeen : Single.Result Single17x12.game 17 12 290 :=
 
 theorem wing : SingleRect.Result SingleWing.game 13 16 355 :=
   Phase3Wing.Heddle.routed_of (r:=125) Point.no125
+
+/-- Three and two answers with 97 × 60 questions. -/
+theorem nacre : Phase3Wing.Harp.Result Phase3Wing.Nacre.game 97 60 260 943 342 :=
+  Phase3Wing.Nacre.point_of (r:=125) Point.no125
+
+/-- Two answers for each player. The commuting value is 3059/3222, below 1. -/
+theorem silicaBalanced : FlintBinary.Result Phase3Wing.Silica.balanced 108 109 349 :=
+  FlintBinary.balanced (r:=125) Point.no125
 
 end MIPStar.Connes.Phase3Gap.Fjord

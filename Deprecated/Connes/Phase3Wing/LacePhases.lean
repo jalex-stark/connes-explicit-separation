@@ -1,4 +1,4 @@
-import Deprecated.Connes.Phase3Wing.LaceBridge
+import Connes.Phase3Wing.LaceBridge
 import Deprecated.Connes.Phase3Wing.LaceCover
 
 /-! Close the missing tests in both orders. The test on 30 is

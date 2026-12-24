@@ -1,6 +1,6 @@
 import Connes.Prism.Shift
 import Connes.Pack.Perfect
-import Deprecated.Connes.Phase3Wing.HarpTable
+import Connes.Phase3Wing.HarpTable
 
 /-! At row 44 both signs of 37 act on a common key.
 Row 45 only asks a secondary question for the first sign of 38. -/

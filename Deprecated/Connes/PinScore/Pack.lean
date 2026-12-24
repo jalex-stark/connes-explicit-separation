@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.PackBase
+import Connes.PinScore.Pack
 import Deprecated.Connes.PinScore.Board
 import Deprecated.Connes.PinScore.Count
 

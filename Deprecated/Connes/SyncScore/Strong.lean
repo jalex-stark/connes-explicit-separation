@@ -1,4 +1,4 @@
-import Deprecated.Connes.SyncScore.StrongBase
+import Connes.SyncScore.Strong
 import Deprecated.Connes.SyncScore.Setup
 
 /-! Declarations formerly in `Connes.SyncScore.Strong` that no main theorem uses. -/

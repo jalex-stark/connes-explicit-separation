@@ -1,5 +1,5 @@
 import Deprecated.Connes.Phase3Wing.HarpStage1
-import Deprecated.Connes.Phase3Wing.LaceDivide
+import Connes.Phase3Wing.LaceDivide
 import Deprecated.Connes.Phase3Wing.LaceAngle
 import Connes.Phase3Wing.Slender
 

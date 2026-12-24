@@ -1,7 +1,8 @@
 import Connes.Phase3Gap.Fjord
 
 /-! Statements, axioms and table comparisons for the `Phase3Gap.Fjord` bounds on the main game
-and the seven Appendix B tables. The other Fjord games are in `Deprecated/CheckFrontierAll.lean`. -/
+and the seven Appendix B tables, and for the two small-answer games `nacre` and
+`silicaBalanced`. The other Fjord games are in `Deprecated/CheckFrontierAll.lean`. -/
 open MIPStar.Connes
 
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.paper
@@ -12,6 +13,8 @@ open MIPStar.Connes
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.fourteen
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.seventeen
 #print axioms MIPStar.Connes.Phase3Gap.Fjord.wing
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.nacre
+#print axioms MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
 
 set_option pp.fullNames true
 #check @MIPStar.Connes.Phase3Gap.Fjord.paper
@@ -22,10 +25,14 @@ set_option pp.fullNames true
 #check @MIPStar.Connes.Phase3Gap.Fjord.fourteen
 #check @MIPStar.Connes.Phase3Gap.Fjord.seventeen
 #check @MIPStar.Connes.Phase3Gap.Fjord.wing
+#check @MIPStar.Connes.Phase3Gap.Fjord.nacre
+#check @MIPStar.Connes.Phase3Gap.Fjord.silicaBalanced
 
 #print MIPStar.Connes.Duo.Result
 #print MIPStar.Connes.Tradeoff.Single.Result
 #print MIPStar.Connes.Tradeoff.SingleRect.Result
+#print MIPStar.Connes.Phase3Wing.Harp.Result
+#print MIPStar.Connes.Phase3Gap.FlintBinary.Result
 
 /-- Executable comparison. The Lean proofs have no file input. -/
 private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
@@ -45,3 +52,5 @@ private def verify (file name : String) (g : MIPStar.CGame) : IO Unit := do
 #eval verify "Single14x8" "Single14x8" Tradeoff.Single14x8.game
 #eval verify "Single17x12" "Single17x12" Tradeoff.Single17x12.game
 #eval verify "SingleWing" "SingleWing" Tradeoff.SingleWing.game
+#eval verify "Nacre" "nacre" Phase3Wing.Nacre.game
+#eval verify "SilicaBalanced" "silicabalanced" Phase3Wing.Silica.balanced

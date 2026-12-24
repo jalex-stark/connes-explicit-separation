@@ -1,6 +1,6 @@
 import Deprecated.Connes.Phase3Wing.PlumPrimer
 import Connes.Phase3Wing.VeinEvidence
-import Deprecated.Connes.Phase3Wing.NacreBridge
+import Connes.Phase3Wing.NacreBridge
 
 /-! At gate 22 keep the positive activation of sign 37. At gate 45
 keep the negative activation of the same sign. Their common selector

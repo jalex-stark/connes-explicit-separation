@@ -24,7 +24,8 @@ the README and the paper say. For that it is enough to read the following. (Word
 | `CGame.IsValid` (used inside `Duo.Result`) | `LeanMipstar/Game/Valid.lean` 62 | 1 |
 | `Duo.Result` (shape of the 3×3 theorems) | `Connes/DuoComplete.lean` 34–37 | 4 |
 | Main game D statements | `Connes/DoubleGames.lean` 13, 29–36 | ~10 |
-| Sharper bound for D and the seven further tables | `Connes/Phase3Gap/Fjord.lean` 33–55 | ~20 |
+| Sharper bound for D, the seven further tables and the two small-answer games | `Connes/Phase3Gap/Fjord.lean` 35–65 | ~25 |
+| Result types of the two small-answer games | `Connes/Phase3Wing/Harp.lean` 31–42; `Connes/Phase3Gap/FlintBinary.lean` 10–19 | ~20 |
 | Result types of the seven further tables (`tiny b = (1/2)^b`) | `Connes/Tradeoff/Single.lean` 453–462; `Connes/Tradeoff/SingleRect.lean` 495–504; `Connes/CrownTuned.lean` 12 | ~20 |
 | `Binary.necessary` | `Connes/Binary/Main.lean` 87–88 | 2 |
 | Companion game C | `Connes/Clip57.lean` 782–801 | ~20 |
@@ -81,10 +82,10 @@ What this reading found:
   (chosen injections and enumerations, field representations, `Nonempty` eliminations; see §3
   below and [GAMES.md](GAMES.md)). The witness of `half_gap_bytes` is built with the
   same kinds of choice. No game table is produced. Games D and C and the seven further tables are
-  explicit terms.
+  explicit terms, and so are the two small-answer games `nacre` and `silicaBalanced`.
 * **Suprema.** `coValue = 1` and `qValue ≤ …` are statements about suprema; attainment of the
   commuting value is a separate theorem (point 5 above).
-* **`decide +kernel`.** 2,090 lines in 98 files of `Connes/` close finite checks by
+* **`decide +kernel`.** 2,092 lines in 99 files of `Connes/` close finite checks by
   `decide +kernel`, that is, by evaluation inside the kernel. This trusts nothing beyond the
   kernel, but the kernel's evaluator carries more of the weight than in a typical Mathlib
   development, and the terms are large.
@@ -270,7 +271,7 @@ Reading: D has 3×3 questions, 61×58 answers, uniform weights on all 9 pairs (s
 product distribution on 3×3), coValue = 1, qValue ≤ 1 − 2^−590, and 3×3 is minimal among all
 CGames with coValue = 1 > qValue.
 
-`Connes/Phase3Gap/Fjord.lean:33`:
+`Connes/Phase3Gap/Fjord.lean:35`:
 ```lean
 theorem paper : Duo.Result Double.First.small 61 58 302
 ```
@@ -293,6 +294,21 @@ The weights are **not** stated to be uniform, and the distribution is the normal
 list (424 entries summing to 424 by `#eval`, which is executed, not proved). No
 `IsValid` conjunct, but coValue = 1 implies validity.
 
+#### 2.3b The two small-answer games (`Connes/Phase3Gap/Fjord.lean:60, 64`)
+```lean
+theorem nacre : Phase3Wing.Harp.Result Phase3Wing.Nacre.game 97 60 260 943 342
+theorem silicaBalanced : FlintBinary.Result Phase3Wing.Silica.balanced 108 109 349
+```
+`nacre`: a valid game with 97×60 questions, 3×2 answers, 260 weight entries, all equal to 1, 943
+winning tuples, coValue = 1 and qValue ≤ 1 − 2^−342. That the 260 entries are at distinct question
+pairs is not part of the statement.
+
+`silicaBalanced`: a valid game with 108×109 questions and 2×2 answers, **coValue = 3059/3222**
+(about 0.949, not 1) and qValue ≤ coValue − 2^−349. The statement gives the number of weight entries
+(108·109 = 11,772) but not the weights, which are not uniform: in the evaluated table 11,105 of them
+are 0. By `Binary.necessary`, a game with coValue = 1 and qValue < 1 cannot have two answers on both
+sides, so a commuting value below 1 is unavoidable here.
+
 #### 2.4 The seven `LowerBd` theorems (`Connes/LowerBd/Bits.lean`)
 All take `(C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)`:
 - 469 `three_needs_four`: `(C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)`
@@ -305,7 +321,7 @@ All take `(C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)`:
 
 All are universal over CGames, arbitrary (correlated) distributions; hypotheses are satisfiable
 (D satisfies them), so not vacuous. They are about *perfect* separations (coValue = 1) only;
-they say nothing about separations with coValue < 1 (for example the two-answer games in `Deprecated/`, whose
+they say nothing about separations with coValue < 1 (for example `silicaBalanced`, §2.3b, whose
 commuting value is below 1).
 
 #### 2.5 `GapFormal.questions31` (`Connes/GapFormal/Questions.lean:52–54`)
@@ -483,10 +499,10 @@ strict`) have the same shape with `finite : g.qValue ≤ 1 - tiny p`, where
 `Crown.tiny n := (1/2 : ℝ)^n` (`Connes/CrownTuned.lean:12`). The result types of the seven
 further tables, `Tradeoff.Single.Result` and `Tradeoff.SingleRect.Result`, are structures with
 fields `valid, nX, nY, nA, nB, weights, co, q, strict` and `q : G.qValue ≤ 1 - tiny b`.
-Caution: some result types in `Deprecated/` (for example
-`Deprecated/Connes/Phase3Wing/Silica.lean`, `co : g.coValue = 3059/3222`) describe games whose
-commuting value is below 1. Those are separations of the two values, not games of commuting
-value 1, and no summary should list them with the games above.
+Caution: `Phase3Gap.FlintBinary.Result` (`co : g.coValue = 3059/3222`), and some result types in
+`Deprecated/`, describe games whose commuting value is below 1. Those are separations of the two
+values, not games of commuting value 1, and a summary that lists them with the games above should
+state their commuting value.
 
 ### 5. Suspicious or noteworthy
 

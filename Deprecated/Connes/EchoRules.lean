@@ -1,4 +1,4 @@
-import Deprecated.Connes.EchoRulesBase
+import Connes.EchoRules
 import Deprecated.Connes.EchoGroup
 
 /-! Declarations formerly in `Connes.EchoRules` that no main theorem uses. -/

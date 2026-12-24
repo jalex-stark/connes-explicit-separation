@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.CountBase
+import Connes.PinScore.Count
 import Deprecated.Connes.PinScore.Setup
 
 /-! Declarations formerly in `Connes.PinScore.Count` that no main theorem uses. -/

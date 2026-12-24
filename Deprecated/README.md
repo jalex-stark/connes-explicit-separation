@@ -42,9 +42,9 @@ lists what.
 
 ## Frontier games moved from `Phase3Gap.Fjord`
 
-The default build keeps the eight `Phase3Gap.Fjord` theorems on game tables the paper or README cite (`paper`, `trade`, `ten`, `eleven`, `thirteen`, `fourteen`, `seventeen`, `wing`) and the modules they, `GapFormal` and `LowerBd` need. The other 87 theorems are in `Deprecated/Connes/Phase3Gap/Fjord.lean`, which imports `Connes.Phase3Gap.Fjord`; `Deprecated/CheckFrontierAll.lean` prints them and compares their tables. 503 modules that only they used were moved here with `git mv` (143 with the `Base` suffix). By folder: `Phase3Small` 198, `Phase3Wing` 128, `Phase3Gap` 91, `PinScore` 28, `PinSide` 18, `PinBalance` 12, `top level` 6, `BinaryScore` 5, `SyncScore` 5, `Twine` 3, `EventScore` 2, `Phase3Weft` 2, `Taper` 2, `Braid` 1, `Pack` 1, `ThinRepeat` 1.
+The default build keeps the ten `Phase3Gap.Fjord` theorems on game tables the paper or README cite (`paper`, `trade`, `ten`, `eleven`, `thirteen`, `fourteen`, `seventeen`, `wing`, `nacre`, `silicaBalanced`) and the modules they, `GapFormal` and `LowerBd` need. The other 85 theorems are in `Deprecated/Connes/Phase3Gap/Fjord.lean`, which imports `Connes.Phase3Gap.Fjord`; `Deprecated/CheckFrontierAll.lean` prints them and compares their tables. At the original move, 87 theorems and the 503 modules that only they used came here with `git mv` (143 with the `Base` suffix); `nacre`, `silicaBalanced` and the 105 of those modules that they need have since moved back, except for the declarations of six of them that the two theorems do not use. By folder, at the original move: `Phase3Small` 198, `Phase3Wing` 128, `Phase3Gap` 91, `PinScore` 28, `PinSide` 18, `PinBalance` 12, `top level` 6, `BinaryScore` 5, `SyncScore` 5, `Twine` 3, `EventScore` 2, `Phase3Weft` 2, `Taper` 2, `Braid` 1, `Pack` 1, `ThinRepeat` 1.
 
-Each moved theorem states `coValue = 1` and `qValue ≤ 1 − 2⁻ᵇ`, except the four binary games, which state `qValue ≤ coValue − 2⁻ᵇ` with `coValue < 1` (`Binary.Result`, `FlintBinary.Result`).
+Each moved theorem states `coValue = 1` and `qValue ≤ 1 − 2⁻ᵇ`, except the three binary games, which state `qValue ≤ coValue − 2⁻ᵇ` with `coValue < 1` (`Binary.Result`, `FlintBinary.Result`).
 
 | Theorem | Game | Questions | Answers | b |
 |---|---|---|---|---:|
@@ -110,8 +110,6 @@ Each moved theorem states `coValue = 1` and `qValue ≤ 1 − 2⁻ᵇ`, except t
 | `plumGrid` | `Phase3Wing.PlumGrid.game` | 4 × 4 | 54 × 31 | 370 |
 | `irisRoute` | `Phase3Wing.IrisRoute.game` | 13 × 15 | 16 × 8 | 355 |
 | `iris` | `Phase3Wing.Iris.smaller` | 49 × 60 | 4 × 2 | 342 |
-| `nacre` | `Phase3Wing.Nacre.game` | 97 × 60 | 3 × 2 | 342 |
-| `silicaBalanced` | `Phase3Wing.Silica.balanced` | 108 × 109 | 2 × 2 | 349 |
 | `silicaNarrow` | `Phase3Wing.Silica.thin` | 60 × 157 | 2 × 2 | 349 |
 | `hex` | `Hex.small` | 6 × 6 | 31 × 31 | 331 |
 | `sept` | `Sept.small` | 7 × 7 | 28 × 28 | 332 |

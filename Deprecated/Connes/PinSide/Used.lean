@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinSide.Board
+import Connes.PinSide.Board
 import Deprecated.Connes.PinScore.RowsOnly
 
 /-! No row question has positive weight on Alice’s side. -/

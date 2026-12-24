@@ -1,4 +1,4 @@
-import Deprecated.Connes.PinScore.OldTest
+import Connes.PinScore.OldTest
 import Deprecated.Connes.PinScore.Accumulate
 import Deprecated.Connes.PinScore.Link
 import LeanMipstar.Game.Projective

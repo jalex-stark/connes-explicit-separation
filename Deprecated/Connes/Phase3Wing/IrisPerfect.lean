@@ -1,4 +1,4 @@
-import Deprecated.Connes.Phase3Wing.HarpRead
+import Connes.Phase3Wing.HarpRead
 import Deprecated.Connes.Phase3Wing.IrisCheckBase
 
 /-! Use the adjusted potentials, applying the signed readout only
