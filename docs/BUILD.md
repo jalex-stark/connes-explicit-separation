@@ -46,6 +46,7 @@ lake env lean -j1 -s 65536 CheckLowerBd.lean
 lake env lean -j1 -s 65536 CheckQuestions.lean
 lake env lean -j1 -s 65536 CheckGapFormal.lean
 lake env lean -j1 -s 65536 CheckHalfGap.lean
+lake env lean -j1 -s 65536 CheckAttain.lean
 python3 -B data/double_check.py
 python3 -B tools/analysis/check_tree.py --logs logs
 ```
@@ -61,8 +62,9 @@ What each check file prints (statements and axiom dependencies; `Clip57.sizes` h
 | `CheckQuestions.lean` | `GapFormal.questions31` |
 | `CheckGapFormal.lean` | `GapFormal.scale_price`, `scale_price_bytes`, `correlated_power` |
 | `CheckHalfGap.lean` | `GapFormal.HalfGap.half_gap_bytes`, restated with the message lengths written out |
+| `CheckAttain.lean` | `Attain.perfect_realization` and its statements for games D and C, `questions31Game`, `scalePriceGame` and the 566,382-byte game |
 
-`lake build` builds the `Connes` library and what it imports: 2,422 modules (2,294 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 12 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
+`lake build` builds the `Connes` library and what it imports: 2,430 modules (2,296 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 18 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,671 files of superseded or unused material), which builds on request with `lake build Deprecated`.
 
 **Cost.** Allow about an hour and a quarter and 32 GB of memory at eight threads. The last full measurement is of a fresh clone of revision `02bd899` with the downloaded Mathlib cache and `LEAN_NUM_THREADS=8`. All steps exited 0.
 
@@ -74,7 +76,7 @@ What each check file prints (statements and axiom dependencies; `Clip57.sizes` h
 
 The peak memory of all processes together over the whole run, including the checks and `Deprecated`, was 29.3 GB. Fewer threads should need less memory and more time; that was not measured.
 
-The logs are the [build](../logs/halfgap-fresh-build.log), the [seven check files and both scripts](../logs/halfgap-fresh-checks.log), and [Deprecated](../logs/halfgap-fresh-deprecated.log). The build log has no `sorry` warning and no error. The check log has 49 axiom reports: 47 are `[propext, Classical.choice, Quot.sound]`, one is `[propext, Quot.sound]` and one is `[propext]`.
+The logs are the [build](../logs/halfgap-fresh-build.log), the [seven check files and both scripts](../logs/halfgap-fresh-checks.log), and [Deprecated](../logs/halfgap-fresh-deprecated.log). The build log has no `sorry` warning and no error. The check log has 49 axiom reports: 47 are `[propext, Classical.choice, Quot.sound]`, one is `[propext, Quot.sound]` and one is `[propext]`. The tree of these logs did not yet have `Connes/Attain` (two short modules, which also bring six modules of `LeanMipstar/NPA` into the default build); an [incremental build and all checks](../logs/attain-checks.log) cover them.
 
 **Earlier logs.** Of the tree before `Connes/HalfGap` was added: an [incremental build](../logs/postmove-build.log) and [its checks](../logs/postmove-checks.log). [Build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log) and [Deprecated](../logs/golf-fresh-deprecated.log) are from the fresh clone of `f844208`. The build log has no `sorry` warning and no error. The check log prints 196 axiom reports (it covers the 87 further `Fjord` games that have since moved to `Deprecated/CheckFrontierAll.lean`): 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. Earlier logs, of earlier layouts of the same statements: [port-lower.log](../logs/port-lower.log), [lowerbd-fresh-clone.log](../logs/lowerbd-fresh-clone.log), [port-questions.log](../logs/port-questions.log), [port-gapformal.log](../logs/port-gapformal.log), [phase3-fresh-build.log](../logs/phase3-fresh-build.log), [phase3-fresh-check.log](../logs/phase3-fresh-check.log), [phase3-fresh-tradeoff.log](../logs/phase3-fresh-tradeoff.log).
 

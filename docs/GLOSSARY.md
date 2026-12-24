@@ -3,7 +3,7 @@
 Paths are relative to the repo root. Names in Lean have the prefix `MIPStar.Connes.` unless they start `MIPStar.GapFormal`/`LowerBd`.
 "b" means the theorem states finite-dimensional value `qValue ≤ 1 − 2^−b` (`tiny b = (1/2)^b`, `Connes/CrownTuned.lean`) with `coValue = 1`, unless the row says otherwise. Derived from the Lean statements and result-type definitions. Entries marked unknown could not be determined from the sources.
 
-"Perfect" in the tables below is shorthand for: the theorem states `coValue = 1`, that is, the supremum over commuting-operator strategies is 1. It does not mean that a theorem states the value is attained. Rows marked "not perfect" have `coValue < 1` and are not counted among the results of this repository.
+"Perfect" in the tables below is shorthand for: the theorem states `coValue = 1`, that is, the supremum over commuting-operator strategies is 1. By `Attain.perfect_realization` the supremum is then attained. Rows marked "not perfect" have `coValue < 1` and are not counted among the results of this repository.
 
 ## 0. Result types (how to read the theorem arguments)
 
@@ -253,6 +253,7 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | Connes/Phase3Weft | 4 × 4-answer board results (`Phase3Weft.Result`, plain* theorems) |
 | Connes/Phase3Obstruction | Integer-certificate matrix obstructions (`no125`) |
 | Connes/Tradeoff | Appendix B games and result types |
+| Connes/Attain | Commuting-operator strategies with winning probability exactly 1 for the headline games |
 | Connes/HalfGap | The 566 kB theorem: `Lemmas` (shared estimates), `Decoder` (dimension 17), `Game` (construction and cost), `Main` |
 | Connes/GapFormal, Connes/LowerBd | Amplification/communication theorems and lower bounds |
 | Deprecated/ | Modules no advertised theorem uses (Carry chain, etc.) |
@@ -273,5 +274,5 @@ None of these is proved here. Their status is recorded in [UNPORTED.md](UNPORTED
 | `Jasper.jasper` | 97 × 59-question, 3 × 2-answer game, b = 370 — dev tree only |
 | Laurel (`Laurel/PRICE.md`) | Development-tree note on the construction behind the ~3.03 Mbit communication claim; not in this repo |
 | `Dinur/TOTAL.md` | Development-tree note on total communication; not in this repo (the Lean folder Connes/Dinur does exist here) |
-| `three_two_five_six`, `binary_opposite_four`, `binary_volume`, `half_large`, `half_seven_grid`, `half_seventeen`, `half_3888`, `half_thirteen_bits`, `perfect_realization` | Development-tree lower bounds and an attainment theorem, not ported; statements in [UNPORTED.md](UNPORTED.md) |
+| `three_two_five_six`, `binary_opposite_four`, `binary_volume`, `half_large`, `half_seven_grid`, `half_seventeen`, `half_3888`, `half_thirteen_bits` | Development-tree lower bounds, not ported; statements in [UNPORTED.md](UNPORTED.md) |
 | Linden | Not found anywhere in this repo — unknown |

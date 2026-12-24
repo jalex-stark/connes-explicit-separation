@@ -34,6 +34,7 @@ the README and the paper say. For that it is enough to read the following. (Word
 | `questions31_answers` | `Connes/GapFormal/NamedQuestions.lean` 233–236 | 4 |
 | `scale_price(_bytes)` | `Connes/GapFormal/ScalePrice.lean` 35–46 | ~12 |
 | `HalfGap.half_gap_bytes` | `Connes/HalfGap/Main.lean` 19–23 | 5 |
+| Attainment of value 1 | `Connes/Attain/Perfect.lean` 18–20; `Connes/Attain/Headlines.lean` | ~40 |
 | `correlated_power` + `Comparison`, `Correlation`, `avg` | `Connes/GapFormal/Correlated.lean` 11–16; `Connes/GapFormal/Games.lean` 14–28 | ~20 |
 | `Game.pow` | `LeanMipstar/ParRep/Pow.lean` 35–38 | 4 |
 
@@ -61,11 +62,13 @@ What this reading found:
    `half_gap_bytes` states existence only; its witness is not a named definition.
 4. `questions31_answers` bounds the answers of the same game: at most 2^10393 − 1 bits per
    side; `questions31AnswerBits_range` gives the exact length L with 2^10392 < L < 2^10393.
-5. `coValue = 1` is a statement about a supremum. No advertised theorem says that the value 1
-   is *attained* by a commuting-operator strategy. (Inside the proofs, lemmas such as
-   `Double.full` in `Connes/DoublePerfect.lean` and `Tradeoff.Single.perfect_strat` do build a
-   commuting-operator strategy that gives probability zero to every losing answer, but
-   attainment is not part of any statement printed by the check files.)
+5. `coValue = 1` is a statement about a supremum. That the supremum is *attained* is a separate
+   theorem, `Attain.perfect_realization`: every game with finite question and answer sets and
+   `coValue = 1` has a commuting-operator strategy with winning probability exactly 1.
+   `Connes/Attain/Headlines.lean` states it for D, C, `questions31Game`, `scalePriceGame` and the
+   566,382-byte game, and `CheckAttain.lean` prints the statements. The proof is by compactness. For D, C and the seven further tables the proofs
+   also build a strategy directly, in lemmas such as `Double.full` in `Connes/DoublePerfect.lean`
+   and `Tradeoff.Single.perfect_strat`.
 
 ---
 
@@ -77,8 +80,8 @@ What this reading found:
   below and [GAMES.md](GAMES.md)). The witness of `half_gap_bytes` is built with the
   same kinds of choice. No game table is produced. Games D and C and the seven further tables are
   explicit terms.
-* **Supremum, not attainment.** `coValue = 1` and `qValue ≤ …` are statements about suprema
-  (point 5 above).
+* **Suprema.** `coValue = 1` and `qValue ≤ …` are statements about suprema; attainment of the
+  commuting value is a separate theorem (point 5 above).
 * **`decide +kernel`.** 2,090 lines in 98 files of `Connes/` close finite checks by
   `decide +kernel`, that is, by evaluation inside the kernel. This trusts nothing beyond the
   kernel, but the kernel's evaluator carries more of the weight than in a typical Mathlib
@@ -155,7 +158,7 @@ noncomputable def qValue (G : Game X Y A B) : ℝ :=
 ```
 Sup over **all finite dimensions** (index types in `Type`, arbitrary finite cardinality, possibly
 different on the two sides). This is ω_q(G), the sup over C_q, equal to the max over C_qa. It is
-not a max; nothing in the theorems claims attainment. `qValue ≤ 1` is proved
+not a max; nothing in the theorems claims that it is attained. `qValue ≤ 1` is proved
 (`Basic.lean:251`), and boundedness is proved inside `le_qValue` (`Basic.lean:211`), so `sSup`
 is the genuine supremum whenever the set is nonempty. Empty index types are allowed but the unit
 vector forces them nonempty. The `DecidableEq` instance is existential data and cannot affect
@@ -188,8 +191,8 @@ Subtleties a referee might raise:
   realised on the separable cyclic subspace (stated in the docstring, *not proved*). Since `Type`
   contains all separable Hilbert spaces (e.g. `ℓ²`), the set is the standard one.
 - **Separability not required**: harmless (more spaces, same correlations).
-- **Sup, not max**: C_qc is closed, so the sup is attained mathematically, but the Lean statement
-  `coValue = 1` only says sup = 1.
+- **Sup, not max**: the Lean statement `coValue = 1` only says sup = 1. The sup is attained, by
+  `Game.coValue_attained` (`LeanMipstar/NPA/Correlations.lean`).
 - Boundedness: `coValue_le_one` (`Basic.lean:274`); `le_coValue` (256) needs bddAbove and it is
   proved. So `coValue = 1` cannot be a junk value (junk would be 0).
 - `qValue_le_coValue` is proved (`Basic.lean:371`), so the model is consistent with
@@ -274,7 +277,8 @@ and axioms are printed by `CheckFrontier.lean`. The same file proves the seven f
 at exponents 346, 317, 294, 317, 294, 290 and 355 (`trade`, `ten`, `eleven`, `thirteen`,
 `fourteen`, `seventeen`, `wing`).
 
-Does NOT say: that value 1 is attained by a commuting-operator strategy; anything about the
+Does NOT say: that value 1 is attained by a commuting-operator strategy (this is
+`Attain.small_attained`); anything about the
 classical value; anything about how close qValue is to 1 from below (only an upper bound);
 the "standard axioms only" fact (that is a `#print axioms` output, in `Check.lean`, not a theorem).
 
@@ -462,7 +466,8 @@ value 1, and no summary should list them with the games above.
 
 - **No vacuity found.** Every headline either constructs a game with coValue = 1 (non-degenerate)
   or assumes coValue = 1 (satisfied by D). `Comparison`/`Correlation` are satisfiable.
-- **`coValue = 1` vs a perfect strategy.** Statements only give the supremum (see (a), point 5).
+- **`coValue = 1` vs a perfect strategy.** These statements give the supremum; `Connes/Attain`
+  gives a strategy with winning probability 1 (see (a), point 5).
 - **`decide +kernel` and limits**: see (b).
 - **`Classical.choice` in game construction**: yes for `questions31`, `scale_price`
   and `half_gap_bytes` (see §3); no
@@ -479,8 +484,8 @@ value 1, and no summary should list them with the games above.
    `Classical.choice` (`CircuitArray.lean:70`, `Codec.lean:200`, `Capped.lean:189`,
    `EncodingSource.lean:514–524`, `Fintype.equivFin`). The unnamed witness of `half_gap_bytes` makes
    the same kinds of choice.
-3. **Attainment is not stated.** A theorem `∃ H S, winProb S.corr = 1` for D and C would
-   justify "perfect commuting-operator strategy"; the documents say "commuting value 1".
+3. **Attainment** is now stated in `Connes/Attain`, in general and for D, C, `questions31Game`,
+   `scalePriceGame` and the 566,382-byte game (resolved).
 4. **`scale_price` and `half_gap_bytes` distributions unstated.** Unlike `questions31`, no uniformity; the message
    count excludes the referee's sampling cost.
 5. **Commuting-operator model choices** (POVM not PVM, `H : Type`, no separability): standard and

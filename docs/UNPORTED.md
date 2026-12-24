@@ -44,13 +44,7 @@ For games with commuting value 1 and finite-dimensional value ≤ 1/2:
 | `half_3888` | nX · nY · nA · nB ≥ 3,888. |
 | `half_thirteen_bits` | ⌈log₂ nX⌉ + ⌈log₂ nY⌉ + ⌈log₂ nA⌉ + ⌈log₂ nB⌉ ≥ 13. |
 
-## 4. Attainment of the commuting value
-
-| Theorem (development tree) | Statement |
-|---|---|
-| `perfect_realization` | For a game G with finite question and answer sets, `coValue = 1` implies that some commuting-operator strategy on a Hilbert space wins with probability exactly 1. Built only by its authoring session; not independently rebuilt. Not in this repository, whose theorems state `coValue = 1` as a supremum; see [TRUST.md](TRUST.md), section (a), point 5. |
-
-## 5. Total communication below 566 kB, and answer lengths
+## 4. Total communication below 566 kB, and answer lengths
 
 The bounds of 566 kB (`GapFormal.HalfGap.half_gap_bytes`) and 832 kB (`GapFormal.scale_price_bytes`) are Lean theorems of this repository; the development-tree versions of these and of `questions31` were also rebuilt separately. The bound of fewer than 2^10393 answer bits for the game of `questions31` is now the Lean theorem `GapFormal.questions31_answers` and is no longer listed here. Every smaller figure is an unreviewed paper argument, with parameters found by numerical search and with Lean checks of small arithmetic identities and conditional steps only.
 
@@ -60,7 +54,7 @@ The bounds of 566 kB (`GapFormal.HalfGap.half_gap_bytes`) and 832 kB (`GapFormal
 | Bounds of 13,467,400 bits and larger | `communication.pdf` in [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. Superseded by the Lean theorems above. |
 | A variant with finite-dimensional value ≤ 0.4999 and answers shorter than 2^993 bits; a 121-bit-question variant with answers shorter than 2^625 bits | [notes/amplification](../notes/amplification/README.md) | Paper only. Not reviewed. |
 
-## 6. Remarks in the paper that are not machine-checked
+## 5. Remarks in the paper that are not machine-checked
 
 * The limiting (qualitative) proof of the key lemma, the cartoon of §1 and the single-cut argument of §5.4 of the [paper](../paper/PAPER.md) are prose.
 * The reduction from three answers per player to three against two (Remark in the paper's related-work section) is a sketch: not machine-checked, not independently reviewed, and it gives finite-dimensional value < 1 with no quantified gap.

@@ -3,7 +3,7 @@
 [docs/BUILD.md](../../docs/BUILD.md) gives the build and check commands.
 The four local libraries are `LeanMipstar`, `Connes`, `GaoYuZhi` and
 `Support`. The default Lake target builds the `Connes` library and
-the other modules it imports. There are 2,422 modules between them.
+the other modules it imports. There are 2,430 modules between them.
 
 For Double, the starting point was the trimmed proof from the earlier
 rebuild against the larger port. The game and its auxiliary proofs were

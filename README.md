@@ -65,7 +65,7 @@ The 31-bit game and the 832 kB game are specific games defined in Lean, `GapForm
 
 A game is called *explicit* in this repository only when the theorem is about a named, computable Lean term (a finite list of weights and of winning answer tuples) that can be evaluated and printed. Games D and C and the seven further games are explicit in this sense. `questions31Game` and `scalePriceGame` are specific named games, but not explicit in this sense: they are `noncomputable` definitions in which a few components are selected by classical choice from finite, explicitly described sets (see [docs/GAMES.md](docs/GAMES.md)), no executable referee is provided, and the games are far too large to print. The 566,382-byte result is weaker still in this respect: it states only that such a game exists.
 
-All theorems state "commuting value 1", a supremum. No theorem listed here states that the value 1 is attained by a commuting-operator strategy. (The proofs for D and C do construct such a strategy in intermediate lemmas, and attainment follows in general because C_qc is closed, but neither fact is part of an advertised statement.)
+The theorems in the tables state "commuting value 1", a supremum. The supremum is attained: `Connes.Attain.perfect_realization` ([Connes/Attain/Perfect.lean](Connes/Attain/Perfect.lean)) proves that every finite game with `coValue = 1` has a commuting-operator strategy that wins with probability exactly 1, and [Connes/Attain/Headlines.lean](Connes/Attain/Headlines.lean) states this for D, C, `questions31Game`, `scalePriceGame` and the 566,382-byte game. The proof uses compactness of the set of commuting correlations and does not describe the strategy.
 
 Only games with `coValue = 1` are listed above. Some games in [Deprecated](Deprecated/README.md) have commuting value below 1; they separate the two values but are not counted among these results.
 
@@ -86,12 +86,12 @@ Install `elan`; the toolchain (Lean v4.28.0) and Mathlib revision are pinned. Th
 ```sh
 lake exe cache get
 lake build
-lake env lean -j1 -s 65536 Check.lean   # likewise the other six Check*.lean files
+lake env lean -j1 -s 65536 Check.lean   # likewise the other seven Check*.lean files
 ```
 
 The check files print the advertised statements and the axioms each depends on, which are `propext`, `Classical.choice` and `Quot.sound` only (what each file covers is listed in [docs/BUILD.md](docs/BUILD.md)). A full build takes about an hour and a quarter at eight threads; allow 32 GB of memory. Each group of results can be built separately, in between 1 and 64 minutes: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
 
-The default build has 2,422 modules (2,294 in `Connes`, 101 in the third-party port, 15 in `Support`, 12 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
+The default build has 2,430 modules (2,296 in `Connes`, 101 in the third-party port, 15 in `Support`, 18 in `LeanMipstar`). A further 1,671 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
 
 ## What to trust
 

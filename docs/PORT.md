@@ -144,9 +144,10 @@ The proof uses the public tensor construction
 [ParRep.Pow](../LeanMipstar/ParRep/Pow.lean) defines independent repetition. The
 proofs no longer use attainment of the commuting value: they take a maximum over
 the closure of the finite probability tables instead. The product-correlation
-identities ([Amplify.Power](../Deprecated/Connes/Amplify/Power.lean)) and the
-[compactness proof](../LeanMipstar/NPA/Correlations.lean) of attainment are therefore
-outside the default build. `lake build Deprecated` builds both.
+identities ([Amplify.Power](../Deprecated/Connes/Amplify/Power.lean)) are therefore outside the
+default build; `lake build Deprecated` builds them. The
+[compactness proof](../LeanMipstar/NPA/Correlations.lean) of attainment is used by
+[Connes/Attain](../Connes/Attain/Perfect.lean).
 
 ## Total communication and repetition
 

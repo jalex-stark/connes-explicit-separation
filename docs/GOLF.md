@@ -101,8 +101,9 @@ there and what supersedes it.
 
 * The three branches merged without textual conflict.
 * After the `GapFormal` reduction no root imported 94 further `Connes` modules. They moved
-  unchanged to `Deprecated/Connes` (see its README), and seven `LeanMipstar` modules are now
-  built only by `lake build Deprecated`.
+  unchanged to `Deprecated/Connes` (see its README), and seven `LeanMipstar` modules were
+  then built only by `lake build Deprecated` (`Connes/Attain` has since brought the six `NPA`
+  modules back into the default build).
 * `tools/analysis/check_tree.py` now requires that every `Connes` module is imported by a
   root, that nothing outside `Deprecated` imports it, and that every other local module is
   reached from a root or from `Deprecated`.
