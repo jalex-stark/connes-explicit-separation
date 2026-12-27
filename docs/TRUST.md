@@ -30,6 +30,7 @@ the README and the paper say. For that it is enough to read the following. (Word
 | `Binary.necessary` | `Connes/Binary/Main.lean` 87–88 | 2 |
 | Companion game C | `Connes/Clip57.lean` 782–801 | ~20 |
 | Seven lower bounds | `Connes/LowerBd/Bits.lean` 469, 486, 1440, 1449, 1467, 1478, 1484, 1494 | ~25 |
+| Two lower bounds counting asked question pairs, with the definitions `pairs` and `asked` | `Connes/LowerBd/Support.lean` 116, 366–367, 371–372, 407–408 | ~8 |
 | `messageBits`, `messageBytes` | `Connes/GapFormal/MessageBits.lean` 12–19 | 8 |
 | `questions31` | `Connes/GapFormal/Questions.lean` 52–54 | 3 |
 | `questions31_answers` | `Connes/GapFormal/NamedQuestions.lean` 233–236 | 4 |
@@ -309,7 +310,7 @@ pairs is not part of the statement.
 are 0. By `Binary.necessary`, a game with coValue = 1 and qValue < 1 cannot have two answers on both
 sides, so a commuting value below 1 is unavoidable here.
 
-#### 2.4 The seven `LowerBd` theorems (`Connes/LowerBd/Bits.lean`)
+#### 2.4 The nine `LowerBd` theorems (`Connes/LowerBd/Bits.lean` and `Support.lean`)
 All take `(C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)`:
 - 469 `three_needs_four`: `(C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)`
 - 1440 `binary_needs_six`: `(C.nA ≤ 2 → 6 ≤ C.nX) ∧ (C.nB ≤ 2 → 6 ≤ C.nY)`
@@ -318,6 +319,9 @@ All take `(C : CGame) (hc : C.coValue = 1) (hq : C.qValue < 1)`:
 - 1478 `total_size`: `144 ≤ C.nX * C.nY * C.nA * C.nB` (via 1467 `local_products`: `12 ≤ nX*nA ∧ 12 ≤ nY*nB`)
 - 1484 `total_bits`: `logb 2 144 ≤ logb 2 nX + logb 2 nY + logb 2 nA + logb 2 nB`
 - 1494 `fixed_bits`: `8 ≤ clog 2 nX + clog 2 nY + clog 2 nA + clog 2 nB`
+- `Support.lean` 371 `support_size`: `72 ≤ asked C * C.nA * C.nB`, where `asked C` (366) is the number of
+  question pairs with `0 < C.weight x y`
+- `Support.lean` 407 `support_bits`: `logb 2 72 ≤ logb 2 (asked C) + logb 2 nA + logb 2 nB`
 
 All are universal over CGames, arbitrary (correlated) distributions; hypotheses are satisfiable
 (D satisfies them), so not vacuous. They are about *perfect* separations (coValue = 1) only;

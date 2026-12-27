@@ -241,7 +241,7 @@ Companion statements in Deprecated/CheckFrontierAll.lean: `Phase3Small.<Bird>.un
 | Headlines | Connes/GapFormal/Headlines.lean | Checks the advertised GapFormal signatures in one environment |
 | Ticket (`ticket_product_start`, `product_code(_sharp)`) | Connes/GapFormal/Ticket*.lean | Ticket premise and free comparison power (paper thm:rate) |
 | Rim* (RimPlane, RimAdapt, RimFrequency, RimNumber, RimVectors) | Connes/GapFormal/Rim*.lean, Connes/Rim/ | Packed-cost binomial tail / one-word balance (costpacked.tex) |
-| `LowerBd.*` (three_needs_four, binary_needs_six, three_two_six, small_answers_questions, total_size, total_bits, fixed_bits) | Connes/LowerBd/Bits.lean | Lower bounds on sizes of any perfect separation (see CheckLowerBd.lean) |
+| `LowerBd.*` (three_needs_four, binary_needs_six, three_two_six, small_answers_questions, total_size, total_bits, fixed_bits, support_size, support_bits) | Connes/LowerBd/Bits.lean, Connes/LowerBd/Support.lean (the last two) | Lower bounds on sizes of any perfect separation (see CheckLowerBd.lean) |
 
 ## 4. Folder families
 

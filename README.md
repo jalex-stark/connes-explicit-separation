@@ -2,17 +2,17 @@
 
 Small two-player nonlocal games that separate the quantum-commuting correlations C_qc from the quantum-approximate correlations C_qa: the best commuting-operator strategy wins with strictly higher probability than any finite-dimensional strategy can approach. The proofs are in Lean 4 with Mathlib.
 
-| Questions | Answers | log₂(\|X\|·\|Y\|·\|A\|·\|B\|) | Commuting value | Gap (at least) | Lean theorem |
-|---|---|---:|---|---|---|
-| 3 × 3 | 61 × 58 | 14.96 | 1 | 2^−302 | [`Phase3Gap.Fjord.paper`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L35) |
-| 97 × 60 | 3 × 2 | 15.09 | 1 | 2^−342 | [`Phase3Gap.Fjord.nacre`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L60) |
-| 10 × 10 | 16 × 16 | 14.64 | 1 | 2^−317 | [`Phase3Gap.Fjord.ten`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L41) |
-| 108 × 109 | 2 × 2 | 15.52 | 3059/3222 ≈ 0.949 | 2^−349 | [`Phase3Gap.Fjord.silicaBalanced`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L64) |
-| 2^1424048 × 2^1424048 | 2^841480 × 2^841480 | 4,531,056 | 1 | 0.500001 | [`GapFormal.HalfGap.half_gap_bytes`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/HalfGap/Main.lean#L19) |
+| Questions | Answers | Question pairs asked | log₂(pairs·\|A\|·\|B\|) | Commuting value | Gap (at least) | Lean theorem |
+|---|---|---:|---:|---|---|---|
+| 3 × 3 | 61 × 58 | 9 | 14.96 | 1 | 2^−302 | [`Phase3Gap.Fjord.paper`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L35) |
+| 97 × 60 | 3 × 2 | 260 | 10.61 | 1 | 2^−342 | [`Phase3Gap.Fjord.nacre`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L60) |
+| 10 × 10 | 16 × 16 | 100 | 14.64 | 1 | 2^−317 | [`Phase3Gap.Fjord.ten`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L41) |
+| 108 × 109 | 2 × 2 | 667 | 11.38 | 3059/3222 ≈ 0.949 | 2^−349 | [`Phase3Gap.Fjord.silicaBalanced`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/Phase3Gap/Fjord.lean#L64) |
+| 2^1424048 × 2^1424048 | 2^841480 × 2^841480 | at most 2^2848096 | 4,531,056 | 1 | 0.500001 | [`GapFormal.HalfGap.half_gap_bytes`](https://github.com/jalex-stark/connes-explicit-separation/blob/2916dab9a946fa1e09cd5d89147ba2e8278003aa/Connes/HalfGap/Main.lean#L19) |
 
-Each row is a game, and "gap" is a proved lower bound on its commuting value minus its finite-dimensional value. X and Y are Alice's and Bob's question sets, and A and B their answer sets; sizes are listed Alice × Bob. The third column is the total size of one play in bits, without rounding each message up to whole bits; any game with commuting value 1 and finite-dimensional value below 1 [has at least log₂ 144 ≈ 7.17](#lower-bounds). In the rows with commuting value 1, some commuting-operator strategy [wins with probability exactly 1](Connes/Attain/Perfect.lean). Two answers for each player are [impossible](Connes/Binary/Main.lean) with commuting value 1 and finite-dimensional value below 1, but possible once the commuting value is allowed to be smaller.
+Each row is a game, and "gap" is a proved lower bound on its commuting value minus its finite-dimensional value. X and Y are Alice's and Bob's question sets, and A and B their answer sets; sizes are listed Alice × Bob. "Question pairs asked" counts the pairs (x, y) that the referee asks with positive probability, and the fourth column is log₂ of the number of ways to choose one asked pair and one answer from each player. The counts 100 and 667 come from evaluating the tables, not from the linked theorems. Any game with commuting value 1 and finite-dimensional value below 1 [has at least log₂ 72 ≈ 6.17](#lower-bounds) in that column. In the rows with commuting value 1, some commuting-operator strategy [wins with probability exactly 1](Connes/Attain/Perfect.lean). Two answers for each player are [impossible](Connes/Binary/Main.lean) with commuting value 1 and finite-dimensional value below 1, but possible once the commuting value is allowed to be smaller.
 
-The first four games are explicit tables; the first has uniformly distributed questions and is [printed here](data/double_table.txt). In the last row the sizes and the total are upper bounds (about 566 kB in total, [details](#constant-gap)); that game is only proved to exist, and it is far too large to print.
+The first four games are explicit tables; the first has uniformly distributed questions and is [printed here](data/double_table.txt). In the last row the sizes, the number of pairs and the total are upper bounds (about 566 kB in total, [details](#constant-gap)); that game is only proved to exist, and it is far too large to print.
 
 * Three questions per player is [the minimum](Connes/Binary/Main.lean) for any game with commuting value 1 and finite-dimensional value below 1. There are [more games](#explicit-games) and [lower bounds](#lower-bounds) below.
 * The idea behind the 3 × 3 game: two nested magic squares lead to a table of tests for a group whose central involution can't survive in approximate matrix models. The [draft paper](paper/PAPER.md) explains it, with the weaker gap 2^−590.
@@ -52,7 +52,7 @@ Seven further explicit games trade questions against answers. Each theorem state
 
 ### Lower bounds
 
-Each theorem in [Connes/LowerBd/Bits.lean](Connes/LowerBd/Bits.lean) holds for every game with `coValue = 1` and `qValue < 1`, with any question distribution; nX, nY are the numbers of questions and nA, nB the numbers of answers.
+Each theorem in [Connes/LowerBd/Bits.lean](Connes/LowerBd/Bits.lean) and [Connes/LowerBd/Support.lean](Connes/LowerBd/Support.lean) holds for every game with `coValue = 1` and `qValue < 1`, with any question distribution; nX, nY are the numbers of questions and nA, nB the numbers of answers, and `asked` is the number of question pairs of positive weight.
 
 | Theorem | Statement |
 |---|---|
@@ -63,6 +63,8 @@ Each theorem in [Connes/LowerBd/Bits.lean](Connes/LowerBd/Bits.lean) holds for e
 | `LowerBd.total_size` | nX · nY · nA · nB ≥ 144 |
 | `LowerBd.total_bits` | log₂ nX + log₂ nY + log₂ nA + log₂ nB ≥ log₂ 144 ≈ 7.17 |
 | `LowerBd.fixed_bits` | ⌈log₂ nX⌉ + ⌈log₂ nY⌉ + ⌈log₂ nA⌉ + ⌈log₂ nB⌉ ≥ 8 |
+| `LowerBd.support_size` | asked · nA · nB ≥ 72 |
+| `LowerBd.support_bits` | log₂ asked + log₂ nA + log₂ nB ≥ log₂ 72 ≈ 6.17 |
 
 For comparison, game D has 3 · 3 · 61 · 58 = 31,842, about 15.0 bits.
 
@@ -123,7 +125,7 @@ lake env lean -j1 -s 65536 Check.lean   # likewise the other eight Check*.lean f
 
 The check files print the advertised statements and the axioms each depends on, which are `propext`, `Classical.choice` and `Quot.sound` only (what each file covers is listed in [docs/BUILD.md](docs/BUILD.md)). A full build takes about an hour and a quarter at eight threads; allow 32 GB of memory. Each group of results can be built separately, in between 1 and 64 minutes: [docs/BUILD.md](docs/BUILD.md) has the per-result targets, measured costs, the remaining check commands and the recorded logs.
 
-The default build has 2,548 modules (2,412 in `Connes`, 101 in the third-party port, 15 in `Support`, 20 in `LeanMipstar`). A further 1,569 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
+The default build has 2,549 modules (2,413 in `Connes`, 101 in the third-party port, 15 in `Support`, 20 in `LeanMipstar`). A further 1,569 files of superseded or unused material are in [Deprecated](Deprecated/README.md) and build only on request.
 
 ## What to trust
 

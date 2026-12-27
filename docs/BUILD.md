@@ -14,7 +14,7 @@ lake env lean -j1 -s 65536 <CheckFile>.lean
 
 | Group | `lake build` | Build time | Build peak | Check | Check time | Check peak |
 |---|---|---:|---:|---|---:|---:|
-| Lower bounds (`LowerBd.*`) | `Connes.LowerBd.Bits` | 1 min 5 s | 5.8 GB | `CheckLowerBd.lean` | 16 s | 5.5 GB |
+| Lower bounds (`LowerBd.*`; the figures are without `Connes.LowerBd.Support`, added later) | `Connes.LowerBd.Bits`, `Connes.LowerBd.Support` | 1 min 5 s | 5.8 GB | `CheckLowerBd.lean` | 16 s | 5.5 GB |
 | Main 3 × 3 game D (`Double.First.closed`) | `Connes.DoubleGames` | 14 min 49 s | 6.8 GB | `Check.lean` (also needs game C) | | |
 | Game C (`Clip57.separation`) | `Connes.Clip57` | 9 min 35 s | 7.1 GB | `Check.lean` (also needs game D) | | |
 | Games D and C together | `Connes.Clip57 Connes.DoubleGames` | 17 min (9 min 35 s + 7 min 24 s) | 7.1 GB | `Check.lean` | 22 s | 5.9 GB |
@@ -68,7 +68,7 @@ What each check file prints (statements and axiom dependencies; `Clip57.sizes` h
 | `CheckAttain.lean` | `Attain.perfect_realization` and its statements for games D and C, `questions31Game`, `scalePriceGame` and the 566,382-byte game |
 | `CheckI3322.lean` | `I3322.main` and `I3322.not_isClosed_q`, restated with the functional written out |
 
-`lake build` builds the `Connes` library and what it imports: 2,548 modules (2,412 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 20 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,569 files of superseded or unused material), which builds on request with `lake build Deprecated`.
+`lake build` builds the `Connes` library and what it imports: 2,549 modules (2,413 in `Connes`, 101 in `third_party/gao-yu-zhi`, 15 in `Support`, 20 of the 21 in `LeanMipstar`), as counted by `check_tree.py`. It does not build [Deprecated](../Deprecated/README.md) (1,569 files of superseded or unused material), which builds on request with `lake build Deprecated`.
 
 **Cost.** Allow about an hour and a quarter and 32 GB of memory at eight threads. The last full measurement is of a fresh clone of revision `02bd899` with the downloaded Mathlib cache and `LEAN_NUM_THREADS=8`. All steps exited 0.
 
@@ -82,7 +82,7 @@ The peak memory of all processes together over the whole run, including the chec
 
 The logs are the [build](../logs/halfgap-fresh-build.log), the [seven check files and both scripts](../logs/halfgap-fresh-checks.log), and [Deprecated](../logs/halfgap-fresh-deprecated.log). The build log has no `sorry` warning and no error. The check log has 49 axiom reports: 47 are `[propext, Classical.choice, Quot.sound]`, one is `[propext, Quot.sound]` and one is `[propext]`. The tree of these logs did not yet have `Connes/Attain` (two short modules, which also bring six modules of `LeanMipstar/NPA` into the default build); an [incremental build and all checks](../logs/attain-checks.log) cover them. `Connes/I3322` (11 modules) was added later still; its [build and check](../logs/i3322-checks.log) are logged separately.
 
-`nacre` and `silicaBalanced` (105 modules moved back from `Deprecated`) were added after that; their [build and checks](../logs/small-answers.log) were incremental, and `lake build Deprecated` was rerun then too.
+`nacre` and `silicaBalanced` (105 modules moved back from `Deprecated`) were added after that; their [build and checks](../logs/small-answers.log) were incremental, and `lake build Deprecated` was rerun then too. `Connes/LowerBd/Support.lean` was added last; its [build and check](../logs/support-size.log) (abridged) were incremental.
 
 **Earlier logs.** Of the tree before `Connes/HalfGap` was added: an [incremental build](../logs/postmove-build.log) and [its checks](../logs/postmove-checks.log). [Build](../logs/golf-fresh-build.log), [checks](../logs/golf-fresh-checks.log) and [Deprecated](../logs/golf-fresh-deprecated.log) are from the fresh clone of `f844208`. The build log has no `sorry` warning and no error. The check log prints 196 axiom reports (it covers the 87 further `Fjord` games that have since moved to `Deprecated/CheckFrontierAll.lean`): 195 are `[propext, Classical.choice, Quot.sound]` and one is `[propext, Quot.sound]`. Earlier logs, of earlier layouts of the same statements: [port-lower.log](../logs/port-lower.log), [lowerbd-fresh-clone.log](../logs/lowerbd-fresh-clone.log), [port-questions.log](../logs/port-questions.log), [port-gapformal.log](../logs/port-gapformal.log), [phase3-fresh-build.log](../logs/phase3-fresh-build.log), [phase3-fresh-check.log](../logs/phase3-fresh-check.log), [phase3-fresh-tradeoff.log](../logs/phase3-fresh-tradeoff.log).
 

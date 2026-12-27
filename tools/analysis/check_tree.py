@@ -21,6 +21,7 @@ ROOTS = (
     "Connes.Tradeoff.SingleWing",
     "Connes.Phase3Gap.Fjord",
     "Connes.LowerBd.Bits",
+    "Connes.LowerBd.Support",
     "Connes.GapFormal.Questions",
     "Connes.GapFormal.Headlines",
     "Connes.HalfGap.Main",

@@ -24,7 +24,7 @@ What *is* proved here is listed in the [README](../README.md).
 
 ## 3. Lower bounds
 
-The statements below are worded from the Lean sources in the development tree. Each was built only by its authoring session and has not been independently rebuilt. (By contrast, the seven lower bounds that are in this repository were rebuilt independently.) Throughout, `C` is any game, nX, nY are its numbers of questions and nA, nB its numbers of answers.
+The statements below are worded from the Lean sources in the development tree. Each was built only by its authoring session and has not been independently rebuilt. (By contrast, the seven lower bounds in this repository's `Connes/LowerBd/Bits.lean` were rebuilt independently.) Throughout, `C` is any game, nX, nY are its numbers of questions and nA, nB its numbers of answers.
 
 For games with commuting value 1 and finite-dimensional value < 1:
 

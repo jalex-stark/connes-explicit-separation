@@ -12,7 +12,7 @@ their number times the two numbers of answers is at least 72.
 A question asked together with only one question of the other player can be removed: the answers
 that it allows restrict the predicate at that other question. Once no such question is left,
 every remaining question is in at least two asked pairs, and the bounds of `Bits` on the numbers
-of questions apply to the questions that remain.
+of questions and answers apply to what remains.
 
 No such bound holds for the Shannon entropy of the question pair, which can be made arbitrarily
 small by changing the positive weights (this remark is not formalized).

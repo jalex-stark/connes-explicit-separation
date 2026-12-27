@@ -1,0 +1,51 @@
+$ lake build Connes.LowerBd.Support   (last lines)
+✔ [8051/8051] Built Connes.LowerBd.Support (13s)
+Build completed successfully (8051 jobs).
+$ lake env lean -j1 -s 65536 CheckLowerBd.lean
+LowerBd.three_needs_four : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nX ≤ 3 → 4 ≤ C.nA) ∧ (C.nY ≤ 3 → 4 ≤ C.nB)
+LowerBd.binary_needs_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → (C.nA ≤ 2 → 6 ≤ C.nX) ∧ (C.nB ≤ 2 → 6 ≤ C.nY)
+LowerBd.three_two_six : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 2 → 4 ≤ C.nX ∧ 6 ≤ C.nY
+LowerBd.small_answers_questions : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → C.nA ≤ 3 → C.nB ≤ 3 → 4 ≤ C.nX ∧ 4 ≤ C.nY
+LowerBd.total_size : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → 144 ≤ C.nX * C.nY * C.nA * C.nB
+LowerBd.total_bits : ∀ (C : CGame),
+  C.coValue = 1 →
+    C.qValue < 1 → Real.logb 2 144 ≤ Real.logb 2 ↑C.nX + Real.logb 2 ↑C.nY + Real.logb 2 ↑C.nA + Real.logb 2 ↑C.nB
+LowerBd.fixed_bits : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → 8 ≤ Nat.clog 2 C.nX + Nat.clog 2 C.nY + Nat.clog 2 C.nA + Nat.clog 2 C.nB
+LowerBd.support_size : ∀ (C : CGame), C.coValue = 1 → C.qValue < 1 → 72 ≤ LowerBd.asked C * C.nA * C.nB
+LowerBd.support_bits : ∀ (C : CGame),
+  C.coValue = 1 → C.qValue < 1 → Real.logb 2 72 ≤ Real.logb 2 ↑(LowerBd.asked C) + Real.logb 2 ↑C.nA + Real.logb 2 ↑C.nB
+'MIPStar.LowerBd.three_needs_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.binary_needs_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.three_two_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.small_answers_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.total_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.fixed_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.support_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MIPStar.LowerBd.support_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ python3 tools/analysis/check_tree.py --logs logs
+Connes.Clip57 imports 544 local modules including itself
+Connes.DoubleGames imports 985 local modules including itself
+Connes.Tradeoff.Shard55 imports 1105 local modules including itself
+Connes.Tradeoff.Single10 imports 1095 local modules including itself
+Connes.Tradeoff.Single11 imports 1064 local modules including itself
+Connes.Tradeoff.Single13x8 imports 1094 local modules including itself
+Connes.Tradeoff.Single14x8 imports 1064 local modules including itself
+Connes.Tradeoff.Single17x12 imports 1072 local modules including itself
+Connes.Tradeoff.SingleWing imports 1138 local modules including itself
+Connes.Phase3Gap.Fjord imports 1937 local modules including itself
+Connes.LowerBd.Bits imports 7 local modules including itself
+Connes.LowerBd.Support imports 26 local modules including itself
+Connes.GapFormal.Questions imports 1632 local modules including itself
+Connes.GapFormal.Headlines imports 1869 local modules including itself
+Connes.HalfGap.Main imports 1991 local modules including itself
+Connes.Attain.Headlines imports 2026 local modules including itself
+Connes.I3322.Main imports 24 local modules including itself
+Deprecated holds 1569 modules; 1 modules outside it are imported only from there
+Included modules 2549 Connes 2413, LeanMipstar 20, GaoYuZhi 101, Support 15
+The only direct import from the port into the game library is GaoYuZhi.Interface.
+All 24 axiom reports, both endpoints and seven Appendix B table reports checked.
+exit 0

@@ -803,9 +803,9 @@ The nested squares spend answers to save questions. They solve a different optim
 
 ## 7. Lower bounds on the size of a separating game
 
-How small can a game with commuting value one and finite-dimensional value below one be? Section 5.6 shows that each player needs three questions. The accompanying Lean development proves the following further bounds. No prose proofs are given here; the statements are in [Bits.lean](../Connes/LowerBd/Bits.lean), in namespace `MIPStar.LowerBd`.
+How small can a game with commuting value one and finite-dimensional value below one be? Section 5.6 shows that each player needs three questions. The accompanying Lean development proves the following further bounds. No prose proofs are given here; the statements are in [Bits.lean](../Connes/LowerBd/Bits.lean) and [Support.lean](../Connes/LowerBd/Support.lean), in namespace `MIPStar.LowerBd`.
 
-Each row holds for every game with commuting value one and finite-dimensional value strictly below one, with any distribution on question pairs. Write \(n_X,n_Y\) for the numbers of questions and \(n_A,n_B\) for the numbers of answers of Alice and Bob.
+Each row holds for every game with commuting value one and finite-dimensional value strictly below one, with any distribution on question pairs. Write \(n_X,n_Y\) for the numbers of questions and \(n_A,n_B\) for the numbers of answers of Alice and Bob, and \(n_E\) for the number of question pairs asked with positive probability.
 
 | Theorem | Statement |
 |---|---|
@@ -816,6 +816,8 @@ Each row holds for every game with commuting value one and finite-dimensional va
 | `total_size` | \(n_Xn_Yn_An_B\ge144\); in fact \(n_Xn_A\ge12\) and \(n_Yn_B\ge12\) (`local_products`). |
 | `total_bits` | \(\log_2n_X+\log_2n_Y+\log_2n_A+\log_2n_B\ge\log_2144\approx7.17\). |
 | `fixed_bits` | \(\lceil\log_2n_X\rceil+\lceil\log_2n_Y\rceil+\lceil\log_2n_A\rceil+\lceil\log_2n_B\rceil\ge8\). |
+| `support_size` | \(n_En_An_B\ge72\). |
+| `support_bits` | \(\log_2n_E+\log_2n_A+\log_2n_B\ge\log_272\approx6.17\). |
 
 For comparison, \(D\) has \(3\cdot3\cdot61\cdot58=31{,}842\), about 15.0 bits, and \(C\) has \(150\cdot86\cdot3\cdot2=77{,}400\), about 16.2 bits. The bounds concern games of commuting value exactly one. They say nothing about games in which both values are below one.
 
@@ -952,7 +954,7 @@ The following index uses the prefix `MIPStar.Connes.` unless a name starts with 
 | Conversion to a score | [`Double.extract` and `Double.sound`](../Connes/DoubleSound.lean), [`Double.finite` and `Double.result`](../Connes/DoubleComplete.lean), [`Double.First.at_threshold` and `closed`](../Connes/DoubleGames.lean) |
 | Minimal question counts and the binary restriction, §5.6 and §6.3 | [`Binary.questions_left`, `questions_right`, `binary` and `necessary`](../Connes/Binary/Main.lean) |
 | Alternative ternary game, §6.3 | [`Clip57.sizes` and `separation`](../Connes/Clip57.lean), [`Clip57.exact_count`](../unbuilt/Clip57Counts.lean) |
-| Lower bounds, §7 | [`MIPStar.LowerBd.three_needs_four`, `binary_needs_six`, `small_answers_questions`, `three_two_six`, `total_size`, `total_bits`, `fixed_bits`](../Connes/LowerBd/Bits.lean) |
+| Lower bounds, §7 | [`MIPStar.LowerBd.three_needs_four`, `binary_needs_six`, `small_answers_questions`, `three_two_six`, `total_size`, `total_bits`, `fixed_bits`](../Connes/LowerBd/Bits.lean); [`MIPStar.LowerBd.support_size`, `support_bits`](../Connes/LowerBd/Support.lean) |
 | Constant gap, §8 | [`MIPStar.GapFormal.questions31`](../Connes/GapFormal/Questions.lean), [`questions31_answers`, `questions31Game`](../Connes/GapFormal/NamedQuestions.lean), [`MIPStar.GapFormal.HalfGap.half_gap_bytes`](../Connes/HalfGap/Main.lean), [`scalePriceGame`](../Connes/GapFormal/NamedScalePrice.lean), [`MIPStar.GapFormal.scale_price` and `scale_price_bytes`](../Connes/GapFormal/ScalePrice.lean), [`MIPStar.GapFormal.correlated_power`](../Connes/GapFormal/Correlated.lean) |
 
 ### A.2. What has been checked

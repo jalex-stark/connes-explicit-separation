@@ -900,9 +900,9 @@ The nested squares spend answers to save questions. They solve a different optim
 
 \section{Lower bounds on the size of a separating game}
 
-How small can a game with commuting value one and finite-dimensional value below one be? Section 5.6 shows that each player needs three questions. The accompanying Lean development proves the following further bounds. No prose proofs are given here; the statements are in \repo{Connes/LowerBd/Bits.lean}{Bits.lean}, in namespace \code{MIPStar.\allowbreak{}LowerBd}.
+How small can a game with commuting value one and finite-dimensional value below one be? Section 5.6 shows that each player needs three questions. The accompanying Lean development proves the following further bounds. No prose proofs are given here; the statements are in \repo{Connes/LowerBd/Bits.lean}{Bits.lean} and \repo{Connes/LowerBd/Support.lean}{Support.lean}, in namespace \code{MIPStar.\allowbreak{}LowerBd}.
 
-Each row holds for every game with commuting value one and finite-dimensional value strictly below one, with any distribution on question pairs. Write \(n_X,n_Y\) for the numbers of questions and \(n_A,n_B\) for the numbers of answers of Alice and Bob.
+Each row holds for every game with commuting value one and finite-dimensional value strictly below one, with any distribution on question pairs. Write \(n_X,n_Y\) for the numbers of questions and \(n_A,n_B\) for the numbers of answers of Alice and Bob, and \(n_E\) for the number of question pairs asked with positive probability.
 
 {\small
 \setlength{\tabcolsep}{4pt}
@@ -918,6 +918,8 @@ Each row holds for every game with commuting value one and finite-dimensional va
 \code{total\_size} & \(n_Xn_Yn_An_B\ge144\); in fact \(n_Xn_A\ge12\) and \(n_Yn_B\ge12\) (\code{local\_products}). \\[2pt]
 \code{total\_bits} & \(\log_2n_X+\log_2n_Y+\log_2n_A+\log_2n_B\ge\log_2144\approx7.17\). \\[2pt]
 \code{fixed\_bits} & \(\lceil\log_2n_X\rceil+\lceil\log_2n_Y\rceil+\lceil\log_2n_A\rceil+\lceil\log_2n_B\rceil\ge8\). \\[2pt]
+\code{support\_size} & \(n_En_An_B\ge72\). \\[2pt]
+\code{support\_bits} & \(\log_2n_E+\log_2n_A+\log_2n_B\ge\log_272\approx6.17\). \\[2pt]
 \bottomrule
 \end{longtable}
 }
@@ -1068,7 +1070,7 @@ Exclusion at the specified tolerances & \repo{Connes/HeatSign.lean}{\code{Heat.\
 Conversion to a score & \repo{Connes/DoubleSound.lean}{\code{Double.\allowbreak{}extract} and \code{Double.\allowbreak{}sound}}, \repo{Connes/DoubleComplete.lean}{\code{Double.\allowbreak{}finite} and \code{Double.\allowbreak{}result}}, \repo{Connes/DoubleGames.lean}{\code{Double.\allowbreak{}First.\allowbreak{}at\_threshold} and \code{closed}} \\[2pt]
 Minimal question counts and the binary restriction, \S{}5.6 and \S{}6.3 & \repo{Connes/Binary/Main.lean}{\code{Binary.\allowbreak{}questions\_left}, \code{questions\_right}, \code{binary} and \code{necessary}} \\[2pt]
 Alternative ternary game, \S{}6.3 & \repo{Connes/Clip57.lean}{\code{Clip57.\allowbreak{}sizes} and \code{separation}}, \repo{unbuilt/Clip57Counts.lean}{\code{Clip57.\allowbreak{}exact\_count}} \\[2pt]
-Lower bounds, \S{}7 & \repo{Connes/LowerBd/Bits.lean}{\code{MIPStar.\allowbreak{}LowerBd.\allowbreak{}three\_needs\_four}, \code{binary\_needs\_six}, \code{small\_answers\_questions}, \code{three\_two\_six}, \code{total\_size}, \code{total\_bits}, \code{fixed\_bits}} \\[2pt]
+Lower bounds, \S{}7 & \repo{Connes/LowerBd/Bits.lean}{\code{MIPStar.\allowbreak{}LowerBd.\allowbreak{}three\_needs\_four}, \code{binary\_needs\_six}, \code{small\_answers\_questions}, \code{three\_two\_six}, \code{total\_size}, \code{total\_bits}, \code{fixed\_bits}}; \repo{Connes/LowerBd/Support.lean}{\code{MIPStar.\allowbreak{}LowerBd.\allowbreak{}support\_size}, \code{support\_bits}} \\[2pt]
 Constant gap, \S{}8 & \repo{Connes/GapFormal/Questions.lean}{\code{MIPStar.\allowbreak{}GapFormal.\allowbreak{}questions31}}, \repo{Connes/GapFormal/NamedQuestions.lean}{\code{questions31\_answers}, \code{questions31Game}}, \repo{Connes/HalfGap/Main.lean}{\code{MIPStar.\allowbreak{}GapFormal.\allowbreak{}HalfGap.\allowbreak{}half\_gap\_bytes}}, \repo{Connes/GapFormal/NamedScalePrice.lean}{\code{scalePriceGame}}, \repo{Connes/GapFormal/ScalePrice.lean}{\code{MIPStar.\allowbreak{}GapFormal.\allowbreak{}scale\_price} and \code{scale\_price\_bytes}}, \repo{Connes/GapFormal/Correlated.lean}{\code{MIPStar.\allowbreak{}GapFormal.\allowbreak{}correlated\_power}} \\[2pt]
 \bottomrule
 \end{longtable}
